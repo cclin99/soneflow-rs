@@ -36,7 +36,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
 - The main loudness factors that do not depend on the input are computed once per process, by the first call made under round-to-nearest; creating a stream under round-to-nearest is such a call. A stream created under another rounding mode does not compute them, so if it is then used under round-to-nearest and no earlier call has computed them, its first `push` does. That `push` takes longer.
 - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
 - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
-- ARM uses the scalar path; no NEON kernel is implemented.
+- Only x86-64 is supported today. On aarch64 (Apple Silicon included) the code compiles, but every computation returns `UnsupportedEnvironment`; no NEON kernel is implemented either.
 - Only ISO 532-1 loudness is implemented. Sharpness, roughness, tonality, and other standards are outside this implementation.
 
 ## Architecture

@@ -59,7 +59,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 
 ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
 
-**預期可直接編譯執行於兩個平台**；aarch64 尚未進 CI，所以這一點還沒有被驗證：
+**x86-64 的兩個平台在 CI 內。aarch64 目前可以編譯，但不能運算**：2026-11-28 在 Linux aarch64 與 macOS（M1）runner 上試跑，批次與串流的每個計算呼叫都回傳 `UnsupportedEnvironment`，因為讀不到捨入環境時一律拒絕執行。以下是設計上與平台無關的部分：
 
 - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
 - AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
@@ -72,11 +72,12 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 | 平台 | 編譯/正確性 | SIMD 加速 |
 |---|---|---|
 | Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
-| Linux aarch64、Apple M 系列 | scalar；CI 尚未涵蓋 | 待補 NEON kernel（見下） |
+| Linux aarch64、Apple M 系列 | 可編譯；計算呼叫回傳 `UnsupportedEnvironment`；CI 尚未涵蓋 | 待補 NEON kernel（見下） |
 
 **aarch64 進 CI 時要補的（下一個主線項目）：**
 
-- 捨入環境在非 x86_64 一律回報為未知；要補上 aarch64 的讀取。
+- 捨入環境在非 x86_64 一律回報為未知，所以計算呼叫被拒絕；要補上 aarch64 的讀取。
+- 單元測試與 `simd_parity` 在 aarch64 上編譯不過（引用了只在 x86_64 存在的項目），`clippy -D warnings` 也有未使用項目的錯誤。
 - 串流的 denormal 防護在非 x86_64 是空的；要補上 aarch64 的做法。
 - `hash_gate` 的凍結值依作業系統分組，沒有分架構；macOS 沒有凍結值。
 
