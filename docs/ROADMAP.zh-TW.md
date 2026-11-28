@@ -3,33 +3,37 @@
 
 目前狀態（0.2.1）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。
 
-以下為後續方向（2026-07-03 記錄）。**均不在 0.2.1 的範圍內**，但列出對現行實作的架構影響，避免之後重工。
+以下為後續方向（2026-07-03 記錄，2026-11-28 修訂範圍與順序）。**均不在 0.2.1 的範圍內**，但列出對現行實作的架構影響，避免之後重工。
 
-## 1. 分層架構與更多標準
+## 1. 專案範圍與其他標準
 
-soneflow 以心理聲學引擎為核心，物理與廣播量表是疊在上面的選配。
+soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模型另開獨立專案，不做成 soneflow 的模組。
 
 ```text
-核心：心理聲學引擎（量「人怎麼聽」）
-  Zwicker 響度（ISO 532-1:2017）-> N(t) sone、N'(z) sone/Bark、響度位準 phon
-    |-- 銳度（acum）              由比響度 N' 算出
-    |-- 心理聲學煩擾度            由 N5、銳度、粗糙度、波動強度組合
-    `-- 其他引擎：Moore-Glasberg 響度（ISO 532-2）、Sottek 聽覺模型（ECMA-418-2）、
-        粗糙度、調性…
+本專案：soneflow（Zwicker 模型）
+  響度（ISO 532-1:2017）-> N(t) sone、N'(z) sone/Bark、響度位準 phon
+    `-- 尖銳度（DIN 45692，acum）   由比響度 N' 算出；下一個主線項目
+
+獨立專案（尚未開始）：Sottek 聽覺模型（ECMA-418-2）
+  響度、調性、粗糙度、波動度
 
 附加：物理與廣播量表（量「訊號本身」）
   dBFS、dB SPL（需校準）、LUFS（ITU-R BS.1770 / EBU R128）、true peak
 ```
 
 - phon 是響度引擎輸出的一部分（響度位準，由 sone 換算），不是附加量表。
-- 引擎以模型命名，不用標準組織的名稱：目前 `soneflow` 內含 Zwicker 引擎；之後的引擎是 `soneflow-moore`、`soneflow-sottek` 等，`soneflow` 改當總包，用 feature 重新匯出。文件中引用標準時寫完整編號，例如「ISO 532-1:2017」。
+- 粗糙度與波動度不在 soneflow 內，由 ECMA-418-2 專案提供。這是 2026-11-28 的決定，取代先前「`soneflow` 當總包、用 feature 重新匯出其他引擎」的規劃。
+- 兩個專案互不依賴，各自綁定自己的標準版本。呼叫端（例如面板）可以只接其中一個，也可以兩個都接；兩邊的介面風格保持一致（推入一段音訊、取回 frame）。
+- ECMA-418-2 的範圍是聽覺模型、調性、粗糙度、響度與波動度，不含尖銳度；需要尖銳度時由 soneflow 取得。
+- 心理聲學煩擾度需要粗糙度與波動度，soneflow 不做。
+- 其他模型（例如 Moore-Glasberg 響度，ISO 532-2）若要做，同樣另開獨立專案。文件中引用標準時寫完整編號，例如「ISO 532-1:2017」。
 - 附加量表放在核心 crate 之外（例如 `soneflow-meters` crate 或面板）。LUFS 與 true peak 可直接沿用現成的 `ebur128` crate，不另行實作。
-- `dsp/`（sosfilt、filtfilt、SIMD filter bank kernel）不綁任何單一標準，之後的引擎可以直接複用。
-- 銳度可以直接吃 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`；輸出已含完整 240 點比響度。
+- `dsp/`（sosfilt、filtfilt、SIMD filter bank kernel）不綁任何單一標準；它是內部模組，不是對外的共用介面。
+- 尖銳度可以直接吃 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`；輸出已含完整 240 點比響度。串流的每個 frame 也帶比響度，所以批次與串流都要支援。
 
 ## 2. 64 軌 VST 插件（即時響度量測）
 
-本節要求的串流 API 已在 0.1.0 完成（`ZwtvStream`）；插件本身仍待做。
+本節要求的串流 API 已在 0.1.0 完成（`ZwtvStream`）。插件本身另開專案（2026-11-28 決定），目標平台包含 Apple Silicon。
 
 **對現行實作的要求（影響最大）：**
 - **串流 API**：目前 API 是整段訊號批次計算。即時 VST 需要 chunk-by-chunk 處理與持續濾波器狀態。現行 kernel 內部本來就是逐樣本推進 + 顯式狀態（biquad z0/z1、平滑、nl uo/u2），之後抽出 `struct LoudnessStream { push(&mut self, chunk: &[f64]) -> ... }` 是重構而非重寫——**實作時避免把狀態埋死在函式區域變數以外的全域**（目前計畫已符合）。
@@ -39,7 +43,7 @@ soneflow 以心理聲學引擎為核心，物理與廣播量表是疊在上面�
 
 ## 3. dB SPL 與 Sone 顯示面板
 
-phon 換算已在 0.1.0 完成（`sone2phon`）；面板本身仍待做。
+phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（2026-11-28 決定）。
 
 - 引擎輸出已含所需資料：`third_octave_levels`（dB SPL/頻帶）、`N(t)`（sone）、`N_specific`（sone/Bark）。
 - 需要補的是 phon 轉換（`sone2phone`：N ≥ 1 → 40 + 10·log2(N)，mosqito utils 有參考）——很小，屆時加進 crate。
@@ -55,7 +59,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）；面板本身仍待做。
 
 ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
 
-**現行計畫已可直接編譯執行於兩個平台**，不需改動：
+**預期可直接編譯執行於兩個平台**；aarch64 尚未進 CI，所以這一點還沒有被驗證：
 
 - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
 - AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
@@ -67,21 +71,27 @@ phon 換算已在 0.1.0 完成（`sone2phon`）；面板本身仍待做。
 
 | 平台 | 編譯/正確性 | SIMD 加速 |
 |---|---|---|
-| Windows / Linux x86-64 | ✅ | AVX2+FMA（runtime 偵測） |
-| Linux aarch64、Apple M 系列 | ✅（scalar） | 待補 NEON kernel（見下） |
+| Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
+| Linux aarch64、Apple M 系列 | scalar；CI 尚未涵蓋 | 待補 NEON kernel（見下） |
 
-**Apple M 系列 NEON kernel（未來工作）：**
+**aarch64 進 CI 時要補的（下一個主線項目）：**
+
+- 捨入環境在非 x86_64 一律回報為未知；要補上 aarch64 的讀取。
+- 串流的 denormal 防護在非 x86_64 是空的；要補上 aarch64 的做法。
+- `hash_gate` 的凍結值依作業系統分組，沒有分架構；macOS 沒有凍結值。
+
+**Apple M 系列 NEON kernel（下一個主線項目）：**
 
 - NEON 是 128-bit：`f64x2`，28 頻帶 = 14 個向量（vs AVX2 的 7 個）；FMA 用 `vfmaq_f64`，分支消除用 `vmaxq_f64`/`vminq_f64`/`vbslq_f64`，與 AVX2 kernel 一一對應，移植是機械性工作。
 - aarch64 上 NEON 是 baseline feature——**不需 runtime 偵測**，`#[cfg(target_arch = "aarch64")]` 直接編入即可，dispatch 比 x86 端更簡單。
 - 做法：照抄 AVX2 kernel 的結構；`simd_parity` 測試同樣直接複用（scalar vs NEON）。
 - 注意：`simd_parity` 在無 AVX2 的機器上會 skip——在 M 系列機器上跑 `cargo test` 全綠只代表 scalar 正確，不代表驗過 SIMD。
 
-**CI 建議（屆時）：** GitHub Actions 三 job——`windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）、`macos-latest`（M 系列 runner，驗 aarch64 scalar/NEON）。
+**CI 建議：** 在現有的 `windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）之外，加上 Linux aarch64 與 macOS（M 系列）runner，驗 aarch64 scalar／NEON。
 
 ## 執行順序建議
 
 1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子
-2. VST 插件（64 軌 + 面板）
-3. aarch64 的 NEON kernel
-4. 其他標準（workspace 化後逐一加）
+2. 下一個主線：aarch64（Linux 與 Apple Silicon）進 CI、尖銳度（DIN 45692，批次與串流）、aarch64 的 NEON kernel
+3. 獨立專案：Sottek 聽覺模型（ECMA-418-2），含粗糙度與波動度
+4. 獨立專案：VST 插件與面板

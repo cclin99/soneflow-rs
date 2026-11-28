@@ -3,33 +3,37 @@
 
 Current state (0.2.1): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change.
 
-The items below are follow-on directions (recorded 2026-07-03). **None of them is in scope for 0.2.1.** They are listed here because they constrain the current implementation; stating the constraints now avoids rework later.
+The items below are follow-on directions (recorded 2026-07-03; scope and order revised 2026-11-28). **None of them is in scope for 0.2.1.** They are listed here because they constrain the current implementation; stating the constraints now avoids rework later.
 
-## 1. Layered architecture and further standards
+## 1. Project scope and further standards
 
-soneflow is a psychoacoustic engine first. Physical and broadcast meters are optional add-ons on top of it.
+soneflow holds the metrics of the Zwicker model only: loudness and sharpness. Other hearing models become separate projects, not modules of soneflow.
 
 ```text
-Core: psychoacoustic engines (how people hear)
-  Zwicker loudness (ISO 532-1:2017) -> N(t) sone, N'(z) sone/Bark, loudness level in phon
-    |-- sharpness (acum)            computed from the specific loudness N'
-    |-- psychoacoustic annoyance    combines N5, sharpness, roughness, fluctuation strength
-    `-- other engines: Moore-Glasberg loudness (ISO 532-2), Sottek hearing model (ECMA-418-2),
-        roughness, tonality ...
+This project: soneflow (Zwicker model)
+  loudness (ISO 532-1:2017) -> N(t) sone, N'(z) sone/Bark, loudness level in phon
+    `-- sharpness (DIN 45692, acum)   computed from the specific loudness N'; next main line
+
+Separate project (not started): Sottek hearing model (ECMA-418-2)
+  loudness, tonality, roughness, fluctuation strength
 
 Add-ons: physical and broadcast meters (what the signal is)
   dBFS, dB SPL (needs calibration), LUFS (ITU-R BS.1770 / EBU R128), true peak
 ```
 
 - phon is part of the loudness engine output (loudness level, converted from sone), not an add-on.
-- Engines are named after the model, not after the standards body: `soneflow` holds the Zwicker engine today; later engines become `soneflow-moore`, `soneflow-sottek`, and so on, and `soneflow` becomes the umbrella crate that re-exports them behind features. Documentation names each standard with its full reference, for example "ISO 532-1:2017".
+- Roughness and fluctuation strength are not part of soneflow; the ECMA-418-2 project provides them. This was decided on 2026-11-28 and replaces the earlier plan in which `soneflow` became an umbrella crate re-exporting other engines behind features.
+- The two projects do not depend on each other, and each is tied to the edition of its own standard. A caller such as a panel can use either one or both; both keep the same interface style (push a block of audio, get frames back).
+- ECMA-418-2 covers the hearing model, tonality, roughness, loudness and fluctuation strength, not sharpness; sharpness comes from soneflow.
+- Psychoacoustic annoyance needs roughness and fluctuation strength, so soneflow does not provide it.
+- Other models (for example Moore-Glasberg loudness, ISO 532-2) would also be separate projects. Documentation names each standard with its full reference, for example "ISO 532-1:2017".
 - Add-on meters live outside the core crates (for example a `soneflow-meters` crate or the panel). LUFS and true peak can reuse the existing `ebur128` crate instead of a new implementation.
-- `dsp/` (sosfilt, filtfilt, SIMD filter bank kernel) stays independent of any one standard so that later engines can reuse it.
-- Sharpness can consume `n_specific` from `LoudnessStationary` / `LoudnessTimeVarying` directly; the output already contains the full 240-point specific loudness.
+- `dsp/` (sosfilt, filtfilt, SIMD filter bank kernel) is independent of any one standard; it is an internal module, not a shared public interface.
+- Sharpness can consume `n_specific` from `LoudnessStationary` / `LoudnessTimeVarying` directly; the output already contains the full 240-point specific loudness. Every stream frame carries the specific loudness too, so both batch and streaming are to be supported.
 
 ## 2. 64-track VST plug-in (real-time loudness metering)
 
-The streaming API this section asks for shipped in 0.1.0 (`ZwtvStream`); the plug-in itself is still open.
+The streaming API this section asks for shipped in 0.1.0 (`ZwtvStream`). The plug-in itself is a separate project (decided 2026-11-28); its target platforms include Apple Silicon.
 
 **Requirements on the current implementation (largest impact):**
 - **Streaming API**: the current API computes the whole signal as a batch. A real-time VST needs chunk-by-chunk processing with persistent filter state. The kernels already advance sample by sample with explicit state (biquad z0/z1, smoothing, nl uo/u2), so extracting `struct LoudnessStream { push(&mut self, chunk: &[f64]) -> ... }` later is a refactor, not a rewrite. **During implementation, do not bury state in globals outside function-local variables** (the current plan already complies).
@@ -39,7 +43,7 @@ The streaming API this section asks for shipped in 0.1.0 (`ZwtvStream`); the plu
 
 ## 3. dB SPL and sone display panel
 
-The phon conversion shipped in 0.1.0 (`sone2phon`); the panel itself is still open.
+The phon conversion shipped in 0.1.0 (`sone2phon`). The panel itself is a separate project (decided 2026-11-28).
 
 - The engine output already contains the required data: `third_octave_levels` (dB SPL per band), `N(t)` (sone), `N_specific` (sone/Bark).
 - What is missing is the phon conversion (`sone2phone`: N ≥ 1 → 40 + 10·log2(N); mosqito utils has a reference). It is tiny and will be added to the crate at that time.
@@ -55,7 +59,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 ## 5. Cross-platform: Linux (Ubuntu) and Apple M series
 
-**The current plan already compiles and runs on both platforms** without changes:
+**The code is expected to compile and run on both platforms**; aarch64 is not in CI yet, so this has not been verified:
 
 - Pure Rust with pure Rust dependencies (thiserror, hound, criterion); no platform-specific system calls.
 - The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation and the scalar path is taken automatically.
@@ -67,21 +71,27 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 | Platform | Build / correctness | SIMD acceleration |
 |---|---|---|
-| Windows / Linux x86-64 | ✅ | AVX2+FMA (runtime detection) |
-| Linux aarch64, Apple M series | ✅ (scalar) | NEON kernel pending (see below) |
+| Windows / Linux x86-64 | ✅ (CI) | AVX2+FMA (runtime detection) |
+| Linux aarch64, Apple M series | scalar; not covered by CI yet | NEON kernel pending (see below) |
 
-**Apple M series NEON kernel (future work):**
+**To close when aarch64 enters CI (next main line):**
+
+- The rounding environment is reported as unknown on every non-x86_64 target; aarch64 needs its own read.
+- The stream's denormal guard does nothing on non-x86_64; aarch64 needs its own.
+- The frozen values of `hash_gate` are grouped by operating system, not by architecture; macOS has none.
+
+**Apple M series NEON kernel (next main line):**
 
 - NEON is 128-bit: `f64x2`, so 28 bands = 14 vectors (vs 7 for AVX2); FMA uses `vfmaq_f64`, branch elimination uses `vmaxq_f64`/`vminq_f64`/`vbslq_f64`. These map one-to-one onto the AVX2 kernel, so the port is mechanical.
 - On aarch64 NEON is a baseline feature. **No runtime detection is needed**; compile it in directly under `#[cfg(target_arch = "aarch64")]`. Dispatch is simpler than on x86.
 - Approach: copy the structure of the AVX2 kernel; the `simd_parity` test is reused as is (scalar vs NEON).
 - Note: `simd_parity` skips on machines without AVX2. An all-green `cargo test` on an M-series machine only proves that scalar is correct; it does not prove that SIMD was verified.
 
-**CI suggestion (at that time):** three GitHub Actions jobs: `windows-latest`, `ubuntu-latest` (x86-64, verifies the AVX2 path), `macos-latest` (M-series runner, verifies aarch64 scalar/NEON).
+**CI suggestion:** besides the existing `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), add Linux aarch64 and macOS (M-series) runners to verify aarch64 scalar/NEON.
 
 ## Suggested execution order
 
 1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage
-2. VST plug-in (64 tracks + panel)
-3. NEON kernel for aarch64
-4. Other standards (added one by one after the workspace split)
+2. Next main line: aarch64 (Linux and Apple Silicon) in CI, sharpness (DIN 45692, batch and streaming), NEON kernel for aarch64
+3. Separate project: Sottek hearing model (ECMA-418-2), including roughness and fluctuation strength
+4. Separate project: VST plug-in and panel

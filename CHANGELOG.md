@@ -18,6 +18,11 @@ happened in a private repository and is not published.
 - The README's measured results were taken again for 0.2.1 (speed, and
   agreement with MoSQITo 1.2.1 on the synthetic fixtures). The agreement
   figures are those of 0.2.0.
+- The roadmap now limits soneflow to the Zwicker model (loudness, then
+  sharpness) and lists the Sottek hearing model (ECMA-418-2, with roughness
+  and fluctuation strength), the plug-in and the panel as separate projects.
+  It also says that aarch64 is not covered by CI yet and what has to be
+  closed when it is.
 
 ### Tools
 
