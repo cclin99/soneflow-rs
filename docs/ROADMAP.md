@@ -29,7 +29,7 @@ Add-ons: physical and broadcast meters (what the signal is)
 - Other models (for example Moore-Glasberg loudness, ISO 532-2) would also be separate projects. Documentation names each standard with its full reference, for example "ISO 532-1:2017".
 - Add-on meters live outside the core crates (for example a `soneflow-meters` crate or the panel). LUFS and true peak can reuse the existing `ebur128` crate instead of a new implementation.
 - `dsp/` (sosfilt, filtfilt, SIMD filter bank kernel) is independent of any one standard; it is an internal module, not a shared public interface.
-- Sharpness can consume `n_specific` from `LoudnessStationary` / `LoudnessTimeVarying` directly; the output already contains the full 240-point specific loudness. Every stream frame carries the specific loudness too, so both batch and streaming are to be supported.
+- Sharpness can consume `n_specific` from `LoudnessStationary` / `LoudnessTimeVarying` directly; the output already contains the full 240-point specific loudness. The stream outputs total loudness only today (`StreamFrame` carries no specific loudness), so streaming sharpness needs an added output; both batch and streaming are to be supported.
 
 ## 2. 64-track VST plug-in (real-time loudness metering)
 

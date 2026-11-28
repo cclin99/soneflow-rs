@@ -29,7 +29,7 @@ soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模�
 - 其他模型（例如 Moore-Glasberg 響度，ISO 532-2）若要做，同樣另開獨立專案。文件中引用標準時寫完整編號，例如「ISO 532-1:2017」。
 - 附加量表放在核心 crate 之外（例如 `soneflow-meters` crate 或面板）。LUFS 與 true peak 可直接沿用現成的 `ebur128` crate，不另行實作。
 - `dsp/`（sosfilt、filtfilt、SIMD filter bank kernel）不綁任何單一標準；它是內部模組，不是對外的共用介面。
-- 尖銳度可以直接吃 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`；輸出已含完整 240 點比響度。串流的每個 frame 也帶比響度，所以批次與串流都要支援。
+- 尖銳度可以直接吃 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`；輸出已含完整 240 點比響度。串流目前只輸出總響度（`StreamFrame` 不帶比響度），所以串流的尖銳度要另外加輸出；批次與串流都要支援。
 
 ## 2. 64 軌 VST 插件（即時響度量測）
 
