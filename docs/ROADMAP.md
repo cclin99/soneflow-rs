@@ -59,7 +59,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 ## 5. Cross-platform: Linux (Ubuntu) and Apple M series
 
-**The two x86-64 platforms are in CI. On aarch64 the code compiles today but is not usable yet**: in a trial run on Linux aarch64 and macOS (M1) runners on 2026-11-28, every batch computation and every stream call with quality records returned `UnsupportedEnvironment`, because the library refuses those calls when it cannot read the rounding environment. The plain stream `push` and `flush` did compute, on the checked path, without the fast path. The points below are the parts that do not depend on the platform by design:
+**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute on the checked scalar path; there is no fast path and no NEON kernel yet. The points below are the parts that do not depend on the platform by design:
 
 - Pure Rust with pure Rust dependencies (thiserror, hound, criterion); no platform-specific system calls.
 - The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation and the scalar path is taken automatically.
@@ -72,14 +72,19 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 | Platform | Build / correctness | SIMD acceleration |
 |---|---|---|
 | Windows / Linux x86-64 | ✅ (CI) | AVX2+FMA (runtime detection) |
-| Linux aarch64, Apple M series | compiles; batch calls and stream calls with quality records return `UnsupportedEnvironment`; plain stream calls run on the checked path; not covered by CI yet | NEON kernel pending (see below) |
+| Linux aarch64, Apple M series | ✅ (CI), scalar on the checked path, no fast path; frozen hashes asserted on Linux, printed on macOS | NEON kernel pending (see below) |
 
-**To close when aarch64 enters CI (next main line):**
+**Closed when aarch64 entered CI:**
 
-- The rounding environment is reported as unknown on every non-x86_64 target, so batch calls and the stream calls with quality records are refused; aarch64 needs its own read.
-- The unit tests and `simd_parity` do not compile on aarch64 (they name items that exist only on x86_64), and `clippy -D warnings` reports unused items.
-- The stream's denormal guard does nothing on non-x86_64; aarch64 needs its own.
-- The frozen values of `hash_gate` are grouped by operating system, not by architecture; macOS has none.
+- The rounding mode is read from FPCR RMode; outside round-to-nearest, batch calls and the stream calls with quality records return the existing `UnsupportedRounding` / `UnsupportedRoundingMode`, as on x86-64.
+- The stream's denormal guard sets FPCR FZ during `push` and `flush` and restores FPCR and FPSR afterwards.
+- The unit tests, `simd_parity` and `clippy -D warnings` are clean on aarch64; on aarch64 `simd_parity` asserts that the automatic dispatch is the scalar backend.
+- The frozen values of `hash_gate` are grouped by (operating system, architecture): Linux aarch64 asserts the two scalar snapshots; macOS has none and prints.
+
+**Not done yet on aarch64:**
+
+- The fast path: batch and stream run on the checked path throughout.
+- The Python N hashes for Linux aarch64, to be frozen from an actual dump on that runner.
 
 **Apple M series NEON kernel (next main line):**
 
@@ -88,7 +93,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 - Approach: copy the structure of the AVX2 kernel; the `simd_parity` test is reused as is (scalar vs NEON).
 - Note: `simd_parity` skips on machines without AVX2. An all-green `cargo test` on an M-series machine only proves that scalar is correct; it does not prove that SIMD was verified.
 
-**CI suggestion:** besides the existing `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), add Linux aarch64 and macOS (M-series) runners to verify aarch64 scalar/NEON.
+**CI:** besides `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), `ubuntu-24.04-arm` and `macos-15` verify the aarch64 scalar path; NEON will be verified on the same two runners.
 
 ## Suggested execution order
 

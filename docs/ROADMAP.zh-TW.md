@@ -59,7 +59,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 
 ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
 
-**x86-64 的兩個平台在 CI 內。aarch64 目前可以編譯，但還不能用**：2026-11-28 在 Linux aarch64 與 macOS（M1）runner 上試跑，批次的每個計算呼叫與帶品質紀錄的串流呼叫都回傳 `UnsupportedEnvironment`，因為讀不到捨入環境時這些呼叫一律拒絕。一般的串流 `push` 與 `flush` 可以運算，走的是檢查路徑，沒有快路徑。以下是設計上與平台無關的部分：
+**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，走 scalar 的檢查路徑；還沒有快路徑，也沒有 NEON kernel。以下是設計上與平台無關的部分：
 
 - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
 - AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
@@ -72,14 +72,19 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 | 平台 | 編譯/正確性 | SIMD 加速 |
 |---|---|---|
 | Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
-| Linux aarch64、Apple M 系列 | 可編譯；批次與帶品質紀錄的串流呼叫回傳 `UnsupportedEnvironment`；一般的串流呼叫走檢查路徑；CI 尚未涵蓋 | 待補 NEON kernel（見下） |
+| Linux aarch64、Apple M 系列 | ✅（CI），scalar、檢查路徑，沒有快路徑；凍結雜湊在 Linux 斷言、在 macOS 只印出 | 待補 NEON kernel（見下） |
 
-**aarch64 進 CI 時要補的（下一個主線項目）：**
+**aarch64 進 CI 時補上的：**
 
-- 捨入環境在非 x86_64 一律回報為未知，所以批次與帶品質紀錄的串流呼叫被拒絕；要補上 aarch64 的讀取。
-- 單元測試與 `simd_parity` 在 aarch64 上編譯不過（引用了只在 x86_64 存在的項目），`clippy -D warnings` 也有未使用項目的錯誤。
-- 串流的 denormal 防護在非 x86_64 是空的；要補上 aarch64 的做法。
-- `hash_gate` 的凍結值依作業系統分組，沒有分架構；macOS 沒有凍結值。
+- 捨入模式讀 FPCR 的 RMode；不是 round-to-nearest 時，批次與帶品質紀錄的串流呼叫回傳既有的 `UnsupportedRounding`／`UnsupportedRoundingMode`，與 x86-64 相同。
+- 串流的 denormal 防護在 `push` 與 `flush` 期間設 FPCR 的 FZ，結束時還原 FPCR 與 FPSR。
+- 單元測試、`simd_parity` 與 `clippy -D warnings` 在 aarch64 上都乾淨；`simd_parity` 在 aarch64 斷言自動分派就是 scalar。
+- `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。
+
+**aarch64 還沒做的：**
+
+- 快路徑：aarch64 的批次與串流目前全程走檢查路徑。
+- Linux aarch64 的 Python N 雜湊要從那個 runner 的實際 dump 凍結。
 
 **Apple M 系列 NEON kernel（下一個主線項目）：**
 
@@ -88,7 +93,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 - 做法：照抄 AVX2 kernel 的結構；`simd_parity` 測試同樣直接複用（scalar vs NEON）。
 - 注意：`simd_parity` 在無 AVX2 的機器上會 skip——在 M 系列機器上跑 `cargo test` 全綠只代表 scalar 正確，不代表驗過 SIMD。
 
-**CI 建議：** 在現有的 `windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）之外，加上 Linux aarch64 與 macOS（M 系列）runner，驗 aarch64 scalar／NEON。
+**CI：** `windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）之外，`ubuntu-24.04-arm` 與 `macos-15` 驗 aarch64 的 scalar；NEON 完成後同樣在這兩個 runner 上驗。
 
 ## 執行順序建議
 

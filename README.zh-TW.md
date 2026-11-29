@@ -36,7 +36,7 @@
 - main loudness 階段裡與輸入無關的因子，每個 process 只算一次，由第一個在 round-to-nearest 下執行的呼叫算好；在 round-to-nearest 下建立串流也算這樣的呼叫。在其他捨入模式下建立的串流不會先算，之後若改在 round-to-nearest 下使用，而先前沒有任何呼叫算過，就由它的第一次 `push` 來算。那一次 `push` 會比較久。
 - Batch ZWTV 使用 Rayon 增加吞吐量；batch benchmark 不能直接當作 audio callback deadline 證據。
 - 本 repo 尚未提供完成的 VST／DAW plugin 或可觀測面板。
-- 目前只支援 x86-64。在 aarch64（含 Apple Silicon）上可以編譯，但批次函式與帶品質紀錄的串流呼叫都回傳 `UnsupportedEnvironment`。一般的串流 `push` 與 `flush` 可以運算，走的是較慢的檢查路徑；CI 尚未涵蓋 aarch64。也尚無 NEON kernel。
+- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 的檢查路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。aarch64 還沒有快路徑，也沒有 NEON kernel，所以比 x86-64 慢。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
 - 目前僅實作 ISO 532-1 響度；sharpness、roughness、tonality 及其他標準尚未納入。
 
 ## 架構圖

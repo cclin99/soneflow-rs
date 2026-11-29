@@ -1,5 +1,5 @@
 # 行為契約
-> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-26
+> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-29
 
 下表每一列是本函式庫的一項承諾，以及承諾被打破時會失敗的測試。測試寫成 `路徑::名稱`（路徑從 repo 根目錄算起）。`python tools/contract_tests.py` 檢查表上每個測試都存在、中英兩版列的測試相同；CI 會跑這支腳本。
 
@@ -36,14 +36,16 @@
 | 串流中低頻帶超過 120 dB 的位準會被夾住並標旗（`CLAMPED_120DB`），串流繼續。 | `soneflow/tests/stream_contract.rs::over_120db_is_clamped_and_stream_continues` |
 | `reset` 讓串流回到新建時的狀態，flush 過一段部分非有限的輸入後也一樣；`flush` 之後要 `reset` 才能再 `push`。 | `soneflow/tests/stream_contract.rs::reset_matches_a_new_stream`、`soneflow/tests/stream_contract.rs::flush_reset_after_partial_nonfinite_chunk_matches_a_new_stream`、`soneflow-py/tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers` |
 | `push` 和 `flush` 結束時，呼叫端的 MXCSR 維持原樣。 | `soneflow/tests/stream_contract.rs::push_and_flush_restore_mxcsr` |
+| aarch64 上，`push` 和 `flush` 執行期間設定 flush-to-zero（FPCR 的 FZ），結束時呼叫端的 FPCR 與 FPSR 維持原樣；進來時 FZ 與累積例外旗標有沒有設定都一樣。 | `soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr`、`soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr` |
 | `max_frames_for_chunk` 是一次 `push` 最多寫出的幀數。 | `soneflow-py/tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output`、`soneflow-ffi/tests/ffi.rs::stream_max_frames_forwards_rust_contract`、`soneflow-ffi/tests/ffi.rs::stream_rejects_small_output_without_consuming_input` |
 
 ## 4. 數值與後端
 
 | 承諾 | 測試 |
 |---|---|
-| AVX2 和純量核心結果相同；`simd::set_force_scalar` 優先於執行期偵測。 | `soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`、`soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`、`soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
-| 結果逐位元可重現：重複執行一致，參考輸出的凍結雜湊依平台成立。 | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`、`soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`、`soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
+| AVX2 和純量核心結果相同；`simd::set_force_scalar` 優先於執行期偵測；aarch64 上分派到的就是純量後端。 | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend`、`soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`、`soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`、`soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
+| 結果逐位元可重現：重複執行一致，參考輸出的凍結雜湊依平台（作業系統與架構）成立。macOS 沒有凍結值，雜湊檢查在那裡只印出、不斷言；Linux aarch64 的 Python 雜湊也還沒凍結。 | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`、`soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`、`soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
+| 不是 round-to-nearest 時（x86-64 讀 MXCSR，aarch64 讀 FPCR），批次呼叫回傳 reason 為 `UnsupportedRounding` 的 `InternalNumericFault`，帶品質紀錄的串流呼叫回傳 `UnsupportedRoundingMode`，其 `creation` 指出是建立時還是呼叫時的模式不對；一般的 `push` 與 `flush` 照樣運算。main loudness 階段給出呼叫端捨入模式下即時計算的位元。 | `soneflow/tests/fp_environment.rs::batch_calls_reject_every_directed_rounding_mode`、`soneflow/tests/fp_environment.rs::quality_stream_calls_name_the_wrong_environment`、`soneflow/tests/fp_environment.rs::plain_push_and_flush_compute_in_every_rounding_mode`、`soneflow/tests/main_loudness_rounding.rs::toward_zero_first_then_round_to_nearest_match_run_time_values`、`soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only`、`soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64` |
 | 低頻修正在第七個門檻以上用到最後一列，自由場和擴散場都一樣。 | `soneflow/tests/low_freq_correction.rs::core_band0_118_000001_db_reaches_the_last_dll_row`、`soneflow/tests/low_freq_correction.rs::core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it`、`soneflow/tests/low_freq_correction.rs::core_diffuse_field_uses_the_same_row_selection`、`soneflow/tests/low_freq_correction.rs::stream_25hz_119db_sine_matches_batch_and_is_not_clamped` |
 | 核心響度不會是負數，提高一個頻帶不會讓任何核心響度下降；遠低於閾值的位準得到零。 | `soneflow/tests/core_characterization.rs::core_loudness_is_never_negative`、`soneflow/tests/core_characterization.rs::raising_one_band_never_lowers_any_core_loudness`、`soneflow/tests/core_characterization.rs::levels_far_below_threshold_give_zero_core_loudness` |
 | 斜率階段：總響度不會是負數，只算總量與連分布一起算的兩種版本逐位元一致，定義域外的輸入也會正常返回、不 panic。 | `soneflow/tests/core_characterization.rs::total_loudness_is_never_negative`、`soneflow/tests/core_characterization.rs::total_only_and_with_pattern_give_bitwise_equal_totals`、`soneflow/tests/core_characterization.rs::finite_input_beyond_the_bounds_returns_without_panicking`、`soneflow/tests/core_characterization.rs::non_finite_input_returns_without_panicking`、`soneflow/tests/zup_eps.rs::complete_writes_repeatability_and_three_total_apis_remain_bitwise` |

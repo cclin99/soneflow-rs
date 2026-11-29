@@ -36,7 +36,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
 - The main loudness factors that do not depend on the input are computed once per process, by the first call made under round-to-nearest; creating a stream under round-to-nearest is such a call. A stream created under another rounding mode does not compute them, so if it is then used under round-to-nearest and no earlier call has computed them, its first `push` does. That `push` takes longer.
 - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
 - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
-- Only x86-64 is supported today. On aarch64 (Apple Silicon included) the code compiles, but the batch functions and the stream calls with quality records return `UnsupportedEnvironment`. The plain stream `push` and `flush` compute, on the slower checked path; aarch64 is not covered by CI. No NEON kernel is implemented either.
+- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the checked scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). aarch64 has no fast path and no NEON kernel yet, so it is slower than x86-64. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
 - Only ISO 532-1 loudness is implemented. Sharpness, roughness, tonality, and other standards are outside this implementation.
 
 ## Architecture

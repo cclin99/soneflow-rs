@@ -8,7 +8,23 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+### Changed
+
+- aarch64 (Linux, and macOS on Apple Silicon): the batch functions and the
+  stream calls with quality records compute instead of returning
+  `UnsupportedEnvironment`. The rounding mode is read from FPCR; outside
+  round-to-nearest these calls return `UnsupportedRounding` and
+  `UnsupportedRoundingMode`, as on x86-64, and the plain stream calls still
+  compute. During `push` and `flush` the stream sets flush-to-zero (FPCR FZ)
+  and leaves the caller's FPCR and FPSR as it found them. aarch64 runs on
+  the checked scalar path: no fast path, no NEON kernel. Behaviour and
+  output on x86-64 are unchanged.
+
 ### Documentation
+
+- The README, roadmap, behaviour contracts and release checklist describe
+  aarch64 as computing and covered by CI, and say that macOS has no frozen
+  hash values (its hash checks print and assert nothing).
 
 - The README lists, under its current boundaries, when a stream computes the
   cached main loudness factors in its first `push` instead of at creation.
