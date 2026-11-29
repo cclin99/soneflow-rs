@@ -80,11 +80,11 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 - The stream's denormal guard sets FPCR FZ during `push` and `flush` and restores FPCR and FPSR afterwards.
 - The unit tests, `simd_parity` and `clippy -D warnings` are clean on aarch64; on aarch64 `simd_parity` asserts that the automatic dispatch is the scalar backend.
 - The frozen values of `hash_gate` are grouped by (operating system, architecture): Linux aarch64 asserts the two scalar snapshots; macOS has none and prints.
+- The Python N hashes for Linux aarch64 are frozen from the dump on that runner and asserted; macOS has none and prints.
 
 **Not done yet on aarch64:**
 
 - The fast path: batch and stream run on the checked path throughout.
-- The Python N hashes for Linux aarch64, to be frozen from an actual dump on that runner.
 
 **Apple M series NEON kernel (next main line):**
 

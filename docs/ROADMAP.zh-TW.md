@@ -80,11 +80,11 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 - 串流的 denormal 防護在 `push` 與 `flush` 期間設 FPCR 的 FZ，結束時還原 FPCR 與 FPSR。
 - 單元測試、`simd_parity` 與 `clippy -D warnings` 在 aarch64 上都乾淨；`simd_parity` 在 aarch64 斷言自動分派就是 scalar。
 - `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。
+- Linux aarch64 的 Python N 雜湊已從那個 runner 的 dump 凍結並斷言；macOS 沒有凍結值、只印出。
 
 **aarch64 還沒做的：**
 
 - 快路徑：aarch64 的批次與串流目前全程走檢查路徑。
-- Linux aarch64 的 Python N 雜湊要從那個 runner 的實際 dump 凍結。
 
 **Apple M 系列 NEON kernel（下一個主線項目）：**
 

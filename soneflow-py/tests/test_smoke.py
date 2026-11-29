@@ -27,12 +27,16 @@ FS = 48000.0
 # bitwise-stable everywhere.
 # Keyed by (sys.platform, architecture): x86_64 dispatches to AVX2, aarch64
 # has the scalar backend only, so the two architectures differ on one OS.
-# linux/aarch64 has no entry yet: it dumps until its values are frozen from a
-# dump on that runner; darwin/aarch64 (macOS libm) stays dump-only.
+# linux/aarch64 is frozen from the dump step of the ubuntu-24.04-arm CI job
+# (runs 46241729291 and 46242754769 printed the same values); darwin/aarch64
+# (macOS libm) has no entry and stays dump-only.
 N_HASHES = {
-    # (platform, arch): (N_HASH, N_HASH_MOSQITO_TAIL), AVX2 runtime dispatch
+    # (platform, arch): (N_HASH, N_HASH_MOSQITO_TAIL)
+    # x86_64: AVX2 runtime dispatch
     ("linux", "x86_64"): (0x0903A8CD5D00E13D, 0xD6208C5D3656EECB),
     ("win32", "x86_64"): (0x14EA93CD3DB8EE1E, 0x6B9DFE6CB1B8DC0A),
+    # aarch64: scalar backend
+    ("linux", "aarch64"): (0xE620694F2130D45B, 0xE234C0D052D7E3BD),
 }
 TIME_HASH = 0xF076BCB342595537
 

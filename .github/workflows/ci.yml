@@ -90,8 +90,9 @@ jobs:
       - run: cargo test --test annexb_validator -- --skip csv_
       # Unit tests inside examples/cli.rs (argument parsing).
       - run: cargo test --example cli
-      # The Python N hashes for linux/aarch64 are not frozen yet: print them
-      # here, from the Rust side, so they can be frozen from an actual dump.
+      # The Python N hashes for linux/aarch64 (soneflow-py/tests/test_smoke.py)
+      # can only be frozen from a dump on this runner: print them here, from
+      # the Rust side, so a refreeze starts from an actual dump.
       - name: print the Python contract hashes (linux aarch64)
         if: matrix.os == 'ubuntu-24.04-arm'
         run: cargo test --test py_contract_dump -- --ignored --nocapture
