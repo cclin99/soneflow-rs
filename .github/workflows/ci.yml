@@ -62,12 +62,14 @@ jobs:
       # without the file they would pass for the wrong reason.
       # Listed one by one: a bare `cargo test` silently skips a test whose
       # required-features are off, and naming it without them is an error.
-      # Product build (hash_gate runs on the default features):
+      # Product build (hash_gate runs on the default features). hash_gate runs
+      # on its own with --nocapture: the log then says which snapshots were
+      # asserted, or that the platform only dumps (a green job is not a gate).
+      - run: cargo test --test hash_gate -- --nocapture
       - run: >
           cargo test
           --test api_errors
           --test fp_environment
-          --test hash_gate
           --test l4_batch_fault
           --test nl_zero_init
           --test output_grid
