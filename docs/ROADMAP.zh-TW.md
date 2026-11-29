@@ -1,5 +1,5 @@
 # soneflow 專案 Roadmap
-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-11-28
+> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-11-29
 
 目前狀態（0.2.1）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。
 
@@ -59,7 +59,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 
 ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
 
-**x86-64 的兩個平台在 CI 內。aarch64 目前可以編譯，但不能運算**：2026-11-28 在 Linux aarch64 與 macOS（M1）runner 上試跑，批次與串流的每個計算呼叫都回傳 `UnsupportedEnvironment`，因為讀不到捨入環境時一律拒絕執行。以下是設計上與平台無關的部分：
+**x86-64 的兩個平台在 CI 內。aarch64 目前可以編譯，但還不能用**：2026-11-28 在 Linux aarch64 與 macOS（M1）runner 上試跑，批次的每個計算呼叫與帶品質紀錄的串流呼叫都回傳 `UnsupportedEnvironment`，因為讀不到捨入環境時這些呼叫一律拒絕。一般的串流 `push` 與 `flush` 可以運算，走的是檢查路徑，沒有快路徑。以下是設計上與平台無關的部分：
 
 - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
 - AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
@@ -72,11 +72,11 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 | 平台 | 編譯/正確性 | SIMD 加速 |
 |---|---|---|
 | Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
-| Linux aarch64、Apple M 系列 | 可編譯；計算呼叫回傳 `UnsupportedEnvironment`；CI 尚未涵蓋 | 待補 NEON kernel（見下） |
+| Linux aarch64、Apple M 系列 | 可編譯；批次與帶品質紀錄的串流呼叫回傳 `UnsupportedEnvironment`；一般的串流呼叫走檢查路徑；CI 尚未涵蓋 | 待補 NEON kernel（見下） |
 
 **aarch64 進 CI 時要補的（下一個主線項目）：**
 
-- 捨入環境在非 x86_64 一律回報為未知，所以計算呼叫被拒絕；要補上 aarch64 的讀取。
+- 捨入環境在非 x86_64 一律回報為未知，所以批次與帶品質紀錄的串流呼叫被拒絕；要補上 aarch64 的讀取。
 - 單元測試與 `simd_parity` 在 aarch64 上編譯不過（引用了只在 x86_64 存在的項目），`clippy -D warnings` 也有未使用項目的錯誤。
 - 串流的 denormal 防護在非 x86_64 是空的；要補上 aarch64 的做法。
 - `hash_gate` 的凍結值依作業系統分組，沒有分架構；macOS 沒有凍結值。

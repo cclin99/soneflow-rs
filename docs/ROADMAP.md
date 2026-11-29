@@ -1,5 +1,5 @@
 # soneflow project roadmap
-> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-11-28
+> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-11-29
 
 Current state (0.2.1): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change.
 
@@ -59,7 +59,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 ## 5. Cross-platform: Linux (Ubuntu) and Apple M series
 
-**The two x86-64 platforms are in CI. On aarch64 the code compiles today but does not compute**: in a trial run on Linux aarch64 and macOS (M1) runners on 2026-11-28, every batch and streaming computation returned `UnsupportedEnvironment`, because the library refuses to run when it cannot read the rounding environment. The points below are the parts that do not depend on the platform by design:
+**The two x86-64 platforms are in CI. On aarch64 the code compiles today but is not usable yet**: in a trial run on Linux aarch64 and macOS (M1) runners on 2026-11-28, every batch computation and every stream call with quality records returned `UnsupportedEnvironment`, because the library refuses those calls when it cannot read the rounding environment. The plain stream `push` and `flush` did compute, on the checked path, without the fast path. The points below are the parts that do not depend on the platform by design:
 
 - Pure Rust with pure Rust dependencies (thiserror, hound, criterion); no platform-specific system calls.
 - The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation and the scalar path is taken automatically.
@@ -72,11 +72,11 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 | Platform | Build / correctness | SIMD acceleration |
 |---|---|---|
 | Windows / Linux x86-64 | ✅ (CI) | AVX2+FMA (runtime detection) |
-| Linux aarch64, Apple M series | compiles; computations return `UnsupportedEnvironment`; not covered by CI yet | NEON kernel pending (see below) |
+| Linux aarch64, Apple M series | compiles; batch calls and stream calls with quality records return `UnsupportedEnvironment`; plain stream calls run on the checked path; not covered by CI yet | NEON kernel pending (see below) |
 
 **To close when aarch64 enters CI (next main line):**
 
-- The rounding environment is reported as unknown on every non-x86_64 target, so computations are refused; aarch64 needs its own read.
+- The rounding environment is reported as unknown on every non-x86_64 target, so batch calls and the stream calls with quality records are refused; aarch64 needs its own read.
 - The unit tests and `simd_parity` do not compile on aarch64 (they name items that exist only on x86_64), and `clippy -D warnings` reports unused items.
 - The stream's denormal guard does nothing on non-x86_64; aarch64 needs its own.
 - The frozen values of `hash_gate` are grouped by operating system, not by architecture; macOS has none.

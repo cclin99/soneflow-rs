@@ -23,9 +23,11 @@ happened in a private repository and is not published.
   and fluctuation strength), the plug-in and the panel as separate projects.
   It also says that aarch64 is not covered by CI yet and what has to be
   closed when it is.
-- The README and the roadmap said that ARM uses the scalar path. It does
-  not work yet: on aarch64 every computation returns `UnsupportedEnvironment`
-  (seen on Linux aarch64 and macOS M1 runners on 2026-11-28). Both now say so.
+- The README and the roadmap said that ARM uses the scalar path. It is not
+  usable yet: on aarch64 the batch functions and the stream calls with
+  quality records return `UnsupportedEnvironment`, and the plain stream
+  calls run on the slower checked path (seen on Linux aarch64 and macOS M1
+  runners on 2026-11-28). Both now say so.
 
 ### Tools
 
