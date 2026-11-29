@@ -342,7 +342,49 @@ mod tests {
         assert_eq!(read_mxcsr(), saved);
     }
 
-    #[cfg(not(target_arch = "x86_64"))]
+    /// FPCR RMode (bits 22-23) is read, never written: 0 is round-to-nearest.
+    #[cfg(target_arch = "aarch64")]
+    #[test]
+    fn fpcr_rounding_modes_are_read_only() {
+        fn fpcr() -> u64 {
+            let value: u64;
+            // SAFETY: reading FPCR is allowed at EL0 and has no side effects.
+            unsafe {
+                std::arch::asm!("mrs {v}, fpcr", v = out(reg) value,
+                    options(nomem, nostack, preserves_flags));
+            }
+            value
+        }
+        fn set_fpcr(value: u64) {
+            // SAFETY: a captured value, or that value with only RMode changed.
+            unsafe {
+                std::arch::asm!("msr fpcr, {v}", v = in(reg) value, options(nostack));
+            }
+        }
+        let saved = fpcr();
+        let mut seen = Vec::new();
+        for mode in [0u64, 1, 2, 3] {
+            let control = (saved & !(3 << 22)) | (mode << 22);
+            set_fpcr(control);
+            seen.push((mode, read_rounding_environment(), fpcr() == control));
+        }
+        set_fpcr(saved);
+        for (mode, environment, unchanged) in seen {
+            let expected = if mode == 0 {
+                RoundingEnvironment::KnownRn
+            } else {
+                RoundingEnvironment::NonRn
+            };
+            assert_eq!(environment, expected, "RMode {mode}");
+            assert!(
+                unchanged,
+                "reading the rounding mode must not change FPCR (RMode {mode})"
+            );
+        }
+        assert_eq!(fpcr(), saved);
+    }
+
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     #[test]
     fn unsupported_target_is_unknown() {
         assert_eq!(read_rounding_environment(), RoundingEnvironment::Unknown);

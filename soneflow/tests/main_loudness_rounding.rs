@@ -14,8 +14,11 @@
 //! compiler cannot fold them in round-to-nearest at build time; the
 //! single-precision constants are converted in `const` items, at build time,
 //! as the crate does.
+//!
+//! The rounding mode is set in MXCSR on x86_64 and in FPCR on aarch64, in this
+//! test's own thread.
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 mod reference {
     use soneflow::internals::tables::{A0, DCB, DLL, LTQ, RAP};
     use std::hint::black_box;
@@ -90,7 +93,7 @@ mod reference {
 }
 
 #[cfg(target_arch = "x86_64")]
-mod mxcsr {
+mod control {
     pub const ROUNDING_BITS: u32 = 0x6000;
     pub const TOWARD_ZERO: u32 = 0x6000;
 
@@ -122,7 +125,41 @@ mod mxcsr {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
+/// The same interface over FPCR: RMode is bits 22-23, toward zero is 3.
+#[cfg(target_arch = "aarch64")]
+mod control {
+    pub const ROUNDING_BITS: u64 = 3 << 22;
+    pub const TOWARD_ZERO: u64 = 3 << 22;
+
+    pub fn read() -> u64 {
+        let control: u64;
+        // SAFETY: reading FPCR is allowed at EL0 and has no side effects.
+        unsafe {
+            std::arch::asm!("mrs {v}, fpcr", v = out(reg) control,
+                options(nomem, nostack, preserves_flags));
+        }
+        control
+    }
+
+    pub fn write(control: u64) {
+        // SAFETY: the test only writes back a captured value or that value
+        // with its RMode bits changed.
+        unsafe {
+            std::arch::asm!("msr fpcr, {v}", v = in(reg) control, options(nostack));
+        }
+    }
+
+    /// Restores the captured value when dropped, also while unwinding.
+    pub struct Restore(pub u64);
+
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            write(self.0);
+        }
+    }
+}
+
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[test]
 fn toward_zero_first_then_round_to_nearest_match_run_time_values() {
     use soneflow::internals::core::main_loudness::main_loudness;
@@ -143,16 +180,20 @@ fn toward_zero_first_then_round_to_nearest_match_run_time_values() {
         }
     };
 
-    let entry = mxcsr::read();
-    assert_eq!(entry & mxcsr::ROUNDING_BITS, 0, "test thread starts in RN");
-    let _restore = mxcsr::Restore(entry);
+    let entry = control::read();
+    assert_eq!(
+        entry & control::ROUNDING_BITS,
+        0,
+        "test thread starts in RN"
+    );
+    let _restore = control::Restore(entry);
 
-    mxcsr::write((entry & !mxcsr::ROUNDING_BITS) | mxcsr::TOWARD_ZERO);
+    control::write((entry & !control::ROUNDING_BITS) | control::TOWARD_ZERO);
     let got_rz = main_loudness(&spec, FieldType::Free).unwrap();
     let want_rz = reference::main_loudness_free(&spec);
     assert_bitwise(&got_rz, &want_rz, "toward zero");
 
-    mxcsr::write(entry);
+    control::write(entry);
     let got_rn = main_loudness(&spec, FieldType::Free).unwrap();
     let want_rn = reference::main_loudness_free(&spec);
     assert_bitwise(&got_rn, &want_rn, "round to nearest");
@@ -167,8 +208,9 @@ fn toward_zero_first_then_round_to_nearest_match_run_time_values() {
     );
 }
 
-#[cfg(not(target_arch = "x86_64"))]
+#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
 #[test]
 fn toward_zero_first_then_round_to_nearest_match_run_time_values() {
-    // The rounding mode is read from MXCSR, which exists only on x86_64.
+    // The rounding mode is read from MXCSR or FPCR, which exist only on
+    // x86_64 and aarch64.
 }

@@ -51,3 +51,74 @@ impl DenormalGuard {
         Self
     }
 }
+
+#[cfg(all(test, target_arch = "aarch64"))]
+mod tests {
+    use super::DenormalGuard;
+    use std::hint::black_box;
+
+    const FZ: u64 = 1 << 24;
+
+    fn fpcr() -> u64 {
+        let value: u64;
+        // SAFETY: reading FPCR is allowed at EL0 and has no side effects.
+        unsafe {
+            std::arch::asm!("mrs {v}, fpcr", v = out(reg) value,
+                options(nomem, nostack, preserves_flags));
+        }
+        value
+    }
+    fn set_fpcr(value: u64) {
+        // SAFETY: a captured value, or that value with only FZ changed.
+        unsafe { std::arch::asm!("msr fpcr, {v}", v = in(reg) value, options(nostack)) };
+    }
+    fn fpsr() -> u64 {
+        let value: u64;
+        // SAFETY: reading FPSR is allowed at EL0 and has no side effects.
+        unsafe {
+            std::arch::asm!("mrs {v}, fpsr", v = out(reg) value,
+                options(nomem, nostack, preserves_flags));
+        }
+        value
+    }
+    fn set_fpsr(value: u64) {
+        // SAFETY: a captured value or cumulative flag bits; no control state.
+        unsafe { std::arch::asm!("msr fpsr, {v}", v = in(reg) value, options(nostack)) };
+    }
+
+    /// While the guard lives FZ is 1, so a subnormal result is flushed to zero;
+    /// on drop FPCR and FPSR are the values from before the guard, with FZ off
+    /// or on at entry and the flags the guarded work raised cleared again.
+    #[test]
+    fn guard_sets_fz_and_restores_fpcr_and_fpsr() {
+        let (saved_control, saved_status) = (fpcr(), fpsr());
+        let mut seen = Vec::new();
+        for entry_fz in [0, FZ] {
+            let control = (saved_control & !FZ) | entry_fz;
+            set_fpcr(control);
+            set_fpsr(0);
+            let inside = {
+                let _guard = DenormalGuard::new();
+                let fz = fpcr() & FZ;
+                // 2^-1022 / 2^20 is subnormal: zero under FZ.
+                let tiny = black_box(f64::MIN_POSITIVE) / black_box(1048576.0);
+                (fz, tiny.to_bits())
+            };
+            seen.push((entry_fz, control, inside, fpcr(), fpsr()));
+        }
+        set_fpcr(saved_control);
+        set_fpsr(saved_status);
+        for (entry_fz, control, (fz, tiny), after_control, after_status) in seen {
+            assert_eq!(
+                fz, FZ,
+                "FZ is set inside the guard (entry FZ {entry_fz:#x})"
+            );
+            assert_eq!(tiny, 0, "a subnormal result is flushed inside the guard");
+            assert_eq!(
+                after_control, control,
+                "FPCR is restored (entry FZ {entry_fz:#x})"
+            );
+            assert_eq!(after_status, 0, "FPSR is restored (entry FZ {entry_fz:#x})");
+        }
+    }
+}

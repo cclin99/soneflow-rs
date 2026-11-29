@@ -1,5 +1,6 @@
 """Smoke + cross-language bitwise contract tests (no mosqito; runs in CI)."""
 import os
+import platform
 import sys
 
 import numpy as np
@@ -24,22 +25,34 @@ FS = 48000.0
 # them (UCRT varies by CPU/OS build; HASH_GATE_DUMP_ONLY=1 turns the N-hash
 # comparison into a dump, as for the Rust hash gate). time_axis is
 # bitwise-stable everywhere.
+# Keyed by (sys.platform, architecture): x86_64 dispatches to AVX2, aarch64
+# has the scalar backend only, so the two architectures differ on one OS.
+# linux/aarch64 has no entry yet: it dumps until its values are frozen from a
+# dump on that runner; darwin/aarch64 (macOS libm) stays dump-only.
 N_HASHES = {
-    # platform: (N_HASH, N_HASH_MOSQITO_TAIL), AVX2 runtime dispatch
-    "linux": (0x0903A8CD5D00E13D, 0xD6208C5D3656EECB),
-    "win32": (0x14EA93CD3DB8EE1E, 0x6B9DFE6CB1B8DC0A),
+    # (platform, arch): (N_HASH, N_HASH_MOSQITO_TAIL), AVX2 runtime dispatch
+    ("linux", "x86_64"): (0x0903A8CD5D00E13D, 0xD6208C5D3656EECB),
+    ("win32", "x86_64"): (0x14EA93CD3DB8EE1E, 0x6B9DFE6CB1B8DC0A),
 }
 TIME_HASH = 0xF076BCB342595537
 
 
+def machine_arch():
+    """The architecture under one name per CPU family (AMD64 on Windows,
+    arm64 on macOS)."""
+    machine = platform.machine().lower()
+    return {"amd64": "x86_64", "x64": "x86_64", "arm64": "aarch64"}.get(machine, machine)
+
+
 def check_n_hash(n, which):
     got = fnv1a_f64(n)
-    frozen = N_HASHES.get(sys.platform)
+    key = (sys.platform, machine_arch())
+    frozen = N_HASHES.get(key)
     if frozen is None or os.environ.get("HASH_GATE_DUMP_ONLY") == "1":
-        print(f"py-contract {which}: n={got:#018x} (dump-only on {sys.platform})")
+        print(f"py-contract {which}: n={got:#018x} (dump only, not asserted, on {key})")
         return
     want = frozen[0 if which == "zero" else 1]
-    assert hex(got) == hex(want), f"{which} N hash drifted on {sys.platform}"
+    assert hex(got) == hex(want), f"{which} N hash drifted on {key}"
 
 
 def test_zwtv_shapes_and_axes():

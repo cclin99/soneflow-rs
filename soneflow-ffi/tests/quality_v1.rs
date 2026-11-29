@@ -364,3 +364,124 @@ mod environment {
         }
     }
 }
+
+/// aarch64 twin of the module above: the rounding mode is FPCR RMode
+/// (bits 22-23); 2 rounds toward minus infinity, as 0x2000 does in MXCSR.
+#[cfg(target_arch = "aarch64")]
+mod environment_aarch64 {
+    use super::*;
+
+    const RMODE: u64 = 3 << 22;
+    const DOWNWARD: u64 = 2 << 22;
+
+    fn control() -> u64 {
+        let value: u64;
+        // SAFETY: reading FPCR is allowed at EL0 and has no side effects.
+        unsafe {
+            std::arch::asm!("mrs {v}, fpcr", v = out(reg) value, options(nomem, nostack, preserves_flags));
+        }
+        value
+    }
+    fn set_control(value: u64) {
+        // SAFETY: a captured value, or that value with only RMode changed.
+        unsafe {
+            std::arch::asm!("msr fpcr, {v}", v = in(reg) value, options(nostack));
+        }
+    }
+    struct Restore(u64);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            set_control(self.0);
+        }
+    }
+
+    #[test]
+    fn environment_errors_preserve_payloads_and_creation_is_sticky() {
+        unsafe {
+            let restore = Restore(control());
+            set_control(restore.0 & !RMODE);
+            let handle = snf_stream_new(SNF_FIELD_FREE);
+            let mut frame = SnfStreamFrame {
+                n: -7.0,
+                ..Default::default()
+            };
+            let mut quality = SnfFrameQualityV1 {
+                version: 777,
+                ..Default::default()
+            };
+            let mut written = 17;
+            set_control((restore.0 & !RMODE) | DOWNWARD);
+            assert_eq!(
+                snf_stream_flush_with_quality_v1(
+                    handle,
+                    &mut frame,
+                    0,
+                    &mut quality,
+                    0,
+                    1,
+                    56,
+                    &mut written
+                ),
+                -4
+            );
+            assert_eq!(
+                snf_stream_flush_with_quality_v1(
+                    handle,
+                    &mut frame,
+                    1,
+                    &mut quality,
+                    1,
+                    1,
+                    56,
+                    &mut written
+                ),
+                -11
+            );
+            assert_eq!(written, 0);
+            assert_eq!(frame.n.to_bits(), (-7.0f64).to_bits());
+            assert_eq!(quality.version, 777);
+            let mut snapshot = SnfDiagnosticSnapshotV1::default();
+            assert_eq!(snf_stream_diagnostics_v1(handle, &mut snapshot, 1, 104), 0);
+            assert_eq!(snapshot.incident_count, 0);
+            snf_stream_free(handle);
+            let created_non_rn = snf_stream_new(SNF_FIELD_FREE);
+            set_control(restore.0 & !RMODE);
+            assert_eq!(
+                snf_stream_flush_with_quality_v1(
+                    created_non_rn,
+                    &mut frame,
+                    1,
+                    &mut quality,
+                    1,
+                    1,
+                    56,
+                    &mut written
+                ),
+                -11
+            );
+            assert_eq!(
+                snf_stream_diagnostics_v1(created_non_rn, &mut snapshot, 1, 104),
+                0
+            );
+            assert_ne!(snapshot.status_bits & 32, 0);
+            assert_eq!(
+                snf_stream_reset_with_diagnostics_v1(created_non_rn, &mut snapshot, 1, 104),
+                0
+            );
+            assert_eq!(
+                snf_stream_flush_with_quality_v1(
+                    created_non_rn,
+                    &mut frame,
+                    1,
+                    &mut quality,
+                    1,
+                    1,
+                    56,
+                    &mut written
+                ),
+                -11
+            );
+            snf_stream_free(created_non_rn);
+        }
+    }
+}

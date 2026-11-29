@@ -146,3 +146,48 @@ fn rounding_rejection_is_atomic_and_follows_domain_checks() {
         assert_eq!(observed, changed);
     }
 }
+
+/// aarch64 twin of the test above: the rounding mode is FPCR RMode (bits 22-23).
+#[cfg(target_arch = "aarch64")]
+#[test]
+fn rounding_rejection_is_atomic_and_follows_domain_checks_aarch64() {
+    fn fpcr() -> u64 {
+        let value: u64;
+        // SAFETY: reading FPCR is allowed at EL0 and has no side effects.
+        unsafe {
+            std::arch::asm!("mrs {v}, fpcr", v = out(reg) value, options(nomem, nostack, preserves_flags));
+        }
+        value
+    }
+    fn set_fpcr(value: u64) {
+        // SAFETY: a captured value, or that value with only RMode changed.
+        unsafe {
+            std::arch::asm!("msr fpcr, {v}", v = in(reg) value, options(nostack));
+        }
+    }
+    struct Restore(u64);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            set_fpcr(self.0);
+        }
+    }
+    let original = fpcr();
+    let _restore = Restore(original);
+    for mode in [1u64, 2, 3] {
+        let changed = (original & !(3 << 22)) | (mode << 22);
+        set_fpcr(changed);
+        let mut output = [42.0; 240];
+        let into = try_calc_slopes_into(&[1.0; 21], &mut output);
+        let pattern = try_calc_slopes(&[1.0; 21]);
+        let total = try_calc_slopes_n_only(&[1.0; 21]);
+        let domain_first = try_calc_slopes_n_only(&[f64::NAN; 21]);
+        let observed = fpcr();
+        set_fpcr(original);
+        assert_eq!(into, Err(SlopeInputError::UnsupportedRoundingMode));
+        assert_eq!(pattern, Err(SlopeInputError::UnsupportedRoundingMode));
+        assert_eq!(total, Err(SlopeInputError::UnsupportedRoundingMode));
+        assert_eq!(output, [42.0; 240]);
+        assert_eq!(domain_first, Err(SlopeInputError::NonFinite { band: 0 }));
+        assert_eq!(observed, changed);
+    }
+}

@@ -66,6 +66,7 @@ jobs:
       - run: >
           cargo test
           --test api_errors
+          --test fp_environment
           --test hash_gate
           --test l4_batch_fault
           --test nl_zero_init
@@ -89,6 +90,11 @@ jobs:
       - run: cargo test --test annexb_validator -- --skip csv_
       # Unit tests inside examples/cli.rs (argument parsing).
       - run: cargo test --example cli
+      # The Python N hashes for linux/aarch64 are not frozen yet: print them
+      # here, from the Rust side, so they can be frozen from an actual dump.
+      - name: print the Python contract hashes (linux aarch64)
+        if: matrix.os == 'ubuntu-24.04-arm'
+        run: cargo test --test py_contract_dump -- --ignored --nocapture
 
   # Architecture gate (layers, cycles, CRAP, file size, forbidden patterns),
   # as in the R7 / R7a / R7b acceptance. Coverage comes from the data-free
@@ -122,7 +128,7 @@ jobs:
           cargo llvm-cov clean --workspace
           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
             --test api_errors --test core_characterization --test determinism \
-            --test hash_gate --test l4_batch_fault --test low_freq_correction \
+            --test fp_environment --test hash_gate --test l4_batch_fault --test low_freq_correction \
             --test main_loudness_rounding --test nl_zero_init --test output_grid \
             --test py_contract_dump --test simd_dispatch --test simd_parity \
             --test stream_alloc --test stream_contract --test stream_fault_rt \
