@@ -74,11 +74,13 @@ mod test_stream_hooks {
         }) };
     }
 
+    #[cfg(target_arch = "x86_64")]
     pub(super) fn reset() {
         COUNTS.with(|c| *c.borrow_mut() = StreamTolCounts::default());
         D0_COUNTS.with(|c| *c.borrow_mut() = StreamD0Counts::default());
     }
 
+    #[cfg(target_arch = "x86_64")]
     pub(super) fn snapshot() -> StreamTolCounts {
         COUNTS.with(|c| *c.borrow())
     }
@@ -175,6 +177,7 @@ pub mod stream_hooks {
         pub raw_u64: u64,
     }
 
+    #[cfg(target_arch = "x86_64")]
     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
     pub struct DueSnapshot {
         pub tol: bool,
@@ -188,6 +191,7 @@ pub mod stream_hooks {
         next_call_id: u64,
         active_call_id: u64,
         executed_writes: usize,
+        #[cfg(target_arch = "x86_64")]
         due_log: Option<Vec<(u64, usize, DueSnapshot)>>,
     }
 
@@ -198,6 +202,7 @@ pub mod stream_hooks {
                 next_call_id: 0,
                 active_call_id: 0,
                 executed_writes: 0,
+                #[cfg(target_arch = "x86_64")]
                 due_log: None,
             }
         }
@@ -209,6 +214,7 @@ pub mod stream_hooks {
 
     /// Install a schedule of `(public_call_id, s, stage, band, field, raw_u64)` writes.
     /// Stable sort preserves exact schedule order for multiple writes at the same `(call_id, s)`.
+    #[cfg(target_arch = "x86_64")]
     pub fn install_schedule(mut events: Vec<StreamHookEvent>) {
         events.sort_by_key(|e| (e.public_call_id, e.sample));
         SCHED.with(|s| {
@@ -220,6 +226,7 @@ pub mod stream_hooks {
         });
     }
 
+    #[cfg(target_arch = "x86_64")]
     pub fn clear_schedule() {
         SCHED.with(|s| {
             let mut st = s.borrow_mut();
@@ -231,18 +238,22 @@ pub mod stream_hooks {
         });
     }
 
+    #[cfg(target_arch = "x86_64")]
     pub fn executed_writes() -> usize {
         SCHED.with(|s| s.borrow().executed_writes)
     }
 
+    #[cfg(target_arch = "x86_64")]
     pub fn begin_due_log() {
         SCHED.with(|s| s.borrow_mut().due_log = Some(Vec::new()));
     }
 
+    #[cfg(target_arch = "x86_64")]
     pub fn take_due_log() -> Vec<(u64, usize, DueSnapshot)> {
         SCHED.with(|s| s.borrow_mut().due_log.take().unwrap_or_default())
     }
 
+    #[cfg(target_arch = "x86_64")]
     pub(super) fn record_due(call_id: u64, sample: usize, due: DueSnapshot) {
         SCHED.with(|s| {
             if let Some(log) = s.borrow_mut().due_log.as_mut() {
@@ -337,6 +348,70 @@ pub mod stream_hooks {
         #[inline]
         pub(super) fn is_exhausted(&self) -> bool {
             self.idx == self.events.len()
+        }
+    }
+
+    impl super::PushHooks for HookCursor {
+        fn next_sample(&self) -> Option<usize> {
+            self.peek_sample()
+        }
+        fn apply_at(
+            &mut self,
+            pos: usize,
+            kernel: &mut super::TolKernel,
+            sample_phase: usize,
+            emitter: &mut super::FrameEmitter,
+            consumed_samples: u64,
+            due: super::DueSlot<'_>,
+        ) {
+            super::apply_stream_hooks_at_boundary(
+                self,
+                pos,
+                kernel,
+                sample_phase,
+                emitter,
+                consumed_samples,
+                due,
+            );
+        }
+        #[cfg(target_arch = "x86_64")]
+        fn check_none_inside(&self, pos: usize, end: usize, what: &str) {
+            assert!(
+                self.peek_sample().is_none_or(|s| s >= end),
+                "STOP CONDITION: hook at {:?} fell inside {what} interval [{}..{})",
+                self.peek_sample(),
+                pos,
+                end
+            );
+        }
+        fn on_env_fallback(&self) {
+            super::test_stream_hooks::record_env_fallback();
+        }
+        #[cfg(target_arch = "x86_64")]
+        fn on_entry_due_replay(&self) {
+            super::test_stream_hooks::record_entry_due_replay();
+        }
+        #[cfg(target_arch = "x86_64")]
+        fn on_entry_due_passed(&self) {
+            super::test_stream_hooks::record_entry_due_passed();
+        }
+        #[cfg(target_arch = "x86_64")]
+        fn on_spec_block(&self) {
+            super::test_stream_hooks::record_spec_block();
+        }
+        #[cfg(target_arch = "x86_64")]
+        fn on_swap(&self) {
+            super::test_stream_hooks::record_swap();
+        }
+        #[cfg(target_arch = "x86_64")]
+        fn on_downstream_restart(&self) {
+            super::test_stream_hooks::record_downstream_restart();
+        }
+        fn finish(&self) {
+            debug_assert!(
+                self.is_exhausted(),
+                "unconsumed stream hooks remained after push"
+            );
         }
     }
 }
@@ -1144,12 +1219,18 @@ trait PushHooks {
         due: DueSlot<'_>,
     );
     /// A replay over `[pos..end)` must not straddle a scheduled hook.
+    #[cfg(target_arch = "x86_64")]
     fn check_none_inside(&self, pos: usize, end: usize, what: &str);
     fn on_env_fallback(&self);
+    #[cfg(target_arch = "x86_64")]
     fn on_entry_due_replay(&self);
+    #[cfg(target_arch = "x86_64")]
     fn on_entry_due_passed(&self);
+    #[cfg(target_arch = "x86_64")]
     fn on_spec_block(&self);
+    #[cfg(target_arch = "x86_64")]
     fn on_swap(&self);
+    #[cfg(target_arch = "x86_64")]
     fn on_downstream_restart(&self);
     /// End of the call: every scheduled hook was applied.
     fn finish(&self);
@@ -1175,81 +1256,28 @@ impl PushHooks for NoPushHooks {
         _: DueSlot<'_>,
     ) {
     }
+    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn check_none_inside(&self, _: usize, _: usize, _: &str) {}
     #[inline(always)]
     fn on_env_fallback(&self) {}
+    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_entry_due_replay(&self) {}
+    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_entry_due_passed(&self) {}
+    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_spec_block(&self) {}
+    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_swap(&self) {}
+    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_downstream_restart(&self) {}
     #[inline(always)]
     fn finish(&self) {}
-}
-
-#[cfg(test)]
-impl PushHooks for stream_hooks::HookCursor {
-    fn next_sample(&self) -> Option<usize> {
-        self.peek_sample()
-    }
-    fn apply_at(
-        &mut self,
-        pos: usize,
-        kernel: &mut TolKernel,
-        sample_phase: usize,
-        emitter: &mut FrameEmitter,
-        consumed_samples: u64,
-        due: DueSlot<'_>,
-    ) {
-        apply_stream_hooks_at_boundary(
-            self,
-            pos,
-            kernel,
-            sample_phase,
-            emitter,
-            consumed_samples,
-            due,
-        );
-    }
-    fn check_none_inside(&self, pos: usize, end: usize, what: &str) {
-        assert!(
-            self.peek_sample().is_none_or(|s| s >= end),
-            "STOP CONDITION: hook at {:?} fell inside {what} interval [{}..{})",
-            self.peek_sample(),
-            pos,
-            end
-        );
-    }
-    fn on_env_fallback(&self) {
-        test_stream_hooks::record_env_fallback();
-    }
-    fn on_entry_due_replay(&self) {
-        test_stream_hooks::record_entry_due_replay();
-    }
-    fn on_entry_due_passed(&self) {
-        test_stream_hooks::record_entry_due_passed();
-    }
-    fn on_spec_block(&self) {
-        test_stream_hooks::record_spec_block();
-    }
-    fn on_swap(&self) {
-        test_stream_hooks::record_swap();
-    }
-    fn on_downstream_restart(&self) {
-        test_stream_hooks::record_downstream_restart();
-    }
-    fn finish(&self) {
-        debug_assert!(
-            self.is_exhausted(),
-            "unconsumed stream hooks remained after push"
-        );
-    }
 }
 
 /// Hooks for one public push call: the scheduled cursor in unit tests, none in the product.
@@ -1268,9 +1296,12 @@ fn push_hooks(_chunk_len: usize) -> NoPushHooks {
 mod containment_tests;
 
 #[cfg(test)]
-#[expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+#[cfg_attr(
+    target_arch = "x86_64",
+    expect(
+        clippy::undocumented_unsafe_blocks,
+        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+    )
 )]
 mod tests {
     use super::*;

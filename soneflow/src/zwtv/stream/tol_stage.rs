@@ -5,20 +5,27 @@
 //! with immutable bit-copied creation coefficients, fixed 20-entry emission buffer for
 //! up to 480-sample speculative blocks, and single `target_feature(avx2,fma)` AVX2 block loop.
 
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+#![cfg_attr(
+    target_arch = "x86_64",
+    expect(
+        clippy::undocumented_unsafe_blocks,
+        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+    )
 )]
 
 use crate::numeric_guard::DomainFault;
+#[cfg(target_arch = "x86_64")]
 use crate::zwtv::grid::DEC_FACTOR;
 #[cfg(target_arch = "x86_64")]
 use crate::zwtv::third_octave_levels::TolGroupState;
 use crate::zwtv::third_octave_levels::{intensity_to_db, TolBandState};
 
+#[cfg(target_arch = "x86_64")]
 pub(super) const STREAM_BLOCK_LEN: usize = 480;
+#[cfg(target_arch = "x86_64")]
 pub(super) const STREAM_MAX_EMISSIONS: usize = STREAM_BLOCK_LEN / DEC_FACTOR;
 
+#[cfg(target_arch = "x86_64")]
 #[derive(Clone, Copy)]
 #[repr(C)]
 pub(super) struct SpecEmission {
@@ -27,6 +34,7 @@ pub(super) struct SpecEmission {
     pub(super) nonfinite_since_prev: bool,
 }
 
+#[cfg(target_arch = "x86_64")]
 impl SpecEmission {
     pub(super) const ZERO: Self = Self {
         levels: [0.0; 28],
@@ -307,32 +315,32 @@ impl TolStage {
         self.sample_phase = 0;
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn kernel_ptr_and_align(&self) -> (usize, usize) {
         self.kernel.ptr_and_align()
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn shadow_ptr_and_align(&self) -> (usize, usize) {
         self.shadow.ptr_and_align()
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn kernel_coeff_bits(&self) -> Vec<u64> {
         self.kernel.coeff_bits()
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn shadow_coeff_bits(&self) -> Vec<u64> {
         self.shadow.coeff_bits()
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn kernel_numeric_bits(&self) -> [u64; 252] {
         self.kernel.numeric_bits()
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn shadow_numeric_bits(&self) -> [u64; 252] {
         self.shadow.numeric_bits()
     }
@@ -435,7 +443,7 @@ impl TolKernel {
         }
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn ptr_and_align(&self) -> (usize, usize) {
         match self {
             Self::Scalar(states) => (
@@ -450,7 +458,7 @@ impl TolKernel {
         }
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn coeff_bits(&self) -> Vec<u64> {
         match self {
             Self::Scalar(states) => states.iter().flat_map(|s| s.coeff_bits()).collect(),
@@ -459,7 +467,7 @@ impl TolKernel {
         }
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(super) fn numeric_bits(&self) -> [u64; 252] {
         let mut out = [0u64; 252];
         match self {

@@ -1,14 +1,55 @@
 #[allow(dead_code)]
 mod common;
 
+#[cfg(target_arch = "x86_64")]
 use common::assert_close;
-use soneflow::internals::zwtv::nonlinear_decay::{nl_loudness_avx2, nl_loudness_scalar_with};
-use soneflow::internals::zwtv::third_octave_levels::{
-    third_octave_levels_avx2, third_octave_levels_scalar,
-};
+#[cfg(target_arch = "x86_64")]
+use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_avx2;
+use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_scalar_with;
+#[cfg(target_arch = "x86_64")]
+use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_avx2;
+use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_scalar;
 use soneflow::internals::zwtv::ParMode;
 use soneflow::NlInit;
 
+/// Targets other than x86_64 have only the scalar backend: the automatic
+/// dispatch reports no AVX2 and its output is the scalar kernels' output, bit
+/// for bit (the AVX2 comparisons below do not compile there).
+#[cfg(not(target_arch = "x86_64"))]
+#[test]
+fn automatic_dispatch_is_the_scalar_backend() {
+    use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_with;
+    use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_with_mode;
+
+    assert!(!soneflow::simd::avx2_available());
+    assert!(!soneflow::simd::use_avx2());
+    let bits = |x: &[f64]| x.iter().map(|v| v.to_bits()).collect::<Vec<_>>();
+
+    let sig: Vec<f64> = (0..9_600).map(|i| (i as f64 * 0.13).sin() * 0.05).collect();
+    let (auto, auto_n_time) = third_octave_levels_with_mode(&sig, ParMode::Sequential);
+    let (scalar, scalar_n_time) = third_octave_levels_scalar(&sig);
+    assert_eq!(auto_n_time, scalar_n_time);
+    assert!(auto_n_time > 0);
+    assert_eq!(
+        bits(&auto),
+        bits(&scalar),
+        "filter bank: dispatch vs scalar"
+    );
+
+    let n_time = 500usize;
+    let core = common::synth_core(n_time);
+    for init in [NlInit::Zero, NlInit::MosqitoTail] {
+        let auto = nl_loudness_with(&core, n_time, ParMode::Sequential, init);
+        let scalar = nl_loudness_scalar_with(&core, n_time, init);
+        assert_eq!(
+            bits(&auto),
+            bits(&scalar),
+            "nl: dispatch vs scalar ({init:?})"
+        );
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
 #[test]
 fn filter_bank_avx2_matches_scalar() {
     if !common::require_avx2_or_skip("filter_bank_avx2_matches_scalar") {
@@ -32,6 +73,7 @@ fn filter_bank_avx2_matches_scalar() {
     assert_close(&avx2, &scalar, 1e-10, 1e-12, "avx2 vs scalar");
 }
 
+#[cfg(target_arch = "x86_64")]
 #[test]
 fn nl_loudness_avx2_matches_scalar() {
     if !common::require_avx2_or_skip("nl_loudness_avx2_matches_scalar") {

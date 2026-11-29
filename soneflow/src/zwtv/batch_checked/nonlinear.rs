@@ -151,8 +151,11 @@ pub(super) fn nonlinear_with_backend(
     let ctx = StageCtx {
         qualified: mxcsr_qualified(),
         validated: core_validated,
+        #[cfg(target_arch = "x86_64")]
         avx2: use_avx2,
     };
+    #[cfg(not(target_arch = "x86_64"))]
+    let _ = use_avx2;
     let b = nl_coeffs();
     #[cfg(target_arch = "x86_64")]
     if ctx.avx2 {

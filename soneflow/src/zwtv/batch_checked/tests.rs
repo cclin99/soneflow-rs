@@ -1,10 +1,16 @@
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+#![cfg_attr(
+    target_arch = "x86_64",
+    expect(
+        clippy::undocumented_unsafe_blocks,
+        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+    )
 )]
+#[cfg(target_arch = "x86_64")]
 use super::levels::levels_with_backend;
 use super::nl_unit::{CtxNlHooks, NoNlHooks};
-use super::nonlinear::{nl_band, nonlinear_with_backend};
+use super::nonlinear::nl_band;
+#[cfg(target_arch = "x86_64")]
+use super::nonlinear::nonlinear_with_backend;
 use super::shared::StageCtx;
 use super::temporal::{temporal_with, CtxTwHooks, NoTwHooks};
 use super::*;
@@ -13,6 +19,7 @@ use crate::zwtv::nonlinear_decay::{nl_coeffs, NlInit};
 use crate::zwtv::par::ParMode;
 
 /// Caller MXCSR qualified, core not validated (the per-frame checks run).
+#[cfg(target_arch = "x86_64")]
 const UNVALIDATED: StageCtx = StageCtx {
     qualified: true,
     validated: false,
@@ -52,6 +59,7 @@ fn product_nl_hooks_match_an_empty_hook_schedule() {
             let ctx = StageCtx {
                 qualified: true,
                 validated,
+                #[cfg(target_arch = "x86_64")]
                 avx2: false,
             };
             for band in 0..21 {

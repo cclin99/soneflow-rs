@@ -13,6 +13,7 @@ pub(super) struct StageCtx {
     /// The input was validated before the stage (per-frame input checks skipped).
     pub(super) validated: bool,
     /// Run the AVX2 kernels.
+    #[cfg(target_arch = "x86_64")]
     pub(super) avx2: bool,
 }
 

@@ -12,19 +12,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        # ubuntu-24.04-arm and macos-15 are aarch64: the scalar backend only.
+        os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
     runs-on: ${{ matrix.os }}
     env:
-      REQUIRE_AVX2: "1"
-      # Windows UCRT libm dispatches by CPU and varies by OS build, so frozen
-      # hash constants only hold on the machine that recorded them: assert on
-      # linux (glibc stable across runners), dump-only on windows CI.
-      HASH_GATE_DUMP_ONLY: ${{ matrix.os == 'windows-latest' && '1' || '0' }}
+      # Windows UCRT libm dispatches by CPU and varies by OS build, and macOS
+      # libm differs from glibc as well, so frozen hash constants only hold on
+      # the machine that recorded them: assert on linux (glibc stable across
+      # runners, x86_64 and aarch64), dump-only on windows and macos CI.
+      HASH_GATE_DUMP_ONLY: ${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}
     defaults:
       run:
         working-directory: soneflow
     steps:
       - uses: actions/checkout@v6
+      # AVX2 must not be skipped silently on the x86_64 runners; the aarch64
+      # runners have no AVX2 backend, so the variable stays unset there.
+      - name: require AVX2 on x86_64
+        if: runner.arch == 'X64'
+        shell: bash
+        run: echo "REQUIRE_AVX2=1" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -148,7 +155,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -176,10 +183,17 @@ jobs:
       - run: cargo test --features test-panic
       - run: cargo build --release
       - name: C smoke (gcc)
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: |
           gcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke
           LD_LIBRARY_PATH=../target/release ./smoke
+      # macOS: the system compiler; the loader reads DYLD_LIBRARY_PATH, not
+      # LD_LIBRARY_PATH.
+      - name: C smoke (cc, macOS)
+        if: runner.os == 'macOS'
+        run: |
+          cc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke
+          DYLD_LIBRARY_PATH=../target/release ./smoke
       - uses: TheMrMilchmann/setup-msvc-dev@v4
         if: matrix.os == 'windows-latest'
         with:
@@ -195,13 +209,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
     runs-on: ${{ matrix.os }}
     env:
       # Same rule as the Rust job: the smoke suite's N hashes are
       # per platform and the windows constants only hold on the machine that
-      # froze them, so windows CI runs the N-hash check dump-only.
-      HASH_GATE_DUMP_ONLY: ${{ matrix.os == 'windows-latest' && '1' || '0' }}
+      # froze them, so windows and macos CI run the N-hash check dump-only.
+      HASH_GATE_DUMP_ONLY: ${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}
     defaults:
       run:
         working-directory: soneflow-py

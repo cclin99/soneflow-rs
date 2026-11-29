@@ -72,7 +72,7 @@ fn levels_scalar_fast(
     Ok(())
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_arch = "x86_64"))]
 struct BatchTolScalarSnapshot {
     state: TolBandState,
     start_sample: usize,
@@ -109,7 +109,7 @@ fn levels_scalar_checked_with_hooks(
     Ok(())
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_arch = "x86_64"))]
 #[inline(never)]
 fn levels_scalar_checked_from_snapshot(
     mut state: TolBandState,

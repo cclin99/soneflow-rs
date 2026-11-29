@@ -113,13 +113,14 @@ impl TolBandState {
 
     /// Synchronize only the 9 numeric state fields (`z` + `sm`) by raw bits;
     /// creation coefficients (`sos`, `gain`, `sb0`, `sa1`) are never modified.
+    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     pub(crate) fn sync_numeric_from(&mut self, src: &Self) {
         self.z = src.z;
         self.sm = src.sm;
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(crate) fn coeff_bits(&self) -> [u64; 18] {
         let mut out = [0u64; 18];
         let mut idx = 0;
@@ -139,7 +140,7 @@ impl TolBandState {
         out
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(crate) fn inject_nan_for_test(&mut self) {
         self.z[0][0] = f64::NAN;
     }
@@ -155,7 +156,7 @@ impl TolBandState {
         }
     }
 
-    #[cfg(test)]
+    #[cfg(all(test, target_arch = "x86_64"))]
     pub(crate) fn numeric_bits(&self) -> [u64; 9] {
         [
             self.z[0][0].to_bits(),
@@ -170,6 +171,7 @@ impl TolBandState {
         ]
     }
 
+    #[cfg(any(target_arch = "x86_64", test, feature = "internals"))]
     #[inline]
     pub(crate) fn advance(&mut self, sample: f64) -> f64 {
         let mut v = sample * self.gain;

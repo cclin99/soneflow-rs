@@ -1,9 +1,12 @@
 //! Frame-by-frame nonlinear decay of the 21 core bands, scalar or AVX2
 //! (five f64x4 groups plus a scalar tail band). Always starts from zero state.
 
-#![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+#![cfg_attr(
+    target_arch = "x86_64",
+    expect(
+        clippy::undocumented_unsafe_blocks,
+        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+    )
 )]
 
 use crate::zwtv::nonlinear_decay::{nl_coeffs, NlBandState};
@@ -162,6 +165,7 @@ impl NlStage {
     }
 
     /// Decay output of frame `held`, interpolating towards `next`.
+    #[cfg(any(target_arch = "x86_64", feature = "internals"))]
     pub(super) fn advance(&mut self, held: &[f64; 21], next: &[f64; 21]) -> [f64; 21] {
         let mut out = [0.0; 21];
         match self {
