@@ -174,9 +174,64 @@ fn rounding_bits() -> Option<u32> {
     {
         Some(read_mxcsr() & 0x6000)
     }
-    #[cfg(not(target_arch = "x86_64"))]
+    // FPCR RMode, bits 22-23; 0 is round-to-nearest.
+    #[cfg(target_arch = "aarch64")]
+    {
+        Some(((read_fpcr() >> 22) & 3) as u32)
+    }
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     {
         None
+    }
+}
+
+/// The aarch64 floating-point control register (rounding mode, FZ, traps).
+#[cfg(target_arch = "aarch64")]
+#[inline(always)]
+pub(crate) fn read_fpcr() -> u64 {
+    let value: u64;
+    // SAFETY: reading FPCR is permitted at EL0 and has no side effects.
+    unsafe {
+        std::arch::asm!("mrs {v}, fpcr", v = out(reg) value,
+            options(nomem, nostack, preserves_flags));
+    }
+    value
+}
+
+/// Write FPCR. Callers write back a value read on this thread, or that value
+/// with FZ set.
+#[cfg(target_arch = "aarch64")]
+#[inline(always)]
+pub(crate) fn write_fpcr(value: u64) {
+    // SAFETY: the value comes from `read_fpcr` on this thread, with at most
+    // FZ changed; FPCR is per thread and writable at EL0.
+    unsafe {
+        std::arch::asm!("msr fpcr, {v}", v = in(reg) value, options(nostack));
+    }
+}
+
+/// The aarch64 floating-point status register (cumulative exception flags).
+#[cfg(target_arch = "aarch64")]
+#[inline(always)]
+pub(crate) fn read_fpsr() -> u64 {
+    let value: u64;
+    // SAFETY: reading FPSR is permitted at EL0 and has no side effects.
+    unsafe {
+        std::arch::asm!("mrs {v}, fpsr", v = out(reg) value,
+            options(nomem, nostack, preserves_flags));
+    }
+    value
+}
+
+/// Restore FPSR to a value read on this thread. Must NOT declare
+/// `preserves_flags`: Rust counts FPSR among the flags on aarch64.
+#[cfg(target_arch = "aarch64")]
+#[inline(always)]
+pub(crate) fn write_fpsr(value: u64) {
+    // SAFETY: the value comes from `read_fpsr` on this thread; FPSR holds
+    // status flags only and is writable at EL0.
+    unsafe {
+        std::arch::asm!("msr fpsr, {v}", v = in(reg) value, options(nostack));
     }
 }
 

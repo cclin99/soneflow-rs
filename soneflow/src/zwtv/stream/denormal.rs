@@ -41,13 +41,44 @@ impl Drop for DenormalGuard {
     }
 }
 
-#[cfg(not(target_arch = "x86_64"))]
+/// aarch64: FPCR FZ flushes subnormal results to zero and treats subnormal
+/// inputs as zero, as FTZ and DAZ do together on x86_64. FPCR and FPSR (the
+/// cumulative exception flags) are both restored on drop, as the whole MXCSR
+/// is on x86_64.
+#[cfg(target_arch = "aarch64")]
+pub(super) struct DenormalGuard {
+    fpcr: u64,
+    fpsr: u64,
+}
+
+#[cfg(target_arch = "aarch64")]
+impl DenormalGuard {
+    /// FZ (bit 24).
+    const FZ: u64 = 1 << 24;
+
+    pub(super) fn new() -> Self {
+        use crate::numeric_guard::{read_fpcr, read_fpsr, write_fpcr};
+        let fpcr = read_fpcr();
+        let fpsr = read_fpsr();
+        write_fpcr(fpcr | Self::FZ);
+        Self { fpcr, fpsr }
+    }
+}
+
+#[cfg(target_arch = "aarch64")]
+impl Drop for DenormalGuard {
+    fn drop(&mut self) {
+        crate::numeric_guard::write_fpcr(self.fpcr);
+        crate::numeric_guard::write_fpsr(self.fpsr);
+    }
+}
+
+#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
 pub(super) struct DenormalGuard;
 
-#[cfg(not(target_arch = "x86_64"))]
+#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
 impl DenormalGuard {
     pub(super) fn new() -> Self {
-        // TODO(aarch64): use the FPCR FZ bit.
         Self
     }
 }
