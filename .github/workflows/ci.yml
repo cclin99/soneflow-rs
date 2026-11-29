@@ -96,12 +96,55 @@ jobs:
         if: matrix.os == 'ubuntu-24.04-arm'
         run: cargo test --test py_contract_dump -- --ignored --nocapture
 
+  # The same data-free coverage on aarch64, for the arch job below. Code
+  # compiled only on aarch64 has no coverage record in the x86_64 run, and
+  # cargo-crap counts such lines as covered when the rest of their file is
+  # compiled; the two records together measure both architectures. Keep the
+  # test list in step with the arch job's.
+  coverage-aarch64:
+    runs-on: ubuntu-24.04-arm
+    env:
+      HASH_GATE_DUMP_ONLY: "0"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: .
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov@0.9.0
+      - name: coverage of the data-free tests
+        run: |
+          cargo llvm-cov clean --workspace
+          cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
+            --test api_errors --test core_characterization --test determinism \
+            --test fp_environment --test hash_gate --test l4_batch_fault --test low_freq_correction \
+            --test main_loudness_rounding --test nl_zero_init --test output_grid \
+            --test py_contract_dump --test simd_dispatch --test simd_parity \
+            --test stream_alloc --test stream_contract --test stream_fault_rt \
+            --test stream_no_rayon --test stream_scalar --test zup_eps
+          cargo llvm-cov --no-report --release -p soneflow --features internals \
+            --test annexb_validator -- --skip csv_
+          cargo llvm-cov --no-report --release -p soneflow-ffi
+          cargo llvm-cov report --release --lcov --output-path lcov.info
+      - uses: actions/upload-artifact@v6
+        with:
+          name: lcov-aarch64
+          path: lcov.info
+          if-no-files-found: error
+
   # Architecture gate (layers, cycles, CRAP, file size, forbidden patterns),
   # as in the R7 / R7a / R7b acceptance. Coverage comes from the data-free
-  # tests above (built once, with `internals`, so every one of them runs), so
-  # CRAP is computed on the same evidence CI has; measured
-  # locally on that set at 0.2.0, the highest CRAP is 20.0 (limit 30).
+  # tests above (built once, with `internals`, so every one of them runs), on
+  # x86_64 here and on aarch64 in coverage-aarch64; CRAP is computed once on
+  # the two records concatenated (cargo-crap merges them line by line), so
+  # it rests on the same evidence CI has; measured
+  # locally on the x86_64 set at 0.2.0, the highest CRAP is 20.0 (limit 30).
   arch:
+    needs: coverage-aarch64
     runs-on: ubuntu-latest
     env:
       REQUIRE_AVX2: "1"
@@ -137,7 +180,24 @@ jobs:
             --test annexb_validator -- --skip csv_
           cargo llvm-cov --no-report --release -p soneflow-ffi
           cargo llvm-cov report --release --lcov --output-path lcov.info
-      - run: cargo crap -p soneflow -p soneflow-ffi --lcov lcov.info --format json --output crap.json
+      - uses: actions/download-artifact@v6
+        with:
+          name: lcov-aarch64
+          path: lcov-aarch64
+      - name: CRAP over both architectures
+        run: |
+          cat lcov.info lcov-aarch64/lcov.info > lcov-all.info
+          cargo crap -p soneflow -p soneflow-ffi --lcov lcov-all.info --format json --output crap.json
+      # For checking that the aarch64-only functions were measured, not assumed.
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: crap-report
+          path: |
+            crap.json
+            lcov.info
+            lcov-aarch64/lcov.info
+          if-no-files-found: error
       - run: python tools/arch_check.py --crap crap.json
 
   # Repository tools and documentation rules.
