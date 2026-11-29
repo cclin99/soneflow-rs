@@ -57,6 +57,8 @@ def check_n_hash(n, which):
         return
     want = frozen[0 if which == "zero" else 1]
     assert hex(got) == hex(want), f"{which} N hash drifted on {key}"
+    # Shown by `pytest -rP`, so a log tells an asserted run from a dump.
+    print(f"py-contract {which}: n={got:#018x} (asserted on {key})")
 
 
 def test_zwtv_shapes_and_axes():

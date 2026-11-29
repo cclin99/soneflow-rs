@@ -301,12 +301,14 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: pip install maturin && maturin build --release --out dist
+      # -rP prints what the passed tests wrote: the N-hash checks say there
+      # whether they asserted a frozen value or only dumped.
       - name: install wheel into clean venv, run smoke suite
         run: |
           python -m venv sv
           if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
           "$VP" -m pip install --quiet dist/*.whl pytest
-          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py -v
+          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py -v -rP
       - uses: actions/upload-artifact@v6
         with:
           name: wheel-${{ matrix.os }}
