@@ -1,0 +1,27 @@
+{"name": "versions", "argv": ["rustc", "-Vv"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.03}
+{"name": "cbindgen-version", "argv": ["cbindgen", "--version"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.01}
+{"name": "hash-debug", "argv": ["cargo", "test", "--test", "hash_gate", "--", "--nocapture"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 117.05}
+{"name": "hash-release", "argv": ["cargo", "test", "--release", "--test", "hash_gate", "--", "--nocapture"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 54.54}
+{"name": "core-lib", "argv": ["cargo", "test", "--lib"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 13.63}
+{"name": "core-doc", "argv": ["cargo", "test", "--doc"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 5.88}
+{"name": "core-doc-internals", "argv": ["cargo", "test", "--doc", "--features", "internals"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 7.44}
+{"name": "core-example", "argv": ["cargo", "test", "--example", "cli"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 1.49}
+{"name": "core-fmt", "argv": ["cargo", "fmt", "--check"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 0.45}
+{"name": "core-clippy", "argv": ["cargo", "clippy", "--all-targets", "--", "-D", "warnings"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 9.54}
+{"name": "core-clippy-internals", "argv": ["cargo", "clippy", "--all-targets", "--features", "internals", "--", "-D", "warnings"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 2.67}
+{"name": "tests-default", "argv": ["cargo", "test", "--test", "api_errors", "--test", "fp_environment", "--test", "l4_batch_fault", "--test", "nl_zero_init", "--test", "output_grid", "--test", "py_contract_dump", "--test", "simd_dispatch", "--test", "stream_alloc", "--test", "stream_fault_rt", "--test", "stream_no_rayon"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 39.28}
+{"name": "tests-internals", "argv": ["cargo", "test", "--features", "internals", "--test", "core_characterization", "--test", "determinism", "--test", "low_freq_correction", "--test", "main_loudness_rounding", "--test", "simd_parity", "--test", "stream_contract", "--test", "stream_scalar", "--test", "zup_eps"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 12.15}
+{"name": "doc-default", "argv": ["cargo", "doc", "--no-deps"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 3.64}
+{"name": "public-api", "argv": ["python", "tools/public_api.py", "--doc-dir", "<WORK_DIR>\\work-local\\target\\doc\\soneflow", "--check"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.16}
+{"name": "doc-internals", "argv": ["cargo", "doc", "--no-deps", "--features", "internals"], "cwd": "<WORK_DIR>\\repo\\soneflow", "exit_code": 0, "seconds": 0.63}
+{"name": "ffi-test", "argv": ["cargo", "test", "--features", "test-panic"], "cwd": "<WORK_DIR>\\repo\\soneflow-ffi", "exit_code": 0, "seconds": 20.74}
+{"name": "ffi-clippy", "argv": ["cargo", "clippy", "--all-targets", "--all-features", "--", "-D", "warnings"], "cwd": "<WORK_DIR>\\repo\\soneflow-ffi", "exit_code": 0, "seconds": 1.06}
+{"name": "ffi-release", "argv": ["cargo", "build", "--release"], "cwd": "<WORK_DIR>\\repo\\soneflow-ffi", "exit_code": 0, "seconds": 18.4}
+{"name": "py-test", "argv": ["cargo", "test", "--lib"], "cwd": "<WORK_DIR>\\repo\\soneflow-py", "exit_code": 0, "seconds": 108.92}
+{"name": "py-clippy", "argv": ["cargo", "clippy", "--all-targets", "--", "-D", "warnings"], "cwd": "<WORK_DIR>\\repo\\soneflow-py", "exit_code": 0, "seconds": 22.33}
+{"name": "header", "argv": ["cbindgen", "--config", "cbindgen.toml", "--crate", "soneflow-ffi", "--output", "<WORK_DIR>\\work-local\\soneflow.h"], "cwd": "<WORK_DIR>\\repo\\soneflow-ffi", "exit_code": 0, "seconds": 0.24}
+{"name": "arch", "argv": ["python", "tools/arch_check.py", "--skip-crap"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 5.71}
+{"name": "fnmetrics", "argv": ["python", "tools/fnmetrics.py", "--check"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 1.4}
+{"name": "doc-pairs", "argv": ["python", "tools/doc_pairs.py", "--check"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.09}
+{"name": "contract-tests", "argv": ["python", "tools/contract_tests.py"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.14}
+{"name": "redact-docs", "argv": ["python", "tools/redact_paths.py", "--check", "docs"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 12.56}

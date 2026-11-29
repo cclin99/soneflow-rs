@@ -1,0 +1,4 @@
+{"cwd": "<WORK_DIR>\\repo\\soneflow-ffi", "argv": ["cbindgen", "--config", "cbindgen.toml", "--crate", "soneflow-ffi", "--output", "<WORK_DIR>\\work-local\\soneflow.h"], "environment": {"CARGO_TARGET_DIR": "<WORK_DIR>\\work-local\\target", "TEMP": "<WORK_DIR>\\work-local\\tmp", "HASH_GATE_DUMP_ONLY": "0", "REQUIRE_AVX2": "1"}}
+WARN: Skip soneflow-ffi::_ - (not `pub`).
+
+EXIT_CODE=0

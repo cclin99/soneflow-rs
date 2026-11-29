@@ -1,0 +1,4 @@
+{"cwd": "<WORK_DIR>\\repo", "argv": ["python", "tools/contract_tests.py"], "environment": {"CARGO_TARGET_DIR": "<WORK_DIR>\\work-local\\target", "TEMP": "<WORK_DIR>\\work-local\\tmp", "HASH_GATE_DUMP_ONLY": "0", "REQUIRE_AVX2": "1"}}
+contract_tests: ok (111 tests)
+
+EXIT_CODE=0

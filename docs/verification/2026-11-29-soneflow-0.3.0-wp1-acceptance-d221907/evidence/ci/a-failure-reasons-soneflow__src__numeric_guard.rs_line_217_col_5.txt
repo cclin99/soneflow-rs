@@ -1,0 +1,7 @@
+Source run 46259013162 log/soneflow__src__numeric_guard.rs_line_217_col_5.log
+387: thread 'push_and_flush_restore_fpcr_and_fpsr' (10404) panicked at soneflow/tests/fp_environment.rs:292:13:
+388: assertion `left == right` failed: push must restore FPCR and FPSR (fz=0x0, fpsr=0x9f)
+389:   left: (0, 0)
+390:  right: (0, 159)
+391: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+392: 

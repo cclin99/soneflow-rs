@@ -1,0 +1,7 @@
+Source run 46259013162 log/soneflow__src__numeric_guard.rs_line_208_col_5.log
+344: thread 'zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr' (9736) panicked at soneflow/src/zwtv/stream/denormal.rs:146:13:
+345: assertion `left == right` failed: FZ is set inside the guard (entry FZ 0x0)
+346:   left: 0
+347:  right: 16777216
+348: 
+349: 

@@ -1,0 +1,13 @@
+{"argv": ["<WORK_DIR>\\work-local\\venv\\Scripts\\python.exe", "-m", "pip", "install", "<WORK_DIR>\\work-local\\wheel\\soneflow-0.2.1-cp39-abi3-win_amd64.whl"], "cwd": "<WORK_DIR>\\work-local", "HASH_GATE_DUMP_ONLY": "0", "REQUIRE_AVX2": "1"}
+Processing <WORK_DIR>\work-local\wheel\soneflow-0.2.1-cp39-abi3-win_amd64.whl
+Collecting numpy>=1.24 (from soneflow==0.2.1)
+  Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 27.3 MB/s eta 0:00:00
+Installing collected packages: numpy, soneflow
+Successfully installed numpy-2.4.6 soneflow-0.2.1
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: <WORK_DIR>\work-local\venv\Scripts\python.exe -m pip install --upgrade pip
+
+EXIT_CODE=0

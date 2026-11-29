@@ -1,0 +1,34 @@
+{"cwd": "<WORK_DIR>\\repo\\soneflow-py", "argv": ["cargo", "test", "--lib"], "environment": {"CARGO_TARGET_DIR": "<WORK_DIR>\\work-local\\target", "TEMP": "<WORK_DIR>\\work-local\\tmp", "HASH_GATE_DUMP_ONLY": "0", "REQUIRE_AVX2": "1"}}
+   Compiling target-lexicon v0.12.16
+   Compiling libc v0.2.186
+   Compiling heck v0.5.0
+   Compiling num-traits v0.2.19
+   Compiling memoffset v0.9.1
+   Compiling matrixmultiply v0.3.10
+   Compiling rawpointer v0.2.1
+   Compiling unindent v0.2.4
+   Compiling indoc v2.0.7
+   Compiling syn v2.0.119
+   Compiling rustc-hash v2.1.3
+   Compiling thiserror-impl v1.0.69
+   Compiling pyo3-build-config v0.23.5
+   Compiling num-complex v0.4.6
+   Compiling num-integer v0.1.46
+   Compiling ndarray v0.16.1
+   Compiling thiserror v1.0.69
+   Compiling pyo3-macros-backend v0.23.5
+   Compiling pyo3-ffi v0.23.5
+   Compiling pyo3 v0.23.5
+   Compiling soneflow v0.2.1 (<WORK_DIR>\repo\soneflow)
+   Compiling pyo3-macros v0.23.5
+   Compiling numpy v0.23.0
+   Compiling soneflow-py v0.2.1 (<WORK_DIR>\repo\soneflow-py)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 36s
+     Running unittests src\lib.rs (<WORK_DIR>\work-local\target\debug\deps\soneflow-a1d3d34a7a7151b3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+EXIT_CODE=0

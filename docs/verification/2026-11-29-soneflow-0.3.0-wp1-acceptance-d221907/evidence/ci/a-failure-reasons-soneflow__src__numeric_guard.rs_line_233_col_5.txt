@@ -1,0 +1,13 @@
+Source run 46259013162 log/soneflow__src__numeric_guard.rs_line_233_col_5.log
+344: thread 'zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr' (11523) panicked at soneflow/src/zwtv/stream/denormal.rs:155:13:
+345: assertion `left == right` failed: FPSR is restored (entry FZ 0x0)
+346:   left: 8
+347:  right: 0
+348: 
+349: 
+417: thread 'push_and_flush_restore_fpcr_and_fpsr' (11599) panicked at soneflow/tests/fp_environment.rs:292:13:
+418: assertion `left == right` failed: push must restore FPCR and FPSR (fz=0x0, fpsr=0x0)
+419:   left: (0, 16)
+420:  right: (0, 0)
+421: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+422: 

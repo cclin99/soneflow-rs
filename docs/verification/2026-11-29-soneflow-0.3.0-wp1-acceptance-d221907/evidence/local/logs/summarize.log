@@ -1,0 +1,267 @@
+[
+  {
+    "log": "core-doc-internals.log",
+    "test_binary": "Doc-tests soneflow",
+    "status": "ok",
+    "passed": 20,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "core-doc.log",
+    "test_binary": "Doc-tests soneflow",
+    "status": "ok",
+    "passed": 20,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "core-example.log",
+    "test_binary": "Running unittests examples\\cli.rs (<WORK_DIR>\\work-local\\target\\debug\\examples\\cli-9df4d07a644f2a2c.exe)",
+    "status": "ok",
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "core-lib.log",
+    "test_binary": "Running unittests src\\lib.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\soneflow-5896d4dcd8c32b59.exe)",
+    "status": "ok",
+    "passed": 143,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "ffi-test.log",
+    "test_binary": "Running unittests src\\lib.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\soneflow_ffi-11de46ea50e36c87.exe)",
+    "status": "ok",
+    "passed": 0,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "ffi-test.log",
+    "test_binary": "Running tests\\ffi.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\ffi-09101ca1846f71a9.exe)",
+    "status": "ok",
+    "passed": 17,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "ffi-test.log",
+    "test_binary": "Running tests\\quality_v1.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\quality_v1-2bd3cd2632c8ece7.exe)",
+    "status": "ok",
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "ffi-test.log",
+    "test_binary": "Doc-tests soneflow_ffi",
+    "status": "ok",
+    "passed": 0,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "hash-debug.log",
+    "test_binary": "Running tests\\hash_gate.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\hash_gate-bd22fc2c7ac135e4.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "hash-release.log",
+    "test_binary": "Running tests\\hash_gate.rs (<WORK_DIR>\\work-local\\target\\release\\deps\\hash_gate-1e7e49a59cc7d424.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "py-test.log",
+    "test_binary": "Running unittests src\\lib.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\soneflow-a1d3d34a7a7151b3.exe)",
+    "status": "ok",
+    "passed": 0,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\api_errors.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\api_errors-68b3d19efaef20cf.exe)",
+    "status": "ok",
+    "passed": 10,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\fp_environment.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\fp_environment-d69cb78b9a72137e.exe)",
+    "status": "ok",
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\l4_batch_fault.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\l4_batch_fault-392f898ca21a3deb.exe)",
+    "status": "ok",
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\nl_zero_init.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\nl_zero_init-6e6e3d41db8ffbce.exe)",
+    "status": "ok",
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\output_grid.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\output_grid-41379211ca8fd9d9.exe)",
+    "status": "ok",
+    "passed": 7,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\py_contract_dump.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\py_contract_dump-7d0cad08db81fb96.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 1,
+    "ignored_names": [
+      "test dump_py_bitwise_contract_hashes ... ignored, manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)"
+    ]
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\simd_dispatch.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\simd_dispatch-a84c63c1b382f0bf.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\stream_alloc.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\stream_alloc-239a02266ab2de14.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\stream_fault_rt.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\stream_fault_rt-985fd22569cf38af.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-default.log",
+    "test_binary": "Running tests\\stream_no_rayon.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\stream_no_rayon-fec3f4bd3d9a18d9.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\core_characterization.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\core_characterization-7ecca3f6bb911b66.exe)",
+    "status": "ok",
+    "passed": 20,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\determinism.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\determinism-d2b1a8a8b26322a8.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\low_freq_correction.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\low_freq_correction-8a4d3ec3a988271d.exe)",
+    "status": "ok",
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\main_loudness_rounding.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\main_loudness_rounding-6f5420b774573ade.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\simd_parity.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\simd_parity-81fb46a4c59030b3.exe)",
+    "status": "ok",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\stream_contract.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\stream_contract-cf476a10fd7d9460.exe)",
+    "status": "ok",
+    "passed": 10,
+    "failed": 0,
+    "ignored": 1,
+    "ignored_names": [
+      "test silence_throughput_within_20pct_of_sine ... ignored"
+    ]
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\stream_scalar.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\stream_scalar-c5e6d7dcf13d98c7.exe)",
+    "status": "ok",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  },
+  {
+    "log": "tests-internals.log",
+    "test_binary": "Running tests\\zup_eps.rs (<WORK_DIR>\\work-local\\target\\debug\\deps\\zup_eps-987f5cfe3a0cc177.exe)",
+    "status": "ok",
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0,
+    "ignored_names": []
+  }
+]

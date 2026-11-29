@@ -1,0 +1,217 @@
+Source run 46259013162 log/soneflow__src__numeric_guard.rs_line_180_col_35_001.log
+322: thread 'core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64' (7295) panicked at soneflow/src/core/calc_slopes/checked_tests.rs:186:9:
+323: assertion `left == right` failed
+324:   left: Ok(24.000099999997474)
+325:  right: Err(UnsupportedRoundingMode)
+326: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+327: 
+330: thread 'core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits' (7296) panicked at soneflow/src/core/calc_slopes/checked_tests.rs:8:46:
+331: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode
+332: 
+333: ---- numeric_guard::tests::fpcr_rounding_modes_are_read_only stdout ----
+334: 
+335: thread 'numeric_guard::tests::fpcr_rounding_modes_are_read_only' (7357) panicked at soneflow/src/numeric_guard.rs:433:13:
+335: thread 'numeric_guard::tests::fpcr_rounding_modes_are_read_only' (7357) panicked at soneflow/src/numeric_guard.rs:433:13:
+336: assertion `left == right` failed: RMode 0
+337:   left: NonRn
+338:  right: KnownRn
+339: 
+340: ---- zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity stdout ----
+342: thread 'zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity' (7378) panicked at soneflow/src/zwtv/processor.rs:184:14:
+343: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+344: 
+345: ---- zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output stdout ----
+346: 
+347: thread 'zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output' (7379) panicked at soneflow/src/zwtv/processor.rs:168:83:
+347: thread 'zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output' (7379) panicked at soneflow/src/zwtv/processor.rs:168:83:
+348: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+349: 
+350: ---- zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush stdout ----
+351: 
+352: thread 'zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush' (7380) panicked at soneflow/src/zwtv/stream/containment_tests.rs:105:10:
+352: thread 'zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush' (7380) panicked at soneflow/src/zwtv/stream/containment_tests.rs:105:10:
+353: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+354: 
+355: ---- zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack stdout ----
+356: 
+357: thread 'zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack' (7381) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+357: thread 'zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack' (7381) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+358: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+359: 
+360: ---- zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag stdout ----
+361: 
+362: thread 'zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag' (7382) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+362: thread 'zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag' (7382) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+363: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+364: 
+365: ---- zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis stdout ----
+366: 
+367: thread 'zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis' (7383) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+367: thread 'zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis' (7383) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+368: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+369: 
+370: ---- zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush stdout ----
+371: 
+372: thread 'zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush' (7384) panicked at soneflow/src/zwtv/stream/containment_tests.rs:81:17:
+372: thread 'zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush' (7384) panicked at soneflow/src/zwtv/stream/containment_tests.rs:81:17:
+373: assertion `left == right` failed
+374:   left: Err(UnsupportedRoundingMode { creation: true })
+375:  right: Ok(0)
+376: 
+377: ---- zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic stdout ----
+379: thread 'zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic' (7385) panicked at soneflow/src/zwtv/stream/containment_tests.rs:250:5:
+380: assertion `left == right` failed
+381:   left: Err(UnsupportedRoundingMode { creation: true })
+382:  right: Ok(0)
+383: 
+384: ---- zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once stdout ----
+386: thread 'zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once' (7386) panicked at soneflow/src/zwtv/stream/containment_tests.rs:48:14:
+387: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+388: 
+389: ---- zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery stdout ----
+390: 
+391: thread 'zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery' (7387) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+391: thread 'zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery' (7387) panicked at soneflow/src/zwtv/stream/containment_tests.rs:153:14:
+392: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+393: 
+394: ---- zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset stdout ----
+395: 
+396: thread 'zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset' (7388) panicked at soneflow/src/zwtv/stream/containment_tests.rs:264:10:
+396: thread 'zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset' (7388) panicked at soneflow/src/zwtv/stream/containment_tests.rs:264:10:
+397: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+398: 
+399: 
+400: failures:
+401:     core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64
+437: thread 'subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite' (7424) panicked at soneflow/tests/api_errors.rs:118:5:
+438: assertion failed: loudness_zwst(&x, 48_000.0, FieldType::Free).is_ok()
+439: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+440: 
+441: 
+442: failures:
+483: thread 'zwtv_output_is_bitwise_deterministic_over_20_runs' (7447) panicked at soneflow/tests/determinism.rs:40:56:
+484: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+485: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+486: 
+487: 
+488: failures:
+506: thread 'quality_stream_calls_name_the_wrong_environment' (7456) panicked at soneflow/tests/fp_environment.rs:191:9:
+507: assertion `left == right` failed: push, called in mode 1
+508:   left: Err(UnsupportedRoundingMode { creation: true })
+509:  right: Err(UnsupportedRoundingMode { creation: false })
+510: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+511: 
+514: thread 'batch_calls_reject_every_directed_rounding_mode' (7453) panicked at soneflow/tests/fp_environment.rs:155:9:
+515: assertion `left == right` failed: loudness_zwtv, mode 3
+516:   left: None
+517:  right: Some(InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None })
+518: 
+519: 
+536: thread 'zwtv_backend_hashes_match_frozen_snapshot' (7462) panicked at soneflow/tests/hash_gate.rs:95:10:
+537: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+538: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+539: 
+540: 
+541: failures:
+558: thread 'temporal_extreme_fault_does_not_poison_reusable_processor' (7466) panicked at soneflow/tests/l4_batch_fault.rs:13:70:
+559: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+560: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+561: 
+562: 
+563: failures:
+583: thread 'zwst_25hz_119db_sine_is_pinned' (7472) panicked at soneflow/tests/low_freq_correction.rs:94:67:
+584: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+585: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+586: 
+587: ---- zwtv_25hz_119db_sine_max_is_pinned stdout ----
+588: 
+589: thread 'zwtv_25hz_119db_sine_max_is_pinned' (7473) panicked at soneflow/tests/low_freq_correction.rs:104:67:
+590: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+591: 
+592: ---- stream_25hz_119db_sine_matches_batch_and_is_not_clamped stdout ----
+593: 
+594: thread 'stream_25hz_119db_sine_matches_batch_and_is_not_clamped' (7471) panicked at soneflow/tests/low_freq_correction.rs:135:61:
+594: thread 'stream_25hz_119db_sine_matches_batch_and_is_not_clamped' (7471) panicked at soneflow/tests/low_freq_correction.rs:135:61:
+595: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+596: 
+597: 
+598: failures:
+599:     stream_25hz_119db_sine_matches_batch_and_is_not_clamped
+627: thread 'mosqito_tail_init_reproduces_the_audited_pre_fix_numbers' (7480) panicked at soneflow/tests/nl_zero_init.rs:191:10:
+628: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+629: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+630: 
+631: ---- both_initialisations_agree_when_the_signal_ends_in_silence stdout ----
+632: 
+633: thread 'both_initialisations_agree_when_the_signal_ends_in_silence' (7479) panicked at soneflow/tests/nl_zero_init.rs:232:56:
+634: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+635: 
+636: ---- silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts stdout ----
+637: 
+638: thread 'silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts' (7482) panicked at soneflow/tests/nl_zero_init.rs:117:57:
+638: thread 'silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts' (7482) panicked at soneflow/tests/nl_zero_init.rs:117:57:
+639: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+640: 
+641: ---- batch_prefix_is_invariant_to_the_future_tail stdout ----
+642: 
+643: thread 'batch_prefix_is_invariant_to_the_future_tail' (7478) panicked at soneflow/tests/nl_zero_init.rs:106:90:
+643: thread 'batch_prefix_is_invariant_to_the_future_tail' (7478) panicked at soneflow/tests/nl_zero_init.rs:106:90:
+644: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+645: 
+646: ---- processor_reuse_does_not_leak_state_between_calls stdout ----
+647: 
+648: thread 'processor_reuse_does_not_leak_state_between_calls' (7481) panicked at soneflow/tests/nl_zero_init.rs:163:56:
+648: thread 'processor_reuse_does_not_leak_state_between_calls' (7481) panicked at soneflow/tests/nl_zero_init.rs:163:56:
+649: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+650: 
+651: ---- batch_matches_the_causal_stream_bitwise_from_frame_zero stdout ----
+652: 
+653: thread 'batch_matches_the_causal_stream_bitwise_from_frame_zero' (7477) panicked at soneflow/tests/nl_zero_init.rs:143:65:
+653: thread 'batch_matches_the_causal_stream_bitwise_from_frame_zero' (7477) panicked at soneflow/tests/nl_zero_init.rs:143:65:
+654: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+655: 
+656: 
+657: failures:
+658:     batch_matches_the_causal_stream_bitwise_from_frame_zero
+684: thread 'frame_count_is_ceil_of_ceil_for_every_field' (7487) panicked at soneflow/tests/output_grid.rs:46:68:
+685: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+686: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+687: 
+688: ---- every_point_is_prefix_determined_under_zero_padding stdout ----
+689: 
+690: thread 'every_point_is_prefix_determined_under_zero_padding' (7486) panicked at soneflow/tests/output_grid.rs:206:72:
+691: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+692: 
+693: ---- every_point_is_prefix_determined_under_real_continuation stdout ----
+694: 
+695: thread 'every_point_is_prefix_determined_under_real_continuation' (7485) panicked at soneflow/tests/output_grid.rs:222:60:
+695: thread 'every_point_is_prefix_determined_under_real_continuation' (7485) panicked at soneflow/tests/output_grid.rs:222:60:
+696: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+697: 
+698: ---- shortest_legal_input_is_4800_samples_and_50_points stdout ----
+699: 
+700: thread 'shortest_legal_input_is_4800_samples_and_50_points' (7488) panicked at soneflow/tests/output_grid.rs:64:14:
+700: thread 'shortest_legal_input_is_4800_samples_and_50_points' (7488) panicked at soneflow/tests/output_grid.rs:64:14:
+701: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+702: 
+703: ---- time_axis_is_an_exact_2ms_grid_from_zero stdout ----
+704: 
+705: thread 'time_axis_is_an_exact_2ms_grid_from_zero' (7490) panicked at soneflow/tests/output_grid.rs:81:68:
+705: thread 'time_axis_is_an_exact_2ms_grid_from_zero' (7490) panicked at soneflow/tests/output_grid.rs:81:68:
+706: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+707: 
+708: 
+709: failures:
+710:     every_point_is_prefix_determined_under_real_continuation
+766: thread 'batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero' (8097) panicked at soneflow/tests/stream_contract.rs:132:77:
+767: called `Result::unwrap()` on an `Err` value: InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None }
+768: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+769: 
+770: 
+771: failures:
+786: thread 'fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon' (8109) panicked at soneflow/tests/stream_fault_rt.rs:47:10:
+787: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+788: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+789: 
+790: 
+791: failures:

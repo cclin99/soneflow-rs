@@ -1,0 +1,7 @@
+Source run 46259013162 artifact mutants-out/out-a/mutants.out/log/soneflow__src__numeric_guard.rs_line_173_col_5_001.log
+soneflow/src/numeric_guard.rs:173:5: replace rounding_bits -> Option<u32> with Some(0)
+214: test core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64 ... FAILED
+271: test numeric_guard::tests::fpcr_rounding_modes_are_read_only ... FAILED
+407: test quality_stream_calls_name_the_wrong_environment ... FAILED
+409: test batch_calls_reject_every_directed_rounding_mode ... FAILED
+468: test toward_zero_first_then_round_to_nearest_match_run_time_values ... FAILED

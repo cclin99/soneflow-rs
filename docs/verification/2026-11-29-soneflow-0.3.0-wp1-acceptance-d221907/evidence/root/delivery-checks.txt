@@ -1,0 +1,7 @@
+source-sha: expected snapshot, exit 0
+source-status: clean, exit 0
+source-diff: empty, exit 0
+source-remotes: empty, exit 0
+redact-pass: exit 0, no skipped
+redact-check --strict: clean, exit 0
+UTF-8/NUL/JSON/relative-link/additional-identifier review: passed

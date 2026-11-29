@@ -1,0 +1,72 @@
+{
+  "x86": {
+    "prefixes": [
+      "<CI_REPO>"
+    ],
+    "checks": [
+      {
+        "function": "read_fpcr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "write_fpcr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "read_fpsr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "write_fpsr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "rounding_bits",
+        "exact_DA_match": true
+      },
+      {
+        "function": "DenormalGuard::new",
+        "exact_DA_match": true
+      },
+      {
+        "function": "DenormalGuard::drop",
+        "exact_DA_match": true
+      }
+    ]
+  },
+  "arm": {
+    "prefixes": [
+      "<CI_REPO>"
+    ],
+    "checks": [
+      {
+        "function": "read_fpcr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "write_fpcr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "read_fpsr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "write_fpsr",
+        "exact_DA_match": true
+      },
+      {
+        "function": "rounding_bits",
+        "exact_DA_match": true
+      },
+      {
+        "function": "DenormalGuard::new",
+        "exact_DA_match": true
+      },
+      {
+        "function": "DenormalGuard::drop",
+        "exact_DA_match": true
+      }
+    ]
+  }
+}

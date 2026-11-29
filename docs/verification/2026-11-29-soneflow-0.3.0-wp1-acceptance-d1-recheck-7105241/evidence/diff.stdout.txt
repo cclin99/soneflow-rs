@@ -1,0 +1,26 @@
+diff --git a/README.md b/README.md
+index b665372..1d324f5 100644
+--- a/README.md
++++ b/README.md
+@@ -36,7 +36,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
+ - The main loudness factors that do not depend on the input are computed once per process, by the first call made under round-to-nearest; creating a stream under round-to-nearest is such a call. A stream created under another rounding mode does not compute them, so if it is then used under round-to-nearest and no earlier call has computed them, its first `push` does. That `push` takes longer.
+ - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
+ - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
+-- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the checked scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). aarch64 has no fast path and no NEON kernel yet, so it is slower than x86-64. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
++- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the checked scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). aarch64 has no fast path and no NEON kernel yet, and its speed has not been measured. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
+ - Only ISO 532-1 loudness is implemented. Sharpness, roughness, tonality, and other standards are outside this implementation.
+ 
+ ## Architecture
+diff --git a/README.zh-TW.md b/README.zh-TW.md
+index 271f8bc..c71d120 100644
+--- a/README.zh-TW.md
++++ b/README.zh-TW.md
+@@ -36,7 +36,7 @@
+ - main loudness 階段裡與輸入無關的因子，每個 process 只算一次，由第一個在 round-to-nearest 下執行的呼叫算好；在 round-to-nearest 下建立串流也算這樣的呼叫。在其他捨入模式下建立的串流不會先算，之後若改在 round-to-nearest 下使用，而先前沒有任何呼叫算過，就由它的第一次 `push` 來算。那一次 `push` 會比較久。
+ - Batch ZWTV 使用 Rayon 增加吞吐量；batch benchmark 不能直接當作 audio callback deadline 證據。
+ - 本 repo 尚未提供完成的 VST／DAW plugin 或可觀測面板。
+-- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 的檢查路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。aarch64 還沒有快路徑，也沒有 NEON kernel，所以比 x86-64 慢。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
++- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 的檢查路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。aarch64 還沒有快路徑，也沒有 NEON kernel，速度也還沒有量測。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
+ - 目前僅實作 ISO 532-1 響度；sharpness、roughness、tonality 及其他標準尚未納入。
+ 
+ ## 架構圖

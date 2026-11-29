@@ -1,0 +1,79 @@
+job,step,target,result,passed,failed,ignored,filtered,source_line
+coverage-aarch64,coverage of the data-free tests,src/lib.rs,ok,118,0,0,0,600
+coverage-aarch64,coverage of the data-free tests,tests/api_errors.rs,ok,10,0,0,0,616
+coverage-aarch64,coverage of the data-free tests,tests/core_characterization.rs,ok,20,0,0,0,642
+coverage-aarch64,coverage of the data-free tests,tests/determinism.rs,ok,1,0,0,0,649
+coverage-aarch64,coverage of the data-free tests,tests/fp_environment.rs,ok,4,0,0,0,659
+coverage-aarch64,coverage of the data-free tests,tests/hash_gate.rs,ok,1,0,0,0,666
+coverage-aarch64,coverage of the data-free tests,tests/l4_batch_fault.rs,ok,3,0,0,0,675
+coverage-aarch64,coverage of the data-free tests,tests/low_freq_correction.rs,ok,6,0,0,0,687
+coverage-aarch64,coverage of the data-free tests,tests/main_loudness_rounding.rs,ok,1,0,0,0,694
+coverage-aarch64,coverage of the data-free tests,tests/nl_zero_init.rs,ok,6,0,0,0,706
+coverage-aarch64,coverage of the data-free tests,tests/output_grid.rs,ok,7,0,0,0,719
+coverage-aarch64,coverage of the data-free tests,tests/py_contract_dump.rs,ok,1,0,1,0,727
+coverage-aarch64,coverage of the data-free tests,tests/simd_dispatch.rs,ok,1,0,0,0,734
+coverage-aarch64,coverage of the data-free tests,tests/simd_parity.rs,ok,1,0,0,0,741
+coverage-aarch64,coverage of the data-free tests,tests/stream_alloc.rs,ok,1,0,0,0,748
+coverage-aarch64,coverage of the data-free tests,tests/stream_contract.rs,ok,9,0,1,0,764
+coverage-aarch64,coverage of the data-free tests,tests/stream_fault_rt.rs,ok,1,0,0,0,771
+coverage-aarch64,coverage of the data-free tests,tests/stream_no_rayon.rs,ok,1,0,0,0,778
+coverage-aarch64,coverage of the data-free tests,tests/stream_scalar.rs,ok,1,0,0,0,785
+coverage-aarch64,coverage of the data-free tests,tests/zup_eps.rs,ok,3,0,0,0,794
+coverage-aarch64,coverage of the data-free tests,src/lib.rs,ok,0,0,0,0,831
+coverage-aarch64,coverage of the data-free tests,tests/ffi.rs,ok,14,0,0,0,851
+coverage-aarch64,coverage of the data-free tests,tests/quality_v1.rs,ok,6,0,0,0,863
+test (macos-15),Run cargo test --lib,src/lib.rs,ok,118,0,0,0,2535
+test (macos-15),Run cargo test --doc,soneflow,ok,20,0,0,0,2573
+test (macos-15),Run cargo test --doc --features internals,soneflow,ok,20,0,0,0,2611
+test (macos-15),Run cargo test --test hash_gate -- --nocapture,tests/hash_gate.rs,ok,1,0,0,0,2662
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/api_errors.rs,ok,10,0,0,0,2692
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/fp_environment.rs,ok,4,0,0,0,2702
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/l4_batch_fault.rs,ok,3,0,0,0,2711
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/nl_zero_init.rs,ok,6,0,0,0,2722
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/output_grid.rs,ok,7,0,0,0,2736
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/py_contract_dump.rs,ok,1,0,1,0,2744
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/simd_dispatch.rs,ok,1,0,0,0,2751
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/stream_alloc.rs,ok,1,0,0,0,2758
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/stream_fault_rt.rs,ok,1,0,0,0,2765
+test (macos-15),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/stream_no_rayon.rs,ok,1,0,0,0,2772
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/core_characterization.rs,ok,20,0,0,0,2811
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/determinism.rs,ok,1,0,0,0,2817
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/low_freq_correction.rs,ok,6,0,0,0,2829
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/main_loudness_rounding.rs,ok,1,0,0,0,2836
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/simd_parity.rs,ok,1,0,0,0,2843
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/stream_contract.rs,ok,9,0,1,0,2859
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/stream_scalar.rs,ok,1,0,0,0,2866
+test (macos-15),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/zup_eps.rs,ok,3,0,0,0,2875
+test (macos-15),Run cargo test --example cli,examples/cli.rs,ok,6,0,0,0,2935
+ffi (macos-15),Run cargo test --features test-panic,src/lib.rs,ok,0,0,0,0,3746
+ffi (macos-15),Run cargo test --features test-panic,tests/ffi.rs,ok,17,0,0,0,3768
+ffi (macos-15),Run cargo test --features test-panic,tests/quality_v1.rs,ok,6,0,0,0,3780
+ffi (macos-15),Run cargo test --features test-panic,soneflow_ffi,ok,0,0,0,0,3786
+test (ubuntu-24.04-arm),Run cargo test --lib,src/lib.rs,ok,118,0,0,0,4993
+test (ubuntu-24.04-arm),Run cargo test --doc,soneflow,ok,20,0,0,0,5031
+test (ubuntu-24.04-arm),Run cargo test --doc --features internals,soneflow,ok,20,0,0,0,5069
+test (ubuntu-24.04-arm),Run cargo test --test hash_gate -- --nocapture,tests/hash_gate.rs,ok,1,0,0,0,5121
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/api_errors.rs,ok,10,0,0,0,5149
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/fp_environment.rs,ok,4,0,0,0,5159
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/l4_batch_fault.rs,ok,3,0,0,0,5168
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/nl_zero_init.rs,ok,6,0,0,0,5180
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/output_grid.rs,ok,7,0,0,0,5194
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/py_contract_dump.rs,ok,1,0,1,0,5202
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/simd_dispatch.rs,ok,1,0,0,0,5209
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/stream_alloc.rs,ok,1,0,0,0,5216
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/stream_fault_rt.rs,ok,1,0,0,0,5223
+test (ubuntu-24.04-arm),Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon,tests/stream_no_rayon.rs,ok,1,0,0,0,5230
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/core_characterization.rs,ok,20,0,0,0,5268
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/determinism.rs,ok,1,0,0,0,5275
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/low_freq_correction.rs,ok,6,0,0,0,5287
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/main_loudness_rounding.rs,ok,1,0,0,0,5294
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/simd_parity.rs,ok,1,0,0,0,5301
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/stream_contract.rs,ok,9,0,1,0,5317
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/stream_scalar.rs,ok,1,0,0,0,5324
+test (ubuntu-24.04-arm),Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps,tests/zup_eps.rs,ok,3,0,0,0,5333
+test (ubuntu-24.04-arm),Run cargo test --example cli,examples/cli.rs,ok,6,0,0,0,5393
+test (ubuntu-24.04-arm),print the Python contract hashes (linux aarch64),tests/py_contract_dump.rs,ok,1,0,0,1,5413
+ffi (ubuntu-24.04-arm),Run cargo test --features test-panic,src/lib.rs,ok,0,0,0,0,9376
+ffi (ubuntu-24.04-arm),Run cargo test --features test-panic,tests/ffi.rs,ok,17,0,0,0,9399
+ffi (ubuntu-24.04-arm),Run cargo test --features test-panic,tests/quality_v1.rs,ok,6,0,0,0,9411
+ffi (ubuntu-24.04-arm),Run cargo test --features test-panic,soneflow_ffi,ok,0,0,0,0,9417

@@ -1,0 +1,4 @@
+Source run 46259013162 artifact mutants-out/out-a/mutants.out/log/soneflow__src__zwtv__stream__denormal.rs_line_71_col_9.log
+soneflow/src/zwtv/stream/denormal.rs:71:9: replace <impl Drop for DenormalGuard>::drop with ()
+330: test zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr ... FAILED
+428: test push_and_flush_restore_fpcr_and_fpsr ... FAILED

@@ -1,0 +1,11 @@
+Source run 46264175807 artifact mutants-ffi/ffi-logs/soneflow__src__numeric_guard.rs_line_173_col_5_002.log
+8: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+23: test error_mapping_matches_spec_table ... FAILED
+24: test zwst_happy_path_matches_rust_api_bitwise ... FAILED
+25: test zwtv_diffuse_field_matches_rust_api ... FAILED
+26: test zwtv_happy_path_matches_rust_api_bitwise ... FAILED
+68: test result: FAILED. 13 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
+75: test checked_buffers_versions_and_lifecycle_are_atomic ... FAILED
+78: test ffi_quality_matches_rust_on_signed_synthetic_chunks ... FAILED
+101: test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+108: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

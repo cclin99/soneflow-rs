@@ -1,0 +1,180 @@
+[
+  {
+    "id": "snapshot",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "git",
+      "show",
+      "-s",
+      "--format=%H%n%P%n%D%n%s",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:07.877887+00:00"
+  },
+  {
+    "id": "status-before",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:07.904889+00:00"
+  },
+  {
+    "id": "diff-numstat",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "git",
+      "diff",
+      "--numstat",
+      "d221907",
+      "7105241"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:07.926849+00:00"
+  },
+  {
+    "id": "diff",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "git",
+      "diff",
+      "--no-ext-diff",
+      "--unified=3",
+      "d221907",
+      "7105241"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:07.950037+00:00"
+  },
+  {
+    "id": "doc-pairs",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "python",
+      "tools/doc_pairs.py",
+      "--check"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:08.027697+00:00"
+  },
+  {
+    "id": "contract-tests",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "python",
+      "tools/contract_tests.py"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:08.144711+00:00"
+  },
+  {
+    "id": "redact-docs",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "python",
+      "tools/redact_paths.py",
+      "--check",
+      "docs"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:18.188377+00:00"
+  },
+  {
+    "id": "github-run",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "gh",
+      "api",
+      "repos/cclin99/soneflow-rs/actions/runs/46266355960"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:19.005871+00:00"
+  },
+  {
+    "id": "github-jobs",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "gh",
+      "api",
+      "repos/cclin99/soneflow-rs/actions/runs/46266355960/jobs?per_page=100"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:19.959380+00:00"
+  },
+  {
+    "id": "status-after",
+    "cwd": "<WORK_DIR>/repo",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:22:19.983947+00:00"
+  },
+  {
+    "id": "delivery-redact",
+    "cwd": "<WORK_DIR>",
+    "argv": [
+      "python",
+      "repo/tools/redact_paths.py",
+      "docs/verification/2026-11-29-soneflow-0.3.0-wp1-acceptance-d1-recheck-7105241"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:24:48.200067+00:00"
+  },
+  {
+    "id": "delivery-redact-check",
+    "cwd": "<WORK_DIR>",
+    "argv": [
+      "python",
+      "repo/tools/redact_paths.py",
+      "--check",
+      "docs/verification/2026-11-29-soneflow-0.3.0-wp1-acceptance-d1-recheck-7105241"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:24:48.310487+00:00"
+  },
+  {
+    "id": "delivery-redact",
+    "cwd": "<WORK_DIR>",
+    "argv": [
+      "python",
+      "repo/tools/redact_paths.py",
+      "docs/verification/2026-11-29-soneflow-0.3.0-wp1-acceptance-d1-recheck-7105241"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:24:59.958016+00:00"
+  },
+  {
+    "id": "delivery-redact-check",
+    "cwd": "<WORK_DIR>",
+    "argv": [
+      "python",
+      "repo/tools/redact_paths.py",
+      "--check",
+      "docs/verification/2026-11-29-soneflow-0.3.0-wp1-acceptance-d1-recheck-7105241"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:25:00.073163+00:00"
+  },
+  {
+    "id": "delivery-strict-check",
+    "cwd": "<WORK_DIR>",
+    "argv": [
+      "python",
+      "repo/tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "docs/verification/2026-11-29-soneflow-0.3.0-wp1-acceptance-d1-recheck-7105241"
+    ],
+    "exit_code": 0,
+    "utc": "2026-11-29T13:25:00.193221+00:00"
+  }
+]

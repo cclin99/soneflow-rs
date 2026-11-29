@@ -1,0 +1,253 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 15be7a5..16074e6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -8,8 +8,24 @@ happened in a private repository and is not published.
+ 
+ ## Unreleased
+ 
++### Changed
++
++- aarch64 (Linux, and macOS on Apple Silicon): the batch functions and the
++  stream calls with quality records compute instead of returning
++  `UnsupportedEnvironment`. The rounding mode is read from FPCR; outside
++  round-to-nearest these calls return `UnsupportedRounding` and
++  `UnsupportedRoundingMode`, as on x86-64, and the plain stream calls still
++  compute. During `push` and `flush` the stream sets flush-to-zero (FPCR FZ)
++  and leaves the caller's FPCR and FPSR as it found them. aarch64 runs on
++  the checked scalar path: no fast path, no NEON kernel. Behaviour and
++  output on x86-64 are unchanged.
++
+ ### Documentation
+ 
++- The README, roadmap, behaviour contracts and release checklist describe
++  aarch64 as computing and covered by CI, and say that macOS has no frozen
++  hash values (its hash checks print and assert nothing).
++
+ - The README lists, under its current boundaries, when a stream computes the
+   cached main loudness factors in its first `push` instead of at creation.
+ - The release checklist asks for the `pow` relocation check on every release
+diff --git a/README.md b/README.md
+index 3d96a76..b665372 100644
+--- a/README.md
++++ b/README.md
+@@ -36,7 +36,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
+ - The main loudness factors that do not depend on the input are computed once per process, by the first call made under round-to-nearest; creating a stream under round-to-nearest is such a call. A stream created under another rounding mode does not compute them, so if it is then used under round-to-nearest and no earlier call has computed them, its first `push` does. That `push` takes longer.
+ - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
+ - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
+-- Only x86-64 is supported today. On aarch64 (Apple Silicon included) the code compiles, but the batch functions and the stream calls with quality records return `UnsupportedEnvironment`. The plain stream `push` and `flush` compute, on the slower checked path; aarch64 is not covered by CI. No NEON kernel is implemented either.
++- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the checked scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). aarch64 has no fast path and no NEON kernel yet, so it is slower than x86-64. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
+ - Only ISO 532-1 loudness is implemented. Sharpness, roughness, tonality, and other standards are outside this implementation.
+ 
+ ## Architecture
+diff --git a/README.zh-TW.md b/README.zh-TW.md
+index e329422..271f8bc 100644
+--- a/README.zh-TW.md
++++ b/README.zh-TW.md
+@@ -36,7 +36,7 @@
+ - main loudness 階段裡與輸入無關的因子，每個 process 只算一次，由第一個在 round-to-nearest 下執行的呼叫算好；在 round-to-nearest 下建立串流也算這樣的呼叫。在其他捨入模式下建立的串流不會先算，之後若改在 round-to-nearest 下使用，而先前沒有任何呼叫算過，就由它的第一次 `push` 來算。那一次 `push` 會比較久。
+ - Batch ZWTV 使用 Rayon 增加吞吐量；batch benchmark 不能直接當作 audio callback deadline 證據。
+ - 本 repo 尚未提供完成的 VST／DAW plugin 或可觀測面板。
+-- 目前只支援 x86-64。在 aarch64（含 Apple Silicon）上可以編譯，但批次函式與帶品質紀錄的串流呼叫都回傳 `UnsupportedEnvironment`。一般的串流 `push` 與 `flush` 可以運算，走的是較慢的檢查路徑；CI 尚未涵蓋 aarch64。也尚無 NEON kernel。
++- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 的檢查路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。aarch64 還沒有快路徑，也沒有 NEON kernel，所以比 x86-64 慢。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
+ - 目前僅實作 ISO 532-1 響度；sharpness、roughness、tonality 及其他標準尚未納入。
+ 
+ ## 架構圖
+diff --git a/docs/BEHAVIOUR-CONTRACTS.md b/docs/BEHAVIOUR-CONTRACTS.md
+index 411f5a0..27502d3 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.md
++++ b/docs/BEHAVIOUR-CONTRACTS.md
+@@ -1,5 +1,5 @@
+ # Behaviour contracts
+-> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-11-26
++> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-11-29
+ 
+ Each row below is one promise this library makes, with the tests that would fail if the promise were broken. Tests are written as `path::name` (path from the repository root). `python tools/contract_tests.py` checks that every listed test exists and that both language versions list the same tests; CI runs it.
+ 
+@@ -36,14 +36,16 @@ All tests listed here run without external data and run in CI, except where §8
+ | Levels above 120 dB in the low bands are clamped and flagged (`CLAMPED_120DB`) in the stream, which keeps running. | `soneflow/tests/stream_contract.rs::over_120db_is_clamped_and_stream_continues` |
+ | `reset` returns the stream to the state of a new one, also after a flush of a partly non-finite chunk; `push` after `flush` needs a `reset`. | `soneflow/tests/stream_contract.rs::reset_matches_a_new_stream`, `soneflow/tests/stream_contract.rs::flush_reset_after_partial_nonfinite_chunk_matches_a_new_stream`, `soneflow-py/tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers` |
+ | `push` and `flush` leave the caller's MXCSR as they found it. | `soneflow/tests/stream_contract.rs::push_and_flush_restore_mxcsr` |
++| On aarch64, `push` and `flush` set flush-to-zero (FPCR FZ) while they run and leave the caller's FPCR and FPSR as they found them, whether FZ and the cumulative exception flags were set at entry or not. | `soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr`, `soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr` |
+ | `max_frames_for_chunk` bounds the frames one `push` can write. | `soneflow-py/tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output`, `soneflow-ffi/tests/ffi.rs::stream_max_frames_forwards_rust_contract`, `soneflow-ffi/tests/ffi.rs::stream_rejects_small_output_without_consuming_input` |
+ 
+ ## 4. Numerics and backends
+ 
+ | promise | tests |
+ |---|---|
+-| AVX2 and scalar kernels give the same result; `simd::set_force_scalar` overrides the runtime detection. | `soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`, `soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`, `soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`, `soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
+-| Results are bitwise reproducible: repeated runs agree, and frozen hashes of reference outputs hold per platform. | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`, `soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`, `soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
++| AVX2 and scalar kernels give the same result; `simd::set_force_scalar` overrides the runtime detection; on aarch64 the dispatch is the scalar backend. | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend`, `soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`, `soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`, `soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`, `soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
++| Results are bitwise reproducible: repeated runs agree, and frozen hashes of reference outputs hold per platform (operating system and architecture). macOS has no frozen values: there the hash checks print and assert nothing. | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`, `soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`, `soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
++| Outside round-to-nearest (read from MXCSR on x86-64, from FPCR on aarch64) batch calls return `InternalNumericFault` with reason `UnsupportedRounding`, and the stream calls with quality records return `UnsupportedRoundingMode`, whose `creation` says whether the stream was created or called in that mode; the plain `push` and `flush` still compute. The main loudness stage gives the run-time bits of the caller's rounding mode. | `soneflow/tests/fp_environment.rs::batch_calls_reject_every_directed_rounding_mode`, `soneflow/tests/fp_environment.rs::quality_stream_calls_name_the_wrong_environment`, `soneflow/tests/fp_environment.rs::plain_push_and_flush_compute_in_every_rounding_mode`, `soneflow/tests/main_loudness_rounding.rs::toward_zero_first_then_round_to_nearest_match_run_time_values`, `soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only`, `soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64` |
+ | The low-frequency correction reaches its last row above the seventh threshold, in free and diffuse field. | `soneflow/tests/low_freq_correction.rs::core_band0_118_000001_db_reaches_the_last_dll_row`, `soneflow/tests/low_freq_correction.rs::core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it`, `soneflow/tests/low_freq_correction.rs::core_diffuse_field_uses_the_same_row_selection`, `soneflow/tests/low_freq_correction.rs::stream_25hz_119db_sine_matches_batch_and_is_not_clamped` |
+ | Core loudness is never negative and never falls when one band rises; levels far below threshold give zero. | `soneflow/tests/core_characterization.rs::core_loudness_is_never_negative`, `soneflow/tests/core_characterization.rs::raising_one_band_never_lowers_any_core_loudness`, `soneflow/tests/core_characterization.rs::levels_far_below_threshold_give_zero_core_loudness` |
+ | The slope stage: total loudness is never negative, the total-only and pattern variants agree bit for bit, and out-of-domain input returns without panicking. | `soneflow/tests/core_characterization.rs::total_loudness_is_never_negative`, `soneflow/tests/core_characterization.rs::total_only_and_with_pattern_give_bitwise_equal_totals`, `soneflow/tests/core_characterization.rs::finite_input_beyond_the_bounds_returns_without_panicking`, `soneflow/tests/core_characterization.rs::non_finite_input_returns_without_panicking`, `soneflow/tests/zup_eps.rs::complete_writes_repeatability_and_three_total_apis_remain_bitwise` |
+diff --git a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+index 62dd00a..e68b7da 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
++++ b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+@@ -1,5 +1,5 @@
+ # 行為契約
+-> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-26
++> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-29
+ 
+ 下表每一列是本函式庫的一項承諾，以及承諾被打破時會失敗的測試。測試寫成 `路徑::名稱`（路徑從 repo 根目錄算起）。`python tools/contract_tests.py` 檢查表上每個測試都存在、中英兩版列的測試相同；CI 會跑這支腳本。
+ 
+@@ -36,14 +36,16 @@
+ | 串流中低頻帶超過 120 dB 的位準會被夾住並標旗（`CLAMPED_120DB`），串流繼續。 | `soneflow/tests/stream_contract.rs::over_120db_is_clamped_and_stream_continues` |
+ | `reset` 讓串流回到新建時的狀態，flush 過一段部分非有限的輸入後也一樣；`flush` 之後要 `reset` 才能再 `push`。 | `soneflow/tests/stream_contract.rs::reset_matches_a_new_stream`、`soneflow/tests/stream_contract.rs::flush_reset_after_partial_nonfinite_chunk_matches_a_new_stream`、`soneflow-py/tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers` |
+ | `push` 和 `flush` 結束時，呼叫端的 MXCSR 維持原樣。 | `soneflow/tests/stream_contract.rs::push_and_flush_restore_mxcsr` |
++| aarch64 上，`push` 和 `flush` 執行期間設定 flush-to-zero（FPCR 的 FZ），結束時呼叫端的 FPCR 與 FPSR 維持原樣；進來時 FZ 與累積例外旗標有沒有設定都一樣。 | `soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr`、`soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr` |
+ | `max_frames_for_chunk` 是一次 `push` 最多寫出的幀數。 | `soneflow-py/tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output`、`soneflow-ffi/tests/ffi.rs::stream_max_frames_forwards_rust_contract`、`soneflow-ffi/tests/ffi.rs::stream_rejects_small_output_without_consuming_input` |
+ 
+ ## 4. 數值與後端
+ 
+ | 承諾 | 測試 |
+ |---|---|
+-| AVX2 和純量核心結果相同；`simd::set_force_scalar` 優先於執行期偵測。 | `soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`、`soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`、`soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
+-| 結果逐位元可重現：重複執行一致，參考輸出的凍結雜湊依平台成立。 | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`、`soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`、`soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
++| AVX2 和純量核心結果相同；`simd::set_force_scalar` 優先於執行期偵測；aarch64 上分派到的就是純量後端。 | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend`、`soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`、`soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`、`soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
++| 結果逐位元可重現：重複執行一致，參考輸出的凍結雜湊依平台（作業系統與架構）成立。macOS 沒有凍結值，雜湊檢查在那裡只印出、不斷言。 | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`、`soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`、`soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
++| 不是 round-to-nearest 時（x86-64 讀 MXCSR，aarch64 讀 FPCR），批次呼叫回傳 reason 為 `UnsupportedRounding` 的 `InternalNumericFault`，帶品質紀錄的串流呼叫回傳 `UnsupportedRoundingMode`，其 `creation` 指出是建立時還是呼叫時的模式不對；一般的 `push` 與 `flush` 照樣運算。main loudness 階段給出呼叫端捨入模式下即時計算的位元。 | `soneflow/tests/fp_environment.rs::batch_calls_reject_every_directed_rounding_mode`、`soneflow/tests/fp_environment.rs::quality_stream_calls_name_the_wrong_environment`、`soneflow/tests/fp_environment.rs::plain_push_and_flush_compute_in_every_rounding_mode`、`soneflow/tests/main_loudness_rounding.rs::toward_zero_first_then_round_to_nearest_match_run_time_values`、`soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only`、`soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64` |
+ | 低頻修正在第七個門檻以上用到最後一列，自由場和擴散場都一樣。 | `soneflow/tests/low_freq_correction.rs::core_band0_118_000001_db_reaches_the_last_dll_row`、`soneflow/tests/low_freq_correction.rs::core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it`、`soneflow/tests/low_freq_correction.rs::core_diffuse_field_uses_the_same_row_selection`、`soneflow/tests/low_freq_correction.rs::stream_25hz_119db_sine_matches_batch_and_is_not_clamped` |
+ | 核心響度不會是負數，提高一個頻帶不會讓任何核心響度下降；遠低於閾值的位準得到零。 | `soneflow/tests/core_characterization.rs::core_loudness_is_never_negative`、`soneflow/tests/core_characterization.rs::raising_one_band_never_lowers_any_core_loudness`、`soneflow/tests/core_characterization.rs::levels_far_below_threshold_give_zero_core_loudness` |
+ | 斜率階段：總響度不會是負數，只算總量與連分布一起算的兩種版本逐位元一致，定義域外的輸入也會正常返回、不 panic。 | `soneflow/tests/core_characterization.rs::total_loudness_is_never_negative`、`soneflow/tests/core_characterization.rs::total_only_and_with_pattern_give_bitwise_equal_totals`、`soneflow/tests/core_characterization.rs::finite_input_beyond_the_bounds_returns_without_panicking`、`soneflow/tests/core_characterization.rs::non_finite_input_returns_without_panicking`、`soneflow/tests/zup_eps.rs::complete_writes_repeatability_and_three_total_apis_remain_bitwise` |
+diff --git a/docs/RELEASE-CHECKLIST.md b/docs/RELEASE-CHECKLIST.md
+index ba37cdf..06dc17e 100644
+--- a/docs/RELEASE-CHECKLIST.md
++++ b/docs/RELEASE-CHECKLIST.md
+@@ -1,6 +1,6 @@
+ # Release checklist
+ 
+-> 對照／Pair: [中文版](RELEASE-CHECKLIST.zh-TW.md) · source: en · synced 2026-11-28
++> 對照／Pair: [中文版](RELEASE-CHECKLIST.zh-TW.md) · source: en · synced 2026-11-29
+ 
+ Run this checklist immediately before publishing a release or making the README public.
+ 
+@@ -12,6 +12,8 @@ Run this checklist immediately before publishing a release or making the README
+ - [ ] Review `THIRD_PARTY_NOTICES.md`, `CITATION.cff`, `SECURITY.md`, and community templates against the release tag and current repository settings.
+ - [ ] With the normal antivirus protection enabled, build and scan the release DLL/static library, wheel, and any plug-in bundle; record any detection by product, version, artifact hash, and exact build command. Do not treat a disabled-antivirus build as release evidence.
+ - [ ] Run `llvm-objdump -d -r` on every release `soneflow` rlib (`target/release/deps/` holds one `libsoneflow-*.rlib` per feature set that was built) and confirm that `init_mp1_table_rn` has 20 `pow` relocations in each (on Windows COFF they appear only with `-r`; Linux ELF uses other relocation types). `std::hint::black_box` is only best effort, so after a toolchain upgrade this confirms that the compiler has not folded these `pow` calls at compile time.
++- [ ] Confirm that CI on the release commit is green on both aarch64 runners (`ubuntu-24.04-arm`, `macos-15`), and on Linux aarch64 that the `hash_gate` log lists the scalar snapshots as asserted.
++- [ ] Remember that macOS has no frozen hash values (its system libm differs from glibc): there `hash_gate` and the Python N-hash checks print and assert nothing, so a green macOS job is not a bit-for-bit gate. The Python N hashes for Linux aarch64 are frozen only from a dump on that runner (`cargo test --test py_contract_dump -- --ignored --nocapture`), never typed in.
+ - [ ] Generate and publish SHA-256 checksums for every release artifact; verify downloaded artifacts against those checksums before smoke testing.
+ - [ ] Confirm that local-only files, archives, generated `data/`, credentials, and machine-specific paths are not staged.
+ - [ ] Run the maintainer's local check that no ISO 532-1 electronic-insert material (Annex A program, Annex B signals or reference values) is in the tree, and check by hand the formats it cannot see (rewritten code, renamed columns, binaries, archives).
+diff --git a/docs/RELEASE-CHECKLIST.zh-TW.md b/docs/RELEASE-CHECKLIST.zh-TW.md
+index b080ebd..355134a 100644
+--- a/docs/RELEASE-CHECKLIST.zh-TW.md
++++ b/docs/RELEASE-CHECKLIST.zh-TW.md
+@@ -1,6 +1,6 @@
+ # Release 檢查清單
+ 
+-> 對照／Pair: [English](RELEASE-CHECKLIST.md) · 來源：en · 同步 2026-11-28
++> 對照／Pair: [English](RELEASE-CHECKLIST.md) · 來源：en · 同步 2026-11-29
+ 
+ 發布 release 或公開 README 之前，請立即執行這份檢查清單。
+ 
+@@ -12,6 +12,8 @@
+ - [ ] 對照 release tag 與目前的 repository 設定，檢視 `THIRD_PARTY_NOTICES.md`、`CITATION.cff`、`SECURITY.md` 與社群範本。
+ - [ ] 在正常的防毒保護啟用下，建置並掃描 release 的 DLL／靜態函式庫、wheel 與任何外掛套件；任何偵測都要記錄產品、版本、產出物 hash 與確切的建置指令。不得將停用防毒下的建置當作 release 證據。
+ - [ ] 對 release 的每一個 `soneflow` rlib 執行 `llvm-objdump -d -r`（`target/release/deps/` 裡，建置過的每組 feature 各有一個 `libsoneflow-*.rlib`），確認每一個的 `init_mp1_table_rn` 裡都有 20 筆 `pow` 重定位（Windows COFF 要加 `-r` 才看得到；Linux ELF 的重定位型別不同）。`std::hint::black_box` 只是盡力而為，工具鏈升級後要用這一步重新確認編譯器沒有把這些 `pow` 在編譯期折掉。
++- [ ] 確認 release commit 的 CI 在兩個 aarch64 runner（`ubuntu-24.04-arm`、`macos-15`）上都是綠的，並確認 Linux aarch64 的 `hash_gate` 紀錄列出 scalar 的凍結值已斷言。
++- [ ] 記得 macOS 沒有凍結的雜湊值（系統的 libm 與 glibc 不同）：`hash_gate` 與 Python 的 N 雜湊檢查在那裡只印出、不斷言，所以 macOS 的 job 是綠的不代表有逐位元的閘門。Linux aarch64 的 Python N 雜湊只從那個 runner 上的實際 dump 凍結（`cargo test --test py_contract_dump -- --ignored --nocapture`），不手填。
+ - [ ] 為每個 release 產出物產生並發布 SHA-256 校驗值；smoke test 之前，先以這些校驗值驗證下載的產出物。
+ - [ ] 確認僅限本機的檔案、壓縮檔、產生的 `data/`、憑證與機器特定路徑未被 stage。
+ - [ ] 執行維護者本機的檢查，確認樹中沒有 ISO 532-1 電子附件的材料（Annex A 程式、Annex B 訊號或參考值），並人工檢查工具看不到的格式（改寫過的程式碼、換了欄名的數列、二進位檔、壓縮檔）。
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index 45ce21b..570b6c1 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -59,7 +59,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ 
+ ## 5. Cross-platform: Linux (Ubuntu) and Apple M series
+ 
+-**The two x86-64 platforms are in CI. On aarch64 the code compiles today but is not usable yet**: in a trial run on Linux aarch64 and macOS (M1) runners on 2026-11-28, every batch computation and every stream call with quality records returned `UnsupportedEnvironment`, because the library refuses those calls when it cannot read the rounding environment. The plain stream `push` and `flush` did compute, on the checked path, without the fast path. The points below are the parts that do not depend on the platform by design:
++**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute on the checked scalar path; there is no fast path and no NEON kernel yet. The points below are the parts that do not depend on the platform by design:
+ 
+ - Pure Rust with pure Rust dependencies (thiserror, hound, criterion); no platform-specific system calls.
+ - The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation and the scalar path is taken automatically.
+@@ -72,14 +72,19 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ | Platform | Build / correctness | SIMD acceleration |
+ |---|---|---|
+ | Windows / Linux x86-64 | ✅ (CI) | AVX2+FMA (runtime detection) |
+-| Linux aarch64, Apple M series | compiles; batch calls and stream calls with quality records return `UnsupportedEnvironment`; plain stream calls run on the checked path; not covered by CI yet | NEON kernel pending (see below) |
++| Linux aarch64, Apple M series | ✅ (CI), scalar on the checked path, no fast path; frozen hashes asserted on Linux, printed on macOS | NEON kernel pending (see below) |
+ 
+-**To close when aarch64 enters CI (next main line):**
++**Closed when aarch64 entered CI:**
+ 
+-- The rounding environment is reported as unknown on every non-x86_64 target, so batch calls and the stream calls with quality records are refused; aarch64 needs its own read.
+-- The unit tests and `simd_parity` do not compile on aarch64 (they name items that exist only on x86_64), and `clippy -D warnings` reports unused items.
+-- The stream's denormal guard does nothing on non-x86_64; aarch64 needs its own.
+-- The frozen values of `hash_gate` are grouped by operating system, not by architecture; macOS has none.
++- The rounding mode is read from FPCR RMode; outside round-to-nearest, batch calls and the stream calls with quality records return the existing `UnsupportedRounding` / `UnsupportedRoundingMode`, as on x86-64.
++- The stream's denormal guard sets FPCR FZ during `push` and `flush` and restores FPCR and FPSR afterwards.
++- The unit tests, `simd_parity` and `clippy -D warnings` are clean on aarch64; on aarch64 `simd_parity` asserts that the automatic dispatch is the scalar backend.
++- The frozen values of `hash_gate` are grouped by (operating system, architecture): Linux aarch64 asserts the two scalar snapshots; macOS has none and prints.
++- The Python N hashes for Linux aarch64 are frozen from the dump on that runner and asserted; macOS has none and prints.
++
++**Not done yet on aarch64:**
++
++- The fast path: batch and stream run on the checked path throughout.
+ 
+ **Apple M series NEON kernel (next main line):**
+ 
+@@ -88,7 +93,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ - Approach: copy the structure of the AVX2 kernel; the `simd_parity` test is reused as is (scalar vs NEON).
+ - Note: `simd_parity` skips on machines without AVX2. An all-green `cargo test` on an M-series machine only proves that scalar is correct; it does not prove that SIMD was verified.
+ 
+-**CI suggestion:** besides the existing `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), add Linux aarch64 and macOS (M-series) runners to verify aarch64 scalar/NEON.
++**CI:** besides `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), `ubuntu-24.04-arm` and `macos-15` verify the aarch64 scalar path; NEON will be verified on the same two runners.
+ 
+ ## Suggested execution order
+ 
+diff --git a/docs/ROADMAP.zh-TW.md b/docs/ROADMAP.zh-TW.md
+index 834cbfc..f3b8be1 100644
+--- a/docs/ROADMAP.zh-TW.md
++++ b/docs/ROADMAP.zh-TW.md
+@@ -59,7 +59,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ 
+ ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
+ 
+-**x86-64 的兩個平台在 CI 內。aarch64 目前可以編譯，但還不能用**：2026-11-28 在 Linux aarch64 與 macOS（M1）runner 上試跑，批次的每個計算呼叫與帶品質紀錄的串流呼叫都回傳 `UnsupportedEnvironment`，因為讀不到捨入環境時這些呼叫一律拒絕。一般的串流 `push` 與 `flush` 可以運算，走的是檢查路徑，沒有快路徑。以下是設計上與平台無關的部分：
++**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，走 scalar 的檢查路徑；還沒有快路徑，也沒有 NEON kernel。以下是設計上與平台無關的部分：
+ 
+ - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
+ - AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
+@@ -72,14 +72,19 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ | 平台 | 編譯/正確性 | SIMD 加速 |
+ |---|---|---|
+ | Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
+-| Linux aarch64、Apple M 系列 | 可編譯；批次與帶品質紀錄的串流呼叫回傳 `UnsupportedEnvironment`；一般的串流呼叫走檢查路徑；CI 尚未涵蓋 | 待補 NEON kernel（見下） |
++| Linux aarch64、Apple M 系列 | ✅（CI），scalar、檢查路徑，沒有快路徑；凍結雜湊在 Linux 斷言、在 macOS 只印出 | 待補 NEON kernel（見下） |
+ 
+-**aarch64 進 CI 時要補的（下一個主線項目）：**
++**aarch64 進 CI 時補上的：**
+ 
+-- 捨入環境在非 x86_64 一律回報為未知，所以批次與帶品質紀錄的串流呼叫被拒絕；要補上 aarch64 的讀取。
+-- 單元測試與 `simd_parity` 在 aarch64 上編譯不過（引用了只在 x86_64 存在的項目），`clippy -D warnings` 也有未使用項目的錯誤。
+-- 串流的 denormal 防護在非 x86_64 是空的；要補上 aarch64 的做法。
+-- `hash_gate` 的凍結值依作業系統分組，沒有分架構；macOS 沒有凍結值。
++- 捨入模式讀 FPCR 的 RMode；不是 round-to-nearest 時，批次與帶品質紀錄的串流呼叫回傳既有的 `UnsupportedRounding`／`UnsupportedRoundingMode`，與 x86-64 相同。
++- 串流的 denormal 防護在 `push` 與 `flush` 期間設 FPCR 的 FZ，結束時還原 FPCR 與 FPSR。
++- 單元測試、`simd_parity` 與 `clippy -D warnings` 在 aarch64 上都乾淨；`simd_parity` 在 aarch64 斷言自動分派就是 scalar。
++- `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。
++- Linux aarch64 的 Python N 雜湊已從那個 runner 的 dump 凍結並斷言；macOS 沒有凍結值、只印出。
++
++**aarch64 還沒做的：**
++
++- 快路徑：aarch64 的批次與串流目前全程走檢查路徑。
+ 
+ **Apple M 系列 NEON kernel（下一個主線項目）：**
+ 
+@@ -88,7 +93,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ - 做法：照抄 AVX2 kernel 的結構；`simd_parity` 測試同樣直接複用（scalar vs NEON）。
+ - 注意：`simd_parity` 在無 AVX2 的機器上會 skip——在 M 系列機器上跑 `cargo test` 全綠只代表 scalar 正確，不代表驗過 SIMD。
+ 
+-**CI 建議：** 在現有的 `windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）之外，加上 Linux aarch64 與 macOS（M 系列）runner，驗 aarch64 scalar／NEON。
++**CI：** `windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）之外，`ubuntu-24.04-arm` 與 `macos-15` 驗 aarch64 的 scalar；NEON 完成後同樣在這兩個 runner 上驗。
+ 
+ ## 執行順序建議
+ 

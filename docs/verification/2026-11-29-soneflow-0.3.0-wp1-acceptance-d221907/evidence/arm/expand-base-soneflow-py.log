@@ -1,0 +1,22 @@
+    Updating crates.io index
+warning: spurious network error (3 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (2 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (1 try remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (3 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (3 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (3 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (2 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (2 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (2 tries remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (1 try remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (1 try remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+warning: spurious network error (1 try remaining): [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)
+error: failed to get `numpy` as a dependency of package `soneflow-py v0.2.1 (<WORK_DIR>\work-arm\base\soneflow-py)`
+Caused by:
+  failed to load source for dependency `numpy`
+Caused by:
+  unable to update registry `crates-io`
+Caused by:
+  download of config.json failed
+Caused by:
+  [35] SSL connect error (schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - 安全性封裝沒有可供使用的認證)

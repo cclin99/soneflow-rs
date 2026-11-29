@@ -1,0 +1,4 @@
+L756 coverage-aarch64	coverage of the data-free tests	2026-11-29T10:56:03.1656157Z test silence_throughput_within_20pct_of_sine ... ignored
+L2852 test (macos-15)	Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps	2026-11-29T10:55:19.7008220Z test silence_throughput_within_20pct_of_sine ... ignored
+L5309 test (ubuntu-24.04-arm)	Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps	2026-11-29T10:55:58.0521383Z test silence_throughput_within_20pct_of_sine ... ignored
+L10980 arch	coverage of the data-free tests	2026-11-29T10:57:16.4503853Z test silence_throughput_within_20pct_of_sine ... ignored

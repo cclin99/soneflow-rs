@@ -1,0 +1,43 @@
+Source run 46259013162 log/soneflow__src__numeric_guard.rs_line_192_col_5.log
+328: thread 'core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64' (8452) panicked at soneflow/src/core/calc_slopes/checked_tests.rs:186:9:
+329: assertion `left == right` failed
+330:   left: Ok(24.000099999997474)
+331:  right: Err(UnsupportedRoundingMode)
+332: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+333: 
+336: thread 'numeric_guard::tests::fpcr_rounding_modes_are_read_only' (8514) panicked at soneflow/src/numeric_guard.rs:427:13:
+337: assertion `left == right` failed: RMode 1
+338:   left: KnownRn
+339:  right: NonRn
+340: 
+341: ---- zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr stdout ----
+343: thread 'zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr' (8546) panicked at soneflow/src/zwtv/stream/denormal.rs:151:13:
+344: assertion `left == right` failed: FPCR is restored (entry FZ 0x1000000)
+345:   left: 0
+346:  right: 16777216
+347: 
+348: 
+418: thread 'quality_stream_calls_name_the_wrong_environment' (8619) panicked at soneflow/tests/fp_environment.rs:191:9:
+419: assertion `left == right` failed: push, called in mode 1
+420:   left: Ok(5)
+421:  right: Err(UnsupportedRoundingMode { creation: false })
+422: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+423: 
+426: thread 'push_and_flush_restore_fpcr_and_fpsr' (8618) panicked at soneflow/tests/fp_environment.rs:292:13:
+427: assertion `left == right` failed: push must restore FPCR and FPSR (fz=0x1000000, fpsr=0x0)
+428:   left: (0, 0)
+429:  right: (16777216, 0)
+430: 
+431: ---- batch_calls_reject_every_directed_rounding_mode stdout ----
+433: thread 'batch_calls_reject_every_directed_rounding_mode' (8616) panicked at soneflow/tests/fp_environment.rs:155:9:
+434: assertion `left == right` failed: loudness_zwtv, mode 1
+435:   left: None
+436:  right: Some(InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None })
+437: 
+438: 
+484: thread 'toward_zero_first_then_round_to_nearest_match_run_time_values' (8650) panicked at soneflow/tests/main_loudness_rounding.rs:173:13:
+485: assertion `left == right` failed: round to nearest: band 0: got 6.948751636395681e-1, run-time value 6.948751636395684e-1
+486:   left: 4604434098601348759
+487:  right: 4604434098601348761
+488: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+489: 

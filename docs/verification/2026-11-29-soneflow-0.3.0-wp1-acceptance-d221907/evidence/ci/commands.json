@@ -1,0 +1,122 @@
+[
+  {
+    "command": "gh run view 46241492864 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46241729291 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46242754769 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46253846890 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46253966455 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46254458749 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46259013162 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46264175807 -R cclin99/soneflow-rs --json databaseId,headSha,conclusion,jobs",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46254458749 -R cclin99/soneflow-rs --log",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46253846890 -R cclin99/soneflow-rs --log",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46259013162 -R cclin99/soneflow-rs --log",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run view 46264175807 -R cclin99/soneflow-rs --log",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run download 46259013162 -R cclin99/soneflow-rs -D <WORK>/download-mutants",
+    "exit_code": 0
+  },
+  {
+    "command": "gh run download 46264175807 -R cclin99/soneflow-rs -D <WORK>/download-ffi",
+    "exit_code": 0
+  },
+  {
+    "command": "gh api repos/cclin99/soneflow-rs/compare/d221907...1ac5540 --jq {status:.status,files:[.files[]|{filename,status}]}",
+    "exit_code": 0
+  },
+  {
+    "command": "gh api repos/cclin99/soneflow-rs/compare/d221907...1bf74ce --jq {status:.status,files:[.files[]|{filename,status}]}",
+    "exit_code": 0
+  },
+  {
+    "command": "cargo mutants --version",
+    "exit_code": 0
+  },
+  {
+    "command": "cargo mutants --list --diff --file soneflow/src/numeric_guard.rs --file soneflow/src/zwtv/stream/denormal.rs",
+    "exit_code": 0
+  },
+  {
+    "command": "cargo mutants --list --diff -f soneflow/src/numeric_guard.rs -f soneflow/src/zwtv/stream/denormal.rs -F 'rounding_bits|read_rounding_environment|read_fpcr|write_fpcr|read_fpsr|write_fpsr|denormal\\.rs' -E 'tests::|denormal\\.rs:(37|91):'",
+    "exit_code": 0
+  },
+  {
+    "command": "git show 1d0cd5b:soneflow/tests/hash_gate.rs",
+    "exit_code": 0
+  },
+  {
+    "command": "git show 1d0cd5b:soneflow-py/tests/test_smoke.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/analyze.py (initial parser; superseded)",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/fix.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/analyze.py (ANSI and queue corrected final parser)",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/hashcheck.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/group.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/finish.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/reasons.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/writefindings.py",
+    "exit_code": 0
+  },
+  {
+    "command": "python <WORK>/deliver.py",
+    "exit_code": 0
+  }
+]

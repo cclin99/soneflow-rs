@@ -1,0 +1,32 @@
+[
+  {
+    "job": "py (macos-15)",
+    "file": "test_smoke.py",
+    "passed": 34
+  },
+  {
+    "job": "py (macos-15)",
+    "file": "test_stream.py",
+    "passed": 8
+  },
+  {
+    "job": "py (macos-15)",
+    "file": "test_quality_v1.py",
+    "passed": 5
+  },
+  {
+    "job": "py (ubuntu-24.04-arm)",
+    "file": "test_smoke.py",
+    "passed": 34
+  },
+  {
+    "job": "py (ubuntu-24.04-arm)",
+    "file": "test_stream.py",
+    "passed": 8
+  },
+  {
+    "job": "py (ubuntu-24.04-arm)",
+    "file": "test_quality_v1.py",
+    "passed": 5
+  }
+]

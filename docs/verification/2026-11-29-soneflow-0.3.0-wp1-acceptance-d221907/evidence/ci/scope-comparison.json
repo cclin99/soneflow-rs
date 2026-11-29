@@ -1,0 +1,28 @@
+{
+  "local_version": "27.1.0",
+  "local_list_count": 17,
+  "A_count": 15,
+  "C_count": 2,
+  "equal_name_sets": true,
+  "contract_mapping": {
+    "rounding_read": [
+      "rounding_bits",
+      "read_rounding_environment",
+      "read_fpcr"
+    ],
+    "set_FZ": [
+      "write_fpcr",
+      "DenormalGuard::FZ"
+    ],
+    "restore_FPCR": [
+      "read_fpcr",
+      "Drop::drop"
+    ],
+    "restore_FPSR": [
+      "read_fpsr",
+      "write_fpsr",
+      "Drop::drop"
+    ]
+  },
+  "additional_patch_proposals": []
+}

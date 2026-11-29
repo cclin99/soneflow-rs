@@ -1,0 +1,30 @@
+[
+  {
+    "crate": "soneflow",
+    "baseline_sha256": "44f0a762b1a1ca86b0e5b3dc2a23f20b095362d1b9b0b7ffdae111d1f8a0c27b",
+    "tested_sha256": "44f0a762b1a1ca86b0e5b3dc2a23f20b095362d1b9b0b7ffdae111d1f8a0c27b",
+    "bytes": 331252,
+    "byte_equal": true
+  },
+  {
+    "crate": "soneflow-ffi",
+    "baseline_sha256": "3fa4ca5bcb4b1bea14cd608fb3fc1c145461f99a6256b65e33a42b5849fcbc3b",
+    "tested_sha256": "3fa4ca5bcb4b1bea14cd608fb3fc1c145461f99a6256b65e33a42b5849fcbc3b",
+    "bytes": 54187,
+    "byte_equal": true
+  },
+  {
+    "crate": "soneflow-py",
+    "baseline_sha256": "37c24a2bbea5c871eecc1d26d6aabdbaf1fffbc514f3c8ca2923122072a03e4b",
+    "tested_sha256": "37c24a2bbea5c871eecc1d26d6aabdbaf1fffbc514f3c8ca2923122072a03e4b",
+    "bytes": 66925,
+    "byte_equal": true
+  },
+  {
+    "crate": "soneflow-internals",
+    "baseline_sha256": "ff21751097e90da435c1f4d68cf1db4b3e39cedfd4d6c61e820880efd20dd1d9",
+    "tested_sha256": "ff21751097e90da435c1f4d68cf1db4b3e39cedfd4d6c61e820880efd20dd1d9",
+    "bytes": 363947,
+    "byte_equal": true
+  }
+]

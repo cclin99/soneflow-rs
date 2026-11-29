@@ -1,0 +1,7 @@
+Source run 46264175807 soneflow__src__numeric_guard.rs_line_192_col_5_001.log
+47: thread 'environment_aarch64::environment_errors_preserve_payloads_and_creation_is_sticky' (3629) panicked at soneflow-ffi/tests/quality_v1.rs:427:13:
+48: assertion `left == right` failed
+49:   left: 0
+50:  right: -11
+51: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+52: 

@@ -1,0 +1,329 @@
+[
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "function": "read_fpcr",
+    "start": 191,
+    "end": 200,
+    "x86_DA": {},
+    "arm_DA": {
+      "191": 1410157,
+      "195": 1410157,
+      "196": 1410157,
+      "198": 1410157,
+      "199": 1410157
+    },
+    "ci_crap_entries": [
+      {
+        "file": "<CI_REPO>/soneflow/src/numeric_guard.rs",
+        "function": "read_fpcr",
+        "line": 191,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "x86_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "read_fpcr",
+        "line": 191,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "all_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "read_fpcr",
+        "line": 191,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ]
+  },
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "function": "write_fpcr",
+    "start": 205,
+    "end": 211,
+    "x86_DA": {},
+    "arm_DA": {
+      "205": 1378670,
+      "209": 1378670,
+      "211": 1378670
+    },
+    "ci_crap_entries": [
+      {
+        "file": "<CI_REPO>/soneflow/src/numeric_guard.rs",
+        "function": "write_fpcr",
+        "line": 205,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "x86_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "write_fpcr",
+        "line": 205,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "all_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "write_fpcr",
+        "line": 205,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ]
+  },
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "function": "read_fpsr",
+    "start": 216,
+    "end": 225,
+    "x86_DA": {},
+    "arm_DA": {
+      "216": 689335,
+      "220": 689335,
+      "221": 689335,
+      "223": 689335,
+      "224": 689335
+    },
+    "ci_crap_entries": [
+      {
+        "file": "<CI_REPO>/soneflow/src/numeric_guard.rs",
+        "function": "read_fpsr",
+        "line": 216,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "x86_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "read_fpsr",
+        "line": 216,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "all_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "read_fpsr",
+        "line": 216,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ]
+  },
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "function": "write_fpsr",
+    "start": 230,
+    "end": 236,
+    "x86_DA": {},
+    "arm_DA": {
+      "230": 689335,
+      "234": 689335,
+      "236": 689335
+    },
+    "ci_crap_entries": [
+      {
+        "file": "<CI_REPO>/soneflow/src/numeric_guard.rs",
+        "function": "write_fpsr",
+        "line": 230,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "x86_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "write_fpsr",
+        "line": 230,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "all_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "write_fpsr",
+        "line": 230,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ]
+  },
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "function": "rounding_bits",
+    "start": 172,
+    "end": 186,
+    "x86_DA": {
+      "172": 730298,
+      "175": 730298,
+      "186": 730298
+    },
+    "arm_DA": {
+      "172": 720822,
+      "180": 720822,
+      "186": 720822
+    },
+    "ci_crap_entries": [
+      {
+        "file": "<CI_REPO>/soneflow/src/numeric_guard.rs",
+        "function": "rounding_bits",
+        "line": 172,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "x86_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "rounding_bits",
+        "line": 172,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "all_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard.rs",
+        "function": "rounding_bits",
+        "line": 172,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ]
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/denormal.rs",
+    "function": "DenormalGuard::new",
+    "start": 59,
+    "end": 66,
+    "x86_DA": {},
+    "arm_DA": {
+      "59": 689335,
+      "61": 689335,
+      "62": 689335,
+      "63": 689335,
+      "64": 689335,
+      "65": 689335
+    },
+    "ci_crap_entries": [
+      {
+        "file": "<CI_REPO>/soneflow/src/zwtv/stream/denormal.rs",
+        "function": "DenormalGuard::new",
+        "line": 59,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "x86_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\zwtv\\stream\\denormal.rs",
+        "function": "DenormalGuard::new",
+        "line": 59,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "all_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\zwtv\\stream\\denormal.rs",
+        "function": "DenormalGuard::new",
+        "line": 59,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ]
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/denormal.rs",
+    "function": "DenormalGuard::drop",
+    "start": 70,
+    "end": 74,
+    "x86_DA": {},
+    "arm_DA": {
+      "70": 689335,
+      "71": 689335,
+      "72": 689335,
+      "73": 689335
+    },
+    "ci_crap_entries": [
+      {
+        "file": "<CI_REPO>/soneflow/src/zwtv/stream/denormal.rs",
+        "function": "DenormalGuard::drop",
+        "line": 70,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "x86_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\zwtv\\stream\\denormal.rs",
+        "function": "DenormalGuard::drop",
+        "line": 70,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ],
+    "all_crap_entries": [
+      {
+        "file": "<WORK_DIR>\\repo\\soneflow\\src\\zwtv\\stream\\denormal.rs",
+        "function": "DenormalGuard::drop",
+        "line": 70,
+        "cyclomatic": 1.0,
+        "coverage": 100.0,
+        "crap": 1.0,
+        "crate": "soneflow"
+      }
+    ]
+  }
+]

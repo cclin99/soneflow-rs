@@ -1,0 +1,11 @@
+{"cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "doc", "--no-deps"], "environment": {"CARGO_TARGET_DIR": "<WORK_DIR>\\work-local\\target", "TEMP": "<WORK_DIR>\\work-local\\tmp", "HASH_GATE_DUMP_ONLY": "0", "REQUIRE_AVX2": "1"}}
+    Checking either v1.16.0
+   Compiling syn v2.0.119
+    Checking rayon v1.12.0
+   Compiling thiserror-impl v1.0.69
+    Checking thiserror v1.0.69
+ Documenting soneflow v0.2.1 (<WORK_DIR>\repo\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.60s
+   Generated <WORK_DIR>\work-local\target\doc\soneflow\index.html
+
+EXIT_CODE=0

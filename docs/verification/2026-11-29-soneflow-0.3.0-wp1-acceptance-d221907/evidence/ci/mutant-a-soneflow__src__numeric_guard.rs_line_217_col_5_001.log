@@ -1,0 +1,4 @@
+Source run 46259013162 artifact mutants-out/out-a/mutants.out/log/soneflow__src__numeric_guard.rs_line_217_col_5_001.log
+soneflow/src/numeric_guard.rs:217:5: replace read_fpsr -> u64 with 1
+295: test zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr ... FAILED
+393: test push_and_flush_restore_fpcr_and_fpsr ... FAILED

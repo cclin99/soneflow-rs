@@ -1,0 +1,14 @@
+warning: source/LCOV scope mismatch (64 analyzed, 55 in LCOV, 54 matched) — verify your --lcov path or coverage tool configuration
+  10 analyzed source file(s) had no matching entry in the LCOV report:
+    <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\analytic.rs
+    <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\area_domain.rs
+    <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\cut_clamp.rs
+    <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\extremes.rs
+    <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\pieces.rs
+    <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\targeted.rs
+    <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\terminal_slice.rs
+    <WORK_DIR>\repo\soneflow\src\numeric_guard\c4_tests.rs
+    <WORK_DIR>\repo\soneflow\src\zwtv\batch_checked\tests.rs
+    <WORK_DIR>\repo\soneflow\src\zwtv\stream\containment_tests.rs
+  1 LCOV file(s) matched no analyzed source file:
+    <WORK_DIR>/repo/soneflow/src/tables.rs

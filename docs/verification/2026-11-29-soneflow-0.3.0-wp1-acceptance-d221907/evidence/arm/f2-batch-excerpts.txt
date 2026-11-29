@@ -1,0 +1,150 @@
+ORIGINAL DISASSEMBLY LINES 15702-15763
+0000000000000000 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with>:
+       0: d10403ff     	sub	sp, sp, #0x100
+       4: a90a7bfd     	stp	x29, x30, [sp, #0xa0]
+       8: a90b6ffc     	stp	x28, x27, [sp, #0xb0]
+       c: a90c67fa     	stp	x26, x25, [sp, #0xc0]
+      10: a90d5ff8     	stp	x24, x23, [sp, #0xd0]
+      14: a90e57f6     	stp	x22, x21, [sp, #0xe0]
+      18: a90f4ff4     	stp	x20, x19, [sp, #0xf0]
+      1c: 910283fd     	add	x29, sp, #0xa0
+      20: d2ce0009     	mov	x9, #0x700000000000     // =123145302310912
+      24: aa0803f4     	mov	x20, x8
+      28: f2e81ce9     	movk	x9, #0x40e7, lsl #48
+      2c: 9e670121     	fmov	d1, x9
+      30: 1e612000     	fcmp	d0, d1
+      34: 54000080     	b.eq	0x44 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0x44>
+      38: 9e660015     	fmov	x21, d0
+      3c: 52800088     	mov	w8, #0x4                // =4
+      40: 1400001e     	b	0xb8 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0xb8>
+      44: d346fc48     	lsr	x8, x2, #6
+      48: aa0203f5     	mov	x21, x2
+      4c: f1012d1f     	cmp	x8, #0x4b
+      50: 54000062     	b.hs	0x5c <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0x5c>
+      54: 52800068     	mov	w8, #0x3                // =3
+      58: 14000018     	b	0xb8 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0xb8>
+      5c: d37df2aa     	lsl	x10, x21, #3
+      60: 2a0403f8     	mov	w24, w4
+      64: 2a0303f9     	mov	w25, w3
+      68: aa1f03e9     	mov	x9, xzr
+      6c: 528000a8     	mov	w8, #0x5                // =5
+      70: f869782b     	ldr	x11, [x1, x9, lsl #3]
+      74: d374f96b     	ubfx	x11, x11, #52, #11
+      78: f11ff97f     	cmp	x11, #0x7fe
+      7c: 540001c8     	b.hi	0xb4 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0xb4>
+      80: f100214a     	subs	x10, x10, #0x8
+      84: 91000529     	add	x9, x9, #0x1
+      88: 54ffff41     	b.ne	0x70 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0x70>
+      8c: d53b4408     	mrs	x8, FPCR
+      90: f26a051f     	tst	x8, #0xc00000
+      94: 540002a0     	b.eq	0xe8 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0xe8>
+      98: 90000008     	adrp	x8, 0x0 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with>
+		0000000000000098:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.cst16
+      9c: d28000e9     	mov	x9, #0x7                // =7
+      a0: 3dc00100     	ldr	q0, [x8]
+		00000000000000a0:  R_AARCH64_LDST128_ABS_LO12_NC	.rodata.cst16
+      a4: f2c00109     	movk	x9, #0x8, lsl #32
+      a8: a901a69f     	stp	xzr, x9, [x20, #0x18]
+      ac: 3d800280     	str	q0, [x20]
+      b0: 14000006     	b	0xc8 <<soneflow::zwtv::processor::ZwtvProcessor>::process_with+0xc8>
+      b4: aa0903f5     	mov	x21, x9
+      b8: 52825809     	mov	w9, #0x12c0             // =4800
+      bc: a9012695     	stp	x21, x9, [x20, #0x10]
+      c0: 92800009     	mov	x9, #-0x1               // =-1
+      c4: a9002289     	stp	x9, x8, [x20]
+      c8: a94f4ff4     	ldp	x20, x19, [sp, #0xf0]
+      cc: a94e57f6     	ldp	x22, x21, [sp, #0xe0]
+      d0: a94d5ff8     	ldp	x24, x23, [sp, #0xd0]
+      d4: a94c67fa     	ldp	x26, x25, [sp, #0xc0]
+      d8: a94b6ffc     	ldp	x28, x27, [sp, #0xb0]
+      dc: a94a7bfd     	ldp	x29, x30, [sp, #0xa0]
+      e0: 910403ff     	add	sp, sp, #0x100
+      e4: d65f03c0     	ret
+      e8: f90013e0     	str	x0, [sp, #0x20]
+
+ORIGINAL DISASSEMBLY LINES 16810-16833
+0000000000000000 <soneflow::zwtv::processor::loudness_zwtv>:
+       0: d10203ff     	sub	sp, sp, #0x80
+       4: a9067bfd     	stp	x29, x30, [sp, #0x60]
+       8: f9003bf3     	str	x19, [sp, #0x70]
+       c: 910183fd     	add	x29, sp, #0x60
+      10: 2a0203e3     	mov	w3, w2
+      14: aa0103e2     	mov	x2, x1
+      18: aa0003e1     	mov	x1, x0
+      1c: 52800109     	mov	w9, #0x8                // =8
+      20: a9017fff     	stp	xzr, xzr, [sp, #0x10]
+      24: a90027ff     	stp	xzr, x9, [sp]
+      28: a9027fe9     	stp	x9, xzr, [sp, #0x20]
+      2c: a90327ff     	stp	xzr, x9, [sp, #0x30]
+      30: a9047fff     	stp	xzr, xzr, [sp, #0x40]
+      34: a9057fe9     	stp	x9, xzr, [sp, #0x50]
+      38: 910003e0     	mov	x0, sp
+      3c: 2a1f03e4     	mov	w4, wzr
+      40: 94000000     	bl	0x40 <soneflow::zwtv::processor::loudness_zwtv+0x40>
+		0000000000000040:  R_AARCH64_CALL26	<soneflow::zwtv::processor::ZwtvProcessor>::process_with
+      44: f94003e8     	ldr	x8, [sp]
+      48: b40000a8     	cbz	x8, 0x5c <soneflow::zwtv::processor::loudness_zwtv+0x5c>
+      4c: f94007e0     	ldr	x0, [sp, #0x8]
+      50: d37df101     	lsl	x1, x8, #3
+      54: 52800102     	mov	w2, #0x8                // =8
+
+ORIGINAL DISASSEMBLY LINES 39834-39892
+0000000000000000 <soneflow::zwst::loudness_zwst>:
+       0: fc190fe8     	str	d8, [sp, #-0x70]!
+       4: a9017bfd     	stp	x29, x30, [sp, #0x10]
+       8: a9026ffc     	stp	x28, x27, [sp, #0x20]
+       c: a90367fa     	stp	x26, x25, [sp, #0x30]
+      10: a9045ff8     	stp	x24, x23, [sp, #0x40]
+      14: a90557f6     	stp	x22, x21, [sp, #0x50]
+      18: a9064ff4     	stp	x20, x19, [sp, #0x60]
+      1c: 910043fd     	add	x29, sp, #0x10
+      20: d13f83ff     	sub	sp, sp, #0xfe0
+      24: d2ce0009     	mov	x9, #0x700000000000     // =123145302310912
+      28: f94003ff     	ldr	xzr, [sp]
+      2c: f2e81ce9     	movk	x9, #0x40e7, lsl #48
+      30: 9e670121     	fmov	d1, x9
+      34: 1e612000     	fcmp	d0, d1
+      38: 54000080     	b.eq	0x48 <soneflow::zwst::loudness_zwst+0x48>
+      3c: 9e660001     	fmov	x1, d0
+      40: 52800089     	mov	w9, #0x4                // =4
+      44: 1400001b     	b	0xb0 <soneflow::zwst::loudness_zwst+0xb0>
+      48: d346fc29     	lsr	x9, x1, #6
+      4c: f1012d3f     	cmp	x9, #0x4b
+      50: 54000062     	b.hs	0x5c <soneflow::zwst::loudness_zwst+0x5c>
+      54: 52800069     	mov	w9, #0x3                // =3
+      58: 14000016     	b	0xb0 <soneflow::zwst::loudness_zwst+0xb0>
+      5c: d37df02b     	lsl	x11, x1, #3
+      60: aa1f03ea     	mov	x10, xzr
+      64: 528000a9     	mov	w9, #0x5                // =5
+      68: f86a780c     	ldr	x12, [x0, x10, lsl #3]
+      6c: d374f98c     	ubfx	x12, x12, #52, #11
+      70: f11ff99f     	cmp	x12, #0x7fe
+      74: 540001c8     	b.hi	0xac <soneflow::zwst::loudness_zwst+0xac>
+      78: f100216b     	subs	x11, x11, #0x8
+      7c: 9100054a     	add	x10, x10, #0x1
+      80: 54ffff41     	b.ne	0x68 <soneflow::zwst::loudness_zwst+0x68>
+      84: d53b4409     	mrs	x9, FPCR
+      88: f26a053f     	tst	x9, #0xc00000
+      8c: 540002c0     	b.eq	0xe4 <soneflow::zwst::loudness_zwst+0xe4>
+      90: 90000009     	adrp	x9, 0x0 <soneflow::zwst::loudness_zwst>
+		0000000000000090:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.cst16+0x10
+      94: d28000ea     	mov	x10, #0x7               // =7
+      98: 3dc00120     	ldr	q0, [x9]
+		0000000000000098:  R_AARCH64_LDST128_ABS_LO12_NC	.rodata.cst16+0x10
+      9c: f2c0010a     	movk	x10, #0x8, lsl #32
+      a0: a901a91f     	stp	xzr, x10, [x8, #0x18]
+      a4: 3d800100     	str	q0, [x8]
+      a8: 14000006     	b	0xc0 <soneflow::zwst::loudness_zwst+0xc0>
+      ac: aa0a03e1     	mov	x1, x10
+      b0: 5282580a     	mov	w10, #0x12c0            // =4800
+      b4: a9012901     	stp	x1, x10, [x8, #0x10]
+      b8: 9280000a     	mov	x10, #-0x1              // =-1
+      bc: a900250a     	stp	x10, x9, [x8]
+      c0: 913f83ff     	add	sp, sp, #0xfe0
+      c4: a9464ff4     	ldp	x20, x19, [sp, #0x60]
+      c8: a94557f6     	ldp	x22, x21, [sp, #0x50]
+      cc: a9445ff8     	ldp	x24, x23, [sp, #0x40]
+      d0: a94367fa     	ldp	x26, x25, [sp, #0x30]
+      d4: a9426ffc     	ldp	x28, x27, [sp, #0x20]
+      d8: a9417bfd     	ldp	x29, x30, [sp, #0x10]
+      dc: fc4707e8     	ldr	d8, [sp], #0x70

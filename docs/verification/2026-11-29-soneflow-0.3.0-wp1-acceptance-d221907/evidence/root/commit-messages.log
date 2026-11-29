@@ -1,0 +1,189 @@
+d2219079c5167a3c8801c814280e2ce121446cd6
+ci: run hash_gate with --nocapture so the log says what it asserted
+
+hash_gate prints which snapshots it asserted, or that the platform only
+dumps, but cargo test hides the output of a passing test. The release
+checklist asks to read that line on Linux aarch64, and a green job alone
+does not tell an asserted run from a dump. The test job now runs it as
+its own step with --nocapture.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+d3d646a57021e8c39d5f07dff163ce7a18c082b4
+test: say in the log whether the Python N hashes were asserted
+
+A passed N-hash check looked the same in the CI log whether it compared
+against a frozen value or fell back to a dump (no entry for the platform,
+or HASH_GATE_DUMP_ONLY=1). The check now prints which of the two it did,
+and CI runs pytest with -rP so the line is in the log.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+3ddbc9816356775aa7b4b359ece33ea19ba906b9
+test: freeze the Python N hashes for Linux aarch64
+
+The values are the ones the ubuntu-24.04-arm CI job printed from the Rust
+side (`py_contract_dump`), identical in runs 46241729291 and 46242754769.
+The Python contract tests now assert them on Linux aarch64; macOS still
+prints. The CI dump step stays, so a refreeze starts from an actual dump.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+18e5e14e6399c57a0b527996031b02bbf538f099
+test: keep FP work inside the switched environment in release builds
+
+The compiler does not treat FPCR (or MXCSR) as an input of floating-point
+arithmetic, so it may move an operation past a write to that register when
+the result stays in registers. In the aarch64 release build of
+guard_sets_fz_and_restores_fpcr_and_fpsr the division ran after
+DenormalGuard was dropped, so it was not flushed and the test failed in the
+coverage-aarch64 job (debug builds passed).
+
+- denormal.rs: the quotient goes through black_box while the guard lives;
+  the disassembly now has the fdiv between the FZ write and the restore.
+- main_loudness_rounding: both toward-zero results go through black_box
+  before the mode is switched back. The current codegen already called both
+  functions between the two FPCR writes; this keeps it so if the reference
+  is ever inlined.
+
+The other new aarch64 tests do no FP arithmetic of their own between a
+switch and its restore (only calls into the crate and FPCR/FPSR reads).
+Assertions are unchanged; no product code changes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+2c19c9a721393f49db45bb1c46b2fdb7ac23a213
+docs: aarch64 computes on the checked scalar path and is in CI
+
+- README (both languages), current boundaries: on aarch64 batch and stream
+  compute on the checked scalar path and both aarch64 platforms are in CI;
+  no fast path and no NEON kernel yet; frozen hashes are asserted on Linux
+  aarch64, and macOS has no frozen values, so its hash checks only print.
+  The measured figures are unchanged.
+- Behaviour contracts: a row for aarch64's push and flush (FZ while they
+  run, FPCR and FPSR left as found) and a row for the rounding-mode errors
+  on both architectures, each listing the tests; the backend row names the
+  aarch64 dispatch test; the frozen-hash row says macOS only prints and the
+  Python values for Linux aarch64 are not frozen yet.
+- Release checklist: both aarch64 runners green, hash_gate asserted on
+  Linux aarch64, and what a green macOS job does and does not prove.
+- Roadmap section 5: per-platform status, what was closed and what is left
+  on aarch64 (fast path, Python hashes for Linux aarch64).
+- CHANGELOG, Unreleased: the aarch64 behaviour change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ba879841b674377cb38451263cfdd8838b50708c
+ci: measure coverage on aarch64 too and compute CRAP over both
+
+cargo-crap counts a function that was not compiled as covered when the
+rest of its file was compiled, and a file that was not compiled at all as
+uncovered. With coverage from x86_64 alone, the aarch64-only functions
+(FPCR access, the aarch64 DenormalGuard) would pass the CRAP gate without
+being measured.
+
+- coverage-aarch64 (ubuntu-24.04-arm): the same data-free coverage list as
+  the arch job, uploaded as the lcov-aarch64 artifact.
+- arch: needs coverage-aarch64, concatenates the two lcov records and runs
+  cargo crap once (it merges records of the same file line by line), then
+  uploads crap.json and both lcov files as crap-report, so the paths and
+  the aarch64-only functions can be checked.
+
+The two Linux runners are expected to share the workspace path; that is
+not verified yet and is to be checked from crap.json on the first run.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+8d4977e3d9fbb8f7074185a383bb199a59f4cbde
+feat: read the rounding mode and guard denormals on aarch64
+
+aarch64 now reads FPCR, so the calls that returned UnsupportedEnvironment
+there compute, on the existing checked path:
+
+- numeric_guard: FPCR and FPSR read/write helpers; the rounding mode is
+  FPCR RMode (bits 22-23), 0 being round-to-nearest. A directed mode gives
+  the existing UnsupportedRounding (batch) and UnsupportedRoundingMode
+  (stream calls with quality records); the plain push still computes. No
+  error variant is added. read_unit_mxcsr still returns None on aarch64,
+  so batch and stream stay on the checked path: the fast-path
+  qualification is unchanged and left to a later change.
+- DenormalGuard on aarch64: sets FPCR FZ for the duration of push and
+  flush (flushes subnormal results and treats subnormal inputs as zero, as
+  FTZ plus DAZ do on x86_64) and restores both FPCR and FPSR on drop, as the
+  whole MXCSR is restored on x86_64.
+- With the environment known, main_loudness's mp1 table is filled on
+  aarch64 too (round-to-nearest only).
+
+x86_64 compiles the same code as before; only cfg conditions for the other
+targets changed there.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+a66370dab45dc41b4df0406dcedc59939350a181
+test: the aarch64 floating-point environment contract, before it is implemented
+
+Tests for what aarch64 must do once FPCR is read (next commit). Each sets
+the environment inside its own thread: Linux threads inherit FPCR, macOS
+threads do not.
+
+- tests/fp_environment.rs (new, default features, both architectures):
+  batch calls return UnsupportedRounding in each directed rounding mode;
+  push_with_quality / flush_with_quality return UnsupportedRoundingMode
+  with the right `creation` flag, created wrong or called wrong; the plain
+  push and flush compute in every mode. aarch64 only: push and flush
+  restore FPCR and FPSR bit for bit, with FZ 0 and 1 and FPSR clear and
+  with all cumulative flags set at entry.
+- main_loudness_rounding: the toward-zero-then-nearest order on aarch64
+  too, through FPCR RMode.
+- unit tests on aarch64: read_rounding_environment for the four RMode
+  values; the slope stage's rounding rejection; DenormalGuard sets FZ while
+  it lives and restores FPCR and FPSR.
+- soneflow-ffi quality_v1: the environment test on aarch64.
+- hash_gate: frozen values keyed by (OS, architecture). Linux aarch64
+  asserts the two scalar snapshots (equal to the Linux x86_64 scalar values,
+  kept as their own constants); macOS prints and says it asserted nothing;
+  the output names the backends that were asserted. The Windows and Linux
+  x86_64 values are unchanged.
+- test_smoke.py: N_HASHES keyed by (sys.platform, architecture); the two
+  existing values are unchanged. linux/aarch64 has no value yet and dumps;
+  CI prints the Rust-side dump on ubuntu-24.04-arm so it can be frozen from
+  an actual run.
+- ci.yml: fp_environment in the test job and the coverage list.
+
+On aarch64 the new contract tests fail until the next commit, and so do
+the existing tests that compute in batch (UnsupportedEnvironment).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+329a58497c091f9d452a89258a860d64772f20a3
+build: compile cleanly on aarch64 and add the aarch64 runners to CI
+
+On aarch64 the library compiled with warnings and its unit tests did not
+compile: test hooks called x86_64-only counters, and items used only by the
+x86_64 fast paths were dead code there. Those items now carry
+cfg(target_arch = "x86_64"); x86_64 builds the same code as before (cfg
+attributes only, plus test-only code moved inside a cfg(test) module).
+
+- stream/mod.rs: the six hooks called only by the speculative path are
+  x86_64-only in the PushHooks trait and in both impls. The test impl for
+  HookCursor moved into the cfg(test) stream_hooks module, next to the type;
+  the file's counted lines go from 740 to 694, the 740 limit is unchanged.
+- tol_stage, nl_stage, third_octave_levels, batch_checked: the block
+  constants, SpecEmission, StageCtx::avx2 and the x86_64-only test helpers
+  are gated; the undocumented_unsafe_blocks expectations apply on x86_64,
+  where the unsafe blocks are.
+- simd_parity: the AVX2 comparisons are x86_64-only; on other targets the
+  file asserts that there is no AVX2 backend and that automatic dispatch
+  gives the scalar kernels' output bit for bit, so it never runs zero tests.
+- smoke.c: rename the signal buffer, which clashes with signal() in the
+  macOS system headers.
+- ci.yml: test, ffi and py also run on ubuntu-24.04-arm and macos-15.
+  REQUIRE_AVX2 is set only on x86_64 runners; HASH_GATE_DUMP_ONLY is 1 on
+  windows and macos, 0 on both linux runners; the C smoke uses gcc on linux
+  and the system cc with DYLD_LIBRARY_PATH on macos.
+
+No behaviour change: on aarch64 the batch calls still return
+UnsupportedEnvironment until the rounding mode is read there.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+

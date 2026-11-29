@@ -1,0 +1,4 @@
+Source run 46259013162 artifact mutants-out/out-a/mutants.out/log/soneflow__src__numeric_guard.rs_line_120_col_5.log
+soneflow/src/numeric_guard.rs:120:5: replace read_rounding_environment -> RoundingEnvironment with Default::default()
+88: error[E0277]: the trait bound `RoundingEnvironment: Default` is not satisfied
+100: error[E0277]: the trait bound `numeric_guard::RoundingEnvironment: Default` is not satisfied

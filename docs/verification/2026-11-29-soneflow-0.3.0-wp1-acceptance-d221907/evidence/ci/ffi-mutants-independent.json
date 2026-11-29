@@ -1,0 +1,204 @@
+[
+  {
+    "log": "baseline.log",
+    "failures": [],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.03s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "baseline"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_173_col_5.log",
+    "failures": [
+      "error_mapping_matches_spec_table",
+      "zwst_happy_path_matches_rust_api_bitwise",
+      "zwtv_diffuse_field_matches_rust_api",
+      "zwtv_happy_path_matches_rust_api_bitwise",
+      "checked_buffers_versions_and_lifecycle_are_atomic",
+      "environment_aarch64::environment_errors_preserve_payloads_and_creation_is_sticky",
+      "ffi_quality_matches_rust_on_signed_synthetic_chunks"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: FAILED. 13 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.89s",
+      "test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:173:5: replace rounding_bits -> Option<u32> with None"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_173_col_5_001.log",
+    "failures": [
+      "environment_aarch64::environment_errors_preserve_payloads_and_creation_is_sticky"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.05s",
+      "test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:173:5: replace rounding_bits -> Option<u32> with Some(0)"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_173_col_5_002.log",
+    "failures": [
+      "error_mapping_matches_spec_table",
+      "zwst_happy_path_matches_rust_api_bitwise",
+      "zwtv_diffuse_field_matches_rust_api",
+      "zwtv_happy_path_matches_rust_api_bitwise",
+      "checked_buffers_versions_and_lifecycle_are_atomic",
+      "ffi_quality_matches_rust_on_signed_synthetic_chunks"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: FAILED. 13 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s",
+      "test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:173:5: replace rounding_bits -> Option<u32> with Some(1)"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_180_col_28.log",
+    "failures": [
+      "environment_aarch64::environment_errors_preserve_payloads_and_creation_is_sticky"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.33s",
+      "test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:180:28: replace >> with << in rounding_bits"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_180_col_35.log",
+    "failures": [
+      "error_mapping_matches_spec_table",
+      "zwst_happy_path_matches_rust_api_bitwise",
+      "zwtv_diffuse_field_matches_rust_api",
+      "zwtv_happy_path_matches_rust_api_bitwise",
+      "checked_buffers_versions_and_lifecycle_are_atomic",
+      "ffi_quality_matches_rust_on_signed_synthetic_chunks"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: FAILED. 13 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.85s",
+      "test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:180:35: replace & with | in rounding_bits"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_180_col_35_001.log",
+    "failures": [
+      "error_mapping_matches_spec_table",
+      "zwst_happy_path_matches_rust_api_bitwise",
+      "zwtv_diffuse_field_matches_rust_api",
+      "zwtv_happy_path_matches_rust_api_bitwise",
+      "checked_buffers_versions_and_lifecycle_are_atomic",
+      "ffi_quality_matches_rust_on_signed_synthetic_chunks"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: FAILED. 13 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.85s",
+      "test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:180:35: replace & with ^ in rounding_bits"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_192_col_5.log",
+    "failures": [
+      "environment_aarch64::environment_errors_preserve_payloads_and_creation_is_sticky"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.26s",
+      "test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:192:5: replace read_fpcr -> u64 with 0"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_192_col_5_001.log",
+    "failures": [
+      "environment_aarch64::environment_errors_preserve_payloads_and_creation_is_sticky"
+    ],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s",
+      "test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:192:5: replace read_fpcr -> u64 with 1"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_208_col_5.log",
+    "failures": [],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.06s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:208:5: replace write_fpcr with ()"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_217_col_5.log",
+    "failures": [],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.15s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:217:5: replace read_fpsr -> u64 with 0"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_217_col_5_001.log",
+    "failures": [],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.02s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:217:5: replace read_fpsr -> u64 with 1"
+  },
+  {
+    "log": "soneflow__src__numeric_guard.rs_line_233_col_5.log",
+    "failures": [],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.04s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/numeric_guard.rs:233:5: replace write_fpsr with ()"
+  },
+  {
+    "log": "soneflow__src__zwtv__stream__denormal.rs_line_57_col_23.log",
+    "failures": [],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.89s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/zwtv/stream/denormal.rs:57:23: replace << with >>"
+  },
+  {
+    "log": "soneflow__src__zwtv__stream__denormal.rs_line_71_col_9.log",
+    "failures": [],
+    "results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.07s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "mutant": "soneflow/src/zwtv/stream/denormal.rs:71:9: replace <impl Drop for DenormalGuard>::drop with ()"
+  }
+]

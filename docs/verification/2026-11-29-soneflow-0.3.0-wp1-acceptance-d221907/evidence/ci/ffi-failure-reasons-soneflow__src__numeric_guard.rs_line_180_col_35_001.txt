@@ -1,0 +1,37 @@
+Source run 46264175807 soneflow__src__numeric_guard.rs_line_180_col_35_001.log
+35: thread 'error_mapping_matches_spec_table' (3372) panicked at soneflow-ffi/tests/ffi.rs:105:5:
+36: assertion `left == right` failed
+37:   left: 5
+38:  right: 1
+39: 
+40: ---- zwst_happy_path_matches_rust_api_bitwise stdout ----
+42: thread 'zwst_happy_path_matches_rust_api_bitwise' (3390) panicked at soneflow-ffi/tests/ffi.rs:88:5:
+43: assertion `left == right` failed
+44:   left: 5
+45:  right: 0
+46: 
+47: ---- zwtv_diffuse_field_matches_rust_api stdout ----
+49: thread 'zwtv_diffuse_field_matches_rust_api' (3391) panicked at soneflow-ffi/tests/ffi.rs:66:5:
+50: assertion `left == right` failed
+51:   left: 5
+52:  right: 0
+53: 
+54: ---- zwtv_happy_path_matches_rust_api_bitwise stdout ----
+56: thread 'zwtv_happy_path_matches_rust_api_bitwise' (3392) panicked at soneflow-ffi/tests/ffi.rs:54:5:
+57: assertion `left == right` failed
+58:   left: 5
+59:  right: 0
+60: 
+61: 
+85: thread 'checked_buffers_versions_and_lifecycle_are_atomic' (3396) panicked at soneflow-ffi/tests/quality_v1.rs:97:9:
+86: assertion `left == right` failed
+87:   left: -11
+88:  right: 0
+89: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+90: 
+93: thread 'ffi_quality_matches_rust_on_signed_synthetic_chunks' (3398) panicked at soneflow-ffi/tests/quality_v1.rs:204:18:
+94: called `Result::unwrap()` on an `Err` value: UnsupportedRoundingMode { creation: true }
+95: 
+96: 
+97: failures:
+98:     checked_buffers_versions_and_lifecycle_are_atomic

@@ -1,0 +1,31 @@
+Source run 46259013162 log/soneflow__src__numeric_guard.rs_line_173_col_5_001.log
+334: thread 'core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64' (5038) panicked at soneflow/src/core/calc_slopes/checked_tests.rs:186:9:
+335: assertion `left == right` failed
+336:   left: Ok(24.000099999997474)
+337:  right: Err(UnsupportedRoundingMode)
+338: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+339: 
+342: thread 'numeric_guard::tests::fpcr_rounding_modes_are_read_only' (5100) panicked at soneflow/src/numeric_guard.rs:421:13:
+343: assertion `left == right` failed: RMode 1
+344:   left: KnownRn
+345:  right: NonRn
+346: 
+347: 
+416: thread 'quality_stream_calls_name_the_wrong_environment' (5725) panicked at soneflow/tests/fp_environment.rs:191:9:
+417: assertion `left == right` failed: push, called in mode 1
+418:   left: Ok(5)
+419:  right: Err(UnsupportedRoundingMode { creation: false })
+420: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+421: 
+424: thread 'batch_calls_reject_every_directed_rounding_mode' (5722) panicked at soneflow/tests/fp_environment.rs:155:9:
+425: assertion `left == right` failed: loudness_zwtv, mode 1
+426:   left: None
+427:  right: Some(InternalNumericFault { stage: Environment, reason: UnsupportedRounding, index: 0, band: None })
+428: 
+429: 
+474: thread 'toward_zero_first_then_round_to_nearest_match_run_time_values' (5758) panicked at soneflow/tests/main_loudness_rounding.rs:173:13:
+475: assertion `left == right` failed: round to nearest: band 0: got 6.948751636395681e-1, run-time value 6.948751636395684e-1
+476:   left: 4604434098601348759
+477:  right: 4604434098601348761
+478: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+479: 

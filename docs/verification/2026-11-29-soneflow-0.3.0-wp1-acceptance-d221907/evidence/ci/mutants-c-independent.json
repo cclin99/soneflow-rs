@@ -1,0 +1,22 @@
+[
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:175:27: replace & with | in rounding_bits",
+    "summary": "MissedMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_175_col_27.log",
+    "failures": [],
+    "phase_status": [
+      "Success",
+      "Success"
+    ]
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:175:27: replace & with ^ in rounding_bits",
+    "summary": "MissedMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_175_col_27_001.log",
+    "failures": [],
+    "phase_status": [
+      "Success",
+      "Success"
+    ]
+  }
+]

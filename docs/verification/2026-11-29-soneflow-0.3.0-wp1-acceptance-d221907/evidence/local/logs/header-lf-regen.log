@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cbindgen",
+    "--config",
+    "<WORK_DIR>\\work-local\\audit-cbindgen.toml",
+    "--crate",
+    "soneflow-ffi",
+    "--output",
+    "<WORK_DIR>\\work-local\\audit-soneflow.h"
+  ],
+  "config_git_show_exit": 0,
+  "cbindgen_exit": 0,
+  "header_git_show_exit": 0,
+  "raw_byte_equal": true,
+  "committed_blob_sha256": "d15241c28cd21dd8405f37ed97b2fe01887d2e79f97490e11db462ebad6cb60a",
+  "generated_sha256": "d15241c28cd21dd8405f37ed97b2fe01887d2e79f97490e11db462ebad6cb60a",
+  "config": "exact LF blob from tested commit; source untouched"
+}
+WARN: Skip soneflow-ffi::_ - (not `pub`).
+
+EXIT_CODE=0

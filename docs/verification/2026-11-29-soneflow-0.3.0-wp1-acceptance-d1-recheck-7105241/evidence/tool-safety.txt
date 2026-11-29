@@ -1,0 +1,30 @@
+Reviewed all three tool sources before execution. doc_pairs reads docs/*.md only; contract_tests statically reads documented test source references, never executes tests; redact_paths is restricted to docs or this delivery. No data/private references in contract source targets.
+Contract source targets:
+soneflow-ffi/tests/ffi.rs
+soneflow-ffi/tests/quality_v1.rs
+soneflow-py/tests/test_quality_v1.py
+soneflow-py/tests/test_smoke.py
+soneflow-py/tests/test_stream.py
+soneflow/src/core/calc_slopes/checked_tests.rs
+soneflow/src/numeric_guard.rs
+soneflow/src/sone2phon.rs
+soneflow/src/zwtv/stream/containment_tests.rs
+soneflow/src/zwtv/stream/denormal.rs
+soneflow/tests/api_errors.rs
+soneflow/tests/core_characterization.rs
+soneflow/tests/determinism.rs
+soneflow/tests/fp_environment.rs
+soneflow/tests/hash_gate.rs
+soneflow/tests/l4_batch_fault.rs
+soneflow/tests/low_freq_correction.rs
+soneflow/tests/main_loudness_rounding.rs
+soneflow/tests/nl_zero_init.rs
+soneflow/tests/output_grid.rs
+soneflow/tests/simd_dispatch.rs
+soneflow/tests/simd_parity.rs
+soneflow/tests/stream_alloc.rs
+soneflow/tests/stream_contract.rs
+soneflow/tests/stream_fault_rt.rs
+soneflow/tests/stream_no_rayon.rs
+soneflow/tests/stream_scalar.rs
+soneflow/tests/zup_eps.rs

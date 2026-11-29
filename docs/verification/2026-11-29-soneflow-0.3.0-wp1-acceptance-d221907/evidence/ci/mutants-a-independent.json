@@ -1,0 +1,704 @@
+[
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:120:5: replace read_rounding_environment -> RoundingEnvironment with Default::default()",
+    "summary": "Unviable",
+    "log": "log/soneflow__src__numeric_guard.rs_line_120_col_5.log",
+    "failures": [],
+    "phase_status": [
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {}
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:173:5: replace rounding_bits -> Option<u32> with None",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_173_col_5.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+      "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+      "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+      "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+      "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+      "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+      "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+      "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+      "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic",
+      "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+      "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery",
+      "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset",
+      "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite",
+      "zwtv_output_is_bitwise_deterministic_over_20_runs",
+      "quality_stream_calls_name_the_wrong_environment",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "zwtv_backend_hashes_match_frozen_snapshot",
+      "temporal_extreme_fault_does_not_poison_reusable_processor",
+      "zwtv_25hz_119db_sine_max_is_pinned",
+      "zwst_25hz_119db_sine_is_pinned",
+      "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+      "both_initialisations_agree_when_the_signal_ends_in_silence",
+      "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+      "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+      "batch_prefix_is_invariant_to_the_future_tail",
+      "processor_reuse_does_not_leak_state_between_calls",
+      "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+      "shortest_legal_input_is_4800_samples_and_50_points",
+      "every_point_is_prefix_determined_under_real_continuation",
+      "frame_count_is_ceil_of_ceil_for_every_field",
+      "every_point_is_prefix_determined_under_zero_padding",
+      "time_axis_is_an_exact_2ms_grid_from_zero",
+      "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+      "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+        "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+        "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+        "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+        "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic",
+        "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+        "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery",
+        "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset"
+      ],
+      "api_errors": [
+        "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite"
+      ],
+      "determinism": [
+        "zwtv_output_is_bitwise_deterministic_over_20_runs"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "hash_gate": [
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "l4_batch_fault": [
+        "temporal_extreme_fault_does_not_poison_reusable_processor"
+      ],
+      "low_freq_correction": [
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "zwst_25hz_119db_sine_is_pinned",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped"
+      ],
+      "nl_zero_init": [
+        "both_initialisations_agree_when_the_signal_ends_in_silence",
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "batch_prefix_is_invariant_to_the_future_tail",
+        "processor_reuse_does_not_leak_state_between_calls",
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero"
+      ],
+      "output_grid": [
+        "shortest_legal_input_is_4800_samples_and_50_points",
+        "every_point_is_prefix_determined_under_real_continuation",
+        "frame_count_is_ceil_of_ceil_for_every_field",
+        "every_point_is_prefix_determined_under_zero_padding",
+        "time_axis_is_an_exact_2ms_grid_from_zero"
+      ],
+      "stream_contract": [
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero"
+      ],
+      "stream_fault_rt": [
+        "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:173:5: replace rounding_bits -> Option<u32> with Some(0)",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_173_col_5_001.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "quality_stream_calls_name_the_wrong_environment",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "toward_zero_first_then_round_to_nearest_match_run_time_values"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "main_loudness_rounding": [
+        "toward_zero_first_then_round_to_nearest_match_run_time_values"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:173:5: replace rounding_bits -> Option<u32> with Some(1)",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_173_col_5_002.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+      "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+      "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+      "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+      "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+      "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+      "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+      "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery",
+      "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset",
+      "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+      "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic",
+      "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite",
+      "zwtv_output_is_bitwise_deterministic_over_20_runs",
+      "quality_stream_calls_name_the_wrong_environment",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "zwtv_backend_hashes_match_frozen_snapshot",
+      "temporal_extreme_fault_does_not_poison_reusable_processor",
+      "zwst_25hz_119db_sine_is_pinned",
+      "zwtv_25hz_119db_sine_max_is_pinned",
+      "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+      "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+      "both_initialisations_agree_when_the_signal_ends_in_silence",
+      "processor_reuse_does_not_leak_state_between_calls",
+      "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+      "batch_prefix_is_invariant_to_the_future_tail",
+      "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+      "shortest_legal_input_is_4800_samples_and_50_points",
+      "every_point_is_prefix_determined_under_zero_padding",
+      "frame_count_is_ceil_of_ceil_for_every_field",
+      "every_point_is_prefix_determined_under_real_continuation",
+      "time_axis_is_an_exact_2ms_grid_from_zero",
+      "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+      "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+        "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+        "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+        "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+        "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+        "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery",
+        "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic"
+      ],
+      "api_errors": [
+        "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite"
+      ],
+      "determinism": [
+        "zwtv_output_is_bitwise_deterministic_over_20_runs"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "hash_gate": [
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "l4_batch_fault": [
+        "temporal_extreme_fault_does_not_poison_reusable_processor"
+      ],
+      "low_freq_correction": [
+        "zwst_25hz_119db_sine_is_pinned",
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped"
+      ],
+      "nl_zero_init": [
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "both_initialisations_agree_when_the_signal_ends_in_silence",
+        "processor_reuse_does_not_leak_state_between_calls",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "batch_prefix_is_invariant_to_the_future_tail",
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero"
+      ],
+      "output_grid": [
+        "shortest_legal_input_is_4800_samples_and_50_points",
+        "every_point_is_prefix_determined_under_zero_padding",
+        "frame_count_is_ceil_of_ceil_for_every_field",
+        "every_point_is_prefix_determined_under_real_continuation",
+        "time_axis_is_an_exact_2ms_grid_from_zero"
+      ],
+      "stream_contract": [
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero"
+      ],
+      "stream_fault_rt": [
+        "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:180:35: replace & with | in rounding_bits",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_180_col_35.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+      "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+      "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+      "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+      "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+      "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+      "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+      "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic",
+      "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+      "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset",
+      "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery",
+      "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite",
+      "zwtv_output_is_bitwise_deterministic_over_20_runs",
+      "quality_stream_calls_name_the_wrong_environment",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "zwtv_backend_hashes_match_frozen_snapshot",
+      "temporal_extreme_fault_does_not_poison_reusable_processor",
+      "zwst_25hz_119db_sine_is_pinned",
+      "zwtv_25hz_119db_sine_max_is_pinned",
+      "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+      "both_initialisations_agree_when_the_signal_ends_in_silence",
+      "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+      "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+      "batch_prefix_is_invariant_to_the_future_tail",
+      "processor_reuse_does_not_leak_state_between_calls",
+      "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+      "every_point_is_prefix_determined_under_real_continuation",
+      "shortest_legal_input_is_4800_samples_and_50_points",
+      "every_point_is_prefix_determined_under_zero_padding",
+      "frame_count_is_ceil_of_ceil_for_every_field",
+      "time_axis_is_an_exact_2ms_grid_from_zero",
+      "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+      "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+        "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+        "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+        "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic",
+        "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+        "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset",
+        "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery"
+      ],
+      "api_errors": [
+        "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite"
+      ],
+      "determinism": [
+        "zwtv_output_is_bitwise_deterministic_over_20_runs"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "hash_gate": [
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "l4_batch_fault": [
+        "temporal_extreme_fault_does_not_poison_reusable_processor"
+      ],
+      "low_freq_correction": [
+        "zwst_25hz_119db_sine_is_pinned",
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped"
+      ],
+      "nl_zero_init": [
+        "both_initialisations_agree_when_the_signal_ends_in_silence",
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "batch_prefix_is_invariant_to_the_future_tail",
+        "processor_reuse_does_not_leak_state_between_calls",
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero"
+      ],
+      "output_grid": [
+        "every_point_is_prefix_determined_under_real_continuation",
+        "shortest_legal_input_is_4800_samples_and_50_points",
+        "every_point_is_prefix_determined_under_zero_padding",
+        "frame_count_is_ceil_of_ceil_for_every_field",
+        "time_axis_is_an_exact_2ms_grid_from_zero"
+      ],
+      "stream_contract": [
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero"
+      ],
+      "stream_fault_rt": [
+        "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:180:35: replace & with ^ in rounding_bits",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_180_col_35_001.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+      "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+      "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+      "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+      "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+      "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+      "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+      "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+      "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic",
+      "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+      "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery",
+      "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset",
+      "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite",
+      "zwtv_output_is_bitwise_deterministic_over_20_runs",
+      "quality_stream_calls_name_the_wrong_environment",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "zwtv_backend_hashes_match_frozen_snapshot",
+      "temporal_extreme_fault_does_not_poison_reusable_processor",
+      "zwst_25hz_119db_sine_is_pinned",
+      "zwtv_25hz_119db_sine_max_is_pinned",
+      "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+      "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+      "both_initialisations_agree_when_the_signal_ends_in_silence",
+      "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+      "batch_prefix_is_invariant_to_the_future_tail",
+      "processor_reuse_does_not_leak_state_between_calls",
+      "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+      "frame_count_is_ceil_of_ceil_for_every_field",
+      "every_point_is_prefix_determined_under_zero_padding",
+      "every_point_is_prefix_determined_under_real_continuation",
+      "shortest_legal_input_is_4800_samples_and_50_points",
+      "time_axis_is_an_exact_2ms_grid_from_zero",
+      "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+      "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+        "core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+        "zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity",
+        "zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output",
+        "zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic",
+        "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+        "zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery",
+        "zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset"
+      ],
+      "api_errors": [
+        "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite"
+      ],
+      "determinism": [
+        "zwtv_output_is_bitwise_deterministic_over_20_runs"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "hash_gate": [
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "l4_batch_fault": [
+        "temporal_extreme_fault_does_not_poison_reusable_processor"
+      ],
+      "low_freq_correction": [
+        "zwst_25hz_119db_sine_is_pinned",
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped"
+      ],
+      "nl_zero_init": [
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "both_initialisations_agree_when_the_signal_ends_in_silence",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "batch_prefix_is_invariant_to_the_future_tail",
+        "processor_reuse_does_not_leak_state_between_calls",
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero"
+      ],
+      "output_grid": [
+        "frame_count_is_ceil_of_ceil_for_every_field",
+        "every_point_is_prefix_determined_under_zero_padding",
+        "every_point_is_prefix_determined_under_real_continuation",
+        "shortest_legal_input_is_4800_samples_and_50_points",
+        "time_axis_is_an_exact_2ms_grid_from_zero"
+      ],
+      "stream_contract": [
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero"
+      ],
+      "stream_fault_rt": [
+        "fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:180:28: replace >> with << in rounding_bits",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_180_col_28.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "quality_stream_calls_name_the_wrong_environment",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "toward_zero_first_then_round_to_nearest_match_run_time_values"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "main_loudness_rounding": [
+        "toward_zero_first_then_round_to_nearest_match_run_time_values"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:192:5: replace read_fpcr -> u64 with 0",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_192_col_5.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr",
+      "quality_stream_calls_name_the_wrong_environment",
+      "push_and_flush_restore_fpcr_and_fpsr",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "toward_zero_first_then_round_to_nearest_match_run_time_values"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+        "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "push_and_flush_restore_fpcr_and_fpsr",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "main_loudness_rounding": [
+        "toward_zero_first_then_round_to_nearest_match_run_time_values"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:192:5: replace read_fpcr -> u64 with 1",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_192_col_5_001.log",
+    "failures": [
+      "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+      "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+      "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr",
+      "quality_stream_calls_name_the_wrong_environment",
+      "push_and_flush_restore_fpcr_and_fpsr",
+      "batch_calls_reject_every_directed_rounding_mode",
+      "toward_zero_first_then_round_to_nearest_match_run_time_values"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64",
+        "numeric_guard::tests::fpcr_rounding_modes_are_read_only",
+        "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+      ],
+      "fp_environment": [
+        "quality_stream_calls_name_the_wrong_environment",
+        "push_and_flush_restore_fpcr_and_fpsr",
+        "batch_calls_reject_every_directed_rounding_mode"
+      ],
+      "main_loudness_rounding": [
+        "toward_zero_first_then_round_to_nearest_match_run_time_values"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:208:5: replace write_fpcr with ()",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_208_col_5.log",
+    "failures": [
+      "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:217:5: replace read_fpsr -> u64 with 0",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_217_col_5.log",
+    "failures": [
+      "push_and_flush_restore_fpcr_and_fpsr"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "fp_environment": [
+        "push_and_flush_restore_fpcr_and_fpsr"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:217:5: replace read_fpsr -> u64 with 1",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_217_col_5_001.log",
+    "failures": [
+      "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr",
+      "push_and_flush_restore_fpcr_and_fpsr"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+      ],
+      "fp_environment": [
+        "push_and_flush_restore_fpcr_and_fpsr"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/numeric_guard.rs:233:5: replace write_fpsr with ()",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__numeric_guard.rs_line_233_col_5.log",
+    "failures": [
+      "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr",
+      "push_and_flush_restore_fpcr_and_fpsr"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+      ],
+      "fp_environment": [
+        "push_and_flush_restore_fpcr_and_fpsr"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/zwtv/stream/denormal.rs:57:23: replace << with >>",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__zwtv__stream__denormal.rs_line_57_col_23.log",
+    "failures": [
+      "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+      ]
+    }
+  },
+  {
+    "mutant": "soneflow/src/zwtv/stream/denormal.rs:71:9: replace <impl Drop for DenormalGuard>::drop with ()",
+    "summary": "CaughtMutant",
+    "log": "log/soneflow__src__zwtv__stream__denormal.rs_line_71_col_9.log",
+    "failures": [
+      "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr",
+      "push_and_flush_restore_fpcr_and_fpsr"
+    ],
+    "phase_status": [
+      "Success",
+      {
+        "Failure": 101
+      }
+    ],
+    "failures_by_target": {
+      "soneflow": [
+        "zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr"
+      ],
+      "fp_environment": [
+        "push_and_flush_restore_fpcr_and_fpsr"
+      ]
+    }
+  }
+]

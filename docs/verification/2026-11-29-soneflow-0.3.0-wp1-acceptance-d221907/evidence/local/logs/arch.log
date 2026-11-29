@@ -1,0 +1,23 @@
+{"cwd": "<WORK_DIR>\\repo", "argv": ["python", "tools/arch_check.py", "--skip-crap"], "environment": {"CARGO_TARGET_DIR": "<WORK_DIR>\\work-local\\target", "TEMP": "<WORK_DIR>\\work-local\\tmp", "HASH_GATE_DUMP_ONLY": "0", "REQUIRE_AVX2": "1"}}
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: SKIPPED (--skip-crap)
+size: PASS
+forbid: PASS
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+EXIT_CODE=0

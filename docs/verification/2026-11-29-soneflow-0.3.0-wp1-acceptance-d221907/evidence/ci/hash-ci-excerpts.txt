@@ -1,0 +1,16 @@
+run 46253846890 L6401 test (ubuntu-24.04-arm)	print the Python contract hashes (linux aarch64)	2026-11-29T10:48:23.4333763Z py-contract: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500
+run 46253846890 L6402 test (ubuntu-24.04-arm)	print the Python contract hashes (linux aarch64)	2026-11-29T10:48:23.6788989Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537
+run 46254458749 L5409 test (ubuntu-24.04-arm)	print the Python contract hashes (linux aarch64)	2026-11-29T10:56:07.2075468Z py-contract: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500
+run 46254458749 L5410 test (ubuntu-24.04-arm)	print the Python contract hashes (linux aarch64)	2026-11-29T10:56:07.4459624Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537
+run 46254458749 L5984 py (windows-latest)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:59.7450847Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))
+run 46254458749 L5987 py (windows-latest)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:59.7452924Z py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))
+run 46254458749 L5988 py (windows-latest)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:59.7453370Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))
+run 46254458749 L6607 py (macos-15)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:31.2026040Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))
+run 46254458749 L6610 py (macos-15)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:31.2027690Z py-contract mosqito_tail: n=0x8347e1379f1f3f43 (dump only, not asserted, on ('darwin', 'aarch64'))
+run 46254458749 L6611 py (macos-15)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:31.2028720Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))
+run 46254458749 L8271 py (ubuntu-24.04-arm)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:21.4750658Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))
+run 46254458749 L8274 py (ubuntu-24.04-arm)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:21.4752107Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd (asserted on ('linux', 'aarch64'))
+run 46254458749 L8275 py (ubuntu-24.04-arm)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:21.4753118Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))
+run 46254458749 L8894 py (ubuntu-latest)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:12.7588493Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))
+run 46254458749 L8897 py (ubuntu-latest)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:12.7589912Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))
+run 46254458749 L8898 py (ubuntu-latest)	install wheel into clean venv, run smoke suite	2026-11-29T10:53:12.7590757Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))

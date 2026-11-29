@@ -1,0 +1,6 @@
+{"cwd": "<WORK_DIR>\\repo\\soneflow-ffi", "argv": ["cargo", "clippy", "--all-targets", "--all-features", "--", "-D", "warnings"], "environment": {"CARGO_TARGET_DIR": "<WORK_DIR>\\work-local\\target", "TEMP": "<WORK_DIR>\\work-local\\tmp", "HASH_GATE_DUMP_ONLY": "0", "REQUIRE_AVX2": "1"}}
+    Checking soneflow v0.2.1 (<WORK_DIR>\repo\soneflow)
+    Checking soneflow-ffi v0.2.1 (<WORK_DIR>\repo\soneflow-ffi)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.97s
+
+EXIT_CODE=0

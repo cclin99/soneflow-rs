@@ -1,0 +1,64 @@
+[
+  {
+    "name": "source-sha",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "<WORK_DIR>/repo",
+    "exit_code": 0
+  },
+  {
+    "name": "source-status",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "<WORK_DIR>/repo",
+    "exit_code": 0
+  },
+  {
+    "name": "source-diff",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>/repo",
+    "exit_code": 0
+  },
+  {
+    "name": "source-remotes",
+    "argv": [
+      "git",
+      "remote",
+      "-v"
+    ],
+    "cwd": "<WORK_DIR>/repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redact-pass",
+    "argv": [
+      "<PYTHON>",
+      "tools/redact_paths.py",
+      "<DELIVERY>"
+    ],
+    "cwd": "<WORK_DIR>/repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redact-check",
+    "argv": [
+      "<PYTHON>",
+      "tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "<DELIVERY>"
+    ],
+    "cwd": "<WORK_DIR>/repo",
+    "exit_code": 0
+  }
+]
