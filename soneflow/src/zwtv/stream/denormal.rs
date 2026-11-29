@@ -131,8 +131,11 @@ mod tests {
             let inside = {
                 let _guard = DenormalGuard::new();
                 let fz = fpcr() & FZ;
-                // 2^-1022 / 2^20 is subnormal: zero under FZ.
-                let tiny = black_box(f64::MIN_POSITIVE) / black_box(1048576.0);
+                // 2^-1022 / 2^20 is subnormal: zero under FZ. The compiler does
+                // not order FP arithmetic after an FPCR write, so the quotient
+                // goes through `black_box` here, while the guard still lives;
+                // otherwise the division may run after the guard is dropped.
+                let tiny = black_box(black_box(f64::MIN_POSITIVE) / black_box(1048576.0));
                 (fz, tiny.to_bits())
             };
             seen.push((entry_fz, control, inside, fpcr(), fpsr()));

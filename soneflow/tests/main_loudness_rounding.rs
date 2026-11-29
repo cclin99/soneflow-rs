@@ -189,8 +189,10 @@ fn toward_zero_first_then_round_to_nearest_match_run_time_values() {
     let _restore = control::Restore(entry);
 
     control::write((entry & !control::ROUNDING_BITS) | control::TOWARD_ZERO);
-    let got_rz = main_loudness(&spec, FieldType::Free).unwrap();
-    let want_rz = reference::main_loudness_free(&spec);
+    // The compiler does not order FP arithmetic after an MXCSR or FPCR write:
+    // `black_box` makes both results exist before the mode is switched back.
+    let got_rz = std::hint::black_box(main_loudness(&spec, FieldType::Free).unwrap());
+    let want_rz = std::hint::black_box(reference::main_loudness_free(&spec));
     assert_bitwise(&got_rz, &want_rz, "toward zero");
 
     control::write(entry);
