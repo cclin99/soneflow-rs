@@ -545,6 +545,75 @@ class PlaceholderBoundaryCoverage(unittest.TestCase):
                     self.assertEqual(redact_paths.redact_text(first), (first, 0))
 
 
+class EscapeShapeCoverage(unittest.TestCase):
+    def brief_cases(self):
+        for width in (1, 2):
+            sep = "\\" * width
+            yield '"b\'/* soneflow C ABI v1 ' + sep + "xe2" + sep + "x80" + sep + "x94 batch'\""
+            yield '"a' + sep + "n" + sep + 'tb"'
+            yield '"line' + sep + "r" + sep + 'nnext"'
+            yield '"caf' + sep + "u00e9" + sep + 'u00e8"'
+            yield '"' + sep + "x00" + sep + 'x01"'
+
+    def test_brief_json_and_plain_escapes_are_unchanged(self):
+        for text in self.brief_cases():
+            with self.subTest(text=text):
+                self.assertEqual(redact_paths.redact_text(text), (text, 0))
+
+    def test_check_accepts_brief_escapes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "escapes.log"
+            text = "\n".join(self.brief_cases()) + "\n"
+            path.write_text(text, encoding="utf-8")
+            self.assertEqual(run("--check", "--strict", str(path)), (0, "clean\n", ""))
+            self.assertEqual(path.read_text(encoding="utf-8"), text)
+
+    def test_both_escape_shapes_are_preserved(self):
+        hosts = (*"nrtbfvae0", "xe2", "xAF", "u00e9", "U0001F600")
+        shares = (*"nrtbfvae0", '"', "'", "\\", "x80", "u00e8", "U0001F601")
+        for width in (1, 2, 4):
+            sep = "\\" * width
+            for host in hosts:
+                for share in shares:
+                    text = sep * 2 + host + sep + share + "tail" + sep + "x"
+                    with self.subTest(text=text):
+                        self.assertEqual(redact_paths.redact_text(text), (text, 0))
+
+    def test_one_sided_escape_and_ordinary_unc_still_redact(self):
+        pairs = [(host, "data") for host in
+                 (*"nrtbfvae0", "xe2", "u00e9", "U0001F600")]
+        pairs += [("fileserver", share) for share in
+                  (*"nrtbfvae0", "x80", "u00e8", "U0001F601")]
+        pairs += [("workstation", "share")]
+        for prefix in ("", " ", '"', "'", "="):
+            for width in (1, 2, 4):
+                sep = "\\" * width
+                for host, share in pairs:
+                    text = prefix + sep * 2 + host + sep + share + sep + "x"
+                    with self.subTest(text=text):
+                        expected = prefix + "<UNC_SHARE>" + sep + "x"
+                        self.assertEqual(redact_paths.redact_text(text), (expected, 1))
+                        self.assertEqual(redact_paths.redact_text(expected), (expected, 0))
+
+    def test_escape_host_requires_full_match_and_exact_case(self):
+        for host, share in (("xe2host", "x80"), ("nt", "n"), ("q", "n"),
+                            ("xE", "x80"), ("xGG", "n"), ("X00", "n"),
+                            ("u000", "n"), ("u00000", "n"), ("U0000", "n"),
+                            ("U000000000", "n"), ("xe2", "X80"),
+                            ("xe2", "x8"), ("xe2", "xGG"), ("xe2", "q")):
+            sep = "\\"
+            text = sep * 2 + host + sep + share + sep + "x"
+            with self.subTest(text=text):
+                self.assertEqual(redact_paths.redact_text(text), ("<UNC_SHARE>" + sep + "x", 1))
+
+    def test_escape_exception_does_not_exempt_other_paths_on_same_line(self):
+        escaped = "\\" * 2 + "xe2" + "\\" * 2 + "x80"
+        path = "\\" * 2 + "xe2" + "\\" + "data" + "\\" + "x"
+        text = escaped + " path=" + path
+        self.assertEqual(redact_paths.redact_text(text),
+                         (escaped + " path=<UNC_SHARE>\\x", 1))
+
+
 class StrictConfigurationCoverage(unittest.TestCase):
     def test_ci_uses_strict(self):
         text = (TOOLS.parent / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
