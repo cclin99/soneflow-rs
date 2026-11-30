@@ -185,8 +185,9 @@ def rca_has_functions(path: Path) -> bool:
 def check_diagnostics(data: dict, entries: list, classifiers: dict) -> tuple:
     """Reconcile cargo-crap 0.4.3 file counts and classify every unmatched file.
 
-    Its examples may be truncated: incomplete source-only lists fail closed,
-    because omitted paths cannot be proved to be tests or function-free.
+    Its examples are capped at ten. Recover remaining paths from null-coverage
+    entries only when their union reconciles exactly with source_only.count.
+    Otherwise fail closed: omitted paths cannot be classified safely.
     LCOV-only files (e.g. integration tests) are counted, not product omissions.
     """
     diagnostics = data.get('diagnostics') if isinstance(data, dict) else None
@@ -205,8 +206,12 @@ def check_diagnostics(data: dict, entries: list, classifiers: dict) -> tuple:
         if not isinstance(examples, list) or any(not isinstance(p, str) for p in examples):
             raise ValueError('source_only.examples must be a path list')
         missing = {Path(p).resolve() for p in examples}
-        if len(examples) != source['count'] or len(missing) != len(examples):
+        if len(missing) != len(examples):
             raise ValueError('source_only list incomplete or duplicated')
+        if len(missing) < source['count'] and len(missing) == 10:
+            missing |= {Path(e['file']).resolve() for e in entries if e.get('coverage') is None}
+        if len(missing) != source['count']:
+            raise ValueError('source_only list incomplete or inconsistent with null-coverage entries')
         metric_files = {Path(e['file']).resolve() for e in entries}
         if len(metric_files | missing) > analyzed or len(metric_files - missing) > matched:
             raise ValueError('entry file counts disagree with diagnostics')
@@ -229,7 +234,8 @@ def check_diagnostics(data: dict, entries: list, classifiers: dict) -> tuple:
             violations.append(f'diagnostics: unmatched product file {path}')
         else:
             exemptions.append(f'{path}: RCA reports no functions')
-    return violations, {'diagnostics': diagnostics, 'exemptions': exemptions}
+    return violations, {'diagnostics': diagnostics, 'exemptions': exemptions,
+                        'unmatched_files': [str(p) for p in sorted(missing)]}
 
 
 def validate_crap_rules(rules: dict) -> None:
