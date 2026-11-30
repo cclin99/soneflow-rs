@@ -10,6 +10,11 @@ happened in a private repository and is not published.
 
 ### Changed
 
+- Path redaction now covers UTF-16 files, quadruple-backslash paths, UNC
+  shares, driveless and POSIX user homes, spaced profile names, encoded file
+  URLs and hyphen-encoded user homes. It reports files under skipped
+  directories, and CI runs it with `--strict`.
+
 - Python bindings now use PyO3 0.30 and numpy 0.30; building from source
   requires Rust >= 1.85. CI now checks dependency advisories, bans and sources.
 

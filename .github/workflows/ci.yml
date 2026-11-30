@@ -220,7 +220,7 @@ jobs:
       # Committed reports and evidence carry no workstation paths (AGENTS.md).
       # Binary files are listed as skipped and need the manual check the
       # rules ask for; they do not fail this step.
-      - run: python tools/redact_paths.py --check docs
+      - run: python tools/redact_paths.py --check --strict docs
       - run: python tools/doc_pairs.py --check
       # Every test named in docs/BEHAVIOUR-CONTRACTS(.zh-TW).md exists.
       - run: python tools/contract_tests.py
