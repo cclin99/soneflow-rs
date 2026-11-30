@@ -108,5 +108,62 @@ class CheckGate(unittest.TestCase):
             self.assertEqual(fnmetrics.main(), 2)
 
 
+class ClassifierDefects(unittest.TestCase):
+    def classify(self, text, lines, rel="lib.rs"):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            path = repo / "soneflow/src" / rel
+            path.parent.mkdir(parents=True)
+            path.write_text(text, encoding="utf-8")
+            rows = [dict(file=f"soneflow/src/{rel}", start=line) for line in lines]
+            fnmetrics.mark_tests(repo, rows)
+            return [r["test"] for r in rows]
+
+    def test_b1_multiline_attribute_between_cfg_and_module(self):
+        text = '#[cfg(test)]\n#[cfg_attr(\n feature = "x", allow(dead_code)\n)]\nmod t {\nfn helper() {}\n}\n'
+        self.assertEqual(self.classify(text, [6]), [True])
+
+    def test_b2_test_impl_methods(self):
+        self.assertEqual(self.classify('#[cfg(test)]\nimpl Thing {\nfn helper() {}\n}\n', [3]), [True])
+
+    def test_b3_closure_inside_test_function(self):
+        text = '#[cfg(test)]\nfn helper() {\nlet callback = || {};\n}\n'
+        self.assertEqual(self.classify(text, [2, 3]), [True, True])
+
+    def test_b4_literal_braces_cannot_swallow_product(self):
+        for literal in ['"{"', 'r##"{"##', '"x" /* { */']:
+            with self.subTest(literal=literal):
+                text = '#[cfg(test)]\nmod t {\nfn helper() { let s = ' + literal + '; }\n}\nfn product() {}\n}\n'
+                self.assertEqual(self.classify(text, [3, 5]), [True, False])
+
+    def test_b5_test_utils_is_product(self):
+        self.assertEqual(self.classify('#[cfg(test_utils)]\nfn product() {}\n', [2]), [False])
+
+    def test_b5_doc_test_attribute_is_product(self):
+        self.assertEqual(self.classify('/// example: #[test]\nfn product() {}\n', [2]), [False])
+
+    def test_b5_test_named_paths_are_product(self):
+        for rel in ['tests.rs', 'x_tests.rs', 'tests/helper.rs']:
+            with self.subTest(rel=rel):
+                self.assertEqual(self.classify('fn product() {}\n', [1], rel), [False])
+
+    def test_test_attribute_and_nested_external_modules(self):
+        self.assertEqual(self.classify('#[test]\nfn helper() {\nlet f = || {};\n}\n', [2, 3]), [True, True])
+
+
+class AnalyzerCompleteness(CheckGate):
+    def test_b17_one_missing_json_fails_and_names_file(self):
+        (self.repo / 'soneflow/src/missing.rs').write_text('fn broken(', encoding='utf-8')
+        code, out = self.run_tool([function('product', 1, 3, 1, 3)], '--check')
+        self.assertEqual(code, 2)
+        self.assertIn('soneflow/src/missing.rs', out)
+
+    def test_b17_unexpected_json_fails_and_names_file(self):
+        (self.repo / 'soneflow/src/lib.rs').unlink()
+        code, out = self.run_tool([function('product', 1, 3, 1, 3)], '--check')
+        self.assertEqual(code, 2)
+        self.assertIn('soneflow/src/lib.rs', out)
+
+
 if __name__ == "__main__":
     unittest.main()

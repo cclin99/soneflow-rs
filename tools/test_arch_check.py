@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 TOOLS = Path(__file__).resolve().parent
 REPO = TOOLS.parent
@@ -77,7 +78,7 @@ class Crate:
         p = self.root / "crap.json"
         for e in entries:
             e["file"] = str(self.src / e["file"])
-        p.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+        p.write_text(json.dumps({"entries": entries, "diagnostics": diagnostics(entries)}), encoding="utf-8")
         return p
 
     def run(self, crap=None, skip_crap=None):
@@ -98,6 +99,16 @@ class Crate:
 
 def kinds(result):
     return {k for k, v in result["violations"].items() if v}
+
+
+def diagnostics(entries, unmatched=()):
+    files = {e['file'] for e in entries}
+    missing = set(unmatched)
+    matched = len(files - missing)
+    return dict(analyzed_files=len(files | missing), lcov_files=matched,
+                matched_files=matched,
+                source_only=dict(count=len(missing), examples=sorted(missing)),
+                lcov_only=dict(count=0, examples=[]))
 
 
 class ArchitectureGateBehavior(unittest.TestCase):
@@ -357,7 +368,7 @@ def run_control(control):
                     d["crap"] = 999.0
             if metrics == "high":
                 data[0].update(crap=100.0, cyclomatic=9)
-            crap.write_text(json.dumps(data), encoding="utf-8")
+            crap.write_text(json.dumps({"entries": data, "diagnostics": diagnostics(data)}), encoding="utf-8")
         return arch_check.run(src, TOOLS / "arch_rules.toml", crap)
 
 
@@ -675,6 +686,105 @@ class CrapTestModuleFiles(unittest.TestCase):
         self.assertEqual(kinds(result), {"crap"})
         self.assertEqual(len(result["violations"]["crap"]), 1)
         self.assertIn("core/a.rs", result["violations"]["crap"][0])
+
+
+class CompletenessDefects(unittest.TestCase):
+    def fixture(self, rules=RULES, source=None):
+        files = dict(CLEAN)
+        if source is not None:
+            files['core/a.rs'] = source
+        c = Crate(files, rules)
+        self.addCleanup(c.close)
+        entries = [dict(file='core/a.rs', function='f', line=2,
+                        cyclomatic=1, coverage=100.0, crap=1)]
+        p = c.crap(entries)
+        return c, p
+
+    def edit(self, p, mutate):
+        data = json.loads(p.read_text(encoding='utf-8'))
+        mutate(data)
+        p.write_text(json.dumps(data), encoding='utf-8')
+
+    def test_b13_literal_test_module_does_not_reduce_size(self):
+        text = 'const S: &str = r#"#[cfg(test)] mod t {\nstill a string\n}"#;\nfn product() {}\n'
+        self.assertEqual(arch_check.code_lines(text), 4)
+
+    def test_function_level_cfg_test_excluded_from_crap(self):
+        c, p = self.fixture(source='pub fn f() {}\n#[cfg(test)]\nfn helper() {}\n')
+        def change(data):
+            data['entries'][0]['line'] = 1
+            data['entries'].append(dict(data['entries'][0], function='helper', line=3,
+                                        coverage=None, crap=999, cyclomatic=99))
+        self.edit(p, change)
+        self.assertEqual(kinds(c.run(p)), set())
+        self.assertEqual(c.run(p)['info']['crap']['functions'], 1)
+
+    def test_missing_crap_max_is_error_even_without_metrics(self):
+        c, _ = self.fixture(rules=RULES.replace('max = 30.0', ''))
+        with self.assertRaisesRegex(ValueError, 'max'):
+            c.run()
+
+    def test_missing_scope_cc_max_is_error_even_without_metrics(self):
+        c, _ = self.fixture(rules=RULES.replace('cc_max = 8', ''))
+        with self.assertRaisesRegex(ValueError, 'cc_max'):
+            c.run()
+
+    def test_missing_diagnostics_rejected(self):
+        c, p = self.fixture()
+        self.edit(p, lambda d: d.pop('diagnostics'))
+        self.assertIn('diagnostics', ' '.join(c.run(p)['violations']['crap']))
+
+    def test_inconsistent_diagnostics_counts_rejected(self):
+        for key in ['analyzed_files', 'lcov_files', 'matched_files']:
+            with self.subTest(key=key):
+                c, p = self.fixture()
+                self.edit(p, lambda d: d['diagnostics'].__setitem__(key, 99))
+                self.assertIn('diagnostics', ' '.join(c.run(p)['violations']['crap']))
+
+    def test_unmatched_product_file_rejected(self):
+        c, p = self.fixture()
+        def change(d):
+            d['diagnostics'] = diagnostics(d['entries'], [str(c.src / 'core/a.rs')])
+        self.edit(p, change)
+        self.assertIn('unmatched', ' '.join(c.run(p)['violations']['crap']))
+
+    def test_null_product_coverage_rejected(self):
+        c, p = self.fixture()
+        self.edit(p, lambda d: d['entries'][0].__setitem__('coverage', None))
+        self.assertIn('coverage', ' '.join(c.run(p)['violations']['crap']))
+
+    def test_truncated_unmatched_list_rejected(self):
+        c, p = self.fixture()
+        def change(d):
+            d['diagnostics']['analyzed_files'] = 3
+            d['diagnostics']['source_only']['count'] = 2
+        self.edit(p, change)
+        self.assertIn('diagnostics', ' '.join(c.run(p)['violations']['crap']))
+
+    def test_unmatched_constants_need_rca_zero_functions(self):
+        c, p = self.fixture()
+        def change(d):
+            d['diagnostics'] = diagnostics(d['entries'], [str(c.src / 'tables.rs')])
+        self.edit(p, change)
+        with mock.patch.object(arch_check, 'rca_has_functions', return_value=False, create=True) as check:
+            self.assertEqual(kinds(c.run(p)), set())
+            check.assert_called_once()
+
+    def test_unmatched_function_file_without_entries_rejected(self):
+        c, p = self.fixture()
+        self.edit(p, lambda d: d.__setitem__('diagnostics', diagnostics(d['entries'], [str(c.src / 'app.rs')])))
+        with mock.patch.object(arch_check, 'rca_has_functions', return_value=True, create=True):
+            self.assertIn('unmatched', ' '.join(c.run(p)['violations']['crap']))
+
+    def test_unmatched_test_file_does_not_need_rca(self):
+        c, p = self.fixture()
+        with (c.src / 'lib.rs').open('a', encoding='utf-8') as f:
+            f.write('#[cfg(test)] mod test_support;\n')
+        test_file = c.src / 'test_support.rs'
+        test_file.write_text('fn helper() {}\n', encoding='utf-8')
+        self.edit(p, lambda d: d.__setitem__('diagnostics', diagnostics(d['entries'], [str(test_file)])))
+        with mock.patch.object(arch_check, 'rca_has_functions', side_effect=AssertionError('unneeded'), create=True):
+            self.assertEqual(kinds(c.run(p)), set())
 
 
 if __name__ == "__main__":
