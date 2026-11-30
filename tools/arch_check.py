@@ -14,8 +14,10 @@ Checks, from a rules file (TOML):
                 subtrees needs a rule for exactly that module (no inheriting);
 * unsupported - module declarations the parser does not follow (`#[path]`, `mod x;`
                 without a file);
-* crap        - cargo-crap JSON (`--crap`): global CRAP maximum and per-scope
-                cyclomatic-complexity maximum. The metrics must be usable: at least
+* crap        - cargo-crap JSON (`--crap`): global CRAP maximum across workspace
+                crates and per-scope cyclomatic-complexity maximum under `--src`.
+                Unattributed paths are violations; checked counts are per crate.
+                The metrics must be usable: at least
                 one entry under `--src`, and at least one function in every scope.
                 Without `--crap` the gate is incomplete and fails ("SKIPPED"),
                 unless `--skip-crap` is given. Functions in a file that is a
@@ -125,6 +127,36 @@ def check_graph(graph: dict, rules: dict) -> dict:
     }
 
 
+def _crap_crates(src: Path) -> tuple:
+    """Read the enclosing Cargo workspace, without invoking Cargo or scanning sources."""
+    root = src.resolve().parent
+    manifest = root / "Cargo.toml"
+    package = tomllib.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}
+    primary = package.get("package", {}).get("name", root.name)
+    others = {}
+    # --src is a crate's source directory; the workspace may be that crate
+    # itself (a root package) or any enclosing directory.
+    for directory in (root, *root.parents):
+        manifest = directory / "Cargo.toml"
+        if not manifest.is_file():
+            continue
+        workspace = tomllib.loads(manifest.read_text(encoding="utf-8")).get("workspace")
+        if workspace is None:
+            continue
+        excluded = {p.resolve() for pattern in workspace.get("exclude", []) for p in directory.glob(pattern)}
+        for pattern in workspace.get("members", []):
+            for member in directory.glob(pattern):
+                member = member.resolve()
+                manifest = member / "Cargo.toml"
+                if member == root or member in excluded or not manifest.is_file():
+                    continue
+                name = tomllib.loads(manifest.read_text(encoding="utf-8")).get("package", {}).get("name")
+                if name:
+                    others[member] = name
+        break
+    return primary, sorted(others.items(), key=lambda item: len(item[0].parts), reverse=True)
+
+
 def check_crap(src: Path, rules: dict, crap_path, skip: bool = False) -> tuple:
     if crap_path is None:
         if skip:
@@ -141,25 +173,41 @@ def check_crap(src: Path, rules: dict, crap_path, skip: bool = False) -> tuple:
     if not entries:
         violations.append(f"metrics {crap_path} have no entries")
     top, per_scope = [], {s["path"]: 0 for s in scopes}
+    primary, other_crates = _crap_crates(src)
+    per_crate, primary_count = {primary: 0}, 0
     test_only = mg.test_files(src)
     for e in entries:
+        path = Path(e["file"]).resolve()
         try:
-            rel = _rel(src, Path(e["file"]))
+            rel = _rel(src, path)
         except ValueError:
-            continue  # another crate of the same report
-        if rel in test_only:
-            continue  # a cfg(test) module file is test code
-        where = f"{e['function']} {rel}:{e.get('line')}"
+            owner = next(((root, name) for root, name in other_crates if path.is_relative_to(root)), None)
+            if owner is None:
+                violations.append(
+                    f"unattributed metric {e['function']} {e['file']}:{e.get('line')}: "
+                    "path is outside --src and declared workspace crates"
+                )
+                continue
+            root, crate = owner
+            location = f"{crate}/{path.relative_to(root).as_posix()}"
+            rel = None  # primary-crate scope rules never apply to another crate
+        else:
+            if rel in test_only:
+                continue  # preserve the primary crate's cfg(test) file exclusion
+            crate, location = primary, rel
+            primary_count += 1
+        per_crate[crate] = per_crate.get(crate, 0) + 1
+        where = f"{e['function']} {location}:{e.get('line')}"
         top.append((e["crap"], e["cyclomatic"], e.get("coverage"), where))
         if max_crap is not None and e["crap"] > max_crap:
             violations.append(f"CRAP {e['crap']:.1f} > {max_crap} {where}")
         for s in scopes:
-            if not _in_scope(rel, s["path"]):
+            if rel is None or not _in_scope(rel, s["path"]):
                 continue
             per_scope[s["path"]] += 1
             if "cc_max" in s and e["cyclomatic"] > s["cc_max"]:
                 violations.append(f"CC {e['cyclomatic']:.0f} > {s['cc_max']} ({s['path']}) {where}")
-    if entries and not top:
+    if entries and not primary_count:
         violations.append(f"metrics {crap_path} have no entry under {src}")
     for path, count in per_scope.items():
         if top and count == 0:
@@ -167,6 +215,7 @@ def check_crap(src: Path, rules: dict, crap_path, skip: bool = False) -> tuple:
     top.sort(key=lambda r: -r[0])
     return violations, {
         "functions": len(top),
+        "per_crate": per_crate,
         "per_scope": per_scope,
         "top": [f"CRAP {c:.1f} CC {cc:.0f} cov {cov} {w}" for c, cc, cov, w in top[:10]],
     }
@@ -291,6 +340,7 @@ def report(result: dict) -> str:
         out.append(f"{kind}: {'PASS' if not items else f'FAIL ({len(items)})'}")
         out += [f"  {i}" for i in items]
     if "skipped" not in crap:
+        out.append("crap per crate: " + ", ".join(f"{name}: {count}" for name, count in sorted(crap["per_crate"].items())))
         out.append(f"crap: {crap['functions']} functions {crap['per_scope']}, highest:")
         out += [f"  {t}" for t in crap["top"]]
     out.append("largest files (non-test code lines):")
