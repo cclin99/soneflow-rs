@@ -6,17 +6,17 @@ All notable changes to this project will be documented here. The project follows
 This repository restarts the version series at 0.1.0. Earlier development
 happened in a private repository and is not published.
 
-## Unreleased
+## 0.3.0 - 2026-11-30
+
+aarch64 (Linux, and macOS on Apple Silicon) now computes, on the checked
+scalar path: there is no fast path and no NEON kernel yet. The public API does
+not change. On x86-64, under round-to-nearest, output is bit for bit that of
+0.2.1 built on the same machine. Building from source requires Rust 1.88 or
+newer, declared as `rust-version` in all three crates from 0.3.0 on. Earlier
+releases did not declare it: their library already needed Rust 1.87 and their
+tests Rust 1.88.
 
 ### Changed
-
-- Path redaction now covers UTF-16 files, quadruple-backslash paths, UNC
-  shares, driveless and POSIX user homes, spaced profile names, encoded file
-  URLs and hyphen-encoded user homes. It reports files under skipped
-  directories, and CI runs it with `--strict`.
-
-- Python bindings now use PyO3 0.30 and numpy 0.30; building from source
-  requires Rust >= 1.85. CI now checks dependency advisories, bans and sources.
 
 - aarch64 (Linux, and macOS on Apple Silicon): the batch functions and the
   stream calls with quality records compute instead of returning
@@ -27,38 +27,62 @@ happened in a private repository and is not published.
   and leaves the caller's FPCR and FPSR as it found them. aarch64 runs on
   the checked scalar path: no fast path, no NEON kernel. Behaviour and
   output on x86-64 are unchanged.
+- Python bindings now use PyO3 0.30 and numpy 0.30. PyO3 0.30 itself needs
+  Rust 1.85, but the build as a whole needs Rust 1.88 (next item).
+- `soneflow`, `soneflow-ffi` and `soneflow-py` declare
+  `rust-version = "1.88"`, which covers the libraries and the tests. Since
+  0.1.0 the `soneflow` library has called `u64::is_multiple_of` (stable from
+  Rust 1.87; with Rust 1.85 it does not compile) and its tests have called
+  `<[T]>::as_chunks` (stable from Rust 1.88), so earlier releases needed
+  these versions without declaring them.
 
 ### Documentation
 
 - The README, roadmap, behaviour contracts and release checklist describe
   aarch64 as computing and covered by CI, and say that macOS has no frozen
   hash values (its hash checks print and assert nothing).
-
 - The README lists, under its current boundaries, when a stream computes the
   cached main loudness factors in its first `push` instead of at creation.
 - The release checklist asks for the `pow` relocation check on every release
-  `soneflow` rlib, one per feature set built. The roadmap's execution order
-  mentions 0.2.1.
-- The README's measured results were taken again for 0.2.1 (speed, and
-  agreement with MoSQITo 1.2.1 on the synthetic fixtures). The agreement
-  figures are those of 0.2.0.
+  `soneflow` rlib, one per feature set built.
 - The roadmap now limits soneflow to the Zwicker model (loudness, then
   sharpness) and lists the Sottek hearing model (ECMA-418-2, with roughness
   and fluctuation strength), the plug-in and the panel as separate projects.
-  It also says that aarch64 is not covered by CI yet and what has to be
-  closed when it is.
-- The README and the roadmap said that ARM uses the scalar path. It is not
-  usable yet: on aarch64 the batch functions and the stream calls with
-  quality records return `UnsupportedEnvironment`, and the plain stream
-  calls run on the slower checked path (seen on Linux aarch64 and macOS M1
-  runners on 2026-11-28). Both now say so.
+- The roadmap's current state and execution order cover 0.3.0; the next main
+  line is sharpness and the aarch64 NEON kernel. The release checklist's
+  measured-results step names 0.3.0.
+- The behaviour contracts name PyO3 0.30's `detach`, not `allow_threads`, as
+  the place where the Python binding releases the GIL; no test checks it yet.
+- The README quick start and `CONTRIBUTING.md` state the Rust 1.88 minimum.
+- The `soneflow` package description says AVX2 on x86-64 and scalar on
+  aarch64, and `CITATION.cff` lists `aarch64` among its keywords.
 
 ### Tools
 
-- `tools/redact_paths.py` also replaces WSL spellings of a drive
-  (`/mnt/<drive>/...`) and drive-root directories whose name only starts with
-  a repository name (new placeholder `<WORK_DIR>`). Paths elsewhere on a
-  workstation are still not recognised and need a manual read.
+- `tools/redact_paths.py` covers more path spellings: UTF-16 files,
+  quadruple-backslash paths, UNC shares, driveless and POSIX user homes,
+  spaced profile names, encoded file URLs, hyphen-encoded user homes, WSL
+  spellings of a drive (`/mnt/<drive>/...`) and drive-root directories whose
+  name only starts with a repository name (new placeholder `<WORK_DIR>`). It
+  reports files under skipped directories, and CI runs it with `--strict`.
+  Paths elsewhere on a workstation are still not recognised and need a
+  manual read.
+- CI checks dependency advisories, bans and sources (`cargo deny`).
+- CI compiles and runs the C smoke test `soneflow-ffi/tests/quality_v1_smoke.c`
+  on all four FFI runners (Windows, Linux x86-64, Linux aarch64, macOS).
+- CI checks the default-feature Rust API of `soneflow` against the preceding
+  release tag with `cargo-semver-checks` 0.51.0.
+- `tools/arch_check.py` checks the CRAP limits for every workspace crate, not
+  only `soneflow`.
+- `tools/fnmetrics.py`, `tools/module_graph.py` and `tools/arch_check.py`
+  share one test-code classifier, `tools/rust_source.py`.
+- `tools/fnmetrics.py` fails when the analyzer fails, its JSON output for a
+  file is missing, or the output cannot be parsed.
+- `tools/arch_check.py` checks the diagnostics that cargo-crap reports
+  against its metric entries and fails on unmatched product files.
+- `tools/arch_check.py` fails when a CRAP rule in `tools/arch_rules.toml`
+  lacks a required key.
+- `tools/arch_check.py` no longer counts test functions in the CRAP check.
 
 ## 0.2.1 - 2026-11-28
 
