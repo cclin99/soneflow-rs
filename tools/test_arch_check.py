@@ -167,6 +167,53 @@ class ArchitectureGateBehavior(unittest.TestCase):
         result = c.run(crap)
         self.assertEqual(kinds(result), {"crap"})
 
+    def workspace_metrics(self, crap_value, file="src/lib.rs"):
+        c = self.crate(CLEAN)
+        (c.root / "Cargo.toml").write_text(
+            '[package]\nname = "soneflow"\nversion = "0.1.0"\n'
+            '[workspace]\nmembers = ["soneflow-ffi"]\n', encoding="utf-8")
+        ffi = c.root / "soneflow-ffi"
+        (ffi / "src" / "core").mkdir(parents=True)
+        (ffi / "Cargo.toml").write_text(
+            '[package]\nname = "soneflow-ffi"\nversion = "0.1.0"\n', encoding="utf-8")
+        (ffi / file).write_text("pub fn ffi_probe() {}\n", encoding="utf-8")
+        metrics = c.crap([
+            {"file": "core/a.rs", "function": "f", "line": 2,
+             "cyclomatic": 1.0, "coverage": 100.0, "crap": 1.0},
+            {"file": str(ffi / file), "function": "ffi_probe", "line": 1,
+             "cyclomatic": 20.0, "coverage": 100.0, "crap": crap_value},
+        ])
+        return c, metrics
+
+    def test_other_workspace_crate_exceeding_crap_limit_fails(self):
+        c, metrics = self.workspace_metrics(31.0)
+        code, out = c.cli("--crap", str(metrics))
+        self.assertEqual(code, 1, out)
+        self.assertIn("CRAP 31.0 > 30.0", out)
+        self.assertIn("soneflow-ffi/src/lib.rs", out)
+
+    def test_other_workspace_crate_is_counted_without_primary_scope_limits(self):
+        c, metrics = self.workspace_metrics(20.0, "src/core/probe.rs")
+        code, out = c.cli("--crap", str(metrics))
+        self.assertEqual(code, 0, out)
+        info = c.run(metrics)["info"]["crap"]
+        self.assertEqual(info["functions"], 2)
+        self.assertEqual(info["per_crate"], {"soneflow": 1, "soneflow-ffi": 1})
+        self.assertEqual(info["per_scope"], {"core": 1})
+        self.assertIn("soneflow-ffi: 1", out)
+
+    def test_unattributed_metric_is_reported_as_violation(self):
+        c, metrics = self.workspace_metrics(20.0)
+        data = json.loads(metrics.read_text(encoding="utf-8"))
+        data["entries"].append(dict(file=str(c.root / "unknown" / "lib.rs"),
+                                    function="unknown_probe", line=3,
+                                    cyclomatic=1.0, coverage=100.0, crap=1.0))
+        metrics.write_text(json.dumps(data), encoding="utf-8")
+        code, out = c.cli("--crap", str(metrics))
+        self.assertEqual(code, 1, out)
+        self.assertIn("unattributed", out)
+        self.assertIn("unknown_probe", out)
+
     def test_file_size_counts_only_non_test_code(self):
         """Given 250 comment/blank lines, a test module and 10 code lines, then the size limit holds."""
         body = "//! doc\n" * 120 + "\n" * 130
