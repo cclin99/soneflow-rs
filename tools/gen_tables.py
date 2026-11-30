@@ -1,8 +1,12 @@
 """Generate soneflow/src/tables_noct.rs: scipy-exact SOS coefficients for the
 zwst 28-band 1/3-octave filter bank (ANSI S1.1 Butterworth order 3) and the
 Chebyshev-I decimation filters, all fixed because fs is pinned to 48 kHz.
-Run: .venv/Scripts/python tools/gen_tables.py
+Run: python tools/gen_tables.py [--check]
+--check regenerates in memory and compares LF-normalized text without writing.
+Use numpy/scipy versions from tools/requirements.lock. Writes always use LF.
 """
+import argparse
+from itertools import zip_longest
 from pathlib import Path
 
 import numpy as np
@@ -52,7 +56,8 @@ def fmt_sos(sos):
     return "\n".join(rows)
 
 
-def main():
+def generate():
+    """Return the complete Rust coefficient table, without filesystem access."""
     fcs = center_freqs()
     assert len(fcs) == 28, len(fcs)
     al = alpha(fcs)
@@ -93,10 +98,39 @@ def main():
         lines.append(fmt_sos(sos))
         lines.append("  ],")
     lines.append("];")
-    out = ROOT / "soneflow" / "src" / "tables_noct.rs"
-    out.write_text("\n".join(lines) + "\n")
-    print("wrote", out, "| qs =", qs)
+    return "\n".join(lines) + "\n"
+
+
+def normalize_lf(text):
+    return text.replace('\r\n', '\n').replace('\r', '\n')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--check', action='store_true', help='fail on drift without writing')
+    args = parser.parse_args(argv)
+    out = ROOT / 'soneflow' / 'src' / 'tables_noct.rs'
+    generated = normalize_lf(generate())
+    if not args.check:
+        out.write_text(generated, encoding='utf-8', newline='\n')
+        print('wrote', out)
+        return 0
+    if not out.is_file():
+        print('missing table:', out)
+        return 1
+    stored = normalize_lf(out.read_text(encoding='utf-8'))
+    if stored == generated:
+        print('table up to date:', out)
+        return 0
+    for line, (old, new) in enumerate(zip_longest(
+            stored.splitlines(keepends=True), generated.splitlines(keepends=True)), 1):
+        if old != new:
+            print(f'{out}: first difference at line {line}')
+            print(f'  stored:    {old!r}')
+            print(f'  generated: {new!r}')
+            break
+    return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
