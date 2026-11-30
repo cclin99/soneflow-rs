@@ -357,19 +357,99 @@ class ExtendedRuleCoverage(unittest.TestCase):
     def test_urls_and_regex_escapes_are_preserved(self):
         for text in ("https://api.github.com/us" + "ers/someone",
                      "https://example.test/ho" + "me/someone",
-                     "https://example.test/C:/Us" + "ers/someone",
                      "https://example.test/Us" + "ers/someone",
                      '{"pattern": "' + "\\" * 2 + "d+" + "\\" * 2 + 's*"}',
                      "Markdown `" + "\\" + "d`",
                      "repo:/sone" + "flow-rs"):
             with self.subTest(text=text):
                 self.assertRedacts(text, text)
+        # fix2 retracts the blanket URL exemption added in fix1.
+        self.assertRedacts("https://example.test/C:/Us" + "ers/someone",
+                           "https://example.test/<USER_HOME>")
 
     def test_device_prefix_is_not_unc(self):
         for width in (1, 2, 4):
             sep = "\\" * width
             prefix = sep * 2 + "?" + sep
             self.assertRedacts(prefix + "D:" + sep + "ISO" + "532" + sep + "x", prefix + "<REPO>" + sep + "x")
+
+
+class UrlPathRegressionCoverage(unittest.TestCase):
+    def assertHomeRedacted(self, text, expected):
+        actual, count = redact_paths.redact_text(text)
+        self.assertNotIn("someone", actual)
+        self.assertIn("<USER_HOME>", actual)
+        self.assertEqual(actual, expected)
+        self.assertEqual(count, 1)
+        self.assertEqual(redact_paths.redact_text(actual), (expected, 0))
+
+    def test_csv_path_after_url(self):
+        self.assertHomeRedacted("https://github.com/x/y," + DRIVE_USER + r"\a.txt",
+                                "https://github.com/x/y,<USER_HOME>" + r"\a.txt")
+
+    def test_path_after_markdown_link(self):
+        self.assertHomeRedacted("[x](https://github.com/x)" + DRIVE_USER + r"\a",
+                                "[x](https://github.com/x)<USER_HOME>" + r"\a")
+
+    def test_semicolon_path_after_url(self):
+        self.assertHomeRedacted("url=https://h/x;path=" + DRIVE_USER + r"\a",
+                                "url=https://h/x;path=<USER_HOME>" + r"\a")
+
+    def test_drive_path_inside_localhost_url(self):
+        self.assertHomeRedacted("http://localhost:8000/" + DRIVE_USER.replace("\\", "/") + "/x",
+                                "http://localhost:8000/<USER_HOME>/x")
+
+    def test_drive_path_inside_https_url(self):
+        self.assertHomeRedacted("https://example.test/" + DRIVE_USER.replace("\\", "/") + "/x",
+                                "https://example.test/<USER_HOME>/x")
+
+    def test_legacy_redaction_corpus_keeps_identifiers_removed(self):
+        # Explicit expectations for representative inputs redacted by ec65778;
+        # no historical implementation is imported or executed.
+        users = "Us" + "ers"
+        name = "iso" + "532-1"
+        cases = [
+            ("https://github.com/x/y," + DRIVE_USER + r"\a.txt",
+             "https://github.com/x/y,<USER_HOME>" + r"\a.txt"),
+            ("[x](https://github.com/x)" + DRIVE_USER + r"\a",
+             "[x](https://github.com/x)<USER_HOME>" + r"\a"),
+            ("url=https://h/x;path=" + DRIVE_USER + r"\a",
+             "url=https://h/x;path=<USER_HOME>" + r"\a"),
+            ("http://localhost:8000/" + DRIVE_USER.replace("\\", "/") + "/x",
+             "http://localhost:8000/<USER_HOME>/x"),
+            ("https://example.test/" + DRIVE_USER.replace("\\", "/") + "/x",
+             "https://example.test/<USER_HOME>/x"),
+            (DRIVE_USER + r"\x", r"<USER_HOME>\x"),
+            (REPO_PATH + r"\x", r"<REPO>\x"),
+            ("/d/" + name + "/x", "<REPO>/x"),
+            ("SF:" + REPO_PATH + r"\iso532\src\lib.rs " + DRIVE_USER + "\\x\n",
+             "SF:<REPO>" + r"\iso532\src\lib.rs <USER_HOME>" + "\\x\n"),
+            ("run\x00\x00 " + REPO_PATH + "\\x\n", "run\x00\x00 <REPO>\\x\n"),
+            ("c:/" + users.lower() + "/someone/x", "<USER_HOME>/x"),
+            ("/c/" + users + "/someone/x", "<USER_HOME>/x"),
+            ("/m" + "nt/c/" + users + "/someone/x", "<USER_HOME>/x"),
+            (DRIVE_USER + r"\documents\codex\a", r"<AUDIT_HOME>\a"),
+            (DRIVE_USER + r"\.cache\codex-runtimes\runtime\dependencies\python\python.exe",
+             "<AUDIT_PYTHON>"),
+            ("D:" + "\\" * 2 + name + r"\soneflow\src", r"<REPO>\soneflow\src"),
+            ("cd /m" + "nt/d/" + name + "/soneflow && ls", "cd <REPO>/soneflow && ls"),
+            ("/m" + "nt/d/iso" + "532-rs-panel/x", "<PANEL_REPO>/x"),
+            ("D:\\sone" + "flow-rs/x", "<REPO>/x"),
+            ("/d/iso" + "532-1-rs/x", "<REPO>/x"),
+            ("D:\\ISO" + "532-research-archive/x", "<WORK_DIR>/x"),
+            ("d:/sone" + "flow-astra-0.2.1/repo", "<WORK_DIR>/repo"),
+            ("D:\\" + name + r"\soneflow-ffi\include", r"<REPO>\soneflow-ffi\include"),
+            ("/d/" + name + "/soneflow-py/tests", "<REPO>/soneflow-py/tests"),
+        ]
+        for before, expected in cases:
+            with self.subTest(text=before):
+                actual, count = redact_paths.redact_text(before)
+                self.assertNotIn("someone", actual)
+                self.assertNotIn(REPO_PATH, actual)
+                self.assertNotIn("/d/" + name, actual)
+                self.assertEqual(actual, expected)
+                self.assertGreater(count, 0)
+                self.assertEqual(redact_paths.redact_text(actual), (expected, 0))
 
 
 class StrictConfigurationCoverage(unittest.TestCase):
