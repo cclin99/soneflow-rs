@@ -1,0 +1,10 @@
+# CI checks advisories, bans and sources; license policy is handled separately.
+[advisories]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

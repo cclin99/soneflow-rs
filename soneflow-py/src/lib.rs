@@ -181,9 +181,7 @@ fn loudness_zwtv<'py>(
     let init = parse_nl_init(nl_init)?;
     let owned = contiguous(&signal)?.to_vec();
     let r = py
-        .allow_threads(move || {
-            soneflow_core::ZwtvProcessor::new().process_with(&owned, fs, field, init)
-        })
+        .detach(move || soneflow_core::ZwtvProcessor::new().process_with(&owned, fs, field, init))
         .map_err(batch_error)?;
     let frames = r.n.len();
     let spec = Array2::from_shape_vec((240, frames), r.n_specific)
@@ -210,7 +208,7 @@ fn loudness_zwst<'py>(
     let field = parse_field(field_type)?;
     let owned = contiguous(&signal)?.to_vec();
     let r = py
-        .allow_threads(move || soneflow_core::loudness_zwst(&owned, fs, field))
+        .detach(move || soneflow_core::loudness_zwst(&owned, fs, field))
         .map_err(batch_error)?;
     Ok((
         r.n,
@@ -278,7 +276,7 @@ impl PyZwtvStream {
         let cap = soneflow_core::ZwtvStream::max_frames_for_chunk(owned.len());
         self.scratch.resize(cap.max(1), Default::default());
         let (inner, scratch) = (&mut self.inner, &mut self.scratch[..]);
-        let written = py.allow_threads(move || inner.push(&owned, scratch));
+        let written = py.detach(move || inner.push(&owned, scratch));
         Ok(frames_to_arrays(py, &self.scratch[..written]))
     }
 
@@ -286,7 +284,7 @@ impl PyZwtvStream {
     fn flush<'py>(&mut self, py: Python<'py>) -> StreamOutput<'py> {
         self.scratch.resize(1, Default::default());
         let (inner, scratch) = (&mut self.inner, &mut self.scratch[..]);
-        let written = py.allow_threads(move || inner.flush(scratch));
+        let written = py.detach(move || inner.flush(scratch));
         self.flushed = true;
         frames_to_arrays(py, &self.scratch[..written])
     }
@@ -321,7 +319,7 @@ impl PyZwtvStream {
             &mut self.quality_scratch[..],
         );
         let written = py
-            .allow_threads(move || inner.push_with_quality(&owned, out, quality))
+            .detach(move || inner.push_with_quality(&owned, out, quality))
             .map_err(usage_error)?;
         let (n, phon, time, flags) = frames_to_arrays(py, &self.scratch[..written]);
         Ok((
@@ -343,7 +341,7 @@ impl PyZwtvStream {
             &mut self.quality_scratch[..],
         );
         let written = py
-            .allow_threads(move || inner.flush_with_quality(out, quality))
+            .detach(move || inner.flush_with_quality(out, quality))
             .map_err(usage_error)?;
         self.flushed = true;
         let (n, phon, time, flags) = frames_to_arrays(py, &self.scratch[..written]);

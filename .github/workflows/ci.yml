@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
   # Manual run on any branch: gh workflow run ci.yml --ref <branch>
   workflow_dispatch:
@@ -208,6 +207,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny@0.20.2
+      - run: cargo deny check advisories bans sources
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
