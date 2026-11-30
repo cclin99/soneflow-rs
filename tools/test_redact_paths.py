@@ -5,6 +5,7 @@ import io
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -450,6 +451,98 @@ class UrlPathRegressionCoverage(unittest.TestCase):
                 self.assertEqual(actual, expected)
                 self.assertGreater(count, 0)
                 self.assertEqual(redact_paths.redact_text(actual), (expected, 0))
+
+
+class PlaceholderBoundaryCoverage(unittest.TestCase):
+    def placeholder_cases(self):
+        for placeholder in ("<REPO>", "<WORK_DIR>", "<USER_HOME>",
+                            "<AUDIT_HOME>", "<PANEL_REPO>", "<UNC_SHARE>"):
+            for separator in ("\\", "/"):
+                for width in (1, 2, 4):
+                    sep = separator * width
+                    for parts in (("repo", "soneflow", "src", "core", "mod.rs"),
+                                  ("Us" + "ers", "someone", "x"),
+                                  ("ho" + "me", "someone", "x")):
+                        yield placeholder + sep + sep.join(parts)
+
+    def test_placeholder_suffixes_are_unchanged(self):
+        for text in self.placeholder_cases():
+            with self.subTest(text=text):
+                self.assertEqual(redact_paths.redact_text(text), (text, 0))
+
+    def test_check_accepts_placeholder_suffixes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "placeholders.log"
+            text = "\n".join(self.placeholder_cases()) + "\n"
+            path.write_text(text, encoding="utf-8")
+            self.assertEqual(run("--check", "--strict", str(path)), (0, "clean\n", ""))
+            self.assertEqual(path.read_text(encoding="utf-8"), text)
+
+    def test_path_components_do_not_start_rooted_paths(self):
+        for prefix in ("relative", "nested.", "nested-", "folder/", "folder\\"):
+            for width in (1, 2, 4):
+                sep = "\\" * width
+                for tail in (sep + "host" + sep + "share" + sep + "x",
+                             sep + "Us" + "ers" + sep + "someone" + sep + "x",
+                             "/ho" + "me/someone/x", "/Us" + "ers/someone/x"):
+                    text = prefix + tail
+                    with self.subTest(text=text):
+                        self.assertEqual(redact_paths.redact_text(text), (text, 0))
+
+    def test_real_unc_prefixes_still_redact(self):
+        for prefix in ("", " ", '"', "'", "="):
+            for width in (1, 2, 4):
+                sep = "\\" * width
+                text = prefix + sep * 2 + "workstation" + sep + "share" + sep + "x"
+                with self.subTest(text=text):
+                    self.assertEqual(redact_paths.redact_text(text),
+                                     (prefix + "<UNC_SHARE>" + sep + "x", 1))
+
+    def test_placeholder_does_not_exempt_other_paths_on_same_line(self):
+        text = "<REPO>" + "\\" * 2 + "repo" + "\\" * 2 + "src"
+        for path, expected in ((DRIVE_USER + "\\x", "<USER_HOME>\\x"),
+                               ("\\" * 2 + "host\\share\\x", "<UNC_SHARE>\\x"),
+                               ("/ho" + "me/someone/x", "<USER_HOME>/x")):
+            with self.subTest(path=path):
+                self.assertEqual(redact_paths.redact_text(text + " path=" + path),
+                                 (text + " path=" + expected, 1))
+
+    def test_all_existing_redacted_inputs_are_idempotent(self):
+        # Capture every actual input from the existing tests, including main()
+        # calls, generated ExtendedRuleCoverage cases and the entire URL corpus.
+        # Run their unchanged assertions too; do not maintain a partial copy.
+        original = redact_paths.redact_text
+        changed = []
+
+        def capture(text):
+            result = original(text)
+            if result[1]:
+                changed.append((text, result[0]))
+            return result
+
+        suite = unittest.TestSuite(
+            unittest.defaultTestLoader.loadTestsFromTestCase(cls)
+            for cls in (DirectoryModeBehavior, RuleCoverage, EncodingAndSkippedCoverage,
+                        ExtendedRuleCoverage, UrlPathRegressionCoverage))
+        result = unittest.TestResult()
+        with patch.object(redact_paths, "redact_text", side_effect=capture):
+            suite.run(result)
+        self.assertTrue(result.wasSuccessful(), result.failures + result.errors)
+        self.assertTrue(changed)
+        for before, first in changed:
+            with self.subTest(text=before):
+                self.assertEqual(original(first), (first, 0))
+
+    def test_long_escaped_path_is_idempotent(self):
+        for width in (1, 2, 4):
+            sep = "\\" * width
+            for root in ("D:" + sep + "sone" + "flow-audit",
+                         "C:" + sep + "Us" + "ers" + sep + "someone"):
+                text = root + sep + sep.join(("repo", "soneflow", "src", "core", "mod.rs"))
+                with self.subTest(text=text):
+                    first, count = redact_paths.redact_text(text)
+                    self.assertGreater(count, 0)
+                    self.assertEqual(redact_paths.redact_text(first), (first, 0))
 
 
 class StrictConfigurationCoverage(unittest.TestCase):
