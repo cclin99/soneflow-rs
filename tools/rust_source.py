@@ -319,4 +319,3 @@ def test_files(src: Path) -> set:
         clean = blank_comments_and_literals(f.read_text(encoding="utf-8"))
         tests += split_modules(clean, module_of(src, f)).tests
     return {f.relative_to(src).as_posix() for f in files if _under_any(module_of(src, f), tests)}
-
