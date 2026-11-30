@@ -9,7 +9,9 @@ slashes, Git Bash (`/d/...`) and WSL (`/mnt/d/...`) drives are handled.
 Also covered: UNC host/share prefixes, driveless Windows Users profiles,
 POSIX home and Users profiles (except runner), hyphen-encoded drive/Users
 prefixes, and file URLs with a literal or percent-encoded colon (%3A).
-Other scheme:// URLs, GitHub handles and regex escapes are left alone.
+Filesystem paths inside or immediately after URLs are still redacted.
+Ordinary URLs (including GitHub user URLs), GitHub handles and regex escapes
+are left alone by the path rules' boundaries, not by exempting whole URLs.
 Profile names may contain spaces. Without a following path separator we
 conservatively consume through the next quote, markup delimiter or line end;
 this can remove adjacent prose rather than leak part of a name.
@@ -98,28 +100,12 @@ RULES: list[tuple[str, str]] = [
     (rf'''{ROOTED}(?:\\{{8}}|\\{{4}}|\\{{2}})[\w.-]+(?:\\{{4}}|\\{{2}}|\\)[^\\/:*?"'<>|\r\n\t`]+''', "<UNC_SHARE>"),
 ]
 COMPILED = [(re.compile(p), r) for p, r in RULES]
-NON_FILE_URL = re.compile(r'''\b(?!file:)[a-z][a-z0-9+.-]*://[^\s"'<>`]+''', re.I)
 # build products and vendored trees are never committed; skip them when a directory is given
 SKIP_DIRS = {"target", ".venv", ".git", "node_modules", "mosqito-1.2.1", "__pycache__"}
 
 
 def redact_text(text: str) -> tuple[str, int]:
-    # Protect URLs before applying path rules: a URL path can itself look like
-    # a drive or a POSIX profile. File URLs deliberately remain eligible.
-    pieces = []
-    count = 0
-    start = 0
-    for match in NON_FILE_URL.finditer(text):
-        chunk, n = _redact_paths(text[start:match.start()])
-        pieces.extend((chunk, match.group()))
-        count += n
-        start = match.end()
-    chunk, n = _redact_paths(text[start:])
-    pieces.append(chunk)
-    return "".join(pieces), count + n
-
-
-def _redact_paths(text: str) -> tuple[str, int]:
+    # Scan the whole text: URL punctuation must not hide a filesystem path.
     count = 0
     for pattern, repl in COMPILED:
         text, n = pattern.subn(repl, text)
