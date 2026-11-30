@@ -12,6 +12,8 @@ prefixes, and file URLs with a literal or percent-encoded colon (%3A).
 Filesystem paths inside or immediately after URLs are still redacted.
 Ordinary URLs (including GitHub user URLs), GitHub handles and regex escapes
 are left alone by the path rules' boundaries, not by exempting whole URLs.
+UNC and rooted profile rules do not start after a placeholder's closing '>'
+or an existing path component; escaped suffixes remain unchanged on later runs.
 Profile names may contain spaces. Without a following path separator we
 conservatively consume through the next quote, markup delimiter or line end;
 this can remove adjacent prose rather than leak part of a name.
@@ -63,7 +65,10 @@ SEP = r"(?:\\{4}|\\{2}|\\|/)"
 DRIVE = r"(?<!\w)[A-Za-z](?::|%3a)"
 # Spaces are legal in profile names. Stop at structural delimiters, not spaces.
 PROFILE = r'''[^\\/\r\n\t"'<>`|]+'''
-ROOTED = r"(?<![\w./\\:-])"
+# A separator after '>' belongs to a redacted prefix, not a new root.
+# Reject path components and separators too, so an escaped separator cannot
+# backtrack into a shorter UNC/rooted match partway through the same path.
+ROOTED = r"(?<![\w./\\:>\-])"
 # Working-copy names this repository has had: ISO532 until 2026-11-24, then
 # iso532-1; a clone of either GitHub repository defaults to its repo name.
 REPO_NAMES = r"(?:ISO532|iso532-1|iso532-1-rs|soneflow-rs)"
