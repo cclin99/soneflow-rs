@@ -786,6 +786,34 @@ class CompletenessDefects(unittest.TestCase):
         with mock.patch.object(arch_check, 'rca_has_functions', side_effect=AssertionError('unneeded'), create=True):
             self.assertEqual(kinds(c.run(p)), set())
 
+    def truncated_fixture(self, last_is_product=False):
+        c, p = self.fixture()
+        d = json.loads(p.read_text(encoding='utf-8'))
+        missing = []
+        for n in range(11):
+            path = c.src / f'helper{n:02}.rs'
+            path.write_text('fn helper() {}\n', encoding='utf-8')
+            with (c.src / 'lib.rs').open('a', encoding='utf-8') as f:
+                f.write(('' if last_is_product and n == 10 else '#[cfg(test)] ') + f'mod helper{n:02};\n')
+            missing.append(str(path))
+            d['entries'].append(dict(file=str(path), function='helper', line=1,
+                                     cyclomatic=1, coverage=None, crap=2))
+        d['diagnostics'] = diagnostics(d['entries'], missing)
+        d['diagnostics']['source_only']['examples'] = missing[:10]
+        p.write_text(json.dumps(d), encoding='utf-8')
+        return c, p
+
+    def test_cargo_crap_ten_example_cap_reconciles_from_null_entries(self):
+        c, p = self.truncated_fixture()
+        result = c.run(p)
+        self.assertEqual(kinds(result), set(), result['violations'])
+        self.assertEqual(len(result['info']['crap']['exemptions']), 11)
+
+    def test_product_beyond_ten_example_cap_is_named(self):
+        c, p = self.truncated_fixture(last_is_product=True)
+        self.assertIn('unmatched product file', ' '.join(c.run(p)['violations']['crap']))
+        self.assertIn('helper10.rs', ' '.join(c.run(p)['violations']['crap']))
+
 
 if __name__ == "__main__":
     unittest.main()
