@@ -1,0 +1,329 @@
+cfg(test) files detected under soneflow/src: ['core/calc_slopes/checked_tests.rs', 'core/calc_slopes/tests/analytic.rs', 'core/calc_slopes/tests/area_domain.rs', 'core/calc_slopes/tests/cut_clamp.rs', 'core/calc_slopes/tests/extremes.rs', 'core/calc_slopes/tests/mod.rs', 'core/calc_slopes/tests/pieces.rs', 'core/calc_slopes/tests/policy.rs', 'core/calc_slopes/tests/targeted.rs', 'core/calc_slopes/tests/terminal_slice.rs', 'numeric_guard/c4_tests.rs', 'zwtv/batch_checked/batch_hooks.rs', 'zwtv/batch_checked/test_counters.rs', 'zwtv/batch_checked/tests.rs', 'zwtv/stream/containment_tests.rs']
+
+=== case1_ffi_over_30 (cwd=<WORK_DIR>\repo) -> exit 1 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: FAIL (1)
+  CRAP 31.0 > 30.0 ffi_high soneflow-ffi/src/lib.rs:10
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2, soneflow-ffi: 1
+crap: 3 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 31.0 CC 20 cov 0.0 ffi_high soneflow-ffi/src/lib.rs:10
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case2_ffi_under_30_high_cc (cwd=<WORK_DIR>\repo) -> exit 0 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2, soneflow-ffi: 2
+crap: 4 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 25.0 CC 25 cov 100.0 ffi_ok soneflow-ffi/src/lib.rs:10
+  CRAP 20.0 CC 25 cov 100.0 ffi_core_named soneflow-ffi/src/core/probe.rs:5
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case3_outside_workspace (cwd=<WORK_DIR>\repo) -> exit 1 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: FAIL (1)
+  unattributed metric outside_fn <WORK_DIR>\scratch\outside\lib.rs:7: path is outside --src and declared workspace crates
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2
+crap: 2 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case4a_relative_paths_from_repo_cwd (cwd=<WORK_DIR>\repo) -> exit 0 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2, soneflow-ffi: 1
+crap: 3 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 2.0 CC 2 cov 100.0 ffi_rel soneflow-ffi/src/lib.rs:2
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case4b_relative_paths_from_other_cwd (cwd=<WORK_DIR>\scratch) -> exit 1 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: FAIL (4)
+  unattributed metric core_probe soneflow/src/core/mod.rs:1: path is outside --src and declared workspace crates
+  unattributed metric zwtv_probe soneflow/src/zwtv/mod.rs:1: path is outside --src and declared workspace crates
+  unattributed metric ffi_rel soneflow-ffi/src/lib.rs:2: path is outside --src and declared workspace crates
+  metrics <WORK_DIR>\scratch\crap-fixtures\case4b_relative_paths_from_other_cwd.json have no entry under <WORK_DIR>\repo\soneflow\src
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 0
+crap: 0 functions {'core': 0, 'zwtv': 0}, highest:
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case4c_abs_forward_slashes (cwd=<WORK_DIR>\repo) -> exit 0 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2, soneflow-ffi: 1
+crap: 3 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 2.0 CC 2 cov 100.0 ffi_fwd soneflow-ffi/src/lib.rs:3
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case4d_abs_backslashes (cwd=<WORK_DIR>\repo) -> exit 0 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2, soneflow-ffi: 1
+crap: 3 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 2.0 CC 2 cov 100.0 ffi_back soneflow-ffi/src/lib.rs:4
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case4e_case_diff_existing_file (cwd=<WORK_DIR>\repo) -> exit 0 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2, soneflow-ffi: 1
+crap: 3 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 2.0 CC 2 cov 100.0 ffi_case_exist soneflow-ffi/src/lib.rs:5
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case4f_case_diff_nonexistent_file (cwd=<WORK_DIR>\repo) -> exit 0 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2, soneflow-ffi: 1
+crap: 3 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 2.0 CC 2 cov 100.0 ffi_case_ghost soneflow-ffi/src/ghost.rs:6
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case5_cfg_test_file_excluded (cwd=<WORK_DIR>\repo) -> exit 0 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2
+crap: 2 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case6_src_empty_ffi_present (cwd=<WORK_DIR>\repo) -> exit 1 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: FAIL (3)
+  metrics <WORK_DIR>\scratch\crap-fixtures\case6_src_empty_ffi_present.json have no entry under <WORK_DIR>\repo\soneflow\src
+  crap scope 'core' has no functions in the metrics
+  crap scope 'zwtv' has no functions in the metrics
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 0, soneflow-ffi: 1
+crap: 1 functions {'core': 0, 'zwtv': 0}, highest:
+  CRAP 5.0 CC 1 cov 100.0 ffi_only soneflow-ffi/src/lib.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+
+=== case7_primary_crate_non_src_file (cwd=<WORK_DIR>\repo) -> exit 1 ===
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: FAIL (1)
+  unattributed metric hash_gate_fn <WORK_DIR>\repo\soneflow\tests\hash_gate.rs:1: path is outside --src and declared workspace crates
+size: PASS
+forbid: PASS
+crap per crate: soneflow: 2
+crap: 2 functions {'core': 1, 'zwtv': 1}, highest:
+  CRAP 1.0 CC 1 cov 100.0 core_probe core/mod.rs:1
+  CRAP 1.0 CC 1 cov 100.0 zwtv_probe zwtv/mod.rs:1
+largest files (non-test code lines):
+  694 zwtv/stream/mod.rs
+  558 zwtv/batch_checked/avx2.rs
+  461 zwtv/stream/emitter.rs
+  423 zwtv/stream/tol_stage.rs
+  365 zwtv/batch_checked/levels.rs
+  346 zwtv/nonlinear_decay/avx2.rs
+  324 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  205 zwtv/batch_checked/nonlinear.rs
+

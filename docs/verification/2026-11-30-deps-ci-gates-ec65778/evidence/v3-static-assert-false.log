@@ -1,0 +1,4 @@
+static_assert_false.c
+<WORK_DIR>\scratch\static_assert_false.c(12): error C2118: 負數註標
+<WORK_DIR>\scratch\static_assert_false.c(12): error C2148: 陣列的總大小不能超過 0x7fffffff 位元組
+CL_EXIT=2

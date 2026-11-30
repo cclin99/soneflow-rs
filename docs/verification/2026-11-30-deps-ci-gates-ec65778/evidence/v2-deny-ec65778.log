@@ -1,0 +1,46 @@
+warning[duplicate]: found 2 duplicate entries for crate 'syn'
+   ┌─ <WORK_DIR>\repo/Cargo.lock:71:1
+   │  
+71 │ ╭ syn 2.0.119 registry+https://github.com/rust-lang/crates.io-index
+72 │ │ syn 3.0.10 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ syn v2.0.119
+     ├── serde_derive v1.0.228
+     │   ├── criterion v0.5.1
+     │   │   └── (dev) soneflow v0.2.1
+     │   │       ├── soneflow-ffi v0.2.1
+     │   │       └── soneflow-py v0.2.1
+     │   └── serde v1.0.228
+     │       ├── ciborium v0.2.2
+     │       │   └── criterion v0.5.1 (*)
+     │       ├── criterion v0.5.1 (*)
+     │       └── tinytemplate v1.2.1
+     │           └── criterion v0.5.1 (*)
+     ├── thiserror-impl v1.0.69
+     │   └── thiserror v1.0.69
+     │       └── soneflow v0.2.1 (*)
+     ├── wasm-bindgen-macro-support v0.2.126
+     │   └── wasm-bindgen-macro v0.2.126
+     │       └── wasm-bindgen v0.2.126
+     │           ├── js-sys v0.3.103
+     │           │   └── web-sys v0.3.103
+     │           │       └── plotters v0.3.7
+     │           │           └── criterion v0.5.1 (*)
+     │           ├── plotters v0.3.7 (*)
+     │           └── web-sys v0.3.103 (*)
+     └── zerocopy-derive v0.8.52
+         └── zerocopy v0.8.52
+             └── half v2.7.1
+                 └── ciborium-ll v0.2.2
+                     └── ciborium v0.2.2 (*)
+   ├ syn v3.0.10
+     ├── pyo3-macros v0.30.1
+     │   └── pyo3 v0.30.1
+     │       ├── numpy v0.30.0
+     │       │   └── soneflow-py v0.2.1
+     │       └── soneflow-py v0.2.1 (*)
+     └── pyo3-macros-backend v0.30.1
+         └── pyo3-macros v0.30.1 (*)
+
+advisories ok, bans ok, sources ok

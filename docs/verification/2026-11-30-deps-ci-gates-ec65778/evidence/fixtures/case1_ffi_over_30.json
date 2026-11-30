@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "file": "<WORK_DIR>\\repo\\soneflow\\src\\core\\mod.rs",
+      "function": "core_probe",
+      "line": 1,
+      "cyclomatic": 1.0,
+      "coverage": 100.0,
+      "crap": 1.0
+    },
+    {
+      "file": "<WORK_DIR>\\repo\\soneflow\\src\\zwtv\\mod.rs",
+      "function": "zwtv_probe",
+      "line": 1,
+      "cyclomatic": 1.0,
+      "coverage": 100.0,
+      "crap": 1.0
+    },
+    {
+      "file": "<WORK_DIR>\\repo\\soneflow-ffi\\src\\lib.rs",
+      "function": "ffi_high",
+      "line": 10,
+      "cyclomatic": 20.0,
+      "coverage": 0.0,
+      "crap": 31.0
+    }
+  ]
+}

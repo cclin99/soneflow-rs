@@ -1,0 +1,119 @@
+[ffi (macos-15) | C smoke (cc, macOS)] ﻿2026-11-30T00:41:48.6975670Z ##[group]Run cc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.6976660Z ^[[36;1mcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke^[[0m
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.6977580Z ^[[36;1mDYLD_LIBRARY_PATH=../target/release ./smoke^[[0m
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.6978680Z ^[[36;1mcc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke^[[0m
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.6979740Z ^[[36;1mDYLD_LIBRARY_PATH=../target/release ./quality_v1_smoke^[[0m
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.7036820Z shell: /bin/bash -e {0}
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.7037180Z env:
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.7037620Z   CARGO_HOME: /Users/runner/.cargo
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.7037890Z   CARGO_INCREMENTAL: 0
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.7038640Z   CARGO_TERM_COLOR: always
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.7039050Z   CACHE_ON_FAILURE: false
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:48.7039440Z ##[endgroup]
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:49.4658530Z stream[0]: t=0 n=0.000000 phon=2.797045 flags=4
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:49.4658970Z stream[1]: t=1 n=0.173680 phon=21.697473 flags=4
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:49.4659300Z stream[2]: t=2 n=0.508414 phon=31.578075 flags=4
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:49.4659550Z smoke ok: frames=500 zwtv_n0=3.778508
+[ffi (macos-15) | C smoke (cc, macOS)] 2026-11-30T00:41:49.5345090Z PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback
+[ffi (ubuntu-latest) | C smoke (gcc)] ﻿2026-11-30T00:41:46.5694796Z ##[group]Run gcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5695758Z ^[[36;1mgcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke^[[0m
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5696391Z ^[[36;1mLD_LIBRARY_PATH=../target/release ./smoke^[[0m
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5697084Z ^[[36;1mgcc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke^[[0m
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5697824Z ^[[36;1mLD_LIBRARY_PATH=../target/release ./quality_v1_smoke^[[0m
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5726994Z shell: /usr/bin/bash -e {0}
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5727228Z env:
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5727421Z   CARGO_HOME: /home/runner/.cargo
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5727645Z   CARGO_INCREMENTAL: 0
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5727844Z   CARGO_TERM_COLOR: always
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5728054Z   CACHE_ON_FAILURE: false
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:46.5728255Z ##[endgroup]
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:47.9393257Z stream[0]: t=0 n=0.000000 phon=2.797045 flags=4
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:47.9393881Z stream[1]: t=1 n=0.173680 phon=21.697473 flags=4
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:47.9394279Z stream[2]: t=2 n=0.508414 phon=31.578075 flags=4
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:47.9394662Z smoke ok: frames=500 zwtv_n0=3.778508
+[ffi (ubuntu-latest) | C smoke (gcc)] 2026-11-30T00:41:48.0386350Z PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback
+[ffi (windows-latest) | C smoke (MSVC)] ﻿2026-11-30T00:42:21.7187008Z ##[group]Run cl /nologo /W3 /Iinclude tests\smoke.c /link /LIBPATH:..\target\release soneflow_ffi.dll.lib || exit /b 1
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7188269Z ^[[36;1mcl /nologo /W3 /Iinclude tests\smoke.c /link /LIBPATH:..\target\release soneflow_ffi.dll.lib || exit /b 1^[[0m
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7188728Z ^[[36;1mcopy ..\target\release\soneflow_ffi.dll . >NUL || exit /b 1^[[0m
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7189043Z ^[[36;1msmoke.exe || exit /b 1^[[0m
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7189445Z ^[[36;1mcl /nologo /W3 /Iinclude tests\quality_v1_smoke.c /link /LIBPATH:..\target\release soneflow_ffi.dll.lib || exit /b 1^[[0m
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7189866Z ^[[36;1mquality_v1_smoke.exe || exit /b 1^[[0m
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7213458Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7213790Z env:
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7213989Z   CARGO_HOME: <USER_HOME>\.cargo
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7214226Z   CARGO_INCREMENTAL: 0
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7214622Z   CARGO_TERM_COLOR: always
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7214818Z   CACHE_ON_FAILURE: false
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7215088Z   CommandPromptType: Native
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7215388Z   DevEnvDir: C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7215900Z   ExtensionSdkDir: C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7217620Z   EXTERNAL_INCLUDE: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7219211Z   Framework40Version: v4.0
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7219450Z   FrameworkDir: C:\Windows\Microsoft.NET\Framework64\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7219759Z   FrameworkDir64: C:\Windows\Microsoft.NET\Framework64\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7220022Z   FrameworkVersion: v4.0.30319
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7220227Z   FrameworkVersion64: v4.0.30319
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7220649Z   FSHARPINSTALLDIR: C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7221122Z   HTMLHelpDir: C:\Program Files (x86)\HTML Help Workshop
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7222704Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7225040Z   LIB: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.26100.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.26100.0\\um\x64
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7226948Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.26100.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7230176Z   llvmArm64: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\Llvm\ARM64\bin
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7230625Z   llvmX64: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\Llvm\x64\bin
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7231033Z   NETFXSDKDir: C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7241272Z   Path: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Current\bin\Roslyn;C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools\x64\;C:\Program Files (x86)\HTML Help Workshop;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Microsoft\FSharp\Tools;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\;C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.11\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;<USER_HOME>\.dotnet\tools;<USER_HOME>\.cargo\bin;<USER_HOME>\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\Llvm\x64\bin;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\vcpkg
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7252424Z   Platform: x64
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7252606Z   UCRTVersion: 10.0.26100.0
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7252943Z   UniversalCRTSdkDir: C:\Program Files (x86)\Windows Kits\10\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7253217Z   use_x64_llvm: true
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7253523Z   VCIDEInstallDir: C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\VC\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7253935Z   VCINSTALLDIR: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7254312Z   VCPKG_ROOT: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\vcpkg
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7254773Z   VCToolsInstallDir: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7255278Z   VCToolsRedistDir: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Redist\MSVC\14.52.37025\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7255635Z   VCToolsVersion: 14.52.37025
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7255840Z   VisualStudioVersion: 18.0
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7256149Z   VS180COMNTOOLS: C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7256479Z   VSCMD_ARG_app_plat: Desktop
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7256676Z   VSCMD_ARG_HOST_ARCH: x64
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7256862Z   VSCMD_ARG_TGT_ARCH: x64
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7257060Z   VSCMD_VER: 18.12.1
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7257311Z   VSINSTALLDIR: C:\Program Files\Microsoft Visual Studio\18\Enterprise\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7257689Z   VSSDK150INSTALL: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VSSDK
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7258081Z   VSSDKINSTALL: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VSSDK
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7258622Z   WindowsLibPath: C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.26100.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7259130Z   WindowsSdkBinPath: C:\Program Files (x86)\Windows Kits\10\bin\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7259443Z   WindowsSdkDir: C:\Program Files (x86)\Windows Kits\10\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7259712Z   WindowsSDKLibVersion: 10.0.26100.0\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7260013Z   WindowsSdkVerBinPath: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7260325Z   WindowsSDKVersion: 10.0.26100.0\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7260693Z   WindowsSDK_ExecutablePath_x64: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools\x64\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7261228Z   WindowsSDK_ExecutablePath_x86: C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8.1 Tools\
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7261589Z   __DOTNET_ADD_64BIT: 1
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7261780Z   __DOTNET_PREFERRED_BITNESS: 64
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7267980Z   __VSCMD_PREINIT_PATH: C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.11\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;<USER_HOME>\.dotnet\tools;<USER_HOME>\.cargo\bin;<USER_HOME>\AppData\Local\Microsoft\WindowsApps
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.7274651Z ##[endgroup]
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:21.8294747Z smoke.c
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:24.5058674Z stream[0]: t=0 n=0.000000 phon=2.797045 flags=4
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:24.5059187Z stream[1]: t=1 n=0.173680 phon=21.697473 flags=4
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:24.5059482Z stream[2]: t=2 n=0.508414 phon=31.578075 flags=4
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:24.5059763Z smoke ok: frames=500 zwtv_n0=3.778508
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:24.5232232Z quality_v1_smoke.c
+[ffi (windows-latest) | C smoke (MSVC)] 2026-11-30T00:42:24.7111361Z PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] ﻿2026-11-30T00:41:48.9326040Z ##[group]Run gcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9327054Z ^[[36;1mgcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke^[[0m
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9327638Z ^[[36;1mLD_LIBRARY_PATH=../target/release ./smoke^[[0m
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9328836Z ^[[36;1mgcc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke^[[0m
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9329505Z ^[[36;1mLD_LIBRARY_PATH=../target/release ./quality_v1_smoke^[[0m
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9349814Z shell: /usr/bin/bash -e {0}
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9350124Z env:
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9350442Z   CARGO_HOME: /home/runner/.cargo
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9350748Z   CARGO_INCREMENTAL: 0
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9351065Z   CARGO_TERM_COLOR: always
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9351637Z   CACHE_ON_FAILURE: false
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:48.9352005Z ##[endgroup]
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:49.2131332Z stream[0]: t=0 n=0.000000 phon=2.797045 flags=4
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:49.2132309Z stream[1]: t=1 n=0.173680 phon=21.697473 flags=4
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:49.2132660Z stream[2]: t=2 n=0.508414 phon=31.578075 flags=4
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:49.2133083Z smoke ok: frames=500 zwtv_n0=3.778508
+[ffi (ubuntu-24.04-arm) | C smoke (gcc)] 2026-11-30T00:41:49.2906011Z PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback

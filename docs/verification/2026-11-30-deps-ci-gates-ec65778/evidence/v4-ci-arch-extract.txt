@@ -1,0 +1,189 @@
+[Run actions/checkout@v6] 2026-11-30T00:45:03.4387453Z   repository: cclin99/soneflow-rs
+[Run actions/checkout@v6] 2026-11-30T00:45:03.7391599Z Syncing repository: cclin99/soneflow-rs
+[Run actions/checkout@v6] 2026-11-30T00:45:03.7395619Z Working directory is '/home/runner/work/soneflow-rs/soneflow-rs'
+[Run actions/checkout@v6] 2026-11-30T00:45:03.7512813Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soneflow-rs/soneflow-rs
+[Run actions/checkout@v6] 2026-11-30T00:45:03.7569812Z Deleting the contents of '/home/runner/work/soneflow-rs/soneflow-rs'
+[Run actions/checkout@v6] 2026-11-30T00:45:03.7595376Z [command]/usr/bin/git init /home/runner/work/soneflow-rs/soneflow-rs
+[Run actions/checkout@v6] 2026-11-30T00:45:03.7728431Z Initialized empty Git repository in /home/runner/work/soneflow-rs/soneflow-rs/.git/
+[Run actions/checkout@v6] 2026-11-30T00:45:03.7741686Z [command]/usr/bin/git remote add origin https://github.com/cclin99/soneflow-rs
+[Run actions/checkout@v6] 2026-11-30T00:45:03.9085580Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git.path /home/runner/work/_temp/git-credentials-b38acad7-4328-40a0-accb-ea4910a82285.config
+[Run actions/checkout@v6] 2026-11-30T00:45:03.9119479Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b38acad7-4328-40a0-accb-ea4910a82285.config
+[Run actions/checkout@v6] 2026-11-30T00:45:04.3524929Z From https://github.com/cclin99/soneflow-rs
+[Run Swatinem/rust-cache@v2] 2026-11-30T00:45:16.7990973Z     /home/runner/work/soneflow-rs/soneflow-rs
+[Run Swatinem/rust-cache@v2] 2026-11-30T00:45:16.7994674Z     /home/runner/work/soneflow-rs/soneflow-rs/target
+[Run Swatinem/rust-cache@v2] 2026-11-30T00:45:16.8001280Z   - /home/runner/work/soneflow-rs/soneflow-rs/Cargo.lock
+[Run Swatinem/rust-cache@v2] 2026-11-30T00:45:16.8002028Z   - /home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi/Cargo.toml
+[Run Swatinem/rust-cache@v2] 2026-11-30T00:45:16.8002846Z   - /home/runner/work/soneflow-rs/soneflow-rs/soneflow-py/Cargo.toml
+[Run Swatinem/rust-cache@v2] 2026-11-30T00:45:16.8003593Z   - /home/runner/work/soneflow-rs/soneflow-rs/soneflow/Cargo.toml
+[Run Swatinem/rust-cache@v2] 2026-11-30T00:45:17.3279782Z [command]/usr/bin/tar -xf /home/runner/work/_temp/95cf87d5-df79-40b5-93d0-d2376d9cf87e/cache.tzst -P -C /home/runner/work/soneflow-rs/soneflow-rs --use-compress-program unzstd
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:17.9165461Z   tool: cargo-llvm-cov@0.9.0,cargo-crap@0.4.3,rust-code-analysis-cli@0.0.25
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:17.9167669Z   CACHE_ON_FAILURE: false
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:17.9202476Z   CACHE_ON_FAILURE: false
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:17.9202839Z   INPUT_TOOL: cargo-llvm-cov@0.9.0,cargo-crap@0.4.3,rust-code-analysis-cli@0.0.25
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:18.2133327Z info: installing cargo-crap@0.4.3
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:18.2347962Z info: downloading https://github.com/minikin/cargo-crap/releases/download/v0.4.3/cargo-crap-x86_64-unknown-linux-gnu.tar.gz
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:18.3937623Z info: verifying sha256 checksum for cargo-crap-x86_64-unknown-linux-gnu.tar.gz
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:18.4334271Z info: cargo-crap installed at /home/runner/.cargo/bin/cargo-crap
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:18.4338597Z + cargo-crap crap --version
+[Run taiki-e/install-action@v2] 2026-11-30T00:45:18.4349731Z cargo-crap 0.4.3
+[Run actions/setup-python@v6] 2026-11-30T00:45:20.5933525Z   CACHE_ON_FAILURE: false
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:20.7607015Z   CACHE_ON_FAILURE: false
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4695209Z      14  soneflow/src/zwtv/batch_checked/nl_unit.rs:50 run_unit  (cc 14, ploc 34, sloc 34)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4696476Z      14  soneflow/src/zwtv/stream/tol_stage.rs:388 advance_sample_checked  (cc 14, ploc 39, sloc 39)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4697565Z      13  soneflow-ffi/src/lib.rs:322 snf_stream_push_with_quality_v1  (cc 13, ploc 55, sloc 58)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4698287Z      13  soneflow-ffi/src/lib.rs:568 snf_loudness_zwtv  (cc 13, ploc 49, sloc 52)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4698945Z      13  soneflow/src/zwtv/batch_checked/levels.rs:305 levels_with_backend  (cc 13, ploc 78, sloc 79)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4699572Z      12  soneflow-ffi/src/lib.rs:334 <anonymous>  (cc 12, ploc 42, sloc 45)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4700081Z      12  soneflow-ffi/src/lib.rs:578 <anonymous>  (cc 12, ploc 38, sloc 41)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4700691Z      12  soneflow/src/zwtv/stream/diagnostics/coverage.rs:24 merge  (cc 12, ploc 32, sloc 32)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4701619Z      11  soneflow/src/dsp/checked.rs:9 sos_mapped  (cc 11, ploc 33, sloc 33)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4702190Z      11  soneflow/src/zwtv/stream/emitter.rs:445 emit  (cc 11, ploc 60, sloc 63)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4703420Z      78  soneflow/src/zwtv/batch_checked/levels.rs:305 levels_with_backend  (cc 13, ploc 78, sloc 79)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4704330Z      75  soneflow/src/zwtv/stream/mod.rs:810 push_block  (cc 7, ploc 75, sloc 88)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4705276Z      71  soneflow/src/zwtv/batch_checked/nonlinear.rs:136 nonlinear_with_backend  (cc 10, ploc 71, sloc 73)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4706408Z      60  soneflow/src/zwtv/stream/emitter.rs:445 emit  (cc 11, ploc 60, sloc 63)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4707409Z      56  soneflow/src/zwtv/stream/mod.rs:1041 push_checked_range_on_kernel  (cc 9, ploc 56, sloc 56)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4708447Z      55  soneflow-ffi/src/lib.rs:322 snf_stream_push_with_quality_v1  (cc 13, ploc 55, sloc 58)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4709353Z      49  soneflow-ffi/src/lib.rs:568 snf_loudness_zwtv  (cc 13, ploc 49, sloc 52)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4710254Z      49  soneflow/src/zwtv/batch_checked/avx2.rs:61 levels_fast  (cc 6, ploc 49, sloc 49)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4711437Z      49  soneflow/src/zwtv/batch_checked/levels.rs:332 <anonymous>  (cc 6, ploc 49, sloc 49)
+[Run python tools/fnmetrics.py --check] 2026-11-30T00:45:21.4712520Z      47  soneflow/src/zwtv/batch_checked/validate.rs:51 validate_slopes_chunks  (cc 10, ploc 47, sloc 47)
+[coverage of the data-free tests] 2026-11-30T00:45:21.4785632Z ^[[36;1mcargo llvm-cov --no-report --release -p soneflow --features internals --lib \^[[0m
+[coverage of the data-free tests] 2026-11-30T00:45:21.4789902Z ^[[36;1mcargo llvm-cov --no-report --release -p soneflow --features internals \^[[0m
+[coverage of the data-free tests] 2026-11-30T00:45:21.4791337Z ^[[36;1mcargo llvm-cov --no-report --release -p soneflow-ffi^[[0m
+[coverage of the data-free tests] 2026-11-30T00:45:21.4827761Z   CACHE_ON_FAILURE: false
+[coverage of the data-free tests] 2026-11-30T00:45:22.0523795Z ^[[1m^[[92m   Compiling^[[0m soneflow v0.2.1 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)
+[coverage of the data-free tests] 2026-11-30T00:45:31.2879152Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (target/llvm-cov-target/release/build/soneflow/30a0238bb4cf7bb7/out/soneflow-30a0238bb4cf7bb7)
+[coverage of the data-free tests] 2026-11-30T00:45:38.3760927Z ^[[1m^[[92m     Running^[[0m tests/api_errors.rs (target/llvm-cov-target/release/build/soneflow/c4c595ea5f59e8ca/out/api_errors-c4c595ea5f59e8ca)
+[coverage of the data-free tests] 2026-11-30T00:45:38.9196108Z ^[[1m^[[92m     Running^[[0m tests/core_characterization.rs (target/llvm-cov-target/release/build/soneflow/f192010ed5dab340/out/core_characterization-f192010ed5dab340)
+[coverage of the data-free tests] 2026-11-30T00:45:38.9828184Z ^[[1m^[[92m     Running^[[0m tests/determinism.rs (target/llvm-cov-target/release/build/soneflow/04a1e193d80341b7/out/determinism-04a1e193d80341b7)
+[coverage of the data-free tests] 2026-11-30T00:45:46.3895468Z ^[[1m^[[92m     Running^[[0m tests/fp_environment.rs (target/llvm-cov-target/release/build/soneflow/9001dbdf5bb24900/out/fp_environment-9001dbdf5bb24900)
+[coverage of the data-free tests] 2026-11-30T00:45:46.6537815Z ^[[1m^[[92m     Running^[[0m tests/hash_gate.rs (target/llvm-cov-target/release/build/soneflow/5acac8730ea4441e/out/hash_gate-5acac8730ea4441e)
+[coverage of the data-free tests] 2026-11-30T00:45:47.3874605Z ^[[1m^[[92m     Running^[[0m tests/l4_batch_fault.rs (target/llvm-cov-target/release/build/soneflow/13f3c373fa835c0b/out/l4_batch_fault-13f3c373fa835c0b)
+[coverage of the data-free tests] 2026-11-30T00:45:47.4090320Z ^[[1m^[[92m     Running^[[0m tests/low_freq_correction.rs (target/llvm-cov-target/release/build/soneflow/321e8fac3761b741/out/low_freq_correction-321e8fac3761b741)
+[coverage of the data-free tests] 2026-11-30T00:45:47.7191702Z ^[[1m^[[92m     Running^[[0m tests/main_loudness_rounding.rs (target/llvm-cov-target/release/build/soneflow/cfc625b28a608d40/out/main_loudness_rounding-cfc625b28a608d40)
+[coverage of the data-free tests] 2026-11-30T00:45:47.7211463Z ^[[1m^[[92m     Running^[[0m tests/nl_zero_init.rs (target/llvm-cov-target/release/build/soneflow/86889474adacff7b/out/nl_zero_init-86889474adacff7b)
+[coverage of the data-free tests] 2026-11-30T00:45:49.3936259Z ^[[1m^[[92m     Running^[[0m tests/output_grid.rs (target/llvm-cov-target/release/build/soneflow/9945ff860f1d1d0e/out/output_grid-9945ff860f1d1d0e)
+[coverage of the data-free tests] 2026-11-30T00:45:52.3522621Z ^[[1m^[[92m     Running^[[0m tests/py_contract_dump.rs (target/llvm-cov-target/release/build/soneflow/852da3a5d1ba4436/out/py_contract_dump-852da3a5d1ba4436)
+[coverage of the data-free tests] 2026-11-30T00:45:52.3536805Z test dump_py_bitwise_contract_hashes ... ignored, manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)
+[coverage of the data-free tests] 2026-11-30T00:45:52.3549963Z ^[[1m^[[92m     Running^[[0m tests/simd_dispatch.rs (target/llvm-cov-target/release/build/soneflow/99975dd353d905de/out/simd_dispatch-99975dd353d905de)
+[coverage of the data-free tests] 2026-11-30T00:45:52.3569834Z ^[[1m^[[92m     Running^[[0m tests/simd_parity.rs (target/llvm-cov-target/release/build/soneflow/50c9efbfc1d756af/out/simd_parity-50c9efbfc1d756af)
+[coverage of the data-free tests] 2026-11-30T00:45:52.4864314Z ^[[1m^[[92m     Running^[[0m tests/stream_alloc.rs (target/llvm-cov-target/release/build/soneflow/791d289b941808e7/out/stream_alloc-791d289b941808e7)
+[coverage of the data-free tests] 2026-11-30T00:45:52.5422362Z ^[[1m^[[92m     Running^[[0m tests/stream_contract.rs (target/llvm-cov-target/release/build/soneflow/98017f8be94a51c7/out/stream_contract-98017f8be94a51c7)
+[coverage of the data-free tests] 2026-11-30T00:45:53.6984811Z ^[[1m^[[92m     Running^[[0m tests/stream_fault_rt.rs (target/llvm-cov-target/release/build/soneflow/6528a46fcca02a88/out/stream_fault_rt-6528a46fcca02a88)
+[coverage of the data-free tests] 2026-11-30T00:45:53.7473577Z ^[[1m^[[92m     Running^[[0m tests/stream_no_rayon.rs (target/llvm-cov-target/release/build/soneflow/35613d339a1dcf39/out/stream_no_rayon-35613d339a1dcf39)
+[coverage of the data-free tests] 2026-11-30T00:45:53.7654331Z ^[[1m^[[92m     Running^[[0m tests/stream_scalar.rs (target/llvm-cov-target/release/build/soneflow/e1261cf16817437c/out/stream_scalar-e1261cf16817437c)
+[coverage of the data-free tests] 2026-11-30T00:45:53.8844844Z ^[[1m^[[92m     Running^[[0m tests/zup_eps.rs (target/llvm-cov-target/release/build/soneflow/c9bb8ac8f87141fd/out/zup_eps-c9bb8ac8f87141fd)
+[coverage of the data-free tests] 2026-11-30T00:45:54.0306246Z ^[[1m^[[92m   Compiling^[[0m soneflow v0.2.1 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)
+[coverage of the data-free tests] 2026-11-30T00:45:54.4659807Z ^[[1m^[[92m     Running^[[0m tests/annexb_validator.rs (target/llvm-cov-target/release/build/soneflow/d0a24601cb1e15c7/out/annexb_validator-d0a24601cb1e15c7)
+[coverage of the data-free tests] 2026-11-30T00:45:54.5861450Z ^[[1m^[[92m   Compiling^[[0m soneflow v0.2.1 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)
+[coverage of the data-free tests] 2026-11-30T00:45:56.4502430Z ^[[1m^[[92m   Compiling^[[0m soneflow-ffi v0.2.1 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi)
+[coverage of the data-free tests] 2026-11-30T00:45:57.0023471Z ^[[1m^[[92m     Running^[[0m unittests src/lib.rs (target/llvm-cov-target/release/build/soneflow-ffi/27cf90ee534b3602/out/soneflow_ffi-27cf90ee534b3602)
+[coverage of the data-free tests] 2026-11-30T00:45:57.0039565Z ^[[1m^[[92m     Running^[[0m tests/ffi.rs (target/llvm-cov-target/release/build/soneflow-ffi/ca26358cc5e587dd/out/ffi-ca26358cc5e587dd)
+[coverage of the data-free tests] 2026-11-30T00:45:57.2369345Z ^[[1m^[[92m     Running^[[0m tests/quality_v1.rs (target/llvm-cov-target/release/build/soneflow-ffi/9dea0a1a72786cee/out/quality_v1-9dea0a1a72786cee)
+[Run actions/download-artifact@v6] 2026-11-30T00:45:57.4653050Z   repository: cclin99/soneflow-rs
+[Run actions/download-artifact@v6] 2026-11-30T00:45:57.4654841Z   CACHE_ON_FAILURE: false
+[Run actions/download-artifact@v6] 2026-11-30T00:45:57.8215451Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/lcov-aarch64
+[CRAP over both architectures] ﻿2026-11-30T00:45:57.8918562Z ##[group]Run cat lcov.info lcov-aarch64/lcov.info > lcov-all.info
+[CRAP over both architectures] 2026-11-30T00:45:57.8919072Z ^[[36;1mcat lcov.info lcov-aarch64/lcov.info > lcov-all.info^[[0m
+[CRAP over both architectures] 2026-11-30T00:45:57.8919669Z ^[[36;1mcargo crap -p soneflow -p soneflow-ffi --lcov lcov-all.info --format json --output crap.json^[[0m
+[CRAP over both architectures] 2026-11-30T00:45:57.8952873Z shell: /usr/bin/bash -e {0}
+[CRAP over both architectures] 2026-11-30T00:45:57.8953139Z env:
+[CRAP over both architectures] 2026-11-30T00:45:57.8953336Z   REQUIRE_AVX2: 1
+[CRAP over both architectures] 2026-11-30T00:45:57.8953559Z   HASH_GATE_DUMP_ONLY: 0
+[CRAP over both architectures] 2026-11-30T00:45:57.8953817Z   CARGO_HOME: /home/runner/.cargo
+[CRAP over both architectures] 2026-11-30T00:45:57.8954082Z   CARGO_INCREMENTAL: 0
+[CRAP over both architectures] 2026-11-30T00:45:57.8954311Z   CARGO_TERM_COLOR: always
+[CRAP over both architectures] 2026-11-30T00:45:57.8954558Z   CACHE_ON_FAILURE: false
+[CRAP over both architectures] 2026-11-30T00:45:57.8954863Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+[CRAP over both architectures] 2026-11-30T00:45:57.8955314Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+[CRAP over both architectures] 2026-11-30T00:45:57.8955752Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+[CRAP over both architectures] 2026-11-30T00:45:57.8956147Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+[CRAP over both architectures] 2026-11-30T00:45:57.8956570Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+[CRAP over both architectures] 2026-11-30T00:45:57.8956975Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[CRAP over both architectures] 2026-11-30T00:45:57.8957315Z ##[endgroup]
+[CRAP over both architectures] 2026-11-30T00:45:57.9904529Z warning: source/LCOV scope mismatch (64 analyzed, 55 in LCOV, 54 matched) — verify your --lcov path or coverage tool configuration
+[CRAP over both architectures] 2026-11-30T00:45:57.9905773Z   10 analyzed source file(s) had no matching entry in the LCOV report:
+[CRAP over both architectures] 2026-11-30T00:45:57.9906698Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/analytic.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9907801Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/area_domain.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9908922Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/cut_clamp.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9910023Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/extremes.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9911334Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/pieces.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9912425Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/targeted.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9913576Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/terminal_slice.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9914891Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/numeric_guard/c4_tests.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9915961Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/tests.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9917020Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/containment_tests.rs
+[CRAP over both architectures] 2026-11-30T00:45:57.9922040Z   1 LCOV file(s) matched no analyzed source file:
+[CRAP over both architectures] 2026-11-30T00:45:57.9922824Z     /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/tables.rs
+[Run actions/upload-artifact@v6] 2026-11-30T00:45:58.0006178Z   name: crap-report
+[Run actions/upload-artifact@v6] 2026-11-30T00:45:58.0006449Z   path: crap.json
+[Run actions/upload-artifact@v6] 2026-11-30T00:45:58.0009292Z   CACHE_ON_FAILURE: false
+[Run actions/upload-artifact@v6] 2026-11-30T00:45:58.1711760Z The least common ancestor is /home/runner/work/soneflow-rs/soneflow-rs. This will be the root directory of the artifact
+[Run actions/upload-artifact@v6] 2026-11-30T00:45:58.8881591Z Artifact crap-report.zip successfully finalized. Artifact ID 15337283351
+[Run actions/upload-artifact@v6] 2026-11-30T00:45:58.8882597Z Artifact crap-report has been successfully uploaded! Final size is 100591 bytes. Artifact ID is 15337283351
+[Run actions/upload-artifact@v6] 2026-11-30T00:45:58.8886845Z Artifact download URL: https://github.com/cclin99/soneflow-rs/actions/runs/46330394075/artifacts/15337283351
+[Run python tools/arch_check.py --crap crap.json] ﻿2026-11-30T00:45:58.9026002Z ##[group]Run python tools/arch_check.py --crap crap.json
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9026518Z ^[[36;1mpython tools/arch_check.py --crap crap.json^[[0m
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9059394Z shell: /usr/bin/bash -e {0}
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9059667Z env:
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9059865Z   REQUIRE_AVX2: 1
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9060090Z   HASH_GATE_DUMP_ONLY: 0
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9060344Z   CARGO_HOME: /home/runner/.cargo
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9060620Z   CARGO_INCREMENTAL: 0
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9060850Z   CARGO_TERM_COLOR: always
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9061350Z   CACHE_ON_FAILURE: false
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9061658Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9062111Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9062572Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9062992Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9063400Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9063834Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:45:58.9064184Z ##[endgroup]
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6036047Z src: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src  rules: /home/runner/work/soneflow-rs/soneflow-rs/tools/arch_rules.toml
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6037304Z modules: 66  edges: 192
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6037660Z cycles: PASS
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6037969Z layers: PASS
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6038265Z unruled: PASS
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6038577Z unsupported: PASS
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6038896Z crap: PASS
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6039182Z size: PASS
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6039470Z forbid: PASS
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6039794Z crap per crate: soneflow: 403, soneflow-ffi: 19
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6040224Z crap: 422 functions {'core': 42, 'zwtv': 311}, highest:
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6041427Z   CRAP 20.0 CC 4 cov 0.0 product_model core/calc_slopes/product.rs:10
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6042118Z   CRAP 17.9 CC 17 cov 85.55555555555556 levels_scalar_fast_with_hooks zwtv/batch_checked/levels.rs:187
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6042878Z   CRAP 17.5 CC 17 cov 87.85046728971963 levels_fast_with_hooks zwtv/batch_checked/avx2.rs:248
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6043585Z   CRAP 14.7 CC 12 cov 73.33333333333333 apply_stream_hooks_at_boundary zwtv/stream/mod.rs:1129
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6044313Z   CRAP 13.7 CC 7 cov 48.38709677419355 levels_checked_from_snapshot zwtv/batch_checked/avx2.rs:162
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6044990Z   CRAP 13.0 CC 13 cov 96.55172413793103 run_unit zwtv/batch_checked/nl_unit.rs:50
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6045697Z   CRAP 12.0 CC 12 cov 93.33333333333333 TolKernel::advance_sample_checked zwtv/stream/tol_stage.rs:388
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6046414Z   CRAP 11.1 CC 11 cov 90.56603773584906 FrameEmitter::emit zwtv/stream/emitter.rs:445
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6047094Z   CRAP 10.5 CC 6 cov 50.0 levels_scalar_checked_from_snapshot zwtv/batch_checked/levels.rs:114
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6047890Z   CRAP 10.0 CC 10 cov 96.15384615384616 TolBandState::advance_checked zwtv/third_octave_levels/scalar.rs:54
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6048509Z largest files (non-test code lines):
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6048840Z   694 zwtv/stream/mod.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6049134Z   558 zwtv/batch_checked/avx2.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6049448Z   461 zwtv/stream/emitter.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6049761Z   423 zwtv/stream/tol_stage.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6050073Z   365 zwtv/batch_checked/levels.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6050377Z   346 zwtv/nonlinear_decay/avx2.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6050645Z   324 zwtv/third_octave_levels/avx2.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6050931Z   255 zwtv/stream/diagnostics.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6051293Z   245 tables.rs
+[Run python tools/arch_check.py --crap crap.json] 2026-11-30T00:46:02.6051521Z   205 zwtv/batch_checked/nonlinear.rs
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:02.9015685Z     /home/runner/work/soneflow-rs/soneflow-rs
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:02.9019521Z     /home/runner/work/soneflow-rs/soneflow-rs/target
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:02.9026437Z   - /home/runner/work/soneflow-rs/soneflow-rs/Cargo.lock
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:02.9026864Z   - /home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi/Cargo.toml
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:02.9027348Z   - /home/runner/work/soneflow-rs/soneflow-rs/soneflow-py/Cargo.toml
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:02.9027805Z   - /home/runner/work/soneflow-rs/soneflow-rs/soneflow/Cargo.toml
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:03.2102012Z ... Cleaning /home/runner/work/soneflow-rs/soneflow-rs/target ...
+[Post Run Swatinem/rust-cache@v2] 2026-11-30T00:46:03.5169599Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/soneflow-rs/soneflow-rs --files-from manifest.txt --use-compress-program zstdmt
+[Post Run actions/checkout@v6] 2026-11-30T00:46:05.5037438Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/soneflow-rs/soneflow-rs
+[Post Run actions/checkout@v6] 2026-11-30T00:46:05.5917909Z includeif.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git.path
+[Post Run actions/checkout@v6] 2026-11-30T00:46:05.5919035Z includeif.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git/worktrees/*.path
+[Post Run actions/checkout@v6] 2026-11-30T00:46:05.5930109Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git.path
+[Post Run actions/checkout@v6] 2026-11-30T00:46:05.5974418Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git.path /home/runner/work/_temp/git-credentials-b38acad7-4328-40a0-accb-ea4910a82285.config
+[Post Run actions/checkout@v6] 2026-11-30T00:46:05.6016484Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git/worktrees/*.path
+[Post Run actions/checkout@v6] 2026-11-30T00:46:05.6056725Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/soneflow-rs/soneflow-rs/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b38acad7-4328-40a0-accb-ea4910a82285.config
