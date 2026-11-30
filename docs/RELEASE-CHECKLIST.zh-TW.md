@@ -17,4 +17,4 @@
 - [ ] 為每個 release 產出物產生並發布 SHA-256 校驗值；smoke test 之前，先以這些校驗值驗證下載的產出物。
 - [ ] 確認僅限本機的檔案、壓縮檔、產生的 `data/`、憑證與機器特定路徑未被 stage。
 - [ ] 執行維護者本機的檢查，確認樹中沒有 ISO 532-1 電子附件的材料（Annex A 程式、Annex B 訊號或參考值），並人工檢查工具看不到的格式（改寫過的程式碼、換了欄名的數列、二進位檔、壓縮檔）。
-- [ ] 審核與驗證交付：執行 `python tools/redact_paths.py --check docs`（必須輸出 `clean`）；報告所引用的每個證據壓縮檔，都列在該次交付於 `docs/verification/` 下的資料夾中，含大小、SHA-256 與可用的下載連結；壓縮檔本身不進庫。
+- [ ] 審核與驗證交付：執行 `python tools/redact_paths.py --check --strict docs`（必須輸出 `clean`；略過的檔案會使閘門失敗，須人工檢查）；報告所引用的每個證據壓縮檔，都列在該次交付於 `docs/verification/` 下的資料夾中，含大小、SHA-256 與可用的下載連結；壓縮檔本身不進庫。
