@@ -104,6 +104,8 @@ soneflow/
 
 使用前請先確認輸入為 48 kHz、mono、contiguous `float64`，且數值是單位為 Pa 的已校準聲壓。除非已有可追溯的 sample-to-Pa 校準，否則不要直接傳入 normalized digital samples。`"free"`／`"diffuse"` 必須依量測配置選擇，library 無法自行判斷聲場條件。
 
+從原始碼建置（Rust crate、C ABI 與 Python 擴充模組）需要 Rust 1.88 或更新的版本；每個 crate 都以 `rust-version` 宣告這個下限。
+
 ### Rust
 
 在 repo 根目錄建置：

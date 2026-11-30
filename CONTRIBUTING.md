@@ -27,8 +27,9 @@ public issue.
 
 ## Development setup
 
-Install a stable Rust toolchain and Python 3.9 or newer. Python 3.11 is the
-documented local golden-generation environment. From the repository root:
+Install Rust 1.88 or newer (the `rust-version` declared by every crate) and
+Python 3.9 or newer. Python 3.11 is the documented local golden-generation
+environment. From the repository root:
 
 ```powershell
 cargo build --workspace

@@ -104,6 +104,8 @@ Output grid: for an input of `L` samples, ZWTV batch and stream produce `ceil(ce
 
 Before using the engine, confirm that the input is 48 kHz, mono, contiguous `float64` pressure data in pascals. Do not pass normalized digital samples unless you have applied a traceable sample-to-pascal calibration. Choose `"free"` or `"diffuse"` to match the measurement setup; the library cannot infer the field condition.
 
+Building from source (the Rust crate, the C ABI and the Python extension) requires Rust 1.88 or newer; each crate declares it as `rust-version`.
+
 ### Rust
 
 Build from the repository root:
