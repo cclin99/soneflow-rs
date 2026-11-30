@@ -11,8 +11,7 @@ happened in a private repository and is not published.
 ### Changed
 
 - Python bindings now use PyO3 0.30 and numpy 0.30; building from source
-  requires Rust >= 1.85. CI now checks dependency advisories, bans and sources
-  on every push and pull request.
+  requires Rust >= 1.85. CI now checks dependency advisories, bans and sources.
 
 - aarch64 (Linux, and macOS on Apple Silicon): the batch functions and the
   stream calls with quality records compute instead of returning
