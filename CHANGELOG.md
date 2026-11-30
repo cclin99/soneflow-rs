@@ -54,6 +54,9 @@ tests Rust 1.88.
 - The behaviour contracts name PyO3 0.30's `detach`, not `allow_threads`, as
   the place where the Python binding releases the GIL; no test checks it yet.
 - The README quick start and `CONTRIBUTING.md` state the Rust 1.88 minimum.
+- The README's measured results are those of 0.3.0 (measured on 2026-12-01,
+  x86-64 only). Agreement with MoSQITo 1.2.1 on the synthetic fixtures is the
+  same as for 0.2.1.
 - The `soneflow` package description says AVX2 on x86-64 and scalar on
   aarch64, and `CITATION.cff` lists `aarch64` among its keywords.
 
