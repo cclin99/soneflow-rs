@@ -1,5 +1,5 @@
 # Behaviour contracts
-> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-11-29
+> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-11-30
 
 Each row below is one promise this library makes, with the tests that would fail if the promise were broken. Tests are written as `path::name` (path from the repository root). `python tools/contract_tests.py` checks that every listed test exists and that both language versions list the same tests; CI runs it.
 
@@ -70,7 +70,7 @@ All tests listed here run without external data and run in CI, except where §8 
 
 ## 7. Promises without a test
 
-- The Python binding releases the GIL during batch work. This is visible in `soneflow-py/src/lib.rs` (`allow_threads`) but no test checks it.
+- The Python binding releases the GIL during batch work. This is visible in `soneflow-py/src/lib.rs` (`detach`) but no test checks it.
 - The C header `soneflow-ffi/include/soneflow.h` matches the Rust declarations. CI regenerates it with cbindgen and fails on a difference; that is a CI step, not a named test.
 
 ## 8. Tests that need local data

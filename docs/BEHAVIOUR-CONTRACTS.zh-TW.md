@@ -1,5 +1,5 @@
 # 行為契約
-> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-29
+> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-30
 
 下表每一列是本函式庫的一項承諾，以及承諾被打破時會失敗的測試。測試寫成 `路徑::名稱`（路徑從 repo 根目錄算起）。`python tools/contract_tests.py` 檢查表上每個測試都存在、中英兩版列的測試相同；CI 會跑這支腳本。
 
@@ -70,7 +70,7 @@
 
 ## 7. 還沒有測試的承諾
 
-- Python binding 在批次計算期間釋放 GIL。這可以在 `soneflow-py/src/lib.rs`（`allow_threads`）看到，但沒有測試檢查。
+- Python binding 在批次計算期間釋放 GIL。這可以在 `soneflow-py/src/lib.rs`（`detach`）看到，但沒有測試檢查。
 - C 標頭 `soneflow-ffi/include/soneflow.h` 與 Rust 宣告一致。CI 用 cbindgen 重新產生並在有差異時失敗；那是 CI 步驟，不是具名的測試。
 
 ## 8. 需要本機資料的測試
