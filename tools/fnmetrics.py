@@ -8,10 +8,12 @@ three crates (soneflow, soneflow-ffi, soneflow-py), collects every function
 (`kind == "function"`; closures count toward the enclosing function's
 cyclomatic `sum`), and marks test code:
 
-- files under a `tests/` path segment, or named `*_tests.rs` / `tests.rs`;
-- files brought in by `#[cfg(test)] mod name;` (or `cfg(all(test, ...))`);
-- functions inside an inline `#[cfg(test)] mod name { ... }` block;
-- functions directly preceded by `#[test]` or `#[cfg(test)]`.
+- files declared below a test-only module;
+- items gated by `#[cfg(test)]`, `cfg(all(..., test, ...))`, or `#[test]`,
+  including methods and closures nested inside them.
+
+Classification uses the shared lexical Rust classifier, never filenames.
+Missing/unexpected analyzer JSON, parse errors, and analyzer failures are errors.
 
 Metric names follow rust-code-analysis: `cc` is `cyclomatic.sum`, `ploc` is
 physical lines of code without comments and blank lines, `sloc` is the full
@@ -28,20 +30,21 @@ import sys
 import tempfile
 
 CRATES = ("soneflow", "soneflow-ffi", "soneflow-py")
-CFG_TEST = re.compile(r"\s*#\[cfg\((test|all\(test)")
-MOD_DECL = re.compile(r"\s*(pub(\([^)]*\))?\s+)?mod\s+(\w+)\s*;")
-MOD_BLOCK = re.compile(r"\s*(pub(\([^)]*\))?\s+)?mod\s+\w+\s*\{")
+from rust_source import TestClassifier
 
 
 def run_rca(repo: pathlib.Path, out: pathlib.Path) -> None:
     # Relative input paths: the CLI mirrors them under `out`; absolute
     # Windows paths (drive letters) produce no output files.
     for crate in CRATES:
-        subprocess.run(
+        result = subprocess.run(
             ["rust-code-analysis-cli", "-m", "-O", "json",
              "-p", f"{crate}/src", "-o", str(out)],
-            cwd=repo, check=True,
+            cwd=repo, capture_output=True, text=True,
         )
+        output = result.stdout + result.stderr
+        if result.returncode or re.search(r'(?im)^.*\b(?:error|failed|failure)\b', output):
+            raise ValueError(f'{crate}/src: analyzer exit {result.returncode}\n{output}')
 
 
 def walk(node: dict, file: str, rows: list) -> None:
@@ -60,74 +63,32 @@ def walk(node: dict, file: str, rows: list) -> None:
         walk(child, file, rows)
 
 
-def skip_attrs(lines: list, k: int) -> int:
-    while k < len(lines) and (lines[k].strip().startswith("#[") or lines[k].strip().startswith("//")):
-        k += 1
-    return k
-
-
-def test_files(repo: pathlib.Path) -> set:
-    """Files included only via `#[cfg(test)] mod name;`."""
-    found = set()
-    for crate in CRATES:
-        for src in (repo / crate / "src").rglob("*.rs"):
-            lines = src.read_text(encoding="utf-8").splitlines()
-            for i, line in enumerate(lines):
-                if not CFG_TEST.match(line):
-                    continue
-                k = skip_attrs(lines, i + 1)
-                m = MOD_DECL.match(lines[k]) if k < len(lines) else None
-                if not m:
-                    continue
-                name = m.group(3)
-                base = src.parent if src.name in ("mod.rs", "lib.rs", "main.rs") else src.parent / src.stem
-                for cand in (base / f"{name}.rs", base / name / "mod.rs"):
-                    if cand.exists():
-                        found.add(cand.relative_to(repo).as_posix())
-    return found
-
-
-def test_block_ranges(lines: list) -> list:
-    """1-based inclusive line ranges of inline `#[cfg(test)] mod x { ... }`."""
-    ranges = []
-    for i, line in enumerate(lines):
-        if not CFG_TEST.match(line):
-            continue
-        k = skip_attrs(lines, i + 1)
-        if k >= len(lines) or not MOD_BLOCK.match(lines[k]):
-            continue
-        depth = 0
-        for e in range(k, len(lines)):
-            depth += lines[e].count("{") - lines[e].count("}")
-            if depth == 0 and e > k:
-                ranges.append((k + 1, e + 1))
-                break
-    return ranges
-
-
 def mark_tests(repo: pathlib.Path, rows: list) -> None:
-    tfiles = test_files(repo)
-    cache = {}
-    for r in rows:
-        f = r["file"]
-        parts = f.split("/")
-        if "tests" in parts or f.endswith("_tests.rs") or parts[-1] == "tests.rs" or f in tfiles:
-            r["test"] = True
-            continue
-        if f not in cache:
-            lines = (repo / f).read_text(encoding="utf-8").splitlines()
-            cache[f] = (lines, test_block_ranges(lines))
-        lines, ranges = cache[f]
-        if any(a < r["start"] <= b for a, b in ranges):
-            r["test"] = True
-            continue
-        j = r["start"] - 2
-        r["test"] = False
-        while j >= 0 and (lines[j].strip().startswith("#[") or lines[j].strip().startswith("//")):
-            if "#[test]" in lines[j] or CFG_TEST.match(lines[j]):
-                r["test"] = True
-                break
-            j -= 1
+    classifiers = {crate: TestClassifier(repo / crate / "src") for crate in CRATES}
+    for row in rows:
+        crate = pathlib.PurePosixPath(row["file"]).parts[0]
+        row["test"] = classifiers[crate].is_test(repo / row["file"], row["start"])
+
+
+def collect(repo: pathlib.Path, out: pathlib.Path) -> list:
+    """Require a one-to-one mapping between input .rs and analyzer JSON files."""
+    expected = {f.relative_to(repo).as_posix()
+                for crate in CRATES for f in (repo / crate / 'src').rglob('*.rs')}
+    actual = {f.relative_to(out).as_posix()[:-5]: f for f in out.rglob('*.rs.json')}
+    errors = [f"missing analyzer JSON: {f}" for f in sorted(expected - actual.keys())]
+    errors += [f"unexpected analyzer JSON: {f}" for f in sorted(actual.keys() - expected)]
+    rows = []
+    for name in sorted(expected & actual.keys()):
+        try:
+            data = json.loads(actual[name].read_text(encoding='utf-8'))
+            if data.get('kind') != 'unit' or not isinstance(data.get('spaces'), list):
+                raise ValueError('expected a unit with spaces')
+            walk(data, name, rows)
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            errors.append(f"invalid analyzer JSON: {name}: {exc}")
+    if errors:
+        raise ValueError('\n'.join(errors))
+    return rows
 
 
 def main() -> int:
@@ -141,13 +102,14 @@ def main() -> int:
     a = ap.parse_args()
     repo = pathlib.Path(a.repo).resolve()
 
-    rows = []
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = pathlib.Path(tmp)
-        run_rca(repo, tmp)
-        for f in sorted(tmp.rglob("*.rs.json")):
-            d = json.loads(f.read_text(encoding="utf-8"))
-            walk(d, f.relative_to(tmp).as_posix()[: -len(".json")], rows)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            run_rca(repo, tmp)
+            rows = collect(repo, tmp)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        print(f"rust-code-analysis failed: {exc}")
+        return 2
     if not rows:
         print("no functions found: rust-code-analysis-cli produced no output", file=sys.stderr)
         return 2

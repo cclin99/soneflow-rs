@@ -20,10 +20,14 @@ Checks, from a rules file (TOML):
                 The metrics must be usable: at least
                 one entry under `--src`, and at least one function in every scope.
                 Without `--crap` the gate is incomplete and fails ("SKIPPED"),
-                unless `--skip-crap` is given. Functions in a file that is a
-                `cfg(test)` module (or lies below one) are test code and skipped;
+                unless `--skip-crap` is given. Shared lexical classification
+                excludes test-only files and functions. Diagnostics must reconcile
+                analyzed/LCOV/matched files and list all source-only paths; only
+                test files or RCA-proven function-free files may be unmatched.
+                Product functions must have non-null coverage. Rules must provide
+                [crap].max and cc_max for each scope, even with --skip-crap;
 * size        - per-scope maximum of non-test code lines per file (comments, blank
-                lines and `#[cfg(test)]` modules do not count);
+                lines and lexically recognized test items do not count);
 * forbid      - per-scope forbidden code, after removing comments and string/char
                 literals:
                   lint = "clippy::x"  the lint inside `allow(...)` / `expect(...)`,
@@ -44,6 +48,8 @@ import argparse
 import json
 import re
 import sys
+import subprocess
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -51,6 +57,7 @@ TOOLS = Path(__file__).resolve().parent
 REPO = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import module_graph as mg  # noqa: E402
+from rust_source import TestClassifier, strip_comments, strip_tests
 
 KINDS = ("cycles", "layers", "unruled", "unsupported", "crap", "size", "forbid")
 DEFAULT_SRC = REPO / "soneflow" / "src"
@@ -75,8 +82,8 @@ def _in_scope(rel: str, scope: str) -> bool:
 
 
 def code_lines(text: str) -> int:
-    """Non-blank lines left after removing `#[cfg(test)]` modules and comments."""
-    body = mg.strip_comments(mg.strip_tests(text))
+    """Non-blank lines after shared lexical test-item and comment removal."""
+    body = strip_comments(strip_tests(text))
     return sum(1 for line in body.splitlines() if line.strip())
 
 
@@ -157,7 +164,85 @@ def _crap_crates(src: Path) -> tuple:
     return primary, sorted(others.items(), key=lambda item: len(item[0].parts), reverse=True)
 
 
+def rca_has_functions(path: Path) -> bool:
+    """Prove a file has no functions using RCA; missing/invalid output fails shut."""
+    with tempfile.TemporaryDirectory() as td:
+        result = subprocess.run(
+            ['rust-code-analysis-cli', '-m', '-O', 'json', '-p', path.name, '-o', td],
+            cwd=path.parent, capture_output=True, text=True)
+        output = result.stdout + result.stderr
+        files = list(Path(td).rglob('*.rs.json'))
+        if result.returncode or re.search(r'(?im)\b(?:error|failed|failure)\b', output) or len(files) != 1:
+            raise ValueError(f'RCA failed for {path}: exit {result.returncode}, JSON files {len(files)}: {output}')
+        data = json.loads(files[0].read_text(encoding='utf-8'))
+        if data.get('kind') != 'unit' or not isinstance(data.get('spaces'), list):
+            raise ValueError(f'RCA invalid unit for {path}')
+        def has_function(node):
+            return node.get('kind') == 'function' or any(has_function(c) for c in node.get('spaces', []))
+        return has_function(data)
+
+
+def check_diagnostics(data: dict, entries: list, classifiers: dict) -> tuple:
+    """Reconcile cargo-crap 0.4.3 file counts and classify every unmatched file.
+
+    Its examples may be truncated: incomplete source-only lists fail closed,
+    because omitted paths cannot be proved to be tests or function-free.
+    LCOV-only files (e.g. integration tests) are counted, not product omissions.
+    """
+    diagnostics = data.get('diagnostics') if isinstance(data, dict) else None
+    violations, exemptions = [], []
+    try:
+        if not isinstance(diagnostics, dict):
+            raise ValueError('missing diagnostics')
+        counts = [diagnostics[k] for k in ('analyzed_files', 'lcov_files', 'matched_files')]
+        source, lcov = diagnostics['source_only'], diagnostics['lcov_only']
+        if any(type(n) is not int or n < 0 for n in [*counts, source['count'], lcov['count']]):
+            raise ValueError('counts must be non-negative integers')
+        analyzed, in_lcov, matched = counts
+        if analyzed != matched + source['count'] or in_lcov != matched + lcov['count']:
+            raise ValueError('analyzed/LCOV/matched counts are inconsistent')
+        examples = source['examples']
+        if not isinstance(examples, list) or any(not isinstance(p, str) for p in examples):
+            raise ValueError('source_only.examples must be a path list')
+        missing = {Path(p).resolve() for p in examples}
+        if len(examples) != source['count'] or len(missing) != len(examples):
+            raise ValueError('source_only list incomplete or duplicated')
+        metric_files = {Path(e['file']).resolve() for e in entries}
+        if len(metric_files | missing) > analyzed or len(metric_files - missing) > matched:
+            raise ValueError('entry file counts disagree with diagnostics')
+    except (KeyError, TypeError, ValueError) as exc:
+        return [f'diagnostics: {exc}'], {'diagnostics': diagnostics, 'exemptions': []}
+    for path in sorted(missing):
+        classifier = next((c for root, c in classifiers.items() if path.is_relative_to(root)), None)
+        if classifier is None:
+            violations.append(f'diagnostics: unmatched file outside checked source roots: {path}')
+            continue
+        if classifier.is_test_file(path):
+            exemptions.append(f'{path}: test-only module')
+            continue
+        try:
+            has_functions = path in metric_files or rca_has_functions(path)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            violations.append(f'diagnostics: cannot classify unmatched {path}: {exc}')
+            continue
+        if has_functions:
+            violations.append(f'diagnostics: unmatched product file {path}')
+        else:
+            exemptions.append(f'{path}: RCA reports no functions')
+    return violations, {'diagnostics': diagnostics, 'exemptions': exemptions}
+
+
+def validate_crap_rules(rules: dict) -> None:
+    crap = rules.get('crap', {})
+    if 'max' not in crap:
+        raise ValueError('rules: [crap] requires max')
+    for scope in crap.get('scope', []):
+        if 'cc_max' not in scope:
+            raise ValueError(f"rules: crap.scope {scope.get('path')!r} requires cc_max")
+
+
 def check_crap(src: Path, rules: dict, crap_path, skip: bool = False) -> tuple:
+    validate_crap_rules(rules)
     if crap_path is None:
         if skip:
             return [], {"skipped": "--skip-crap"}
@@ -175,7 +260,10 @@ def check_crap(src: Path, rules: dict, crap_path, skip: bool = False) -> tuple:
     top, per_scope = [], {s["path"]: 0 for s in scopes}
     primary, other_crates = _crap_crates(src)
     per_crate, primary_count = {primary: 0}, 0
-    test_only = mg.test_files(src)
+    classifiers = {src.resolve(): TestClassifier(src)}
+    classifiers.update({(root / 'src').resolve(): TestClassifier(root / 'src') for root, _ in other_crates})
+    diagnostics_v, diagnostics_info = check_diagnostics(data, entries, classifiers)
+    violations += diagnostics_v
     for e in entries:
         path = Path(e["file"]).resolve()
         try:
@@ -189,15 +277,20 @@ def check_crap(src: Path, rules: dict, crap_path, skip: bool = False) -> tuple:
                 )
                 continue
             root, crate = owner
+            classifier = classifiers[(root / 'src').resolve()]
             location = f"{crate}/{path.relative_to(root).as_posix()}"
             rel = None  # primary-crate scope rules never apply to another crate
         else:
-            if rel in test_only:
-                continue  # preserve the primary crate's cfg(test) file exclusion
+            classifier = classifiers[src.resolve()]
             crate, location = primary, rel
+        if path.is_relative_to(classifier.src) and path.is_file() and classifier.is_test(path, e.get('line', 0)):
+            continue
+        if rel is not None:
             primary_count += 1
         per_crate[crate] = per_crate.get(crate, 0) + 1
         where = f"{e['function']} {location}:{e.get('line')}"
+        if e.get('coverage') is None:
+            violations.append(f'coverage: null for product function {where}')
         top.append((e["crap"], e["cyclomatic"], e.get("coverage"), where))
         if max_crap is not None and e["crap"] > max_crap:
             violations.append(f"CRAP {e['crap']:.1f} > {max_crap} {where}")
@@ -214,6 +307,7 @@ def check_crap(src: Path, rules: dict, crap_path, skip: bool = False) -> tuple:
             violations.append(f"crap scope {path!r} has no functions in the metrics")
     top.sort(key=lambda r: -r[0])
     return violations, {
+        **diagnostics_info,
         "functions": len(top),
         "per_crate": per_crate,
         "per_scope": per_scope,
@@ -340,6 +434,8 @@ def report(result: dict) -> str:
         out.append(f"{kind}: {'PASS' if not items else f'FAIL ({len(items)})'}")
         out += [f"  {i}" for i in items]
     if "skipped" not in crap:
+        out.append(f"crap diagnostics: {crap['diagnostics']}")
+        out += [f"  allowed unmatched: {x}" for x in crap['exemptions']]
         out.append("crap per crate: " + ", ".join(f"{name}: {count}" for name, count in sorted(crap["per_crate"].items())))
         out.append(f"crap: {crap['functions']} functions {crap['per_scope']}, highest:")
         out += [f"  {t}" for t in crap["top"]]
@@ -357,7 +453,11 @@ def main(argv=None) -> int:
     group.add_argument("--skip-crap", action="store_true", help="accept a gate without CRAP metrics")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
-    result = run(a.src, a.rules, a.crap, a.skip_crap)
+    try:
+        result = run(a.src, a.rules, a.crap, a.skip_crap)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        print(f'arch_check: {exc}', file=sys.stderr)
+        return 2
     print(report(result))
     if a.json:
         Path(a.json).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

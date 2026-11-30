@@ -133,8 +133,23 @@ class ClassifierDefects(unittest.TestCase):
     def test_b4_literal_braces_cannot_swallow_product(self):
         for literal in ['"{"', 'r##"{"##', '"x" /* { */']:
             with self.subTest(literal=literal):
-                text = '#[cfg(test)]\nmod t {\nfn helper() { let s = ' + literal + '; }\n}\nfn product() {}\n}\n'
-                self.assertEqual(self.classify(text, [3, 5]), [True, False])
+                text = 'mod wrapper {\n#[cfg(test)]\nmod t {\nfn helper() { let s = ' + literal + '; }\n}\nfn product() {}\n}\n'
+                self.assertEqual(self.classify(text, [4, 6]), [True, False])
+
+    def test_declared_test_modules_include_descendants(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            src = repo / 'soneflow/src'
+            (src / 'support').mkdir(parents=True)
+            (src / 'lib.rs').write_text('#[cfg(all(unix, test))]\nmod support;\n', encoding='utf-8')
+            (src / 'support/mod.rs').write_text('mod nested;\n', encoding='utf-8')
+            (src / 'support/nested.rs').write_text('fn helper() {}\n', encoding='utf-8')
+            rows = [dict(file='soneflow/src/support/nested.rs', start=1)]
+            fnmetrics.mark_tests(repo, rows)
+            self.assertTrue(rows[0]['test'])
+
+    def test_mixed_product_test_line_is_not_exempt(self):
+        self.assertEqual(self.classify('#[test] fn test() {} fn product() {}\n', [1]), [False])
 
     def test_b5_test_utils_is_product(self):
         self.assertEqual(self.classify('#[cfg(test_utils)]\nfn product() {}\n', [2]), [False])
@@ -152,6 +167,18 @@ class ClassifierDefects(unittest.TestCase):
 
 
 class AnalyzerCompleteness(CheckGate):
+    def test_b17_nonzero_analyzer_reports_crate_and_exit(self):
+        result = mock.Mock(returncode=7, stdout='', stderr='parse failed: broken.rs')
+        with mock.patch.object(fnmetrics.subprocess, 'run', return_value=result):
+            with self.assertRaisesRegex(ValueError, 'soneflow/src: analyzer exit 7'):
+                fnmetrics.run_rca(self.repo, self.repo / 'out')
+
+    def test_b17_zero_exit_with_parse_error_is_failure(self):
+        result = mock.Mock(returncode=0, stdout='', stderr='error parsing broken.rs')
+        with mock.patch.object(fnmetrics.subprocess, 'run', return_value=result):
+            with self.assertRaisesRegex(ValueError, 'broken.rs'):
+                fnmetrics.run_rca(self.repo, self.repo / 'out')
+
     def test_b17_one_missing_json_fails_and_names_file(self):
         (self.repo / 'soneflow/src/missing.rs').write_text('fn broken(', encoding='utf-8')
         code, out = self.run_tool([function('product', 1, 3, 1, 3)], '--check')
