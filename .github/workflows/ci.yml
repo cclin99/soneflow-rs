@@ -260,6 +260,8 @@ jobs:
         run: |
           gcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke
           LD_LIBRARY_PATH=../target/release ./smoke
+          gcc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke
+          LD_LIBRARY_PATH=../target/release ./quality_v1_smoke
       # macOS: the system compiler; the loader reads DYLD_LIBRARY_PATH, not
       # LD_LIBRARY_PATH.
       - name: C smoke (cc, macOS)
@@ -267,6 +269,8 @@ jobs:
         run: |
           cc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke
           DYLD_LIBRARY_PATH=../target/release ./smoke
+          cc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke
+          DYLD_LIBRARY_PATH=../target/release ./quality_v1_smoke
       - uses: TheMrMilchmann/setup-msvc-dev@v4
         if: matrix.os == 'windows-latest'
         with:
@@ -275,9 +279,11 @@ jobs:
         if: matrix.os == 'windows-latest'
         shell: cmd
         run: |
-          cl /nologo /W3 /Iinclude tests\smoke.c /link /LIBPATH:..\target\release soneflow_ffi.dll.lib
-          copy ..\target\release\soneflow_ffi.dll . >NUL
-          smoke.exe
+          cl /nologo /W3 /Iinclude tests\smoke.c /link /LIBPATH:..\target\release soneflow_ffi.dll.lib || exit /b 1
+          copy ..\target\release\soneflow_ffi.dll . >NUL || exit /b 1
+          smoke.exe || exit /b 1
+          cl /nologo /W3 /Iinclude tests\quality_v1_smoke.c /link /LIBPATH:..\target\release soneflow_ffi.dll.lib || exit /b 1
+          quality_v1_smoke.exe || exit /b 1
   py:
     strategy:
       fail-fast: false

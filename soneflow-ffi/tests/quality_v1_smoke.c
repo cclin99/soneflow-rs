@@ -6,21 +6,33 @@
 #include <stdio.h>
 #include <string.h>
 
-_Static_assert(sizeof(SnfStreamFrame) == 32, "legacy frame ABI");
-_Static_assert(sizeof(SnfFrameQualityV1) == 56, "quality ABI");
-_Static_assert(sizeof(SnfDiagnosticSnapshotV1) == 104, "diagnostic ABI");
-_Static_assert(_Alignof(SnfStreamFrame) == 8, "frame alignment");
-_Static_assert(_Alignof(SnfFrameQualityV1) == 8, "quality alignment");
-_Static_assert(_Alignof(SnfDiagnosticSnapshotV1) == 8, "snapshot alignment");
-_Static_assert(offsetof(SnfStreamFrame, n) == 8, "legacy n offset");
-_Static_assert(offsetof(SnfStreamFrame, flags) == 24, "legacy flags offset");
-_Static_assert(offsetof(SnfFrameQualityV1, t_frame_index) == 8, "quality index offset");
-_Static_assert(offsetof(SnfFrameQualityV1, reason_mask) == 52, "quality tail offset");
-_Static_assert(offsetof(SnfDiagnosticSnapshotV1, session_id) == 40, "session offset");
-_Static_assert(offsetof(SnfDiagnosticSnapshotV1, covered_through_internal) == 96, "snapshot tail");
-_Static_assert(SNF_STREAM_FLAG_CLAMPED_120DB == 1, "legacy clamp flag");
-_Static_assert(SNF_STREAM_FLAG_NONFINITE_INPUT == 2, "legacy nonfinite flag");
-_Static_assert(SNF_STREAM_FLAG_WARMUP == 4, "legacy warmup flag");
+/* Keep the same compiler flags as smoke.c, including MSVC's default C mode. */
+#ifdef _MSC_VER
+#define SNF_JOIN_IMPL(a, b) a##b
+#define SNF_JOIN(a, b) SNF_JOIN_IMPL(a, b)
+#define SNF_STATIC_ASSERT(condition, message) \
+    typedef char SNF_JOIN(snf_static_assert_, __LINE__)[(condition) ? 1 : -1]
+#define SNF_ALIGNOF(type) __alignof(type)
+#else
+#define SNF_STATIC_ASSERT(condition, message) _Static_assert(condition, message)
+#define SNF_ALIGNOF(type) _Alignof(type)
+#endif
+
+SNF_STATIC_ASSERT(sizeof(SnfStreamFrame) == 32, "legacy frame ABI");
+SNF_STATIC_ASSERT(sizeof(SnfFrameQualityV1) == 56, "quality ABI");
+SNF_STATIC_ASSERT(sizeof(SnfDiagnosticSnapshotV1) == 104, "diagnostic ABI");
+SNF_STATIC_ASSERT(SNF_ALIGNOF(SnfStreamFrame) == 8, "frame alignment");
+SNF_STATIC_ASSERT(SNF_ALIGNOF(SnfFrameQualityV1) == 8, "quality alignment");
+SNF_STATIC_ASSERT(SNF_ALIGNOF(SnfDiagnosticSnapshotV1) == 8, "snapshot alignment");
+SNF_STATIC_ASSERT(offsetof(SnfStreamFrame, n) == 8, "legacy n offset");
+SNF_STATIC_ASSERT(offsetof(SnfStreamFrame, flags) == 24, "legacy flags offset");
+SNF_STATIC_ASSERT(offsetof(SnfFrameQualityV1, t_frame_index) == 8, "quality index offset");
+SNF_STATIC_ASSERT(offsetof(SnfFrameQualityV1, reason_mask) == 52, "quality tail offset");
+SNF_STATIC_ASSERT(offsetof(SnfDiagnosticSnapshotV1, session_id) == 40, "session offset");
+SNF_STATIC_ASSERT(offsetof(SnfDiagnosticSnapshotV1, covered_through_internal) == 96, "snapshot tail");
+SNF_STATIC_ASSERT(SNF_STREAM_FLAG_CLAMPED_120DB == 1, "legacy clamp flag");
+SNF_STATIC_ASSERT(SNF_STREAM_FLAG_NONFINITE_INPUT == 2, "legacy nonfinite flag");
+SNF_STATIC_ASSERT(SNF_STREAM_FLAG_WARMUP == 4, "legacy warmup flag");
 
 static SnfDiagnosticSnapshotV1 peek(SnfStream *stream) {
     SnfDiagnosticSnapshotV1 snapshot;
