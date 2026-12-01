@@ -6,6 +6,16 @@ All notable changes to this project will be documented here. The project follows
 This repository restarts the version series at 0.1.0. Earlier development
 happened in a private repository and is not published.
 
+## Unreleased
+
+### Changed
+
+- Validate bilingual behaviour-contract test references against Rust test
+  inventories and executed pytest results merged across CI platforms, rejecting
+  missing, ambiguous, or ignored tests. Check generated coefficient tables with
+  exact structure and integer values and a 1e-12 relative tolerance for other
+  coefficients, allowing platform math-library rounding while detecting drift.
+
 ## 0.3.0 - 2026-12-01
 
 aarch64 (Linux, and macOS on Apple Silicon) now computes, on the checked
