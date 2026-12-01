@@ -1,0 +1,35 @@
+Command: <WORK_DIR>/vtools/Scripts/python.exe -m unittest discover -s tools -p "test_*.py" -v
+Cwd: <WORK_DIR>/repo
+Exit code: 0
+--- output (tail) ---
+(... 300 earlier lines omitted ...)
+test_renamed_working_copies_are_redacted (test_redact_paths.RuleCoverage.test_renamed_working_copies_are_redacted)
+Given a clone named after the old or the new GitHub repo, when redacted, then it becomes <REPO>. ... ok
+test_sibling_work_directories_are_redacted (test_redact_paths.RuleCoverage.test_sibling_work_directories_are_redacted)
+Given a drive-root directory whose name only starts with a repository name, then it becomes <WORK_DIR>. ... ok
+test_urls_and_bare_names_are_left_alone (test_redact_paths.RuleCoverage.test_urls_and_bare_names_are_left_alone)
+Given repository names in URLs and prose, when redacted, then nothing changes. ... ok
+test_working_copy_subdirectories_keep_their_names (test_redact_paths.RuleCoverage.test_working_copy_subdirectories_keep_their_names)
+Given crate directories inside the working copy, when redacted, then only the working copy prefix changes. ... ok
+test_wsl_drive_mounts_are_redacted (test_redact_paths.RuleCoverage.test_wsl_drive_mounts_are_redacted)
+Given WSL spellings (/mnt/<drive>/...), when redacted, then they get the placeholders of /<drive>/... ... ok
+test_both_release_checklists_use_strict (test_redact_paths.StrictConfigurationCoverage.test_both_release_checklists_use_strict) ... ok
+test_ci_uses_strict (test_redact_paths.StrictConfigurationCoverage.test_ci_uses_strict) ... ok
+test_csv_path_after_url (test_redact_paths.UrlPathRegressionCoverage.test_csv_path_after_url) ... ok
+test_drive_path_inside_https_url (test_redact_paths.UrlPathRegressionCoverage.test_drive_path_inside_https_url) ... ok
+test_drive_path_inside_localhost_url (test_redact_paths.UrlPathRegressionCoverage.test_drive_path_inside_localhost_url) ... ok
+test_legacy_redaction_corpus_keeps_identifiers_removed (test_redact_paths.UrlPathRegressionCoverage.test_legacy_redaction_corpus_keeps_identifiers_removed) ... ok
+test_path_after_markdown_link (test_redact_paths.UrlPathRegressionCoverage.test_path_after_markdown_link) ... ok
+test_semicolon_path_after_url (test_redact_paths.UrlPathRegressionCoverage.test_semicolon_path_after_url) ... ok
+
+----------------------------------------------------------------------
+Ran 209 tests in 16.631s
+
+OK
+list <WORK_DIR>\tmp\tmpyawzkrdr\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpyawzkrdr\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpyawzkrdr\list.jsonl: 1 tests
+list_tests: 3 tests -> <WORK_DIR>\tmp\tmpyxw8wzns\nested\list.jsonl
+list <WORK_DIR>\tmp\tmpyxw8wzns\nested\list.jsonl: 3 tests
+list_tests: 6 tests -> <WORK_DIR>\tmp\tmp13vtncbm\lists\test.jsonl
+list <WORK_DIR>\tmp\tmp13vtncbm\lists\test.jsonl: 6 tests

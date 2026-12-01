@@ -1,0 +1,14 @@
+=== v2e-zero-to-1e-300 (expected exit=1, actual exit=1) ===
+--- diff ---
+--- a/soneflow/src/tables_noct.rs
++++ b/soneflow/src/tables_noct.rs
+@@ -11,3 +11,3 @@
+     Sos { b: [4.769770615497433e-08, 9.539541230994867e-08, 4.769770615497433e-08], a: [-1.9916784246246344, 0.992755544594883] },
+-    Sos { b: [1.0, 0.0, -1.0], a: [-1.9947190811564306, 0.996025653948385] },
++    Sos { b: [1.0, 1e-300, -1.0], a: [-1.9947190811564306, 0.996025653948385] },
+     Sos { b: [1.0, -2.0, 1.0], a: [-1.9958257593206743, 0.9967169380174834] },
+--- stdout ---
+compared=601 unequal=1 max_relative_error=1 max_ulp_difference=6032057205060441
+<WORK_DIR>\canary\soneflow\src\tables_noct.rs: first difference at line 12
+  stored:    '    Sos { b: [1.0, 1e-300, -1.0], a: [-1.9947190811564306, 0.996025653948385] },\n'
+  generated: '    Sos { b: [1.0, 0.0, -1.0], a: [-1.9947190811564306, 0.996025653948385] },\n'

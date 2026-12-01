@@ -1,0 +1,18 @@
+Command: <WORK_DIR>/vtools/Scripts/python.exe tools/contract_tests.py --lists <WORK_DIR>/tmp/lists
+Cwd: <WORK_DIR>/repo
+Exit code: 1 (expected on Windows x86_64: 106/111 matched, missing exactly the 5 aarch64-only refs, 0 ambiguous, 0 ignored)
+--- output ---
+list <WORK_DIR>\tmp\lists\ffi.jsonl: 23 tests
+contract_tests: 5 problem(s)
+list <WORK_DIR>\tmp\lists\hash-gate.jsonl: 1 tests
+list <WORK_DIR>\tmp\lists\integration.jsonl: 35 tests
+list <WORK_DIR>\tmp\lists\internals.jsonl: 45 tests
+list <WORK_DIR>\tmp\lists\lib.jsonl: 143 tests
+list <WORK_DIR>\tmp\lists\pytest.jsonl: 47 tests
+- soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+contract_tests: matched 106/111 references
+

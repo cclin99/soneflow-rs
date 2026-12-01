@@ -1,0 +1,24 @@
+Command: <WORK_DIR>/vtools/Scripts/python.exe -m unittest -v tools/test_contract_tests.py tools/test_list_tests.py
+Cwd: <WORK_DIR>/red-c4 (git archive 0104a2b -- tools/)
+Exit code: 1
+--- failures/errors & summary ---
+FAIL: test_any_parametrized_case_skipped_fails (tools.test_contract_tests.CollectedContracts.test_any_parametrized_case_skipped_fails) (skipped=0, platform='windows')
+FAIL: test_any_parametrized_case_skipped_fails (tools.test_contract_tests.CollectedContracts.test_any_parametrized_case_skipped_fails) (skipped=0, platform='linux')
+FAIL: test_any_parametrized_case_skipped_fails (tools.test_contract_tests.CollectedContracts.test_any_parametrized_case_skipped_fails) (skipped=1, platform='windows')
+FAIL: test_any_parametrized_case_skipped_fails (tools.test_contract_tests.CollectedContracts.test_any_parametrized_case_skipped_fails) (skipped=1, platform='linux')
+FAIL: test_any_parametrized_case_skipped_fails (tools.test_contract_tests.CollectedContracts.test_any_parametrized_case_skipped_fails) (skipped=2, platform='windows')
+FAIL: test_any_parametrized_case_skipped_fails (tools.test_contract_tests.CollectedContracts.test_any_parametrized_case_skipped_fails) (skipped=2, platform='linux')
+FAIL: test_duplicate_rust_identity_is_not_ambiguous (tools.test_contract_tests.CollectedContracts.test_duplicate_rust_identity_is_not_ambiguous)
+FAIL: test_module_function_and_class_method_are_ambiguous (tools.test_contract_tests.CollectedContracts.test_module_function_and_class_method_are_ambiguous)
+FAIL: test_parametrized_cases_are_one_test (tools.test_contract_tests.CollectedContracts.test_parametrized_cases_are_one_test) (name='test_x')
+FAIL: test_parametrized_cases_are_one_test (tools.test_contract_tests.CollectedContracts.test_parametrized_cases_are_one_test) (name='TestA::test_x')
+FAIL: test_parametrized_cases_are_one_test (tools.test_contract_tests.CollectedContracts.test_parametrized_cases_are_one_test) (name='TestA::TestNested::test_x')
+FAIL: test_same_method_in_two_classes_is_ambiguous (tools.test_contract_tests.CollectedContracts.test_same_method_in_two_classes_is_ambiguous)
+FAIL: test_inventory_case_schema_accepts_strings_or_absence (tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence) (case=None)
+FAIL: test_inventory_case_schema_accepts_strings_or_absence (tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence) (case=False)
+FAIL: test_inventory_case_schema_accepts_strings_or_absence (tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence) (case=1)
+FAIL: test_inventory_case_schema_accepts_strings_or_absence (tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence) (case=[])
+FAIL: test_inventory_case_schema_accepts_strings_or_absence (tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence) (case={})
+FAIL: test_junit_preserves_class_identity_and_parameter_case (tools.test_list_tests.InventoryTests.test_junit_preserves_class_identity_and_parameter_case)
+Ran 44 tests in 0.249s
+FAILED (failures=18)

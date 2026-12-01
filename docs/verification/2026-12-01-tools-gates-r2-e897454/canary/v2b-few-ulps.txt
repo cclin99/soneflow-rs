@@ -1,0 +1,12 @@
+=== v2b-few-ulps (expected exit=0, actual exit=0) ===
+--- diff ---
+--- a/soneflow/src/tables_noct.rs
++++ b/soneflow/src/tables_noct.rs
+@@ -10,3 +10,3 @@
+   [
+-    Sos { b: [4.769770615497433e-08, 9.539541230994867e-08, 4.769770615497433e-08], a: [-1.9916784246246344, 0.992755544594883] },
++    Sos { b: [4.769770615497435e-08, 9.539541230994867e-08, 4.769770615497433e-08], a: [-1.9916784246246344, 0.992755544594883] },
+     Sos { b: [1.0, 0.0, -1.0], a: [-1.9947190811564306, 0.996025653948385] },
+--- stdout ---
+compared=601 unequal=1 max_relative_error=4.162115183646474e-16 max_ulp_difference=3
+table up to date: <WORK_DIR>\canary\soneflow\src\tables_noct.rs

@@ -1,0 +1,14 @@
+=== v2c-decim-q (expected exit=1, actual exit=1) ===
+--- diff ---
+--- a/soneflow/src/tables_noct.rs
++++ b/soneflow/src/tables_noct.rs
+@@ -5,3 +5,3 @@
+ #[rustfmt::skip]
+-pub const NOCT_DECIM_Q: [usize; 28] = [10, 8, 7, 5, 4, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
++pub const NOCT_DECIM_Q: [usize; 28] = [11, 8, 7, 5, 4, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+ 
+--- stdout ---
+compared=601 unequal=1 max_relative_error=0.090909090909090912 max_ulp_difference=562949953421312
+<WORK_DIR>\canary\soneflow\src\tables_noct.rs: first difference at line 6
+  stored:    'pub const NOCT_DECIM_Q: [usize; 28] = [11, 8, 7, 5, 4, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];\n'
+  generated: 'pub const NOCT_DECIM_Q: [usize; 28] = [10, 8, 7, 5, 4, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];\n'

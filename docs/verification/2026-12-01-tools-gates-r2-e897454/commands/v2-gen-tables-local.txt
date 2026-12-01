@@ -1,0 +1,7 @@
+Command: <WORK_DIR>/vtools/Scripts/python.exe tools/gen_tables.py --check
+Cwd: <WORK_DIR>/repo (Python 3.11.9, numpy 2.4.6, scipy 1.17.1 per tools/requirements.lock)
+Exit code: 0
+--- output ---
+compared=601 unequal=0 max_relative_error=0 max_ulp_difference=0
+table up to date: <WORK_DIR>\repo\soneflow\src\tables_noct.rs
+

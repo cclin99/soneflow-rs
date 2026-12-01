@@ -1,0 +1,30 @@
+Command: cargo test --test hash_gate -- --nocapture
+Cwd: <WORK_DIR>/repo/soneflow (HASH_GATE_DUMP_ONLY unset, debug, default features)
+Exit code: 0
+--- output (tail) ---
+(... 34 earlier lines omitted ...)
+   Compiling once_cell v1.21.4
+   Compiling hound v3.5.1
+   Compiling rayon-core v1.13.0
+   Compiling ciborium v0.2.2
+   Compiling rayon v1.12.0
+   Compiling plotters v0.3.7
+   Compiling tinytemplate v1.2.1
+   Compiling criterion-plot v0.5.0
+   Compiling regex v1.12.4
+   Compiling clap v4.6.1
+   Compiling criterion v0.5.1
+   Compiling soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.83s
+     Running tests\hash_gate.rs (<WORK_DIR>\tgt\debug\deps\hash_gate-f39bc62c422d7ff8.exe)
+
+running 1 test
+scalar: n=0xa5c169e50eb05414 spec=0x63a0952e4d8f6bea time=0xf076bcb342595537
+scalar mosqito_tail: n=0x3b2600d6861db12e spec=0x63fb11bfc7004645 time=0xf076bcb342595537
+avx2: n=0x0ea36644a71c49e0 spec=0x316e5578a19148d7 time=0xf076bcb342595537
+avx2 mosqito_tail: n=0xb6ce4544b62cd31e spec=0x8cc468510ee4babf time=0xf076bcb342595537
+hash gate: asserted ["scalar", "scalar mosqito_tail", "avx2", "avx2 mosqito_tail"]
+test zwtv_backend_hashes_match_frozen_snapshot ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+

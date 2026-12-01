@@ -1,0 +1,109 @@
+=== CI Run 46636376118 Summary (from run-46636376118.json) ===
+conclusion: success
+createdAt: 2026-12-01T11:26:01Z
+event: workflow_dispatch
+headSha: e897454efc2453c282f72acc0e86b249d075473c
+Total jobs: 17
+  semver: status=completed conclusion=success
+  py (macos-15): status=completed conclusion=success
+  ffi (windows-latest): status=completed conclusion=success
+  test (ubuntu-latest): status=completed conclusion=success
+  coverage-aarch64: status=completed conclusion=success
+  test (ubuntu-24.04-arm): status=completed conclusion=success
+  py (windows-latest): status=completed conclusion=success
+  ffi (ubuntu-latest): status=completed conclusion=success
+  tools: status=completed conclusion=success
+  py (ubuntu-latest): status=completed conclusion=success
+  ffi (ubuntu-24.04-arm): status=completed conclusion=success
+  ffi (macos-15): status=completed conclusion=success
+  test (windows-latest): status=completed conclusion=success
+  py (ubuntu-24.04-arm): status=completed conclusion=success
+  test (macos-15): status=completed conclusion=success
+  arch: status=completed conclusion=success
+  contracts: status=completed conclusion=success
+
+=== contracts job (from run-46636376118.log) ===
+contracts	Run actions/download-artifact@v6	2026-12-01T11:29:30.9297037Z Total of 12 artifact(s) downloaded
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3381330Z list test-lists/test-list-ffi-macos-15/ffi.jsonl: 23 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3382225Z list test-lists/test-list-ffi-ubuntu-24.04-arm/ffi.jsonl: 23 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3383052Z list test-lists/test-list-ffi-ubuntu-latest/ffi.jsonl: 23 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3383733Z list test-lists/test-list-ffi-windows-latest/ffi.jsonl: 23 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3384392Z list test-lists/test-list-py-macos-15/pytest.jsonl: 47 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3385060Z list test-lists/test-list-py-ubuntu-24.04-arm/pytest.jsonl: 47 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3385737Z list test-lists/test-list-py-ubuntu-latest/pytest.jsonl: 47 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3386420Z list test-lists/test-list-py-windows-latest/pytest.jsonl: 47 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3387085Z list test-lists/test-list-test-macos-15/hash-gate.jsonl: 1 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3387783Z list test-lists/test-list-test-macos-15/integration.jsonl: 36 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3388494Z list test-lists/test-list-test-macos-15/internals.jsonl: 43 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3389217Z list test-lists/test-list-test-macos-15/lib.jsonl: 118 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3390102Z list test-lists/test-list-test-ubuntu-24.04-arm/hash-gate.jsonl: 1 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3390948Z list test-lists/test-list-test-ubuntu-24.04-arm/integration.jsonl: 36 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3391783Z list test-lists/test-list-test-ubuntu-24.04-arm/internals.jsonl: 43 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3392589Z list test-lists/test-list-test-ubuntu-24.04-arm/lib.jsonl: 118 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3393329Z list test-lists/test-list-test-ubuntu-latest/hash-gate.jsonl: 1 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3394114Z list test-lists/test-list-test-ubuntu-latest/integration.jsonl: 35 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3395412Z list test-lists/test-list-test-ubuntu-latest/internals.jsonl: 45 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3396228Z list test-lists/test-list-test-ubuntu-latest/lib.jsonl: 143 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3397031Z list test-lists/test-list-test-windows-latest/hash-gate.jsonl: 1 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3397862Z list test-lists/test-list-test-windows-latest/integration.jsonl: 35 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3398752Z list test-lists/test-list-test-windows-latest/internals.jsonl: 45 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3399546Z list test-lists/test-list-test-windows-latest/lib.jsonl: 143 tests
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3400391Z contract_tests: matched 111/111 references
+contracts	Run python tools/contract_tests.py --lists test-lists	2026-12-01T11:29:31.3400925Z contract_tests: ok (111 tests)
+
+=== 5 aarch64-only references in run-46636376118.log ===
+-- rounding_rejection_is_atomic_and_follows_domain_checks_aarch64 --
+  coverage-aarch64	coverage of the data-free tests	2026-12-01T11:26:26.1317161Z test core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64 ... ok
+  test (ubuntu-24.04-arm)	Run cargo test --lib	2026-12-01T11:26:23.7738795Z test core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64 ... ok
+  test (macos-15)	Run cargo test --lib	2026-12-01T11:26:34.4008880Z test core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64 ... ok
+-- fpcr_rounding_modes_are_read_only --
+  coverage-aarch64	coverage of the data-free tests	2026-12-01T11:26:26.1391078Z test numeric_guard::tests::fpcr_rounding_modes_are_read_only ... ok
+  test (ubuntu-24.04-arm)	Run cargo test --lib	2026-12-01T11:26:23.7819232Z test numeric_guard::tests::fpcr_rounding_modes_are_read_only ... ok
+  test (macos-15)	Run cargo test --lib	2026-12-01T11:26:34.9789840Z test numeric_guard::tests::fpcr_rounding_modes_are_read_only ... ok
+-- guard_sets_fz_and_restores_fpcr_and_fpsr --
+  coverage-aarch64	coverage of the data-free tests	2026-12-01T11:26:28.8629607Z test zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr ... ok
+  test (ubuntu-24.04-arm)	Run cargo test --lib	2026-12-01T11:26:25.8750240Z test zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr ... ok
+  test (macos-15)	Run cargo test --lib	2026-12-01T11:26:41.6715260Z test zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr ... ok
+-- push_and_flush_restore_fpcr_and_fpsr --
+  coverage-aarch64	coverage of the data-free tests	2026-12-01T11:27:34.8311720Z test push_and_flush_restore_fpcr_and_fpsr ... ok
+  test (ubuntu-24.04-arm)	Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon	2026-12-01T11:26:57.6964604Z test push_and_flush_restore_fpcr_and_fpsr ... ok
+  test (macos-15)	Run cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon	2026-12-01T11:27:07.6573500Z test push_and_flush_restore_fpcr_and_fpsr ... ok
+-- automatic_dispatch_is_the_scalar_backend --
+  coverage-aarch64	coverage of the data-free tests	2026-12-01T11:28:42.1763660Z test automatic_dispatch_is_the_scalar_backend ... ok
+  test (ubuntu-24.04-arm)	Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps	2026-12-01T11:29:05.0538106Z test automatic_dispatch_is_the_scalar_backend ... ok
+  test (macos-15)	Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps	2026-12-01T11:28:47.2704670Z test automatic_dispatch_is_the_scalar_backend ... ok
+
+=== tools job gen_tables & unittest (from run-46636376118.log) ===
+tools	install locked coefficient generator dependencies	2026-12-01T11:26:29.8720560Z Successfully installed numpy-2.4.6 scipy-1.17.1
+tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py	2026-12-01T11:26:38.8050979Z Ran 199 tests in 7.922s
+tools	Run python tools/gen_tables.py --check	2026-12-01T11:26:39.4909276Z compared=601 unequal=99 max_relative_error=7.2494272242368075e-15 max_ulp_difference=53
+tools	Run python tools/gen_tables.py --check	2026-12-01T11:26:39.4909875Z table up to date: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/tables_noct.rs
+tools	Run python -m unittest -v tools/test_list_tests.py	2026-12-01T11:26:50.2749238Z Ran 10 tests in 0.009s
+
+=== hash_gate across test jobs (from run-46636376118.log) ===
+test (ubuntu-latest)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:26:35.6594022Z hash gate: asserted ["scalar", "scalar mosqito_tail", "avx2", "avx2 mosqito_tail"]
+test (ubuntu-latest)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:26:35.6595014Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test (ubuntu-24.04-arm)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:26:54.3485255Z hash gate: asserted ["scalar", "scalar mosqito_tail"]
+test (ubuntu-24.04-arm)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:26:54.3486055Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+test (windows-latest)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:27:03.9197633Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)
+test (windows-latest)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:27:03.9198574Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test (macos-15)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:27:03.6251270Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+test (macos-15)	Run cargo test --test hash_gate -- --nocapture	2026-12-01T11:27:03.6319380Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)
+
+=== Python N-hash across py jobs (from run-46636376118.log) ===
+py (macos-15)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:50.9095110Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))
+py (macos-15)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:50.9097720Z py-contract mosqito_tail: n=0x8347e1379f1f3f43 (dump only, not asserted, on ('darwin', 'aarch64'))
+py (macos-15)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:50.9099070Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))
+py (macos-15)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:50.9100020Z ============================== 47 passed in 1.68s ==============================
+py (windows-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:27:06.6322592Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))
+py (windows-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:27:06.6324472Z py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))
+py (windows-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:27:06.6324796Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))
+py (windows-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:27:06.6325453Z ============================= 47 passed in 0.61s ==============================
+py (ubuntu-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:44.1891053Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))
+py (ubuntu-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:44.1892193Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))
+py (ubuntu-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:44.1892882Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))
+py (ubuntu-latest)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:44.1893924Z ============================== 47 passed in 0.62s ==============================
+py (ubuntu-24.04-arm)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:37.1256184Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))
+py (ubuntu-24.04-arm)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:37.1257547Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd (asserted on ('linux', 'aarch64'))
+py (ubuntu-24.04-arm)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:37.1258654Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))
+py (ubuntu-24.04-arm)	install wheel into clean venv, run smoke suite	2026-12-01T11:26:37.1259663Z ============================== 47 passed in 1.33s ==============================

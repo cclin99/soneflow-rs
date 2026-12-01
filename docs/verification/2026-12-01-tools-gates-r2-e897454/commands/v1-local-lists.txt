@@ -1,0 +1,28 @@
+=== Rust & FFI inventory generation ===
+-- lib (exit=0) --
+Compiling soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.75s
+list_tests: 143 tests -> <WORK_DIR>\tmp\lists\lib.jsonl
+-- hash-gate (exit=0) --
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+list_tests: 1 tests -> <WORK_DIR>\tmp\lists\hash-gate.jsonl
+-- integration (exit=0) --
+Compiling soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.62s
+list_tests: 35 tests -> <WORK_DIR>\tmp\lists\integration.jsonl
+-- internals (exit=0) --
+Compiling soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.31s
+list_tests: 45 tests -> <WORK_DIR>\tmp\lists\internals.jsonl
+-- ffi (exit=0) --
+Compiling either v1.16.0
+   Compiling syn v2.0.119
+   Compiling rayon v1.12.0
+   Compiling thiserror-impl v1.0.69
+   Compiling thiserror v1.0.69
+   Compiling soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+   Compiling soneflow-ffi v0.3.0 (<WORK_DIR>\repo\soneflow-ffi)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.70s
+list_tests: 23 tests -> <WORK_DIR>\tmp\lists\ffi.jsonl
+-- pytest (exit=0) --
+list_tests: 47 tests -> <WORK_DIR>\tmp\lists\pytest.jsonl

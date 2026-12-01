@@ -1,0 +1,35 @@
+=== V3.1a: git diff --stat ab4b6df e897454 -- . ':!docs/verification' ===
+ .github/workflows/ci.yml     |  64 +++++++++++++-
+ CHANGELOG.md                 |  13 +++
+ tools/contract_tests.py      | 196 +++++++++++++++++++++++++++----------------
+ tools/gen_tables.py          |  84 +++++++++++++++++--
+ tools/list_tests.py          | 123 +++++++++++++++++++++++++++
+ tools/test_contract_tests.py | 171 +++++++++++++++++++++++++++++++++++--
+ tools/test_gen_tables.py     | 114 +++++++++++++++++++++++++
+ tools/test_list_tests.py     | 126 ++++++++++++++++++++++++++++
+ 8 files changed, 802 insertions(+), 89 deletions(-)
+Exit code: 0
+
+=== V3.1b: git diff --exit-code ab4b6df e897454 -- soneflow/src soneflow/tests soneflow-ffi/src soneflow-ffi/tests soneflow-py/src soneflow-py/tests soneflow/Cargo.toml soneflow-ffi/Cargo.toml soneflow-py/Cargo.toml soneflow-py/pyproject.toml docs/BEHAVIOUR-CONTRACTS.md docs/BEHAVIOUR-CONTRACTS.zh-TW.md ===
+(no output)
+Exit code: 0
+
+=== V3.1c: git diff --name-only ab4b6df e897454 -- docs/verification ===
+(no output)
+Exit code: 0
+
+=== cargo fmt --check ===
+(no output)
+Exit code: 0
+
+=== cargo clippy --workspace --all-targets -- -D warnings ===
+    Checking soneflow v0.3.0 (<WORK_DIR>/repo/soneflow)
+    Checking soneflow-ffi v0.3.0 (<WORK_DIR>/repo/soneflow-ffi)
+    Checking soneflow-py v0.3.0 (<WORK_DIR>/repo/soneflow-py)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8m 11s
+Exit code: 0
+
+=== maturin build --release ===
+    Finished `release` profile [optimized] target(s) in 2m 01s
+Built wheel: soneflow-0.3.0-cp39-abi3-win_amd64.whl
+Exit code: 0

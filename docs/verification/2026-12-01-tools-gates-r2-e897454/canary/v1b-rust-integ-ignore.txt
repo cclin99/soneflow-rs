@@ -1,0 +1,39 @@
+=== v1b-rust-integ-ignore (expected single-ref exit=1, actual=1) ===
+Reference: soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection
+list_tests: list_tests: 35 tests -> <WORK_DIR>\tmp\canary-v1\v1b-rust-integ-ignore.jsonl
+--- diff ---
+--- a/soneflow/tests/simd_dispatch.rs
++++ b/soneflow/tests/simd_dispatch.rs
+@@ -2,4 +2,5 @@
+ 
+ #[test]
++#[ignore]
+ fn force_scalar_overrides_runtime_detection() {
+     let _ = avx2_available();
+--- matching list row(s) ---
+{"src": "soneflow/tests/simd_dispatch.rs", "test": "force_scalar_overrides_runtime_detection", "ignored": true, "platform": "windows-local", "step": "integration"}
+--- contract_tests (single-ref doc) exit=1 ---
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\ffi.jsonl: 23 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\hash-gate.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\integration.jsonl: 35 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\internals.jsonl: 45 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\lib.jsonl: 143 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\pytest.jsonl: 47 tests
+- soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection: ignored/skipped in windows-local/integration
+contract_tests: matched 1/1 references
+contract_tests: 1 problem(s)
+--- contract_tests (full BEHAVIOUR-CONTRACTS.md) exit=1 ---
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\ffi.jsonl: 23 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\hash-gate.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\integration.jsonl: 35 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\internals.jsonl: 45 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\lib.jsonl: 143 tests
+list <WORK_DIR>\tmp\tmpzpxkqfyh\lists\pytest.jsonl: 47 tests
+- soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection: ignored/skipped in windows-local/integration
+- soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+contract_tests: matched 106/111 references
+contract_tests: 6 problem(s)

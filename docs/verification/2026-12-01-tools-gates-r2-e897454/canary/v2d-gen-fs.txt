@@ -1,0 +1,14 @@
+=== v2d-gen-fs (expected exit=1, actual exit=1) ===
+--- diff ---
+--- a/tools/gen_tables.py
++++ b/tools/gen_tables.py
+@@ -20,3 +20,3 @@
+ 
+-FS = 48000
++FS = 48001
+ ROOT = Path(__file__).resolve().parent.parent
+--- stdout ---
+compared=601 unequal=251 max_relative_error=0.00044059828408170179 max_ulp_difference=2114856562258
+<WORK_DIR>\canary\soneflow\src\tables_noct.rs: first difference at line 11
+  stored:    '    Sos { b: [4.769770615497433e-08, 9.539541230994867e-08, 4.769770615497433e-08], a: [-1.9916784246246344, 0.992755544594883] },\n'
+  generated: '    Sos { b: [4.769473237070117e-08, 9.538946474140234e-08, 4.769473237070117e-08], a: [-1.9916786197957759, 0.992755694972552] },\n'

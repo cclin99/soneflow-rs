@@ -1,0 +1,8 @@
+Command: Sensitivity check of tools/gen_tables.py against 1-ulp input perturbations (Python 3.11.9, numpy 2.4.6, scipy 1.17.1)
+Exit code: 0
+--- output ---
+Bit-exact vs git blob (e897454:soneflow/src/tables_noct.rs): True (len=11449 bytes, LF)
+Total numeric literals=601, integer-valued=273, non-integer floats=328
+Smallest non-integer magnitude=3.586e-09, largest=1.996e+00
+Butter(3, bandpass) 1-ulp (w1, w2) perturbation sensitivity: max_rel=5.7448291210933195e-15, max_ulps=42.0 (band 4, q=4, sec=0, col=b0, val=4.837962626204675e-08)
+Cheby1(8, lowpass) 1-ulp wn perturbation sensitivity: max_rel=2.614488878190054e-15, max_ulps=16.0 (q=8, sec=0, col=b0, val=2.0248531039857596e-08)

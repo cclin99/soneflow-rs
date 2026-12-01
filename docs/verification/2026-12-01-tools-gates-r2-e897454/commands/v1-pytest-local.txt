@@ -1,0 +1,35 @@
+Command: <WORK_DIR>/vpy/Scripts/python.exe -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py -v -rP --junitxml=<WORK_DIR>/tmp/lists/pytest.xml
+Cwd: <WORK_DIR>/repo/soneflow-py (HASH_GATE_DUMP_ONLY unset, wheel built with maturin 1.14.1 --release)
+Exit code: 0
+--- output (tail) ---
+(... 35 earlier lines omitted ...)
+tests/test_smoke.py::test_zwtv_output_grid_contract[48000] PASSED        [ 61%]
+tests/test_smoke.py::test_strict_input_contract PASSED                   [ 63%]
+tests/test_smoke.py::test_sone2phon_matches_frozen_formula PASSED        [ 65%]
+tests/test_smoke.py::test_sone2phon_rejects_negative_sone PASSED         [ 68%]
+tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[nan] PASSED   [ 70%]
+tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[inf] PASSED   [ 72%]
+tests/test_stream.py::test_constants_are_frozen PASSED                   [ 74%]
+tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output PASSED [ 76%]
+tests/test_stream.py::test_chunk_invariance_bitwise PASSED               [ 78%]
+tests/test_stream.py::test_stream_matches_batch_after_warmup PASSED      [ 80%]
+tests/test_stream.py::test_nan_is_flagged_not_raised PASSED              [ 82%]
+tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags PASSED    [ 85%]
+tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers PASSED [ 87%]
+tests/test_stream.py::test_input_validation PASSED                       [ 89%]
+tests/test_quality_v1.py::test_quality_keeps_legacy_arrays_and_supplies_structured_rows PASSED [ 91%]
+tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush PASSED [ 93%]
+tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics PASSED [ 95%]
+tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error PASSED [ 97%]
+tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed PASSED [100%]
+
+=================================== PASSES ====================================
+____________________ test_bitwise_contract_n_and_time_axis ____________________
+---------------------------- Captured stdout call -----------------------------
+py-contract zero: n=0x14ea93cd3db8ee1e (asserted on ('win32', 'x86_64'))
+___________________ test_bitwise_contract_mosqito_tail_init ___________________
+---------------------------- Captured stdout call -----------------------------
+py-contract mosqito_tail: n=0x6b9dfe6cb1b8dc0a (asserted on ('win32', 'x86_64'))
+py-contract zero: n=0x14ea93cd3db8ee1e (asserted on ('win32', 'x86_64'))
+------------- generated xml file: <WORK_DIR>\tmp\lists\pytest.xml -------------
+============================= 47 passed in 13.43s =============================

@@ -1,0 +1,51 @@
+=== v1f-py-param-one-skip (expected single-ref exit=1, actual=1) ===
+Reference: soneflow-py/tests/test_smoke.py::test_zwtv_output_grid_contract
+--- diff ---
+--- a/soneflow-py/tests/test_smoke.py
++++ b/soneflow-py/tests/test_smoke.py
+@@ -135,5 +135,5 @@
+ 
+ @pytest.mark.parametrize(
+-    "length", [4800, 4801, 4823, 4824, 4825, 4895, 4896, 4897, 47905, 47927, 47928, 47999, 48000]
++    "length", [pytest.param(4800, marks=pytest.mark.skip(reason="canary")), 4801, 4823, 4824, 4825, 4895, 4896, 4897, 47905, 47927, 47928, 47999, 48000]
+ )
+ def test_zwtv_output_grid_contract(length):
+--- matching list row(s) ---
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4800]", "ignored": true, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4801]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4823]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4824]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4825]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4895]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4896]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[4897]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[47905]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[47927]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[47928]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[47999]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+{"src": "soneflow-py/tests/test_smoke.py", "test": "test_zwtv_output_grid_contract", "case": "[48000]", "ignored": false, "platform": "windows-local", "step": "pytest"}
+--- contract_tests (single-ref doc) exit=1 ---
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\ffi.jsonl: 23 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\hash-gate.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\integration.jsonl: 35 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\internals.jsonl: 45 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\lib.jsonl: 143 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\pytest.jsonl: 47 tests
+- soneflow-py/tests/test_smoke.py::test_zwtv_output_grid_contract: ignored/skipped in windows-local/pytest
+contract_tests: matched 1/1 references
+contract_tests: 1 problem(s)
+--- contract_tests (full BEHAVIOUR-CONTRACTS.md) exit=1 ---
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\ffi.jsonl: 23 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\hash-gate.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\integration.jsonl: 35 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\internals.jsonl: 45 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\lib.jsonl: 143 tests
+list <WORK_DIR>\tmp\tmpfk9_ia0m\lists\pytest.jsonl: 47 tests
+- soneflow-py/tests/test_smoke.py::test_zwtv_output_grid_contract: ignored/skipped in windows-local/pytest
+- soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+- soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend: missing (source/module/name rule); searched windows-local/ffi, windows-local/hash-gate, windows-local/integration, windows-local/internals, windows-local/lib, windows-local/pytest
+contract_tests: matched 106/111 references
+contract_tests: 6 problem(s)
