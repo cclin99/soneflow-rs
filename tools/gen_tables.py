@@ -6,7 +6,8 @@ Run: python tools/gen_tables.py [--check]
 numbers with relative tolerance 1e-12, without writing. hash_gate owns bitwise
 output stability; this check only verifies generator/table agreement. Intentional
 changes are much larger than 1e-12. Linux CI and the Windows table-generation
-machine use math libraries that can differ by a few ulps.
+machine use different math libraries; the filter design amplifies their last-bit
+differences to tens of ulps (measured: 53 ulp, 7.25e-15 relative, on ubuntu-latest).
 Use numpy/scipy versions from tools/requirements.lock. Writes always use LF.
 """
 import argparse

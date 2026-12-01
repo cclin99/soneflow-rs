@@ -15,9 +15,9 @@ happened in a private repository and is not published.
   missing, ambiguous, or ignored tests. Parameterized executions share one test
   identity while class paths distinguish methods; any skipped case still fails.
   Ambiguity means multiple distinct tests in the same platform and step.
-  Check generated coefficient tables with
-  exact structure and integer values and a 1e-12 relative tolerance for other
-  coefficients, allowing platform math-library rounding while detecting drift.
+- Check generated coefficient tables with exact structure and integer values
+  and a 1e-12 relative tolerance for other coefficients, allowing platform
+  math-library rounding while detecting drift.
 
 ## 0.3.0 - 2026-12-01
 
