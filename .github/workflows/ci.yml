@@ -44,6 +44,10 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo clippy --all-targets --features internals -- -D warnings
       - run: cargo test --lib
+      - name: collect lib tests
+        run: >
+          python ../tools/list_tests.py rust --out ../test-lists/lib.jsonl
+          --platform ${{ matrix.os }} --step lib -- --lib
       - run: cargo test --doc
       - run: cargo test --doc --features internals
       - name: rustdoc without warnings
@@ -66,6 +70,10 @@ jobs:
       # on its own with --nocapture: the log then says which snapshots were
       # asserted, or that the platform only dumps (a green job is not a gate).
       - run: cargo test --test hash_gate -- --nocapture
+      - name: collect hash-gate tests
+        run: >
+          python ../tools/list_tests.py rust --out ../test-lists/hash-gate.jsonl
+          --platform ${{ matrix.os }} --step hash-gate -- --test hash_gate -- --nocapture
       - run: >
           cargo test
           --test api_errors
@@ -78,6 +86,10 @@ jobs:
           --test stream_alloc
           --test stream_fault_rt
           --test stream_no_rayon
+      - name: collect integration tests
+        run: >
+          python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl
+          --platform ${{ matrix.os }} --step integration -- --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon
       # Tests of internal stages (required-features = ["internals"]):
       - run: >
           cargo test --features internals
@@ -89,6 +101,10 @@ jobs:
           --test stream_contract
           --test stream_scalar
           --test zup_eps
+      - name: collect internals tests
+        run: >
+          python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl
+          --platform ${{ matrix.os }} --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps
       - run: cargo test --test annexb_validator -- --skip csv_
       # Unit tests inside examples/cli.rs (argument parsing).
       - run: cargo test --example cli
@@ -98,6 +114,12 @@ jobs:
       - name: print the Python contract hashes (linux aarch64)
         if: matrix.os == 'ubuntu-24.04-arm'
         run: cargo test --test py_contract_dump -- --ignored --nocapture
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: test-list-test-${{ matrix.os }}
+          path: test-lists/*.jsonl
+          if-no-files-found: error
 
   # The same data-free coverage on aarch64, for the arch job below. Code
   # compiled only on aarch64 has no coverage record in the x86_64 run, and
@@ -242,8 +264,7 @@ jobs:
       # rules ask for; they do not fail this step.
       - run: python tools/redact_paths.py --check --strict docs
       - run: python tools/doc_pairs.py --check
-      # Every test named in docs/BEHAVIOUR-CONTRACTS(.zh-TW).md exists.
-      - run: python tools/contract_tests.py
+      - run: python -m unittest -v tools/test_list_tests.py
 
   ffi:
     strategy:
@@ -275,6 +296,15 @@ jobs:
           git diff --exit-code include/soneflow.h
       # 一般測試 + panic 注入(test-panic feature 打開時兩者都跑)
       - run: cargo test --features test-panic
+      - name: collect FFI tests
+        run: >
+          python ../tools/list_tests.py rust --out ../test-lists/ffi.jsonl
+          --platform ${{ matrix.os }} --step ffi -- --features test-panic
+      - uses: actions/upload-artifact@v6
+        with:
+          name: test-list-ffi-${{ matrix.os }}
+          path: test-lists/*.jsonl
+          if-no-files-found: error
       - run: cargo build --release
       - name: C smoke (gcc)
         if: runner.os == 'Linux'
@@ -341,9 +371,32 @@ jobs:
           python -m venv sv
           if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
           "$VP" -m pip install --quiet dist/*.whl pytest
-          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py -v -rP
+          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py -v -rP --junitxml=../test-lists/pytest.xml
+      - name: collect executed Python tests
+        run: >
+          python ../tools/list_tests.py pytest-junit --out ../test-lists/pytest.jsonl
+          --platform ${{ matrix.os }} --step pytest ../test-lists/pytest.xml
+      - uses: actions/upload-artifact@v6
+        with:
+          name: test-list-py-${{ matrix.os }}
+          path: test-lists/*.jsonl
+          if-no-files-found: error
       - uses: actions/upload-artifact@v6
         with:
           name: wheel-${{ matrix.os }}
           path: soneflow-py/dist/*.whl
           if-no-files-found: error
+
+  contracts:
+    runs-on: ubuntu-latest
+    needs: [test, ffi, py]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: test-list-*
+          path: test-lists
+      - run: python tools/contract_tests.py --lists test-lists
