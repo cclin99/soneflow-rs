@@ -1,0 +1,23 @@
+CHANGELOG.md:14:0.2.1 built on the same machine. Building from source requires Rust 1.88 or
+CHANGELOG.md:59:  same as for 0.2.1.
+CHANGELOG.md:90:## 0.2.1 - 2026-11-28
+Cargo.lock:267:version = "0.2.186"
+Cargo.lock:322:version = "0.2.19"
+Cargo.lock:359:version = "0.2.17"
+Cargo.lock:483:version = "0.2.1"
+Cargo.lock:709:version = "0.2.126"
+Cargo.lock:722:version = "0.2.126"
+Cargo.lock:732:version = "0.2.126"
+Cargo.lock:745:version = "0.2.126"
+Cargo.lock:773:version = "0.2.1"
+README.md:233:Measured on 2026-12-01 from the product code of 0.3.0 (tag `v0.3.0`): Windows 10 (build 19045), AMD Zen 2 CPU (family 23 model 113, 12 logical CPUs), rustc 1.99.1, Python 3.11.9, NumPy 2.4.6, MoSQITo 1.2.1. Other machines will give other timings; the commands to reproduce are listed below the tables. All rows are x86-64; aarch64 timings have not been measured yet. Under round-to-nearest, 0.3.0 computes bit for bit what 0.2.1 computes on x86-64 when both are built on the same machine. Timings taken on different days differ by several percent, so do not read a version difference from this table and an older one: MoSQITo, which did not change, took 6.71 s here and 6.92 s on 2026-11-28.
+README.md:259:The specific-loudness differences are expected: where a slope ends inside a 0.1 Bark cell, this crate writes the core loudness and MoSQITo extrapolates the slope. With the default zero initial state the first part of a signal differs further (on the step fixture up to 5.6e-2 sone), because MoSQITo seeds the nonlinear decay from the last frame of the signal. The three loudness tables `ZUP`, `RNS` and `USL` are identical to MoSQITo's (`tools/compare_mosqito.py --check-tables`). The fixture rows come from the MoSQITo golden fixtures. All three rows were measured again for 0.3.0 and are the same as for 0.2.1.
+README.zh-TW.md:233:2026-12-01 以 0.3.0 的產品程式碼（tag `v0.3.0`）量測：Windows 10（build 19045）、AMD Zen 2 CPU（family 23 model 113，12 個邏輯核心）、rustc 1.99.1、Python 3.11.9、NumPy 2.4.6、MoSQITo 1.2.1。換一台機器時間會不同；重現指令列在表格下方。各列都是 x86-64；aarch64 的耗時還沒量。在 round-to-nearest 下，0.3.0 在 x86-64 的計算結果與同一台機器上建置的 0.2.1 逐位元相同。不同天量的時間會差幾個百分點，所以不要拿這張表和舊表相減來看版本差異：沒有改動的 MoSQITo 這次是 6.71 s，2026-11-28 是 6.92 s。
+README.zh-TW.md:259:比響度的差異是預期的：斜率在 0.1 Bark 格內結束時，本 crate 寫入主響度，MoSQITo 則延伸斜率。用預設的零初始狀態時，訊號開頭的差異會更大（階躍 fixture 最多 5.6e-2 sone），因為 MoSQITo 用訊號最後一幀當非線性衰減的初值。三個響度表 `ZUP`、`RNS`、`USL` 與 MoSQITo 完全相同（`tools/compare_mosqito.py --check-tables`）。fixture 各列來自 MoSQITo 的 golden fixture。三列都為 0.3.0 重新量過，數值與 0.2.1 相同。
+docs/ROADMAP.md:4:Current state (0.3.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30.
+docs/ROADMAP.md:100:1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI
+docs/ROADMAP.zh-TW.md:4:目前狀態（0.3.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。
+docs/ROADMAP.zh-TW.md:100:1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI
+tools/arch_rules.toml:142:# the limit (740) since 0.2.1: split it before adding to it.
+tools/test_redact_paths.py:179:        audit = "sone" + "flow-astra-0.2.1"
+tools/test_redact_paths.py:441:            ("d:/sone" + "flow-astra-0.2.1/repo", "<WORK_DIR>/repo"),

@@ -1,0 +1,43 @@
+src: <WORK_DIR>\repo\soneflow\src  rules: <WORK_DIR>\repo\tools\arch_rules.toml
+modules: 66  edges: 192
+cycles: PASS
+layers: PASS
+unruled: PASS
+unsupported: PASS
+crap: PASS
+size: PASS
+forbid: PASS
+crap diagnostics: {'analyzed_files': 64, 'lcov_files': 55, 'matched_files': 54, 'source_only': {'count': 10, 'examples': ['<WORK_DIR>\\repo\\soneflow\\src\\core\\calc_slopes\\tests\\analytic.rs', '<WORK_DIR>\\repo\\soneflow\\src\\core\\calc_slopes\\tests\\area_domain.rs', '<WORK_DIR>\\repo\\soneflow\\src\\core\\calc_slopes\\tests\\cut_clamp.rs', '<WORK_DIR>\\repo\\soneflow\\src\\core\\calc_slopes\\tests\\extremes.rs', '<WORK_DIR>\\repo\\soneflow\\src\\core\\calc_slopes\\tests\\pieces.rs', '<WORK_DIR>\\repo\\soneflow\\src\\core\\calc_slopes\\tests\\targeted.rs', '<WORK_DIR>\\repo\\soneflow\\src\\core\\calc_slopes\\tests\\terminal_slice.rs', '<WORK_DIR>\\repo\\soneflow\\src\\numeric_guard\\c4_tests.rs', '<WORK_DIR>\\repo\\soneflow\\src\\zwtv\\batch_checked\\tests.rs', '<WORK_DIR>\\repo\\soneflow\\src\\zwtv\\stream\\containment_tests.rs']}, 'lcov_only': {'count': 1, 'examples': ['<WORK_DIR>\\repo\\soneflow\\src\\tables.rs']}}
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\analytic.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\area_domain.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\cut_clamp.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\extremes.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\pieces.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\targeted.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\core\calc_slopes\tests\terminal_slice.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\numeric_guard\c4_tests.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\zwtv\batch_checked\tests.rs: test-only module
+  allowed unmatched: <WORK_DIR>\repo\soneflow\src\zwtv\stream\containment_tests.rs: test-only module
+crap per crate: soneflow: 343, soneflow-ffi: 19
+crap: 362 functions {'core': 39, 'zwtv': 254}, highest:
+  CRAP 20.0 CC 4 cov 0.0 product_model core/calc_slopes/product.rs:10
+  CRAP 13.0 CC 13 cov 96.66666666666667 run_unit zwtv/batch_checked/nl_unit.rs:50
+  CRAP 12.0 CC 12 cov 93.75 TolKernel::advance_sample_checked zwtv/stream/tol_stage.rs:388
+  CRAP 11.2 CC 11 cov 88.46153846153845 FrameEmitter::emit zwtv/stream/emitter.rs:445
+  CRAP 10.0 CC 10 cov 93.10344827586206 loudness_zwst zwst/mod.rs:68
+  CRAP 10.0 CC 10 cov 96.15384615384616 TolBandState::advance_checked zwtv/third_octave_levels/scalar.rs:54
+  CRAP 10.0 CC 10 cov 96.29629629629629 TwState::advance_checked zwtv/temporal_weighting.rs:65
+  CRAP 9.3 CC 9 cov 85.36585365853658 FrameEmitter::on_levels zwtv/stream/emitter.rs:183
+  CRAP 9.2 CC 9 cov 87.09677419354838 sos_mapped dsp/checked.rs:9
+  CRAP 9.0 CC 9 cov 95.83333333333334 band_rms zwst/checked.rs:25
+largest files (non-test code lines):
+  614 zwtv/stream/mod.rs
+  437 zwtv/stream/emitter.rs
+  350 zwtv/stream/tol_stage.rs
+  316 zwtv/nonlinear_decay/avx2.rs
+  271 zwtv/batch_checked/avx2.rs
+  265 zwtv/third_octave_levels/avx2.rs
+  255 zwtv/stream/diagnostics.rs
+  245 tables.rs
+  193 tables_noct.rs
+  191 zwtv/batch_checked/nonlinear.rs

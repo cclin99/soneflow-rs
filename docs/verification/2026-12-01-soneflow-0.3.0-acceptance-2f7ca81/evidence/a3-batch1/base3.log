@@ -1,0 +1,48 @@
+    Finished `bench` profile [optimized] target(s) in 0.10s
+     Running benches\loudness.rs (<WORK_DIR>\tgt-base\release\deps\loudness-a0295c726424e077.exe)
+Gnuplot not found, using plotters backend
+Benchmarking zwtv_10s_t1/scalar/480000
+Benchmarking zwtv_10s_t1/scalar/480000: Warming up for 3.0000 s
+
+Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 10.0s or enable flat sampling.
+Benchmarking zwtv_10s_t1/scalar/480000: Collecting 10 samples in estimated 9.9937 s (55 iterations)
+Benchmarking zwtv_10s_t1/scalar/480000: Analyzing
+zwtv_10s_t1/scalar/480000
+                        time:   [179.13 ms 179.64 ms 180.39 ms]
+                        thrpt:  [2.6608 Melem/s 2.6720 Melem/s 2.6797 Melem/s]
+                 change:
+                        time:   [-2.9729% -1.5215% -0.3649%] (p = 0.03 < 0.05)
+                        thrpt:  [+0.3662% +1.5450% +3.0639%]
+                        Change within noise threshold.
+Benchmarking zwtv_10s_t1/avx2/480000
+Benchmarking zwtv_10s_t1/avx2/480000: Warming up for 3.0000 s
+Benchmarking zwtv_10s_t1/avx2/480000: Collecting 10 samples in estimated 9.8207 s (110 iterations)
+Benchmarking zwtv_10s_t1/avx2/480000: Analyzing
+zwtv_10s_t1/avx2/480000 time:   [89.657 ms 89.841 ms 90.097 ms]
+                        thrpt:  [5.3276 Melem/s 5.3428 Melem/s 5.3538 Melem/s]
+                 change:
+                        time:   [-0.8482% -0.2851% +0.2222%] (p = 0.34 > 0.05)
+                        thrpt:  [-0.2217% +0.2859% +0.8555%]
+                        No change in performance detected.
+
+Benchmarking stream_push_10s_480chunk/scalar
+Benchmarking stream_push_10s_480chunk/scalar: Warming up for 3.0000 s
+
+Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 9.4s or enable flat sampling.
+Benchmarking stream_push_10s_480chunk/scalar: Collecting 10 samples in estimated 9.4348 s (55 iterations)
+Benchmarking stream_push_10s_480chunk/scalar: Analyzing
+stream_push_10s_480chunk/scalar
+                        time:   [171.29 ms 171.66 ms 171.97 ms]
+                        change: [-0.5126% -0.1807% +0.0696%] (p = 0.29 > 0.05)
+                        No change in performance detected.
+Found 2 outliers among 10 measurements (20.00%)
+  2 (20.00%) high mild
+Benchmarking stream_push_10s_480chunk/avx2
+Benchmarking stream_push_10s_480chunk/avx2: Warming up for 3.0000 s
+Benchmarking stream_push_10s_480chunk/avx2: Collecting 10 samples in estimated 8.0440 s (110 iterations)
+Benchmarking stream_push_10s_480chunk/avx2: Analyzing
+stream_push_10s_480chunk/avx2
+                        time:   [73.151 ms 73.292 ms 73.418 ms]
+                        change: [-14.771% -8.6384% -2.3724%] (p = 0.02 < 0.05)
+                        Performance has improved.
+

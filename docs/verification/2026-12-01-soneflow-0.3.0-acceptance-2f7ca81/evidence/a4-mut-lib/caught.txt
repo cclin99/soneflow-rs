@@ -1,0 +1,2 @@
+soneflow/src/zwtv/temporal_weighting.rs:69:9: replace TwState::advance_checked -> Result<f64, crate::numeric_guard::DomainFault> with Ok(0.0)
+soneflow/src/core/main_loudness/core_band.rs:19:12: replace += with -= in excitation_level

@@ -1,0 +1,43 @@
+PRE_CHECK_EXIT: 1
+PRE_CHECK_OUT: <WORK_DIR>\tmp\redact-probe\pos\cases.txt: 13 identifying path(s) remain
+<WORK_DIR>\tmp\redact-probe\pos\u16_be_bom.txt: 1 identifying path(s) remain
+<WORK_DIR>\tmp\redact-probe\pos\u16_be_nobom.txt: 1 identifying path(s) remain
+<WORK_DIR>\tmp\redact-probe\pos\u16_le_bom.txt: 1 identifying path(s) remain
+<WORK_DIR>\tmp\redact-probe\pos\u16_le_nobom.txt: 1 identifying path(s) remain
+17 identifying 
+REDACT1_EXIT: 0 <WORK_DIR>\tmp\redact-probe\pos\cases.txt: 13 replaced
+<WORK_DIR>\tmp\redact-probe\pos\u16_be_bom.txt: 1 replaced
+<WORK_DIR>\tmp\redact-probe\pos\u16_be_nobom.txt: 1 replaced
+<WORK_DIR>\tmp\redact-probe\pos\u16_le_bom.txt: 1 replaced
+<WORK_DIR>\tmp\redact-probe\pos\u16_le_nobom.txt: 1 replaced
+5 file(s) changed
+AFTER1_CASES:
+drive_win: <USER_HOME>\proj\a.rs
+quad_bs: <USER_HOME>\\\\proj\\\\b.rs
+unc: <UNC_SHARE>\folder\file.txt
+driveless: <USER_HOME>\work\c.rs
+file_url_enc: file:///<USER_HOME>/app/d.rs
+spaced_name: <USER_HOME>\docs\e.md
+hyphen_home: <USER_HOME>-proj
+posix_home: <USER_HOME>/work/f.rs
+mac_home: <USER_HOME>/work/g.rs
+runner_keep: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/lib.rs
+after_url: see https://example.org/doc and <USER_HOME>\x.txt
+in_url: https://example.org/open?p=<USER_HOME>/y.txt
+wsl_drive: <WORK_DIR>/repo/src/lib.rs
+workdir: <WORK_DIR>\repo\README.md
+
+AFTER1_u16_le_bom.txt: path=<USER_HOME>\report.txt
+AFTER1_u16_be_bom.txt: path=<USER_HOME>\report.txt
+AFTER1_u16_le_nobom.txt: path=<USER_HOME>\report.txt
+AFTER1_u16_be_nobom.txt: path=<USER_HOME>\report.txt
+POST_CHECK_EXIT: 0 'clean'
+REDACT2_EXIT: 0 IDEMPOTENT: True
+NEG_CHECK_EXIT: 0 'clean'
+NEG_PRESERVED: True
+SKIP_NOSTRICT_EXIT: 0 '0 identifying path(s) remain; 1 file(s) skipped (inspect manually)'
+SKIP_STRICT_EXIT: 2 '0 identifying path(s) remain; 1 file(s) skipped (inspect manually)'
+LIM_CHECK_EXIT: 1
+LIM_OUT:
+<WORK_DIR>\tmp\redact-probe\lim\utf8_bin.bin: 1 identifying path(s) remain
+1 identifying path(s) remain

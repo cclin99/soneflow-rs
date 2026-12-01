@@ -1,0 +1,31 @@
+   Compiling crossbeam-utils v0.8.22
+   Compiling proc-macro2 v1.0.106
+   Compiling crossbeam-epoch v0.9.20
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling crossbeam-deque v0.8.7
+   Compiling rayon-core v1.13.0
+   Compiling thiserror v1.0.69
+    Checking either v1.16.0
+   Compiling syn v2.0.119
+    Checking rayon v1.12.0
+   Compiling thiserror-impl v1.0.69
+    Checking soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+error[E0658]: use of unstable library feature `unsigned_is_multiple_of`
+   --> soneflow\src\zwtv\stream\emitter.rs:397:22
+    |
+397 |         if !internal.is_multiple_of(OUT_DECIM as u64) {
+    |                      ^^^^^^^^^^^^^^
+    |
+    = note: see issue #128101 <https://github.com/rust-lang/rust/issues/128101> for more information
+
+error[E0658]: use of unstable library feature `unsigned_is_multiple_of`
+   --> soneflow\src\zwtv\stream\emitter.rs:479:22
+    |
+479 |         if !internal.is_multiple_of(OUT_DECIM as u64) {
+    |                      ^^^^^^^^^^^^^^
+    |
+    = note: see issue #128101 <https://github.com/rust-lang/rust/issues/128101> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `soneflow` (lib) due to 2 previous errors

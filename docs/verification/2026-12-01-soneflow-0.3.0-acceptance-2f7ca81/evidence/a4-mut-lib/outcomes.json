@@ -1,0 +1,189 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.5782068,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.3.0",
+            "--features=internals",
+            "--lib"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 21.1563575,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.3.0",
+            "--features=internals",
+            "--lib",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/temporal_weighting.rs:69:9: replace TwState::advance_checked -> Result<f64, crate::numeric_guard::DomainFault> with Ok(0.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/temporal_weighting.rs",
+          "function": {
+            "function_name": "TwState::advance_checked",
+            "return_type": "-> Result<f64, crate::numeric_guard::DomainFault>",
+            "span": {
+              "start": {
+                "line": 65,
+                "column": 5
+              },
+              "end": {
+                "line": 95,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 69,
+              "column": 9
+            },
+            "end": {
+              "line": 94,
+              "column": 16
+            }
+          },
+          "replacement": "Ok(0.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__temporal_weighting.rs_line_69_col_9.log",
+      "diff_path": "diff/soneflow__src__zwtv__temporal_weighting.rs_line_69_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.3660204,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.3.0",
+            "--features=internals",
+            "--lib"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.9376573,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.3.0",
+            "--features=internals",
+            "--lib",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/main_loudness/core_band.rs:19:12: replace += with -= in excitation_level",
+          "package": "soneflow",
+          "file": "soneflow/src/core/main_loudness/core_band.rs",
+          "function": {
+            "function_name": "excitation_level",
+            "return_type": "-> f64",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 1
+              },
+              "end": {
+                "line": 22,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 19,
+              "column": 12
+            },
+            "end": {
+              "line": 19,
+              "column": 14
+            }
+          },
+          "replacement": "-=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__main_loudness__core_band.rs_line_19_col_12.log",
+      "diff_path": "diff/soneflow__src__core__main_loudness__core_band.rs_line_19_col_12.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.3160262999999999,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.3.0",
+            "--features=internals",
+            "--lib"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 20.6736869,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.3.0",
+            "--features=internals",
+            "--lib",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 2,
+  "missed": 0,
+  "caught": 2,
+  "timeout": 0,
+  "unviable": 0,
+  "success": 0,
+  "start_time": "2026-11-30T23:54:01.4868999Z",
+  "end_time": "2026-11-30T23:55:08.5252259Z",
+  "cargo_mutants_version": "27.1.0"
+}

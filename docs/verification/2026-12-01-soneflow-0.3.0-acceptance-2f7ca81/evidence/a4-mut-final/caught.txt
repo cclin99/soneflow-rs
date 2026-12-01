@@ -1,0 +1,15 @@
+soneflow/src/zwtv/temporal_weighting.rs:117:9: replace TwState::advance -> f64 with 0.0
+soneflow/src/zwtv/temporal_weighting.rs:129:28: replace + with - in TwState::advance
+soneflow/src/zwtv/temporal_weighting.rs:129:14: replace * with + in TwState::advance
+soneflow/src/zwtv/temporal_weighting.rs:129:35: replace * with / in TwState::advance
+soneflow/src/core/calc_slopes/walk.rs:19:9: replace Piece::area -> f64 with 0.0
+soneflow/src/core/calc_slopes/walk.rs:19:29: replace * with + in Piece::area
+soneflow/src/core/calc_slopes/walk.rs:19:19: replace - with + in Piece::area
+soneflow/src/core/calc_slopes/walk.rs:19:43: replace + with - in Piece::area
+soneflow/src/core/main_loudness/core_band.rs:17:5: replace excitation_level -> f64 with 0.0
+soneflow/src/core/main_loudness/core_band.rs:17:24: replace - with + in excitation_level
+soneflow/src/core/main_loudness/core_band.rs:18:14: replace == with != in excitation_level
+soneflow/src/zwtv/third_octave_levels/coeffs.rs:48:5: replace intensity_to_db -> f64 with 0.0
+soneflow/src/zwtv/third_octave_levels/coeffs.rs:48:10: replace * with + in intensity_to_db
+soneflow/src/zwtv/third_octave_levels/coeffs.rs:48:24: replace / with * in intensity_to_db
+soneflow/src/zwtv/third_octave_levels/coeffs.rs:48:16: replace + with - in intensity_to_db

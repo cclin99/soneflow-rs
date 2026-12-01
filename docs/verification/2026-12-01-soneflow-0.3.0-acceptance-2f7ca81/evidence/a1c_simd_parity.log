@@ -1,0 +1,10 @@
+   Compiling soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.29s
+     Running tests\simd_parity.rs (<WORK_DIR>\tgt-repo\debug\deps\simd_parity-bdbf2f24becfe41e.exe)
+
+running 2 tests
+test nl_loudness_avx2_matches_scalar ... ok
+test filter_bank_avx2_matches_scalar ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+

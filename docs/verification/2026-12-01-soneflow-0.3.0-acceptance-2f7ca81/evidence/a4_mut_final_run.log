@@ -1,0 +1,5 @@
+Found 16 mutants to test
+ok       Unmutated baseline in 2s build + 117s test
+ INFO Auto-set test timeout to 586s
+MISSED   soneflow/src/core/main_loudness/core_band.rs:19:12: replace += with -= in excitation_level in 1s build + 115s test
+16 mutants tested in 36m: 1 missed, 15 caught

@@ -1,0 +1,11 @@
+tests_util.rs is_test_file: False (expected False)
+real_tests.rs is_test_file: True (expected True)
+OK: L6 (pub fn test_named_product) -> is_test=False, expected=False
+OK: L11 (pub fn product_under_cfg_not_test) -> is_test=False, expected=False
+OK: L14 (pub fn product_under_any_test_internals) -> is_test=False, expected=False
+OK: L17 (fn real_test_helper) -> is_test=True, expected=True
+OK: L19 (pub fn product_after_generic_test_fn) -> is_test=False, expected=False
+OK: L23 (pub fn mixed_line_product) -> is_test=False, expected=False
+OK: L28 (fn actual_unit_test) -> is_test=True, expected=True
+OK: L31 (pub fn product_after_test_mod) -> is_test=False, expected=False
+ALL_CHECKS_PASSED: True

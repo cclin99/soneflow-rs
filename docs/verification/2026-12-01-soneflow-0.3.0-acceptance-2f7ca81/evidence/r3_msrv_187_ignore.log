@@ -1,0 +1,89 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling crossbeam-utils v0.8.22
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-epoch v0.9.20
+   Compiling crossbeam-deque v0.8.7
+   Compiling rayon-core v1.13.0
+    Checking either v1.16.0
+   Compiling thiserror v1.0.69
+   Compiling serde_core v1.0.228
+    Checking windows-link v0.2.1
+   Compiling zerocopy v0.8.52
+    Checking windows-sys v0.61.2
+    Checking once_cell v1.21.4
+   Compiling num-traits v0.2.19
+   Compiling zmij v1.0.21
+   Compiling serde v1.0.228
+    Checking cfg-if v1.0.4
+   Compiling serde_json v1.0.150
+    Checking winapi-util v0.1.11
+    Checking anstyle v1.0.14
+    Checking ciborium-io v0.2.2
+    Checking plotters-backend v0.3.7
+    Checking memchr v2.8.2
+    Checking itoa v1.0.18
+    Checking clap_lex v1.1.0
+    Checking regex-syntax v0.8.11
+    Checking same-file v1.0.6
+    Checking plotters-svg v0.3.7
+    Checking clap_builder v4.6.0
+    Checking itertools v0.10.5
+    Checking cast v0.3.0
+    Checking walkdir v2.5.0
+    Checking is-terminal v0.4.17
+    Checking regex-automata v0.4.14
+    Checking oorandom v11.1.5
+    Checking anes v0.1.6
+    Checking hound v3.5.1
+   Compiling target-lexicon v0.13.6
+   Compiling libc v0.2.186
+   Compiling syn v2.0.119
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling syn v3.0.10
+   Compiling matrixmultiply v0.3.10
+    Checking plotters v0.3.7
+   Compiling heck v0.5.0
+    Checking criterion-plot v0.5.0
+    Checking clap v4.6.1
+    Checking rayon v1.12.0
+    Checking rawpointer v0.2.1
+    Checking num-complex v0.4.6
+    Checking num-integer v0.1.46
+    Checking regex v1.12.4
+    Checking rustc-hash v2.1.3
+   Compiling pyo3-build-config v0.30.1
+    Checking ndarray v0.16.1
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling numpy v0.30.0
+   Compiling thiserror-impl v1.0.69
+   Compiling zerocopy-derive v0.8.52
+   Compiling serde_derive v1.0.228
+    Checking soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+    Checking soneflow-ffi v0.3.0 (<WORK_DIR>\repo\soneflow-ffi)
+    Checking tinytemplate v1.2.1
+   Compiling pyo3-macros v0.30.1
+    Checking half v2.7.1
+    Checking ciborium-ll v0.2.2
+    Checking ciborium v0.2.2
+    Checking criterion v0.5.1
+error[E0658]: use of unstable library feature `slice_as_chunks`
+  --> soneflow\tests\common\mod.rs:78:31
+   |
+78 |     let (words, rest) = bytes.as_chunks::<8>();
+   |                               ^^^^^^^^^
+   |
+   = note: see issue #74985 <https://github.com/rust-lang/rust/issues/74985> for more information
+
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `soneflow` (test "stream_alloc") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `soneflow` (test "hash_gate") due to 1 previous error
+error: could not compile `soneflow` (test "fp_environment") due to 1 previous error
+error: could not compile `soneflow` (test "output_grid") due to 1 previous error
+error: could not compile `soneflow` (test "nl_zero_init") due to 1 previous error
+error: could not compile `soneflow` (test "py_contract_dump") due to 1 previous error
+error: could not compile `soneflow` (test "annexb_validator") due to 1 previous error
+error: could not compile `soneflow` (test "annexb") due to 1 previous error
