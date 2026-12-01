@@ -69,6 +69,42 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(list_tests.main(['pytest-junit', '--out', str(out), '--step', 'pytest', str(xml)]), 0)
         self.assertEqual(len(contract_tests.load_lists(out.parent)), 3)
 
+    def test_junit_preserves_class_identity_and_parameter_case(self):
+        xml = self.root / 'junit.xml'
+        xml.write_text('''<testsuite>
+        <testcase classname="tests.test_smoke" name="test_x"/>
+        <testcase classname="tests.test_smoke" name="test_x[one]"/>
+        <testcase classname="tests.test_smoke.TestA" name="test_x[two]"/>
+        <testcase classname="tests.test_smoke.TestB" name="test_x[two]"/>
+        <testcase classname="tests.test_smoke.TestA.TestNested" name="test_x[a[b]]"><skipped/></testcase>
+        <testcase classname="tests.test_smoke.TestA" name="test_plain"/>
+        </testsuite>''', encoding='utf-8')
+        rows = list_tests.pytest_records(xml, 'linux', 'pytest')
+        identities = [('test_x', ''), ('test_x', '[one]'),
+                      ('TestA::test_x', '[two]'), ('TestB::test_x', '[two]'),
+                      ('TestA::TestNested::test_x', '[a[b]]'), ('TestA::test_plain', '')]
+        self.assertEqual(rows, [dict(src='soneflow-py/tests/test_smoke.py',
+                                    test=name, case=case, ignored=i == 4,
+                                    platform='linux', step='pytest')
+                                for i, (name, case) in enumerate(identities)])
+        out = self.root / 'lists/test.jsonl'
+        self.assertEqual(list_tests.main(['pytest-junit', '--out', str(out),
+                                         '--platform', 'linux', '--step', 'pytest', str(xml)]), 0)
+        self.assertEqual(contract_tests.load_lists(out.parent), rows)
+
+    def test_inventory_case_schema_accepts_strings_or_absence(self):
+        file = self.root / 'list.jsonl'
+        row = dict(src='crate/src/lib.rs', test='x', ignored=False, platform='linux', step='lib')
+        for extra in ({}, {'case': ''}, {'case': '[one]'}):
+            with self.subTest(extra=extra):
+                file.write_text(json.dumps(dict(row, **extra)), encoding='utf-8')
+                self.assertEqual(len(contract_tests.load_lists(self.root)), 1)
+        for case in (None, False, 1, [], {}):
+            with self.subTest(case=case):
+                file.write_text(json.dumps(dict(row, case=case)), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'schema'):
+                    contract_tests.load_lists(self.root)
+
     def test_empty_and_unrecognized_junit_fail(self):
         xml = self.root / 'junit.xml'
         for text in ('<testsuites/>', '<testsuite><testcase classname="foreign" name="test_x"/></testsuite>'):

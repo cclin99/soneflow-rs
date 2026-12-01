@@ -172,6 +172,60 @@ class CollectedContracts(ContractTestsBehavior):
         self.assertIn("ambiguous", out)
         self.assertIn("windows/lib", out)
 
+    def test_parametrized_cases_are_one_test(self):
+        src = "soneflow-py/tests/test_stream.py"
+        for name in ("test_x", "TestA::test_x", "TestA::TestNested::test_x"):
+            with self.subTest(name=name):
+                self.write_records([dict(record(src, name, step="pytest"), case=case)
+                                    for case in ("[one]", "[two]", "[three]")])
+                doc = table(src + "::test_x")
+                code, out = self.run_check(doc, doc)
+                self.assertEqual(code, 0, out)
+                self.assertIn("matched 1/1", out)
+                self.assertNotIn("ambiguous", out)
+
+    def test_any_parametrized_case_skipped_fails(self):
+        src = "soneflow-py/tests/test_stream.py"
+        for skipped in range(3):
+            for platform in ("windows", "linux"):
+                with self.subTest(skipped=skipped, platform=platform):
+                    rows = [dict(record(src, "test_x", step="pytest"), case="[ok]")]
+                    rows += [dict(record(src, "test_x", ignored=i == skipped,
+                                         platform=platform, step="pytest"), case=f"[{i}]")
+                             for i in range(3)]
+                    self.write_records(rows)
+                    doc = table(src + "::test_x")
+                    code, out = self.run_check(doc, doc)
+                    self.assertEqual(code, 1, out)
+                    self.assertIn("ignored/skipped in " + platform + "/pytest", out)
+                    self.assertNotIn("ambiguous", out)
+
+    def test_same_method_in_two_classes_is_ambiguous(self):
+        src = "soneflow-py/tests/test_stream.py"
+        self.write_records([record(src, name, step="pytest")
+                            for name in ("TestA::test_x", "TestB::test_x")])
+        doc = table(src + "::test_x")
+        code, out = self.run_check(doc, doc)
+        self.assertEqual(code, 1, out)
+        self.assertIn("ambiguous in windows/pytest: TestA::test_x, TestB::test_x", out)
+
+    def test_module_function_and_class_method_are_ambiguous(self):
+        src = "soneflow-py/tests/test_stream.py"
+        self.write_records([record(src, name, step="pytest")
+                            for name in ("test_x", "TestA::test_x")])
+        doc = table(src + "::test_x")
+        code, out = self.run_check(doc, doc)
+        self.assertEqual(code, 1, out)
+        self.assertIn("ambiguous in windows/pytest", out)
+        self.assertIn("TestA::test_x", out)
+
+    def test_duplicate_rust_identity_is_not_ambiguous(self):
+        row = record("crate/tests/stream.rs", "nested::case")
+        self.write_records([row, dict(row, case="")])
+        doc = table("crate/tests/stream.rs::case")
+        code, out = self.run_check(doc, doc)
+        self.assertEqual(code, 0, out)
+
     def test_multiple_platforms_and_steps_are_valid(self):
         self.write_records([record("crate/tests/stream.rs", "case", platform=p, step=s) for p in ("windows", "linux") for s in ("default", "internals")])
         doc = table("crate/tests/stream.rs::case")
