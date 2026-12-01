@@ -6,7 +6,7 @@ All notable changes to this project will be documented here. The project follows
 This repository restarts the version series at 0.1.0. Earlier development
 happened in a private repository and is not published.
 
-## 0.3.0 - 2026-11-30
+## 0.3.0 - 2026-12-01
 
 aarch64 (Linux, and macOS on Apple Silicon) now computes, on the checked
 scalar path: there is no fast path and no NEON kernel yet. The public API does
