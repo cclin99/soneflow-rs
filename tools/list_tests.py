@@ -6,6 +6,11 @@ pytest-junit --out FILE [--platform LABEL] --step LABEL <junit.xml>
 Rust builds with the identical cargo arguments plus --no-run --message-format=json.
 It lists each compiler-artifact test executable and its ignored subset. It never
 runs annexb_validator. Python consumes execution results, including skip/xfail.
+Python test identities retain class/nested-class paths joined by :: before the
+function name. The case field stores the full parameter suffix, starting with
+"[", or "" for a non-parameterized execution. Rust records omit case; consumers
+treat an absent case as "". Each execution remains a separate row so any skipped
+case can fail the contract check.
 """
 from __future__ import annotations
 
@@ -79,8 +84,10 @@ def pytest_records(file, platform_label, step):
         name = case.get('name', '')
         if not name:
             raise ValueError('pytest testcase has no name')
+        function, bracket, parameters = name.partition('[')
+        test = '::'.join([*components[2:], function])
         rows.append(dict(src='soneflow-py/tests/' + components[1] + '.py',
-                         test=name.split('[', 1)[0], ignored=case.find('skipped') is not None,
+                         test=test, case=bracket + parameters, ignored=case.find('skipped') is not None,
                          platform=platform_label, step=step))
     if not rows:
         raise ValueError('JUnit contains no testcases')

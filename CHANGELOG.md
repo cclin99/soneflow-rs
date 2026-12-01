@@ -12,7 +12,10 @@ happened in a private repository and is not published.
 
 - Validate bilingual behaviour-contract test references against Rust test
   inventories and executed pytest results merged across CI platforms, rejecting
-  missing, ambiguous, or ignored tests. Check generated coefficient tables with
+  missing, ambiguous, or ignored tests. Parameterized executions share one test
+  identity while class paths distinguish methods; any skipped case still fails.
+  Ambiguity means multiple distinct tests in the same platform and step.
+  Check generated coefficient tables with
   exact structure and integer values and a 1e-12 relative tolerance for other
   coefficients, allowing platform math-library rounding while detecting drift.
 
