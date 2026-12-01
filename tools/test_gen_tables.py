@@ -65,6 +65,50 @@ class TableDriftCheck(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(self.target.read_bytes(), b'first\nsecond\n')
 
+class NumericTolerance(TableDriftCheck):
+    def test_identical_numbers_report_statistics(self):
+        self.target.write_text('const X = 0.123456789;\n', encoding='utf-8')
+        code, output = self.run_tool('const X = 0.123456789;\n', ['--check'])
+        self.assertEqual(code, 0)
+        self.assertIn('compared=1 unequal=0', output)
+        self.assertIn('max_relative_error=0', output)
+        self.assertIn('max_ulp_difference=0', output)
+
+    def test_a_few_ulps_pass(self):
+        import math
+        value = 0.123456789
+        shifted = value
+        for _ in range(3):
+            shifted = math.nextafter(shifted, math.inf)
+        self.target.write_text(f'const X = {value!r};\n', encoding='utf-8')
+        code, output = self.run_tool(f'const X = {shifted!r};\n', ['--check'])
+        self.assertEqual(code, 0, output)
+        self.assertIn('unequal=1', output)
+
+    def test_relative_drift_fails(self):
+        self.target.write_text('const X = 0.123456789;\n', encoding='utf-8')
+        code, _ = self.run_tool(f'const X = {0.123456789 * (1 + 1e-9)!r};\n', ['--check'])
+        self.assertEqual(code, 1)
+
+    def test_integer_coefficients_must_be_exact(self):
+        for value in (0.0, 1.0, -1.0, -2.0):
+            with self.subTest(value=value):
+                self.target.write_text(f'const X = {value!r};\n', encoding='utf-8')
+                code, _ = self.run_tool(f'const X = {value + 1e-14!r};\n', ['--check'])
+                self.assertEqual(code, 1)
+
+    def test_decimation_integer_change_fails(self):
+        self.target.write_text('const NOCT_DECIM_Q: [usize; 1] = [2];\n', encoding='utf-8')
+        code, _ = self.run_tool('const NOCT_DECIM_Q: [usize; 1] = [3];\n', ['--check'])
+        self.assertEqual(code, 1)
+
+    def test_generator_parameter_change_fails(self):
+        self.target.write_text(gen_tables.generate(), encoding='utf-8')
+        output = io.StringIO()
+        with mock.patch.object(gen_tables, 'ROOT', self.root), mock.patch.object(gen_tables, 'FS', 48100), redirect_stdout(output):
+            code = gen_tables.main(['--check'])
+        self.assertEqual(code, 1, output.getvalue())
+
 
 if __name__ == '__main__':
     unittest.main()

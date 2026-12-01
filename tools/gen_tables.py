@@ -2,10 +2,16 @@
 zwst 28-band 1/3-octave filter bank (ANSI S1.1 Butterworth order 3) and the
 Chebyshev-I decimation filters, all fixed because fs is pinned to 48 kHz.
 Run: python tools/gen_tables.py [--check]
---check regenerates in memory and compares LF-normalized text without writing.
+--check compares LF-normalized structure exactly, integers exactly, and other
+numbers with relative tolerance 1e-12, without writing. hash_gate owns bitwise
+output stability; this check only verifies generator/table agreement. Intentional
+changes are much larger than 1e-12. Linux CI and the Windows table-generation
+machine use math libraries that can differ by a few ulps.
 Use numpy/scipy versions from tools/requirements.lock. Writes always use LF.
 """
 import argparse
+import math
+import re
 from itertools import zip_longest
 from pathlib import Path
 
@@ -105,6 +111,37 @@ def normalize_lf(text):
     return text.replace('\r\n', '\n').replace('\r', '\n')
 
 
+# Match numeric literals, not digits embedded in identifiers or comments' words.
+NUMBER = re.compile(r"(?<![\w.])[+-]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?(?![\w.])")
+
+
+def compare(stored, generated):
+    """Return agreement and always print numeric diagnostics (relative to stored)."""
+    old = NUMBER.findall(stored)
+    new = NUMBER.findall(generated)
+    skeleton_ok = NUMBER.sub('@', stored) == NUMBER.sub('@', generated)
+    count = unequal = 0
+    max_relative = max_ulps = 0.0
+    numeric_ok = len(old) == len(new)
+    for left, right in zip(old, new):
+        count += 1
+        a, b = float(left), float(right)
+        if a == b:
+            continue
+        unequal += 1
+        delta = abs(a - b)
+        relative = delta / abs(a) if a else math.inf
+        ulps = delta / math.ulp(a)
+        max_relative = max(max_relative, relative)
+        max_ulps = max(max_ulps, ulps)
+        # Includes array dimensions, decimation integers and integer-valued SOS.
+        if not (math.isfinite(a) and math.isfinite(b)) or a.is_integer() or b.is_integer() or relative > 1e-12:
+            numeric_ok = False
+    print(f'compared={count} unequal={unequal} '
+          f'max_relative_error={max_relative:.17g} max_ulp_difference={max_ulps:.17g}')
+    return skeleton_ok and numeric_ok
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--check', action='store_true', help='fail on drift without writing')
@@ -116,10 +153,11 @@ def main(argv=None):
         print('wrote', out)
         return 0
     if not out.is_file():
+        compare('', generated)
         print('missing table:', out)
         return 1
     stored = normalize_lf(out.read_text(encoding='utf-8'))
-    if stored == generated:
+    if compare(stored, generated):
         print('table up to date:', out)
         return 0
     for line, (old, new) in enumerate(zip_longest(
