@@ -3,15 +3,21 @@
 //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter`
 //! (everything after it, with `nl_stage` inside) under a `denormal` guard.
 //! `frame` holds the frozen output ABI, `reference` an offline twin used by
-//! the tests.
+//! the tests. `checked` holds the checked controller, `fast_x86` the speculative
+//! x86 path, `sink` the output buffers, and `push_hooks` the push observation points.
 
+mod checked;
 mod denormal;
 mod diagnostics;
 mod emitter;
+#[cfg(target_arch = "x86_64")]
+mod fast_x86;
 mod frame;
 mod nl_stage;
+mod push_hooks;
 #[cfg(feature = "internals")]
 mod reference;
+mod sink;
 mod tol_stage;
 
 pub use diagnostics::{DiagnosticSnapshotV1, FrameQualityV1};
@@ -20,16 +26,22 @@ pub use frame::{FrameFlags, StreamFrame, N_WARMUP_FRAMES};
 pub use reference::zwtv_reference_zerostate;
 
 use crate::error::StreamUsageError;
-use crate::numeric_guard::{read_rounding_environment, DomainFault, RoundingEnvironment};
+use crate::numeric_guard::{read_rounding_environment, RoundingEnvironment};
 use crate::types::FieldType;
 use crate::zwtv::grid::{DEC_FACTOR, OUT_DECIM};
 use denormal::DenormalGuard;
-#[cfg(target_arch = "x86_64")]
-use emitter::DownstreamDue;
 use emitter::FrameEmitter;
-#[cfg(target_arch = "x86_64")]
-use tol_stage::{SpecEmission, STREAM_BLOCK_LEN, STREAM_MAX_EMISSIONS};
-use tol_stage::{TolKernel, TolStage};
+#[cfg(all(test, target_arch = "x86_64"))]
+use push_hooks::Due;
+#[cfg(test)]
+use push_hooks::DueSlot;
+use push_hooks::{NoPushHooks, PushHooks};
+use sink::FrameSink;
+#[cfg(all(test, target_arch = "x86_64"))]
+use tol_stage::SpecEmission;
+#[cfg(test)]
+use tol_stage::TolKernel;
+use tol_stage::TolStage;
 
 #[cfg(test)]
 mod test_stream_hooks;
@@ -38,44 +50,6 @@ mod test_stream_hooks;
 /// Completely absent from default product builds (`#[cfg(test)]`).
 #[cfg(test)]
 pub mod stream_hooks;
-
-/// Entry-validation due flags, local to one public call (rules a–c: see `crate::numeric_guard`).
-#[cfg(target_arch = "x86_64")]
-#[derive(Clone, Copy)]
-struct Due {
-    tol: bool,
-    downstream: DownstreamDue,
-}
-
-#[cfg(target_arch = "x86_64")]
-impl Due {
-    const fn all_true() -> Self {
-        Self {
-            tol: true,
-            downstream: DownstreamDue::ALL,
-        }
-    }
-}
-
-/// The caller's output buffers for one public call, and how many frames are
-/// already written to them.
-struct FrameSink<'a> {
-    out: &'a mut [StreamFrame],
-    quality: Option<&'a mut [FrameQualityV1]>,
-    written: usize,
-}
-
-impl FrameSink<'_> {
-    /// The unwritten tails of both buffers.
-    #[inline(always)]
-    fn rest(&mut self) -> (&mut [StreamFrame], Option<&mut [FrameQualityV1]>) {
-        let written = self.written;
-        (
-            &mut self.out[written..],
-            self.quality.as_deref_mut().map(|q| &mut q[written..]),
-        )
-    }
-}
 
 /// Stateful 48 kHz ISO 532-1 time-varying loudness processor.
 ///
@@ -346,221 +320,6 @@ impl ZwtvStream {
         sink.written
     }
 
-    /// The whole call through the checked per-sample controller on `kernel`, split at
-    /// hook samples.
-    fn push_checked<H: PushHooks>(
-        &mut self,
-        chunk: &[f64],
-        sink: &mut FrameSink<'_>,
-        hooks: &mut H,
-    ) {
-        let mut pos = 0usize;
-        while pos < chunk.len() {
-            if hooks.next_sample() == Some(pos) {
-                hooks.apply_at(
-                    pos,
-                    &mut self.tol.kernel,
-                    self.tol.sample_phase,
-                    &mut self.emitter,
-                    self.consumed_samples,
-                    None,
-                );
-            }
-            let end = hooks.next_sample().unwrap_or(chunk.len());
-            debug_assert!(end > pos && end <= chunk.len());
-            push_checked_range_on_kernel(
-                &mut self.tol.kernel,
-                &mut self.tol.sample_phase,
-                &mut self.emitter,
-                &mut self.consumed_samples,
-                &chunk[pos..end],
-                sink,
-            );
-            pos = end;
-        }
-        hooks.finish();
-    }
-
-    /// Qualified (D0) path: blocks of up to `STREAM_BLOCK_LEN` samples, each computed
-    /// speculatively on `shadow` and swapped in when it passes (terms: see
-    /// `crate::numeric_guard`).
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn push_speculative<H: PushHooks>(
-        &mut self,
-        chunk: &[f64],
-        sink: &mut FrameSink<'_>,
-        mut block_entry_mxcsr: u32,
-        hooks: &mut H,
-    ) {
-        // Due rule a: all due flags start true at every public push entry.
-        let mut due = Due::all_true();
-        let mut pos = 0usize;
-        let mut have_block_mxcsr = true;
-        let mut emissions = [SpecEmission::ZERO; STREAM_MAX_EMISSIONS];
-
-        while pos < chunk.len() {
-            if hooks.next_sample() == Some(pos) {
-                hooks.apply_at(
-                    pos,
-                    &mut self.tol.kernel,
-                    self.tol.sample_phase,
-                    &mut self.emitter,
-                    self.consumed_samples,
-                    Some(&mut due),
-                );
-            }
-            let end = (pos + STREAM_BLOCK_LEN)
-                .min(chunk.len())
-                .min(hooks.next_sample().unwrap_or(chunk.len()));
-            if !have_block_mxcsr {
-                block_entry_mxcsr = crate::numeric_guard::read_unit_mxcsr().unwrap_or(0);
-            }
-            have_block_mxcsr = false;
-            let block = BlockSpan {
-                pos,
-                end,
-                entry_mxcsr: block_entry_mxcsr,
-            };
-            pos = self.push_block(chunk, block, &mut due, &mut emissions, sink, hooks);
-        }
-        hooks.finish();
-    }
-
-    /// One block `chunk[block.pos..block.end]`; returns where the next block starts.
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn push_block<H: PushHooks>(
-        &mut self,
-        chunk: &[f64],
-        block: BlockSpan,
-        due: &mut Due,
-        emissions: &mut [SpecEmission; STREAM_MAX_EMISSIONS],
-        sink: &mut FrameSink<'_>,
-        hooks: &mut H,
-    ) -> usize {
-        let BlockSpan {
-            pos,
-            end,
-            entry_mxcsr,
-        } = block;
-        let samples = &chunk[pos..end];
-
-        // When due.tol is true, validate kernel before
-        // reading raw PCM, modifying pending, or touching shadow.
-        if due.tol {
-            if self.tol.kernel.validate_numeric().is_err() {
-                hooks.on_entry_due_replay();
-                hooks.check_none_inside(pos, end, "entry-due replay");
-                push_checked_range_on_kernel(
-                    &mut self.tol.kernel,
-                    &mut self.tol.sample_phase,
-                    &mut self.emitter,
-                    &mut self.consumed_samples,
-                    samples,
-                    sink,
-                );
-                // Due rule b: cold path end sets all due flags true.
-                *due = Due::all_true();
-                return end;
-            }
-            hooks.on_entry_due_passed();
-            due.tol = false;
-        }
-
-        let entry_ordinal = self.consumed_samples;
-        hooks.on_spec_block();
-        let outcome = tol_stage::advance_block_spec(
-            &self.tol.kernel,
-            &mut self.tol.shadow,
-            samples,
-            self.tol.sample_phase,
-            entry_ordinal,
-            emissions,
-        );
-
-        if !outcome.ok {
-            // D1/D2 failure: do NOT swap; restore block entry MXCSR and replay R checked
-            // directly on kernel. Cold-path rule: shadow is NOT passed.
-            hooks.check_none_inside(pos, end, "cold replay");
-            push_cold_replay_with_mxcsr_restore(
-                entry_mxcsr,
-                &mut self.tol.kernel,
-                &mut self.tol.sample_phase,
-                &mut self.emitter,
-                &mut self.consumed_samples,
-                samples,
-                sink,
-            );
-            // Due rule b: cold replay end sets all due flags true.
-            *due = Due::all_true();
-            return end;
-        }
-
-        // D1/D2 passed: swap kernel <-> shadow and install tail phase.
-        std::mem::swap(&mut self.tol.kernel, &mut self.tol.shadow);
-        self.tol.sample_phase = outcome.end_phase;
-        hooks.on_swap();
-
-        let delivered = &emissions[..outcome.emission_count];
-        match self.deliver_emissions(delivered, &mut due.downstream, sink, hooks) {
-            Some(restart_ordinal) => {
-                // All-zero reset TOL does not require TOL entry validation .
-                due.tol = false;
-                pos + (restart_ordinal - entry_ordinal) as usize
-            }
-            None => {
-                if outcome.trailing_nonfinite {
-                    self.emitter.raise(FrameFlags::NONFINITE_INPUT);
-                }
-                self.consumed_samples = entry_ordinal + samples.len() as u64;
-                end
-            }
-        }
-    }
-
-    /// Deliver a block's buffered emissions in order. A downstream fault
-    /// discards the rest and resets both TOL kernels; the returned ordinal
-    /// (the sample after the faulting emission) is where the next block starts.
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn deliver_emissions<H: PushHooks>(
-        &mut self,
-        emissions: &[SpecEmission],
-        due: &mut DownstreamDue,
-        sink: &mut FrameSink<'_>,
-        hooks: &mut H,
-    ) -> Option<u64> {
-        for emission in emissions {
-            if emission.nonfinite_since_prev {
-                self.emitter.raise(FrameFlags::NONFINITE_INPUT);
-            }
-            let (out, quality) = sink.rest();
-            let emitted = self.emitter.on_levels_d0(
-                emission.levels,
-                emission.sample_ordinal,
-                *due,
-                out,
-                quality,
-            );
-            *due = DownstreamDue::NONE;
-            sink.written += emitted.written;
-            if emitted.transaction {
-                // Downstream fault -> discard all subsequent
-                // speculative TOL/emission/nonfinite records, zero BOTH kernel and shadow,
-                // set phase = (0 + 1) % DEC_FACTOR = 1, consumed = e.ordinal + 1,
-                // and restart a new block from the next sample.
-                self.tol.kernel.reset();
-                self.tol.shadow.reset();
-                self.tol.sample_phase = 1;
-                self.consumed_samples = emission.sample_ordinal + 1;
-                hooks.on_downstream_restart();
-                return Some(emission.sample_ordinal + 1);
-            }
-        }
-        None
-    }
-
     /// Finish the held slot (see `flush_with_quality`); returns the number of
     /// frames written to `out`.
     ///
@@ -624,119 +383,12 @@ impl ZwtvStream {
         written
     }
 
-    fn filter_fault(&mut self, band: usize, reason: DomainFault, transaction: &mut bool) {
-        filter_fault_on_kernel(
-            &self.tol.kernel,
-            &mut self.emitter,
-            self.consumed_samples,
-            band,
-            reason,
-            transaction,
-        );
-    }
-
     /// Return pending flags observed after the most recent output frame.
     /// Before flush the value is provisional and will be attached to the next
     /// output frame. Only after flush does it represent undelivered tail events.
     pub const fn residual_flags(&self) -> FrameFlags {
         self.emitter.pending()
     }
-}
-
-fn filter_fault_on_kernel(
-    kernel: &TolKernel,
-    emitter: &mut FrameEmitter,
-    consumed_samples: u64,
-    band: usize,
-    reason: DomainFault,
-    transaction: &mut bool,
-) {
-    let reasons = kernel.numeric_reason_mask();
-    emitter.fault(consumed_samples, (1, band, reason), transaction);
-    emitter.diagnostics.merge_incident_masks(1, reasons);
-}
-
-/// Cold/fallback R per-sample checked controller operating strictly on `kernel` alone.
-/// Never receives `&mut ZwtvStream`, `&mut TolStage`, or any reference to `shadow`.
-#[cold]
-#[inline(never)]
-#[allow(clippy::too_many_arguments)]
-fn push_checked_range_on_kernel(
-    kernel: &mut TolKernel,
-    sample_phase: &mut usize,
-    emitter: &mut FrameEmitter,
-    consumed_samples: &mut u64,
-    sub: &[f64],
-    sink: &mut FrameSink<'_>,
-) {
-    for &raw in sub {
-        let sample = if raw.is_finite() {
-            raw
-        } else {
-            emitter.raise(FrameFlags::NONFINITE_INPUT);
-            0.0
-        };
-        let mut transaction = false;
-        if let Err((band, reason)) = kernel.validate_numeric() {
-            filter_fault_on_kernel(
-                kernel,
-                emitter,
-                *consumed_samples,
-                band,
-                reason,
-                &mut transaction,
-            );
-            kernel.reset();
-        }
-        let emitting = *sample_phase == 0;
-        let levels = match kernel.advance_sample_checked(sample, emitting) {
-            Ok(value) => value,
-            Err((band, reason)) => {
-                filter_fault_on_kernel(
-                    kernel,
-                    emitter,
-                    *consumed_samples,
-                    band,
-                    reason,
-                    &mut transaction,
-                );
-                kernel.reset();
-                emitting.then_some([0.0; 28])
-            }
-        };
-        if let Some(levels) = levels {
-            let was_fault = transaction;
-            let (out, quality) = sink.rest();
-            sink.written +=
-                emitter.on_levels(levels, *consumed_samples, &mut transaction, out, quality);
-            if transaction && !was_fault {
-                kernel.reset();
-            }
-        }
-        *sample_phase = (*sample_phase + 1) % DEC_FACTOR;
-        *consumed_samples += 1;
-    }
-}
-
-/// Cold replay after D1/D2 failure: restores block-entry MXCSR before the first FP op of replay,
-/// then runs R's checked controller on `kernel`. Never receives `shadow`.
-#[cfg(target_arch = "x86_64")]
-#[cold]
-#[inline(never)]
-#[allow(clippy::too_many_arguments)]
-fn push_cold_replay_with_mxcsr_restore(
-    entry_mxcsr: u32,
-    kernel: &mut TolKernel,
-    sample_phase: &mut usize,
-    emitter: &mut FrameEmitter,
-    consumed_samples: &mut u64,
-    sub: &[f64],
-    sink: &mut FrameSink<'_>,
-) {
-    #[cfg(test)]
-    test_stream_hooks::record_cold_replay();
-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
-    push_checked_range_on_kernel(kernel, sample_phase, emitter, consumed_samples, sub, sink);
 }
 
 fn map_diagnostic_error(error: diagnostics::DiagnosticError) -> StreamUsageError {
@@ -808,99 +460,6 @@ fn apply_stream_hooks_at_boundary(
             },
         );
     }
-}
-
-/// Bounds of one speculative block within the call, and the MXCSR read at its entry.
-#[cfg(target_arch = "x86_64")]
-#[derive(Clone, Copy)]
-struct BlockSpan {
-    pos: usize,
-    end: usize,
-    entry_mxcsr: u32,
-}
-
-#[cfg(target_arch = "x86_64")]
-type DueSlot<'a> = Option<&'a mut Due>;
-#[cfg(not(target_arch = "x86_64"))]
-type DueSlot<'a> = Option<&'a mut ()>;
-
-/// Observation points of one public push call. The product passes
-/// [`NoPushHooks`], whose methods are empty and inlined, so the product build
-/// carries no test state; unit tests pass the hook cursor, which writes
-/// scheduled state at block boundaries and counts the paths taken.
-trait PushHooks {
-    /// Sample index within this call where the next scheduled hook fires.
-    fn next_sample(&self) -> Option<usize>;
-    /// Apply the hooks scheduled at `pos`, setting the matching due flags.
-    fn apply_at(
-        &mut self,
-        pos: usize,
-        kernel: &mut TolKernel,
-        sample_phase: usize,
-        emitter: &mut FrameEmitter,
-        consumed_samples: u64,
-        due: DueSlot<'_>,
-    );
-    /// A replay over `[pos..end)` must not straddle a scheduled hook.
-    #[cfg(target_arch = "x86_64")]
-    fn check_none_inside(&self, pos: usize, end: usize, what: &str);
-    fn on_env_fallback(&self);
-    #[cfg(target_arch = "x86_64")]
-    fn on_entry_due_replay(&self);
-    #[cfg(target_arch = "x86_64")]
-    fn on_entry_due_passed(&self);
-    #[cfg(target_arch = "x86_64")]
-    fn on_spec_block(&self);
-    #[cfg(target_arch = "x86_64")]
-    fn on_swap(&self);
-    #[cfg(target_arch = "x86_64")]
-    fn on_downstream_restart(&self);
-    /// End of the call: every scheduled hook was applied.
-    fn finish(&self);
-}
-
-/// Product hooks: nothing scheduled, nothing recorded. Passed by value: a
-/// `&mut` to it would still be a pointer argument.
-struct NoPushHooks;
-
-impl PushHooks for NoPushHooks {
-    #[inline(always)]
-    fn next_sample(&self) -> Option<usize> {
-        None
-    }
-    #[inline(always)]
-    fn apply_at(
-        &mut self,
-        _: usize,
-        _: &mut TolKernel,
-        _: usize,
-        _: &mut FrameEmitter,
-        _: u64,
-        _: DueSlot<'_>,
-    ) {
-    }
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn check_none_inside(&self, _: usize, _: usize, _: &str) {}
-    #[inline(always)]
-    fn on_env_fallback(&self) {}
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn on_entry_due_replay(&self) {}
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn on_entry_due_passed(&self) {}
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn on_spec_block(&self) {}
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn on_swap(&self) {}
-    #[cfg(target_arch = "x86_64")]
-    #[inline(always)]
-    fn on_downstream_restart(&self) {}
-    #[inline(always)]
-    fn finish(&self) {}
 }
 
 /// Hooks for one public push call: the scheduled cursor in unit tests, none in the product.
