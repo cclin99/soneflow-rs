@@ -138,8 +138,8 @@ cc_max = 17
 path = "core"
 code_lines_max = 200
 
-# zwtv: frozen so no file grows. The largest file, stream/mod.rs, has been at
-# the limit (740) since 0.2.1: split it before adding to it.
+# zwtv: frozen so no file grows. stream/mod.rs was the largest file until it
+# was split (checked, fast_x86, sink, push_hooks): split a file, do not raise this.
 [[size]]
 path = "zwtv"
 code_lines_max = 740
