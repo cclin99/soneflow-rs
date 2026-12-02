@@ -226,6 +226,30 @@ impl FpEnv {
         }
     }
 
+    /// An unqualified environment that gives a finite computation the same
+    /// bits as this one: the checked-path reference of an A/B test. x86_64
+    /// unmasks overflow (OM), which a computation without overflow never
+    /// notices; aarch64 adds DN, which only changes NaN results.
+    pub(crate) const fn checked_twin(self) -> Self {
+        #[cfg(target_arch = "x86_64")]
+        {
+            Self {
+                mxcsr: self.mxcsr & !0x0400,
+            }
+        }
+        #[cfg(target_arch = "aarch64")]
+        {
+            Self {
+                fpcr: self.fpcr | FPCR_DN,
+                fpsr: self.fpsr,
+            }
+        }
+        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+        {
+            self
+        }
+    }
+
     /// The cumulative exception flags only (x86_64: MXCSR bits 0-5; aarch64:
     /// FPSR).
     pub(crate) const fn status(self) -> u64 {

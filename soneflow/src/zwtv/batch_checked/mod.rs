@@ -28,4 +28,6 @@ pub(super) use validate::{validate_core, validate_slopes_chunks};
 use {nonlinear::nonlinear, validate::validate_slopes};
 
 #[cfg(test)]
+mod env_tests;
+#[cfg(test)]
 mod tests;
