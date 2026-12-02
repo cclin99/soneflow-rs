@@ -127,18 +127,12 @@ pub(crate) fn read_rounding_environment() -> RoundingEnvironment {
     }
 }
 
-/// Single-read MXCSR capture for one execution unit (see the module docs).
-/// Returns `Some(mxcsr)` on x86_64 and `None` on non-x86_64 targets.
+/// Single-read MXCSR capture for one x86_64 execution unit (see the module
+/// docs); the AVX2 batch kernels and the x86_64 tests use it. Always `Some`.
+#[cfg(target_arch = "x86_64")]
 #[inline(always)]
 pub(crate) fn read_unit_mxcsr() -> Option<u32> {
-    #[cfg(target_arch = "x86_64")]
-    {
-        Some(read_mxcsr())
-    }
-    #[cfg(not(target_arch = "x86_64"))]
-    {
-        None
-    }
+    Some(read_mxcsr())
 }
 
 /// Qualification only: read the current unit's floating-point environment once
@@ -219,6 +213,8 @@ pub(crate) fn restore_unit_env(env: UnitEnv) {
 /// Pure integer qualification predicate on a captured MXCSR word:
 /// RN rounding (`bits 13..=14 == 0`), all six exception masks set (`bits 7..=12 == 0x3f`),
 /// and `(FTZ, DAZ)` in `{(0, 0), (1, 1)}` (`bit 15 == bit 6`).
+/// Compiled on every target in test builds for its truth-table test.
+#[cfg(any(target_arch = "x86_64", test))]
 #[inline(always)]
 pub(crate) const fn is_mxcsr_qualified(mxcsr: u32) -> bool {
     (mxcsr & 0x7f80) == 0x1f80 && ((mxcsr >> 15) & 1) == ((mxcsr >> 6) & 1)

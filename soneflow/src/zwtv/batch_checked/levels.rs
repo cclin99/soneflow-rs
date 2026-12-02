@@ -7,7 +7,7 @@ use super::shared::Fault;
 use super::{batch_hooks, test_counters};
 use crate::batch_guard;
 use crate::error::{NumericFaultStage as Stage, SoneflowError};
-use crate::numeric_guard::DomainFault;
+use crate::numeric_guard::{DomainFault, UnitEnv};
 use crate::zwtv::grid::DEC_FACTOR;
 use crate::zwtv::par::ParMode;
 use crate::zwtv::third_octave_levels::{intensity_to_db, TolBandState};
@@ -28,25 +28,23 @@ fn levels_scalar_checked(signal: &[f64], band: usize, row: &mut [f64]) -> Result
     Ok(())
 }
 
-#[cfg(target_arch = "x86_64")]
 #[cold]
 #[inline(never)]
 fn levels_scalar_cold_replay(
-    entry_mxcsr: u32,
+    entry_env: UnitEnv,
     signal: &[f64],
     band: usize,
     row: &mut [f64],
 ) -> Result<(), Fault> {
     #[cfg(test)]
     test_counters::record_scalar_cold_replay();
-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
+    crate::numeric_guard::restore_unit_env(entry_env);
     levels_scalar_checked(signal, band, row)
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline(never)]
 fn levels_scalar_fast(
-    entry_mxcsr: u32,
+    entry_env: UnitEnv,
     signal: &[f64],
     band: usize,
     row: &mut [f64],
@@ -67,12 +65,12 @@ fn levels_scalar_fast(
         }
     }
     if (nonfinite_acc as i64) < 0 || state.validate_numeric().is_err() {
-        return levels_scalar_cold_replay(entry_mxcsr, signal, band, row);
+        return levels_scalar_cold_replay(entry_env, signal, band, row);
     }
     Ok(())
 }
 
-#[cfg(all(test, target_arch = "x86_64"))]
+#[cfg(test)]
 struct BatchTolScalarSnapshot {
     state: TolBandState,
     start_sample: usize,
@@ -109,7 +107,7 @@ fn levels_scalar_checked_with_hooks(
     Ok(())
 }
 
-#[cfg(all(test, target_arch = "x86_64"))]
+#[cfg(test)]
 #[inline(never)]
 fn levels_scalar_checked_from_snapshot(
     mut state: TolBandState,
@@ -140,11 +138,10 @@ fn levels_scalar_checked_from_snapshot(
 }
 
 #[cfg(test)]
-#[cfg(target_arch = "x86_64")]
 #[cold]
 #[inline(never)]
 fn levels_scalar_cold_replay_from_snapshot(
-    entry_mxcsr: u32,
+    entry_env: UnitEnv,
     snap: BatchTolScalarSnapshot,
     signal_slice: &[f64],
     band: usize,
@@ -152,7 +149,7 @@ fn levels_scalar_cold_replay_from_snapshot(
 ) -> Result<TolBandState, Fault> {
     #[cfg(test)]
     test_counters::record_scalar_cold_replay();
-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
+    crate::numeric_guard::restore_unit_env(entry_env);
     levels_scalar_checked_from_snapshot(
         snap.state,
         snap.start_sample,
@@ -165,27 +162,25 @@ fn levels_scalar_cold_replay_from_snapshot(
 }
 
 #[cfg(test)]
-#[cfg(target_arch = "x86_64")]
 #[cold]
 #[inline(never)]
 fn levels_scalar_cold_replay_reconstruct(
-    entry_mxcsr: u32,
+    entry_env: UnitEnv,
     signal_slice: &[f64],
     band: usize,
     row: &mut [f64],
 ) -> Result<TolBandState, Fault> {
     #[cfg(test)]
     test_counters::record_scalar_cold_replay();
-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
+    crate::numeric_guard::restore_unit_env(entry_env);
     let fresh = TolBandState::new(band);
     levels_scalar_checked_from_snapshot(fresh, 0, 0, 0, signal_slice, band, row)
 }
 
 #[cfg(test)]
-#[cfg(target_arch = "x86_64")]
 #[inline(never)]
 fn levels_scalar_fast_with_hooks(
-    entry_mxcsr: u32,
+    entry_env: UnitEnv,
     signal: &[f64],
     band: usize,
     row: &mut [f64],
@@ -198,7 +193,7 @@ fn levels_scalar_fast_with_hooks(
     let mut emission_idx = 0usize;
     let mut h_idx = 0usize;
     let mut due_tol = false;
-    let mut block_entry_mxcsr = entry_mxcsr;
+    let mut block_entry_env = entry_env;
 
     while pos < signal.len() {
         let mut hook_snap: Option<BatchTolScalarSnapshot> = None;
@@ -219,8 +214,8 @@ fn levels_scalar_fast_with_hooks(
                 phase,
                 emission_idx,
             });
-            // Capture the block entry MXCSR once per hook-delimited block.
-            block_entry_mxcsr = crate::numeric_guard::read_unit_mxcsr().unwrap_or(entry_mxcsr);
+            // Capture the block entry environment once per hook-delimited block.
+            block_entry_env = crate::numeric_guard::read_unit_env().unwrap_or(entry_env);
         }
 
         let end = hooks.get(h_idx).map_or(signal.len(), |h| h.sample);
@@ -281,13 +276,13 @@ fn levels_scalar_fast_with_hooks(
                 end
             );
             state = if let Some(snap) = hook_snap {
-                levels_scalar_cold_replay_from_snapshot(block_entry_mxcsr, snap, block, band, row)?
+                levels_scalar_cold_replay_from_snapshot(block_entry_env, snap, block, band, row)?
             } else {
                 assert_eq!(
                     pos, 0,
                     "unhooked batch scalar TOL block must start at sample 0"
                 );
-                levels_scalar_cold_replay_reconstruct(block_entry_mxcsr, block, band, row)?
+                levels_scalar_cold_replay_reconstruct(block_entry_env, block, band, row)?
             };
             pos = end;
             phase = pos % DEC_FACTOR;
@@ -330,44 +325,24 @@ pub(super) fn levels_with_backend(
         return Ok((out, n));
     }
     dispatch(&mut out, n, mode, |band, row| {
-        let entry_mxcsr = crate::numeric_guard::read_unit_mxcsr();
+        let entry_env = crate::numeric_guard::capture_unit_env();
         #[cfg(test)]
         let band_hooks = hook_ctx.for_range(band, band + 1);
-        if let Some(entry_mxcsr) =
-            entry_mxcsr.filter(|&m| crate::numeric_guard::is_mxcsr_qualified(m))
-        {
+        if let Some(entry_env) = entry_env {
             #[cfg(test)]
             test_counters::record_scalar(true);
-            #[cfg(target_arch = "x86_64")]
-            {
-                #[cfg(test)]
-                if !band_hooks.is_empty() {
-                    return levels_scalar_fast_with_hooks(
-                        entry_mxcsr,
-                        signal,
-                        band,
-                        row,
-                        &band_hooks,
-                        &hook_ctx,
-                    );
-                }
-                levels_scalar_fast(entry_mxcsr, signal, band, row)
+            #[cfg(test)]
+            if !band_hooks.is_empty() {
+                return levels_scalar_fast_with_hooks(
+                    entry_env,
+                    signal,
+                    band,
+                    row,
+                    &band_hooks,
+                    &hook_ctx,
+                );
             }
-            #[cfg(not(target_arch = "x86_64"))]
-            {
-                let _ = entry_mxcsr;
-                #[cfg(test)]
-                if !band_hooks.is_empty() {
-                    return levels_scalar_checked_with_hooks(
-                        signal,
-                        band,
-                        row,
-                        &band_hooks,
-                        &hook_ctx,
-                    );
-                }
-                levels_scalar_checked(signal, band, row)
-            }
+            levels_scalar_fast(entry_env, signal, band, row)
         } else {
             #[cfg(test)]
             test_counters::record_scalar(false);

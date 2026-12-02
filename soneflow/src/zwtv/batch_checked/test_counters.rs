@@ -40,9 +40,7 @@ pub(super) struct Sink {
     avx2_qualified: AtomicUsize,
     #[cfg(target_arch = "x86_64")]
     avx2_unqualified: AtomicUsize,
-    #[cfg(target_arch = "x86_64")]
     scalar_fast_blocks: AtomicUsize,
-    #[cfg(target_arch = "x86_64")]
     scalar_cold_replays: AtomicUsize,
     #[cfg(target_arch = "x86_64")]
     avx2_fast_blocks: AtomicUsize,
@@ -118,7 +116,6 @@ pub(super) fn record_scalar(qualified: bool) {
     });
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_scalar_fast_block() {
     ACTIVE_SINK.with(|cell| {
@@ -128,7 +125,6 @@ pub(super) fn record_scalar_fast_block() {
     });
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_scalar_cold_replay() {
     ACTIVE_SINK.with(|cell| {
