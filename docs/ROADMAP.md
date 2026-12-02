@@ -84,7 +84,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 **Added after that:**
 
-- The scalar fast path: in a qualified floating-point environment (FPCR set to round to nearest, every trap disabled, the default-NaN and alternate handling modes off; flush-to-zero either way) batch and stream take the same scalar fast path as x86-64; any other environment stays on the checked path. The output is the same bit for bit either way.
+- The scalar fast path: in a qualified floating-point environment (FPCR set to round to nearest, every trap disabled, the default-NaN and alternate handling modes off; flush-to-zero either way) batch and stream take the same scalar fast path as x86-64; any other environment stays on the checked path. Which path runs does not change the output, bit for bit.
 
 **Not done yet on aarch64:**
 
