@@ -146,11 +146,15 @@ jobs:
           cargo llvm-cov clean --workspace
           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
             --test api_errors --test core_characterization --test determinism \
-            --test fp_environment --test hash_gate --test l4_batch_fault --test low_freq_correction \
+            --test fp_environment --test l4_batch_fault --test low_freq_correction \
             --test main_loudness_rounding --test nl_zero_init --test output_grid \
             --test py_contract_dump --test simd_dispatch --test simd_parity \
             --test stream_alloc --test stream_contract --test stream_fault_rt \
             --test stream_no_rayon --test stream_scalar --test zup_eps
+          # hash_gate on its own with --nocapture: this log then also says which
+          # snapshots were asserted (a green job is not a gate).
+          cargo llvm-cov --no-report --release -p soneflow --features internals \
+            --test hash_gate -- --nocapture
           cargo llvm-cov --no-report --release -p soneflow --features internals \
             --test annexb_validator -- --skip csv_
           cargo llvm-cov --no-report --release -p soneflow-ffi
@@ -196,11 +200,15 @@ jobs:
           cargo llvm-cov clean --workspace
           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
             --test api_errors --test core_characterization --test determinism \
-            --test fp_environment --test hash_gate --test l4_batch_fault --test low_freq_correction \
+            --test fp_environment --test l4_batch_fault --test low_freq_correction \
             --test main_loudness_rounding --test nl_zero_init --test output_grid \
             --test py_contract_dump --test simd_dispatch --test simd_parity \
             --test stream_alloc --test stream_contract --test stream_fault_rt \
             --test stream_no_rayon --test stream_scalar --test zup_eps
+          # hash_gate on its own with --nocapture: this log then also says which
+          # snapshots were asserted (a green job is not a gate).
+          cargo llvm-cov --no-report --release -p soneflow --features internals \
+            --test hash_gate -- --nocapture
           cargo llvm-cov --no-report --release -p soneflow --features internals \
             --test annexb_validator -- --skip csv_
           cargo llvm-cov --no-report --release -p soneflow-ffi
