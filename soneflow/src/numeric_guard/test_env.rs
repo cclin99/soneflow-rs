@@ -283,6 +283,38 @@ impl FpEnv {
         }
     }
 
+    /// The cumulative inexact flag (x86_64 PE `0x20`; aarch64 IXC `0x10`).
+    pub(crate) const fn inexact_flag(self) -> bool {
+        #[cfg(target_arch = "x86_64")]
+        {
+            self.mxcsr & 0x20 != 0
+        }
+        #[cfg(target_arch = "aarch64")]
+        {
+            self.fpsr & 0x10 != 0
+        }
+        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+        {
+            false
+        }
+    }
+
+    /// The cumulative overflow flag (x86_64 OE `0x08`; aarch64 OFC `0x04`).
+    pub(crate) const fn overflow_flag(self) -> bool {
+        #[cfg(target_arch = "x86_64")]
+        {
+            self.mxcsr & 0x08 != 0
+        }
+        #[cfg(target_arch = "aarch64")]
+        {
+            self.fpsr & 0x04 != 0
+        }
+        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+        {
+            false
+        }
+    }
+
     /// The cumulative invalid-operation flag (x86_64 IE `0x01`; aarch64 IOC
     /// `0x01`).
     pub(crate) const fn invalid_flag(self) -> bool {

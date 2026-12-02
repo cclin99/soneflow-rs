@@ -1,4 +1,4 @@
-//! The floating-point environment around the stream fast path (WP4a T3-T7).
+//! The floating-point environment around the stream fast path (WP4a T3-T7b).
 //!
 //! Each test sets the environment in its own thread, right before the call
 //! it is about, and restores it on exit (`FpEnv::guard`).
@@ -236,6 +236,61 @@ fn cold_replay_starts_from_the_block_entry_flags() {
                 "one replay, starting from the block-entry flags ({label})"
             );
             assert_eq!(counts.spec_blocks, 1, "{label}");
+            assert_eq!(counts.cold_replays, 1, "{label}");
+            assert_eq!(stream.diagnostics().incident_count, 1, "{label}");
+        }
+    }
+}
+
+/// T7b: as T7, but the replay happens in the second block of one push, so it
+/// must start from that block's entry flags, which differ from the first
+/// block's: the caller's flags, plus the inexact flag the accepted first
+/// block (an ordinary signal) left, without the overflow the second block's
+/// speculation raised on the `f64::MAX` sample. Restoring the first block's
+/// entry flags would lose the inexact flag; restoring nothing would keep the
+/// overflow.
+#[test]
+fn cold_replay_in_a_later_block_starts_from_that_block_entry_flags() {
+    let _restore = FpEnv::guard();
+    let mut signal: Vec<f64> = burst_then_silence()[..960].to_vec();
+    signal[580] = f64::MAX;
+    let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(960)];
+    for &avx2 in fast_path_backends() {
+        for entry in [
+            FpEnv::DEFAULT,
+            FpEnv::DEFAULT.sticky_invalid(),
+            FpEnv::FLUSH,
+        ] {
+            let label = format!("entry {entry:#x}, avx2={avx2}");
+            assert!(!entry.inexact_flag(), "premise ({label})");
+            assert!(!entry.overflow_flag(), "premise ({label})");
+            FpEnv::DEFAULT.set();
+            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+            test_stream_hooks::reset();
+            let _ = test_stream_hooks::take_replay_envs();
+            entry.set();
+            stream.push(black_box(&signal), &mut out);
+            let after = FpEnv::read();
+            FpEnv::DEFAULT.set();
+            let replays = test_stream_hooks::take_replay_envs();
+            let counts = test_stream_hooks::snapshot();
+            assert_eq!(after, entry, "push restores the caller ({label})");
+            assert_eq!(replays.len(), 1, "one replay ({label})");
+            let start = replays[0];
+            assert_eq!(
+                start.status() & entry.status(),
+                entry.status(),
+                "the replay keeps the caller's flags ({label})"
+            );
+            assert!(
+                start.inexact_flag(),
+                "the replay keeps the first block's inexact flag ({label})"
+            );
+            assert!(
+                !start.overflow_flag(),
+                "the replay drops the speculative overflow flag ({label})"
+            );
+            assert_eq!(counts.spec_blocks, 2, "{label}");
             assert_eq!(counts.cold_replays, 1, "{label}");
             assert_eq!(stream.diagnostics().incident_count, 1, "{label}");
         }
