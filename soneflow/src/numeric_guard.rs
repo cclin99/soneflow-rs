@@ -138,6 +138,23 @@ pub(crate) fn read_unit_mxcsr() -> Option<u32> {
     }
 }
 
+/// Qualification only: read the current unit's floating-point environment once
+/// and report whether it qualifies for a fast path (see the module docs). For
+/// units that never restore the environment.
+///
+/// x86_64: MXCSR passes `is_mxcsr_qualified`. Other targets: never qualified.
+#[inline(always)]
+pub(crate) fn unit_qualified() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    {
+        is_mxcsr_qualified(read_mxcsr())
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        false
+    }
+}
+
 /// Pure integer qualification predicate on a captured MXCSR word:
 /// RN rounding (`bits 13..=14 == 0`), all six exception masks set (`bits 7..=12 == 0x3f`),
 /// and `(FTZ, DAZ)` in `{(0, 0), (1, 1)}` (`bit 15 == bit 6`).

@@ -17,11 +17,8 @@ pub(super) struct StageCtx {
     pub(super) avx2: bool,
 }
 
-/// The current unit's MXCSR qualifies for the unchecked path (see `crate::numeric_guard`).
-#[inline(always)]
-pub(super) fn mxcsr_qualified() -> bool {
-    crate::numeric_guard::read_unit_mxcsr().is_some_and(crate::numeric_guard::is_mxcsr_qualified)
-}
+/// The current unit qualifies for the unchecked path (see `crate::numeric_guard`).
+pub(super) use crate::numeric_guard::unit_qualified;
 
 pub(super) fn dispatch<F>(out: &mut [f64], chunk: usize, mode: ParMode, f: F) -> Result<(), Fault>
 where

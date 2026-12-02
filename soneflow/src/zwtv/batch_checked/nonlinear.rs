@@ -5,7 +5,7 @@ use super::avx2;
 #[cfg(test)]
 use super::batch_hooks;
 use super::nl_unit::{nl_hooks, run_unit, NlHooks, NlUnit};
-use super::shared::{dispatch, mxcsr_qualified, Fault, StageCtx};
+use super::shared::{dispatch, unit_qualified, Fault, StageCtx};
 use crate::batch_guard;
 use crate::error::{NumericFaultStage as Stage, SoneflowError};
 use crate::zwtv::nonlinear_decay::{nl_coeffs, NlBandState, NlInit};
@@ -119,7 +119,7 @@ pub(super) fn nl_band<H: NlHooks>(
     hooks: H,
 ) -> Result<(), Fault> {
     // Read the worker MXCSR once before seed and frame computation.
-    let qualified = ctx.qualified && mxcsr_qualified();
+    let qualified = ctx.qualified && unit_qualified();
     hooks.on_unit(qualified);
     let mut unit = ScalarBand {
         state: NlBandState::seed(init, row[row.len() - 1]),
@@ -149,7 +149,7 @@ pub(super) fn nonlinear_with_backend(
     }
     // The caller reads unit qualification before constructing `nl_coeffs()`.
     let ctx = StageCtx {
-        qualified: mxcsr_qualified(),
+        qualified: unit_qualified(),
         validated: core_validated,
         #[cfg(target_arch = "x86_64")]
         avx2: use_avx2,

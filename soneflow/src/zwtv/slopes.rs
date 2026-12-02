@@ -35,8 +35,7 @@ pub(crate) fn slopes_into_d0(
         .enumerate()
         .fold(Vec::new, |mut unqual, (out_idx, (loudness_chunk, spec))| {
             let t0 = out_idx * OUT_DECIM;
-            let qualified = crate::numeric_guard::read_unit_mxcsr()
-                .is_some_and(crate::numeric_guard::is_mxcsr_qualified);
+            let qualified = crate::numeric_guard::unit_qualified();
             #[cfg(test)]
             super::batch_checked::test_counters::record_slopes(qualified);
             loudness_chunk[0] = calc_slopes_into(&frame_at(t0), spec);

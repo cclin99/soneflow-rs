@@ -4,7 +4,7 @@
 )]
 
 use super::nl_unit::{run_unit, NlHooks, NlUnit};
-use super::shared::{mxcsr_qualified, Fault, StageCtx};
+use super::shared::{unit_qualified, Fault, StageCtx};
 use crate::numeric_guard::DomainFault;
 use crate::zwtv::grid::DEC_FACTOR;
 use crate::zwtv::nonlinear_decay::{NlConsts, NlGroupState, NlInit};
@@ -589,7 +589,7 @@ pub(super) unsafe fn nonlinear<H: NlHooks>(
     hooks: H,
 ) -> Result<(), Fault> {
     // Read the worker MXCSR once before seed and frame computation.
-    let qualified = ctx.qualified && mxcsr_qualified();
+    let qualified = ctx.qualified && unit_qualified();
     hooks.on_unit(qualified);
     // SAFETY: this function's own target features are enabled.
     let (c, state) = unsafe {

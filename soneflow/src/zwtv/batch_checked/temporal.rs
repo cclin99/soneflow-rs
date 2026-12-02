@@ -2,7 +2,7 @@
 //!
 //! The product passes [`NoTwHooks`]; unit tests pass [`CtxTwHooks`], which
 //! writes scheduled state and records due flags and path counters.
-use super::shared::mxcsr_qualified;
+use super::shared::unit_qualified;
 #[cfg(test)]
 use super::{batch_hooks, test_counters};
 use crate::batch_guard;
@@ -112,7 +112,7 @@ pub(super) fn temporal_with<H: TwHooks>(
     mut hooks: H,
 ) -> Result<Vec<f64>, SoneflowError> {
     // The caller reads MXCSR once before `TwState::new()` coefficient construction.
-    let qualified = mxcsr_qualified();
+    let qualified = unit_qualified();
     hooks.on_stage(qualified);
     let mut state = TwState::new();
     if !qualified {
