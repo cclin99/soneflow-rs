@@ -10,6 +10,8 @@ happened in a private repository and is not published.
 
 ### Changed
 
+- Lower the architecture gate's per-file limit on product code lines under
+  `zwtv` from 740 to 550.
 - Validate bilingual behaviour-contract test references against Rust test
   inventories and executed pytest results merged across CI platforms, rejecting
   missing, ambiguous, or ignored tests. Parameterized executions share one test
