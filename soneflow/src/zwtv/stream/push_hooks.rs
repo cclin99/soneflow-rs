@@ -1,17 +1,14 @@
-#[cfg(target_arch = "x86_64")]
 use super::emitter::DownstreamDue;
 use super::emitter::FrameEmitter;
 use super::tol_stage::TolKernel;
 
 /// Entry-validation due flags, local to one public call (rules a–c: see `crate::numeric_guard`).
-#[cfg(target_arch = "x86_64")]
 #[derive(Clone, Copy)]
 pub(super) struct Due {
     pub(super) tol: bool,
     pub(super) downstream: DownstreamDue,
 }
 
-#[cfg(target_arch = "x86_64")]
 impl Due {
     pub(super) const fn all_true() -> Self {
         Self {
@@ -21,10 +18,7 @@ impl Due {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 pub(super) type DueSlot<'a> = Option<&'a mut Due>;
-#[cfg(not(target_arch = "x86_64"))]
-pub(super) type DueSlot<'a> = Option<&'a mut ()>;
 
 /// Observation points of one public push call. The product passes
 /// [`NoPushHooks`], whose methods are empty and inlined, so the product build
@@ -44,18 +38,12 @@ pub(super) trait PushHooks {
         due: DueSlot<'_>,
     );
     /// A replay over `[pos..end)` must not straddle a scheduled hook.
-    #[cfg(target_arch = "x86_64")]
     fn check_none_inside(&self, pos: usize, end: usize, what: &str);
     fn on_env_fallback(&self);
-    #[cfg(target_arch = "x86_64")]
     fn on_entry_due_replay(&self);
-    #[cfg(target_arch = "x86_64")]
     fn on_entry_due_passed(&self);
-    #[cfg(target_arch = "x86_64")]
     fn on_spec_block(&self);
-    #[cfg(target_arch = "x86_64")]
     fn on_swap(&self);
-    #[cfg(target_arch = "x86_64")]
     fn on_downstream_restart(&self);
     /// End of the call: every scheduled hook was applied.
     fn finish(&self);
@@ -81,24 +69,18 @@ impl PushHooks for NoPushHooks {
         _: DueSlot<'_>,
     ) {
     }
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn check_none_inside(&self, _: usize, _: usize, _: &str) {}
     #[inline(always)]
     fn on_env_fallback(&self) {}
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_entry_due_replay(&self) {}
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_entry_due_passed(&self) {}
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_spec_block(&self) {}
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_swap(&self) {}
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn on_downstream_restart(&self) {}
     #[inline(always)]

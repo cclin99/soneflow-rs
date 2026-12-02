@@ -14,18 +14,14 @@
 )]
 
 use crate::numeric_guard::DomainFault;
-#[cfg(target_arch = "x86_64")]
 use crate::zwtv::grid::DEC_FACTOR;
 #[cfg(target_arch = "x86_64")]
 use crate::zwtv::third_octave_levels::TolGroupState;
 use crate::zwtv::third_octave_levels::{intensity_to_db, TolBandState};
 
-#[cfg(target_arch = "x86_64")]
 pub(super) const STREAM_BLOCK_LEN: usize = 480;
-#[cfg(target_arch = "x86_64")]
 pub(super) const STREAM_MAX_EMISSIONS: usize = STREAM_BLOCK_LEN / DEC_FACTOR;
 
-#[cfg(target_arch = "x86_64")]
 #[derive(Clone, Copy)]
 #[repr(C)]
 pub(super) struct SpecEmission {
@@ -34,7 +30,6 @@ pub(super) struct SpecEmission {
     pub(super) nonfinite_since_prev: bool,
 }
 
-#[cfg(target_arch = "x86_64")]
 impl SpecEmission {
     pub(super) const ZERO: Self = Self {
         levels: [0.0; 28],
@@ -43,7 +38,6 @@ impl SpecEmission {
     };
 }
 
-#[cfg(target_arch = "x86_64")]
 pub(super) struct FastBlockOutcome {
     pub(super) ok: bool,
     pub(super) emission_count: usize,
@@ -82,7 +76,6 @@ unsafe fn validate_avx2_slice(groups: &[TolGroupState; 7]) -> Result<(), (usize,
 }
 
 /// The 28 filters of one TOL kernel, advanced one sample at a time.
-#[cfg(target_arch = "x86_64")]
 trait FilterBank {
     /// Advance every band by `sample` and write the 28 levels; returns the OR
     /// of their non-finite mask bits (`crate::numeric_guard::nonfinite_mask_bit`).
@@ -91,7 +84,6 @@ trait FilterBank {
     fn advance(&mut self, sample: f64);
 }
 
-#[cfg(target_arch = "x86_64")]
 impl FilterBank for [TolBandState; 28] {
     #[inline(always)]
     fn advance_emit(&mut self, sample: f64, levels: &mut [f64; 28]) -> u64 {
@@ -180,7 +172,6 @@ unsafe fn avx2_advance(groups: &mut [TolGroupState; 7], sample: f64) {
 /// `kernel`): a non-finite sample counts as zero and is remembered for the
 /// next emission; every `DEC_FACTOR`-th sample (phase 0) emits the 28 levels.
 /// `ok` covers the levels only; the caller adds the D1 state check.
-#[cfg(target_arch = "x86_64")]
 #[inline(always)]
 fn scan_block<B: FilterBank>(
     shadow: &mut B,
@@ -223,7 +214,6 @@ fn scan_block<B: FilterBank>(
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline(never)]
 fn run_scalar_fast_block(
     kernel: &[TolBandState; 28],
@@ -270,7 +260,6 @@ unsafe fn run_avx2_fast_block(
     outcome
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn advance_block_spec(
     kernel: &TolKernel,
@@ -284,9 +273,11 @@ pub(super) fn advance_block_spec(
         (TolKernel::Scalar(k), TolKernel::Scalar(s)) => {
             run_scalar_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
         }
+        #[cfg(target_arch = "x86_64")]
         (TolKernel::Avx2(k), TolKernel::Avx2(s)) => unsafe {
             run_avx2_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
         },
+        #[cfg(target_arch = "x86_64")]
         _ => unreachable!("kernel and shadow must share the same backend"),
     }
 }

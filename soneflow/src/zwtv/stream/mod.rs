@@ -3,15 +3,14 @@
 //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter`
 //! (everything after it, with `nl_stage` inside) under a `denormal` guard.
 //! `frame` holds the frozen output ABI, `reference` an offline twin used by
-//! the tests. `checked` holds the checked controller, `fast_x86` the speculative
-//! x86 path, `sink` the output buffers, and `push_hooks` the push observation points.
+//! the tests. `checked` holds the checked controller, `fast` the speculative
+//! qualified path, `sink` the output buffers, and `push_hooks` the push observation points.
 
 mod checked;
 mod denormal;
 mod diagnostics;
 mod emitter;
-#[cfg(target_arch = "x86_64")]
-mod fast_x86;
+mod fast;
 mod frame;
 mod nl_stage;
 mod push_hooks;
@@ -31,7 +30,7 @@ use crate::types::FieldType;
 use crate::zwtv::grid::{DEC_FACTOR, OUT_DECIM};
 use denormal::DenormalGuard;
 use emitter::FrameEmitter;
-#[cfg(all(test, target_arch = "x86_64"))]
+#[cfg(test)]
 use push_hooks::Due;
 #[cfg(test)]
 use push_hooks::DueSlot;
@@ -299,19 +298,15 @@ impl ZwtvStream {
             written: 0,
         };
         // A stream created outside round-to-nearest runs the whole call checked (R) on
-        // kernel. Otherwise the first block's MXCSR read inside DenormalGuard also checks
-        // qualification.
-        let entry_mxcsr = if self.creation_environment == RoundingEnvironment::KnownRn {
-            crate::numeric_guard::read_unit_mxcsr()
-                .filter(|&m| crate::numeric_guard::is_mxcsr_qualified(m))
+        // kernel. Otherwise the first block's environment read inside DenormalGuard also
+        // checks qualification.
+        let entry_env = if self.creation_environment == RoundingEnvironment::KnownRn {
+            crate::numeric_guard::capture_unit_env()
         } else {
             None
         };
-        match entry_mxcsr {
-            #[cfg(target_arch = "x86_64")]
-            Some(mxcsr) => self.push_speculative(chunk, &mut sink, mxcsr, &mut hooks),
-            #[cfg(not(target_arch = "x86_64"))]
-            Some(_) => self.push_checked(chunk, &mut sink, &mut hooks),
+        match entry_env {
+            Some(env) => self.push_speculative(chunk, &mut sink, env, &mut hooks),
             None => {
                 hooks.on_env_fallback();
                 self.push_checked(chunk, &mut sink, &mut hooks);
@@ -408,8 +403,7 @@ fn apply_stream_hooks_at_boundary(
     sample_phase: usize,
     emitter: &mut FrameEmitter,
     consumed_samples: u64,
-    #[cfg(target_arch = "x86_64")] mut due: Option<&mut Due>,
-    #[cfg(not(target_arch = "x86_64"))] _due: Option<&mut ()>,
+    mut due: Option<&mut Due>,
 ) {
     let call_id = cursor.call_id();
     let _ = (call_id, sample_phase, consumed_samples);
@@ -417,28 +411,24 @@ fn apply_stream_hooks_at_boundary(
         match ev.stage {
             1 => {
                 kernel.inject_raw_bits(ev.band, ev.field, ev.raw_u64);
-                #[cfg(target_arch = "x86_64")]
                 if let Some(d) = due.as_deref_mut() {
                     d.tol = true;
                 }
             }
             2 => {
                 emitter.inject_numeric(2, ev.band, ev.field, f64::from_bits(ev.raw_u64));
-                #[cfg(target_arch = "x86_64")]
                 if let Some(d) = due.as_deref_mut() {
                     d.downstream.held = true;
                 }
             }
             3 => {
                 emitter.inject_numeric(3, ev.band, ev.field, f64::from_bits(ev.raw_u64));
-                #[cfg(target_arch = "x86_64")]
                 if let Some(d) = due.as_deref_mut() {
                     d.downstream.nl = true;
                 }
             }
             5 => {
                 emitter.inject_numeric(5, ev.band, ev.field, f64::from_bits(ev.raw_u64));
-                #[cfg(target_arch = "x86_64")]
                 if let Some(d) = due.as_deref_mut() {
                     d.downstream.tw = true;
                 }
@@ -447,7 +437,6 @@ fn apply_stream_hooks_at_boundary(
         }
         stream_hooks::record_executed_write();
     }
-    #[cfg(target_arch = "x86_64")]
     if let Some(d) = due.as_deref() {
         stream_hooks::record_due(
             call_id,

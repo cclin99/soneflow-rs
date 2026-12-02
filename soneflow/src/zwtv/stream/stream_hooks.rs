@@ -10,7 +10,6 @@ pub struct StreamHookEvent {
     pub raw_u64: u64,
 }
 
-#[cfg(target_arch = "x86_64")]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct DueSnapshot {
     pub tol: bool,
@@ -24,7 +23,6 @@ struct SchedulerState {
     next_call_id: u64,
     active_call_id: u64,
     executed_writes: usize,
-    #[cfg(target_arch = "x86_64")]
     due_log: Option<Vec<(u64, usize, DueSnapshot)>>,
 }
 
@@ -35,7 +33,6 @@ impl SchedulerState {
             next_call_id: 0,
             active_call_id: 0,
             executed_writes: 0,
-            #[cfg(target_arch = "x86_64")]
             due_log: None,
         }
     }
@@ -86,7 +83,6 @@ pub fn take_due_log() -> Vec<(u64, usize, DueSnapshot)> {
     SCHED.with(|s| s.borrow_mut().due_log.take().unwrap_or_default())
 }
 
-#[cfg(target_arch = "x86_64")]
 pub(super) fn record_due(call_id: u64, sample: usize, due: DueSnapshot) {
     SCHED.with(|s| {
         if let Some(log) = s.borrow_mut().due_log.as_mut() {
@@ -207,7 +203,6 @@ impl super::PushHooks for HookCursor {
             due,
         );
     }
-    #[cfg(target_arch = "x86_64")]
     fn check_none_inside(&self, pos: usize, end: usize, what: &str) {
         assert!(
             self.peek_sample().is_none_or(|s| s >= end),
@@ -220,23 +215,18 @@ impl super::PushHooks for HookCursor {
     fn on_env_fallback(&self) {
         super::test_stream_hooks::record_env_fallback();
     }
-    #[cfg(target_arch = "x86_64")]
     fn on_entry_due_replay(&self) {
         super::test_stream_hooks::record_entry_due_replay();
     }
-    #[cfg(target_arch = "x86_64")]
     fn on_entry_due_passed(&self) {
         super::test_stream_hooks::record_entry_due_passed();
     }
-    #[cfg(target_arch = "x86_64")]
     fn on_spec_block(&self) {
         super::test_stream_hooks::record_spec_block();
     }
-    #[cfg(target_arch = "x86_64")]
     fn on_swap(&self) {
         super::test_stream_hooks::record_swap();
     }
-    #[cfg(target_arch = "x86_64")]
     fn on_downstream_restart(&self) {
         super::test_stream_hooks::record_downstream_restart();
     }

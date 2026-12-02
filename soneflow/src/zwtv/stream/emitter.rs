@@ -14,7 +14,6 @@ use crate::zwtv::temporal_weighting::TwState;
 
 /// Due flags of the emitter's persistent states: held core slot, NL and TW
 /// (due rules: see `crate::numeric_guard`).
-#[cfg(target_arch = "x86_64")]
 #[derive(Clone, Copy)]
 pub(super) struct DownstreamDue {
     pub(super) held: bool,
@@ -22,7 +21,6 @@ pub(super) struct DownstreamDue {
     pub(super) tw: bool,
 }
 
-#[cfg(target_arch = "x86_64")]
 impl DownstreamDue {
     pub(super) const ALL: Self = Self {
         held: true,
@@ -43,7 +41,6 @@ impl DownstreamDue {
 
 /// What one D0 emission did: frames written, and whether a fault opened a
 /// transaction (the caller then restarts TOL after this sample).
-#[cfg(target_arch = "x86_64")]
 pub(super) struct D0Emit {
     pub(super) written: usize,
     pub(super) transaction: bool,
@@ -225,7 +222,6 @@ impl FrameEmitter {
         written
     }
 
-    #[cfg(target_arch = "x86_64")]
     #[inline]
     fn is_held_entry_valid(&self) -> bool {
         use crate::numeric_guard::{is_nonnegative_bounded, CORE_MAX};
@@ -236,7 +232,6 @@ impl FrameEmitter {
         })
     }
 
-    #[cfg(target_arch = "x86_64")]
     #[cold]
     #[inline(never)]
     fn on_levels_due_fallback(
@@ -265,7 +260,6 @@ impl FrameEmitter {
     /// - Omits NL/TW substeps, NL `validate_core`, stream total bound, and the extra `sone2phon`
     ///   finiteness check inside `calculate_d0`; retains public output `sone2phon` in `emit_d0`.
     /// - Never called by `flush`, `flush_with_quality`, unqualified calls, or cold replay.
-    #[cfg(target_arch = "x86_64")]
     pub(super) fn on_levels_d0(
         &mut self,
         levels: [f64; 28],
@@ -293,7 +287,6 @@ impl FrameEmitter {
     }
 
     /// Core loudness of `levels` (120 dB clamp, output check) as the next slot.
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn d0_core_slot(
         &mut self,
@@ -322,7 +315,6 @@ impl FrameEmitter {
     }
 
     /// Validate the persistent states `due` marks; any failure takes the checked fallback.
-    #[cfg(target_arch = "x86_64")]
     #[inline(always)]
     fn check_due_d0(
         &mut self,
@@ -361,7 +353,6 @@ impl FrameEmitter {
         }
     }
 
-    #[cfg(target_arch = "x86_64")]
     #[inline]
     fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21]) -> f64 {
         #[cfg(test)]
@@ -371,7 +362,6 @@ impl FrameEmitter {
         self.tw.advance(total)
     }
 
-    #[cfg(target_arch = "x86_64")]
     #[allow(clippy::too_many_arguments)]
     fn emit_d0(
         &mut self,

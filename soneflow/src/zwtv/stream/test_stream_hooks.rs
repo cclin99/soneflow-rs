@@ -60,61 +60,51 @@ pub(super) fn record_env_fallback() {
     COUNTS.with(|c| c.borrow_mut().env_fallbacks += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_entry_due_passed() {
     COUNTS.with(|c| c.borrow_mut().entry_due_passed += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_entry_due_replay() {
     COUNTS.with(|c| c.borrow_mut().entry_due_replays += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_spec_block() {
     COUNTS.with(|c| c.borrow_mut().spec_blocks += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_swap() {
     COUNTS.with(|c| c.borrow_mut().swaps += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_cold_replay() {
     COUNTS.with(|c| c.borrow_mut().cold_replays += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_downstream_restart() {
     COUNTS.with(|c| c.borrow_mut().downstream_restarts += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_d0_on_levels() {
     D0_COUNTS.with(|c| c.borrow_mut().d0_on_levels += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_d0_due_check() {
     D0_COUNTS.with(|c| c.borrow_mut().d0_due_checks += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_d0_due_fallback() {
     D0_COUNTS.with(|c| c.borrow_mut().d0_due_fallbacks += 1);
 }
 
-#[cfg(target_arch = "x86_64")]
 #[inline]
 pub(super) fn record_d0_calculate() {
     D0_COUNTS.with(|c| c.borrow_mut().d0_calculate += 1);

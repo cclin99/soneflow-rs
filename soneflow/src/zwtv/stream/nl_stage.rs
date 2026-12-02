@@ -78,11 +78,11 @@ impl NlStage {
 
     /// Pure integer D0 entry predicate for all 21 bands (5 AVX2 groups + scalar tail or 21 scalar).
     /// Bit-exact equivalent to `self.validate_numeric().is_ok()`.
-    #[cfg(target_arch = "x86_64")]
     #[inline]
     pub(super) fn is_entry_valid(&self) -> bool {
         match self {
             Self::Scalar { states, .. } => states.iter().all(NlBandState::is_entry_valid),
+            #[cfg(target_arch = "x86_64")]
             Self::Avx2 { groups, tail, .. } => {
                 groups.iter().all(|g| unsafe { g.is_entry_valid() }) && tail.is_entry_valid()
             }
@@ -165,7 +165,6 @@ impl NlStage {
     }
 
     /// Decay output of frame `held`, interpolating towards `next`.
-    #[cfg(any(target_arch = "x86_64", feature = "internals"))]
     pub(super) fn advance(&mut self, held: &[f64; 21], next: &[f64; 21]) -> [f64; 21] {
         let mut out = [0.0; 21];
         match self {

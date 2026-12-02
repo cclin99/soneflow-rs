@@ -7,15 +7,18 @@
 //! - **R**: the reference checked path. It validates every value at every
 //!   step and decides the exact fault coordinate, reason and state.
 //! - **Execution unit**: a stream block or a batch worker task. Each unit
-//!   reads MXCSR once (`read_unit_mxcsr`); the unit is **qualified** when that
-//!   word passes `is_mxcsr_qualified`. Only qualified units take a fast path.
+//!   reads its floating-point environment once: `unit_qualified` when it
+//!   never restores it, `capture_unit_env` when a replay may restore it. On
+//!   x86_64 that is MXCSR, and the unit is **qualified** when the word passes
+//!   `is_mxcsr_qualified`; other targets are never qualified. Only qualified
+//!   units take a fast path.
 //! - **D0**: the qualified fast path. Its entry predicate checks the stored
 //!   state with integer operations only (`is_nonnegative_bounded`); if that
 //!   fails, the unit goes to R before anything is speculated.
 //! - **D1, D2**: the checks after a speculative block. D1 validates the state
 //!   (`validate_numeric`); D2 tests the block's non-finiteness accumulator
 //!   (`nonfinite_mask_bit`). If either fails, the block is replayed on R from
-//!   its entry state with the entry MXCSR restored.
+//!   its entry state with the entry environment restored (`restore_unit_env`).
 //! - **Due flags**: a stage's stored state is *due* when it must be validated
 //!   before its next use. Rule a: every public push call starts with all flags
 //!   due. Rule b: the end of an R replay sets all flags due. Rule c (tests
@@ -155,6 +158,64 @@ pub(crate) fn unit_qualified() -> bool {
     }
 }
 
+/// The restorable floating-point environment of one execution unit: what a
+/// cold replay writes back before its first floating-point operation.
+///
+/// x86_64: the whole MXCSR word. Other targets never capture one, so the
+/// type is a placeholder that is never constructed.
+#[cfg(target_arch = "x86_64")]
+pub(crate) type UnitEnv = u32;
+/// See the x86_64 definition; never constructed on this target.
+#[cfg(not(target_arch = "x86_64"))]
+pub(crate) type UnitEnv = u64;
+
+/// Capture a restorable environment: read the current unit's environment once
+/// and return it only if it qualifies for a fast path (see the module docs).
+/// For units that may replay: the replay restores it with `restore_unit_env`.
+///
+/// x86_64: `Some(mxcsr)` when MXCSR passes `is_mxcsr_qualified`. Other
+/// targets: always `None`.
+#[inline(always)]
+pub(crate) fn capture_unit_env() -> Option<UnitEnv> {
+    #[cfg(target_arch = "x86_64")]
+    {
+        Some(read_mxcsr()).filter(|&m| is_mxcsr_qualified(m))
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        None
+    }
+}
+
+/// Re-read the environment at a later block boundary of a unit that
+/// `capture_unit_env` already qualified, without qualifying it again: the
+/// value a replay of that block restores.
+///
+/// x86_64: `Some(mxcsr)`. Other targets: always `None`.
+#[inline(always)]
+pub(crate) fn read_unit_env() -> Option<UnitEnv> {
+    #[cfg(target_arch = "x86_64")]
+    {
+        Some(read_mxcsr())
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        None
+    }
+}
+
+/// Write back an environment captured on this thread (cold replay path only).
+///
+/// x86_64: writes the whole MXCSR word (`restore_mxcsr`). Other targets never
+/// capture an environment, so there is nothing to write.
+#[inline(always)]
+pub(crate) fn restore_unit_env(env: UnitEnv) {
+    #[cfg(target_arch = "x86_64")]
+    restore_mxcsr(env);
+    #[cfg(not(target_arch = "x86_64"))]
+    let _ = env;
+}
+
 /// Pure integer qualification predicate on a captured MXCSR word:
 /// RN rounding (`bits 13..=14 == 0`), all six exception masks set (`bits 7..=12 == 0x3f`),
 /// and `(FTZ, DAZ)` in `{(0, 0), (1, 1)}` (`bit 15 == bit 6`).
@@ -180,7 +241,6 @@ pub(crate) fn restore_mxcsr(mxcsr: u32) {
 
 /// Branchless D2 non-finiteness accumulator word: bit 63 is set iff `value` is NaN or ±Inf.
 /// Uses integer operations only (zero FP comparisons, zero MXCSR flag effects).
-#[cfg(target_arch = "x86_64")]
 #[inline(always)]
 pub(crate) fn nonfinite_mask_bit(value: f64) -> u64 {
     (value.to_bits() & 0x7fff_ffff_ffff_ffff).wrapping_add(0x0010_0000_0000_0000)

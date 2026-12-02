@@ -139,7 +139,7 @@ path = "core"
 code_lines_max = 200
 
 # zwtv: 550, lowered from 740 after stream/mod.rs (614) was split into checked,
-# fast_x86, sink and push_hooks. The largest file is stream/emitter.rs (437).
+# fast, sink and push_hooks. The largest file is stream/emitter.rs (437).
 # Split a file before it gets here; do not raise this.
 [[size]]
 path = "zwtv"
