@@ -141,14 +141,19 @@ pub(crate) fn read_unit_mxcsr() -> Option<u32> {
 /// and report whether it qualifies for a fast path (see the module docs). For
 /// units that never restore the environment.
 ///
-/// x86_64: MXCSR passes `is_mxcsr_qualified`. Other targets: never qualified.
+/// x86_64: MXCSR passes `is_mxcsr_qualified`. aarch64: FPCR (read once; FPSR
+/// is not read) passes `is_fpcr_qualified`. Other targets: never qualified.
 #[inline(always)]
 pub(crate) fn unit_qualified() -> bool {
     #[cfg(target_arch = "x86_64")]
     {
         is_mxcsr_qualified(read_mxcsr())
     }
-    #[cfg(not(target_arch = "x86_64"))]
+    #[cfg(target_arch = "aarch64")]
+    {
+        is_fpcr_qualified(read_fpcr())
+    }
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     {
         false
     }
@@ -157,19 +162,28 @@ pub(crate) fn unit_qualified() -> bool {
 /// The restorable floating-point environment of one execution unit: what a
 /// cold replay writes back before its first floating-point operation.
 ///
-/// x86_64: the whole MXCSR word. Other targets never capture one, so the
-/// type is a placeholder that is never constructed.
+/// x86_64: the whole MXCSR word. aarch64: FPCR and FPSR. Other targets never
+/// capture one, so the type is a placeholder that is never constructed.
 #[cfg(target_arch = "x86_64")]
 pub(crate) type UnitEnv = u32;
+/// See the x86_64 definition: the control register (rounding mode, FZ,
+/// traps) and the status register (cumulative exception flags).
+#[cfg(target_arch = "aarch64")]
+#[derive(Clone, Copy)]
+pub(crate) struct UnitEnv {
+    fpcr: u64,
+    fpsr: u64,
+}
 /// See the x86_64 definition; never constructed on this target.
-#[cfg(not(target_arch = "x86_64"))]
+#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
 pub(crate) type UnitEnv = u64;
 
 /// Capture a restorable environment: read the current unit's environment once
 /// and return it only if it qualifies for a fast path (see the module docs).
 /// For units that may replay: the replay restores it with `restore_unit_env`.
 ///
-/// x86_64: `Some(mxcsr)` when MXCSR passes `is_mxcsr_qualified`. Other
+/// x86_64: `Some(mxcsr)` when MXCSR passes `is_mxcsr_qualified`. aarch64:
+/// FPCR and FPSR, returned when FPCR passes `is_fpcr_qualified`. Other
 /// targets: always `None`.
 #[inline(always)]
 pub(crate) fn capture_unit_env() -> Option<UnitEnv> {
@@ -177,7 +191,13 @@ pub(crate) fn capture_unit_env() -> Option<UnitEnv> {
     {
         Some(read_mxcsr()).filter(|&m| is_mxcsr_qualified(m))
     }
-    #[cfg(not(target_arch = "x86_64"))]
+    #[cfg(target_arch = "aarch64")]
+    {
+        let fpcr = read_fpcr();
+        let fpsr = read_fpsr();
+        is_fpcr_qualified(fpcr).then_some(UnitEnv { fpcr, fpsr })
+    }
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     {
         None
     }
@@ -187,14 +207,22 @@ pub(crate) fn capture_unit_env() -> Option<UnitEnv> {
 /// `capture_unit_env` already qualified, without qualifying it again: the
 /// value a replay of that block restores.
 ///
-/// x86_64: `Some(mxcsr)`. Other targets: always `None`.
+/// x86_64: `Some(mxcsr)`. aarch64: `Some` of FPCR and FPSR. Other targets:
+/// always `None`.
 #[inline(always)]
 pub(crate) fn read_unit_env() -> Option<UnitEnv> {
     #[cfg(target_arch = "x86_64")]
     {
         Some(read_mxcsr())
     }
-    #[cfg(not(target_arch = "x86_64"))]
+    #[cfg(target_arch = "aarch64")]
+    {
+        Some(UnitEnv {
+            fpcr: read_fpcr(),
+            fpsr: read_fpsr(),
+        })
+    }
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     {
         None
     }
@@ -202,13 +230,26 @@ pub(crate) fn read_unit_env() -> Option<UnitEnv> {
 
 /// Write back an environment captured on this thread (cold replay path only).
 ///
-/// x86_64: writes the whole MXCSR word (`restore_mxcsr`). Other targets never
+/// x86_64: writes the whole MXCSR word (`restore_mxcsr`). aarch64: writes FPSR
+/// first, then FPCR. The speculative block left its exception flags in FPSR,
+/// and the replay must start from the flags the block started with to end as
+/// if it had run checked from the start; nothing writes FPCR during
+/// speculation, and it is written back as well to mirror x86_64 (cold path
+/// only). Neither write declares `preserves_flags` (which on aarch64 also
+/// covers FPSR) or `nomem`, so the compiler treats them as changing the flags
+/// and memory; the callers keep the replay out of line so its first
+/// floating-point operation comes after both writes. Other targets never
 /// capture an environment, so there is nothing to write.
 #[inline(always)]
 pub(crate) fn restore_unit_env(env: UnitEnv) {
     #[cfg(target_arch = "x86_64")]
     restore_mxcsr(env);
-    #[cfg(not(target_arch = "x86_64"))]
+    #[cfg(target_arch = "aarch64")]
+    {
+        write_fpsr(env.fpsr);
+        write_fpcr(env.fpcr);
+    }
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     let _ = env;
 }
 
@@ -222,18 +263,17 @@ pub(crate) const fn is_mxcsr_qualified(mxcsr: u32) -> bool {
     (mxcsr & 0x7f80) == 0x1f80 && ((mxcsr >> 15) & 1) == ((mxcsr >> 6) & 1)
 }
 
-/// aarch64 qualification predicate on a captured FPCR word (G1): qualified
-/// iff `fpcr & 0x02C0_9F07 == 0`, that is round-to-nearest (RMode, bits
-/// 22-23), every trap disabled (IOE, DZE, OFE, UFE, IXE, IDE: bits 8-12 and
-/// 15), DN (bit 25), AH (bit 1), FIZ (bit 0) and NEP (bit 2) clear; FZ (bit 24)
-/// either way. Pure integer.
-///
-/// Not implemented yet: always `false`, so aarch64 stays never qualified.
-/// Compiled in test builds only (on every target) for its truth-table test.
-#[cfg(test)]
+/// Pure integer qualification predicate on a captured aarch64 FPCR word:
+/// qualified iff `fpcr & 0x02C0_9F07 == 0`, that is round-to-nearest (RMode,
+/// bits 22-23), every trap disabled (IOE, DZE, OFE, UFE, IXE, IDE: bits 8-12
+/// and 15), and DN (bit 25), AH (bit 1), FIZ (bit 0) and NEP (bit 2) clear.
+/// FZ (bit 24) qualifies either way; FZ16 (bit 19) and AHP (bit 26) only
+/// concern half precision and are not looked at.
+/// Compiled on every target in test builds for its truth-table test.
+#[cfg(any(target_arch = "aarch64", test))]
+#[inline(always)]
 pub(crate) const fn is_fpcr_qualified(fpcr: u64) -> bool {
-    let _ = fpcr;
-    false
+    fpcr & 0x02C0_9F07 == 0
 }
 
 /// Restore a previously captured MXCSR word on x86_64 (cold replay path only).
