@@ -309,6 +309,11 @@ jobs:
           done
 
       - name: timed rounds
+        env:
+          # Git Bash on Windows would rewrite a filter such as /scalar into a
+          # path under the Git install directory.
+          MSYS_NO_PATHCONV: "1"
+          MSYS2_ARG_CONV_EXCL: "*"
         run: |
           set -euo pipefail
           old_exe=$(cat ab/old.exe.txt)
