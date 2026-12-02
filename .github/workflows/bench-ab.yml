@@ -1,0 +1,357 @@
+name: bench-ab
+
+# Paired A/B timing of two commits on one runner. Manual only: it never runs
+# on push or pull_request, and it does not gate anything.
+#
+#   gh workflow run bench-ab.yml -f old=<sha> -f new=<sha> -f runner=macos-15
+#
+# Both commits must already be on the remote. Each is exported with
+# `git archive` into its own directory and built once; after that the two
+# bench executables are run directly, so nothing is compiled between rounds.
+# Odd rounds time old then new, even rounds new then old, to cancel drift over
+# a long run. Every round writes to its own Criterion directory, so no round
+# overwrites another, and the whole tree is uploaded as an artifact.
+#
+# The summary reports numbers only. What counts as a pass is decided by
+# whoever registered the comparison before the run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      old:
+        description: "Baseline commit (7-40 lowercase hex digits)"
+        required: true
+        type: string
+      new:
+        description: "Candidate commit (7-40 lowercase hex digits)"
+        required: true
+        type: string
+      rounds:
+        description: "Rounds (each round times both commits once)"
+        required: true
+        default: "30"
+        type: string
+      filter:
+        description: "Criterion filter (regex). /scalar selects the two scalar benches"
+        required: true
+        default: "/scalar"
+        type: string
+      runner:
+        description: "Runner"
+        required: true
+        default: macos-15
+        type: choice
+        options:
+          - macos-15
+          - ubuntu-24.04-arm
+          - ubuntu-latest
+          - windows-latest
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    name: bench (${{ inputs.runner }})
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 180
+    env:
+      # Inputs reach the shell through the environment, never by interpolation
+      # into a command line.
+      OLD_REF: ${{ inputs.old }}
+      NEW_REF: ${{ inputs.new }}
+      ROUNDS: ${{ inputs.rounds }}
+      FILTER: ${{ inputs.filter }}
+      RUNNER_LABEL: ${{ inputs.runner }}
+      # One thread: the batch group is then named zwtv_10s_t1.
+      RAYON_NUM_THREADS: "1"
+      CARGO_TERM_COLOR: never
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          path: src
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: validate inputs
+        run: |
+          set -euo pipefail
+          hex='^[0-9a-f]{7,40}$'
+          [[ "$OLD_REF" =~ $hex ]] || { echo "old: expected 7-40 lowercase hex digits"; exit 1; }
+          [[ "$NEW_REF" =~ $hex ]] || { echo "new: expected 7-40 lowercase hex digits"; exit 1; }
+          [[ "$ROUNDS" =~ ^[1-9][0-9]?$ ]] || { echo "rounds: expected 1-60"; exit 1; }
+          [ "$ROUNDS" -le 60 ] || { echo "rounds: expected 1-60"; exit 1; }
+          [[ "$FILTER" =~ ^[A-Za-z0-9_/.|-]+$ ]] || { echo "filter: unexpected characters"; exit 1; }
+          old_sha=$(git -C src rev-parse --verify --quiet "${OLD_REF}^{commit}") \
+            || { echo "old: no such commit on the remote"; exit 1; }
+          new_sha=$(git -C src rev-parse --verify --quiet "${NEW_REF}^{commit}") \
+            || { echo "new: no such commit on the remote"; exit 1; }
+          echo "OLD_SHA=$old_sha" >> "$GITHUB_ENV"
+          echo "NEW_SHA=$new_sha" >> "$GITHUB_ENV"
+
+      - name: helper script
+        run: |
+          set -euo pipefail
+          mkdir -p ab/old ab/new ab/out
+          cat > ab/ab.py <<'PY'
+          """Helpers for the paired A/B bench run. ASCII output only."""
+          import csv
+          import json
+          import math
+          import os
+          import pathlib
+          import statistics
+          import sys
+
+          # One-sided 95 % Student t quantiles, indexed by degrees of freedom.
+          T95 = [None, 6.314, 2.920, 2.353, 2.132, 2.015, 1.943, 1.895, 1.860,
+                 1.833, 1.812, 1.796, 1.782, 1.771, 1.761, 1.753, 1.746, 1.740,
+                 1.734, 1.729, 1.725, 1.721, 1.717, 1.714, 1.711, 1.708, 1.706,
+                 1.703, 1.701, 1.699, 1.697]
+
+
+          def cmd_exe(build_json):
+              exe = None
+              with open(build_json, encoding="utf-8") as handle:
+                  for line in handle:
+                      line = line.strip()
+                      if not line.startswith("{"):
+                          continue
+                      msg = json.loads(line)
+                      if msg.get("reason") != "compiler-artifact":
+                          continue
+                      target = msg.get("target", {})
+                      if (target.get("name") == "loudness"
+                              and "bench" in target.get("kind", [])
+                              and msg.get("executable")):
+                          exe = msg["executable"]
+              if not exe:
+                  sys.exit("no bench executable in the cargo output")
+              sys.stdout.buffer.write(exe.replace("\\", "/").encode("utf-8"))
+
+
+          def cmd_round(home, rnd, order, side, csv_path):
+              home = pathlib.Path(home)
+              rows = []
+              for est in sorted(home.glob("**/new/estimates.json")):
+                  bench = est.parent.parent.relative_to(home).as_posix()
+                  data = json.loads(est.read_text(encoding="utf-8"))
+                  rows.append((bench, data["median"]["point_estimate"],
+                               data["mean"]["point_estimate"]))
+              if not rows:
+                  sys.exit("no estimates.json under %s: the filter matched nothing" % home)
+              fresh = not os.path.exists(csv_path)
+              with open(csv_path, "a", newline="", encoding="utf-8") as handle:
+                  writer = csv.writer(handle)
+                  if fresh:
+                      writer.writerow(["round", "order", "side", "bench",
+                                       "median_ns", "mean_ns"])
+                  for bench, median, mean in rows:
+                      writer.writerow([rnd, order, side, bench, repr(median), repr(mean)])
+                      print("round %s %-3s %s: median %.3f ms"
+                            % (rnd, side, bench, median / 1e6))
+
+
+          def describe(values):
+              return {
+                  "n": len(values),
+                  "mean_ns": statistics.fmean(values),
+                  "sd_ns": statistics.stdev(values) if len(values) > 1 else None,
+                  "median_ns": statistics.median(values),
+                  "min_ns": min(values),
+                  "max_ns": max(values),
+              }
+
+
+          def ms(value):
+              return "n/a" if value is None else "%.3f" % (value / 1e6)
+
+
+          def cmd_summary(csv_path, md_path, json_path):
+              table = {}
+              orders = {}
+              with open(csv_path, newline="", encoding="utf-8") as handle:
+                  for row in csv.DictReader(handle):
+                      rnd = int(row["round"])
+                      side = table.setdefault(row["bench"], {}).setdefault(row["side"], {})
+                      side[rnd] = float(row["median_ns"])
+                      orders[rnd] = row["order"]
+              out = {"statistic": "per-round Criterion median.point_estimate",
+                     "difference": "new - old, paired by round",
+                     "sd": "sample standard deviation (n - 1)",
+                     "benches": {}}
+              lines = ["# bench-ab summary", "",
+                       "Per-round value: Criterion `median.point_estimate`. "
+                       "Paired difference d = new - old. "
+                       "s_d uses n - 1; SE = s_d / sqrt(n); "
+                       "t is the one-sided 95 % quantile for n - 1 degrees of freedom.", ""]
+              for bench in sorted(table):
+                  old = table[bench].get("old", {})
+                  new = table[bench].get("new", {})
+                  rounds = sorted(set(old) & set(new))
+                  entry = {"rounds_paired": len(rounds),
+                           "rounds_old": len(old), "rounds_new": len(new)}
+                  lines += ["## %s" % bench, ""]
+                  if not rounds:
+                      lines += ["no complete round", ""]
+                      out["benches"][bench] = entry
+                      continue
+                  o = [old[r] for r in rounds]
+                  n = [new[r] for r in rounds]
+                  d = [b - a for a, b in zip(o, n)]
+                  k = len(d)
+                  entry["old"] = describe(o)
+                  entry["new"] = describe(n)
+                  dbar = statistics.fmean(d)
+                  sd = statistics.stdev(d) if k > 1 else None
+                  se = sd / math.sqrt(k) if sd is not None else None
+                  t = T95[k - 1] if 2 <= k <= len(T95) else None
+                  upper = dbar + t * se if t is not None else None
+                  old_mean = entry["old"]["mean_ns"]
+                  odd = [x for r, x in zip(rounds, d) if orders[r] == "old-new"]
+                  even = [x for r, x in zip(rounds, d) if orders[r] == "new-old"]
+                  entry["paired"] = {
+                      "n": k, "dbar_ns": dbar, "sd_ns": sd, "se_ns": se, "t": t,
+                      "upper_ns": upper,
+                      "dbar_pct_of_old_mean": 100.0 * dbar / old_mean,
+                      "upper_pct_of_old_mean":
+                          None if upper is None else 100.0 * upper / old_mean,
+                      "dbar_old_first_ns": statistics.fmean(odd) if odd else None,
+                      "dbar_new_first_ns": statistics.fmean(even) if even else None,
+                      "differences_ns": d,
+                  }
+                  lines += ["| side | n | mean ms | sd ms | median ms | min ms | max ms |",
+                            "|---|---|---|---|---|---|---|"]
+                  for name in ("old", "new"):
+                      s = entry[name]
+                      lines.append("| %s | %d | %s | %s | %s | %s | %s |" % (
+                          name, s["n"], ms(s["mean_ns"]), ms(s["sd_ns"]),
+                          ms(s["median_ns"]), ms(s["min_ns"]), ms(s["max_ns"])))
+                  lines += ["",
+                            "- dbar = %s ms (%.3f %% of the old mean)"
+                            % (ms(dbar), 100.0 * dbar / old_mean),
+                            "- s_d = %s ms, SE = %s ms, t = %s"
+                            % (ms(sd), ms(se), "n/a" if t is None else "%.3f" % t)]
+                  if upper is None:
+                      lines.append("- dbar + t * SE: n/a (needs 2 to %d rounds)" % len(T95))
+                  else:
+                      lines.append("- dbar + t * SE = %s ms (%.3f %% of the old mean)"
+                                   % (ms(upper), 100.0 * upper / old_mean))
+                  lines.append("- dbar by order: old first %s ms, new first %s ms"
+                               % (ms(entry["paired"]["dbar_old_first_ns"]),
+                                  ms(entry["paired"]["dbar_new_first_ns"])))
+                  if len(old) != len(new) or len(old) != k:
+                      lines.append("- incomplete: %d old rounds, %d new rounds, %d paired"
+                                   % (len(old), len(new), k))
+                  lines.append("")
+                  out["benches"][bench] = entry
+              pathlib.Path(md_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+              pathlib.Path(json_path).write_text(json.dumps(out, indent=2) + "\n",
+                                                 encoding="utf-8")
+              print("\n".join(lines))
+
+
+          if __name__ == "__main__":
+              {"exe": cmd_exe, "round": cmd_round, "summary": cmd_summary}[sys.argv[1]](
+                  *sys.argv[2:])
+          PY
+
+      - name: environment
+        run: |
+          set -euo pipefail
+          {
+            echo "runner label: $RUNNER_LABEL"
+            echo "image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+            echo "workflow ref: $GITHUB_REF @ $GITHUB_SHA"
+            echo "run: $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            echo "old: $OLD_SHA"
+            echo "new: $NEW_SHA"
+            echo "rounds: $ROUNDS"
+            echo "filter: $FILTER"
+            echo "RAYON_NUM_THREADS: $RAYON_NUM_THREADS"
+            echo "--- toolchain"
+            rustc -Vv
+            cargo -V
+            echo "--- system"
+            uname -a
+            case "$RUNNER_OS" in
+              Linux)
+                lscpu
+                grep MemTotal /proc/meminfo
+                ;;
+              macOS)
+                sw_vers
+                sysctl -n machdep.cpu.brand_string
+                sysctl hw.ncpu hw.memsize
+                ;;
+              Windows)
+                powershell -NoProfile -Command "Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors | Format-List"
+                ;;
+            esac
+          } 2>&1 | tee ab/out/environment.txt
+
+      - name: export and build both commits
+        run: |
+          set -euo pipefail
+          git -C src -c core.autocrlf=false archive --format=tar "$OLD_SHA" | tar -x -C ab/old
+          git -C src -c core.autocrlf=false archive --format=tar "$NEW_SHA" | tar -x -C ab/new
+          for side in old new; do
+            ( cd "ab/$side" && cargo bench -p soneflow --bench loudness --locked \
+                --no-run --message-format=json > "../$side.build.json" )
+            python ab/ab.py exe "ab/$side.build.json" > "ab/$side.exe.txt"
+            echo "$side executable: $(cat "ab/$side.exe.txt")"
+          done
+
+      - name: timed rounds
+        run: |
+          set -euo pipefail
+          old_exe=$(cat ab/old.exe.txt)
+          new_exe=$(cat ab/new.exe.txt)
+          run_side() {
+            local round="$1" side="$2" order="$3" exe
+            local home="ab/out/round-$round/$side"
+            if [ "$side" = old ]; then exe="$old_exe"; else exe="$new_exe"; fi
+            mkdir -p "$home"
+            CRITERION_HOME="$home" "$exe" --bench --noplot "$FILTER" 2>&1 \
+              | tee "$home/criterion.log"
+            python ab/ab.py round "$home" "$round" "$order" "$side" ab/out/rounds.csv
+          }
+          for i in $(seq 1 "$ROUNDS"); do
+            round=$(printf '%02d' "$i")
+            if [ $((i % 2)) -eq 1 ]; then
+              run_side "$round" old old-new
+              run_side "$round" new old-new
+            else
+              run_side "$round" new new-old
+              run_side "$round" old new-old
+            fi
+          done
+
+      - name: summary
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -f ab/out/rounds.csv ]; then
+            echo "no rounds were recorded"
+            exit 0
+          fi
+          python ab/ab.py summary ab/out/rounds.csv ab/out/summary.md ab/out/summary.json
+          {
+            echo '```'
+            cat ab/out/environment.txt
+            echo '```'
+            cat ab/out/summary.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: bench-ab-${{ inputs.runner }}-${{ github.run_id }}
+          path: ab/out
+          if-no-files-found: error
