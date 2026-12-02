@@ -4,7 +4,6 @@ use std::cell::RefCell;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
-#[cfg(target_arch = "x86_64")]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub(super) struct TolDispatchCounts {
     pub scalar_qualified: usize,
@@ -36,15 +35,11 @@ pub(super) struct TolDispatchCounts {
 pub(super) struct Sink {
     scalar_qualified: AtomicUsize,
     scalar_unqualified: AtomicUsize,
-    #[cfg(target_arch = "x86_64")]
     avx2_qualified: AtomicUsize,
-    #[cfg(target_arch = "x86_64")]
     avx2_unqualified: AtomicUsize,
     scalar_fast_blocks: AtomicUsize,
     scalar_cold_replays: AtomicUsize,
-    #[cfg(target_arch = "x86_64")]
     avx2_fast_blocks: AtomicUsize,
-    #[cfg(target_arch = "x86_64")]
     avx2_cold_replays: AtomicUsize,
     nl_scalar_qualified: AtomicUsize,
     nl_scalar_unqualified: AtomicUsize,
@@ -63,7 +58,6 @@ pub(super) struct Sink {
     tw_entry_fallbacks: AtomicUsize,
 }
 
-#[cfg(target_arch = "x86_64")]
 impl Sink {
     pub(super) fn snapshot(&self) -> TolDispatchCounts {
         TolDispatchCounts {
@@ -98,7 +92,6 @@ thread_local! {
     static ACTIVE_SINK: RefCell<Option<Arc<Sink>>> = const { RefCell::new(None) };
 }
 
-#[cfg(target_arch = "x86_64")]
 pub(super) fn attach_thread(sink: Option<Arc<Sink>>) -> Option<Arc<Sink>> {
     ACTIVE_SINK.with(|cell| cell.replace(sink))
 }

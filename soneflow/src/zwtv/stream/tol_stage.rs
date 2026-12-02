@@ -306,32 +306,32 @@ impl TolStage {
         self.sample_phase = 0;
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn kernel_ptr_and_align(&self) -> (usize, usize) {
         self.kernel.ptr_and_align()
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn shadow_ptr_and_align(&self) -> (usize, usize) {
         self.shadow.ptr_and_align()
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn kernel_coeff_bits(&self) -> Vec<u64> {
         self.kernel.coeff_bits()
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn shadow_coeff_bits(&self) -> Vec<u64> {
         self.shadow.coeff_bits()
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn kernel_numeric_bits(&self) -> [u64; 252] {
         self.kernel.numeric_bits()
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn shadow_numeric_bits(&self) -> [u64; 252] {
         self.shadow.numeric_bits()
     }
@@ -434,7 +434,7 @@ impl TolKernel {
         }
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn ptr_and_align(&self) -> (usize, usize) {
         match self {
             Self::Scalar(states) => (
@@ -449,7 +449,7 @@ impl TolKernel {
         }
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn coeff_bits(&self) -> Vec<u64> {
         match self {
             Self::Scalar(states) => states.iter().flat_map(|s| s.coeff_bits()).collect(),
@@ -458,7 +458,7 @@ impl TolKernel {
         }
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(super) fn numeric_bits(&self) -> [u64; 252] {
         let mut out = [0u64; 252];
         match self {

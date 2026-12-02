@@ -36,7 +36,7 @@ use push_hooks::Due;
 use push_hooks::DueSlot;
 use push_hooks::{NoPushHooks, PushHooks};
 use sink::FrameSink;
-#[cfg(all(test, target_arch = "x86_64"))]
+#[cfg(test)]
 use tol_stage::SpecEmission;
 #[cfg(test)]
 use tol_stage::TolKernel;
@@ -467,11 +467,6 @@ fn push_hooks(_chunk_len: usize) -> NoPushHooks {
 mod containment_tests;
 
 #[cfg(test)]
-#[cfg_attr(
-    target_arch = "x86_64",
-    expect(
-        clippy::undocumented_unsafe_blocks,
-        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
-    )
-)]
+mod env_tests;
+#[cfg(test)]
 mod tests;

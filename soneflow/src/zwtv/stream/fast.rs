@@ -205,6 +205,8 @@ fn push_cold_replay_with_env_restore(
     #[cfg(test)]
     test_stream_hooks::record_cold_replay();
     crate::numeric_guard::restore_unit_env(entry_env);
+    #[cfg(test)]
+    test_stream_hooks::record_replay_entry_env();
     push_checked_range_on_kernel(kernel, sample_phase, emitter, consumed_samples, sub, sink);
 }
 

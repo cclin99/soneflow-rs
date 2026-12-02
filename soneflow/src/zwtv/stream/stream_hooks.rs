@@ -44,7 +44,6 @@ thread_local! {
 
 /// Install a schedule of `(public_call_id, s, stage, band, field, raw_u64)` writes.
 /// Stable sort preserves exact schedule order for multiple writes at the same `(call_id, s)`.
-#[cfg(target_arch = "x86_64")]
 pub fn install_schedule(mut events: Vec<StreamHookEvent>) {
     events.sort_by_key(|e| (e.public_call_id, e.sample));
     SCHED.with(|s| {
@@ -56,7 +55,6 @@ pub fn install_schedule(mut events: Vec<StreamHookEvent>) {
     });
 }
 
-#[cfg(target_arch = "x86_64")]
 pub fn clear_schedule() {
     SCHED.with(|s| {
         let mut st = s.borrow_mut();
@@ -68,17 +66,14 @@ pub fn clear_schedule() {
     });
 }
 
-#[cfg(target_arch = "x86_64")]
 pub fn executed_writes() -> usize {
     SCHED.with(|s| s.borrow().executed_writes)
 }
 
-#[cfg(target_arch = "x86_64")]
 pub fn begin_due_log() {
     SCHED.with(|s| s.borrow_mut().due_log = Some(Vec::new()));
 }
 
-#[cfg(target_arch = "x86_64")]
 pub fn take_due_log() -> Vec<(u64, usize, DueSnapshot)> {
     SCHED.with(|s| s.borrow_mut().due_log.take().unwrap_or_default())
 }

@@ -1,3 +1,4 @@
+use crate::numeric_guard::test_env::FpEnv;
 use std::cell::RefCell;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -37,22 +38,35 @@ thread_local! {
         d0_calculate: 0,
         checked_calculate: 0,
     }) };
+    static REPLAY_ENVS: RefCell<Vec<FpEnv>> = const { RefCell::new(Vec::new()) };
 }
 
-#[cfg(target_arch = "x86_64")]
 pub(super) fn reset() {
     COUNTS.with(|c| *c.borrow_mut() = StreamTolCounts::default());
     D0_COUNTS.with(|c| *c.borrow_mut() = StreamD0Counts::default());
 }
 
-#[cfg(target_arch = "x86_64")]
 pub(super) fn snapshot() -> StreamTolCounts {
     COUNTS.with(|c| *c.borrow())
 }
 
-#[cfg(target_arch = "x86_64")]
 pub(super) fn snapshot_d0() -> StreamD0Counts {
     D0_COUNTS.with(|c| *c.borrow())
+}
+
+/// The environments recorded at the start of each cold replay since the last
+/// call, oldest first.
+pub(super) fn take_replay_envs() -> Vec<FpEnv> {
+    REPLAY_ENVS.with(|r| std::mem::take(&mut *r.borrow_mut()))
+}
+
+/// Record the live environment of a cold replay, after the block-entry
+/// environment was restored and before the checked path's first
+/// floating-point operation.
+#[inline]
+pub(super) fn record_replay_entry_env() {
+    let env = FpEnv::read();
+    REPLAY_ENVS.with(|r| r.borrow_mut().push(env));
 }
 
 #[inline]

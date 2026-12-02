@@ -119,7 +119,7 @@ impl TolBandState {
         self.sm = src.sm;
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(crate) fn coeff_bits(&self) -> [u64; 18] {
         let mut out = [0u64; 18];
         let mut idx = 0;
@@ -139,7 +139,7 @@ impl TolBandState {
         out
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(crate) fn inject_nan_for_test(&mut self) {
         self.z[0][0] = f64::NAN;
     }
@@ -155,7 +155,7 @@ impl TolBandState {
         }
     }
 
-    #[cfg(all(test, target_arch = "x86_64"))]
+    #[cfg(test)]
     pub(crate) fn numeric_bits(&self) -> [u64; 9] {
         [
             self.z[0][0].to_bits(),

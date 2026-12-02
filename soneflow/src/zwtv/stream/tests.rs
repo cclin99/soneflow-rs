@@ -1,4 +1,5 @@
 use super::*;
+use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
 
 fn run(stream: &mut ZwtvStream, signal: &[f64]) -> Vec<StreamFrame> {
     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
@@ -67,39 +68,13 @@ fn product_hooks_match_an_empty_hook_schedule() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
-struct MxcsrGuard(u32);
-#[cfg(target_arch = "x86_64")]
-impl MxcsrGuard {
-    fn capture() -> Self {
-        let mut v = 0u32;
-        unsafe {
-            std::arch::asm!("stmxcsr [{p}]", p = in(reg) &mut v, options(nostack, preserves_flags));
-        }
-        Self(v)
-    }
-    fn set(v: u32) {
-        unsafe {
-            std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &v, options(nostack));
-        }
-    }
-}
-#[cfg(target_arch = "x86_64")]
-impl Drop for MxcsrGuard {
-    fn drop(&mut self) {
-        Self::set(self.0);
-    }
-}
-
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
     assert_eq!(std::mem::size_of::<SpecEmission>(), 240);
     assert_eq!(std::mem::align_of::<SpecEmission>(), 8);
 
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
 
     let sig_norm: Vec<f64> = (0..1000)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
@@ -108,7 +83,7 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
     sig_fault[500] = f64::MAX;
 
     for &avx2 in backends {
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
         let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
         let (k_ptr0, k_align) = s.tol.kernel_ptr_and_align();
         let (s_ptr0, s_align) = s.tol.shadow_ptr_and_align();
@@ -169,9 +144,9 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
         assert_eq!(s.diagnostics().incident_count, 1);
 
         // 4. Non-RN creation -> legacy push runs entire call on R fallback (0 spec_blocks)
-        MxcsrGuard::set(0x7f80);
+        FpEnv::DEFAULT.rounding(Rounding::TowardZero).set();
         let mut s_nonrn = ZwtvStream::with_backend(FieldType::Free, avx2);
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
         test_stream_hooks::reset();
         let _ = s_nonrn.push(&sig_norm[..480], &mut out);
         let c = test_stream_hooks::snapshot();
@@ -180,14 +155,20 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
         assert_eq!(c.swaps, 0);
 
         // 5. Caller non-RN (RZ) or unmasked exception (0x1b80) -> legacy push falls back to R
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
         let mut s_env = ZwtvStream::with_backend(FieldType::Free, avx2);
-        for bad_csr in [0x7f80u32, 0x3f80, 0x5f80, 0x1b80] {
+        let bad_envs = [
+            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+            Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
+            Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
+            FpEnv::DEFAULT.trap_enabled(),
+        ];
+        for bad_csr in bad_envs.into_iter().flatten() {
             test_stream_hooks::reset();
-            MxcsrGuard::set(bad_csr);
+            bad_csr.set();
             let _ = s_env.push(&sig_norm[..120], &mut out);
-            let after = MxcsrGuard::capture().0;
-            MxcsrGuard::set(0x1f80);
+            let after = FpEnv::read();
+            FpEnv::DEFAULT.set();
             assert_eq!(after, bad_csr, "DenormalGuard must restore caller MXCSR");
             let c = test_stream_hooks::snapshot();
             assert_eq!(c.env_fallbacks, 1, "bad_csr={bad_csr:#06x}");
@@ -204,12 +185,10 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order4_downstream_restart_flush_and_due_ab() {
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
 
     let core_free: Vec<f64> = (0..400)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 4000.0 / 48000.0).sin() * 4e149)
@@ -223,7 +202,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
     core_nf[169] = f64::NEG_INFINITY;
 
     let run_chunks = |avx2: bool, field: FieldType, sig: &[f64], chunks: &[usize]| {
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
         let mut s = ZwtvStream::with_backend(field, avx2);
         let mut frames = Vec::new();
         let mut quals = Vec::new();
@@ -380,7 +359,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
         }
 
         // 2. Due rules a & b (public call entry + cold replay end)
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
         let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
         let sig_1000: Vec<f64> = (0..1000)
             .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
@@ -422,6 +401,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
         s.reset();
         match &mut s.tol.kernel {
             TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
+            #[cfg(target_arch = "x86_64")]
             TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
         }
         test_stream_hooks::reset();
@@ -440,13 +420,18 @@ fn order4_downstream_restart_flush_and_due_ab() {
 
         // 3. Flush stays R checked across all 4 rounding modes & non-RN creation; already-flushed early return
         // does NOT run TOL validation even when TOL is poisoned; quality rejection precedence is preserved.
-        for rm_csr in [0x1f80u32, 0x3f80, 0x5f80, 0x7f80] {
-            MxcsrGuard::set(rm_csr);
+        for rm_csr in [
+            FpEnv::DEFAULT,
+            FpEnv::DEFAULT.rounding(Rounding::Down),
+            FpEnv::DEFAULT.rounding(Rounding::Up),
+            FpEnv::DEFAULT.rounding(Rounding::TowardZero),
+        ] {
+            rm_csr.set();
             let mut sf = ZwtvStream::with_backend(FieldType::Free, avx2);
             let mut fout = [StreamFrame::default(); 4];
             let mut fq = [FrameQualityV1::default(); 4];
             let _ = sf.push(&sig_1000[..48], &mut fout);
-            if rm_csr != 0x1f80 {
+            if rm_csr != FpEnv::DEFAULT {
                 // quality flush rejects OutputCapacity -> QualityCapacity -> UnsupportedRoundingMode { creation: true }
                 assert_eq!(
                     sf.flush_with_quality(&mut [], &mut fq),
@@ -462,9 +447,9 @@ fn order4_downstream_restart_flush_and_due_ab() {
                 );
             }
             test_stream_hooks::reset();
-            MxcsrGuard::set(rm_csr);
+            rm_csr.set();
             let fw = sf.flush(&mut fout);
-            let after = MxcsrGuard::capture().0;
+            let after = FpEnv::read();
             assert_eq!(after, rm_csr, "flush must restore caller MXCSR");
             assert_eq!(
                 test_stream_hooks::snapshot(),
@@ -476,29 +461,28 @@ fn order4_downstream_restart_flush_and_due_ab() {
             let inc_before = sf.diagnostics().incident_count;
             match &mut sf.tol.kernel {
                 TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
+                #[cfg(target_arch = "x86_64")]
                 TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
             }
             let fw2 = sf.flush(&mut fout);
             assert_eq!(fw2, 0);
             assert_eq!(sf.diagnostics().incident_count, inc_before);
-            if rm_csr == 0x1f80 {
+            if rm_csr == FpEnv::DEFAULT {
                 assert_eq!(sf.flush_with_quality(&mut fout, &mut fq), Ok(0));
                 assert_eq!(sf.diagnostics().incident_count, inc_before);
             }
         }
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn ac2_d1_catches_post_last_emission_tol_fault() {
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
 
     for &avx2 in backends {
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
         // 1. len=24, overflow at sample 23 (after last emission at sample 0)
         let mut s1 = ZwtvStream::with_backend(FieldType::Free, avx2);
         let mut sig1 = vec![0.01f64; 24];
@@ -534,12 +518,10 @@ fn ac2_d1_catches_post_last_emission_tol_fault() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
 
     let core_free: Vec<f64> = (0..169)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 4000.0 / 48000.0).sin() * 4e149)
@@ -553,7 +535,7 @@ fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
             (FieldType::Free, &core_free),
             (FieldType::Diffuse, &core_diff),
         ] {
-            MxcsrGuard::set(0x1f80);
+            FpEnv::DEFAULT.set();
             let mut sig = vec![0.01f64; 260];
             sig[..169].copy_from_slice(base);
             sig[250] = f64::NAN;
@@ -578,20 +560,18 @@ fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order5_stream_hooks_and_due_rule_c() {
     use stream_hooks::{DueSnapshot, StreamHookEvent};
 
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
     let calm: Vec<f64> = (0..120)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
         .collect();
 
     for &avx2 in backends {
-        MxcsrGuard::set(0x1f80);
+        FpEnv::DEFAULT.set();
         let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(240)];
         let mut q = vec![FrameQualityV1::default(); out.len()];
 
@@ -757,14 +737,12 @@ fn order5_stream_hooks_and_due_rule_c() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
     let calm: Vec<f64> = (0..480)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
         .collect();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let backends = fast_path_backends();
     for &avx2 in backends {
         let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
         let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
@@ -823,14 +801,11 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
         assert_eq!(s_noem.diagnostics().incident_count, 1);
 
         // Non-RN creation legacy push MUST stay on R checked path (never D0)!
-        let saved_csr = crate::numeric_guard::read_unit_mxcsr().unwrap();
+        let saved_csr = FpEnv::read();
         let mut s_nonrn = {
-            unsafe {
-                let rz = (saved_csr & !0x6000) | 0x6000;
-                std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &rz, options(nostack));
-            }
+            saved_csr.rounding(Rounding::TowardZero).set();
             let stream = ZwtvStream::with_backend(FieldType::Free, avx2);
-            crate::numeric_guard::restore_mxcsr(saved_csr);
+            saved_csr.set();
             stream
         };
         test_stream_hooks::reset();
@@ -848,12 +823,9 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
         // Unqualified caller (RZ) on RN-created stream legacy push MUST stay on R checked path!
         let mut s_unq = ZwtvStream::with_backend(FieldType::Free, avx2);
         test_stream_hooks::reset();
-        unsafe {
-            let rz = (saved_csr & !0x6000) | 0x6000;
-            std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &rz, options(nostack));
-        }
+        saved_csr.rounding(Rounding::TowardZero).set();
         let _ = s_unq.push(&calm, &mut out);
-        crate::numeric_guard::restore_mxcsr(saved_csr);
+        saved_csr.set();
         let c_uq_d0 = test_stream_hooks::snapshot_d0();
         let c_uq_tol = test_stream_hooks::snapshot();
         assert_eq!(

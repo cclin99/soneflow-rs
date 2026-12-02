@@ -5,24 +5,23 @@
         reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
     )
 )]
-#[cfg(target_arch = "x86_64")]
 use super::levels::levels_with_backend;
 use super::nl_unit::{CtxNlHooks, NoNlHooks};
 use super::nonlinear::nl_band;
-#[cfg(target_arch = "x86_64")]
 use super::nonlinear::nonlinear_with_backend;
 use super::shared::StageCtx;
 use super::temporal::{temporal_with, CtxTwHooks, NoTwHooks};
 use super::*;
 use crate::error::{NumericFaultStage as Stage, SoneflowError};
+use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
 use crate::zwtv::nonlinear_decay::{nl_coeffs, NlInit};
 use crate::zwtv::par::ParMode;
 
 /// Caller MXCSR qualified, core not validated (the per-frame checks run).
-#[cfg(target_arch = "x86_64")]
 const UNVALIDATED: StageCtx = StageCtx {
     qualified: true,
     validated: false,
+    #[cfg(target_arch = "x86_64")]
     avx2: false,
 };
 fn bits(x: &[f64]) -> Vec<u64> {
@@ -170,30 +169,6 @@ fn checked_stages_preserve_normal_backend_bits() {
     );
 }
 
-#[cfg(target_arch = "x86_64")]
-struct MxcsrGuard(u32);
-#[cfg(target_arch = "x86_64")]
-impl MxcsrGuard {
-    fn capture() -> Self {
-        let mut v = 0u32;
-        unsafe {
-            std::arch::asm!("stmxcsr [{p}]", p = in(reg) &mut v, options(nostack, preserves_flags));
-        }
-        Self(v)
-    }
-    fn set(v: u32) {
-        unsafe {
-            std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &v, options(nostack));
-        }
-    }
-}
-#[cfg(target_arch = "x86_64")]
-impl Drop for MxcsrGuard {
-    fn drop(&mut self) {
-        Self::set(self.0);
-    }
-}
-
 #[test]
 fn order1_mxcsr_qualification_predicate_exhaustive() {
     for rc in [0x0000u32, 0x2000, 0x4000, 0x6000] {
@@ -214,32 +189,35 @@ fn order1_mxcsr_qualification_predicate_exhaustive() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order1_batch_tol_dispatch_counters_and_precedence() {
     use crate::{FieldType, NlInit, ZwtvProcessor};
     use std::sync::Arc;
 
-    let _restore = MxcsrGuard::capture();
+    let _restore = FpEnv::guard();
 
     let sig: Vec<f64> = (0..4800)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
         .collect();
 
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let backends = fast_path_backends();
 
     for &use_avx2 in backends {
         let expected_units = if use_avx2 { 7 } else { 28 };
 
         // 1. Qualified workers: RN(0,0) and RN(1,1), with and without sticky IE=1
-        for wcsr in [0x1f80u32, 0x1f81, 0x9fc0, 0x9fc1] {
+        for wcsr in [
+            FpEnv::DEFAULT,
+            FpEnv::DEFAULT.sticky_invalid(),
+            FpEnv::FLUSH,
+            FpEnv::FLUSH.sticky_invalid(),
+        ] {
             let sink = Arc::new(test_counters::Sink::default());
             let s_worker = Arc::clone(&sink);
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(1)
                 .start_handler(move |_| {
-                    MxcsrGuard::set(wcsr);
+                    wcsr.set();
                     test_counters::attach_thread(Some(Arc::clone(&s_worker)));
                 })
                 .build()
@@ -257,13 +235,21 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
         }
 
         // 2. Unqualified workers: RZ, RD, RU, FTZ=1/DAZ=0, FTZ=0/DAZ=1, OM unmasked (0x1b80)
-        for wcsr in [0x7f80u32, 0x3f80, 0x5f80, 0x9f80, 0x1fc0, 0x1b80] {
+        let unqualified = [
+            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+            Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
+            Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
+            Some(FpEnv::UNQUALIFIED_FLUSH),
+            Some(FpEnv::UNQUALIFIED_NO_FLUSH),
+            FpEnv::DEFAULT.trap_enabled(),
+        ];
+        for wcsr in unqualified.into_iter().flatten() {
             let sink = Arc::new(test_counters::Sink::default());
             let s_worker = Arc::clone(&sink);
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(1)
                 .start_handler(move |_| {
-                    MxcsrGuard::set(wcsr);
+                    wcsr.set();
                     test_counters::attach_thread(Some(Arc::clone(&s_worker)));
                 })
                 .build()
@@ -297,10 +283,10 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
                 .start_handler(move |_| {
                     let id = tid.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
                     if id == 0 {
-                        MxcsrGuard::set(0x1f80);
+                        FpEnv::DEFAULT.set();
                         test_counters::attach_thread(Some(Arc::clone(&sq)));
                     } else {
-                        MxcsrGuard::set(0x9f80);
+                        FpEnv::UNQUALIFIED_FLUSH.set();
                         test_counters::attach_thread(Some(Arc::clone(&su)));
                     }
                 })
@@ -371,7 +357,7 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
     // 4. Existing R usage & caller environment rejections happen BEFORE worker dispatch (0 units)
     let sink = Arc::new(test_counters::Sink::default());
     let prev = test_counters::attach_thread(Some(Arc::clone(&sink)));
-    MxcsrGuard::set(0x7f80); // caller non-RN
+    FpEnv::DEFAULT.rounding(Rounding::TowardZero).set(); // caller non-RN
     let bad_rate = ZwtvProcessor::new().process_with(&sig, 44100.0, FieldType::Free, NlInit::Zero);
     assert!(matches!(
         bad_rate,
@@ -395,14 +381,12 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
     assert_eq!(sink.snapshot(), test_counters::TolDispatchCounts::default());
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
     use std::sync::Arc;
 
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
 
     let sig_norm: Vec<f64> = (0..4800)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
@@ -425,13 +409,18 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
         let expected_units = if use_avx2 { 7 } else { 28 };
 
         // 1. Normal signal under qualified workers: fast_blocks == units, cold_replays == 0
-        for wcsr in [0x1f80u32, 0x1f81, 0x9fc0, 0x9fc1] {
+        for wcsr in [
+            FpEnv::DEFAULT,
+            FpEnv::DEFAULT.sticky_invalid(),
+            FpEnv::FLUSH,
+            FpEnv::FLUSH.sticky_invalid(),
+        ] {
             let sink = Arc::new(test_counters::Sink::default());
             let sw = Arc::clone(&sink);
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(1)
                 .start_handler(move |_| {
-                    MxcsrGuard::set(wcsr);
+                    wcsr.set();
                     test_counters::attach_thread(Some(Arc::clone(&sw)));
                 })
                 .build()
@@ -460,7 +449,7 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(1)
                 .start_handler(move |_| {
-                    MxcsrGuard::set(0x1f80);
+                    FpEnv::DEFAULT.set();
                     test_counters::attach_thread(Some(Arc::clone(&sw)));
                 })
                 .build()
@@ -487,21 +476,26 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
         }
 
         // 3. Min-normal tail fault: cold replay MUST restore MXCSR so UE (0x10) is NOT raised
-        for wcsr in [0x1f80u32, 0x1f81, 0x9fc0, 0x9fc1] {
+        for wcsr in [
+            FpEnv::DEFAULT,
+            FpEnv::DEFAULT.sticky_invalid(),
+            FpEnv::FLUSH,
+            FpEnv::FLUSH.sticky_invalid(),
+        ] {
             let sink = Arc::new(test_counters::Sink::default());
             let sw = Arc::clone(&sink);
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(1)
                 .start_handler(move |_| {
-                    MxcsrGuard::set(wcsr);
+                    wcsr.set();
                     test_counters::attach_thread(Some(Arc::clone(&sw)));
                 })
                 .build()
                 .unwrap();
             let (res, exit_csr) = pool.install(|| {
-                MxcsrGuard::set(wcsr);
+                wcsr.set();
                 let r = levels_with_backend(&sig_minnorm_tail, ParMode::Rayon, use_avx2);
-                let after = MxcsrGuard::capture().0;
+                let after = FpEnv::read();
                 (r, after)
             });
             assert!(
@@ -516,9 +510,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
                 ),
                 "minnorm_tail {wcsr:#06x} got {res:?}"
             );
-            assert_eq!(
-                exit_csr & 0x10,
-                0,
+            assert!(
+                !exit_csr.underflow_flag(),
                 "minnorm_tail {wcsr:#06x} leaked UE flag: exit_csr={exit_csr:#06x}"
             );
             let c = sink.snapshot();
@@ -532,13 +525,19 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
         }
 
         // 4. Unqualified worker: fast_blocks == 0, cold_replays == 0
-        for wcsr in [0x7f80u32, 0x9f80, 0x1fc0, 0x1b80] {
+        let unqualified = [
+            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+            Some(FpEnv::UNQUALIFIED_FLUSH),
+            Some(FpEnv::UNQUALIFIED_NO_FLUSH),
+            FpEnv::DEFAULT.trap_enabled(),
+        ];
+        for wcsr in unqualified.into_iter().flatten() {
             let sink = Arc::new(test_counters::Sink::default());
             let sw = Arc::clone(&sink);
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(1)
                 .start_handler(move |_| {
-                    MxcsrGuard::set(wcsr);
+                    wcsr.set();
                     test_counters::attach_thread(Some(Arc::clone(&sw)));
                 })
                 .build()
@@ -559,14 +558,12 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
     use batch_hooks::BatchHookEvent;
 
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
 
     let calm: Vec<f64> = (0..4800)
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
@@ -583,7 +580,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
     for &use_avx2 in backends {
         let pool1 = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
-            .start_handler(|_| MxcsrGuard::set(0x1f80))
+            .start_handler(|_| FpEnv::DEFAULT.set())
             .build()
             .unwrap();
 
@@ -643,7 +640,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
         // 3. Due rule c under DAZ (0x9fc0): neg min subnormal in sm[0] MUST be caught at s
         let pool_daz = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
-            .start_handler(|_| MxcsrGuard::set(0x9fc0))
+            .start_handler(|_| FpEnv::FLUSH.set())
             .build()
             .unwrap();
         for s_pos in [0usize, 25] {
@@ -675,16 +672,21 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
 
         // 4. IE case 1: scalar R stops at sec 0 with IE=0; cold replay must restore MXCSR!
         if !use_avx2 {
-            for init_csr in [0x1f80u32, 0x1f84, 0x9fc0, 0x9fc4] {
+            for init_csr in [
+                FpEnv::DEFAULT,
+                FpEnv::DEFAULT.sticky_div_by_zero(),
+                FpEnv::FLUSH,
+                FpEnv::FLUSH.sticky_div_by_zero(),
+            ] {
                 let pool_ie = rayon::ThreadPoolBuilder::new()
                     .num_threads(1)
-                    .start_handler(move |_| MxcsrGuard::set(init_csr))
+                    .start_handler(move |_| init_csr.set())
                     .build()
                     .unwrap();
                 let mut sig_ie = vec![0.0f64; 4800];
                 sig_ie[25] = f64::MAX;
                 let (r, exit_csr) = pool_ie.install(|| {
-                    MxcsrGuard::set(init_csr);
+                    init_csr.set();
                     batch_hooks::install_thread_schedule(vec![hev(
                         25,
                         1,
@@ -693,7 +695,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                         f64::MAX.to_bits(),
                     )]);
                     let res = levels_with_backend(&sig_ie, ParMode::Rayon, false);
-                    let after = MxcsrGuard::capture().0;
+                    let after = FpEnv::read();
                     batch_hooks::clear_thread_schedule();
                     (res, after)
                 });
@@ -706,9 +708,8 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                         ..
                     })
                 ));
-                assert_eq!(
-                    exit_csr & 1,
-                    0,
+                assert!(
+                    !exit_csr.invalid_flag(),
                     "IE Case 1 leaked IE flag under init={init_csr:#06x}: exit={exit_csr:#06x}"
                 );
             }
@@ -720,6 +721,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
             let b = nl_coeffs();
             let hook_ctx = batch_hooks::snapshot_stage(3, 8);
             let mut out = vec![0.0; 21 * 8];
+            #[cfg(target_arch = "x86_64")]
             if use_avx2 {
                 for g in 0..5usize {
                     let band = 4 * g;
@@ -747,19 +749,19 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                     CtxNlHooks::new(&hook_ctx, 20, 1, false),
                 )
                 .unwrap();
-            } else {
-                for band in 0..21usize {
-                    nl_band(
-                        &core_ok[band * 8..(band + 1) * 8],
-                        &mut out[band * 8..(band + 1) * 8],
-                        &b,
-                        init,
-                        band,
-                        UNVALIDATED,
-                        CtxNlHooks::new(&hook_ctx, band, 1, false),
-                    )
-                    .unwrap();
-                }
+                return;
+            }
+            for band in 0..21usize {
+                nl_band(
+                    &core_ok[band * 8..(band + 1) * 8],
+                    &mut out[band * 8..(band + 1) * 8],
+                    &b,
+                    init,
+                    band,
+                    UNVALIDATED,
+                    CtxNlHooks::new(&hook_ctx, band, 1, false),
+                )
+                .unwrap();
             }
         };
         let (log_mosqito, log_zero, log_zero_hooked) = pool1.install(|| {
@@ -849,7 +851,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
         // 7. Unqualified worker (0x9f80) MUST still execute batch TOL hooks!
         let pool_unq = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
-            .start_handler(|_| MxcsrGuard::set(0x9f80))
+            .start_handler(|_| FpEnv::UNQUALIFIED_FLUSH.set())
             .build()
             .unwrap();
         let res_unq = pool_unq.install(|| {
@@ -880,10 +882,10 @@ fn order5_batch_avx2_lane_isolation_tol_and_nl() {
     if !(std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma")) {
         return;
     }
-    let _restore = MxcsrGuard::capture();
+    let _restore = FpEnv::guard();
     let pool1 = rayon::ThreadPoolBuilder::new()
         .num_threads(1)
-        .start_handler(|_| MxcsrGuard::set(0x1f80))
+        .start_handler(|_| FpEnv::DEFAULT.set())
         .build()
         .unwrap();
 
@@ -992,14 +994,12 @@ fn order5_batch_avx2_lane_isolation_tol_and_nl() {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
 #[test]
 fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
     use std::sync::Arc;
 
-    let _restore = MxcsrGuard::capture();
-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
+    let _restore = FpEnv::guard();
+    let backends = fast_path_backends();
     let n_time = 200usize;
     let core_ok: Vec<f64> = (0..21 * n_time)
         .map(|i| 0.25 + ((i % 13) as f64) * 0.05)
@@ -1007,19 +1007,19 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
 
     // 1. Qualified 1-thread pool: NL, slopes, and TW MUST take D0 fast paths!
     for &use_avx2 in backends {
-        for wcsr in [0x1f80u32, 0x9fc0] {
+        for wcsr in [FpEnv::DEFAULT, FpEnv::FLUSH] {
             let sink = Arc::new(test_counters::Sink::default());
             let sw = Arc::clone(&sink);
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(1)
                 .start_handler(move |_| {
-                    MxcsrGuard::set(wcsr);
+                    wcsr.set();
                     test_counters::attach_thread(Some(Arc::clone(&sw)));
                 })
                 .build()
                 .unwrap();
             let res = pool.install(|| -> Result<(), SoneflowError> {
-                MxcsrGuard::set(wcsr);
+                wcsr.set();
                 let nl = nonlinear_with_backend(
                     &core_ok,
                     n_time,
@@ -1069,7 +1069,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
         let pool = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
             .start_handler(move |_| {
-                MxcsrGuard::set(0x9f80);
+                FpEnv::UNQUALIFIED_FLUSH.set();
                 test_counters::attach_thread(Some(Arc::clone(&sw)));
             })
             .build()
@@ -1115,7 +1115,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
     for &use_avx2 in backends {
         let pool = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
-            .start_handler(|_| MxcsrGuard::set(0x1f80))
+            .start_handler(|_| FpEnv::DEFAULT.set())
             .build()
             .unwrap();
         let mut core = vec![0.0f64; 21 * 4];
@@ -1185,7 +1185,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
     {
         let pool_daz = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
-            .start_handler(|_| MxcsrGuard::set(0x9fc0))
+            .start_handler(|_| FpEnv::FLUSH.set())
             .build()
             .unwrap();
         let neg_zero_vals = vec![f64::from_bits(0x8000_0000_0000_0000); 4];

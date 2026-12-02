@@ -27,6 +27,8 @@
 //!   (`NlInit::MosqitoTail`) is due before its first use.
 #[cfg(all(test, target_arch = "x86_64"))]
 mod c4_tests;
+#[cfg(test)]
+pub(crate) mod test_env;
 pub(crate) const CORE_MAX: f64 = 1e306;
 pub(crate) const TW_INPUT_MAX: f64 = 2.402e307;
 pub(crate) const TW_STATE_MAX: f64 = 2.0 * TW_INPUT_MAX;
@@ -218,6 +220,20 @@ pub(crate) fn restore_unit_env(env: UnitEnv) {
 #[inline(always)]
 pub(crate) const fn is_mxcsr_qualified(mxcsr: u32) -> bool {
     (mxcsr & 0x7f80) == 0x1f80 && ((mxcsr >> 15) & 1) == ((mxcsr >> 6) & 1)
+}
+
+/// aarch64 qualification predicate on a captured FPCR word (G1): qualified
+/// iff `fpcr & 0x02C0_9F07 == 0`, that is round-to-nearest (RMode, bits
+/// 22-23), every trap disabled (IOE, DZE, OFE, UFE, IXE, IDE: bits 8-12 and
+/// 15), DN (bit 25), AH (bit 1), FIZ (bit 0) and NEP (bit 2) clear; FZ (bit 24)
+/// either way. Pure integer.
+///
+/// Not implemented yet: always `false`, so aarch64 stays never qualified.
+/// Compiled in test builds only (on every target) for its truth-table test.
+#[cfg(test)]
+pub(crate) const fn is_fpcr_qualified(fpcr: u64) -> bool {
+    let _ = fpcr;
+    false
 }
 
 /// Restore a previously captured MXCSR word on x86_64 (cold replay path only).
@@ -510,6 +526,34 @@ mod tests {
             );
         }
         assert_eq!(fpcr(), saved);
+    }
+
+    /// T1: the aarch64 qualification predicate. Qualified iff no bit of
+    /// `0x02C0_9F07` is set; FZ never disqualifies.
+    #[test]
+    fn fpcr_qualification_predicate_truth_table() {
+        const MASK: u64 = 0x02C0_9F07;
+        const FZ: u64 = 1 << 24;
+        assert!(is_fpcr_qualified(0), "all-zero FPCR qualifies");
+        assert!(is_fpcr_qualified(FZ), "FZ alone qualifies");
+        for bit in 0..64 {
+            let word = 1u64 << bit;
+            assert_eq!(
+                is_fpcr_qualified(word),
+                word & MASK == 0,
+                "single bit {bit} (word {word:#x})"
+            );
+        }
+        assert!(
+            !is_fpcr_qualified(3 << 22),
+            "RMode 3 (both bits) disqualifies"
+        );
+        for bit in (0..64).filter(|&b| MASK >> b & 1 == 1) {
+            assert!(
+                !is_fpcr_qualified(FZ | 1 << bit),
+                "FZ does not qualify bit {bit}"
+            );
+        }
     }
 
     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
