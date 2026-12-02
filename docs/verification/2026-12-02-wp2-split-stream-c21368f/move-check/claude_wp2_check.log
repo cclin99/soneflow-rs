@@ -1,0 +1,260 @@
+== A. 舊項目 -> 新檔（f7dc8df -> c21368f）
+  ok   test_stream_hooks 內容 (36-161, 741 tokens) -> test_stream_hooks.rs:1
+  ok   stream_hooks 內容 (168-416, 1328 tokens) -> stream_hooks.rs:1
+  ok   Due (419-435, 64 tokens) -> push_hooks.rs:6
+  ok   FrameSink (437-455, 114 tokens) -> sink.rs:4
+  ok   ZwtvStream doc+struct (457-526, 87 tokens) -> mod.rs:54
+  ok   new (529-541, 36 tokens) -> mod.rs:126
+  ok   with_backend (543-557, 71 tokens) -> mod.rs:140
+  ok   reset (559-569, 28 tokens) -> mod.rs:156
+  ok   reset_with_diagnostics (571-585, 71 tokens) -> mod.rs:168
+  ok   diagnostics (587-590, 21 tokens) -> mod.rs:184
+  ok   ack_diagnostics (592-599, 39 tokens) -> mod.rs:189
+  ok   latency_samples (601-604, 12 tokens) -> mod.rs:198
+  ok   max_frames_for_chunk (606-609, 23 tokens) -> mod.rs:203
+  ok   push (611-629, 115 tokens) -> mod.rs:208
+  ok   push_with_quality (631-656, 165 tokens) -> mod.rs:228
+  ok   check_timeline (658-668, 105 tokens) -> mod.rs:255
+  ok   check_environment (670-686, 89 tokens) -> mod.rs:267
+  ok   push_impl (688-724, 221 tokens) -> mod.rs:285
+  ok   push_checked (726-759, 184 tokens) -> checked.rs:10
+  ok   push_speculative (761-805, 259 tokens) -> fast_x86.rs:12
+  ok   push_block (807-897, 447 tokens) -> fast_x86.rs:58
+  ok   deliver_emissions (899-939, 207 tokens) -> fast_x86.rs:150
+  ok   flush (941-956, 72 tokens) -> mod.rs:323
+  ok   flush_with_quality (958-977, 110 tokens) -> mod.rs:340
+  ok   flush_impl (979-1002, 141 tokens) -> mod.rs:361
+  ok   filter_fault (1004-1013, 49 tokens) -> checked.rs:45
+  ok   residual_flags (1015-1020, 22 tokens) -> mod.rs:386
+  ok   filter_fault_on_kernel (1023-1034, 71 tokens) -> checked.rs:62
+  ok   push_checked_range_on_kernel (1036-1096, 303 tokens) -> checked.rs:75
+  ok   push_cold_replay_with_mxcsr_restore (1098-1117, 117 tokens) -> fast_x86.rs:193
+  ok   map_diagnostic_error (1119-1125, 46 tokens) -> mod.rs:394
+  ok   apply_stream_hooks_at_boundary (1127-1188, 438 tokens) -> mod.rs:402
+  ok   BlockSpan (1190-1197, 34 tokens) -> fast_x86.rs:214
+  ok   DueSlot (1199-1202, 50 tokens) -> push_hooks.rs:24
+  ok   PushHooks (1204-1237, 186 tokens) -> push_hooks.rs:29
+  ok   NoPushHooks (1239-1281, 266 tokens) -> push_hooks.rs:64
+  ok   push_hooks() x2 (1283-1293, 58 tokens) -> mod.rs:465
+  ok   tests 內容 (1307-2179, 6489 tokens) -> tests.rs:1
+
+== B. 新檔的殘餘（不來自任何舊項目的 token）
+  checked.rs: 55 tokens / 9 lines
+        1: use super :: emitter :: FrameEmitter ;
+        2: use super :: push_hooks :: PushHooks ;
+        3: use super :: sink :: FrameSink ;
+        4: use super :: tol_stage :: TolKernel ;
+        5: use super :: FrameFlags ;
+        6: use crate :: numeric_guard :: DomainFault ;
+        7: use crate :: zwtv :: grid :: DEC_FACTOR ;
+        9: impl super :: ZwtvStream {
+       60: }
+  containment_tests.rs: 既有檔，內容相同
+  denormal.rs: 既有檔，內容相同
+  diagnostics.rs: 既有檔，內容相同
+  coverage.rs: 既有檔，內容相同
+  emitter.rs: 既有檔，內容相同
+  fast_x86.rs: 79 tokens / 11 lines
+        1: use super :: checked :: push_checked_range_on_kernel ;
+        2: use super :: emitter :: { DownstreamDue , FrameEmitter } ;
+        3: use super :: push_hooks :: { Due , PushHooks } ;
+        4: use super :: sink :: FrameSink ;
+        5: # [ cfg ( test ) ]
+        6: use super :: test_stream_hooks ;
+        7: use super :: tol_stage ;
+        8: use super :: tol_stage :: { SpecEmission , TolKernel , STREAM_BLOCK_LEN , STREAM_MAX_EMISSIONS } ;
+        9: use super :: FrameFlags ;
+       11: impl super :: ZwtvStream {
+      191: }
+  frame.rs: 既有檔，內容相同
+  mod.rs: 291 tokens / 60 lines
+        1: //! Causal, allocation-free time-varying loudness for real-time use.
+        2: //!
+        3: //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter`
+        4: //! (everything after it, with `nl_stage` inside) under a `denormal` guard.
+        5: //! `frame` holds the frozen output ABI, `reference` an offline twin used by
+        6: //! the tests. `checked` holds the checked controller, `fast_x86` the speculative
+        7: //! x86 path, `sink` the output buffers, and `push_hooks` the push observation points.
+        9: mod checked ;
+       10: mod denormal ;
+       11: mod diagnostics ;
+       12: mod emitter ;
+       13: # [ cfg ( target_arch = "x86_64" ) ]
+       14: mod fast_x86 ;
+       15: mod frame ;
+       16: mod nl_stage ;
+       17: mod push_hooks ;
+       18: # [ cfg ( feature = "internals" ) ]
+       19: mod reference ;
+       20: mod sink ;
+       21: mod tol_stage ;
+       23: pub use diagnostics :: { DiagnosticSnapshotV1 , FrameQualityV1 } ;
+       24: pub use frame :: { FrameFlags , StreamFrame , N_WARMUP_FRAMES } ;
+       25: # [ cfg ( feature = "internals" ) ]
+       26: pub use reference :: zwtv_reference_zerostate ;
+       28: use crate :: error :: StreamUsageError ;
+       29: use crate :: numeric_guard :: { read_rounding_environment , RoundingEnvironment } ;
+       30: use crate :: types :: FieldType ;
+       31: use crate :: zwtv :: grid :: { DEC_FACTOR , OUT_DECIM } ;
+       32: use denormal :: DenormalGuard ;
+       33: use emitter :: FrameEmitter ;
+       34: # [ cfg ( all ( test , target_arch = "x86_64" ) ) ]
+       35: use push_hooks :: Due ;
+       36: # [ cfg ( test ) ]
+       37: use push_hooks :: DueSlot ;
+       38: use push_hooks :: { NoPushHooks , PushHooks } ;
+       39: use sink :: FrameSink ;
+       40: # [ cfg ( all ( test , target_arch = "x86_64" ) ) ]
+       41: use tol_stage :: SpecEmission ;
+       42: # [ cfg ( test ) ]
+       43: use tol_stage :: TolKernel ;
+       44: use tol_stage :: TolStage ;
+       46: # [ cfg ( test ) ]
+       47: mod test_stream_hooks ;
+       49: /// Test-only stream hook scheduler.
+       50: /// Completely absent from default product builds (`#[cfg(test)]`).
+       51: # [ cfg ( test ) ]
+       52: pub mod stream_hooks ;
+      125: impl ZwtvStream {
+      392: }
+      477: # [ cfg ( test ) ]
+      478: mod containment_tests ;
+      480: # [ cfg ( test ) ]
+      481: # [ cfg_attr (
+      482: target_arch = "x86_64" ,
+      483: expect (
+      484: clippy :: undocumented_unsafe_blocks ,
+      485: reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+      486: )
+      487: ) ]
+      488: mod tests ;
+  nl_stage.rs: 既有檔，內容相同
+  push_hooks.rs: 30 tokens / 4 lines
+        1: # [ cfg ( target_arch = "x86_64" ) ]
+        2: use super :: emitter :: DownstreamDue ;
+        3: use super :: emitter :: FrameEmitter ;
+        4: use super :: tol_stage :: TolKernel ;
+  reference.rs: 既有檔，內容相同
+  sink.rs: 14 tokens / 2 lines
+        1: use super :: diagnostics :: FrameQualityV1 ;
+        2: use super :: frame :: StreamFrame ;
+  stream_hooks.rs: 0 tokens / 0 lines
+  test_stream_hooks.rs: 0 tokens / 0 lines
+  tests.rs: 0 tokens / 0 lines
+  tol_stage.rs: 既有檔，內容相同
+
+== C. 舊 mod.rs 的殘餘（不屬於任何項目的行）
+  mod.rs@f7dc8df: 236 tokens / 51 lines
+        1: //! Causal, allocation-free time-varying loudness for real-time use.
+        2: //!
+        3: //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter`
+        4: //! (everything after it, with `nl_stage` inside) under a `denormal` guard.
+        5: //! `frame` holds the frozen output ABI, `reference` an offline twin used by
+        6: //! the tests.
+        8: mod denormal ;
+        9: mod diagnostics ;
+       10: mod emitter ;
+       11: mod frame ;
+       12: mod nl_stage ;
+       13: # [ cfg ( feature = "internals" ) ]
+       14: mod reference ;
+       15: mod tol_stage ;
+       17: pub use diagnostics :: { DiagnosticSnapshotV1 , FrameQualityV1 } ;
+       18: pub use frame :: { FrameFlags , StreamFrame , N_WARMUP_FRAMES } ;
+       19: # [ cfg ( feature = "internals" ) ]
+       20: pub use reference :: zwtv_reference_zerostate ;
+       22: use crate :: error :: StreamUsageError ;
+       23: use crate :: numeric_guard :: { read_rounding_environment , DomainFault , RoundingEnvironment } ;
+       24: use crate :: types :: FieldType ;
+       25: use crate :: zwtv :: grid :: { DEC_FACTOR , OUT_DECIM } ;
+       26: use denormal :: DenormalGuard ;
+       27: # [ cfg ( target_arch = "x86_64" ) ]
+       28: use emitter :: DownstreamDue ;
+       29: use emitter :: FrameEmitter ;
+       30: # [ cfg ( target_arch = "x86_64" ) ]
+       31: use tol_stage :: { SpecEmission , STREAM_BLOCK_LEN , STREAM_MAX_EMISSIONS } ;
+       32: use tol_stage :: { TolKernel , TolStage } ;
+       34: # [ cfg ( test ) ]
+       35: mod test_stream_hooks {
+      162: }
+      164: /// Test-only stream hook scheduler.
+      165: /// Completely absent from default product builds (`#[cfg(test)]`).
+      166: # [ cfg ( test ) ]
+      167: pub mod stream_hooks {
+      417: }
+      528: impl ZwtvStream {
+     1021: }
+     1295: # [ cfg ( test ) ]
+     1296: mod containment_tests ;
+     1298: # [ cfg ( test ) ]
+     1299: # [ cfg_attr (
+     1300: target_arch = "x86_64" ,
+     1301: expect (
+     1302: clippy :: undocumented_unsafe_blocks ,
+     1303: reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+     1304: )
+     1305: ) ]
+     1306: mod tests {
+     2180: }
+
+== D. pub(super) 行號（新檔；既有檔原有的也會列出）
+  舊 mod.rs：27 個
+  checked.rs: 3 個
+       12: pub(super) fn push_checked<H: PushHooks>(
+       45: pub(super) fn filter_fault(
+       80: pub(super) fn push_checked_range_on_kernel(
+  fast_x86.rs: 1 個
+       17: pub(super) fn push_speculative<H: PushHooks>(
+  mod.rs: 0 個
+  push_hooks.rs: 8 個
+        9: pub(super) struct Due {
+       10: pub(super) tol: bool,
+       11: pub(super) downstream: DownstreamDue,
+       16: pub(super) const fn all_true() -> Self {
+       25: pub(super) type DueSlot<'a> = Option<&'a mut Due>;
+       27: pub(super) type DueSlot<'a> = Option<&'a mut ()>;
+       33: pub(super) trait PushHooks {
+       66: pub(super) struct NoPushHooks;
+  sink.rs: 5 個
+        6: pub(super) struct FrameSink<'a> {
+        7: pub(super) out: &'a mut [StreamFrame],
+        8: pub(super) quality: Option<&'a mut [FrameQualityV1]>,
+        9: pub(super) written: usize,
+       15: pub(super) fn rest(&mut self) -> (&mut [StreamFrame], Option<&mut [FrameQualityV1]>) {
+  stream_hooks.rs: 10 個
+       90: pub(super) fn record_due(call_id: u64, sample: usize, due: DueSnapshot) {
+       98: pub(super) fn record_executed_write() {
+      102: pub(super) fn begin_public_call() {
+      110: pub(super) fn assert_no_hooks_for_active_call() {
+      126: pub(super) struct HookCursor {
+      133: pub(super) fn for_call(chunk_len: usize) -> Self {
+      164: pub(super) fn call_id(&self) -> u64 {
+      169: pub(super) fn peek_sample(&self) -> Option<usize> {
+      173: pub(super) fn drain_at(&mut self, sample: usize) -> &[StreamHookEvent] {
+      182: pub(super) fn is_exhausted(&self) -> bool {
+  test_stream_hooks.rs: 17 個
+        4: pub(super) struct StreamTolCounts {
+       15: pub(super) struct StreamD0Counts {
+       43: pub(super) fn reset() {
+       49: pub(super) fn snapshot() -> StreamTolCounts {
+       54: pub(super) fn snapshot_d0() -> StreamD0Counts {
+       59: pub(super) fn record_env_fallback() {
+       65: pub(super) fn record_entry_due_passed() {
+       71: pub(super) fn record_entry_due_replay() {
+       77: pub(super) fn record_spec_block() {
+       83: pub(super) fn record_swap() {
+       89: pub(super) fn record_cold_replay() {
+       95: pub(super) fn record_downstream_restart() {
+      101: pub(super) fn record_d0_on_levels() {
+      107: pub(super) fn record_d0_due_check() {
+      113: pub(super) fn record_d0_due_fallback() {
+      119: pub(super) fn record_d0_calculate() {
+      124: pub(super) fn record_checked_calculate() {
+  tests.rs: 0 個
+
+== E. 測試模組：去縮排 + rustfmt 後逐位元比對
+  ok   test_stream_hooks.rs: 逐位元相同（3157 bytes）
+  ok   stream_hooks.rs: 逐位元相同（6730 bytes）
+  ok   tests.rs: 逐位元相同（36450 bytes）
+
+結論： A/E 全部成立（B/C/D 需人工讀）

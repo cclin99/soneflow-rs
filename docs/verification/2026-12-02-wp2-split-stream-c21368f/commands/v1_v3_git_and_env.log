@@ -1,0 +1,71 @@
+=== git rev-parse HEAD f7dc8df ===
+c21368fa3d4cfccc122e88f696a9146cc688b89a
+f7dc8df466543388f324e8aef63d3eecfab60bc6
+EXIT: 0
+
+=== git log f7dc8df..HEAD ===
+c21368fa3d4cfccc122e88f696a9146cc688b89a docs(arch): describe the stream module split
+1a603acd623863fb7943c61051b71f5595bb0600 refactor(stream): split checked and speculative controllers
+4f0625e085cf8a6b7a9486377490ad0894ae1dc3 refactor(stream): extract test modules
+EXIT: 0
+
+=== git diff --stat f7dc8df c21368f ===
+ soneflow/src/zwtv/stream/checked.rs           |  135 ++
+ soneflow/src/zwtv/stream/fast_x86.rs          |  221 ++++
+ soneflow/src/zwtv/stream/mod.rs               | 1736 +------------------------
+ soneflow/src/zwtv/stream/push_hooks.rs        |  106 ++
+ soneflow/src/zwtv/stream/sink.rs              |   22 +
+ soneflow/src/zwtv/stream/stream_hooks.rs      |  249 ++++
+ soneflow/src/zwtv/stream/test_stream_hooks.rs |  126 ++
+ soneflow/src/zwtv/stream/tests.rs             |  867 ++++++++++++
+ tools/arch_rules.toml                         |    4 +-
+ 9 files changed, 1750 insertions(+), 1716 deletions(-)
+EXIT: 0
+
+=== V1 #2 protected paths diff ===
+EXIT: 0
+
+=== V3 #1 protected paths diff ===
+EXIT: 0
+
+=== V2 #3 tools/arch_rules.toml diff & tomllib check ===
+diff --git a/tools/arch_rules.toml b/tools/arch_rules.toml
+index fc6629b..82d13da 100644
+--- a/tools/arch_rules.toml
++++ b/tools/arch_rules.toml
+@@ -138,8 +138,8 @@ cc_max = 17
+ path = "core"
+ code_lines_max = 200
+ 
+-# zwtv: frozen so no file grows. The largest file, stream/mod.rs, has been at
+-# the limit (740) since 0.2.1: split it before adding to it.
++# zwtv: frozen so no file grows. stream/mod.rs was the largest file until it
++# was split (checked, fast_x86, sink, push_hooks): split a file, do not raise this.
+ [[size]]
+ path = "zwtv"
+ code_lines_max = 740
+tomllib_equal: True
+EXIT: 0
+
+=== V2 #3 tools/ diff --name-only ===
+tools/arch_rules.toml
+EXIT: 0
+
+=== V3 #4 docs/BEHAVIOUR-CONTRACTS* stream/ refs ===
+docs/BEHAVIOUR-CONTRACTS.md:39:| On aarch64, `push` and `flush` set flush-to-zero (FPCR FZ) while they run and leave the caller's FPCR and FPSR as they found them, whether FZ and the cumulative exception flags were set at entry or not. | `soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr`, `soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr` |
+docs/BEHAVIOUR-CONTRACTS.md:59:| In the stream, a numeric fault gives placeholder frames with per-frame quality bits and a sticky diagnostic snapshot; it recovers without acknowledgement. | `soneflow/src/zwtv/stream/containment_tests.rs::fault_trace_is_chunk_invariant_and_recovers_without_ack`, `soneflow-py/tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed`, `soneflow-py/tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush`, `soneflow-ffi/tests/quality_v1.rs::ffi_quality_matches_rust_on_signed_synthetic_chunks` |
+docs/BEHAVIOUR-CONTRACTS.zh-TW.md:39:| aarch64 上，`push` 和 `flush` 執行期間設定 flush-to-zero（FPCR 的 FZ），結束時呼叫端的 FPCR 與 FPSR 維持原樣；進來時 FZ 與累積例外旗標有沒有設定都一樣。 | `soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr`、`soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr` |
+docs/BEHAVIOUR-CONTRACTS.zh-TW.md:59:| 串流發生數值故障時輸出佔位幀，附每幀品質位元和會保留的診斷快照；不需要確認就會復原。 | `soneflow/src/zwtv/stream/containment_tests.rs::fault_trace_is_chunk_invariant_and_recovers_without_ack`、`soneflow-py/tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed`、`soneflow-py/tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush`、`soneflow-ffi/tests/quality_v1.rs::ffi_quality_matches_rust_on_signed_synthetic_chunks` |
+EXIT: 0
+
+=== Toolchain ===
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-pc-windows-msvc
+release: 1.99.1
+LLVM version: 23.1.1
+cargo 1.99.1 (5f94df478 2026-08-27)
+rustfmt 1.10.0-stable (58cf8f9c35 2026-10-13)
+Python 3.11.9

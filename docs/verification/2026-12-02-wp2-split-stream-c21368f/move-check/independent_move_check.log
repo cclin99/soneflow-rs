@@ -1,0 +1,96 @@
+Independent WP2 verbatim-move check (f7dc8df -> c21368f)
+  Product items matched 1-to-1: 40 / 40 old, 40 new
+  Untouched sibling files: 9/9 identical
+  CR bytes in 9 changed blobs: 0
+  Added pub(super): 17
+    - checked.rs:45  pub(super) fn filter_fault ( &
+    - checked.rs:12  pub(super) fn push_checked < H
+    - fast_x86.rs:17  pub(super) fn push_speculative < H
+    - checked.rs:80  pub(super) fn push_checked_range_on_kernel ( kernel
+    - push_hooks.rs:16  pub(super) const fn all_true (
+    - sink.rs:15  pub(super) fn rest ( &
+    - push_hooks.rs:9  pub(super) struct Due { pub
+    - push_hooks.rs:10  pub(super) tol : bool ,
+    - push_hooks.rs:11  pub(super) downstream : DownstreamDue ,
+    - sink.rs:6  pub(super) struct FrameSink < 'a
+    - sink.rs:7  pub(super) out : & 'a
+    - sink.rs:8  pub(super) quality : Option <
+    - sink.rs:9  pub(super) written : usize ,
+    - push_hooks.rs:66  pub(super) struct NoPushHooks ;
+    - push_hooks.rs:33  pub(super) trait PushHooks { /// Sample index within this call where the next scheduled hook fires.
+    - push_hooks.rs:27  pub(super) type DueSlot < 'a
+    - push_hooks.rs:25  pub(super) type DueSlot < 'a
+  Trailing comma diffs: 1
+    - insert ',' before ')' at checked.rs:49 (old L1004) | new: transaction : & mut bool , ) { filter_fault_on_kernel
+  Other token diffs: 0
+  Visibility delta: {'pub': 0, 'pub(super)': 17}
+  Global attribute added: {'# [ cfg ( all ( test , target_arch = "x86_64" ) ) ]': 2, '# [ cfg ( test ) ]': 3}
+  Global attribute removed: {}
+  Item+test string literals: old=175, new=175, added={}, removed={}
+  All-file string literals (incl. cfg attrs): old=181, new=183, added={'"x86_64"': 2}, removed={}
+  Test modules:
+    - test_stream_hooks.rs: tokens 814->814, commas=0, other=0, attrs=True, strs=True, multiline_strs=0, rustfmt_exact=True (3157 bytes)
+    - stream_hooks.rs: tokens 1382->1382, commas=0, other=0, attrs=True, strs=True, multiline_strs=0, rustfmt_exact=True (6730 bytes)
+    - tests.rs: tokens 6738->6738, commas=0, other=0, attrs=True, strs=True, multiline_strs=0, rustfmt_exact=True (36450 bytes)
+  New structural residue (non-item lines in new/modified product files):
+    [mod.rs] (33 entries):
+      L1..L7 (doc_inner): //! Causal, allocation-free time-varying loudness for real-time use. //! //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter` //! (everything after it, with `nl_stage` inside) under a `denormal` guard. //! `frame` holds the frozen output ABI, `reference` an offline twin used by //! the tests. `checked` holds the checked controller, `fast_x86` the speculative //! x86 path, `sink` the output buffers, and `push_hooks` the push observation points.
+      L9..L9 (mod_decl): mod checked ;
+      L10..L10 (mod_decl): mod denormal ;
+      L11..L11 (mod_decl): mod diagnostics ;
+      L12..L12 (mod_decl): mod emitter ;
+      L13..L14 (mod_decl): # [ cfg ( target_arch = "x86_64" ) ] mod fast_x86 ;
+      L15..L15 (mod_decl): mod frame ;
+      L16..L16 (mod_decl): mod nl_stage ;
+      L17..L17 (mod_decl): mod push_hooks ;
+      L18..L19 (mod_decl): # [ cfg ( feature = "internals" ) ] mod reference ;
+      L20..L20 (mod_decl): mod sink ;
+      L21..L21 (mod_decl): mod tol_stage ;
+      L23..L23 (pub_use): pub use diagnostics :: { DiagnosticSnapshotV1 , FrameQualityV1 } ;
+      L24..L24 (pub_use): pub use frame :: { FrameFlags , StreamFrame , N_WARMUP_FRAMES } ;
+      L25..L26 (pub_use): # [ cfg ( feature = "internals" ) ] pub use reference :: zwtv_reference_zerostate ;
+      L28..L28 (use): use crate :: error :: StreamUsageError ;
+      L29..L29 (use): use crate :: numeric_guard :: { read_rounding_environment , RoundingEnvironment } ;
+      L30..L30 (use): use crate :: types :: FieldType ;
+      L31..L31 (use): use crate :: zwtv :: grid :: { DEC_FACTOR , OUT_DECIM } ;
+      L32..L32 (use): use denormal :: DenormalGuard ;
+      L33..L33 (use): use emitter :: FrameEmitter ;
+      L34..L35 (use): # [ cfg ( all ( test , target_arch = "x86_64" ) ) ] use push_hooks :: Due ;
+      L36..L37 (use): # [ cfg ( test ) ] use push_hooks :: DueSlot ;
+      L38..L38 (use): use push_hooks :: { NoPushHooks , PushHooks } ;
+      L39..L39 (use): use sink :: FrameSink ;
+      L40..L41 (use): # [ cfg ( all ( test , target_arch = "x86_64" ) ) ] use tol_stage :: SpecEmission ;
+      L42..L43 (use): # [ cfg ( test ) ] use tol_stage :: TolKernel ;
+      L44..L44 (use): use tol_stage :: TolStage ;
+      L46..L47 (mod_decl): # [ cfg ( test ) ] mod test_stream_hooks ;
+      L49..L52 (mod_decl): /// Test-only stream hook scheduler. /// Completely absent from default product builds (`#[cfg(test)]`). # [ cfg ( test ) ] pub mod stream_hooks ;
+      L125..L392 (impl_shell): impl ZwtvStream { ... }
+      L477..L478 (mod_decl): # [ cfg ( test ) ] mod containment_tests ;
+      L480..L488 (mod_decl): # [ cfg ( test ) ] # [ cfg_attr ( target_arch = "x86_64" , expect ( clippy :: undocumented_unsafe_blocks , reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented" ) ) ] mod tests ;
+    [checked.rs] (8 entries):
+      L1..L1 (use): use super :: emitter :: FrameEmitter ;
+      L2..L2 (use): use super :: push_hooks :: PushHooks ;
+      L3..L3 (use): use super :: sink :: FrameSink ;
+      L4..L4 (use): use super :: tol_stage :: TolKernel ;
+      L5..L5 (use): use super :: FrameFlags ;
+      L6..L6 (use): use crate :: numeric_guard :: DomainFault ;
+      L7..L7 (use): use crate :: zwtv :: grid :: DEC_FACTOR ;
+      L9..L60 (impl_shell): impl super :: ZwtvStream { ... }
+    [fast_x86.rs] (9 entries):
+      L1..L1 (use): use super :: checked :: push_checked_range_on_kernel ;
+      L2..L2 (use): use super :: emitter :: { DownstreamDue , FrameEmitter } ;
+      L3..L3 (use): use super :: push_hooks :: { Due , PushHooks } ;
+      L4..L4 (use): use super :: sink :: FrameSink ;
+      L5..L6 (use): # [ cfg ( test ) ] use super :: test_stream_hooks ;
+      L7..L7 (use): use super :: tol_stage ;
+      L8..L8 (use): use super :: tol_stage :: { SpecEmission , TolKernel , STREAM_BLOCK_LEN , STREAM_MAX_EMISSIONS } ;
+      L9..L9 (use): use super :: FrameFlags ;
+      L11..L191 (impl_shell): impl super :: ZwtvStream { ... }
+    [sink.rs] (2 entries):
+      L1..L1 (use): use super :: diagnostics :: FrameQualityV1 ;
+      L2..L2 (use): use super :: frame :: StreamFrame ;
+    [push_hooks.rs] (3 entries):
+      L1..L2 (use): # [ cfg ( target_arch = "x86_64" ) ] use super :: emitter :: DownstreamDue ;
+      L3..L3 (use): use super :: emitter :: FrameEmitter ;
+      L4..L4 (use): use super :: tol_stage :: TolKernel ;
+VERDICT: PASS

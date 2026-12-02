@@ -1,0 +1,56 @@
+modules: 70  edges: 212
+  crate -> crate::error, crate::sone2phon, crate::types, crate::zwst, crate::zwtv, crate::zwtv::stream
+  crate::batch_guard -> crate::error, crate::numeric_guard
+  crate::core -> crate::core::calc_slopes
+  crate::core::calc_slopes -> crate::core::calc_slopes::checked, crate::core::calc_slopes::product
+  crate::core::calc_slopes::checked -> crate::core::calc_slopes::product, crate::numeric_guard
+  crate::core::calc_slopes::product -> crate::core::calc_slopes::model, crate::core::calc_slopes::positions, crate::tables
+  crate::core::calc_slopes::walk -> crate::core::calc_slopes::model, crate::core::calc_slopes::positions
+  crate::core::main_loudness -> crate::core::main_loudness::core_band, crate::core::main_loudness::low_freq, crate::error, crate::numeric_guard, crate::types
+  crate::core::main_loudness::c_constants -> crate::tables
+  crate::core::main_loudness::core_band -> crate::core::main_loudness::c_constants, crate::tables, crate::types
+  crate::core::main_loudness::low_freq -> crate::tables
+  crate::dsp::checked -> crate::dsp::filtfilt, crate::dsp::sos
+  crate::dsp::filtfilt -> crate::dsp::sos
+  crate::internals::core -> crate::core, crate::core::calc_slopes, crate::core::main_loudness
+  crate::internals::dsp -> crate::dsp::filtfilt, crate::dsp::sos
+  crate::internals::tables -> crate::tables
+  crate::internals::tables_noct -> crate::tables_noct
+  crate::internals::zwst -> crate::zwst
+  crate::internals::zwtv -> crate::zwtv, crate::zwtv::nonlinear_decay, crate::zwtv::stream, crate::zwtv::temporal_weighting, crate::zwtv::third_octave_levels
+  crate::tables_noct -> crate::dsp::sos
+  crate::zwst -> crate::batch_guard, crate::core::bark_axis, crate::core::calc_slopes, crate::core::main_loudness, crate::dsp::filtfilt, crate::dsp::sos, crate::error, crate::numeric_guard, crate::tables_noct, crate::types, crate::zwst::checked
+  crate::zwst::checked -> crate::dsp::checked, crate::dsp::sos, crate::error, crate::tables_noct
+  crate::zwtv -> crate::zwtv::grid, crate::zwtv::nonlinear_decay, crate::zwtv::par, crate::zwtv::processor
+  crate::zwtv::batch_checked -> crate::zwtv::batch_checked::levels, crate::zwtv::batch_checked::nonlinear, crate::zwtv::batch_checked::temporal, crate::zwtv::batch_checked::validate
+  crate::zwtv::batch_checked::avx2 -> crate::numeric_guard, crate::zwtv::batch_checked::nl_unit, crate::zwtv::batch_checked::shared, crate::zwtv::grid, crate::zwtv::nonlinear_decay, crate::zwtv::third_octave_levels
+  crate::zwtv::batch_checked::levels -> crate::batch_guard, crate::error, crate::numeric_guard, crate::simd, crate::zwtv::batch_checked::avx2, crate::zwtv::batch_checked::shared, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels
+  crate::zwtv::batch_checked::nl_unit -> crate::zwtv::batch_checked::shared
+  crate::zwtv::batch_checked::nonlinear -> crate::batch_guard, crate::error, crate::numeric_guard, crate::simd, crate::zwtv::batch_checked::avx2, crate::zwtv::batch_checked::nl_unit, crate::zwtv::batch_checked::shared, crate::zwtv::nonlinear_decay, crate::zwtv::par
+  crate::zwtv::batch_checked::shared -> crate::numeric_guard, crate::zwtv::par
+  crate::zwtv::batch_checked::temporal -> crate::batch_guard, crate::error, crate::numeric_guard, crate::zwtv::batch_checked::shared, crate::zwtv::temporal_weighting
+  crate::zwtv::batch_checked::validate -> crate::batch_guard, crate::error, crate::numeric_guard, crate::zwtv::grid
+  crate::zwtv::nonlinear_decay -> crate::simd, crate::zwtv::nonlinear_decay::avx2, crate::zwtv::nonlinear_decay::params, crate::zwtv::nonlinear_decay::scalar, crate::zwtv::par
+  crate::zwtv::nonlinear_decay::avx2 -> crate::numeric_guard, crate::zwtv::nonlinear_decay::params, crate::zwtv::nonlinear_decay::scalar, crate::zwtv::par
+  crate::zwtv::nonlinear_decay::params -> crate::zwtv::grid
+  crate::zwtv::nonlinear_decay::scalar -> crate::numeric_guard, crate::zwtv::nonlinear_decay::params, crate::zwtv::par
+  crate::zwtv::processor -> crate::batch_guard, crate::core::bark_axis, crate::core::main_loudness, crate::error, crate::types, crate::zwtv::batch_checked, crate::zwtv::grid, crate::zwtv::nonlinear_decay, crate::zwtv::par, crate::zwtv::slopes, crate::zwtv::third_octave_levels
+  crate::zwtv::slopes -> crate::core::calc_slopes, crate::numeric_guard, crate::zwtv::grid
+  crate::zwtv::stream -> crate::core::main_loudness, crate::error, crate::numeric_guard, crate::simd, crate::types, crate::zwtv::grid, crate::zwtv::stream::denormal, crate::zwtv::stream::diagnostics, crate::zwtv::stream::emitter, crate::zwtv::stream::frame, crate::zwtv::stream::push_hooks, crate::zwtv::stream::reference, crate::zwtv::stream::sink, crate::zwtv::stream::tol_stage
+  crate::zwtv::stream::checked -> crate::numeric_guard, crate::zwtv::grid, crate::zwtv::stream, crate::zwtv::stream::emitter, crate::zwtv::stream::push_hooks, crate::zwtv::stream::sink, crate::zwtv::stream::tol_stage
+  crate::zwtv::stream::denormal -> crate::numeric_guard
+  crate::zwtv::stream::diagnostics -> crate::zwtv::stream::diagnostics::coverage
+  crate::zwtv::stream::emitter -> crate::core::calc_slopes, crate::core::main_loudness, crate::numeric_guard, crate::sone2phon, crate::types, crate::zwtv::grid, crate::zwtv::stream::diagnostics, crate::zwtv::stream::frame, crate::zwtv::stream::nl_stage, crate::zwtv::temporal_weighting
+  crate::zwtv::stream::fast_x86 -> crate::numeric_guard, crate::zwtv::stream, crate::zwtv::stream::checked, crate::zwtv::stream::emitter, crate::zwtv::stream::push_hooks, crate::zwtv::stream::sink, crate::zwtv::stream::tol_stage
+  crate::zwtv::stream::nl_stage -> crate::numeric_guard, crate::zwtv::nonlinear_decay
+  crate::zwtv::stream::push_hooks -> crate::zwtv::stream::emitter, crate::zwtv::stream::tol_stage
+  crate::zwtv::stream::reference -> crate::core::calc_slopes, crate::core::main_loudness, crate::simd, crate::types, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::stream::denormal, crate::zwtv::stream::nl_stage, crate::zwtv::temporal_weighting, crate::zwtv::third_octave_levels
+  crate::zwtv::stream::sink -> crate::zwtv::stream::diagnostics, crate::zwtv::stream::frame
+  crate::zwtv::stream::tol_stage -> crate::numeric_guard, crate::zwtv::grid, crate::zwtv::third_octave_levels
+  crate::zwtv::temporal_weighting -> crate::numeric_guard, crate::zwtv::grid
+  crate::zwtv::third_octave_levels -> crate::simd, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::avx2, crate::zwtv::third_octave_levels::coeffs, crate::zwtv::third_octave_levels::scalar
+  crate::zwtv::third_octave_levels::avx2 -> crate::numeric_guard, crate::tables, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::coeffs
+  crate::zwtv::third_octave_levels::coeffs -> crate::dsp::sos, crate::tables, crate::zwtv::grid
+  crate::zwtv::third_octave_levels::scalar -> crate::dsp::sos, crate::numeric_guard, crate::tables, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::coeffs
+
+cycles (strongly connected components > 1): 0

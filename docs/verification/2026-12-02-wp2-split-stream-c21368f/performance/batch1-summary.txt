@@ -1,0 +1,29 @@
+Batch: batch1 | noisy=False | formula_pass=True | verdict=PASS
+
+Arm: zwtv_10s_t1/scalar/480000
+  base rounds (ns): [182684236.508, 181877506.25, 180827060.0]
+  base median (ns): 181877506.250 (181.8775 ms) | range: 1857176.508 ns (1.8572 ms) | range/med: 0.010211
+  new  rounds (ns): [182062128.571, 181343600.0, 181480815.0]
+  new  median (ns): 181480815.000 (181.4808 ms) | range: 718528.571 ns (0.7185 ms) | range/med: 0.003959
+  new - base  (ns): -396691.250 (-0.3967 ms) <= limit 1857176.508 ns (1.8572 ms) => PASS (noisy=False)
+
+Arm: zwtv_10s_t1/avx2/480000
+  base rounds (ns): [92282907.292, 91888017.411, 91459246.667]
+  base median (ns): 91888017.411 (91.8880 ms) | range: 823660.625 ns (0.8237 ms) | range/med: 0.008964
+  new  rounds (ns): [92442631.25, 91615997.5, 92493513.542]
+  new  median (ns): 92442631.250 (92.4426 ms) | range: 877516.042 ns (0.8775 ms) | range/med: 0.009493
+  new - base  (ns): +554613.839 (+0.5546 ms) <= limit 877516.042 ns (0.8775 ms) => PASS (noisy=False)
+
+Arm: stream_push_10s_480chunk/scalar
+  base rounds (ns): [172303800.0, 172226865.714, 172987125.0]
+  base median (ns): 172303800.000 (172.3038 ms) | range: 760259.286 ns (0.7603 ms) | range/med: 0.004412
+  new  rounds (ns): [173017179.365, 173017739.286, 172293855.0]
+  new  median (ns): 173017179.365 (173.0172 ms) | range: 723884.286 ns (0.7239 ms) | range/med: 0.004184
+  new - base  (ns): +713379.365 (+0.7134 ms) <= limit 760259.286 ns (0.7603 ms) => PASS (noisy=False)
+
+Arm: stream_push_10s_480chunk/avx2
+  base rounds (ns): [73613330.0, 73358911.111, 73762783.333]
+  base median (ns): 73613330.000 (73.6133 ms) | range: 403872.222 ns (0.4039 ms) | range/med: 0.005486
+  new  rounds (ns): [73568982.986, 73562418.75, 73741139.286]
+  new  median (ns): 73568982.986 (73.5690 ms) | range: 178720.536 ns (0.1787 ms) | range/med: 0.002429
+  new - base  (ns): -44347.014 (-0.0443 ms) <= limit 403872.222 ns (0.4039 ms) => PASS (noisy=False)

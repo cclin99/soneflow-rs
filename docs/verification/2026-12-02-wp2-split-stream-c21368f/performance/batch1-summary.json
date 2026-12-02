@@ -1,0 +1,100 @@
+{
+  "batch": "batch1",
+  "noisy": false,
+  "all_formula_pass": true,
+  "verdict": "PASS",
+  "arms": [
+    {
+      "arm": "zwtv_10s_t1/scalar/480000",
+      "base_rounds_ns": [
+        182684236.5079365,
+        181877506.25,
+        180827060.0
+      ],
+      "new_rounds_ns": [
+        182062128.57142857,
+        181343600.0,
+        181480815.0
+      ],
+      "base_median_ns": 181877506.25,
+      "new_median_ns": 181480815.0,
+      "base_range_ns": 1857176.5079365075,
+      "new_range_ns": 718528.5714285672,
+      "base_noise_ratio": 0.010211139058525042,
+      "new_noise_ratio": 0.00395925360721224,
+      "diff_new_minus_base_ns": -396691.25,
+      "limit_max_range_ns": 1857176.5079365075,
+      "formula_pass": true,
+      "noisy": false
+    },
+    {
+      "arm": "zwtv_10s_t1/avx2/480000",
+      "base_rounds_ns": [
+        92282907.29166666,
+        91888017.41071428,
+        91459246.66666666
+      ],
+      "new_rounds_ns": [
+        92442631.25,
+        91615997.5,
+        92493513.54166666
+      ],
+      "base_median_ns": 91888017.41071428,
+      "new_median_ns": 92442631.25,
+      "base_range_ns": 823660.625,
+      "new_range_ns": 877516.0416666567,
+      "base_noise_ratio": 0.008963743567547687,
+      "new_noise_ratio": 0.009492547213347054,
+      "diff_new_minus_base_ns": 554613.8392857164,
+      "limit_max_range_ns": 877516.0416666567,
+      "formula_pass": true,
+      "noisy": false
+    },
+    {
+      "arm": "stream_push_10s_480chunk/scalar",
+      "base_rounds_ns": [
+        172303800.0,
+        172226865.71428573,
+        172987125.0
+      ],
+      "new_rounds_ns": [
+        173017179.36507937,
+        173017739.28571427,
+        172293855.0
+      ],
+      "base_median_ns": 172303800.0,
+      "new_median_ns": 173017179.36507937,
+      "base_range_ns": 760259.2857142687,
+      "new_range_ns": 723884.2857142687,
+      "base_noise_ratio": 0.004412318740006133,
+      "new_noise_ratio": 0.0041838867583595145,
+      "diff_new_minus_base_ns": 713379.3650793731,
+      "limit_max_range_ns": 760259.2857142687,
+      "formula_pass": true,
+      "noisy": false
+    },
+    {
+      "arm": "stream_push_10s_480chunk/avx2",
+      "base_rounds_ns": [
+        73613330.0,
+        73358911.1111111,
+        73762783.33333334
+      ],
+      "new_rounds_ns": [
+        73568982.9861111,
+        73562418.75,
+        73741139.28571428
+      ],
+      "base_median_ns": 73613330.0,
+      "new_median_ns": 73568982.9861111,
+      "base_range_ns": 403872.2222222388,
+      "new_range_ns": 178720.5357142836,
+      "base_noise_ratio": 0.005486400658987154,
+      "new_noise_ratio": 0.002429291917057271,
+      "diff_new_minus_base_ns": -44347.01388889551,
+      "limit_max_range_ns": 403872.2222222388,
+      "formula_pass": true,
+      "noisy": false
+    }
+  ]
+}

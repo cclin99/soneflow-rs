@@ -1,0 +1,2365 @@
+{
+  "base": "f7dc8df",
+  "new": "c21368f",
+  "added_files": [
+    "soneflow/src/zwtv/stream/checked.rs",
+    "soneflow/src/zwtv/stream/fast_x86.rs",
+    "soneflow/src/zwtv/stream/push_hooks.rs",
+    "soneflow/src/zwtv/stream/sink.rs",
+    "soneflow/src/zwtv/stream/stream_hooks.rs",
+    "soneflow/src/zwtv/stream/test_stream_hooks.rs",
+    "soneflow/src/zwtv/stream/tests.rs"
+  ],
+  "removed_files": [],
+  "untouched_files": [
+    {
+      "path": "soneflow/src/zwtv/stream/containment_tests.rs",
+      "sha256_base": "3ea75e5bc4eac0b0e0bdd89d70f0475f69cd47f8b09457083461afabe94a683d",
+      "sha256_new": "3ea75e5bc4eac0b0e0bdd89d70f0475f69cd47f8b09457083461afabe94a683d",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/denormal.rs",
+      "sha256_base": "31bf7f91bd0edca683dd3b1221406dca9d6c90afedb09c9f9fbf3ecff0d29e01",
+      "sha256_new": "31bf7f91bd0edca683dd3b1221406dca9d6c90afedb09c9f9fbf3ecff0d29e01",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/diagnostics.rs",
+      "sha256_base": "4b0c08ab8d0c363db2c3db7a90ba35554d7273d9e6cb83cd59fbbdf967cd0784",
+      "sha256_new": "4b0c08ab8d0c363db2c3db7a90ba35554d7273d9e6cb83cd59fbbdf967cd0784",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/diagnostics/coverage.rs",
+      "sha256_base": "3b7d5eeac5c92390f0a92261a0dd88b643e63353f6ff4791b3f0c7383580844e",
+      "sha256_new": "3b7d5eeac5c92390f0a92261a0dd88b643e63353f6ff4791b3f0c7383580844e",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/emitter.rs",
+      "sha256_base": "5b0a722efdc77a8978ce4595cbf5efa116367e67c92a25eaecd052025b536172",
+      "sha256_new": "5b0a722efdc77a8978ce4595cbf5efa116367e67c92a25eaecd052025b536172",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/frame.rs",
+      "sha256_base": "774f9236c900325f722712fb807e3dfd5b663a42e5511e1453cdbbb482872d20",
+      "sha256_new": "774f9236c900325f722712fb807e3dfd5b663a42e5511e1453cdbbb482872d20",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/nl_stage.rs",
+      "sha256_base": "455691be567267a1899b3424762743ad2d1d16b565bab30ddf7c3e3a402120cb",
+      "sha256_new": "455691be567267a1899b3424762743ad2d1d16b565bab30ddf7c3e3a402120cb",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/reference.rs",
+      "sha256_base": "3ef0330e7b3cedd0478289166c95f334a068d41365f962c31ea24787179df5f8",
+      "sha256_new": "3ef0330e7b3cedd0478289166c95f334a068d41365f962c31ea24787179df5f8",
+      "identical": true
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/tol_stage.rs",
+      "sha256_base": "f51389afa35b07d0ae0b49dabef4ec7cb6b44fc126c091e8a88c308efd584f3d",
+      "sha256_new": "f51389afa35b07d0ae0b49dabef4ec7cb6b44fc126c091e8a88c308efd584f3d",
+      "identical": true
+    }
+  ],
+  "cr_check": {
+    "soneflow/src/zwtv/stream/mod.rs": {
+      "bytes": 17582,
+      "cr_count": 0
+    },
+    "soneflow/src/zwtv/stream/checked.rs": {
+      "bytes": 4060,
+      "cr_count": 0
+    },
+    "soneflow/src/zwtv/stream/fast_x86.rs": {
+      "bytes": 7943,
+      "cr_count": 0
+    },
+    "soneflow/src/zwtv/stream/push_hooks.rs": {
+      "bytes": 3253,
+      "cr_count": 0
+    },
+    "soneflow/src/zwtv/stream/sink.rs": {
+      "bytes": 696,
+      "cr_count": 0
+    },
+    "soneflow/src/zwtv/stream/stream_hooks.rs": {
+      "bytes": 6730,
+      "cr_count": 0
+    },
+    "soneflow/src/zwtv/stream/test_stream_hooks.rs": {
+      "bytes": 3157,
+      "cr_count": 0
+    },
+    "soneflow/src/zwtv/stream/tests.rs": {
+      "bytes": 36450,
+      "cr_count": 0
+    },
+    "tools/arch_rules.toml": {
+      "bytes": 4261,
+      "cr_count": 0
+    }
+  },
+  "product_items": [
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "ack_diagnostics"
+      ],
+      "old_lines": [
+        592,
+        599
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        189,
+        196
+      ],
+      "token_count_old": 39,
+      "token_count_new": 39,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "check_environment"
+      ],
+      "old_lines": [
+        670,
+        686
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        267,
+        283
+      ],
+      "token_count_old": 90,
+      "token_count_new": 90,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "check_timeline"
+      ],
+      "old_lines": [
+        658,
+        668
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        255,
+        265
+      ],
+      "token_count_old": 105,
+      "token_count_new": 105,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "deliver_emissions"
+      ],
+      "old_lines": [
+        899,
+        939
+      ],
+      "new_file": "fast_x86.rs",
+      "new_lines": [
+        150,
+        190
+      ],
+      "token_count_old": 209,
+      "token_count_new": 209,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "diagnostics"
+      ],
+      "old_lines": [
+        587,
+        590
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        184,
+        187
+      ],
+      "token_count_old": 21,
+      "token_count_new": 21,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "filter_fault"
+      ],
+      "old_lines": [
+        1004,
+        1013
+      ],
+      "new_file": "checked.rs",
+      "new_lines": [
+        45,
+        59
+      ],
+      "token_count_old": 50,
+      "token_count_new": 55,
+      "pub_super_adds": [
+        {
+          "file": "checked.rs",
+          "line": 45,
+          "next": "fn filter_fault ( &"
+        }
+      ],
+      "comma_diffs": [
+        {
+          "op": "insert",
+          "file": "checked.rs",
+          "old_line": 1004,
+          "new_line": 49,
+          "before": ")",
+          "old_ctx": "transaction : & mut bool ) { filter_fault_on_kernel",
+          "new_ctx": "transaction : & mut bool , ) { filter_fault_on_kernel"
+        }
+      ],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "flush"
+      ],
+      "old_lines": [
+        941,
+        956
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        323,
+        338
+      ],
+      "token_count_old": 73,
+      "token_count_new": 73,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( test ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "flush_impl"
+      ],
+      "old_lines": [
+        979,
+        1002
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        361,
+        384
+      ],
+      "token_count_old": 142,
+      "token_count_new": 142,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( test ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "flush_with_quality"
+      ],
+      "old_lines": [
+        958,
+        977
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        340,
+        359
+      ],
+      "token_count_old": 111,
+      "token_count_new": 111,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( test ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "latency_samples"
+      ],
+      "old_lines": [
+        601,
+        604
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        198,
+        201
+      ],
+      "token_count_old": 12,
+      "token_count_new": 12,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "max_frames_for_chunk"
+      ],
+      "old_lines": [
+        606,
+        609
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        203,
+        206
+      ],
+      "token_count_old": 23,
+      "token_count_new": 23,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "new"
+      ],
+      "old_lines": [
+        529,
+        541
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        126,
+        138
+      ],
+      "token_count_old": 36,
+      "token_count_new": 36,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "push"
+      ],
+      "old_lines": [
+        611,
+        629
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        208,
+        226
+      ],
+      "token_count_old": 117,
+      "token_count_new": 117,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( test ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "push_block"
+      ],
+      "old_lines": [
+        807,
+        897
+      ],
+      "new_file": "fast_x86.rs",
+      "new_lines": [
+        58,
+        148
+      ],
+      "token_count_old": 452,
+      "token_count_new": 452,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "push_checked"
+      ],
+      "old_lines": [
+        726,
+        759
+      ],
+      "new_file": "checked.rs",
+      "new_lines": [
+        10,
+        43
+      ],
+      "token_count_old": 188,
+      "token_count_new": 192,
+      "pub_super_adds": [
+        {
+          "file": "checked.rs",
+          "line": 12,
+          "next": "fn push_checked < H"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "push_impl"
+      ],
+      "old_lines": [
+        688,
+        724
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        285,
+        321
+      ],
+      "token_count_old": 223,
+      "token_count_new": 223,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( not ( target_arch = \"x86_64\" ) ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "push_speculative"
+      ],
+      "old_lines": [
+        761,
+        805
+      ],
+      "new_file": "fast_x86.rs",
+      "new_lines": [
+        12,
+        56
+      ],
+      "token_count_old": 262,
+      "token_count_new": 266,
+      "pub_super_adds": [
+        {
+          "file": "fast_x86.rs",
+          "line": 17,
+          "next": "fn push_speculative < H"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "push_with_quality"
+      ],
+      "old_lines": [
+        631,
+        656
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        228,
+        253
+      ],
+      "token_count_old": 166,
+      "token_count_new": 166,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( test ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "reset"
+      ],
+      "old_lines": [
+        559,
+        569
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        156,
+        166
+      ],
+      "token_count_old": 28,
+      "token_count_new": 28,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "reset_with_diagnostics"
+      ],
+      "old_lines": [
+        571,
+        585
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        168,
+        182
+      ],
+      "token_count_old": 71,
+      "token_count_new": 71,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "residual_flags"
+      ],
+      "old_lines": [
+        1015,
+        1020
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        386,
+        391
+      ],
+      "token_count_old": 22,
+      "token_count_new": 22,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "impl_ZwtvStream",
+        "fn",
+        "with_backend"
+      ],
+      "old_lines": [
+        543,
+        557
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        140,
+        154
+      ],
+      "token_count_old": 73,
+      "token_count_new": 73,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "fn",
+        "apply_stream_hooks_at_boundary"
+      ],
+      "old_lines": [
+        1127,
+        1188
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        402,
+        463
+      ],
+      "token_count_old": 443,
+      "token_count_new": 443,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( test ) ]",
+        "# [ allow ( clippy :: too_many_arguments ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( not ( target_arch = \"x86_64\" ) ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "fn",
+        "filter_fault_on_kernel"
+      ],
+      "old_lines": [
+        1023,
+        1034
+      ],
+      "new_file": "checked.rs",
+      "new_lines": [
+        62,
+        73
+      ],
+      "token_count_old": 72,
+      "token_count_new": 72,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "fn",
+        "map_diagnostic_error"
+      ],
+      "old_lines": [
+        1119,
+        1125
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        394,
+        400
+      ],
+      "token_count_old": 47,
+      "token_count_new": 47,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "fn",
+        "push_checked_range_on_kernel"
+      ],
+      "old_lines": [
+        1036,
+        1096
+      ],
+      "new_file": "checked.rs",
+      "new_lines": [
+        75,
+        135
+      ],
+      "token_count_old": 306,
+      "token_count_new": 310,
+      "pub_super_adds": [
+        {
+          "file": "checked.rs",
+          "line": 80,
+          "next": "fn push_checked_range_on_kernel ( kernel"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cold ]",
+        "# [ inline ( never ) ]",
+        "# [ allow ( clippy :: too_many_arguments ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "fn",
+        "push_cold_replay_with_mxcsr_restore"
+      ],
+      "old_lines": [
+        1098,
+        1117
+      ],
+      "new_file": "fast_x86.rs",
+      "new_lines": [
+        193,
+        212
+      ],
+      "token_count_old": 118,
+      "token_count_new": 118,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cold ]",
+        "# [ inline ( never ) ]",
+        "# [ allow ( clippy :: too_many_arguments ) ]",
+        "# [ cfg ( test ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "fn",
+        "push_hooks[cfg(not(test))]"
+      ],
+      "old_lines": [
+        1289,
+        1293
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        471,
+        475
+      ],
+      "token_count_old": 29,
+      "token_count_new": 29,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( not ( test ) ) ]",
+        "# [ inline ( always ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "fn",
+        "push_hooks[cfg(test)]"
+      ],
+      "old_lines": [
+        1283,
+        1287
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        465,
+        469
+      ],
+      "token_count_old": 29,
+      "token_count_new": 29,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( test ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "impl",
+        "Due"
+      ],
+      "old_lines": [
+        427,
+        435
+      ],
+      "new_file": "push_hooks.rs",
+      "new_lines": [
+        14,
+        22
+      ],
+      "token_count_old": 35,
+      "token_count_new": 39,
+      "pub_super_adds": [
+        {
+          "file": "push_hooks.rs",
+          "line": 16,
+          "next": "const fn all_true ("
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "impl",
+        "FrameSink < '_ >"
+      ],
+      "old_lines": [
+        445,
+        455
+      ],
+      "new_file": "sink.rs",
+      "new_lines": [
+        12,
+        22
+      ],
+      "token_count_old": 82,
+      "token_count_new": 86,
+      "pub_super_adds": [
+        {
+          "file": "sink.rs",
+          "line": 15,
+          "next": "fn rest ( &"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ inline ( always ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "impl",
+        "PushHooks for NoPushHooks"
+      ],
+      "old_lines": [
+        1243,
+        1281
+      ],
+      "new_file": "push_hooks.rs",
+      "new_lines": [
+        68,
+        106
+      ],
+      "token_count_old": 262,
+      "token_count_new": 262,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ inline ( always ) ]",
+        "# [ inline ( always ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]",
+        "# [ inline ( always ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ inline ( always ) ]",
+        "# [ inline ( always ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "struct",
+        "BlockSpan"
+      ],
+      "old_lines": [
+        1190,
+        1197
+      ],
+      "new_file": "fast_x86.rs",
+      "new_lines": [
+        214,
+        221
+      ],
+      "token_count_old": 35,
+      "token_count_new": 35,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ derive ( Clone , Copy ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "struct",
+        "Due"
+      ],
+      "old_lines": [
+        419,
+        425
+      ],
+      "new_file": "push_hooks.rs",
+      "new_lines": [
+        6,
+        12
+      ],
+      "token_count_old": 31,
+      "token_count_new": 43,
+      "pub_super_adds": [
+        {
+          "file": "push_hooks.rs",
+          "line": 9,
+          "next": "struct Due { pub"
+        },
+        {
+          "file": "push_hooks.rs",
+          "line": 10,
+          "next": "tol : bool ,"
+        },
+        {
+          "file": "push_hooks.rs",
+          "line": 11,
+          "next": "downstream : DownstreamDue ,"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ derive ( Clone , Copy ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "struct",
+        "FrameSink"
+      ],
+      "old_lines": [
+        437,
+        443
+      ],
+      "new_file": "sink.rs",
+      "new_lines": [
+        4,
+        10
+      ],
+      "token_count_old": 34,
+      "token_count_new": 50,
+      "pub_super_adds": [
+        {
+          "file": "sink.rs",
+          "line": 6,
+          "next": "struct FrameSink < 'a"
+        },
+        {
+          "file": "sink.rs",
+          "line": 7,
+          "next": "out : & 'a"
+        },
+        {
+          "file": "sink.rs",
+          "line": 8,
+          "next": "quality : Option <"
+        },
+        {
+          "file": "sink.rs",
+          "line": 9,
+          "next": "written : usize ,"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "struct",
+        "NoPushHooks"
+      ],
+      "old_lines": [
+        1239,
+        1241
+      ],
+      "new_file": "push_hooks.rs",
+      "new_lines": [
+        64,
+        66
+      ],
+      "token_count_old": 5,
+      "token_count_new": 9,
+      "pub_super_adds": [
+        {
+          "file": "push_hooks.rs",
+          "line": 66,
+          "next": "struct NoPushHooks ;"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "struct",
+        "ZwtvStream"
+      ],
+      "old_lines": [
+        457,
+        526
+      ],
+      "new_file": "mod.rs",
+      "new_lines": [
+        54,
+        123
+      ],
+      "token_count_old": 88,
+      "token_count_new": 88,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "trait",
+        "PushHooks"
+      ],
+      "old_lines": [
+        1204,
+        1237
+      ],
+      "new_file": "push_hooks.rs",
+      "new_lines": [
+        29,
+        62
+      ],
+      "token_count_old": 187,
+      "token_count_new": 191,
+      "pub_super_adds": [
+        {
+          "file": "push_hooks.rs",
+          "line": 33,
+          "next": "trait PushHooks { /// Sample index within this call where the next scheduled hook fires."
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]",
+        "# [ cfg ( target_arch = \"x86_64\" ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "type",
+        "DueSlot[cfg(not(target_arch=\"x86_64\"))]"
+      ],
+      "old_lines": [
+        1201,
+        1202
+      ],
+      "new_file": "push_hooks.rs",
+      "new_lines": [
+        26,
+        27
+      ],
+      "token_count_old": 27,
+      "token_count_new": 31,
+      "pub_super_adds": [
+        {
+          "file": "push_hooks.rs",
+          "line": 27,
+          "next": "type DueSlot < 'a"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( not ( target_arch = \"x86_64\" ) ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    },
+    {
+      "key": [
+        "top",
+        "type",
+        "DueSlot[cfg(target_arch=\"x86_64\")]"
+      ],
+      "old_lines": [
+        1199,
+        1200
+      ],
+      "new_file": "push_hooks.rs",
+      "new_lines": [
+        24,
+        25
+      ],
+      "token_count_old": 23,
+      "token_count_new": 27,
+      "pub_super_adds": [
+        {
+          "file": "push_hooks.rs",
+          "line": 25,
+          "next": "type DueSlot < 'a"
+        }
+      ],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "attrs": [
+        "# [ cfg ( target_arch = \"x86_64\" ) ]"
+      ],
+      "strs_equal": true,
+      "ok": true
+    }
+  ],
+  "test_modules": [
+    {
+      "file": "test_stream_hooks.rs",
+      "old_body_lines": [
+        36,
+        161
+      ],
+      "token_count_old": 814,
+      "token_count_new": 814,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "strs_equal": true,
+      "multiline_string_count": 0,
+      "rustfmt_byte_identical": true,
+      "bytes": 3157
+    },
+    {
+      "file": "stream_hooks.rs",
+      "old_body_lines": [
+        168,
+        416
+      ],
+      "token_count_old": 1382,
+      "token_count_new": 1382,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "strs_equal": true,
+      "multiline_string_count": 0,
+      "rustfmt_byte_identical": true,
+      "bytes": 6730
+    },
+    {
+      "file": "tests.rs",
+      "old_body_lines": [
+        1307,
+        2179
+      ],
+      "token_count_old": 6738,
+      "token_count_new": 6738,
+      "pub_super_adds": [],
+      "comma_diffs": [],
+      "other_diffs": [],
+      "attrs_equal": true,
+      "strs_equal": true,
+      "multiline_string_count": 0,
+      "rustfmt_byte_identical": true,
+      "bytes": 36450
+    }
+  ],
+  "all_pub_super_adds": [
+    {
+      "file": "checked.rs",
+      "line": 45,
+      "next": "fn filter_fault ( &"
+    },
+    {
+      "file": "checked.rs",
+      "line": 12,
+      "next": "fn push_checked < H"
+    },
+    {
+      "file": "fast_x86.rs",
+      "line": 17,
+      "next": "fn push_speculative < H"
+    },
+    {
+      "file": "checked.rs",
+      "line": 80,
+      "next": "fn push_checked_range_on_kernel ( kernel"
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 16,
+      "next": "const fn all_true ("
+    },
+    {
+      "file": "sink.rs",
+      "line": 15,
+      "next": "fn rest ( &"
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 9,
+      "next": "struct Due { pub"
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 10,
+      "next": "tol : bool ,"
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 11,
+      "next": "downstream : DownstreamDue ,"
+    },
+    {
+      "file": "sink.rs",
+      "line": 6,
+      "next": "struct FrameSink < 'a"
+    },
+    {
+      "file": "sink.rs",
+      "line": 7,
+      "next": "out : & 'a"
+    },
+    {
+      "file": "sink.rs",
+      "line": 8,
+      "next": "quality : Option <"
+    },
+    {
+      "file": "sink.rs",
+      "line": 9,
+      "next": "written : usize ,"
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 66,
+      "next": "struct NoPushHooks ;"
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 33,
+      "next": "trait PushHooks { /// Sample index within this call where the next scheduled hook fires."
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 27,
+      "next": "type DueSlot < 'a"
+    },
+    {
+      "file": "push_hooks.rs",
+      "line": 25,
+      "next": "type DueSlot < 'a"
+    }
+  ],
+  "all_comma_diffs": [
+    {
+      "op": "insert",
+      "file": "checked.rs",
+      "old_line": 1004,
+      "new_line": 49,
+      "before": ")",
+      "old_ctx": "transaction : & mut bool ) { filter_fault_on_kernel",
+      "new_ctx": "transaction : & mut bool , ) { filter_fault_on_kernel"
+    }
+  ],
+  "all_other_diffs": [],
+  "visibility_audit": {
+    "old_counts": {
+      "pub": 46,
+      "pub(super)": 27
+    },
+    "new_counts": {
+      "pub(super)": 44,
+      "pub": 46
+    },
+    "delta": {
+      "pub": 0,
+      "pub(super)": 17
+    },
+    "all_pub_super_in_new": [
+      {
+        "file": "checked.rs",
+        "line": 12,
+        "preview": "fn push_checked < H"
+      },
+      {
+        "file": "checked.rs",
+        "line": 45,
+        "preview": "fn filter_fault ( &"
+      },
+      {
+        "file": "checked.rs",
+        "line": 80,
+        "preview": "fn push_checked_range_on_kernel ( kernel"
+      },
+      {
+        "file": "fast_x86.rs",
+        "line": 17,
+        "preview": "fn push_speculative < H"
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 9,
+        "preview": "struct Due { pub"
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 10,
+        "preview": "tol : bool ,"
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 11,
+        "preview": "downstream : DownstreamDue ,"
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 16,
+        "preview": "const fn all_true ("
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 25,
+        "preview": "type DueSlot < 'a"
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 27,
+        "preview": "type DueSlot < 'a"
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 33,
+        "preview": "trait PushHooks { /// Sample index within this call where the next scheduled hook fires."
+      },
+      {
+        "file": "push_hooks.rs",
+        "line": 66,
+        "preview": "struct NoPushHooks ; impl"
+      },
+      {
+        "file": "sink.rs",
+        "line": 6,
+        "preview": "struct FrameSink < 'a"
+      },
+      {
+        "file": "sink.rs",
+        "line": 7,
+        "preview": "out : & 'a"
+      },
+      {
+        "file": "sink.rs",
+        "line": 8,
+        "preview": "quality : Option <"
+      },
+      {
+        "file": "sink.rs",
+        "line": 9,
+        "preview": "written : usize ,"
+      },
+      {
+        "file": "sink.rs",
+        "line": 15,
+        "preview": "fn rest ( &"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 90,
+        "preview": "fn record_due ( call_id"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 98,
+        "preview": "fn record_executed_write ( )"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 102,
+        "preview": "fn begin_public_call ( )"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 110,
+        "preview": "fn assert_no_hooks_for_active_call ( )"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 126,
+        "preview": "struct HookCursor { call_id"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 133,
+        "preview": "fn for_call ( chunk_len"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 164,
+        "preview": "fn call_id ( &"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 169,
+        "preview": "fn peek_sample ( &"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 173,
+        "preview": "fn drain_at ( &"
+      },
+      {
+        "file": "stream_hooks.rs",
+        "line": 182,
+        "preview": "fn is_exhausted ( &"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 4,
+        "preview": "struct StreamTolCounts { pub"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 15,
+        "preview": "struct StreamD0Counts { pub"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 43,
+        "preview": "fn reset ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 49,
+        "preview": "fn snapshot ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 54,
+        "preview": "fn snapshot_d0 ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 59,
+        "preview": "fn record_env_fallback ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 65,
+        "preview": "fn record_entry_due_passed ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 71,
+        "preview": "fn record_entry_due_replay ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 77,
+        "preview": "fn record_spec_block ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 83,
+        "preview": "fn record_swap ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 89,
+        "preview": "fn record_cold_replay ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 95,
+        "preview": "fn record_downstream_restart ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 101,
+        "preview": "fn record_d0_on_levels ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 107,
+        "preview": "fn record_d0_due_check ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 113,
+        "preview": "fn record_d0_due_fallback ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 119,
+        "preview": "fn record_d0_calculate ( )"
+      },
+      {
+        "file": "test_stream_hooks.rs",
+        "line": 124,
+        "preview": "fn record_checked_calculate ( )"
+      }
+    ]
+  },
+  "attribute_audit": {
+    "added_globally": {
+      "# [ cfg ( all ( test , target_arch = \"x86_64\" ) ) ]": 2,
+      "# [ cfg ( test ) ]": 3
+    },
+    "removed_globally": {}
+  },
+  "string_audit": {
+    "items_and_tests_old_total": 175,
+    "items_and_tests_new_total": 175,
+    "items_and_tests_added": {},
+    "items_and_tests_removed": {},
+    "all_files_old_total": 181,
+    "all_files_new_total": 183,
+    "all_files_added": {
+      "\"x86_64\"": 2
+    },
+    "all_files_removed": {}
+  },
+  "new_structural_residue": {
+    "mod.rs": [
+      {
+        "kind": "doc_inner",
+        "lines": [
+          1,
+          7
+        ],
+        "text": "//! Causal, allocation-free time-varying loudness for real-time use. //! //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter` //! (everything after it, with `nl_stage` inside) under a `denormal` guard. //! `frame` holds the frozen output ABI, `reference` an offline twin used by //! the tests. `checked` holds the checked controller, `fast_x86` the speculative //! x86 path, `sink` the output buffers, and `push_hooks` the push observation points."
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          9,
+          9
+        ],
+        "text": "mod checked ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          10,
+          10
+        ],
+        "text": "mod denormal ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          11,
+          11
+        ],
+        "text": "mod diagnostics ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          12,
+          12
+        ],
+        "text": "mod emitter ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          13,
+          14
+        ],
+        "text": "# [ cfg ( target_arch = \"x86_64\" ) ] mod fast_x86 ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          15,
+          15
+        ],
+        "text": "mod frame ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          16,
+          16
+        ],
+        "text": "mod nl_stage ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          17,
+          17
+        ],
+        "text": "mod push_hooks ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          18,
+          19
+        ],
+        "text": "# [ cfg ( feature = \"internals\" ) ] mod reference ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          20,
+          20
+        ],
+        "text": "mod sink ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          21,
+          21
+        ],
+        "text": "mod tol_stage ;"
+      },
+      {
+        "kind": "pub_use",
+        "lines": [
+          23,
+          23
+        ],
+        "text": "pub use diagnostics :: { DiagnosticSnapshotV1 , FrameQualityV1 } ;"
+      },
+      {
+        "kind": "pub_use",
+        "lines": [
+          24,
+          24
+        ],
+        "text": "pub use frame :: { FrameFlags , StreamFrame , N_WARMUP_FRAMES } ;"
+      },
+      {
+        "kind": "pub_use",
+        "lines": [
+          25,
+          26
+        ],
+        "text": "# [ cfg ( feature = \"internals\" ) ] pub use reference :: zwtv_reference_zerostate ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          28,
+          28
+        ],
+        "text": "use crate :: error :: StreamUsageError ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          29,
+          29
+        ],
+        "text": "use crate :: numeric_guard :: { read_rounding_environment , RoundingEnvironment } ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          30,
+          30
+        ],
+        "text": "use crate :: types :: FieldType ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          31,
+          31
+        ],
+        "text": "use crate :: zwtv :: grid :: { DEC_FACTOR , OUT_DECIM } ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          32,
+          32
+        ],
+        "text": "use denormal :: DenormalGuard ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          33,
+          33
+        ],
+        "text": "use emitter :: FrameEmitter ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          34,
+          35
+        ],
+        "text": "# [ cfg ( all ( test , target_arch = \"x86_64\" ) ) ] use push_hooks :: Due ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          36,
+          37
+        ],
+        "text": "# [ cfg ( test ) ] use push_hooks :: DueSlot ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          38,
+          38
+        ],
+        "text": "use push_hooks :: { NoPushHooks , PushHooks } ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          39,
+          39
+        ],
+        "text": "use sink :: FrameSink ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          40,
+          41
+        ],
+        "text": "# [ cfg ( all ( test , target_arch = \"x86_64\" ) ) ] use tol_stage :: SpecEmission ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          42,
+          43
+        ],
+        "text": "# [ cfg ( test ) ] use tol_stage :: TolKernel ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          44,
+          44
+        ],
+        "text": "use tol_stage :: TolStage ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          46,
+          47
+        ],
+        "text": "# [ cfg ( test ) ] mod test_stream_hooks ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          49,
+          52
+        ],
+        "text": "/// Test-only stream hook scheduler. /// Completely absent from default product builds (`#[cfg(test)]`). # [ cfg ( test ) ] pub mod stream_hooks ;"
+      },
+      {
+        "kind": "impl_shell",
+        "lines": [
+          125,
+          392
+        ],
+        "open": "impl ZwtvStream {",
+        "close": "}"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          477,
+          478
+        ],
+        "text": "# [ cfg ( test ) ] mod containment_tests ;"
+      },
+      {
+        "kind": "mod_decl",
+        "lines": [
+          480,
+          488
+        ],
+        "text": "# [ cfg ( test ) ] # [ cfg_attr ( target_arch = \"x86_64\" , expect ( clippy :: undocumented_unsafe_blocks , reason = \"unsafe blocks from 0.1.0 without SAFETY comments; remove once documented\" ) ) ] mod tests ;"
+      }
+    ],
+    "checked.rs": [
+      {
+        "kind": "use",
+        "lines": [
+          1,
+          1
+        ],
+        "text": "use super :: emitter :: FrameEmitter ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          2,
+          2
+        ],
+        "text": "use super :: push_hooks :: PushHooks ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          3,
+          3
+        ],
+        "text": "use super :: sink :: FrameSink ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          4,
+          4
+        ],
+        "text": "use super :: tol_stage :: TolKernel ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          5,
+          5
+        ],
+        "text": "use super :: FrameFlags ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          6,
+          6
+        ],
+        "text": "use crate :: numeric_guard :: DomainFault ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          7,
+          7
+        ],
+        "text": "use crate :: zwtv :: grid :: DEC_FACTOR ;"
+      },
+      {
+        "kind": "impl_shell",
+        "lines": [
+          9,
+          60
+        ],
+        "open": "impl super :: ZwtvStream {",
+        "close": "}"
+      }
+    ],
+    "fast_x86.rs": [
+      {
+        "kind": "use",
+        "lines": [
+          1,
+          1
+        ],
+        "text": "use super :: checked :: push_checked_range_on_kernel ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          2,
+          2
+        ],
+        "text": "use super :: emitter :: { DownstreamDue , FrameEmitter } ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          3,
+          3
+        ],
+        "text": "use super :: push_hooks :: { Due , PushHooks } ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          4,
+          4
+        ],
+        "text": "use super :: sink :: FrameSink ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          5,
+          6
+        ],
+        "text": "# [ cfg ( test ) ] use super :: test_stream_hooks ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          7,
+          7
+        ],
+        "text": "use super :: tol_stage ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          8,
+          8
+        ],
+        "text": "use super :: tol_stage :: { SpecEmission , TolKernel , STREAM_BLOCK_LEN , STREAM_MAX_EMISSIONS } ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          9,
+          9
+        ],
+        "text": "use super :: FrameFlags ;"
+      },
+      {
+        "kind": "impl_shell",
+        "lines": [
+          11,
+          191
+        ],
+        "open": "impl super :: ZwtvStream {",
+        "close": "}"
+      }
+    ],
+    "sink.rs": [
+      {
+        "kind": "use",
+        "lines": [
+          1,
+          1
+        ],
+        "text": "use super :: diagnostics :: FrameQualityV1 ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          2,
+          2
+        ],
+        "text": "use super :: frame :: StreamFrame ;"
+      }
+    ],
+    "push_hooks.rs": [
+      {
+        "kind": "use",
+        "lines": [
+          1,
+          2
+        ],
+        "text": "# [ cfg ( target_arch = \"x86_64\" ) ] use super :: emitter :: DownstreamDue ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          3,
+          3
+        ],
+        "text": "use super :: emitter :: FrameEmitter ;"
+      },
+      {
+        "kind": "use",
+        "lines": [
+          4,
+          4
+        ],
+        "text": "use super :: tol_stage :: TolKernel ;"
+      }
+    ]
+  },
+  "old_structural_residue": [
+    {
+      "kind": "doc_inner",
+      "name": "module_doc",
+      "lines": [
+        1,
+        6
+      ],
+      "preview": "//! Causal, allocation-free time-varying loudness for real-time use. //! //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter` //! (everything after it, with `nl_stage` inside) under a `denormal` guard. //! `frame` holds the frozen output ABI, `reference` an offline twin used by //! the tests."
+    },
+    {
+      "kind": "mod_decl",
+      "name": "denormal",
+      "lines": [
+        8,
+        8
+      ],
+      "preview": "mod denormal ;"
+    },
+    {
+      "kind": "mod_decl",
+      "name": "diagnostics",
+      "lines": [
+        9,
+        9
+      ],
+      "preview": "mod diagnostics ;"
+    },
+    {
+      "kind": "mod_decl",
+      "name": "emitter",
+      "lines": [
+        10,
+        10
+      ],
+      "preview": "mod emitter ;"
+    },
+    {
+      "kind": "mod_decl",
+      "name": "frame",
+      "lines": [
+        11,
+        11
+      ],
+      "preview": "mod frame ;"
+    },
+    {
+      "kind": "mod_decl",
+      "name": "nl_stage",
+      "lines": [
+        12,
+        12
+      ],
+      "preview": "mod nl_stage ;"
+    },
+    {
+      "kind": "mod_decl",
+      "name": "reference",
+      "lines": [
+        13,
+        14
+      ],
+      "preview": "# [ cfg ( feature = \"internals\" ) ] mod reference ;"
+    },
+    {
+      "kind": "mod_decl",
+      "name": "tol_stage",
+      "lines": [
+        15,
+        15
+      ],
+      "preview": "mod tol_stage ;"
+    },
+    {
+      "kind": "pub_use",
+      "name": "diagnostics :: { DiagnosticSnapshotV1 , FrameQualityV1 }",
+      "lines": [
+        17,
+        17
+      ],
+      "preview": "pub use diagnostics :: { DiagnosticSnapshotV1 , FrameQualityV1 } ;"
+    },
+    {
+      "kind": "pub_use",
+      "name": "frame :: { FrameFlags , StreamFrame , N_WARMUP_FRAMES }",
+      "lines": [
+        18,
+        18
+      ],
+      "preview": "pub use frame :: { FrameFlags , StreamFrame , N_WARMUP_FRAMES } ;"
+    },
+    {
+      "kind": "pub_use",
+      "name": "reference :: zwtv_reference_zerostate",
+      "lines": [
+        19,
+        20
+      ],
+      "preview": "# [ cfg ( feature = \"internals\" ) ] pub use reference"
+    },
+    {
+      "kind": "use",
+      "name": "crate :: error :: StreamUsageError",
+      "lines": [
+        22,
+        22
+      ],
+      "preview": "use crate :: error :: StreamUsageError ;"
+    },
+    {
+      "kind": "use",
+      "name": "crate :: numeric_guard :: { read_rounding_environment , DomainFault , RoundingEnvironment }",
+      "lines": [
+        23,
+        23
+      ],
+      "preview": "use crate :: numeric_guard :: { read_rounding_environment , DomainFault , RoundingEnvironment }"
+    },
+    {
+      "kind": "use",
+      "name": "crate :: types :: FieldType",
+      "lines": [
+        24,
+        24
+      ],
+      "preview": "use crate :: types :: FieldType ;"
+    },
+    {
+      "kind": "use",
+      "name": "crate :: zwtv :: grid :: { DEC_FACTOR , OUT_DECIM }",
+      "lines": [
+        25,
+        25
+      ],
+      "preview": "use crate :: zwtv :: grid :: { DEC_FACTOR , OUT_DECIM }"
+    },
+    {
+      "kind": "use",
+      "name": "denormal :: DenormalGuard",
+      "lines": [
+        26,
+        26
+      ],
+      "preview": "use denormal :: DenormalGuard ;"
+    },
+    {
+      "kind": "use",
+      "name": "emitter :: DownstreamDue",
+      "lines": [
+        27,
+        28
+      ],
+      "preview": "# [ cfg ( target_arch = \"x86_64\" ) ] use emitter ::"
+    },
+    {
+      "kind": "use",
+      "name": "emitter :: FrameEmitter",
+      "lines": [
+        29,
+        29
+      ],
+      "preview": "use emitter :: FrameEmitter ;"
+    },
+    {
+      "kind": "use",
+      "name": "tol_stage :: { SpecEmission , STREAM_BLOCK_LEN , STREAM_MAX_EMISSIONS }",
+      "lines": [
+        30,
+        31
+      ],
+      "preview": "# [ cfg ( target_arch = \"x86_64\" ) ] use tol_stage ::"
+    },
+    {
+      "kind": "use",
+      "name": "tol_stage :: { TolKernel , TolStage }",
+      "lines": [
+        32,
+        32
+      ],
+      "preview": "use tol_stage :: { TolKernel , TolStage } ;"
+    },
+    {
+      "kind": "impl",
+      "name": "ZwtvStream",
+      "lines": [
+        528,
+        1021
+      ],
+      "preview": "impl ZwtvStream { /// Creates a stream. /// /// Two details depend on how the compiler built this crate, not on the /// source: with the scalar backend, construction may or may not leave the /// inexact (PE) status flag set in MXCSR; and a scalar stream created /// under a rounding mode other than round-to-nearest may or may not carry /// filter coefficients rounded in that mode, which then shows in the /// output of the legacy `push`/`flush`. `push_with_quality` and /// `flush_with_quality` reject streams created under such a rounding mode"
+    },
+    {
+      "kind": "mod_decl",
+      "name": "containment_tests",
+      "lines": [
+        1295,
+        1296
+      ],
+      "preview": "# [ cfg ( test ) ] mod containment_tests ;"
+    }
+  ],
+  "pass": true
+}
