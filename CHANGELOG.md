@@ -10,6 +10,12 @@ happened in a private repository and is not published.
 
 ### Changed
 
+- On aarch64 (Linux, and macOS on Apple Silicon), batch calls and the
+  stream now take the same scalar fast path as x86-64 when the
+  floating-point environment qualifies: round to nearest, every trap
+  disabled, the default-NaN and alternate handling modes off (flush-to-zero
+  either way). Output is bit for bit unchanged. Any other environment
+  still runs on the checked path.
 - Lower the architecture gate's per-file limit on product code lines under
   `zwtv` from 740 to 550.
 - Validate bilingual behaviour-contract test references against Rust test

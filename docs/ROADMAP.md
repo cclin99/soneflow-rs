@@ -1,5 +1,5 @@
 # soneflow project roadmap
-> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-11-30
+> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-03
 
 Current state (0.3.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30.
 
@@ -59,7 +59,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 ## 5. Cross-platform: Linux (Ubuntu) and Apple M series
 
-**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute on the checked scalar path; there is no fast path and no NEON kernel yet. The points below are the parts that do not depend on the platform by design:
+**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute on the scalar path: in a qualified floating-point environment they take the same scalar fast path as x86-64, otherwise the checked path. There is no NEON kernel yet. The points below are the parts that do not depend on the platform by design:
 
 - Pure Rust with pure Rust dependencies (thiserror, hound, criterion); no platform-specific system calls.
 - The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation and the scalar path is taken automatically.
@@ -72,7 +72,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 | Platform | Build / correctness | SIMD acceleration |
 |---|---|---|
 | Windows / Linux x86-64 | ✅ (CI) | AVX2+FMA (runtime detection) |
-| Linux aarch64, Apple M series | ✅ (CI), scalar on the checked path, no fast path; frozen hashes asserted on Linux, printed on macOS | NEON kernel pending (see below) |
+| Linux aarch64, Apple M series | ✅ (CI), scalar: fast path in a qualified floating-point environment, checked path otherwise; frozen hashes asserted on Linux, printed on macOS | NEON kernel pending (see below) |
 
 **Closed when aarch64 entered CI:**
 
@@ -82,9 +82,13 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 - The frozen values of `hash_gate` are grouped by (operating system, architecture): Linux aarch64 asserts the two scalar snapshots; macOS has none and prints.
 - The Python N hashes for Linux aarch64 are frozen from the dump on that runner and asserted; macOS has none and prints.
 
+**Added after that:**
+
+- The scalar fast path: in a qualified floating-point environment (FPCR set to round to nearest, every trap disabled, the default-NaN and alternate handling modes off; flush-to-zero either way) batch and stream take the same scalar fast path as x86-64; any other environment stays on the checked path. The output is the same bit for bit either way.
+
 **Not done yet on aarch64:**
 
-- The fast path: batch and stream run on the checked path throughout.
+- The NEON kernel (below).
 
 **Apple M series NEON kernel (next main line):**
 

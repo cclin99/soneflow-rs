@@ -10,7 +10,9 @@
 //!   reads its floating-point environment once: `unit_qualified` when it
 //!   never restores it, `capture_unit_env` when a replay may restore it. On
 //!   x86_64 that is MXCSR, and the unit is **qualified** when the word passes
-//!   `is_mxcsr_qualified`; other targets are never qualified. Only qualified
+//!   `is_mxcsr_qualified`. On aarch64 it is FPCR (plus FPSR when a replay may
+//!   restore it), and the unit is qualified when FPCR passes
+//!   `is_fpcr_qualified`. Other targets are never qualified. Only qualified
 //!   units take a fast path.
 //! - **D0**: the qualified fast path. Its entry predicate checks the stored
 //!   state with integer operations only (`is_nonnegative_bounded`); if that

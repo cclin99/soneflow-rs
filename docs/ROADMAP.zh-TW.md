@@ -1,5 +1,5 @@
 # soneflow 專案 Roadmap
-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-11-30
+> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-03
 
 目前狀態（0.3.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。
 
@@ -59,7 +59,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 
 ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
 
-**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，走 scalar 的檢查路徑；還沒有快路徑，也沒有 NEON kernel。以下是設計上與平台無關的部分：
+**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，走 scalar 路徑：浮點環境合格時走與 x86-64 相同的 scalar 快路徑，否則走檢查路徑。還沒有 NEON kernel。以下是設計上與平台無關的部分：
 
 - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
 - AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
@@ -72,7 +72,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 | 平台 | 編譯/正確性 | SIMD 加速 |
 |---|---|---|
 | Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
-| Linux aarch64、Apple M 系列 | ✅（CI），scalar、檢查路徑，沒有快路徑；凍結雜湊在 Linux 斷言、在 macOS 只印出 | 待補 NEON kernel（見下） |
+| Linux aarch64、Apple M 系列 | ✅（CI），scalar：浮點環境合格時走快路徑，否則走檢查路徑；凍結雜湊在 Linux 斷言、在 macOS 只印出 | 待補 NEON kernel（見下） |
 
 **aarch64 進 CI 時補上的：**
 
@@ -82,9 +82,13 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 - `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。
 - Linux aarch64 的 Python N 雜湊已從那個 runner 的 dump 凍結並斷言；macOS 沒有凍結值、只印出。
 
+**之後補上的：**
+
+- scalar 快路徑：浮點環境合格時（FPCR 設為捨入到最近、所有陷阱關閉、default-NaN 與替代處理模式關閉；flush-to-zero 開或關都可以），批次與串流走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。兩種情況的輸出逐位元相同。
+
 **aarch64 還沒做的：**
 
-- 快路徑：aarch64 的批次與串流目前全程走檢查路徑。
+- NEON kernel（見下）。
 
 **Apple M 系列 NEON kernel（下一個主線項目）：**
 

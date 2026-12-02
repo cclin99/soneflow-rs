@@ -126,7 +126,8 @@ impl ZwtvStream {
     ///
     /// Two details depend on how the compiler built this crate, not on the
     /// source: with the scalar backend, construction may or may not leave the
-    /// inexact (PE) status flag set in MXCSR; and a scalar stream created
+    /// inexact status flag set (PE in MXCSR on x86_64, IXC in FPSR on
+    /// aarch64); and a scalar stream created
     /// under a rounding mode other than round-to-nearest may or may not carry
     /// filter coefficients rounded in that mode, which then shows in the
     /// output of the legacy `push`/`flush`. `push_with_quality` and
