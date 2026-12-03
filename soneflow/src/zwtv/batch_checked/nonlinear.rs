@@ -21,7 +21,7 @@ fn nl_band_entry_fallback(
     t: usize,
     band: usize,
 ) -> Result<f64, Fault> {
-    // D0 entry failure: no speculation occurred, no MXCSR restore, delegate frame `t` to R
+    // D0 entry failure: no speculation occurred, no environment restore, delegate frame `t` to R
     // without modifying/zeroing state or seed so R determines exact coordinate, reason & state.
     state
         .advance_frame_checked(row_t, next, b)
@@ -118,7 +118,7 @@ pub(super) fn nl_band<H: NlHooks>(
     ctx: StageCtx,
     hooks: H,
 ) -> Result<(), Fault> {
-    // Read the worker MXCSR once before seed and frame computation.
+    // Read the worker's floating-point environment once before seed and frame computation.
     let qualified = ctx.qualified && unit_qualified();
     hooks.on_unit(qualified);
     let mut unit = ScalarBand {

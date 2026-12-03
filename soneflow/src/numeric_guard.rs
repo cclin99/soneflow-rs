@@ -101,8 +101,8 @@ pub(crate) fn classify_nonnegative_bounded(value: f64, upper: f64) -> Result<(),
 /// Pure integer D0 entry predicate bit-exact equivalent to
 /// `classify_nonnegative_bounded(value, upper).is_ok()` for any positive finite `upper`.
 /// Accepts `+0.0`, `-0.0`, and finite positive values `<= upper`; rejects NaN, ±Inf,
-/// negative non-zero (including negative subnormals under DAZ), and values `> upper`.
-/// Uses integer bit operations only (zero FP comparisons, zero MXCSR flag effects).
+/// negative non-zero (including negative subnormals flushed on input), and values `> upper`.
+/// Uses integer bit operations only (zero FP comparisons, zero FP status flag effects).
 #[inline(always)]
 pub(crate) fn is_nonnegative_bounded(value: f64, upper: f64) -> bool {
     let bits = value.to_bits();

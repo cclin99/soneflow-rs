@@ -78,13 +78,13 @@ impl TwHooks for CtxTwHooks<'_> {
 #[cold]
 #[inline(never)]
 fn tw_entry_fallback(state: &mut TwState, value: f64, i: usize) -> Result<f64, SoneflowError> {
-    // D0 entry failure: no speculation, no MXCSR restore, delegate frame `i` to R.
+    // D0 entry failure: no speculation, no environment restore, delegate frame `i` to R.
     state
         .advance_checked(value)
         .map_err(|r| batch_guard::fault(Stage::TemporalWeighting, r, i, None))
 }
 
-/// Every frame through R (unqualified MXCSR).
+/// Every frame through R (unqualified floating-point environment).
 #[inline(never)]
 fn temporal_checked_loop<H: TwHooks>(
     state: &mut TwState,
@@ -106,12 +106,12 @@ fn temporal_checked_loop<H: TwHooks>(
 }
 
 /// The stage (terms: see `crate::numeric_guard`): the unchecked step with
-/// per-frame entry checks when the MXCSR qualifies, otherwise R.
+/// per-frame entry checks when the unit's environment qualifies, otherwise R.
 pub(super) fn temporal_with<H: TwHooks>(
     values: &[f64],
     mut hooks: H,
 ) -> Result<Vec<f64>, SoneflowError> {
-    // The caller reads MXCSR once before `TwState::new()` coefficient construction.
+    // The caller reads the FP environment once before `TwState::new()` coefficient construction.
     let qualified = unit_qualified();
     hooks.on_stage(qualified);
     let mut state = TwState::new();

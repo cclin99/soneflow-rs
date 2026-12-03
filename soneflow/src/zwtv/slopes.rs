@@ -15,7 +15,7 @@ const N_BARK: usize = 240;
 /// `(n_out, 240)`. Both buffers are resized in place, so their capacity is
 /// reused across calls.
 ///
-/// Each Rayon frame task reads its own MXCSR once before its first
+/// Each Rayon frame task reads its own floating-point environment once before its first
 /// `calc_slopes_into` walk; qualified tasks omit output domain validation (D0),
 /// while unqualified tasks record their `out_idx` so the caller validates them
 /// in R's exact `(frame, band)` order (terms: see `crate::numeric_guard`).
