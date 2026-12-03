@@ -111,6 +111,9 @@ fn flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly() {
 
 /// T4: DN = 1 does not qualify: every push falls back to the checked path,
 /// with the bits of the default environment, and DN is still 1 afterwards.
+/// The default-environment reference takes the fast path, so this test is
+/// also the evidence that, in the default environment (FZ = 0), the fast path
+/// gives the bits of the checked path.
 #[cfg(target_arch = "aarch64")]
 #[test]
 fn default_nan_caller_falls_back_with_unchanged_bits() {
@@ -125,6 +128,14 @@ fn default_nan_caller_falls_back_with_unchanged_bits() {
     assert_eq!(
         with_dn.env_after_pushes, dn,
         "DN is still 1 after the calls"
+    );
+    assert_eq!(
+        reference.counts.env_fallbacks, 0,
+        "the default environment qualifies: no environment fallback"
+    );
+    assert_eq!(
+        reference.counts.spec_blocks, 20,
+        "one speculative block per push"
     );
 }
 
