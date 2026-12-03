@@ -1,0 +1,8 @@
+{
+  "command": "python import r2_driver during read-only summary inspection",
+  "cwd": "acceptance root",
+  "exit_code": 1,
+  "tail": [
+    "PermissionError from module initialization trying to rewrite .gitattributes outside default sandbox. No product change. Read repeated directly without importing the write-capable helper; exit 0."
+  ]
+}

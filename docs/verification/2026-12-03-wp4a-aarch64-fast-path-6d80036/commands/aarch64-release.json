@@ -1,0 +1,35 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--release",
+    "--target",
+    "aarch64-unknown-linux-gnu",
+    "--lib"
+  ],
+  "cwd": "repo/soneflow",
+  "env_overrides": {
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\build-arm"
+  },
+  "start": "2026-12-03T08:18:47.305375+08:00",
+  "end": "2026-12-03T08:19:09.671996+08:00",
+  "exit_code": 0,
+  "tail": [
+    "   Compiling crossbeam-utils v0.8.22",
+    "   Compiling proc-macro2 v1.0.106",
+    "   Compiling crossbeam-epoch v0.9.20",
+    "   Compiling unicode-ident v1.0.24",
+    "   Compiling quote v1.0.46",
+    "   Compiling crossbeam-deque v0.8.7",
+    "   Compiling rayon-core v1.13.0",
+    "   Compiling thiserror v1.0.69",
+    "   Compiling either v1.16.0",
+    "   Compiling syn v2.0.119",
+    "   Compiling rayon v1.12.0",
+    "   Compiling thiserror-impl v1.0.69",
+    "   Compiling soneflow v0.3.0 (<WORK_DIR>\\repo\\soneflow)",
+    "    Finished `release` profile [optimized] target(s) in 22.32s"
+  ]
+}

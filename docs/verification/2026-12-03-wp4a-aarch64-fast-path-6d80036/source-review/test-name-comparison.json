@@ -1,0 +1,34 @@
+{
+  "default": {
+    "old_count": 143,
+    "new_count": 151,
+    "removed": [],
+    "added": [
+      "numeric_guard::test_env::x86_words_match_the_former_hand_written_values",
+      "numeric_guard::tests::fpcr_qualification_predicate_truth_table",
+      "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+      "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+      "zwtv::stream::env_tests::cold_replay_in_a_later_block_starts_from_that_block_entry_flags",
+      "zwtv::stream::env_tests::cold_replay_starts_from_the_block_entry_flags",
+      "zwtv::stream::env_tests::directed_rounding_at_call_or_creation_falls_back",
+      "zwtv::stream::env_tests::enabled_trap_falls_back"
+    ],
+    "subset": true
+  },
+  "internals": {
+    "old_count": 143,
+    "new_count": 151,
+    "removed": [],
+    "added": [
+      "numeric_guard::test_env::x86_words_match_the_former_hand_written_values",
+      "numeric_guard::tests::fpcr_qualification_predicate_truth_table",
+      "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+      "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+      "zwtv::stream::env_tests::cold_replay_in_a_later_block_starts_from_that_block_entry_flags",
+      "zwtv::stream::env_tests::cold_replay_starts_from_the_block_entry_flags",
+      "zwtv::stream::env_tests::directed_rounding_at_call_or_creation_falls_back",
+      "zwtv::stream::env_tests::enabled_trap_falls_back"
+    ],
+    "subset": true
+  }
+}

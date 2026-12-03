@@ -1,0 +1,14 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "<WORK_DIR>\\repo",
+    "status",
+    "--short"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 0.1385178565979004,
+  "tail": []
+}

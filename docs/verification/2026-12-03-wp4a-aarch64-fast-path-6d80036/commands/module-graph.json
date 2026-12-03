@@ -1,0 +1,39 @@
+{
+  "command": [
+    "python",
+    "tools/module_graph.py",
+    "soneflow/src"
+  ],
+  "cwd": "repo",
+  "env_overrides": {},
+  "start": "2026-12-03T08:19:29.211868+08:00",
+  "end": "2026-12-03T08:19:30.683440+08:00",
+  "exit_code": 0,
+  "tail": [
+    "  crate::zwtv::batch_checked::validate -> crate::batch_guard, crate::error, crate::numeric_guard, crate::zwtv::grid",
+    "  crate::zwtv::nonlinear_decay -> crate::simd, crate::zwtv::nonlinear_decay::avx2, crate::zwtv::nonlinear_decay::params, crate::zwtv::nonlinear_decay::scalar, crate::zwtv::par",
+    "  crate::zwtv::nonlinear_decay::avx2 -> crate::numeric_guard, crate::zwtv::nonlinear_decay::params, crate::zwtv::nonlinear_decay::scalar, crate::zwtv::par",
+    "  crate::zwtv::nonlinear_decay::params -> crate::zwtv::grid",
+    "  crate::zwtv::nonlinear_decay::scalar -> crate::numeric_guard, crate::zwtv::nonlinear_decay::params, crate::zwtv::par",
+    "  crate::zwtv::processor -> crate::batch_guard, crate::core::bark_axis, crate::core::main_loudness, crate::error, crate::types, crate::zwtv::batch_checked, crate::zwtv::grid, crate::zwtv::nonlinear_decay, crate::zwtv::par, crate::zwtv::slopes, crate::zwtv::third_octave_levels",
+    "  crate::zwtv::slopes -> crate::core::calc_slopes, crate::numeric_guard, crate::zwtv::grid",
+    "  crate::zwtv::stream -> crate::core::main_loudness, crate::error, crate::numeric_guard, crate::simd, crate::types, crate::zwtv::grid, crate::zwtv::stream::denormal, crate::zwtv::stream::diagnostics, crate::zwtv::stream::emitter, crate::zwtv::stream::frame, crate::zwtv::stream::push_hooks, crate::zwtv::stream::reference, crate::zwtv::stream::sink, crate::zwtv::stream::tol_stage",
+    "  crate::zwtv::stream::checked -> crate::numeric_guard, crate::zwtv::grid, crate::zwtv::stream, crate::zwtv::stream::emitter, crate::zwtv::stream::push_hooks, crate::zwtv::stream::sink, crate::zwtv::stream::tol_stage",
+    "  crate::zwtv::stream::denormal -> crate::numeric_guard",
+    "  crate::zwtv::stream::diagnostics -> crate::zwtv::stream::diagnostics::coverage",
+    "  crate::zwtv::stream::emitter -> crate::core::calc_slopes, crate::core::main_loudness, crate::numeric_guard, crate::sone2phon, crate::types, crate::zwtv::grid, crate::zwtv::stream::diagnostics, crate::zwtv::stream::frame, crate::zwtv::stream::nl_stage, crate::zwtv::temporal_weighting",
+    "  crate::zwtv::stream::fast -> crate::numeric_guard, crate::zwtv::stream, crate::zwtv::stream::checked, crate::zwtv::stream::emitter, crate::zwtv::stream::push_hooks, crate::zwtv::stream::sink, crate::zwtv::stream::tol_stage",
+    "  crate::zwtv::stream::nl_stage -> crate::numeric_guard, crate::zwtv::nonlinear_decay",
+    "  crate::zwtv::stream::push_hooks -> crate::zwtv::stream::emitter, crate::zwtv::stream::tol_stage",
+    "  crate::zwtv::stream::reference -> crate::core::calc_slopes, crate::core::main_loudness, crate::simd, crate::types, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::stream::denormal, crate::zwtv::stream::nl_stage, crate::zwtv::temporal_weighting, crate::zwtv::third_octave_levels",
+    "  crate::zwtv::stream::sink -> crate::zwtv::stream::diagnostics, crate::zwtv::stream::frame",
+    "  crate::zwtv::stream::tol_stage -> crate::numeric_guard, crate::zwtv::grid, crate::zwtv::third_octave_levels",
+    "  crate::zwtv::temporal_weighting -> crate::numeric_guard, crate::zwtv::grid",
+    "  crate::zwtv::third_octave_levels -> crate::simd, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::avx2, crate::zwtv::third_octave_levels::coeffs, crate::zwtv::third_octave_levels::scalar",
+    "  crate::zwtv::third_octave_levels::avx2 -> crate::numeric_guard, crate::tables, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::coeffs",
+    "  crate::zwtv::third_octave_levels::coeffs -> crate::dsp::sos, crate::tables, crate::zwtv::grid",
+    "  crate::zwtv::third_octave_levels::scalar -> crate::dsp::sos, crate::numeric_guard, crate::tables, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::coeffs",
+    "",
+    "cycles (strongly connected components > 1): 0"
+  ]
+}

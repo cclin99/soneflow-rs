@@ -1,0 +1,33 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "<WORK_DIR>\\repo",
+    "diff",
+    "--stat",
+    "6d80036",
+    "08aba63",
+    "--",
+    "README.md",
+    "README.zh-TW.md",
+    "soneflow/src/numeric_guard.rs",
+    "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "soneflow/src/zwtv/batch_checked/temporal.rs",
+    "soneflow/src/zwtv/slopes.rs",
+    "soneflow/src/zwtv/stream/env_tests.rs"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 0.32389330863952637,
+  "tail": [
+    " README.md                                    |  2 +-",
+    " README.zh-TW.md                              |  2 +-",
+    " soneflow/src/numeric_guard.rs                |  4 ++--",
+    " soneflow/src/zwtv/batch_checked/nonlinear.rs |  4 ++--",
+    " soneflow/src/zwtv/batch_checked/temporal.rs  |  8 ++++----",
+    " soneflow/src/zwtv/slopes.rs                  |  2 +-",
+    " soneflow/src/zwtv/stream/env_tests.rs        | 11 +++++++++++",
+    " 7 files changed, 22 insertions(+), 11 deletions(-)"
+  ]
+}

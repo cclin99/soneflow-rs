@@ -1,0 +1,26 @@
+soneflow/src/numeric_guard.rs:10://!   reads its floating-point environment once: `unit_qualified` when it
+soneflow/src/numeric_guard.rs:11://!   never restores it, `capture_unit_env` when a replay may restore it. On
+soneflow/src/numeric_guard.rs:23://!   its entry state with the entry environment restored (`restore_unit_env`).
+soneflow/src/numeric_guard.rs:149:pub(crate) fn unit_qualified() -> bool {
+soneflow/src/numeric_guard.rs:185:/// For units that may replay: the replay restores it with `restore_unit_env`.
+soneflow/src/numeric_guard.rs:191:pub(crate) fn capture_unit_env() -> Option<UnitEnv> {
+soneflow/src/numeric_guard.rs:209:/// `capture_unit_env` already qualified, without qualifying it again: the
+soneflow/src/numeric_guard.rs:215:pub(crate) fn read_unit_env() -> Option<UnitEnv> {
+soneflow/src/numeric_guard.rs:246:pub(crate) fn restore_unit_env(env: UnitEnv) {
+soneflow/src/zwtv/batch_checked/avx2.rs:7:use super::shared::{unit_qualified, Fault, StageCtx};
+soneflow/src/zwtv/batch_checked/avx2.rs:592:    let qualified = ctx.qualified && unit_qualified();
+soneflow/src/zwtv/batch_checked/levels.rs:41:    crate::numeric_guard::restore_unit_env(entry_env);
+soneflow/src/zwtv/batch_checked/levels.rs:152:    crate::numeric_guard::restore_unit_env(entry_env);
+soneflow/src/zwtv/batch_checked/levels.rs:175:    crate::numeric_guard::restore_unit_env(entry_env);
+soneflow/src/zwtv/batch_checked/levels.rs:218:            block_entry_env = crate::numeric_guard::read_unit_env().unwrap_or(entry_env);
+soneflow/src/zwtv/batch_checked/levels.rs:328:        let entry_env = crate::numeric_guard::capture_unit_env();
+soneflow/src/zwtv/batch_checked/nonlinear.rs:8:use super::shared::{dispatch, unit_qualified, Fault, StageCtx};
+soneflow/src/zwtv/batch_checked/nonlinear.rs:122:    let qualified = ctx.qualified && unit_qualified();
+soneflow/src/zwtv/batch_checked/nonlinear.rs:152:        qualified: unit_qualified(),
+soneflow/src/zwtv/batch_checked/shared.rs:21:pub(super) use crate::numeric_guard::unit_qualified;
+soneflow/src/zwtv/batch_checked/temporal.rs:5:use super::shared::unit_qualified;
+soneflow/src/zwtv/batch_checked/temporal.rs:115:    let qualified = unit_qualified();
+soneflow/src/zwtv/slopes.rs:38:            let qualified = crate::numeric_guard::unit_qualified();
+soneflow/src/zwtv/stream/fast.rs:45:                block_entry_env = crate::numeric_guard::read_unit_env().unwrap_or(block_entry_env);
+soneflow/src/zwtv/stream/fast.rs:207:    crate::numeric_guard::restore_unit_env(entry_env);
+soneflow/src/zwtv/stream/mod.rs:305:            crate::numeric_guard::capture_unit_env()

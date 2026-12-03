@@ -1,0 +1,218 @@
+[
+  {
+    "line": 559,
+    "text": "test (macos-15)\tRun cargo test --lib\t2026-12-03T13:53:07.8356510Z test zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits ... ok"
+  },
+  {
+    "line": 580,
+    "text": "test (macos-15)\tRun cargo test --lib\t2026-12-03T13:53:13.5100640Z test result: ok. 138 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.08s"
+  },
+  {
+    "line": 721,
+    "text": "test (macos-15)\tRun cargo test --test hash_gate -- --nocapture\t2026-12-03T13:53:25.7302180Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+  },
+  {
+    "line": 1591,
+    "text": "py (macos-15)\tinstall wheel into clean venv, run smoke suite\t2026-12-03T13:48:03.7837900Z tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  8%]"
+  },
+  {
+    "line": 1592,
+    "text": "py (macos-15)\tinstall wheel into clean venv, run smoke suite\t2026-12-03T13:48:03.8005430Z tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [ 10%]"
+  },
+  {
+    "line": 1637,
+    "text": "py (macos-15)\tinstall wheel into clean venv, run smoke suite\t2026-12-03T13:48:04.4824170Z ____________________ test_bitwise_contract_n_and_time_axis _____________________"
+  },
+  {
+    "line": 1639,
+    "text": "py (macos-15)\tinstall wheel into clean venv, run smoke suite\t2026-12-03T13:48:04.4825410Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))"
+  },
+  {
+    "line": 1640,
+    "text": "py (macos-15)\tinstall wheel into clean venv, run smoke suite\t2026-12-03T13:48:04.4826130Z ___________________ test_bitwise_contract_mosqito_tail_init ____________________"
+  },
+  {
+    "line": 1642,
+    "text": "py (macos-15)\tinstall wheel into clean venv, run smoke suite\t2026-12-03T13:48:04.4827280Z py-contract mosqito_tail: n=0x8347e1379f1f3f43 (dump only, not asserted, on ('darwin', 'aarch64'))"
+  },
+  {
+    "line": 1643,
+    "text": "py (macos-15)\tinstall wheel into clean venv, run smoke suite\t2026-12-03T13:48:04.4828930Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))"
+  },
+  {
+    "line": 2356,
+    "text": "test (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:39.1942679Z test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.55s"
+  },
+  {
+    "line": 2500,
+    "text": "test (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:55.4922967Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+  },
+  {
+    "line": 4310,
+    "text": "py (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:58.2533620Z tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  8%]"
+  },
+  {
+    "line": 4311,
+    "text": "py (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:58.2640206Z tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [ 10%]"
+  },
+  {
+    "line": 4356,
+    "text": "py (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:58.8059892Z ____________________ test_bitwise_contract_n_and_time_axis _____________________"
+  },
+  {
+    "line": 4358,
+    "text": "py (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:58.8061581Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+  },
+  {
+    "line": 4359,
+    "text": "py (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:58.8062425Z ___________________ test_bitwise_contract_mosqito_tail_init ____________________"
+  },
+  {
+    "line": 4361,
+    "text": "py (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:58.8064867Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))"
+  },
+  {
+    "line": 4362,
+    "text": "py (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:58.8065744Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+  },
+  {
+    "line": 6256,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:27:10.8271556Z ^[[36;1m# snapshots were asserted (a green job is not a gate).^[[0m"
+  },
+  {
+    "line": 6436,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:27:47.3641749Z test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.95s"
+  },
+  {
+    "line": 6636,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:20.3891370Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+  },
+  {
+    "line": 6835,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:30.0005395Z cycles: PASS"
+  },
+  {
+    "line": 6836,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:30.0005826Z layers: PASS"
+  },
+  {
+    "line": 6837,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:30.0006243Z unruled: PASS"
+  },
+  {
+    "line": 6838,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:30.0006679Z unsupported: PASS"
+  },
+  {
+    "line": 6839,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:30.0007088Z crap: PASS"
+  },
+  {
+    "line": 6840,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:30.0007352Z size: PASS"
+  },
+  {
+    "line": 6841,
+    "text": "arch\tUNKNOWN STEP\t2026-12-03T13:28:30.0007622Z forbid: PASS"
+  },
+  {
+    "line": 7466,
+    "text": "test (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:25:46.9983587Z test zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits ... ok"
+  },
+  {
+    "line": 7488,
+    "text": "test (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:25:53.8461232Z test result: ok. 138 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.49s"
+  },
+  {
+    "line": 7625,
+    "text": "test (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:25:59.5448345Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+  },
+  {
+    "line": 8518,
+    "text": "py (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:26:21.1490469Z tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  8%]"
+  },
+  {
+    "line": 8519,
+    "text": "py (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:26:21.1659188Z tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [ 10%]"
+  },
+  {
+    "line": 8564,
+    "text": "py (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:26:21.9757519Z ____________________ test_bitwise_contract_n_and_time_axis _____________________"
+  },
+  {
+    "line": 8566,
+    "text": "py (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:26:21.9758412Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))"
+  },
+  {
+    "line": 8567,
+    "text": "py (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:26:21.9759031Z ___________________ test_bitwise_contract_mosqito_tail_init ____________________"
+  },
+  {
+    "line": 8569,
+    "text": "py (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:26:21.9760528Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd (asserted on ('linux', 'aarch64'))"
+  },
+  {
+    "line": 8570,
+    "text": "py (ubuntu-24.04-arm)\tUNKNOWN STEP\t2026-12-03T13:26:21.9761055Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))"
+  },
+  {
+    "line": 9181,
+    "text": "py (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:48.8171548Z tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  8%]"
+  },
+  {
+    "line": 9182,
+    "text": "py (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:48.8289322Z tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [ 10%]"
+  },
+  {
+    "line": 9227,
+    "text": "py (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:49.4268469Z ____________________ test_bitwise_contract_n_and_time_axis ____________________"
+  },
+  {
+    "line": 9229,
+    "text": "py (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:49.4269657Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+  },
+  {
+    "line": 9230,
+    "text": "py (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:49.4270367Z ___________________ test_bitwise_contract_mosqito_tail_init ___________________"
+  },
+  {
+    "line": 9232,
+    "text": "py (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:49.4272759Z py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))"
+  },
+  {
+    "line": 9233,
+    "text": "py (windows-latest)\tUNKNOWN STEP\t2026-12-03T13:26:49.4273690Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+  },
+  {
+    "line": 9809,
+    "text": "coverage-aarch64\tUNKNOWN STEP\t2026-12-03T13:25:45.8410835Z ^[[36;1m# snapshots were asserted (a green job is not a gate).^[[0m"
+  },
+  {
+    "line": 9947,
+    "text": "coverage-aarch64\tUNKNOWN STEP\t2026-12-03T13:26:05.7977258Z test zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits ... ok"
+  },
+  {
+    "line": 9969,
+    "text": "coverage-aarch64\tUNKNOWN STEP\t2026-12-03T13:26:10.4473891Z test result: ok. 138 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.25s"
+  },
+  {
+    "line": 10167,
+    "text": "coverage-aarch64\tUNKNOWN STEP\t2026-12-03T13:26:43.0683080Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+  },
+  {
+    "line": 11544,
+    "text": "test (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:21.8337173Z test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.19s"
+  },
+  {
+    "line": 11692,
+    "text": "test (ubuntu-latest)\tUNKNOWN STEP\t2026-12-03T13:26:27.1433208Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+  },
+  {
+    "line": 12460,
+    "text": "semver\tUNKNOWN STEP\t2026-12-03T13:25:46.4085759Z ^[[1m^[[32m     Summary^[[0m no semver update required"
+  },
+  {
+    "line": 13294,
+    "text": "contracts\tRun python tools/contract_tests.py --lists test-lists\t2026-12-03T13:54:27.3285466Z contract_tests: matched 111/111 references"
+  }
+]

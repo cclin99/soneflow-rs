@@ -1,0 +1,42 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "48782cd",
+    "6d80036",
+    "--",
+    "soneflow/src"
+  ],
+  "cwd": "repo",
+  "env_overrides": {},
+  "start": "2026-12-03T08:15:41.651924+08:00",
+  "end": "2026-12-03T08:15:41.700470+08:00",
+  "exit_code": 0,
+  "tail": [
+    "         out",
+    "     }",
+    " ",
+    "-    #[cfg(all(test, target_arch = \"x86_64\"))]",
+    "+    #[cfg(test)]",
+    "     pub(crate) fn inject_nan_for_test(&mut self) {",
+    "         self.z[0][0] = f64::NAN;",
+    "     }",
+    "@@ -156,7 +155,7 @@ impl TolBandState {",
+    "         }",
+    "     }",
+    " ",
+    "-    #[cfg(all(test, target_arch = \"x86_64\"))]",
+    "+    #[cfg(test)]",
+    "     pub(crate) fn numeric_bits(&self) -> [u64; 9] {",
+    "         [",
+    "             self.z[0][0].to_bits(),",
+    "@@ -171,7 +170,6 @@ impl TolBandState {",
+    "         ]",
+    "     }",
+    " ",
+    "-    #[cfg(any(target_arch = \"x86_64\", test, feature = \"internals\"))]",
+    "     #[inline]",
+    "     pub(crate) fn advance(&mut self, sample: f64) -> f64 {",
+    "         let mut v = sample * self.gain;"
+  ]
+}

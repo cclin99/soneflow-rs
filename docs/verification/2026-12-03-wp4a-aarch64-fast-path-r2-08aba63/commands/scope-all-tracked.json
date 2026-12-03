@@ -1,0 +1,27 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "<WORK_DIR>\\repo",
+    "diff",
+    "--name-only",
+    "6d80036",
+    "08aba63",
+    "--",
+    ".",
+    "::(exclude)data/**"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 0.05900382995605469,
+  "tail": [
+    "README.md",
+    "README.zh-TW.md",
+    "soneflow/src/numeric_guard.rs",
+    "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "soneflow/src/zwtv/batch_checked/temporal.rs",
+    "soneflow/src/zwtv/slopes.rs",
+    "soneflow/src/zwtv/stream/env_tests.rs"
+  ]
+}

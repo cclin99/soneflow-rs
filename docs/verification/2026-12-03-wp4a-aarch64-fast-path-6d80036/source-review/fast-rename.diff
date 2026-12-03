@@ -1,0 +1,130 @@
+--- 48782cd/fast_x86.rs
++++ 6d80036/fast.rs
+@@ -7,24 +7,24 @@
+ use super::tol_stage;
+ use super::tol_stage::{SpecEmission, TolKernel, STREAM_BLOCK_LEN, STREAM_MAX_EMISSIONS};
+ use super::FrameFlags;
++use crate::numeric_guard::UnitEnv;
+ 
+ impl super::ZwtvStream {
+     /// Qualified (D0) path: blocks of up to `STREAM_BLOCK_LEN` samples, each computed
+     /// speculatively on `shadow` and swapped in when it passes (terms: see
+     /// `crate::numeric_guard`).
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     pub(super) fn push_speculative<H: PushHooks>(
+         &mut self,
+         chunk: &[f64],
+         sink: &mut FrameSink<'_>,
+-        mut block_entry_mxcsr: u32,
++        mut block_entry_env: UnitEnv,
+         hooks: &mut H,
+     ) {
+         // Due rule a: all due flags start true at every public push entry.
+         let mut due = Due::all_true();
+         let mut pos = 0usize;
+-        let mut have_block_mxcsr = true;
++        let mut have_block_env = true;
+         let mut emissions = [SpecEmission::ZERO; STREAM_MAX_EMISSIONS];
+ 
+         while pos < chunk.len() {
+@@ -41,14 +41,14 @@
+             let end = (pos + STREAM_BLOCK_LEN)
+                 .min(chunk.len())
+                 .min(hooks.next_sample().unwrap_or(chunk.len()));
+-            if !have_block_mxcsr {
+-                block_entry_mxcsr = crate::numeric_guard::read_unit_mxcsr().unwrap_or(0);
+-            }
+-            have_block_mxcsr = false;
++            if !have_block_env {
++                block_entry_env = crate::numeric_guard::read_unit_env().unwrap_or(block_entry_env);
++            }
++            have_block_env = false;
+             let block = BlockSpan {
+                 pos,
+                 end,
+-                entry_mxcsr: block_entry_mxcsr,
++                entry_env: block_entry_env,
+             };
+             pos = self.push_block(chunk, block, &mut due, &mut emissions, sink, hooks);
+         }
+@@ -56,7 +56,6 @@
+     }
+ 
+     /// One block `chunk[block.pos..block.end]`; returns where the next block starts.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn push_block<H: PushHooks>(
+         &mut self,
+@@ -70,7 +69,7 @@
+         let BlockSpan {
+             pos,
+             end,
+-            entry_mxcsr,
++            entry_env,
+         } = block;
+         let samples = &chunk[pos..end];
+ 
+@@ -108,11 +107,11 @@
+         );
+ 
+         if !outcome.ok {
+-            // D1/D2 failure: do NOT swap; restore block entry MXCSR and replay R checked
++            // D1/D2 failure: do NOT swap; restore the block entry environment and replay R checked
+             // directly on kernel. Cold-path rule: shadow is NOT passed.
+             hooks.check_none_inside(pos, end, "cold replay");
+-            push_cold_replay_with_mxcsr_restore(
+-                entry_mxcsr,
++            push_cold_replay_with_env_restore(
++                entry_env,
+                 &mut self.tol.kernel,
+                 &mut self.tol.sample_phase,
+                 &mut self.emitter,
+@@ -150,7 +149,6 @@
+     /// Deliver a block's buffered emissions in order. A downstream fault
+     /// discards the rest and resets both TOL kernels; the returned ordinal
+     /// (the sample after the faulting emission) is where the next block starts.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn deliver_emissions<H: PushHooks>(
+         &mut self,
+@@ -190,14 +188,13 @@
+     }
+ }
+ 
+-/// Cold replay after D1/D2 failure: restores block-entry MXCSR before the first FP op of replay,
+-/// then runs R's checked controller on `kernel`. Never receives `shadow`.
+-#[cfg(target_arch = "x86_64")]
++/// Cold replay after D1/D2 failure: restores the block-entry environment before the first FP op
++/// of replay, then runs R's checked controller on `kernel`. Never receives `shadow`.
+ #[cold]
+ #[inline(never)]
+ #[allow(clippy::too_many_arguments)]
+-fn push_cold_replay_with_mxcsr_restore(
+-    entry_mxcsr: u32,
++fn push_cold_replay_with_env_restore(
++    entry_env: UnitEnv,
+     kernel: &mut TolKernel,
+     sample_phase: &mut usize,
+     emitter: &mut FrameEmitter,
+@@ -207,15 +204,16 @@
+ ) {
+     #[cfg(test)]
+     test_stream_hooks::record_cold_replay();
+-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
++    crate::numeric_guard::restore_unit_env(entry_env);
++    #[cfg(test)]
++    test_stream_hooks::record_replay_entry_env();
+     push_checked_range_on_kernel(kernel, sample_phase, emitter, consumed_samples, sub, sink);
+ }
+ 
+-/// Bounds of one speculative block within the call, and the MXCSR read at its entry.
+-#[cfg(target_arch = "x86_64")]
++/// Bounds of one speculative block within the call, and the environment read at its entry.
+ #[derive(Clone, Copy)]
+ struct BlockSpan {
+     pos: usize,
+     end: usize,
+-    entry_mxcsr: u32,
++    entry_env: UnitEnv,
+ }

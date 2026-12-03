@@ -1,0 +1,36 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 17.573784351348877,
+  "tail": [
+    "    Checking regex-automata v0.4.14",
+    "    Checking rayon-core v1.13.0",
+    "    Checking criterion-plot v0.5.0",
+    "    Checking serde v1.0.228",
+    "    Checking serde_json v1.0.150",
+    "    Checking winapi-util v0.1.11",
+    "    Checking is-terminal v0.4.17",
+    "    Checking rayon v1.12.0",
+    "    Checking same-file v1.0.6",
+    "    Checking walkdir v2.5.0",
+    "    Checking tinytemplate v1.2.1",
+    "    Checking regex v1.12.4",
+    "    Checking half v2.7.1",
+    "    Checking ciborium-ll v0.2.2",
+    "    Checking ciborium v0.2.2",
+    "    Checking soneflow v0.3.0 (<WORK_DIR>\\repo\\soneflow)",
+    "    Checking criterion v0.5.1",
+    "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.38s"
+  ]
+}

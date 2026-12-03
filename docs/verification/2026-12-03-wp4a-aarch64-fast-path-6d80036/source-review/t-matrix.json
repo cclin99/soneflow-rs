@@ -1,0 +1,122 @@
+[
+  {
+    "id": "T1",
+    "test": "numeric_guard::tests::fpcr_qualification_predicate_truth_table",
+    "test (ubuntu-24.04-arm)": 5353,
+    "test (macos-15)": 9937
+  },
+  {
+    "id": "T2",
+    "test": "zwtv::stream::tests::order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch",
+    "test (ubuntu-24.04-arm)": 5419,
+    "test (macos-15)": 10002
+  },
+  {
+    "id": "T3",
+    "test": "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+    "test (ubuntu-24.04-arm)": 5413,
+    "test (macos-15)": 9997
+  },
+  {
+    "id": "T4",
+    "test": "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+    "test (ubuntu-24.04-arm)": 5411,
+    "test (macos-15)": 9994
+  },
+  {
+    "id": "T5",
+    "test": "zwtv::stream::env_tests::directed_rounding_at_call_or_creation_falls_back",
+    "test (ubuntu-24.04-arm)": 5412,
+    "test (macos-15)": 9995
+  },
+  {
+    "id": "T6",
+    "test": "zwtv::stream::env_tests::enabled_trap_falls_back",
+    "test (ubuntu-24.04-arm)": "not compiled on this platform",
+    "test (macos-15)": 9996
+  },
+  {
+    "id": "T6",
+    "test": "zwtv::stream::env_tests::trap_enable_bit_is_not_writable",
+    "test (ubuntu-24.04-arm)": 5414,
+    "test (macos-15)": "not compiled on this platform"
+  },
+  {
+    "id": "T7",
+    "test": "zwtv::stream::env_tests::cold_replay_starts_from_the_block_entry_flags",
+    "test (ubuntu-24.04-arm)": 5410,
+    "test (macos-15)": 9993
+  },
+  {
+    "id": "T8",
+    "test": "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "test (ubuntu-24.04-arm)": 5423,
+    "test (macos-15)": 10003
+  },
+  {
+    "id": "T8",
+    "test": "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "test (ubuntu-24.04-arm)": 5421,
+    "test (macos-15)": 10004
+  },
+  {
+    "id": "T8",
+    "test": "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+    "test (ubuntu-24.04-arm)": 5422,
+    "test (macos-15)": 10005
+  },
+  {
+    "id": "T8",
+    "test": "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "test (ubuntu-24.04-arm)": 5417,
+    "test (macos-15)": 10000
+  },
+  {
+    "id": "T8",
+    "test": "zwtv::stream::tests::ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame",
+    "test (ubuntu-24.04-arm)": 5418,
+    "test (macos-15)": 10001
+  },
+  {
+    "id": "T9",
+    "test": "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+    "test (ubuntu-24.04-arm)": 5382,
+    "test (macos-15)": 9951
+  },
+  {
+    "id": "T9",
+    "test": "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "test (ubuntu-24.04-arm)": 5390,
+    "test (macos-15)": 9965
+  },
+  {
+    "id": "T9",
+    "test": "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "test (ubuntu-24.04-arm)": 5368,
+    "test (macos-15)": 9964
+  },
+  {
+    "id": "T9",
+    "test": "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "test (ubuntu-24.04-arm)": 5370,
+    "test (macos-15)": 9952
+  },
+  {
+    "id": "T10",
+    "test": "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "test (ubuntu-24.04-arm)": 5369,
+    "test (macos-15)": 9950
+  },
+  {
+    "id": "T11",
+    "test": "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "test (ubuntu-24.04-arm)": 5365,
+    "test (macos-15)": 9945
+  },
+  {
+    "id": "T7b",
+    "test": "zwtv::stream::env_tests::cold_replay_in_a_later_block_starts_from_that_block_entry_flags",
+    "test (ubuntu-24.04-arm)": 5409,
+    "test (macos-15)": 9992
+  }
+]

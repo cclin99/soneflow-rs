@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\performance\\aarch64\\recompute.py"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 0.5783560276031494,
+  "tail": [
+    "ubuntu-24.04-arm stream_push_10s_480chunk/scalar d,SE,upper,T/new(ms) -177.138154416 0.272115507 -176.675830169 205.476797859",
+    "ubuntu-24.04-arm zwtv_10s_t1/scalar/480000 d,SE,upper,T/new(ms) -94.318469340 0.356724447 -93.712394505 203.986874485",
+    "macos-15 stream_push_10s_480chunk/scalar d,SE,upper,T/new(ms) -217.294480764 4.767495143 -209.194506516 190.396503628",
+    "macos-15 zwtv_10s_t1/scalar/480000 d,SE,upper,T/new(ms) -92.298609466 5.608940404 -82.769019719 213.197147456",
+    "raw files 240 round order verified 60 csv differences 0"
+  ]
+}

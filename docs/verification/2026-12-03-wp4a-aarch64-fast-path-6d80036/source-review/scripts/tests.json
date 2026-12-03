@@ -1,0 +1,13 @@
+[
+ {"name":"environment","args":["rustc","-Vv"]},
+ {"name":"lib-default","args":["cargo","test","--offline","--locked","--lib"]},
+ {"name":"lib-internals","args":["cargo","test","--offline","--locked","--lib","--features","internals"]},
+ {"name":"doc-default","args":["cargo","test","--offline","--locked","--doc"]},
+ {"name":"doc-internals","args":["cargo","test","--offline","--locked","--doc","--features","internals"]},
+ {"name":"hash-gate","args":["cargo","test","--offline","--locked","--test","hash_gate","--","--nocapture"]},
+ {"name":"integration-default","args":["cargo","test","--offline","--locked","--test","api_errors","--test","fp_environment","--test","l4_batch_fault","--test","nl_zero_init","--test","output_grid","--test","py_contract_dump","--test","simd_dispatch","--test","stream_alloc","--test","stream_fault_rt","--test","stream_no_rayon"]},
+ {"name":"integration-internals","args":["cargo","test","--offline","--locked","--features","internals","--test","core_characterization","--test","determinism","--test","low_freq_correction","--test","main_loudness_rounding","--test","simd_parity","--test","stream_contract","--test","stream_scalar","--test","zup_eps"]},
+ {"name":"example-cli","args":["cargo","test","--offline","--locked","--example","cli"]},
+ {"name":"new-list-default","args":["cargo","test","--offline","--locked","--lib","--","--list"]},
+ {"name":"new-list-internals","args":["cargo","test","--offline","--locked","--lib","--features","internals","--","--list"]}
+]

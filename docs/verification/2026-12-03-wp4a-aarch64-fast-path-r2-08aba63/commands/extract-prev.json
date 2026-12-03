@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\tar.exe",
+    "-xf",
+    "<WORK_DIR>\\r2-prev.tar",
+    "-C",
+    "<WORK_DIR>\\r2-prev"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 0.11855959892272949,
+  "tail": []
+}

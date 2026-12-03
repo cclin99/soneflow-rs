@@ -1,0 +1,13 @@
+# Independent codegen method / 獨立機器碼比對方法
+
+Tools: rustc/cargo1.99.1 (compiler LLVM23.1.1); llvm-ar/llvm-objdump shipped with toolchain1.100.0, LLVM23.1.5. See commands/versions.json, cargo-version.json and llvm-version.json.
+
+Four fresh offline builds used independent git archives/targets under the acceptance root. Archive paths were limited to Cargo.toml, Cargo.lock, soneflow, soneflow-ffi, soneflow-py, README.md and LICENSE, avoiding old verification documents and data. Cargo ran from repo/soneflow with explicit --manifest-path pointing at each snapshot. All used `cargo bench --bench loudness --no-run --locked --offline`. The two R4 builds additionally set CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 and CARGO_PROFILE_BENCH_CODEGEN_UNITS=1. TEMP/TMP and targets stayed in this root. No executable was benchmarked.
+
+Disassemble rlib using `llvm-objdump -d --demangle --no-show-raw-insn`. Split at function labels, drop instruction-address prefixes, normalize only `.llvm.NUMBER`, preserve opcode/operand text and all duplicate bodies (sorted within each symbol group), compare names and body collections. This method counts cleanup symbols and differs from the commissioner's1066 selection. R3:1130/1130 normalized groups equal. R4:446/447 same-name groups equal, no changed common body, one17-instruction renamed body equal after its documented rename. No whole disassembly is delivered.
+
+Extract rlib via llvm-ar. Parse COFF header/section table and hash raw bytes for .text/.rdata/.data/.xdata/.pdata. Compare ordered per-object inventory first (retained failures for00/07), then per-section-content multisets. All machine/read-only bytes agree per object; across objects all five content multisets agree. Symbol/relocation dumps normalize LLVM numeric suffixes only; their differences for00/07 are retained, not silently ignored. This is a qualification of the commissioner's per-object-only-hash claim.
+
+To resolve final-layout scope, inspect PE sections in the actual first-round loudness.exe, fresh6d80036 and candidate08aba63. .text/.data/.pdata/.reloc raw bytes have identical hashes. Parse the PE debug directory inside .rdata; mask only the three4-byte timestamps and the16-byte PDB GUID in RSDS CodeView data. The rest of .rdata matches exactly across all three, including locations/alignment. Original binary hashes remain distinct from masked-section hashes. These comparisons support reuse of existing performance evidence under the user's exception, not a claim about future timing noise.
+
+R4 only reproduces the required single-CGU arm. It does not prove a unique causal attribution of B2 wall-clock performance or identify the source change triggering partitioning. Other PB2 arms were not rerun; R4 never controls the overall verdict.

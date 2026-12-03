@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 2.3853774070739746,
+  "tail": []
+}

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python",
+    "repo/tools/redact_paths.py",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63"
+  ],
+  "cwd": "<WORK_DIR>",
+  "exit_code": 0,
+  "tail": [
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\extract-prev.json: 3 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\fmt.json: 1 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\fnmetrics.json: 1 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\git-final.json: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\hash-gate.json: 3 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\hash-gate.log: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\lib-default.json: 1 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\lib-default.log: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\lib-internals.json: 1 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\lib-internals.log: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\llvm-version.json: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\public-api-explicit-doc-dir.json: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\public-api.json: 7 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\public-api.log: 6 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\rustdoc.json: 3 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\rustdoc.log: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\scope-all-tracked.json: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\source-scope.json: 2 replaced",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-r2-08aba63\\commands\\versions.json: 1 replaced",
+    "49 file(s) changed"
+  ]
+}

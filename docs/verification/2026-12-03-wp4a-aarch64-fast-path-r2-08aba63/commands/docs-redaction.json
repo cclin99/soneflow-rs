@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "tools/redact_paths.py",
+    "--check",
+    "docs"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 37.98765730857849,
+  "tail": [
+    "clean"
+  ]
+}

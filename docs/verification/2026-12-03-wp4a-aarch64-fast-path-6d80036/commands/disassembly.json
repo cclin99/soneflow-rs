@@ -1,0 +1,18 @@
+{
+  "command": [
+    "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+    "-d",
+    "-r",
+    "--demangle",
+    "<WORK_DIR>\\build-arm\\aarch64-unknown-linux-gnu\\release\\libsoneflow.rlib"
+  ],
+  "exit_code": 0,
+  "rlib_sha256": "499628b1c8c424a209bf2d8fff36285054306fc40f81f4647fdc3db8e4112a95",
+  "tail": [
+    "\t\t0000000000000014:  R_AARCH64_TLSDESC_CALL\t<rayon_core::registry::Registry>::in_worker_cold::LOCK_LATCH::{K#0}::{closure#1}::__RUST_STD_INTERNAL_VAL",
+    "      18: d53bd048     \tmrs\tx8, TPIDR_EL0",
+    "      1c: 8b000100     \tadd\tx0, x8, x0",
+    "      20: a8c17bfd     \tldp\tx29, x30, [sp], #0x10",
+    "      24: d65f03c0     \tret"
+  ]
+}

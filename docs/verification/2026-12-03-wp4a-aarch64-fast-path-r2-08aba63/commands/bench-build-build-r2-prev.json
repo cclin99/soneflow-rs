@@ -1,0 +1,39 @@
+{
+  "command": [
+    "cargo",
+    "bench",
+    "--manifest-path",
+    "<WORK_DIR>\\r2-prev\\soneflow\\Cargo.toml",
+    "--bench",
+    "loudness",
+    "--no-run",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment_overrides": {
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\build-r2-prev"
+  },
+  "exit_code": 0,
+  "seconds": 321.78414130210876,
+  "tail": [
+    "   Compiling oorandom v11.1.5",
+    "   Compiling hound v3.5.1",
+    "   Compiling rayon v1.12.0",
+    "   Compiling regex v1.12.4",
+    "   Compiling plotters v0.3.7",
+    "   Compiling criterion-plot v0.5.0",
+    "   Compiling clap v4.6.1",
+    "   Compiling zerocopy-derive v0.8.52",
+    "   Compiling serde_derive v1.0.228",
+    "   Compiling thiserror-impl v1.0.69",
+    "   Compiling soneflow v0.3.0 (<WORK_DIR>\\r2-prev\\soneflow)",
+    "   Compiling tinytemplate v1.2.1",
+    "   Compiling half v2.7.1",
+    "   Compiling ciborium-ll v0.2.2",
+    "   Compiling ciborium v0.2.2",
+    "   Compiling criterion v0.5.1",
+    "    Finished `bench` profile [optimized] target(s) in 5m 21s",
+    "  Executable benches\\loudness.rs (<WORK_DIR>\\build-r2-prev\\release\\deps\\loudness-ee146f937b014b4c.exe)"
+  ]
+}

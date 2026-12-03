@@ -1,0 +1,3283 @@
+diff --git a/soneflow/src/numeric_guard.rs b/soneflow/src/numeric_guard.rs
+index 1c17dfc..763aa9d 100644
+--- a/soneflow/src/numeric_guard.rs
++++ b/soneflow/src/numeric_guard.rs
+@@ -7,15 +7,20 @@
+ //! - **R**: the reference checked path. It validates every value at every
+ //!   step and decides the exact fault coordinate, reason and state.
+ //! - **Execution unit**: a stream block or a batch worker task. Each unit
+-//!   reads MXCSR once (`read_unit_mxcsr`); the unit is **qualified** when that
+-//!   word passes `is_mxcsr_qualified`. Only qualified units take a fast path.
++//!   reads its floating-point environment once: `unit_qualified` when it
++//!   never restores it, `capture_unit_env` when a replay may restore it. On
++//!   x86_64 that is MXCSR, and the unit is **qualified** when the word passes
++//!   `is_mxcsr_qualified`. On aarch64 it is FPCR (plus FPSR when a replay may
++//!   restore it), and the unit is qualified when FPCR passes
++//!   `is_fpcr_qualified`. Other targets are never qualified. Only qualified
++//!   units take a fast path.
+ //! - **D0**: the qualified fast path. Its entry predicate checks the stored
+ //!   state with integer operations only (`is_nonnegative_bounded`); if that
+ //!   fails, the unit goes to R before anything is speculated.
+ //! - **D1, D2**: the checks after a speculative block. D1 validates the state
+ //!   (`validate_numeric`); D2 tests the block's non-finiteness accumulator
+ //!   (`nonfinite_mask_bit`). If either fails, the block is replayed on R from
+-//!   its entry state with the entry MXCSR restored.
++//!   its entry state with the entry environment restored (`restore_unit_env`).
+ //! - **Due flags**: a stage's stored state is *due* when it must be validated
+ //!   before its next use. Rule a: every public push call starts with all flags
+ //!   due. Rule b: the end of an R replay sets all flags due. Rule c (tests
+@@ -24,6 +29,8 @@
+ //!   (`NlInit::MosqitoTail`) is due before its first use.
+ #[cfg(all(test, target_arch = "x86_64"))]
+ mod c4_tests;
++#[cfg(test)]
++pub(crate) mod test_env;
+ pub(crate) const CORE_MAX: f64 = 1e306;
+ pub(crate) const TW_INPUT_MAX: f64 = 2.402e307;
+ pub(crate) const TW_STATE_MAX: f64 = 2.0 * TW_INPUT_MAX;
+@@ -124,28 +131,153 @@ pub(crate) fn read_rounding_environment() -> RoundingEnvironment {
+     }
+ }
+ 
+-/// Single-read MXCSR capture for one execution unit (see the module docs).
+-/// Returns `Some(mxcsr)` on x86_64 and `None` on non-x86_64 targets.
++/// Single-read MXCSR capture for one x86_64 execution unit (see the module
++/// docs); the AVX2 batch kernels and the x86_64 tests use it. Always `Some`.
++#[cfg(target_arch = "x86_64")]
+ #[inline(always)]
+ pub(crate) fn read_unit_mxcsr() -> Option<u32> {
++    Some(read_mxcsr())
++}
++
++/// Qualification only: read the current unit's floating-point environment once
++/// and report whether it qualifies for a fast path (see the module docs). For
++/// units that never restore the environment.
++///
++/// x86_64: MXCSR passes `is_mxcsr_qualified`. aarch64: FPCR (read once; FPSR
++/// is not read) passes `is_fpcr_qualified`. Other targets: never qualified.
++#[inline(always)]
++pub(crate) fn unit_qualified() -> bool {
++    #[cfg(target_arch = "x86_64")]
++    {
++        is_mxcsr_qualified(read_mxcsr())
++    }
++    #[cfg(target_arch = "aarch64")]
++    {
++        is_fpcr_qualified(read_fpcr())
++    }
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    {
++        false
++    }
++}
++
++/// The restorable floating-point environment of one execution unit: what a
++/// cold replay writes back before its first floating-point operation.
++///
++/// x86_64: the whole MXCSR word. aarch64: FPCR and FPSR. Other targets never
++/// capture one, so the type is a placeholder that is never constructed.
++#[cfg(target_arch = "x86_64")]
++pub(crate) type UnitEnv = u32;
++/// See the x86_64 definition: the control register (rounding mode, FZ,
++/// traps) and the status register (cumulative exception flags).
++#[cfg(target_arch = "aarch64")]
++#[derive(Clone, Copy)]
++pub(crate) struct UnitEnv {
++    fpcr: u64,
++    fpsr: u64,
++}
++/// See the x86_64 definition; never constructed on this target.
++#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++pub(crate) type UnitEnv = u64;
++
++/// Capture a restorable environment: read the current unit's environment once
++/// and return it only if it qualifies for a fast path (see the module docs).
++/// For units that may replay: the replay restores it with `restore_unit_env`.
++///
++/// x86_64: `Some(mxcsr)` when MXCSR passes `is_mxcsr_qualified`. aarch64:
++/// FPCR and FPSR, returned when FPCR passes `is_fpcr_qualified`. Other
++/// targets: always `None`.
++#[inline(always)]
++pub(crate) fn capture_unit_env() -> Option<UnitEnv> {
++    #[cfg(target_arch = "x86_64")]
++    {
++        Some(read_mxcsr()).filter(|&m| is_mxcsr_qualified(m))
++    }
++    #[cfg(target_arch = "aarch64")]
++    {
++        let fpcr = read_fpcr();
++        let fpsr = read_fpsr();
++        is_fpcr_qualified(fpcr).then_some(UnitEnv { fpcr, fpsr })
++    }
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    {
++        None
++    }
++}
++
++/// Re-read the environment at a later block boundary of a unit that
++/// `capture_unit_env` already qualified, without qualifying it again: the
++/// value a replay of that block restores.
++///
++/// x86_64: `Some(mxcsr)`. aarch64: `Some` of FPCR and FPSR. Other targets:
++/// always `None`.
++#[inline(always)]
++pub(crate) fn read_unit_env() -> Option<UnitEnv> {
+     #[cfg(target_arch = "x86_64")]
+     {
+         Some(read_mxcsr())
+     }
+-    #[cfg(not(target_arch = "x86_64"))]
++    #[cfg(target_arch = "aarch64")]
++    {
++        Some(UnitEnv {
++            fpcr: read_fpcr(),
++            fpsr: read_fpsr(),
++        })
++    }
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+     {
+         None
+     }
+ }
+ 
++/// Write back an environment captured on this thread (cold replay path only).
++///
++/// x86_64: writes the whole MXCSR word (`restore_mxcsr`). aarch64: writes FPSR
++/// first, then FPCR. The speculative block left its exception flags in FPSR,
++/// and the replay must start from the flags the block started with to end as
++/// if it had run checked from the start; nothing writes FPCR during
++/// speculation, and it is written back as well to mirror x86_64 (cold path
++/// only). Neither write declares `preserves_flags` (which on aarch64 also
++/// covers FPSR) or `nomem`, so the compiler treats them as changing the flags
++/// and memory; the callers keep the replay out of line so its first
++/// floating-point operation comes after both writes. Other targets never
++/// capture an environment, so there is nothing to write.
++#[inline(always)]
++pub(crate) fn restore_unit_env(env: UnitEnv) {
++    #[cfg(target_arch = "x86_64")]
++    restore_mxcsr(env);
++    #[cfg(target_arch = "aarch64")]
++    {
++        write_fpsr(env.fpsr);
++        write_fpcr(env.fpcr);
++    }
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    let _ = env;
++}
++
+ /// Pure integer qualification predicate on a captured MXCSR word:
+ /// RN rounding (`bits 13..=14 == 0`), all six exception masks set (`bits 7..=12 == 0x3f`),
+ /// and `(FTZ, DAZ)` in `{(0, 0), (1, 1)}` (`bit 15 == bit 6`).
++/// Compiled on every target in test builds for its truth-table test.
++#[cfg(any(target_arch = "x86_64", test))]
+ #[inline(always)]
+ pub(crate) const fn is_mxcsr_qualified(mxcsr: u32) -> bool {
+     (mxcsr & 0x7f80) == 0x1f80 && ((mxcsr >> 15) & 1) == ((mxcsr >> 6) & 1)
+ }
+ 
++/// Pure integer qualification predicate on a captured aarch64 FPCR word:
++/// qualified iff `fpcr & 0x02C0_9F07 == 0`, that is round-to-nearest (RMode,
++/// bits 22-23), every trap disabled (IOE, DZE, OFE, UFE, IXE, IDE: bits 8-12
++/// and 15), and DN (bit 25), AH (bit 1), FIZ (bit 0) and NEP (bit 2) clear.
++/// FZ (bit 24) qualifies either way; FZ16 (bit 19) and AHP (bit 26) only
++/// concern half precision and are not looked at.
++/// Compiled on every target in test builds for its truth-table test.
++#[cfg(any(target_arch = "aarch64", test))]
++#[inline(always)]
++pub(crate) const fn is_fpcr_qualified(fpcr: u64) -> bool {
++    fpcr & 0x02C0_9F07 == 0
++}
++
+ /// Restore a previously captured MXCSR word on x86_64 (cold replay path only).
+ /// Must NOT declare `preserves_flags`: Rust treats MXCSR exception flags as flags.
+ #[cfg(target_arch = "x86_64")]
+@@ -163,7 +295,6 @@ pub(crate) fn restore_mxcsr(mxcsr: u32) {
+ 
+ /// Branchless D2 non-finiteness accumulator word: bit 63 is set iff `value` is NaN or ±Inf.
+ /// Uses integer operations only (zero FP comparisons, zero MXCSR flag effects).
+-#[cfg(target_arch = "x86_64")]
+ #[inline(always)]
+ pub(crate) fn nonfinite_mask_bit(value: f64) -> u64 {
+     (value.to_bits() & 0x7fff_ffff_ffff_ffff).wrapping_add(0x0010_0000_0000_0000)
+@@ -439,6 +570,34 @@ mod tests {
+         assert_eq!(fpcr(), saved);
+     }
+ 
++    /// T1: the aarch64 qualification predicate. Qualified iff no bit of
++    /// `0x02C0_9F07` is set; FZ never disqualifies.
++    #[test]
++    fn fpcr_qualification_predicate_truth_table() {
++        const MASK: u64 = 0x02C0_9F07;
++        const FZ: u64 = 1 << 24;
++        assert!(is_fpcr_qualified(0), "all-zero FPCR qualifies");
++        assert!(is_fpcr_qualified(FZ), "FZ alone qualifies");
++        for bit in 0..64 {
++            let word = 1u64 << bit;
++            assert_eq!(
++                is_fpcr_qualified(word),
++                word & MASK == 0,
++                "single bit {bit} (word {word:#x})"
++            );
++        }
++        assert!(
++            !is_fpcr_qualified(3 << 22),
++            "RMode 3 (both bits) disqualifies"
++        );
++        for bit in (0..64).filter(|&b| MASK >> b & 1 == 1) {
++            assert!(
++                !is_fpcr_qualified(FZ | 1 << bit),
++                "FZ does not qualify bit {bit}"
++            );
++        }
++    }
++
+     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+     #[test]
+     fn unsupported_target_is_unknown() {
+diff --git a/soneflow/src/numeric_guard/test_env.rs b/soneflow/src/numeric_guard/test_env.rs
+new file mode 100644
+index 0000000..487d39f
+--- /dev/null
++++ b/soneflow/src/numeric_guard/test_env.rs
+@@ -0,0 +1,444 @@
++//! Test-only control of the current thread's floating-point environment, the
++//! same way on both fast-path targets: MXCSR on x86_64; FPCR and FPSR on
++//! aarch64 (other targets have nothing to control: every value is empty).
++//!
++//! The named states carry the exact words the x86_64 tests used to write by
++//! hand (`0x1f80`, `0x9fc0`, ...), and their aarch64 counterparts:
++//!
++//! | state                         | x86_64 MXCSR | aarch64 FPCR / FPSR |
++//! |-------------------------------|--------------|---------------------|
++//! | `DEFAULT`                     | `0x1f80`     | `0` / `0`           |
++//! | `FLUSH`                       | `0x9fc0`     | FZ / `0`            |
++//! | `UNQUALIFIED_FLUSH`           | `0x9f80`     | FZ + DN / `0`       |
++//! | `UNQUALIFIED_NO_FLUSH`        | `0x1fc0`     | DN / `0`            |
++//! | `.rounding(Down/Up/TowardZero)` | RC `01/10/11` | RMode `2/1/3`     |
++//! | `.sticky_invalid()`           | IE `0x01`    | FPSR IOC `0x01`     |
++//! | `.sticky_div_by_zero()`       | ZE `0x04`    | FPSR DZC `0x02`     |
++//! | `.trap_enabled()`             | OM cleared (`0x1b80` from `DEFAULT`) | FPCR IOE (bit 8), macOS only |
++//!
++//! The environment is per thread and new threads inherit it on Linux but not
++//! on macOS, so a test sets it in the thread that calls the product code.
++//! `set` and `read` are never inlined: the compiler does not treat the
++//! environment as an input of floating-point operations, so these calls keep
++//! the three steps (set, call the product, read back) apart.
++
++/// FPCR FZ (bit 24): flush subnormal results and inputs to zero.
++#[cfg(target_arch = "aarch64")]
++pub(crate) const FPCR_FZ: u64 = 1 << 24;
++/// FPCR DN (bit 25): default NaN.
++#[cfg(target_arch = "aarch64")]
++pub(crate) const FPCR_DN: u64 = 1 << 25;
++/// FPCR IOE (bit 8): invalid-operation trap enable.
++#[cfg(target_arch = "aarch64")]
++pub(crate) const FPCR_IOE: u64 = 1 << 8;
++
++/// The floating-point environment of one thread.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub(crate) struct FpEnv {
++    #[cfg(target_arch = "x86_64")]
++    pub(crate) mxcsr: u32,
++    #[cfg(target_arch = "aarch64")]
++    pub(crate) fpcr: u64,
++    #[cfg(target_arch = "aarch64")]
++    pub(crate) fpsr: u64,
++}
++
++/// The three directed rounding modes.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub(crate) enum Rounding {
++    Down,
++    Up,
++    TowardZero,
++}
++
++impl FpEnv {
++    /// Round to nearest, no flushing, every exception masked, no flag set.
++    pub(crate) const DEFAULT: Self = Self {
++        #[cfg(target_arch = "x86_64")]
++        mxcsr: 0x1f80,
++        #[cfg(target_arch = "aarch64")]
++        fpcr: 0,
++        #[cfg(target_arch = "aarch64")]
++        fpsr: 0,
++    };
++
++    /// `DEFAULT` with subnormals flushed (x86_64: FTZ and DAZ; aarch64: FZ).
++    /// Qualifies for the fast path.
++    pub(crate) const FLUSH: Self = Self {
++        #[cfg(target_arch = "x86_64")]
++        mxcsr: 0x9fc0,
++        #[cfg(target_arch = "aarch64")]
++        fpcr: FPCR_FZ,
++        #[cfg(target_arch = "aarch64")]
++        fpsr: 0,
++    };
++
++    /// Flushing but not qualified: x86_64 FTZ without DAZ; aarch64 FZ with DN.
++    pub(crate) const UNQUALIFIED_FLUSH: Self = Self {
++        #[cfg(target_arch = "x86_64")]
++        mxcsr: 0x9f80,
++        #[cfg(target_arch = "aarch64")]
++        fpcr: FPCR_FZ | FPCR_DN,
++        #[cfg(target_arch = "aarch64")]
++        fpsr: 0,
++    };
++
++    /// Not flushing and not qualified: x86_64 DAZ without FTZ; aarch64 DN.
++    pub(crate) const UNQUALIFIED_NO_FLUSH: Self = Self {
++        #[cfg(target_arch = "x86_64")]
++        mxcsr: 0x1fc0,
++        #[cfg(target_arch = "aarch64")]
++        fpcr: FPCR_DN,
++        #[cfg(target_arch = "aarch64")]
++        fpsr: 0,
++    };
++
++    /// The current thread's environment.
++    #[inline(never)]
++    pub(crate) fn read() -> Self {
++        Self {
++            #[cfg(target_arch = "x86_64")]
++            mxcsr: super::read_mxcsr(),
++            #[cfg(target_arch = "aarch64")]
++            fpcr: super::read_fpcr(),
++            #[cfg(target_arch = "aarch64")]
++            fpsr: super::read_fpsr(),
++        }
++    }
++
++    /// Make this the current thread's environment.
++    #[inline(never)]
++    pub(crate) fn set(self) {
++        #[cfg(target_arch = "x86_64")]
++        super::restore_mxcsr(self.mxcsr);
++        #[cfg(target_arch = "aarch64")]
++        {
++            super::write_fpcr(self.fpcr);
++            super::write_fpsr(self.fpsr);
++        }
++    }
++
++    /// Capture the current environment; it is restored when the guard drops,
++    /// also while unwinding.
++    pub(crate) fn guard() -> EnvGuard {
++        EnvGuard(Self::read())
++    }
++
++    /// This environment with a directed rounding mode.
++    pub(crate) const fn rounding(self, mode: Rounding) -> Self {
++        #[cfg(target_arch = "x86_64")]
++        {
++            let rc = match mode {
++                Rounding::Down => 0x2000,
++                Rounding::Up => 0x4000,
++                Rounding::TowardZero => 0x6000,
++            };
++            Self {
++                mxcsr: (self.mxcsr & !0x6000) | rc,
++            }
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            let rmode: u64 = match mode {
++                Rounding::Up => 1,
++                Rounding::Down => 2,
++                Rounding::TowardZero => 3,
++            };
++            Self {
++                fpcr: (self.fpcr & !(3 << 22)) | (rmode << 22),
++                fpsr: self.fpsr,
++            }
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            let _ = mode;
++            self
++        }
++    }
++
++    /// This environment with the cumulative invalid-operation flag already set.
++    pub(crate) const fn sticky_invalid(self) -> Self {
++        #[cfg(target_arch = "x86_64")]
++        {
++            Self {
++                mxcsr: self.mxcsr | 0x01,
++            }
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            Self {
++                fpcr: self.fpcr,
++                fpsr: self.fpsr | 0x01,
++            }
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            self
++        }
++    }
++
++    /// This environment with the cumulative divide-by-zero flag already set.
++    pub(crate) const fn sticky_div_by_zero(self) -> Self {
++        #[cfg(target_arch = "x86_64")]
++        {
++            Self {
++                mxcsr: self.mxcsr | 0x04,
++            }
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            Self {
++                fpcr: self.fpcr,
++                fpsr: self.fpsr | 0x02,
++            }
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            self
++        }
++    }
++
++    /// This environment with one exception trap enabled, where the target lets
++    /// a test write it: x86_64 unmasks overflow (OM, bit 10); macOS aarch64
++    /// enables the invalid-operation trap (IOE). Linux aarch64 ignores writes
++    /// to the trap-enable bits, so there is none: `None`.
++    pub(crate) const fn trap_enabled(self) -> Option<Self> {
++        #[cfg(target_arch = "x86_64")]
++        {
++            Some(Self {
++                mxcsr: self.mxcsr & !0x0400,
++            })
++        }
++        #[cfg(all(target_arch = "aarch64", target_os = "macos"))]
++        {
++            Some(Self {
++                fpcr: self.fpcr | FPCR_IOE,
++                fpsr: self.fpsr,
++            })
++        }
++        #[cfg(not(any(
++            target_arch = "x86_64",
++            all(target_arch = "aarch64", target_os = "macos")
++        )))]
++        {
++            let _ = self;
++            None
++        }
++    }
++
++    /// An unqualified environment that gives a finite computation the same
++    /// bits as this one: the checked-path reference of an A/B test. x86_64
++    /// unmasks overflow (OM), which a computation without overflow never
++    /// notices; aarch64 adds DN, which only changes NaN results.
++    pub(crate) const fn checked_twin(self) -> Self {
++        #[cfg(target_arch = "x86_64")]
++        {
++            Self {
++                mxcsr: self.mxcsr & !0x0400,
++            }
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            Self {
++                fpcr: self.fpcr | FPCR_DN,
++                fpsr: self.fpsr,
++            }
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            self
++        }
++    }
++
++    /// The cumulative exception flags only (x86_64: MXCSR bits 0-5; aarch64:
++    /// FPSR).
++    pub(crate) const fn status(self) -> u64 {
++        #[cfg(target_arch = "x86_64")]
++        {
++            (self.mxcsr & 0x3f) as u64
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            self.fpsr
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            0
++        }
++    }
++
++    /// The cumulative underflow flag (x86_64 UE `0x10`; aarch64 UFC `0x08`).
++    pub(crate) const fn underflow_flag(self) -> bool {
++        #[cfg(target_arch = "x86_64")]
++        {
++            self.mxcsr & 0x10 != 0
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            self.fpsr & 0x08 != 0
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            false
++        }
++    }
++
++    /// The cumulative inexact flag (x86_64 PE `0x20`; aarch64 IXC `0x10`).
++    pub(crate) const fn inexact_flag(self) -> bool {
++        #[cfg(target_arch = "x86_64")]
++        {
++            self.mxcsr & 0x20 != 0
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            self.fpsr & 0x10 != 0
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            false
++        }
++    }
++
++    /// The cumulative overflow flag (x86_64 OE `0x08`; aarch64 OFC `0x04`).
++    pub(crate) const fn overflow_flag(self) -> bool {
++        #[cfg(target_arch = "x86_64")]
++        {
++            self.mxcsr & 0x08 != 0
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            self.fpsr & 0x04 != 0
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            false
++        }
++    }
++
++    /// The cumulative invalid-operation flag (x86_64 IE `0x01`; aarch64 IOC
++    /// `0x01`).
++    pub(crate) const fn invalid_flag(self) -> bool {
++        #[cfg(target_arch = "x86_64")]
++        {
++            self.mxcsr & 0x01 != 0
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            self.fpsr & 0x01 != 0
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            false
++        }
++    }
++}
++
++/// Hex form for test messages: on x86_64 exactly the MXCSR word, so
++/// `{env:#06x}` prints what the hand-written words printed.
++impl std::fmt::LowerHex for FpEnv {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        #[cfg(target_arch = "x86_64")]
++        {
++            std::fmt::LowerHex::fmt(&self.mxcsr, f)
++        }
++        #[cfg(target_arch = "aarch64")]
++        {
++            write!(f, "fpcr={:#x},fpsr={:#x}", self.fpcr, self.fpsr)
++        }
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++        {
++            f.write_str("none")
++        }
++    }
++}
++
++/// The batch and stream backends a fast-path test runs: scalar, plus AVX2
++/// on an x86_64 CPU with AVX2 and FMA.
++pub(crate) fn fast_path_backends() -> &'static [bool] {
++    #[cfg(target_arch = "x86_64")]
++    if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") {
++        return &[false, true];
++    }
++    &[false]
++}
++
++/// Restores the captured environment when dropped.
++pub(crate) struct EnvGuard(FpEnv);
++
++impl Drop for EnvGuard {
++    fn drop(&mut self) {
++        self.0.set();
++    }
++}
++
++/// The named states give, on x86_64, exactly the words the tests used to
++/// write by hand, and qualify or not as before.
++#[cfg(target_arch = "x86_64")]
++#[test]
++fn x86_words_match_the_former_hand_written_values() {
++    use super::is_mxcsr_qualified;
++    let words = [
++        (FpEnv::DEFAULT, 0x1f80, true),
++        (FpEnv::DEFAULT.sticky_invalid(), 0x1f81, true),
++        (FpEnv::DEFAULT.sticky_div_by_zero(), 0x1f84, true),
++        (FpEnv::FLUSH, 0x9fc0, true),
++        (FpEnv::FLUSH.sticky_invalid(), 0x9fc1, true),
++        (FpEnv::FLUSH.sticky_div_by_zero(), 0x9fc4, true),
++        (FpEnv::DEFAULT.rounding(Rounding::TowardZero), 0x7f80, false),
++        (FpEnv::DEFAULT.rounding(Rounding::Down), 0x3f80, false),
++        (FpEnv::DEFAULT.rounding(Rounding::Up), 0x5f80, false),
++        (FpEnv::UNQUALIFIED_FLUSH, 0x9f80, false),
++        (FpEnv::UNQUALIFIED_NO_FLUSH, 0x1fc0, false),
++    ];
++    for (env, word, qualified) in words {
++        assert_eq!(env.mxcsr, word, "{word:#06x}");
++        assert_eq!(is_mxcsr_qualified(env.mxcsr), qualified, "{word:#06x}");
++        assert_eq!(format!("{env:#06x}"), format!("{word:#06x}"));
++    }
++    let trap = FpEnv::DEFAULT.trap_enabled().map(|env| env.mxcsr);
++    assert_eq!(trap, Some(0x1b80));
++    assert!(!is_mxcsr_qualified(0x1b80));
++    for saved in [0x1f80u32, 0x1fa0, 0x9fc0, 0x3f80, 0x7fbf] {
++        let env = FpEnv { mxcsr: saved };
++        assert_eq!(
++            env.rounding(Rounding::TowardZero).mxcsr,
++            (saved & !0x6000) | 0x6000
++        );
++    }
++    assert!(FpEnv { mxcsr: 0x1f90 }.underflow_flag());
++    assert!(!FpEnv { mxcsr: 0x1f8f }.underflow_flag());
++    assert!(FpEnv { mxcsr: 0x1f81 }.invalid_flag());
++    assert!(!FpEnv { mxcsr: 0x1f84 }.invalid_flag());
++}
++
++/// On aarch64 every named state is written and read back unchanged (FPCR and
++/// FPSR), so a test that sets one really runs in it.
++#[cfg(target_arch = "aarch64")]
++#[test]
++fn aarch64_states_read_back_as_written() {
++    let _restore = FpEnv::guard();
++    let states = [
++        Some(FpEnv::DEFAULT),
++        Some(FpEnv::DEFAULT.sticky_invalid()),
++        Some(FpEnv::DEFAULT.sticky_div_by_zero()),
++        Some(FpEnv::FLUSH),
++        Some(FpEnv::UNQUALIFIED_FLUSH),
++        Some(FpEnv::UNQUALIFIED_NO_FLUSH),
++        Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
++        Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
++        Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
++        FpEnv::DEFAULT.trap_enabled(),
++    ];
++    let mut seen = Vec::new();
++    for env in states.into_iter().flatten() {
++        env.set();
++        seen.push((env, FpEnv::read()));
++    }
++    FpEnv::DEFAULT.set();
++    assert_eq!(FpEnv::FLUSH.fpcr, FPCR_FZ);
++    assert_eq!(FpEnv::UNQUALIFIED_FLUSH.fpcr, FPCR_FZ | FPCR_DN);
++    assert_eq!(FpEnv::UNQUALIFIED_NO_FLUSH.fpcr, FPCR_DN);
++    for (env, back) in seen {
++        assert_eq!(back, env, "{env:#x} reads back as written");
++    }
++}
+diff --git a/soneflow/src/zwtv/batch_checked/avx2.rs b/soneflow/src/zwtv/batch_checked/avx2.rs
+index f23a252..6ed44d8 100644
+--- a/soneflow/src/zwtv/batch_checked/avx2.rs
++++ b/soneflow/src/zwtv/batch_checked/avx2.rs
+@@ -4,7 +4,7 @@
+ )]
+ 
+ use super::nl_unit::{run_unit, NlHooks, NlUnit};
+-use super::shared::{mxcsr_qualified, Fault, StageCtx};
++use super::shared::{unit_qualified, Fault, StageCtx};
+ use crate::numeric_guard::DomainFault;
+ use crate::zwtv::grid::DEC_FACTOR;
+ use crate::zwtv::nonlinear_decay::{NlConsts, NlGroupState, NlInit};
+@@ -589,7 +589,7 @@ pub(super) unsafe fn nonlinear<H: NlHooks>(
+     hooks: H,
+ ) -> Result<(), Fault> {
+     // Read the worker MXCSR once before seed and frame computation.
+-    let qualified = ctx.qualified && mxcsr_qualified();
++    let qualified = ctx.qualified && unit_qualified();
+     hooks.on_unit(qualified);
+     // SAFETY: this function's own target features are enabled.
+     let (c, state) = unsafe {
+diff --git a/soneflow/src/zwtv/batch_checked/env_tests.rs b/soneflow/src/zwtv/batch_checked/env_tests.rs
+new file mode 100644
+index 0000000..21b48d8
+--- /dev/null
++++ b/soneflow/src/zwtv/batch_checked/env_tests.rs
+@@ -0,0 +1,244 @@
++//! The floating-point environment of the batch workers (WP4a T10, T11).
++//!
++//! Every stage call runs in a one-thread Rayon pool, so the counts are exact,
++//! and the environment is set inside that worker thread (in its start
++//! handler and again inside `install`), never inherited from the test thread.
++use super::levels::levels_with_backend;
++use super::nonlinear::nonlinear_with_backend;
++use super::test_counters::{self, TolDispatchCounts};
++use super::{temporal, validate_slopes_chunks};
++use crate::error::SoneflowError;
++use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
++use crate::zwtv::nonlinear_decay::NlInit;
++use crate::zwtv::par::ParMode;
++use std::hint::black_box;
++use std::sync::Arc;
++
++/// Internal frames of the NL input; the slopes stage runs `N_TIME / 4` tasks.
++const N_TIME: usize = 200;
++
++/// The output bits of the four stages: levels, NL, total loudness, specific
++/// loudness, temporal weighting.
++type StageBits = [Vec<u64>; 5];
++
++fn bits(x: &[f64]) -> Vec<u64> {
++    x.iter().map(|v| v.to_bits()).collect()
++}
++
++/// A 1 kHz burst, then silence long enough for the high bands of the filter
++/// bank to decay into the subnormal range.
++fn burst_then_silence() -> Vec<f64> {
++    (0..4_800)
++        .map(|i| {
++            let x = (i as f64 * std::f64::consts::TAU * 1000.0 / 48_000.0).sin() * 0.02;
++            if i < 1_000 {
++                x
++            } else {
++                0.0
++            }
++        })
++        .collect()
++}
++
++/// NL input: ordinary values, then a tail of subnormal ones (zero under FZ).
++fn core_with_subnormal_tail() -> Vec<f64> {
++    (0..21 * N_TIME)
++        .map(|i| {
++            if i % N_TIME < N_TIME / 2 {
++                0.25 + ((i % 13) as f64) * 0.05
++            } else {
++                f64::from_bits(1 + (i % 7) as u64)
++            }
++        })
++        .collect()
++}
++
++/// The four checked stages on this thread: levels of `signal`; NL of `core`
++/// (validated), then slopes and temporal weighting of its result.
++#[inline(never)]
++fn run_stages(signal: &[f64], core: &[f64], avx2: bool) -> Result<StageBits, SoneflowError> {
++    let (levels, _) = levels_with_backend(black_box(signal), ParMode::Rayon, avx2)?;
++    let nl = nonlinear_with_backend(
++        black_box(core),
++        N_TIME,
++        ParMode::Rayon,
++        NlInit::Zero,
++        true,
++        avx2,
++    )?;
++    let mut loud = Vec::new();
++    let mut spec = Vec::new();
++    let mut unq = crate::zwtv::slopes::slopes_into_d0(&nl, N_TIME, &mut loud, &mut spec);
++    validate_slopes_chunks(&loud, &spec, &mut unq)?;
++    let tw = temporal(&loud)?;
++    Ok([
++        bits(&levels),
++        bits(&nl),
++        bits(&loud),
++        bits(&spec),
++        bits(&tw),
++    ])
++}
++
++/// `run_stages` in a one-thread pool whose worker sets `env` itself.
++fn run_in_worker(
++    env: FpEnv,
++    signal: &[f64],
++    core: &[f64],
++    avx2: bool,
++) -> (StageBits, TolDispatchCounts) {
++    let sink = Arc::new(test_counters::Sink::default());
++    let worker_sink = Arc::clone(&sink);
++    let pool = rayon::ThreadPoolBuilder::new()
++        .num_threads(1)
++        .start_handler(move |_| {
++            env.set();
++            test_counters::attach_thread(Some(Arc::clone(&worker_sink)));
++        })
++        .build()
++        .unwrap();
++    let res = pool.install(|| {
++        env.set();
++        let res = run_stages(signal, core, avx2);
++        FpEnv::DEFAULT.set();
++        res
++    });
++    let out = res.unwrap_or_else(|e| panic!("worker {env:#x} avx2={avx2}: {e:?}"));
++    (out, sink.snapshot())
++}
++
++/// Every unit of the four stages took the qualified path with all its frames
++/// fast (`qualified`), or none did (counts as in `order1`, `order2` and
++/// `order6`).
++fn assert_paths(c: &TolDispatchCounts, avx2: bool, qualified: bool, label: &str) {
++    let (q, u) = (usize::from(qualified), usize::from(!qualified));
++    if avx2 {
++        assert_eq!(
++            (c.avx2_qualified, c.avx2_unqualified),
++            (7 * q, 7 * u),
++            "levels {label}"
++        );
++        assert_eq!(c.avx2_fast_blocks, 7 * q, "levels fast blocks {label}");
++        assert_eq!(
++            (c.nl_avx2_qualified, c.nl_avx2_unqualified),
++            (5 * q, 5 * u),
++            "NL groups {label}"
++        );
++        assert_eq!(
++            c.nl_avx2_fast_frames,
++            5 * N_TIME * q,
++            "NL fast frames {label}"
++        );
++        assert_eq!(
++            (c.nl_scalar_qualified, c.nl_scalar_unqualified),
++            (q, u),
++            "NL tail band {label}"
++        );
++        assert_eq!(
++            c.nl_scalar_fast_frames,
++            N_TIME * q,
++            "NL tail frames {label}"
++        );
++    } else {
++        assert_eq!(
++            (c.scalar_qualified, c.scalar_unqualified),
++            (28 * q, 28 * u),
++            "levels {label}"
++        );
++        assert_eq!(c.scalar_fast_blocks, 28 * q, "levels fast blocks {label}");
++        assert_eq!(
++            (c.nl_scalar_qualified, c.nl_scalar_unqualified),
++            (21 * q, 21 * u),
++            "NL bands {label}"
++        );
++        assert_eq!(
++            c.nl_scalar_fast_frames,
++            21 * N_TIME * q,
++            "NL fast frames {label}"
++        );
++    }
++    let tasks = N_TIME / 4;
++    assert_eq!(
++        (c.slopes_qualified, c.slopes_unqualified),
++        (tasks * q, tasks * u),
++        "slopes {label}"
++    );
++    assert_eq!(
++        c.slopes_unqual_validated,
++        tasks * u,
++        "slopes validated {label}"
++    );
++    assert_eq!((c.tw_qualified, c.tw_unqualified), (q, u), "TW {label}");
++    assert_eq!(c.tw_fast_frames, N_TIME * q, "TW fast frames {label}");
++}
++
++/// T10: qualification is decided per unit, from the worker's own environment.
++/// A worker that sets an unqualified environment runs every unit of the four
++/// stages checked; where that environment cannot change a finite result
++/// (aarch64 DN; an enabled trap that never fires) the output bits equal those
++/// of a qualified worker. Directed rounding changes the results, so there
++/// only the paths are checked. The qualified worker's counts come last.
++#[test]
++fn worker_environment_decides_each_batch_unit() {
++    let _restore = FpEnv::guard();
++    let signal = burst_then_silence();
++    let core = core_with_subnormal_tail();
++    for &avx2 in fast_path_backends() {
++        let (qualified_out, qualified_counts) = run_in_worker(FpEnv::DEFAULT, &signal, &core, avx2);
++        let mut unqualified = vec![
++            (FpEnv::DEFAULT.rounding(Rounding::Down), false),
++            (FpEnv::DEFAULT.rounding(Rounding::Up), false),
++            (FpEnv::DEFAULT.rounding(Rounding::TowardZero), false),
++        ];
++        #[cfg(target_arch = "aarch64")]
++        unqualified.push((FpEnv::UNQUALIFIED_NO_FLUSH, true));
++        if let Some(trap) = FpEnv::DEFAULT.trap_enabled() {
++            unqualified.push((trap, true));
++        }
++        for (env, same_bits) in unqualified {
++            let (out, counts) = run_in_worker(env, &signal, &core, avx2);
++            let label = format!("worker {env:#x}, avx2={avx2}");
++            assert_paths(&counts, avx2, false, &label);
++            if same_bits {
++                assert!(out == qualified_out, "{label}: output bits differ");
++            }
++        }
++        assert_paths(
++            &qualified_counts,
++            avx2,
++            true,
++            &format!("worker {:#x}, avx2={avx2}", FpEnv::DEFAULT),
++        );
++    }
++}
++
++/// T11: a worker with flushing on (aarch64 FZ; x86_64 FTZ and DAZ) qualifies:
++/// all four stages take the fast path, with the bits of the checked path in
++/// the same environment (`checked_twin`). The signal decays into the
++/// subnormal range and the NL input ends in subnormals, so flushing acts.
++#[test]
++fn flushing_worker_takes_every_batch_fast_path_bit_exactly() {
++    let _restore = FpEnv::guard();
++    let signal = burst_then_silence();
++    let core = core_with_subnormal_tail();
++    for &avx2 in fast_path_backends() {
++        let twin = FpEnv::FLUSH.checked_twin();
++        let (fast_out, fast_counts) = run_in_worker(FpEnv::FLUSH, &signal, &core, avx2);
++        let (checked_out, checked_counts) = run_in_worker(twin, &signal, &core, avx2);
++        assert_paths(
++            &checked_counts,
++            avx2,
++            false,
++            &format!("twin {twin:#x}, avx2={avx2}"),
++        );
++        for (stage, (fast, checked)) in fast_out.iter().zip(&checked_out).enumerate() {
++            assert!(fast == checked, "stage {stage} bits differ (avx2={avx2})");
++        }
++        assert_paths(
++            &fast_counts,
++            avx2,
++            true,
++            &format!("worker {:#x}, avx2={avx2}", FpEnv::FLUSH),
++        );
++    }
++}
+diff --git a/soneflow/src/zwtv/batch_checked/levels.rs b/soneflow/src/zwtv/batch_checked/levels.rs
+index 288b77a..1c4ea2a 100644
+--- a/soneflow/src/zwtv/batch_checked/levels.rs
++++ b/soneflow/src/zwtv/batch_checked/levels.rs
+@@ -7,7 +7,7 @@ use super::shared::Fault;
+ use super::{batch_hooks, test_counters};
+ use crate::batch_guard;
+ use crate::error::{NumericFaultStage as Stage, SoneflowError};
+-use crate::numeric_guard::DomainFault;
++use crate::numeric_guard::{DomainFault, UnitEnv};
+ use crate::zwtv::grid::DEC_FACTOR;
+ use crate::zwtv::par::ParMode;
+ use crate::zwtv::third_octave_levels::{intensity_to_db, TolBandState};
+@@ -28,25 +28,23 @@ fn levels_scalar_checked(signal: &[f64], band: usize, row: &mut [f64]) -> Result
+     Ok(())
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[cold]
+ #[inline(never)]
+ fn levels_scalar_cold_replay(
+-    entry_mxcsr: u32,
++    entry_env: UnitEnv,
+     signal: &[f64],
+     band: usize,
+     row: &mut [f64],
+ ) -> Result<(), Fault> {
+     #[cfg(test)]
+     test_counters::record_scalar_cold_replay();
+-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
++    crate::numeric_guard::restore_unit_env(entry_env);
+     levels_scalar_checked(signal, band, row)
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline(never)]
+ fn levels_scalar_fast(
+-    entry_mxcsr: u32,
++    entry_env: UnitEnv,
+     signal: &[f64],
+     band: usize,
+     row: &mut [f64],
+@@ -67,12 +65,12 @@ fn levels_scalar_fast(
+         }
+     }
+     if (nonfinite_acc as i64) < 0 || state.validate_numeric().is_err() {
+-        return levels_scalar_cold_replay(entry_mxcsr, signal, band, row);
++        return levels_scalar_cold_replay(entry_env, signal, band, row);
+     }
+     Ok(())
+ }
+ 
+-#[cfg(all(test, target_arch = "x86_64"))]
++#[cfg(test)]
+ struct BatchTolScalarSnapshot {
+     state: TolBandState,
+     start_sample: usize,
+@@ -109,7 +107,7 @@ fn levels_scalar_checked_with_hooks(
+     Ok(())
+ }
+ 
+-#[cfg(all(test, target_arch = "x86_64"))]
++#[cfg(test)]
+ #[inline(never)]
+ fn levels_scalar_checked_from_snapshot(
+     mut state: TolBandState,
+@@ -140,11 +138,10 @@ fn levels_scalar_checked_from_snapshot(
+ }
+ 
+ #[cfg(test)]
+-#[cfg(target_arch = "x86_64")]
+ #[cold]
+ #[inline(never)]
+ fn levels_scalar_cold_replay_from_snapshot(
+-    entry_mxcsr: u32,
++    entry_env: UnitEnv,
+     snap: BatchTolScalarSnapshot,
+     signal_slice: &[f64],
+     band: usize,
+@@ -152,7 +149,7 @@ fn levels_scalar_cold_replay_from_snapshot(
+ ) -> Result<TolBandState, Fault> {
+     #[cfg(test)]
+     test_counters::record_scalar_cold_replay();
+-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
++    crate::numeric_guard::restore_unit_env(entry_env);
+     levels_scalar_checked_from_snapshot(
+         snap.state,
+         snap.start_sample,
+@@ -165,27 +162,25 @@ fn levels_scalar_cold_replay_from_snapshot(
+ }
+ 
+ #[cfg(test)]
+-#[cfg(target_arch = "x86_64")]
+ #[cold]
+ #[inline(never)]
+ fn levels_scalar_cold_replay_reconstruct(
+-    entry_mxcsr: u32,
++    entry_env: UnitEnv,
+     signal_slice: &[f64],
+     band: usize,
+     row: &mut [f64],
+ ) -> Result<TolBandState, Fault> {
+     #[cfg(test)]
+     test_counters::record_scalar_cold_replay();
+-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
++    crate::numeric_guard::restore_unit_env(entry_env);
+     let fresh = TolBandState::new(band);
+     levels_scalar_checked_from_snapshot(fresh, 0, 0, 0, signal_slice, band, row)
+ }
+ 
+ #[cfg(test)]
+-#[cfg(target_arch = "x86_64")]
+ #[inline(never)]
+ fn levels_scalar_fast_with_hooks(
+-    entry_mxcsr: u32,
++    entry_env: UnitEnv,
+     signal: &[f64],
+     band: usize,
+     row: &mut [f64],
+@@ -198,7 +193,7 @@ fn levels_scalar_fast_with_hooks(
+     let mut emission_idx = 0usize;
+     let mut h_idx = 0usize;
+     let mut due_tol = false;
+-    let mut block_entry_mxcsr = entry_mxcsr;
++    let mut block_entry_env = entry_env;
+ 
+     while pos < signal.len() {
+         let mut hook_snap: Option<BatchTolScalarSnapshot> = None;
+@@ -219,8 +214,8 @@ fn levels_scalar_fast_with_hooks(
+                 phase,
+                 emission_idx,
+             });
+-            // Capture the block entry MXCSR once per hook-delimited block.
+-            block_entry_mxcsr = crate::numeric_guard::read_unit_mxcsr().unwrap_or(entry_mxcsr);
++            // Capture the block entry environment once per hook-delimited block.
++            block_entry_env = crate::numeric_guard::read_unit_env().unwrap_or(entry_env);
+         }
+ 
+         let end = hooks.get(h_idx).map_or(signal.len(), |h| h.sample);
+@@ -281,13 +276,13 @@ fn levels_scalar_fast_with_hooks(
+                 end
+             );
+             state = if let Some(snap) = hook_snap {
+-                levels_scalar_cold_replay_from_snapshot(block_entry_mxcsr, snap, block, band, row)?
++                levels_scalar_cold_replay_from_snapshot(block_entry_env, snap, block, band, row)?
+             } else {
+                 assert_eq!(
+                     pos, 0,
+                     "unhooked batch scalar TOL block must start at sample 0"
+                 );
+-                levels_scalar_cold_replay_reconstruct(block_entry_mxcsr, block, band, row)?
++                levels_scalar_cold_replay_reconstruct(block_entry_env, block, band, row)?
+             };
+             pos = end;
+             phase = pos % DEC_FACTOR;
+@@ -330,44 +325,24 @@ pub(super) fn levels_with_backend(
+         return Ok((out, n));
+     }
+     dispatch(&mut out, n, mode, |band, row| {
+-        let entry_mxcsr = crate::numeric_guard::read_unit_mxcsr();
++        let entry_env = crate::numeric_guard::capture_unit_env();
+         #[cfg(test)]
+         let band_hooks = hook_ctx.for_range(band, band + 1);
+-        if let Some(entry_mxcsr) =
+-            entry_mxcsr.filter(|&m| crate::numeric_guard::is_mxcsr_qualified(m))
+-        {
++        if let Some(entry_env) = entry_env {
+             #[cfg(test)]
+             test_counters::record_scalar(true);
+-            #[cfg(target_arch = "x86_64")]
+-            {
+-                #[cfg(test)]
+-                if !band_hooks.is_empty() {
+-                    return levels_scalar_fast_with_hooks(
+-                        entry_mxcsr,
+-                        signal,
+-                        band,
+-                        row,
+-                        &band_hooks,
+-                        &hook_ctx,
+-                    );
+-                }
+-                levels_scalar_fast(entry_mxcsr, signal, band, row)
+-            }
+-            #[cfg(not(target_arch = "x86_64"))]
+-            {
+-                let _ = entry_mxcsr;
+-                #[cfg(test)]
+-                if !band_hooks.is_empty() {
+-                    return levels_scalar_checked_with_hooks(
+-                        signal,
+-                        band,
+-                        row,
+-                        &band_hooks,
+-                        &hook_ctx,
+-                    );
+-                }
+-                levels_scalar_checked(signal, band, row)
++            #[cfg(test)]
++            if !band_hooks.is_empty() {
++                return levels_scalar_fast_with_hooks(
++                    entry_env,
++                    signal,
++                    band,
++                    row,
++                    &band_hooks,
++                    &hook_ctx,
++                );
+             }
++            levels_scalar_fast(entry_env, signal, band, row)
+         } else {
+             #[cfg(test)]
+             test_counters::record_scalar(false);
+diff --git a/soneflow/src/zwtv/batch_checked/mod.rs b/soneflow/src/zwtv/batch_checked/mod.rs
+index b8d7891..481e89c 100644
+--- a/soneflow/src/zwtv/batch_checked/mod.rs
++++ b/soneflow/src/zwtv/batch_checked/mod.rs
+@@ -27,5 +27,7 @@ pub(super) use validate::{validate_core, validate_slopes_chunks};
+ #[cfg(test)]
+ use {nonlinear::nonlinear, validate::validate_slopes};
+ 
++#[cfg(test)]
++mod env_tests;
+ #[cfg(test)]
+ mod tests;
+diff --git a/soneflow/src/zwtv/batch_checked/nonlinear.rs b/soneflow/src/zwtv/batch_checked/nonlinear.rs
+index 314666e..eb6e694 100644
+--- a/soneflow/src/zwtv/batch_checked/nonlinear.rs
++++ b/soneflow/src/zwtv/batch_checked/nonlinear.rs
+@@ -5,7 +5,7 @@ use super::avx2;
+ #[cfg(test)]
+ use super::batch_hooks;
+ use super::nl_unit::{nl_hooks, run_unit, NlHooks, NlUnit};
+-use super::shared::{dispatch, mxcsr_qualified, Fault, StageCtx};
++use super::shared::{dispatch, unit_qualified, Fault, StageCtx};
+ use crate::batch_guard;
+ use crate::error::{NumericFaultStage as Stage, SoneflowError};
+ use crate::zwtv::nonlinear_decay::{nl_coeffs, NlBandState, NlInit};
+@@ -119,7 +119,7 @@ pub(super) fn nl_band<H: NlHooks>(
+     hooks: H,
+ ) -> Result<(), Fault> {
+     // Read the worker MXCSR once before seed and frame computation.
+-    let qualified = ctx.qualified && mxcsr_qualified();
++    let qualified = ctx.qualified && unit_qualified();
+     hooks.on_unit(qualified);
+     let mut unit = ScalarBand {
+         state: NlBandState::seed(init, row[row.len() - 1]),
+@@ -149,7 +149,7 @@ pub(super) fn nonlinear_with_backend(
+     }
+     // The caller reads unit qualification before constructing `nl_coeffs()`.
+     let ctx = StageCtx {
+-        qualified: mxcsr_qualified(),
++        qualified: unit_qualified(),
+         validated: core_validated,
+         #[cfg(target_arch = "x86_64")]
+         avx2: use_avx2,
+diff --git a/soneflow/src/zwtv/batch_checked/shared.rs b/soneflow/src/zwtv/batch_checked/shared.rs
+index 9548ddf..232d286 100644
+--- a/soneflow/src/zwtv/batch_checked/shared.rs
++++ b/soneflow/src/zwtv/batch_checked/shared.rs
+@@ -17,11 +17,8 @@ pub(super) struct StageCtx {
+     pub(super) avx2: bool,
+ }
+ 
+-/// The current unit's MXCSR qualifies for the unchecked path (see `crate::numeric_guard`).
+-#[inline(always)]
+-pub(super) fn mxcsr_qualified() -> bool {
+-    crate::numeric_guard::read_unit_mxcsr().is_some_and(crate::numeric_guard::is_mxcsr_qualified)
+-}
++/// The current unit qualifies for the unchecked path (see `crate::numeric_guard`).
++pub(super) use crate::numeric_guard::unit_qualified;
+ 
+ pub(super) fn dispatch<F>(out: &mut [f64], chunk: usize, mode: ParMode, f: F) -> Result<(), Fault>
+ where
+diff --git a/soneflow/src/zwtv/batch_checked/temporal.rs b/soneflow/src/zwtv/batch_checked/temporal.rs
+index ad173d4..743d349 100644
+--- a/soneflow/src/zwtv/batch_checked/temporal.rs
++++ b/soneflow/src/zwtv/batch_checked/temporal.rs
+@@ -2,7 +2,7 @@
+ //!
+ //! The product passes [`NoTwHooks`]; unit tests pass [`CtxTwHooks`], which
+ //! writes scheduled state and records due flags and path counters.
+-use super::shared::mxcsr_qualified;
++use super::shared::unit_qualified;
+ #[cfg(test)]
+ use super::{batch_hooks, test_counters};
+ use crate::batch_guard;
+@@ -112,7 +112,7 @@ pub(super) fn temporal_with<H: TwHooks>(
+     mut hooks: H,
+ ) -> Result<Vec<f64>, SoneflowError> {
+     // The caller reads MXCSR once before `TwState::new()` coefficient construction.
+-    let qualified = mxcsr_qualified();
++    let qualified = unit_qualified();
+     hooks.on_stage(qualified);
+     let mut state = TwState::new();
+     if !qualified {
+diff --git a/soneflow/src/zwtv/batch_checked/test_counters.rs b/soneflow/src/zwtv/batch_checked/test_counters.rs
+index e71ee2d..32869cf 100644
+--- a/soneflow/src/zwtv/batch_checked/test_counters.rs
++++ b/soneflow/src/zwtv/batch_checked/test_counters.rs
+@@ -4,7 +4,6 @@ use std::cell::RefCell;
+ use std::sync::atomic::{AtomicUsize, Ordering};
+ use std::sync::Arc;
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+ pub(super) struct TolDispatchCounts {
+     pub scalar_qualified: usize,
+@@ -36,17 +35,11 @@ pub(super) struct TolDispatchCounts {
+ pub(super) struct Sink {
+     scalar_qualified: AtomicUsize,
+     scalar_unqualified: AtomicUsize,
+-    #[cfg(target_arch = "x86_64")]
+     avx2_qualified: AtomicUsize,
+-    #[cfg(target_arch = "x86_64")]
+     avx2_unqualified: AtomicUsize,
+-    #[cfg(target_arch = "x86_64")]
+     scalar_fast_blocks: AtomicUsize,
+-    #[cfg(target_arch = "x86_64")]
+     scalar_cold_replays: AtomicUsize,
+-    #[cfg(target_arch = "x86_64")]
+     avx2_fast_blocks: AtomicUsize,
+-    #[cfg(target_arch = "x86_64")]
+     avx2_cold_replays: AtomicUsize,
+     nl_scalar_qualified: AtomicUsize,
+     nl_scalar_unqualified: AtomicUsize,
+@@ -65,7 +58,6 @@ pub(super) struct Sink {
+     tw_entry_fallbacks: AtomicUsize,
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ impl Sink {
+     pub(super) fn snapshot(&self) -> TolDispatchCounts {
+         TolDispatchCounts {
+@@ -100,7 +92,6 @@ thread_local! {
+     static ACTIVE_SINK: RefCell<Option<Arc<Sink>>> = const { RefCell::new(None) };
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) fn attach_thread(sink: Option<Arc<Sink>>) -> Option<Arc<Sink>> {
+     ACTIVE_SINK.with(|cell| cell.replace(sink))
+ }
+@@ -118,7 +109,6 @@ pub(super) fn record_scalar(qualified: bool) {
+     });
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_scalar_fast_block() {
+     ACTIVE_SINK.with(|cell| {
+@@ -128,7 +118,6 @@ pub(super) fn record_scalar_fast_block() {
+     });
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_scalar_cold_replay() {
+     ACTIVE_SINK.with(|cell| {
+diff --git a/soneflow/src/zwtv/batch_checked/tests.rs b/soneflow/src/zwtv/batch_checked/tests.rs
+index 68d5c3e..b78d929 100644
+--- a/soneflow/src/zwtv/batch_checked/tests.rs
++++ b/soneflow/src/zwtv/batch_checked/tests.rs
+@@ -5,24 +5,23 @@
+         reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+     )
+ )]
+-#[cfg(target_arch = "x86_64")]
+ use super::levels::levels_with_backend;
+ use super::nl_unit::{CtxNlHooks, NoNlHooks};
+ use super::nonlinear::nl_band;
+-#[cfg(target_arch = "x86_64")]
+ use super::nonlinear::nonlinear_with_backend;
+ use super::shared::StageCtx;
+ use super::temporal::{temporal_with, CtxTwHooks, NoTwHooks};
+ use super::*;
+ use crate::error::{NumericFaultStage as Stage, SoneflowError};
++use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
+ use crate::zwtv::nonlinear_decay::{nl_coeffs, NlInit};
+ use crate::zwtv::par::ParMode;
+ 
+ /// Caller MXCSR qualified, core not validated (the per-frame checks run).
+-#[cfg(target_arch = "x86_64")]
+ const UNVALIDATED: StageCtx = StageCtx {
+     qualified: true,
+     validated: false,
++    #[cfg(target_arch = "x86_64")]
+     avx2: false,
+ };
+ fn bits(x: &[f64]) -> Vec<u64> {
+@@ -170,30 +169,6 @@ fn checked_stages_preserve_normal_backend_bits() {
+     );
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+-struct MxcsrGuard(u32);
+-#[cfg(target_arch = "x86_64")]
+-impl MxcsrGuard {
+-    fn capture() -> Self {
+-        let mut v = 0u32;
+-        unsafe {
+-            std::arch::asm!("stmxcsr [{p}]", p = in(reg) &mut v, options(nostack, preserves_flags));
+-        }
+-        Self(v)
+-    }
+-    fn set(v: u32) {
+-        unsafe {
+-            std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &v, options(nostack));
+-        }
+-    }
+-}
+-#[cfg(target_arch = "x86_64")]
+-impl Drop for MxcsrGuard {
+-    fn drop(&mut self) {
+-        Self::set(self.0);
+-    }
+-}
+-
+ #[test]
+ fn order1_mxcsr_qualification_predicate_exhaustive() {
+     for rc in [0x0000u32, 0x2000, 0x4000, 0x6000] {
+@@ -214,32 +189,35 @@ fn order1_mxcsr_qualification_predicate_exhaustive() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order1_batch_tol_dispatch_counters_and_precedence() {
+     use crate::{FieldType, NlInit, ZwtvProcessor};
+     use std::sync::Arc;
+ 
+-    let _restore = MxcsrGuard::capture();
++    let _restore = FpEnv::guard();
+ 
+     let sig: Vec<f64> = (0..4800)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+         .collect();
+ 
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let backends = fast_path_backends();
+ 
+     for &use_avx2 in backends {
+         let expected_units = if use_avx2 { 7 } else { 28 };
+ 
+         // 1. Qualified workers: RN(0,0) and RN(1,1), with and without sticky IE=1
+-        for wcsr in [0x1f80u32, 0x1f81, 0x9fc0, 0x9fc1] {
++        for wcsr in [
++            FpEnv::DEFAULT,
++            FpEnv::DEFAULT.sticky_invalid(),
++            FpEnv::FLUSH,
++            FpEnv::FLUSH.sticky_invalid(),
++        ] {
+             let sink = Arc::new(test_counters::Sink::default());
+             let s_worker = Arc::clone(&sink);
+             let pool = rayon::ThreadPoolBuilder::new()
+                 .num_threads(1)
+                 .start_handler(move |_| {
+-                    MxcsrGuard::set(wcsr);
++                    wcsr.set();
+                     test_counters::attach_thread(Some(Arc::clone(&s_worker)));
+                 })
+                 .build()
+@@ -257,13 +235,21 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+         }
+ 
+         // 2. Unqualified workers: RZ, RD, RU, FTZ=1/DAZ=0, FTZ=0/DAZ=1, OM unmasked (0x1b80)
+-        for wcsr in [0x7f80u32, 0x3f80, 0x5f80, 0x9f80, 0x1fc0, 0x1b80] {
++        let unqualified = [
++            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
++            Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
++            Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
++            Some(FpEnv::UNQUALIFIED_FLUSH),
++            Some(FpEnv::UNQUALIFIED_NO_FLUSH),
++            FpEnv::DEFAULT.trap_enabled(),
++        ];
++        for wcsr in unqualified.into_iter().flatten() {
+             let sink = Arc::new(test_counters::Sink::default());
+             let s_worker = Arc::clone(&sink);
+             let pool = rayon::ThreadPoolBuilder::new()
+                 .num_threads(1)
+                 .start_handler(move |_| {
+-                    MxcsrGuard::set(wcsr);
++                    wcsr.set();
+                     test_counters::attach_thread(Some(Arc::clone(&s_worker)));
+                 })
+                 .build()
+@@ -297,10 +283,10 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+                 .start_handler(move |_| {
+                     let id = tid.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                     if id == 0 {
+-                        MxcsrGuard::set(0x1f80);
++                        FpEnv::DEFAULT.set();
+                         test_counters::attach_thread(Some(Arc::clone(&sq)));
+                     } else {
+-                        MxcsrGuard::set(0x9f80);
++                        FpEnv::UNQUALIFIED_FLUSH.set();
+                         test_counters::attach_thread(Some(Arc::clone(&su)));
+                     }
+                 })
+@@ -371,7 +357,7 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+     // 4. Existing R usage & caller environment rejections happen BEFORE worker dispatch (0 units)
+     let sink = Arc::new(test_counters::Sink::default());
+     let prev = test_counters::attach_thread(Some(Arc::clone(&sink)));
+-    MxcsrGuard::set(0x7f80); // caller non-RN
++    FpEnv::DEFAULT.rounding(Rounding::TowardZero).set(); // caller non-RN
+     let bad_rate = ZwtvProcessor::new().process_with(&sig, 44100.0, FieldType::Free, NlInit::Zero);
+     assert!(matches!(
+         bad_rate,
+@@ -395,14 +381,12 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+     assert_eq!(sink.snapshot(), test_counters::TolDispatchCounts::default());
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+     use std::sync::Arc;
+ 
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+ 
+     let sig_norm: Vec<f64> = (0..4800)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+@@ -425,13 +409,18 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+         let expected_units = if use_avx2 { 7 } else { 28 };
+ 
+         // 1. Normal signal under qualified workers: fast_blocks == units, cold_replays == 0
+-        for wcsr in [0x1f80u32, 0x1f81, 0x9fc0, 0x9fc1] {
++        for wcsr in [
++            FpEnv::DEFAULT,
++            FpEnv::DEFAULT.sticky_invalid(),
++            FpEnv::FLUSH,
++            FpEnv::FLUSH.sticky_invalid(),
++        ] {
+             let sink = Arc::new(test_counters::Sink::default());
+             let sw = Arc::clone(&sink);
+             let pool = rayon::ThreadPoolBuilder::new()
+                 .num_threads(1)
+                 .start_handler(move |_| {
+-                    MxcsrGuard::set(wcsr);
++                    wcsr.set();
+                     test_counters::attach_thread(Some(Arc::clone(&sw)));
+                 })
+                 .build()
+@@ -460,7 +449,7 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+             let pool = rayon::ThreadPoolBuilder::new()
+                 .num_threads(1)
+                 .start_handler(move |_| {
+-                    MxcsrGuard::set(0x1f80);
++                    FpEnv::DEFAULT.set();
+                     test_counters::attach_thread(Some(Arc::clone(&sw)));
+                 })
+                 .build()
+@@ -487,21 +476,26 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+         }
+ 
+         // 3. Min-normal tail fault: cold replay MUST restore MXCSR so UE (0x10) is NOT raised
+-        for wcsr in [0x1f80u32, 0x1f81, 0x9fc0, 0x9fc1] {
++        for wcsr in [
++            FpEnv::DEFAULT,
++            FpEnv::DEFAULT.sticky_invalid(),
++            FpEnv::FLUSH,
++            FpEnv::FLUSH.sticky_invalid(),
++        ] {
+             let sink = Arc::new(test_counters::Sink::default());
+             let sw = Arc::clone(&sink);
+             let pool = rayon::ThreadPoolBuilder::new()
+                 .num_threads(1)
+                 .start_handler(move |_| {
+-                    MxcsrGuard::set(wcsr);
++                    wcsr.set();
+                     test_counters::attach_thread(Some(Arc::clone(&sw)));
+                 })
+                 .build()
+                 .unwrap();
+             let (res, exit_csr) = pool.install(|| {
+-                MxcsrGuard::set(wcsr);
++                wcsr.set();
+                 let r = levels_with_backend(&sig_minnorm_tail, ParMode::Rayon, use_avx2);
+-                let after = MxcsrGuard::capture().0;
++                let after = FpEnv::read();
+                 (r, after)
+             });
+             assert!(
+@@ -516,9 +510,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+                 ),
+                 "minnorm_tail {wcsr:#06x} got {res:?}"
+             );
+-            assert_eq!(
+-                exit_csr & 0x10,
+-                0,
++            assert!(
++                !exit_csr.underflow_flag(),
+                 "minnorm_tail {wcsr:#06x} leaked UE flag: exit_csr={exit_csr:#06x}"
+             );
+             let c = sink.snapshot();
+@@ -532,13 +525,19 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+         }
+ 
+         // 4. Unqualified worker: fast_blocks == 0, cold_replays == 0
+-        for wcsr in [0x7f80u32, 0x9f80, 0x1fc0, 0x1b80] {
++        let unqualified = [
++            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
++            Some(FpEnv::UNQUALIFIED_FLUSH),
++            Some(FpEnv::UNQUALIFIED_NO_FLUSH),
++            FpEnv::DEFAULT.trap_enabled(),
++        ];
++        for wcsr in unqualified.into_iter().flatten() {
+             let sink = Arc::new(test_counters::Sink::default());
+             let sw = Arc::clone(&sink);
+             let pool = rayon::ThreadPoolBuilder::new()
+                 .num_threads(1)
+                 .start_handler(move |_| {
+-                    MxcsrGuard::set(wcsr);
++                    wcsr.set();
+                     test_counters::attach_thread(Some(Arc::clone(&sw)));
+                 })
+                 .build()
+@@ -559,14 +558,12 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+     use batch_hooks::BatchHookEvent;
+ 
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+ 
+     let calm: Vec<f64> = (0..4800)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+@@ -583,7 +580,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+     for &use_avx2 in backends {
+         let pool1 = rayon::ThreadPoolBuilder::new()
+             .num_threads(1)
+-            .start_handler(|_| MxcsrGuard::set(0x1f80))
++            .start_handler(|_| FpEnv::DEFAULT.set())
+             .build()
+             .unwrap();
+ 
+@@ -643,7 +640,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+         // 3. Due rule c under DAZ (0x9fc0): neg min subnormal in sm[0] MUST be caught at s
+         let pool_daz = rayon::ThreadPoolBuilder::new()
+             .num_threads(1)
+-            .start_handler(|_| MxcsrGuard::set(0x9fc0))
++            .start_handler(|_| FpEnv::FLUSH.set())
+             .build()
+             .unwrap();
+         for s_pos in [0usize, 25] {
+@@ -675,16 +672,21 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+ 
+         // 4. IE case 1: scalar R stops at sec 0 with IE=0; cold replay must restore MXCSR!
+         if !use_avx2 {
+-            for init_csr in [0x1f80u32, 0x1f84, 0x9fc0, 0x9fc4] {
++            for init_csr in [
++                FpEnv::DEFAULT,
++                FpEnv::DEFAULT.sticky_div_by_zero(),
++                FpEnv::FLUSH,
++                FpEnv::FLUSH.sticky_div_by_zero(),
++            ] {
+                 let pool_ie = rayon::ThreadPoolBuilder::new()
+                     .num_threads(1)
+-                    .start_handler(move |_| MxcsrGuard::set(init_csr))
++                    .start_handler(move |_| init_csr.set())
+                     .build()
+                     .unwrap();
+                 let mut sig_ie = vec![0.0f64; 4800];
+                 sig_ie[25] = f64::MAX;
+                 let (r, exit_csr) = pool_ie.install(|| {
+-                    MxcsrGuard::set(init_csr);
++                    init_csr.set();
+                     batch_hooks::install_thread_schedule(vec![hev(
+                         25,
+                         1,
+@@ -693,7 +695,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+                         f64::MAX.to_bits(),
+                     )]);
+                     let res = levels_with_backend(&sig_ie, ParMode::Rayon, false);
+-                    let after = MxcsrGuard::capture().0;
++                    let after = FpEnv::read();
+                     batch_hooks::clear_thread_schedule();
+                     (res, after)
+                 });
+@@ -706,9 +708,8 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+                         ..
+                     })
+                 ));
+-                assert_eq!(
+-                    exit_csr & 1,
+-                    0,
++                assert!(
++                    !exit_csr.invalid_flag(),
+                     "IE Case 1 leaked IE flag under init={init_csr:#06x}: exit={exit_csr:#06x}"
+                 );
+             }
+@@ -720,6 +721,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+             let b = nl_coeffs();
+             let hook_ctx = batch_hooks::snapshot_stage(3, 8);
+             let mut out = vec![0.0; 21 * 8];
++            #[cfg(target_arch = "x86_64")]
+             if use_avx2 {
+                 for g in 0..5usize {
+                     let band = 4 * g;
+@@ -747,19 +749,19 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+                     CtxNlHooks::new(&hook_ctx, 20, 1, false),
+                 )
+                 .unwrap();
+-            } else {
+-                for band in 0..21usize {
+-                    nl_band(
+-                        &core_ok[band * 8..(band + 1) * 8],
+-                        &mut out[band * 8..(band + 1) * 8],
+-                        &b,
+-                        init,
+-                        band,
+-                        UNVALIDATED,
+-                        CtxNlHooks::new(&hook_ctx, band, 1, false),
+-                    )
+-                    .unwrap();
+-                }
++                return;
++            }
++            for band in 0..21usize {
++                nl_band(
++                    &core_ok[band * 8..(band + 1) * 8],
++                    &mut out[band * 8..(band + 1) * 8],
++                    &b,
++                    init,
++                    band,
++                    UNVALIDATED,
++                    CtxNlHooks::new(&hook_ctx, band, 1, false),
++                )
++                .unwrap();
+             }
+         };
+         let (log_mosqito, log_zero, log_zero_hooked) = pool1.install(|| {
+@@ -849,7 +851,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+         // 7. Unqualified worker (0x9f80) MUST still execute batch TOL hooks!
+         let pool_unq = rayon::ThreadPoolBuilder::new()
+             .num_threads(1)
+-            .start_handler(|_| MxcsrGuard::set(0x9f80))
++            .start_handler(|_| FpEnv::UNQUALIFIED_FLUSH.set())
+             .build()
+             .unwrap();
+         let res_unq = pool_unq.install(|| {
+@@ -880,10 +882,10 @@ fn order5_batch_avx2_lane_isolation_tol_and_nl() {
+     if !(std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma")) {
+         return;
+     }
+-    let _restore = MxcsrGuard::capture();
++    let _restore = FpEnv::guard();
+     let pool1 = rayon::ThreadPoolBuilder::new()
+         .num_threads(1)
+-        .start_handler(|_| MxcsrGuard::set(0x1f80))
++        .start_handler(|_| FpEnv::DEFAULT.set())
+         .build()
+         .unwrap();
+ 
+@@ -992,14 +994,12 @@ fn order5_batch_avx2_lane_isolation_tol_and_nl() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
+     use std::sync::Arc;
+ 
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+     let n_time = 200usize;
+     let core_ok: Vec<f64> = (0..21 * n_time)
+         .map(|i| 0.25 + ((i % 13) as f64) * 0.05)
+@@ -1007,19 +1007,19 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
+ 
+     // 1. Qualified 1-thread pool: NL, slopes, and TW MUST take D0 fast paths!
+     for &use_avx2 in backends {
+-        for wcsr in [0x1f80u32, 0x9fc0] {
++        for wcsr in [FpEnv::DEFAULT, FpEnv::FLUSH] {
+             let sink = Arc::new(test_counters::Sink::default());
+             let sw = Arc::clone(&sink);
+             let pool = rayon::ThreadPoolBuilder::new()
+                 .num_threads(1)
+                 .start_handler(move |_| {
+-                    MxcsrGuard::set(wcsr);
++                    wcsr.set();
+                     test_counters::attach_thread(Some(Arc::clone(&sw)));
+                 })
+                 .build()
+                 .unwrap();
+             let res = pool.install(|| -> Result<(), SoneflowError> {
+-                MxcsrGuard::set(wcsr);
++                wcsr.set();
+                 let nl = nonlinear_with_backend(
+                     &core_ok,
+                     n_time,
+@@ -1069,7 +1069,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
+         let pool = rayon::ThreadPoolBuilder::new()
+             .num_threads(1)
+             .start_handler(move |_| {
+-                MxcsrGuard::set(0x9f80);
++                FpEnv::UNQUALIFIED_FLUSH.set();
+                 test_counters::attach_thread(Some(Arc::clone(&sw)));
+             })
+             .build()
+@@ -1115,7 +1115,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
+     for &use_avx2 in backends {
+         let pool = rayon::ThreadPoolBuilder::new()
+             .num_threads(1)
+-            .start_handler(|_| MxcsrGuard::set(0x1f80))
++            .start_handler(|_| FpEnv::DEFAULT.set())
+             .build()
+             .unwrap();
+         let mut core = vec![0.0f64; 21 * 4];
+@@ -1185,7 +1185,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
+     {
+         let pool_daz = rayon::ThreadPoolBuilder::new()
+             .num_threads(1)
+-            .start_handler(|_| MxcsrGuard::set(0x9fc0))
++            .start_handler(|_| FpEnv::FLUSH.set())
+             .build()
+             .unwrap();
+         let neg_zero_vals = vec![f64::from_bits(0x8000_0000_0000_0000); 4];
+diff --git a/soneflow/src/zwtv/slopes.rs b/soneflow/src/zwtv/slopes.rs
+index a7c62b6..eca18f9 100644
+--- a/soneflow/src/zwtv/slopes.rs
++++ b/soneflow/src/zwtv/slopes.rs
+@@ -35,8 +35,7 @@ pub(crate) fn slopes_into_d0(
+         .enumerate()
+         .fold(Vec::new, |mut unqual, (out_idx, (loudness_chunk, spec))| {
+             let t0 = out_idx * OUT_DECIM;
+-            let qualified = crate::numeric_guard::read_unit_mxcsr()
+-                .is_some_and(crate::numeric_guard::is_mxcsr_qualified);
++            let qualified = crate::numeric_guard::unit_qualified();
+             #[cfg(test)]
+             super::batch_checked::test_counters::record_slopes(qualified);
+             loudness_chunk[0] = calc_slopes_into(&frame_at(t0), spec);
+diff --git a/soneflow/src/zwtv/stream/emitter.rs b/soneflow/src/zwtv/stream/emitter.rs
+index 5758a46..0161485 100644
+--- a/soneflow/src/zwtv/stream/emitter.rs
++++ b/soneflow/src/zwtv/stream/emitter.rs
+@@ -14,7 +14,6 @@ use crate::zwtv::temporal_weighting::TwState;
+ 
+ /// Due flags of the emitter's persistent states: held core slot, NL and TW
+ /// (due rules: see `crate::numeric_guard`).
+-#[cfg(target_arch = "x86_64")]
+ #[derive(Clone, Copy)]
+ pub(super) struct DownstreamDue {
+     pub(super) held: bool,
+@@ -22,7 +21,6 @@ pub(super) struct DownstreamDue {
+     pub(super) tw: bool,
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ impl DownstreamDue {
+     pub(super) const ALL: Self = Self {
+         held: true,
+@@ -43,7 +41,6 @@ impl DownstreamDue {
+ 
+ /// What one D0 emission did: frames written, and whether a fault opened a
+ /// transaction (the caller then restarts TOL after this sample).
+-#[cfg(target_arch = "x86_64")]
+ pub(super) struct D0Emit {
+     pub(super) written: usize,
+     pub(super) transaction: bool,
+@@ -225,7 +222,6 @@ impl FrameEmitter {
+         written
+     }
+ 
+-    #[cfg(target_arch = "x86_64")]
+     #[inline]
+     fn is_held_entry_valid(&self) -> bool {
+         use crate::numeric_guard::{is_nonnegative_bounded, CORE_MAX};
+@@ -236,7 +232,6 @@ impl FrameEmitter {
+         })
+     }
+ 
+-    #[cfg(target_arch = "x86_64")]
+     #[cold]
+     #[inline(never)]
+     fn on_levels_due_fallback(
+@@ -265,7 +260,6 @@ impl FrameEmitter {
+     /// - Omits NL/TW substeps, NL `validate_core`, stream total bound, and the extra `sone2phon`
+     ///   finiteness check inside `calculate_d0`; retains public output `sone2phon` in `emit_d0`.
+     /// - Never called by `flush`, `flush_with_quality`, unqualified calls, or cold replay.
+-    #[cfg(target_arch = "x86_64")]
+     pub(super) fn on_levels_d0(
+         &mut self,
+         levels: [f64; 28],
+@@ -293,7 +287,6 @@ impl FrameEmitter {
+     }
+ 
+     /// Core loudness of `levels` (120 dB clamp, output check) as the next slot.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn d0_core_slot(
+         &mut self,
+@@ -322,7 +315,6 @@ impl FrameEmitter {
+     }
+ 
+     /// Validate the persistent states `due` marks; any failure takes the checked fallback.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn check_due_d0(
+         &mut self,
+@@ -361,7 +353,6 @@ impl FrameEmitter {
+         }
+     }
+ 
+-    #[cfg(target_arch = "x86_64")]
+     #[inline]
+     fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21]) -> f64 {
+         #[cfg(test)]
+@@ -371,7 +362,6 @@ impl FrameEmitter {
+         self.tw.advance(total)
+     }
+ 
+-    #[cfg(target_arch = "x86_64")]
+     #[allow(clippy::too_many_arguments)]
+     fn emit_d0(
+         &mut self,
+diff --git a/soneflow/src/zwtv/stream/env_tests.rs b/soneflow/src/zwtv/stream/env_tests.rs
+new file mode 100644
+index 0000000..27c0bdb
+--- /dev/null
++++ b/soneflow/src/zwtv/stream/env_tests.rs
+@@ -0,0 +1,298 @@
++//! The floating-point environment around the stream fast path (WP4a T3-T7b).
++//!
++//! Each test sets the environment in its own thread, right before the call
++//! it is about, and restores it on exit (`FpEnv::guard`).
++use super::*;
++#[cfg(all(target_arch = "aarch64", target_os = "linux"))]
++use crate::numeric_guard::test_env::FPCR_IOE;
++use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
++use std::hint::black_box;
++
++/// A 1 kHz burst, then silence long enough for the high bands of the filter
++/// bank to decay into the subnormal range.
++fn burst_then_silence() -> Vec<f64> {
++    (0..9_600)
++        .map(|i| {
++            let x = (i as f64 * std::f64::consts::TAU * 1000.0 / 48_000.0).sin() * 0.02;
++            if i < 1_000 {
++                x
++            } else {
++                0.0
++            }
++        })
++        .collect()
++}
++
++/// What one stream run produced (per frame: index, `n` and `n_phon` bits,
++/// flags, quality bits or 0 without quality records), and the counters and
++/// environment it left.
++struct StreamRun {
++    frames: Vec<(u64, u64, u64, u32, u32)>,
++    counts: test_stream_hooks::StreamTolCounts,
++    env_after_pushes: FpEnv,
++}
++
++/// Create a stream and push `signal` in 480-sample chunks with `env` as the
++/// environment of the creating and calling thread. `quality` selects
++/// `push_with_quality` (round-to-nearest only); otherwise the plain `push`,
++/// which computes in a directed rounding mode too.
++#[inline(never)]
++fn run_stream_in(env: FpEnv, avx2: bool, signal: &[f64], quality: bool) -> StreamRun {
++    let cap = ZwtvStream::max_frames_for_chunk(480);
++    let mut out = vec![StreamFrame::default(); cap];
++    let mut records = vec![FrameQualityV1::default(); cap];
++    let mut frames = Vec::new();
++    env.set();
++    let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++    test_stream_hooks::reset();
++    env.set();
++    for chunk in signal.chunks(480) {
++        let written = if quality {
++            stream
++                .push_with_quality(black_box(chunk), &mut out, &mut records)
++                .expect("round-to-nearest push")
++        } else {
++            stream.push(black_box(chunk), &mut out)
++        };
++        frames.extend(out[..written].iter().enumerate().map(|(k, f)| {
++            (
++                f.t_frame_index,
++                f.n.to_bits(),
++                f.n_phon.to_bits(),
++                f.flags.bits(),
++                if quality { records[k].quality_bits } else { 0 },
++            )
++        }));
++    }
++    let env_after_pushes = FpEnv::read();
++    let counts = test_stream_hooks::snapshot();
++    FpEnv::DEFAULT.set();
++    StreamRun {
++        frames,
++        counts,
++        env_after_pushes,
++    }
++}
++
++/// T3: a caller with FZ = 1 qualifies. The stream takes the speculative path
++/// and gives the bits of the checked path in the same environment; FPCR and
++/// FPSR are as the caller left them. The checked reference runs with DN
++/// added: DN makes the environment unqualified and only changes NaN results,
++/// which a finite signal does not produce.
++#[cfg(target_arch = "aarch64")]
++#[test]
++fn flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly() {
++    let _restore = FpEnv::guard();
++    let signal = burst_then_silence();
++    let checked_env = FpEnv::UNQUALIFIED_FLUSH; // FZ and DN
++    let fast = run_stream_in(FpEnv::FLUSH, false, &signal, true);
++    let checked = run_stream_in(checked_env, false, &signal, true);
++    assert_eq!(checked.counts.spec_blocks, 0, "the reference runs checked");
++    assert_eq!(
++        checked.counts.env_fallbacks, 20,
++        "the reference runs checked"
++    );
++    assert_eq!(
++        fast.env_after_pushes,
++        FpEnv::FLUSH,
++        "FPCR and FPSR restored"
++    );
++    assert_eq!(checked.env_after_pushes, checked_env);
++    assert_eq!(fast.frames, checked.frames, "frames bit for bit");
++    assert_eq!(
++        fast.counts.env_fallbacks, 0,
++        "FZ = 1 qualifies: no environment fallback"
++    );
++    assert_eq!(
++        fast.counts.spec_blocks, 20,
++        "one speculative block per push"
++    );
++}
++
++/// T4: DN = 1 does not qualify: every push falls back to the checked path,
++/// with the bits of the default environment, and DN is still 1 afterwards.
++#[cfg(target_arch = "aarch64")]
++#[test]
++fn default_nan_caller_falls_back_with_unchanged_bits() {
++    let _restore = FpEnv::guard();
++    let signal = burst_then_silence();
++    let dn = FpEnv::UNQUALIFIED_NO_FLUSH; // DN alone
++    let reference = run_stream_in(FpEnv::DEFAULT, false, &signal, true);
++    let with_dn = run_stream_in(dn, false, &signal, true);
++    assert_eq!(with_dn.counts.env_fallbacks, 20, "DN = 1 falls back");
++    assert_eq!(with_dn.counts.spec_blocks, 0, "DN = 1 never speculates");
++    assert_eq!(with_dn.frames, reference.frames, "frames bit for bit");
++    assert_eq!(
++        with_dn.env_after_pushes, dn,
++        "DN is still 1 after the calls"
++    );
++}
++
++/// T5: a directed rounding mode at the call, or at creation, sends every push
++/// to the checked path; the caller's environment is restored.
++#[test]
++fn directed_rounding_at_call_or_creation_falls_back() {
++    let _restore = FpEnv::guard();
++    let signal: Vec<f64> = burst_then_silence()[..2_400].to_vec();
++    let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
++    for &avx2 in fast_path_backends() {
++        for mode in [Rounding::Down, Rounding::Up, Rounding::TowardZero] {
++            let directed = FpEnv::DEFAULT.rounding(mode);
++            let called = run_stream_in(directed, avx2, &signal, false);
++            assert_eq!(called.counts.env_fallbacks, 5, "{mode:?} at the call");
++            assert_eq!(called.counts.spec_blocks, 0, "{mode:?} at the call");
++            assert_eq!(called.env_after_pushes, directed, "{mode:?} restored");
++
++            directed.set();
++            let mut created = ZwtvStream::with_backend(FieldType::Free, avx2);
++            test_stream_hooks::reset();
++            FpEnv::DEFAULT.set();
++            for chunk in signal.chunks(480) {
++                created.push(black_box(chunk), &mut out);
++            }
++            let after = FpEnv::read();
++            let counts = test_stream_hooks::snapshot();
++            assert_eq!(counts.env_fallbacks, 5, "{mode:?} at creation");
++            assert_eq!(counts.spec_blocks, 0, "{mode:?} at creation");
++            assert_eq!(after, FpEnv::DEFAULT, "{mode:?} at creation");
++        }
++    }
++}
++
++/// T6 (x86_64, macOS aarch64): an enabled exception trap sends the call to
++/// the checked path, with the bits of the default environment. The test only
++/// sets the bit and uses a signal that cannot raise the exception.
++#[cfg(any(target_arch = "x86_64", target_os = "macos"))]
++#[test]
++fn enabled_trap_falls_back() {
++    let _restore = FpEnv::guard();
++    let signal: Vec<f64> = burst_then_silence()[..2_400].to_vec();
++    let trap = FpEnv::DEFAULT
++        .trap_enabled()
++        .expect("this target lets a test enable a trap");
++    for &avx2 in fast_path_backends() {
++        let reference = run_stream_in(FpEnv::DEFAULT, avx2, &signal, false);
++        let run = run_stream_in(trap, avx2, &signal, false);
++        assert_eq!(run.counts.env_fallbacks, 5, "trap {trap:#x}");
++        assert_eq!(run.counts.spec_blocks, 0, "trap {trap:#x}");
++        assert_eq!(run.env_after_pushes, trap, "trap {trap:#x} restored");
++        assert_eq!(run.frames, reference.frames, "trap {trap:#x}: same bits");
++    }
++}
++
++/// T6 (Linux aarch64): the trap-enable bits ignore writes, so no caller can
++/// enable a trap; IOE reads back as 0.
++#[cfg(all(target_arch = "aarch64", target_os = "linux"))]
++#[test]
++fn trap_enable_bit_is_not_writable() {
++    let _restore = FpEnv::guard();
++    let wanted = FpEnv {
++        fpcr: FPCR_IOE,
++        fpsr: 0,
++    };
++    wanted.set();
++    let back = FpEnv::read();
++    FpEnv::DEFAULT.set();
++    assert_eq!(back.fpcr & FPCR_IOE, 0, "IOE must not be writable");
++}
++
++/// T7: a cold replay restores the block-entry environment before the checked
++/// path's first floating-point operation. The record point in
++/// `push_cold_replay_with_env_restore` reads the environment right after the
++/// restore; its cumulative flags must be the caller's (block 0 starts with
++/// them). Without the restore they would also hold the flags the speculative
++/// block raised on the `f64::MAX` sample (overflow, inexact), and `push`
++/// alone could not show it: its guard restores the caller's flags on return.
++#[test]
++fn cold_replay_starts_from_the_block_entry_flags() {
++    let _restore = FpEnv::guard();
++    let mut signal: Vec<f64> = burst_then_silence()[..480].to_vec();
++    signal[100] = f64::MAX;
++    let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
++    for &avx2 in fast_path_backends() {
++        for entry in [
++            FpEnv::DEFAULT,
++            FpEnv::DEFAULT.sticky_invalid(),
++            FpEnv::FLUSH,
++        ] {
++            FpEnv::DEFAULT.set();
++            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++            test_stream_hooks::reset();
++            let _ = test_stream_hooks::take_replay_envs();
++            entry.set();
++            stream.push(black_box(&signal), &mut out);
++            let after = FpEnv::read();
++            FpEnv::DEFAULT.set();
++            let replay_flags: Vec<u64> = test_stream_hooks::take_replay_envs()
++                .iter()
++                .map(|env| env.status())
++                .collect();
++            let counts = test_stream_hooks::snapshot();
++            let label = format!("entry {entry:#x}, avx2={avx2}");
++            assert_eq!(after, entry, "push restores the caller ({label})");
++            assert_eq!(
++                replay_flags,
++                vec![entry.status()],
++                "one replay, starting from the block-entry flags ({label})"
++            );
++            assert_eq!(counts.spec_blocks, 1, "{label}");
++            assert_eq!(counts.cold_replays, 1, "{label}");
++            assert_eq!(stream.diagnostics().incident_count, 1, "{label}");
++        }
++    }
++}
++
++/// T7b: as T7, but the replay happens in the second block of one push, so it
++/// must start from that block's entry flags, which differ from the first
++/// block's: the caller's flags, plus the inexact flag the accepted first
++/// block (an ordinary signal) left, without the overflow the second block's
++/// speculation raised on the `f64::MAX` sample. Restoring the first block's
++/// entry flags would lose the inexact flag; restoring nothing would keep the
++/// overflow.
++#[test]
++fn cold_replay_in_a_later_block_starts_from_that_block_entry_flags() {
++    let _restore = FpEnv::guard();
++    let mut signal: Vec<f64> = burst_then_silence()[..960].to_vec();
++    signal[580] = f64::MAX;
++    let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(960)];
++    for &avx2 in fast_path_backends() {
++        for entry in [
++            FpEnv::DEFAULT,
++            FpEnv::DEFAULT.sticky_invalid(),
++            FpEnv::FLUSH,
++        ] {
++            let label = format!("entry {entry:#x}, avx2={avx2}");
++            assert!(!entry.inexact_flag(), "premise ({label})");
++            assert!(!entry.overflow_flag(), "premise ({label})");
++            FpEnv::DEFAULT.set();
++            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++            test_stream_hooks::reset();
++            let _ = test_stream_hooks::take_replay_envs();
++            entry.set();
++            stream.push(black_box(&signal), &mut out);
++            let after = FpEnv::read();
++            FpEnv::DEFAULT.set();
++            let replays = test_stream_hooks::take_replay_envs();
++            let counts = test_stream_hooks::snapshot();
++            assert_eq!(after, entry, "push restores the caller ({label})");
++            assert_eq!(replays.len(), 1, "one replay ({label})");
++            let start = replays[0];
++            assert_eq!(
++                start.status() & entry.status(),
++                entry.status(),
++                "the replay keeps the caller's flags ({label})"
++            );
++            assert!(
++                start.inexact_flag(),
++                "the replay keeps the first block's inexact flag ({label})"
++            );
++            assert!(
++                !start.overflow_flag(),
++                "the replay drops the speculative overflow flag ({label})"
++            );
++            assert_eq!(counts.spec_blocks, 2, "{label}");
++            assert_eq!(counts.cold_replays, 1, "{label}");
++            assert_eq!(stream.diagnostics().incident_count, 1, "{label}");
++        }
++    }
++}
+diff --git a/soneflow/src/zwtv/stream/fast_x86.rs b/soneflow/src/zwtv/stream/fast.rs
+similarity index 86%
+rename from soneflow/src/zwtv/stream/fast_x86.rs
+rename to soneflow/src/zwtv/stream/fast.rs
+index bfc6a9f..7d43e10 100644
+--- a/soneflow/src/zwtv/stream/fast_x86.rs
++++ b/soneflow/src/zwtv/stream/fast.rs
+@@ -7,24 +7,24 @@ use super::test_stream_hooks;
+ use super::tol_stage;
+ use super::tol_stage::{SpecEmission, TolKernel, STREAM_BLOCK_LEN, STREAM_MAX_EMISSIONS};
+ use super::FrameFlags;
++use crate::numeric_guard::UnitEnv;
+ 
+ impl super::ZwtvStream {
+     /// Qualified (D0) path: blocks of up to `STREAM_BLOCK_LEN` samples, each computed
+     /// speculatively on `shadow` and swapped in when it passes (terms: see
+     /// `crate::numeric_guard`).
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     pub(super) fn push_speculative<H: PushHooks>(
+         &mut self,
+         chunk: &[f64],
+         sink: &mut FrameSink<'_>,
+-        mut block_entry_mxcsr: u32,
++        mut block_entry_env: UnitEnv,
+         hooks: &mut H,
+     ) {
+         // Due rule a: all due flags start true at every public push entry.
+         let mut due = Due::all_true();
+         let mut pos = 0usize;
+-        let mut have_block_mxcsr = true;
++        let mut have_block_env = true;
+         let mut emissions = [SpecEmission::ZERO; STREAM_MAX_EMISSIONS];
+ 
+         while pos < chunk.len() {
+@@ -41,14 +41,14 @@ impl super::ZwtvStream {
+             let end = (pos + STREAM_BLOCK_LEN)
+                 .min(chunk.len())
+                 .min(hooks.next_sample().unwrap_or(chunk.len()));
+-            if !have_block_mxcsr {
+-                block_entry_mxcsr = crate::numeric_guard::read_unit_mxcsr().unwrap_or(0);
++            if !have_block_env {
++                block_entry_env = crate::numeric_guard::read_unit_env().unwrap_or(block_entry_env);
+             }
+-            have_block_mxcsr = false;
++            have_block_env = false;
+             let block = BlockSpan {
+                 pos,
+                 end,
+-                entry_mxcsr: block_entry_mxcsr,
++                entry_env: block_entry_env,
+             };
+             pos = self.push_block(chunk, block, &mut due, &mut emissions, sink, hooks);
+         }
+@@ -56,7 +56,6 @@ impl super::ZwtvStream {
+     }
+ 
+     /// One block `chunk[block.pos..block.end]`; returns where the next block starts.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn push_block<H: PushHooks>(
+         &mut self,
+@@ -70,7 +69,7 @@ impl super::ZwtvStream {
+         let BlockSpan {
+             pos,
+             end,
+-            entry_mxcsr,
++            entry_env,
+         } = block;
+         let samples = &chunk[pos..end];
+ 
+@@ -108,11 +107,11 @@ impl super::ZwtvStream {
+         );
+ 
+         if !outcome.ok {
+-            // D1/D2 failure: do NOT swap; restore block entry MXCSR and replay R checked
++            // D1/D2 failure: do NOT swap; restore the block entry environment and replay R checked
+             // directly on kernel. Cold-path rule: shadow is NOT passed.
+             hooks.check_none_inside(pos, end, "cold replay");
+-            push_cold_replay_with_mxcsr_restore(
+-                entry_mxcsr,
++            push_cold_replay_with_env_restore(
++                entry_env,
+                 &mut self.tol.kernel,
+                 &mut self.tol.sample_phase,
+                 &mut self.emitter,
+@@ -150,7 +149,6 @@ impl super::ZwtvStream {
+     /// Deliver a block's buffered emissions in order. A downstream fault
+     /// discards the rest and resets both TOL kernels; the returned ordinal
+     /// (the sample after the faulting emission) is where the next block starts.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn deliver_emissions<H: PushHooks>(
+         &mut self,
+@@ -190,14 +188,13 @@ impl super::ZwtvStream {
+     }
+ }
+ 
+-/// Cold replay after D1/D2 failure: restores block-entry MXCSR before the first FP op of replay,
+-/// then runs R's checked controller on `kernel`. Never receives `shadow`.
+-#[cfg(target_arch = "x86_64")]
++/// Cold replay after D1/D2 failure: restores the block-entry environment before the first FP op
++/// of replay, then runs R's checked controller on `kernel`. Never receives `shadow`.
+ #[cold]
+ #[inline(never)]
+ #[allow(clippy::too_many_arguments)]
+-fn push_cold_replay_with_mxcsr_restore(
+-    entry_mxcsr: u32,
++fn push_cold_replay_with_env_restore(
++    entry_env: UnitEnv,
+     kernel: &mut TolKernel,
+     sample_phase: &mut usize,
+     emitter: &mut FrameEmitter,
+@@ -207,15 +204,16 @@ fn push_cold_replay_with_mxcsr_restore(
+ ) {
+     #[cfg(test)]
+     test_stream_hooks::record_cold_replay();
+-    crate::numeric_guard::restore_mxcsr(entry_mxcsr);
++    crate::numeric_guard::restore_unit_env(entry_env);
++    #[cfg(test)]
++    test_stream_hooks::record_replay_entry_env();
+     push_checked_range_on_kernel(kernel, sample_phase, emitter, consumed_samples, sub, sink);
+ }
+ 
+-/// Bounds of one speculative block within the call, and the MXCSR read at its entry.
+-#[cfg(target_arch = "x86_64")]
++/// Bounds of one speculative block within the call, and the environment read at its entry.
+ #[derive(Clone, Copy)]
+ struct BlockSpan {
+     pos: usize,
+     end: usize,
+-    entry_mxcsr: u32,
++    entry_env: UnitEnv,
+ }
+diff --git a/soneflow/src/zwtv/stream/mod.rs b/soneflow/src/zwtv/stream/mod.rs
+index 46752c5..693155c 100644
+--- a/soneflow/src/zwtv/stream/mod.rs
++++ b/soneflow/src/zwtv/stream/mod.rs
+@@ -3,15 +3,14 @@
+ //! [`ZwtvStream`] wires `tol_stage` (filter bank and decimation) to `emitter`
+ //! (everything after it, with `nl_stage` inside) under a `denormal` guard.
+ //! `frame` holds the frozen output ABI, `reference` an offline twin used by
+-//! the tests. `checked` holds the checked controller, `fast_x86` the speculative
+-//! x86 path, `sink` the output buffers, and `push_hooks` the push observation points.
++//! the tests. `checked` holds the checked controller, `fast` the speculative
++//! qualified path, `sink` the output buffers, and `push_hooks` the push observation points.
+ 
+ mod checked;
+ mod denormal;
+ mod diagnostics;
+ mod emitter;
+-#[cfg(target_arch = "x86_64")]
+-mod fast_x86;
++mod fast;
+ mod frame;
+ mod nl_stage;
+ mod push_hooks;
+@@ -31,13 +30,13 @@ use crate::types::FieldType;
+ use crate::zwtv::grid::{DEC_FACTOR, OUT_DECIM};
+ use denormal::DenormalGuard;
+ use emitter::FrameEmitter;
+-#[cfg(all(test, target_arch = "x86_64"))]
++#[cfg(test)]
+ use push_hooks::Due;
+ #[cfg(test)]
+ use push_hooks::DueSlot;
+ use push_hooks::{NoPushHooks, PushHooks};
+ use sink::FrameSink;
+-#[cfg(all(test, target_arch = "x86_64"))]
++#[cfg(test)]
+ use tol_stage::SpecEmission;
+ #[cfg(test)]
+ use tol_stage::TolKernel;
+@@ -127,7 +126,8 @@ impl ZwtvStream {
+     ///
+     /// Two details depend on how the compiler built this crate, not on the
+     /// source: with the scalar backend, construction may or may not leave the
+-    /// inexact (PE) status flag set in MXCSR; and a scalar stream created
++    /// inexact status flag set (PE in MXCSR on x86_64, IXC in FPSR on
++    /// aarch64); and a scalar stream created
+     /// under a rounding mode other than round-to-nearest may or may not carry
+     /// filter coefficients rounded in that mode, which then shows in the
+     /// output of the legacy `push`/`flush`. `push_with_quality` and
+@@ -299,19 +299,15 @@ impl ZwtvStream {
+             written: 0,
+         };
+         // A stream created outside round-to-nearest runs the whole call checked (R) on
+-        // kernel. Otherwise the first block's MXCSR read inside DenormalGuard also checks
+-        // qualification.
+-        let entry_mxcsr = if self.creation_environment == RoundingEnvironment::KnownRn {
+-            crate::numeric_guard::read_unit_mxcsr()
+-                .filter(|&m| crate::numeric_guard::is_mxcsr_qualified(m))
++        // kernel. Otherwise the first block's environment read inside DenormalGuard also
++        // checks qualification.
++        let entry_env = if self.creation_environment == RoundingEnvironment::KnownRn {
++            crate::numeric_guard::capture_unit_env()
+         } else {
+             None
+         };
+-        match entry_mxcsr {
+-            #[cfg(target_arch = "x86_64")]
+-            Some(mxcsr) => self.push_speculative(chunk, &mut sink, mxcsr, &mut hooks),
+-            #[cfg(not(target_arch = "x86_64"))]
+-            Some(_) => self.push_checked(chunk, &mut sink, &mut hooks),
++        match entry_env {
++            Some(env) => self.push_speculative(chunk, &mut sink, env, &mut hooks),
+             None => {
+                 hooks.on_env_fallback();
+                 self.push_checked(chunk, &mut sink, &mut hooks);
+@@ -408,8 +404,7 @@ fn apply_stream_hooks_at_boundary(
+     sample_phase: usize,
+     emitter: &mut FrameEmitter,
+     consumed_samples: u64,
+-    #[cfg(target_arch = "x86_64")] mut due: Option<&mut Due>,
+-    #[cfg(not(target_arch = "x86_64"))] _due: Option<&mut ()>,
++    mut due: Option<&mut Due>,
+ ) {
+     let call_id = cursor.call_id();
+     let _ = (call_id, sample_phase, consumed_samples);
+@@ -417,28 +412,24 @@ fn apply_stream_hooks_at_boundary(
+         match ev.stage {
+             1 => {
+                 kernel.inject_raw_bits(ev.band, ev.field, ev.raw_u64);
+-                #[cfg(target_arch = "x86_64")]
+                 if let Some(d) = due.as_deref_mut() {
+                     d.tol = true;
+                 }
+             }
+             2 => {
+                 emitter.inject_numeric(2, ev.band, ev.field, f64::from_bits(ev.raw_u64));
+-                #[cfg(target_arch = "x86_64")]
+                 if let Some(d) = due.as_deref_mut() {
+                     d.downstream.held = true;
+                 }
+             }
+             3 => {
+                 emitter.inject_numeric(3, ev.band, ev.field, f64::from_bits(ev.raw_u64));
+-                #[cfg(target_arch = "x86_64")]
+                 if let Some(d) = due.as_deref_mut() {
+                     d.downstream.nl = true;
+                 }
+             }
+             5 => {
+                 emitter.inject_numeric(5, ev.band, ev.field, f64::from_bits(ev.raw_u64));
+-                #[cfg(target_arch = "x86_64")]
+                 if let Some(d) = due.as_deref_mut() {
+                     d.downstream.tw = true;
+                 }
+@@ -447,7 +438,6 @@ fn apply_stream_hooks_at_boundary(
+         }
+         stream_hooks::record_executed_write();
+     }
+-    #[cfg(target_arch = "x86_64")]
+     if let Some(d) = due.as_deref() {
+         stream_hooks::record_due(
+             call_id,
+@@ -478,11 +468,6 @@ fn push_hooks(_chunk_len: usize) -> NoPushHooks {
+ mod containment_tests;
+ 
+ #[cfg(test)]
+-#[cfg_attr(
+-    target_arch = "x86_64",
+-    expect(
+-        clippy::undocumented_unsafe_blocks,
+-        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+-    )
+-)]
++mod env_tests;
++#[cfg(test)]
+ mod tests;
+diff --git a/soneflow/src/zwtv/stream/nl_stage.rs b/soneflow/src/zwtv/stream/nl_stage.rs
+index c6f4ee5..817efbf 100644
+--- a/soneflow/src/zwtv/stream/nl_stage.rs
++++ b/soneflow/src/zwtv/stream/nl_stage.rs
+@@ -78,11 +78,11 @@ impl NlStage {
+ 
+     /// Pure integer D0 entry predicate for all 21 bands (5 AVX2 groups + scalar tail or 21 scalar).
+     /// Bit-exact equivalent to `self.validate_numeric().is_ok()`.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline]
+     pub(super) fn is_entry_valid(&self) -> bool {
+         match self {
+             Self::Scalar { states, .. } => states.iter().all(NlBandState::is_entry_valid),
++            #[cfg(target_arch = "x86_64")]
+             Self::Avx2 { groups, tail, .. } => {
+                 groups.iter().all(|g| unsafe { g.is_entry_valid() }) && tail.is_entry_valid()
+             }
+@@ -165,7 +165,6 @@ impl NlStage {
+     }
+ 
+     /// Decay output of frame `held`, interpolating towards `next`.
+-    #[cfg(any(target_arch = "x86_64", feature = "internals"))]
+     pub(super) fn advance(&mut self, held: &[f64; 21], next: &[f64; 21]) -> [f64; 21] {
+         let mut out = [0.0; 21];
+         match self {
+diff --git a/soneflow/src/zwtv/stream/push_hooks.rs b/soneflow/src/zwtv/stream/push_hooks.rs
+index 7cf386c..73bb443 100644
+--- a/soneflow/src/zwtv/stream/push_hooks.rs
++++ b/soneflow/src/zwtv/stream/push_hooks.rs
+@@ -1,17 +1,14 @@
+-#[cfg(target_arch = "x86_64")]
+ use super::emitter::DownstreamDue;
+ use super::emitter::FrameEmitter;
+ use super::tol_stage::TolKernel;
+ 
+ /// Entry-validation due flags, local to one public call (rules a–c: see `crate::numeric_guard`).
+-#[cfg(target_arch = "x86_64")]
+ #[derive(Clone, Copy)]
+ pub(super) struct Due {
+     pub(super) tol: bool,
+     pub(super) downstream: DownstreamDue,
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ impl Due {
+     pub(super) const fn all_true() -> Self {
+         Self {
+@@ -21,10 +18,7 @@ impl Due {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) type DueSlot<'a> = Option<&'a mut Due>;
+-#[cfg(not(target_arch = "x86_64"))]
+-pub(super) type DueSlot<'a> = Option<&'a mut ()>;
+ 
+ /// Observation points of one public push call. The product passes
+ /// [`NoPushHooks`], whose methods are empty and inlined, so the product build
+@@ -44,18 +38,12 @@ pub(super) trait PushHooks {
+         due: DueSlot<'_>,
+     );
+     /// A replay over `[pos..end)` must not straddle a scheduled hook.
+-    #[cfg(target_arch = "x86_64")]
+     fn check_none_inside(&self, pos: usize, end: usize, what: &str);
+     fn on_env_fallback(&self);
+-    #[cfg(target_arch = "x86_64")]
+     fn on_entry_due_replay(&self);
+-    #[cfg(target_arch = "x86_64")]
+     fn on_entry_due_passed(&self);
+-    #[cfg(target_arch = "x86_64")]
+     fn on_spec_block(&self);
+-    #[cfg(target_arch = "x86_64")]
+     fn on_swap(&self);
+-    #[cfg(target_arch = "x86_64")]
+     fn on_downstream_restart(&self);
+     /// End of the call: every scheduled hook was applied.
+     fn finish(&self);
+@@ -81,24 +69,18 @@ impl PushHooks for NoPushHooks {
+         _: DueSlot<'_>,
+     ) {
+     }
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn check_none_inside(&self, _: usize, _: usize, _: &str) {}
+     #[inline(always)]
+     fn on_env_fallback(&self) {}
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn on_entry_due_replay(&self) {}
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn on_entry_due_passed(&self) {}
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn on_spec_block(&self) {}
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn on_swap(&self) {}
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     fn on_downstream_restart(&self) {}
+     #[inline(always)]
+diff --git a/soneflow/src/zwtv/stream/stream_hooks.rs b/soneflow/src/zwtv/stream/stream_hooks.rs
+index 55777ce..fd98fcb 100644
+--- a/soneflow/src/zwtv/stream/stream_hooks.rs
++++ b/soneflow/src/zwtv/stream/stream_hooks.rs
+@@ -10,7 +10,6 @@ pub struct StreamHookEvent {
+     pub raw_u64: u64,
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub struct DueSnapshot {
+     pub tol: bool,
+@@ -24,7 +23,6 @@ struct SchedulerState {
+     next_call_id: u64,
+     active_call_id: u64,
+     executed_writes: usize,
+-    #[cfg(target_arch = "x86_64")]
+     due_log: Option<Vec<(u64, usize, DueSnapshot)>>,
+ }
+ 
+@@ -35,7 +33,6 @@ impl SchedulerState {
+             next_call_id: 0,
+             active_call_id: 0,
+             executed_writes: 0,
+-            #[cfg(target_arch = "x86_64")]
+             due_log: None,
+         }
+     }
+@@ -47,7 +44,6 @@ thread_local! {
+ 
+ /// Install a schedule of `(public_call_id, s, stage, band, field, raw_u64)` writes.
+ /// Stable sort preserves exact schedule order for multiple writes at the same `(call_id, s)`.
+-#[cfg(target_arch = "x86_64")]
+ pub fn install_schedule(mut events: Vec<StreamHookEvent>) {
+     events.sort_by_key(|e| (e.public_call_id, e.sample));
+     SCHED.with(|s| {
+@@ -59,7 +55,6 @@ pub fn install_schedule(mut events: Vec<StreamHookEvent>) {
+     });
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub fn clear_schedule() {
+     SCHED.with(|s| {
+         let mut st = s.borrow_mut();
+@@ -71,22 +66,18 @@ pub fn clear_schedule() {
+     });
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub fn executed_writes() -> usize {
+     SCHED.with(|s| s.borrow().executed_writes)
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub fn begin_due_log() {
+     SCHED.with(|s| s.borrow_mut().due_log = Some(Vec::new()));
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub fn take_due_log() -> Vec<(u64, usize, DueSnapshot)> {
+     SCHED.with(|s| s.borrow_mut().due_log.take().unwrap_or_default())
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) fn record_due(call_id: u64, sample: usize, due: DueSnapshot) {
+     SCHED.with(|s| {
+         if let Some(log) = s.borrow_mut().due_log.as_mut() {
+@@ -207,7 +198,6 @@ impl super::PushHooks for HookCursor {
+             due,
+         );
+     }
+-    #[cfg(target_arch = "x86_64")]
+     fn check_none_inside(&self, pos: usize, end: usize, what: &str) {
+         assert!(
+             self.peek_sample().is_none_or(|s| s >= end),
+@@ -220,23 +210,18 @@ impl super::PushHooks for HookCursor {
+     fn on_env_fallback(&self) {
+         super::test_stream_hooks::record_env_fallback();
+     }
+-    #[cfg(target_arch = "x86_64")]
+     fn on_entry_due_replay(&self) {
+         super::test_stream_hooks::record_entry_due_replay();
+     }
+-    #[cfg(target_arch = "x86_64")]
+     fn on_entry_due_passed(&self) {
+         super::test_stream_hooks::record_entry_due_passed();
+     }
+-    #[cfg(target_arch = "x86_64")]
+     fn on_spec_block(&self) {
+         super::test_stream_hooks::record_spec_block();
+     }
+-    #[cfg(target_arch = "x86_64")]
+     fn on_swap(&self) {
+         super::test_stream_hooks::record_swap();
+     }
+-    #[cfg(target_arch = "x86_64")]
+     fn on_downstream_restart(&self) {
+         super::test_stream_hooks::record_downstream_restart();
+     }
+diff --git a/soneflow/src/zwtv/stream/test_stream_hooks.rs b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+index 39afe64..78787d1 100644
+--- a/soneflow/src/zwtv/stream/test_stream_hooks.rs
++++ b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+@@ -1,3 +1,4 @@
++use crate::numeric_guard::test_env::FpEnv;
+ use std::cell::RefCell;
+ 
+ #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+@@ -37,84 +38,87 @@ thread_local! {
+         d0_calculate: 0,
+         checked_calculate: 0,
+     }) };
++    static REPLAY_ENVS: RefCell<Vec<FpEnv>> = const { RefCell::new(Vec::new()) };
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) fn reset() {
+     COUNTS.with(|c| *c.borrow_mut() = StreamTolCounts::default());
+     D0_COUNTS.with(|c| *c.borrow_mut() = StreamD0Counts::default());
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) fn snapshot() -> StreamTolCounts {
+     COUNTS.with(|c| *c.borrow())
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) fn snapshot_d0() -> StreamD0Counts {
+     D0_COUNTS.with(|c| *c.borrow())
+ }
+ 
++/// The environments recorded at the start of each cold replay since the last
++/// call, oldest first.
++pub(super) fn take_replay_envs() -> Vec<FpEnv> {
++    REPLAY_ENVS.with(|r| std::mem::take(&mut *r.borrow_mut()))
++}
++
++/// Record the live environment of a cold replay, after the block-entry
++/// environment was restored and before the checked path's first
++/// floating-point operation.
++#[inline]
++pub(super) fn record_replay_entry_env() {
++    let env = FpEnv::read();
++    REPLAY_ENVS.with(|r| r.borrow_mut().push(env));
++}
++
+ #[inline]
+ pub(super) fn record_env_fallback() {
+     COUNTS.with(|c| c.borrow_mut().env_fallbacks += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_entry_due_passed() {
+     COUNTS.with(|c| c.borrow_mut().entry_due_passed += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_entry_due_replay() {
+     COUNTS.with(|c| c.borrow_mut().entry_due_replays += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_spec_block() {
+     COUNTS.with(|c| c.borrow_mut().spec_blocks += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_swap() {
+     COUNTS.with(|c| c.borrow_mut().swaps += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_cold_replay() {
+     COUNTS.with(|c| c.borrow_mut().cold_replays += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_downstream_restart() {
+     COUNTS.with(|c| c.borrow_mut().downstream_restarts += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_d0_on_levels() {
+     D0_COUNTS.with(|c| c.borrow_mut().d0_on_levels += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_d0_due_check() {
+     D0_COUNTS.with(|c| c.borrow_mut().d0_due_checks += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_d0_due_fallback() {
+     D0_COUNTS.with(|c| c.borrow_mut().d0_due_fallbacks += 1);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn record_d0_calculate() {
+     D0_COUNTS.with(|c| c.borrow_mut().d0_calculate += 1);
+diff --git a/soneflow/src/zwtv/stream/tests.rs b/soneflow/src/zwtv/stream/tests.rs
+index 9edf910..0138d32 100644
+--- a/soneflow/src/zwtv/stream/tests.rs
++++ b/soneflow/src/zwtv/stream/tests.rs
+@@ -1,4 +1,5 @@
+ use super::*;
++use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
+ 
+ fn run(stream: &mut ZwtvStream, signal: &[f64]) -> Vec<StreamFrame> {
+     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
+@@ -67,39 +68,13 @@ fn product_hooks_match_an_empty_hook_schedule() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+-struct MxcsrGuard(u32);
+-#[cfg(target_arch = "x86_64")]
+-impl MxcsrGuard {
+-    fn capture() -> Self {
+-        let mut v = 0u32;
+-        unsafe {
+-            std::arch::asm!("stmxcsr [{p}]", p = in(reg) &mut v, options(nostack, preserves_flags));
+-        }
+-        Self(v)
+-    }
+-    fn set(v: u32) {
+-        unsafe {
+-            std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &v, options(nostack));
+-        }
+-    }
+-}
+-#[cfg(target_arch = "x86_64")]
+-impl Drop for MxcsrGuard {
+-    fn drop(&mut self) {
+-        Self::set(self.0);
+-    }
+-}
+-
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
+     assert_eq!(std::mem::size_of::<SpecEmission>(), 240);
+     assert_eq!(std::mem::align_of::<SpecEmission>(), 8);
+ 
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+ 
+     let sig_norm: Vec<f64> = (0..1000)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+@@ -108,7 +83,7 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
+     sig_fault[500] = f64::MAX;
+ 
+     for &avx2 in backends {
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+         let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
+         let (k_ptr0, k_align) = s.tol.kernel_ptr_and_align();
+         let (s_ptr0, s_align) = s.tol.shadow_ptr_and_align();
+@@ -169,9 +144,9 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
+         assert_eq!(s.diagnostics().incident_count, 1);
+ 
+         // 4. Non-RN creation -> legacy push runs entire call on R fallback (0 spec_blocks)
+-        MxcsrGuard::set(0x7f80);
++        FpEnv::DEFAULT.rounding(Rounding::TowardZero).set();
+         let mut s_nonrn = ZwtvStream::with_backend(FieldType::Free, avx2);
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+         test_stream_hooks::reset();
+         let _ = s_nonrn.push(&sig_norm[..480], &mut out);
+         let c = test_stream_hooks::snapshot();
+@@ -180,14 +155,20 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
+         assert_eq!(c.swaps, 0);
+ 
+         // 5. Caller non-RN (RZ) or unmasked exception (0x1b80) -> legacy push falls back to R
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+         let mut s_env = ZwtvStream::with_backend(FieldType::Free, avx2);
+-        for bad_csr in [0x7f80u32, 0x3f80, 0x5f80, 0x1b80] {
++        let bad_envs = [
++            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
++            Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
++            Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
++            FpEnv::DEFAULT.trap_enabled(),
++        ];
++        for bad_csr in bad_envs.into_iter().flatten() {
+             test_stream_hooks::reset();
+-            MxcsrGuard::set(bad_csr);
++            bad_csr.set();
+             let _ = s_env.push(&sig_norm[..120], &mut out);
+-            let after = MxcsrGuard::capture().0;
+-            MxcsrGuard::set(0x1f80);
++            let after = FpEnv::read();
++            FpEnv::DEFAULT.set();
+             assert_eq!(after, bad_csr, "DenormalGuard must restore caller MXCSR");
+             let c = test_stream_hooks::snapshot();
+             assert_eq!(c.env_fallbacks, 1, "bad_csr={bad_csr:#06x}");
+@@ -204,12 +185,10 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order4_downstream_restart_flush_and_due_ab() {
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+ 
+     let core_free: Vec<f64> = (0..400)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 4000.0 / 48000.0).sin() * 4e149)
+@@ -223,7 +202,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
+     core_nf[169] = f64::NEG_INFINITY;
+ 
+     let run_chunks = |avx2: bool, field: FieldType, sig: &[f64], chunks: &[usize]| {
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+         let mut s = ZwtvStream::with_backend(field, avx2);
+         let mut frames = Vec::new();
+         let mut quals = Vec::new();
+@@ -380,7 +359,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
+         }
+ 
+         // 2. Due rules a & b (public call entry + cold replay end)
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+         let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
+         let sig_1000: Vec<f64> = (0..1000)
+             .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+@@ -422,6 +401,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
+         s.reset();
+         match &mut s.tol.kernel {
+             TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
++            #[cfg(target_arch = "x86_64")]
+             TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
+         }
+         test_stream_hooks::reset();
+@@ -440,13 +420,18 @@ fn order4_downstream_restart_flush_and_due_ab() {
+ 
+         // 3. Flush stays R checked across all 4 rounding modes & non-RN creation; already-flushed early return
+         // does NOT run TOL validation even when TOL is poisoned; quality rejection precedence is preserved.
+-        for rm_csr in [0x1f80u32, 0x3f80, 0x5f80, 0x7f80] {
+-            MxcsrGuard::set(rm_csr);
++        for rm_csr in [
++            FpEnv::DEFAULT,
++            FpEnv::DEFAULT.rounding(Rounding::Down),
++            FpEnv::DEFAULT.rounding(Rounding::Up),
++            FpEnv::DEFAULT.rounding(Rounding::TowardZero),
++        ] {
++            rm_csr.set();
+             let mut sf = ZwtvStream::with_backend(FieldType::Free, avx2);
+             let mut fout = [StreamFrame::default(); 4];
+             let mut fq = [FrameQualityV1::default(); 4];
+             let _ = sf.push(&sig_1000[..48], &mut fout);
+-            if rm_csr != 0x1f80 {
++            if rm_csr != FpEnv::DEFAULT {
+                 // quality flush rejects OutputCapacity -> QualityCapacity -> UnsupportedRoundingMode { creation: true }
+                 assert_eq!(
+                     sf.flush_with_quality(&mut [], &mut fq),
+@@ -462,9 +447,9 @@ fn order4_downstream_restart_flush_and_due_ab() {
+                 );
+             }
+             test_stream_hooks::reset();
+-            MxcsrGuard::set(rm_csr);
++            rm_csr.set();
+             let fw = sf.flush(&mut fout);
+-            let after = MxcsrGuard::capture().0;
++            let after = FpEnv::read();
+             assert_eq!(after, rm_csr, "flush must restore caller MXCSR");
+             assert_eq!(
+                 test_stream_hooks::snapshot(),
+@@ -476,29 +461,28 @@ fn order4_downstream_restart_flush_and_due_ab() {
+             let inc_before = sf.diagnostics().incident_count;
+             match &mut sf.tol.kernel {
+                 TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
++                #[cfg(target_arch = "x86_64")]
+                 TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
+             }
+             let fw2 = sf.flush(&mut fout);
+             assert_eq!(fw2, 0);
+             assert_eq!(sf.diagnostics().incident_count, inc_before);
+-            if rm_csr == 0x1f80 {
++            if rm_csr == FpEnv::DEFAULT {
+                 assert_eq!(sf.flush_with_quality(&mut fout, &mut fq), Ok(0));
+                 assert_eq!(sf.diagnostics().incident_count, inc_before);
+             }
+         }
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn ac2_d1_catches_post_last_emission_tol_fault() {
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+ 
+     for &avx2 in backends {
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+         // 1. len=24, overflow at sample 23 (after last emission at sample 0)
+         let mut s1 = ZwtvStream::with_backend(FieldType::Free, avx2);
+         let mut sig1 = vec![0.01f64; 24];
+@@ -534,12 +518,10 @@ fn ac2_d1_catches_post_last_emission_tol_fault() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+ 
+     let core_free: Vec<f64> = (0..169)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 4000.0 / 48000.0).sin() * 4e149)
+@@ -553,7 +535,7 @@ fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
+             (FieldType::Free, &core_free),
+             (FieldType::Diffuse, &core_diff),
+         ] {
+-            MxcsrGuard::set(0x1f80);
++            FpEnv::DEFAULT.set();
+             let mut sig = vec![0.01f64; 260];
+             sig[..169].copy_from_slice(base);
+             sig[250] = f64::NAN;
+@@ -578,20 +560,18 @@ fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order5_stream_hooks_and_due_rule_c() {
+     use stream_hooks::{DueSnapshot, StreamHookEvent};
+ 
+-    let _restore = MxcsrGuard::capture();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let _restore = FpEnv::guard();
++    let backends = fast_path_backends();
+     let calm: Vec<f64> = (0..120)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+         .collect();
+ 
+     for &avx2 in backends {
+-        MxcsrGuard::set(0x1f80);
++        FpEnv::DEFAULT.set();
+         let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(240)];
+         let mut q = vec![FrameQualityV1::default(); out.len()];
+ 
+@@ -757,14 +737,12 @@ fn order5_stream_hooks_and_due_rule_c() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[test]
+ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
+     let calm: Vec<f64> = (0..480)
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+         .collect();
+-    let has_avx2 = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+-    let backends: &[bool] = if has_avx2 { &[false, true] } else { &[false] };
++    let backends = fast_path_backends();
+     for &avx2 in backends {
+         let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
+         let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
+@@ -823,14 +801,11 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
+         assert_eq!(s_noem.diagnostics().incident_count, 1);
+ 
+         // Non-RN creation legacy push MUST stay on R checked path (never D0)!
+-        let saved_csr = crate::numeric_guard::read_unit_mxcsr().unwrap();
++        let saved_csr = FpEnv::read();
+         let mut s_nonrn = {
+-            unsafe {
+-                let rz = (saved_csr & !0x6000) | 0x6000;
+-                std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &rz, options(nostack));
+-            }
++            saved_csr.rounding(Rounding::TowardZero).set();
+             let stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+-            crate::numeric_guard::restore_mxcsr(saved_csr);
++            saved_csr.set();
+             stream
+         };
+         test_stream_hooks::reset();
+@@ -848,12 +823,9 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
+         // Unqualified caller (RZ) on RN-created stream legacy push MUST stay on R checked path!
+         let mut s_unq = ZwtvStream::with_backend(FieldType::Free, avx2);
+         test_stream_hooks::reset();
+-        unsafe {
+-            let rz = (saved_csr & !0x6000) | 0x6000;
+-            std::arch::asm!("ldmxcsr [{p}]", p = in(reg) &rz, options(nostack));
+-        }
++        saved_csr.rounding(Rounding::TowardZero).set();
+         let _ = s_unq.push(&calm, &mut out);
+-        crate::numeric_guard::restore_mxcsr(saved_csr);
++        saved_csr.set();
+         let c_uq_d0 = test_stream_hooks::snapshot_d0();
+         let c_uq_tol = test_stream_hooks::snapshot();
+         assert_eq!(
+diff --git a/soneflow/src/zwtv/stream/tol_stage.rs b/soneflow/src/zwtv/stream/tol_stage.rs
+index 43debe2..9d795c0 100644
+--- a/soneflow/src/zwtv/stream/tol_stage.rs
++++ b/soneflow/src/zwtv/stream/tol_stage.rs
+@@ -14,18 +14,14 @@
+ )]
+ 
+ use crate::numeric_guard::DomainFault;
+-#[cfg(target_arch = "x86_64")]
+ use crate::zwtv::grid::DEC_FACTOR;
+ #[cfg(target_arch = "x86_64")]
+ use crate::zwtv::third_octave_levels::TolGroupState;
+ use crate::zwtv::third_octave_levels::{intensity_to_db, TolBandState};
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) const STREAM_BLOCK_LEN: usize = 480;
+-#[cfg(target_arch = "x86_64")]
+ pub(super) const STREAM_MAX_EMISSIONS: usize = STREAM_BLOCK_LEN / DEC_FACTOR;
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[derive(Clone, Copy)]
+ #[repr(C)]
+ pub(super) struct SpecEmission {
+@@ -34,7 +30,6 @@ pub(super) struct SpecEmission {
+     pub(super) nonfinite_since_prev: bool,
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ impl SpecEmission {
+     pub(super) const ZERO: Self = Self {
+         levels: [0.0; 28],
+@@ -43,7 +38,6 @@ impl SpecEmission {
+     };
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ pub(super) struct FastBlockOutcome {
+     pub(super) ok: bool,
+     pub(super) emission_count: usize,
+@@ -82,7 +76,6 @@ unsafe fn validate_avx2_slice(groups: &[TolGroupState; 7]) -> Result<(), (usize,
+ }
+ 
+ /// The 28 filters of one TOL kernel, advanced one sample at a time.
+-#[cfg(target_arch = "x86_64")]
+ trait FilterBank {
+     /// Advance every band by `sample` and write the 28 levels; returns the OR
+     /// of their non-finite mask bits (`crate::numeric_guard::nonfinite_mask_bit`).
+@@ -91,7 +84,6 @@ trait FilterBank {
+     fn advance(&mut self, sample: f64);
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ impl FilterBank for [TolBandState; 28] {
+     #[inline(always)]
+     fn advance_emit(&mut self, sample: f64, levels: &mut [f64; 28]) -> u64 {
+@@ -180,7 +172,6 @@ unsafe fn avx2_advance(groups: &mut [TolGroupState; 7], sample: f64) {
+ /// `kernel`): a non-finite sample counts as zero and is remembered for the
+ /// next emission; every `DEC_FACTOR`-th sample (phase 0) emits the 28 levels.
+ /// `ok` covers the levels only; the caller adds the D1 state check.
+-#[cfg(target_arch = "x86_64")]
+ #[inline(always)]
+ fn scan_block<B: FilterBank>(
+     shadow: &mut B,
+@@ -223,7 +214,6 @@ fn scan_block<B: FilterBank>(
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline(never)]
+ fn run_scalar_fast_block(
+     kernel: &[TolBandState; 28],
+@@ -270,7 +260,6 @@ unsafe fn run_avx2_fast_block(
+     outcome
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+ #[inline]
+ pub(super) fn advance_block_spec(
+     kernel: &TolKernel,
+@@ -284,9 +273,11 @@ pub(super) fn advance_block_spec(
+         (TolKernel::Scalar(k), TolKernel::Scalar(s)) => {
+             run_scalar_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
+         }
++        #[cfg(target_arch = "x86_64")]
+         (TolKernel::Avx2(k), TolKernel::Avx2(s)) => unsafe {
+             run_avx2_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
+         },
++        #[cfg(target_arch = "x86_64")]
+         _ => unreachable!("kernel and shadow must share the same backend"),
+     }
+ }
+@@ -315,32 +306,32 @@ impl TolStage {
+         self.sample_phase = 0;
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn kernel_ptr_and_align(&self) -> (usize, usize) {
+         self.kernel.ptr_and_align()
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn shadow_ptr_and_align(&self) -> (usize, usize) {
+         self.shadow.ptr_and_align()
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn kernel_coeff_bits(&self) -> Vec<u64> {
+         self.kernel.coeff_bits()
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn shadow_coeff_bits(&self) -> Vec<u64> {
+         self.shadow.coeff_bits()
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn kernel_numeric_bits(&self) -> [u64; 252] {
+         self.kernel.numeric_bits()
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn shadow_numeric_bits(&self) -> [u64; 252] {
+         self.shadow.numeric_bits()
+     }
+@@ -443,7 +434,7 @@ impl TolKernel {
+         }
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn ptr_and_align(&self) -> (usize, usize) {
+         match self {
+             Self::Scalar(states) => (
+@@ -458,7 +449,7 @@ impl TolKernel {
+         }
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn coeff_bits(&self) -> Vec<u64> {
+         match self {
+             Self::Scalar(states) => states.iter().flat_map(|s| s.coeff_bits()).collect(),
+@@ -467,7 +458,7 @@ impl TolKernel {
+         }
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(super) fn numeric_bits(&self) -> [u64; 252] {
+         let mut out = [0u64; 252];
+         match self {
+diff --git a/soneflow/src/zwtv/third_octave_levels/scalar.rs b/soneflow/src/zwtv/third_octave_levels/scalar.rs
+index ba8ce27..d594a2c 100644
+--- a/soneflow/src/zwtv/third_octave_levels/scalar.rs
++++ b/soneflow/src/zwtv/third_octave_levels/scalar.rs
+@@ -113,14 +113,13 @@ impl TolBandState {
+ 
+     /// Synchronize only the 9 numeric state fields (`z` + `sm`) by raw bits;
+     /// creation coefficients (`sos`, `gain`, `sb0`, `sa1`) are never modified.
+-    #[cfg(target_arch = "x86_64")]
+     #[inline(always)]
+     pub(crate) fn sync_numeric_from(&mut self, src: &Self) {
+         self.z = src.z;
+         self.sm = src.sm;
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(crate) fn coeff_bits(&self) -> [u64; 18] {
+         let mut out = [0u64; 18];
+         let mut idx = 0;
+@@ -140,7 +139,7 @@ impl TolBandState {
+         out
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(crate) fn inject_nan_for_test(&mut self) {
+         self.z[0][0] = f64::NAN;
+     }
+@@ -156,7 +155,7 @@ impl TolBandState {
+         }
+     }
+ 
+-    #[cfg(all(test, target_arch = "x86_64"))]
++    #[cfg(test)]
+     pub(crate) fn numeric_bits(&self) -> [u64; 9] {
+         [
+             self.z[0][0].to_bits(),
+@@ -171,7 +170,6 @@ impl TolBandState {
+         ]
+     }
+ 
+-    #[cfg(any(target_arch = "x86_64", test, feature = "internals"))]
+     #[inline]
+     pub(crate) fn advance(&mut self, sample: f64) -> f64 {
+         let mut v = sample * self.gain;

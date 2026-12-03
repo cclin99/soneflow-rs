@@ -1,0 +1,47 @@
+{
+  "command": [
+    "cargo",
+    "bench",
+    "--manifest-path",
+    "<WORK_DIR>\\perf-old\\soneflow\\Cargo.toml",
+    "--bench",
+    "loudness",
+    "--no-run",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "perf-old/soneflow",
+  "env_overrides": {
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\build-perf-old"
+  },
+  "start": "2026-12-03T08:17:14.083391+08:00",
+  "end": "2026-12-03T08:18:25.196591+08:00",
+  "exit_code": 0,
+  "tail": [
+    "   Compiling cast v0.3.0",
+    "   Compiling syn v2.0.119",
+    "   Compiling walkdir v2.5.0",
+    "   Compiling is-terminal v0.4.17",
+    "   Compiling anes v0.1.6",
+    "   Compiling regex-automata v0.4.14",
+    "   Compiling oorandom v11.1.5",
+    "   Compiling once_cell v1.21.4",
+    "   Compiling rayon v1.12.0",
+    "   Compiling criterion-plot v0.5.0",
+    "   Compiling plotters v0.3.7",
+    "   Compiling hound v3.5.1",
+    "   Compiling clap v4.6.1",
+    "   Compiling regex v1.12.4",
+    "   Compiling zerocopy-derive v0.8.52",
+    "   Compiling serde_derive v1.0.228",
+    "   Compiling thiserror-impl v1.0.69",
+    "   Compiling soneflow v0.3.0 (<WORK_DIR>\\perf-old\\soneflow)",
+    "   Compiling tinytemplate v1.2.1",
+    "   Compiling half v2.7.1",
+    "   Compiling ciborium-ll v0.2.2",
+    "   Compiling ciborium v0.2.2",
+    "   Compiling criterion v0.5.1",
+    "    Finished `bench` profile [optimized] target(s) in 1m 10s",
+    "  Executable benches\\loudness.rs (<WORK_DIR>\\build-perf-old\\release\\deps\\loudness-ee146f937b014b4c.exe)"
+  ]
+}

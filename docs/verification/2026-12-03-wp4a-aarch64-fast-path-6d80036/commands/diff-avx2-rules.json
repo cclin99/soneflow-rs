@@ -1,0 +1,43 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "48782cd",
+    "6d80036",
+    "--",
+    "soneflow/src/zwtv/batch_checked/avx2.rs",
+    "tools/arch_rules.toml"
+  ],
+  "cwd": "repo",
+  "env_overrides": {},
+  "start": "2026-12-03T08:15:41.747468+08:00",
+  "end": "2026-12-03T08:15:41.783467+08:00",
+  "exit_code": 0,
+  "tail": [
+    " use crate::numeric_guard::DomainFault;",
+    " use crate::zwtv::grid::DEC_FACTOR;",
+    " use crate::zwtv::nonlinear_decay::{NlConsts, NlGroupState, NlInit};",
+    "@@ -589,7 +589,7 @@ pub(super) unsafe fn nonlinear<H: NlHooks>(",
+    "     hooks: H,",
+    " ) -> Result<(), Fault> {",
+    "     // Read the worker MXCSR once before seed and frame computation.",
+    "-    let qualified = ctx.qualified && mxcsr_qualified();",
+    "+    let qualified = ctx.qualified && unit_qualified();",
+    "     hooks.on_unit(qualified);",
+    "     // SAFETY: this function's own target features are enabled.",
+    "     let (c, state) = unsafe {",
+    "diff --git a/tools/arch_rules.toml b/tools/arch_rules.toml",
+    "index de0c139..d4db429 100644",
+    "--- a/tools/arch_rules.toml",
+    "+++ b/tools/arch_rules.toml",
+    "@@ -139,7 +139,7 @@ path = \"core\"",
+    " code_lines_max = 200",
+    " ",
+    " # zwtv: 550, lowered from 740 after stream/mod.rs (614) was split into checked,",
+    "-# fast_x86, sink and push_hooks. The largest file is stream/emitter.rs (437).",
+    "+# fast, sink and push_hooks. The largest file is stream/emitter.rs (437).",
+    " # Split a file before it gets here; do not raise this.",
+    " [[size]]",
+    " path = \"zwtv\""
+  ]
+}

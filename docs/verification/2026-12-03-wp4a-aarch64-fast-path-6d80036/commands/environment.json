@@ -1,0 +1,20 @@
+{
+  "command": [
+    "rustc",
+    "-Vv"
+  ],
+  "cwd": "repo/soneflow",
+  "env_overrides": {},
+  "start": "2026-12-03T08:11:31.497150+08:00",
+  "end": "2026-12-03T08:11:31.533152+08:00",
+  "exit_code": 0,
+  "tail": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-pc-windows-msvc",
+    "release: 1.99.1",
+    "LLVM version: 23.1.1"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "files": [
+    "README.md",
+    "README.zh-TW.md",
+    "soneflow/src/numeric_guard.rs",
+    "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "soneflow/src/zwtv/batch_checked/temporal.rs",
+    "soneflow/src/zwtv/slopes.rs",
+    "soneflow/src/zwtv/stream/env_tests.rs"
+  ],
+  "products": {
+    "soneflow/src/numeric_guard.rs": {
+      "old_lines": 606,
+      "new_lines": 606,
+      "changed_lines": [
+        [
+          104,
+          "/// negative non-zero (including negative subnormals under DAZ), and values `> upper`.",
+          "/// negative non-zero (including negative subnormals flushed on input), and values `> upper`."
+        ],
+        [
+          105,
+          "/// Uses integer bit operations only (zero FP comparisons, zero MXCSR flag effects).",
+          "/// Uses integer bit operations only (zero FP comparisons, zero FP status flag effects)."
+        ]
+      ],
+      "all_changed_lines_comments": true,
+      "non_comment_lines_equal": true
+    },
+    "soneflow/src/zwtv/slopes.rs": {
+      "old_lines": 66,
+      "new_lines": 66,
+      "changed_lines": [
+        [
+          18,
+          "/// Each Rayon frame task reads its own MXCSR once before its first",
+          "/// Each Rayon frame task reads its own floating-point environment once before its first"
+        ]
+      ],
+      "all_changed_lines_comments": true,
+      "non_comment_lines_equal": true
+    },
+    "soneflow/src/zwtv/batch_checked/nonlinear.rs": {
+      "old_lines": 229,
+      "new_lines": 229,
+      "changed_lines": [
+        [
+          24,
+          "    // D0 entry failure: no speculation occurred, no MXCSR restore, delegate frame `t` to R",
+          "    // D0 entry failure: no speculation occurred, no environment restore, delegate frame `t` to R"
+        ],
+        [
+          121,
+          "    // Read the worker MXCSR once before seed and frame computation.",
+          "    // Read the worker's floating-point environment once before seed and frame computation."
+        ]
+      ],
+      "all_changed_lines_comments": true,
+      "non_comment_lines_equal": true
+    },
+    "soneflow/src/zwtv/batch_checked/temporal.rs": {
+      "old_lines": 148,
+      "new_lines": 148,
+      "changed_lines": [
+        [
+          81,
+          "    // D0 entry failure: no speculation, no MXCSR restore, delegate frame `i` to R.",
+          "    // D0 entry failure: no speculation, no environment restore, delegate frame `i` to R."
+        ],
+        [
+          87,
+          "/// Every frame through R (unqualified MXCSR).",
+          "/// Every frame through R (unqualified floating-point environment)."
+        ],
+        [
+          109,
+          "/// per-frame entry checks when the MXCSR qualifies, otherwise R.",
+          "/// per-frame entry checks when the unit's environment qualifies, otherwise R."
+        ],
+        [
+          114,
+          "    // The caller reads MXCSR once before `TwState::new()` coefficient construction.",
+          "    // The caller reads the FP environment once before `TwState::new()` coefficient construction."
+        ]
+      ],
+      "all_changed_lines_comments": true,
+      "non_comment_lines_equal": true
+    }
+  },
+  "env_tests": {
+    "ops": [
+      [
+        "insert",
+        113,
+        113,
+        113,
+        116
+      ],
+      [
+        "insert",
+        127,
+        127,
+        130,
+        138
+      ]
+    ],
+    "added_lines": [
+      [
+        "/// The default-environment reference takes the fast path, so this test is",
+        "/// also the evidence that, in the default environment (FZ = 0), the fast path",
+        "/// gives the bits of the checked path."
+      ],
+      [
+        "    );",
+        "    assert_eq!(",
+        "        reference.counts.env_fallbacks, 0,",
+        "        \"the default environment qualifies: no environment fallback\"",
+        "    );",
+        "    assert_eq!(",
+        "        reference.counts.spec_blocks, 20,",
+        "        \"one speculative block per push\""
+      ]
+    ],
+    "only_insertions": true
+  },
+  "T3_unchanged": true,
+  "out_of_scope_diff": "",
+  "readmes": {
+    "README.md": {
+      "changes": [
+        [
+          39,
+          "- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) they take the same scalar fast path as x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. aarch64 has no NEON kernel yet, and its speed has not been measured. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.",
+          "- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) they take the same scalar fast path as x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. aarch64 has no NEON kernel yet; the measured results below are x86-64 only. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print."
+        ]
+      ],
+      "all_other_lines_equal": true
+    },
+    "README.zh-TW.md": {
+      "changes": [
+        [
+          39,
+          "- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。浮點環境合格時（也就是預設的環境：捨入到最近、沒有開啟浮點陷阱、沒有設 default-NaN 或其他替代處理模式；flush-to-zero 開或關都可以），走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑都不影響輸出。aarch64 還沒有 NEON kernel，速度也還沒有量測。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。",
+          "- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。浮點環境合格時（也就是預設的環境：捨入到最近、沒有開啟浮點陷阱、沒有設 default-NaN 或其他替代處理模式；flush-to-zero 開或關都可以），走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑都不影響輸出。aarch64 還沒有 NEON kernel；下方的實測結果只有 x86-64。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。"
+        ]
+      ],
+      "all_other_lines_equal": true
+    }
+  },
+  "frozen_hash_files_unchanged": {
+    "soneflow/tests/hash_gate.rs": true,
+    "soneflow-py/tests/test_smoke.py": true
+  }
+}

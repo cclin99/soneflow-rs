@@ -1,0 +1,24 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "<WORK_DIR>\\repo",
+    "archive",
+    "--format=tar",
+    "-o",
+    "<WORK_DIR>\\r2-new.tar",
+    "08aba63",
+    "Cargo.toml",
+    "Cargo.lock",
+    "soneflow",
+    "soneflow-ffi",
+    "soneflow-py",
+    "README.md",
+    "LICENSE"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 0.09100079536437988,
+  "tail": []
+}

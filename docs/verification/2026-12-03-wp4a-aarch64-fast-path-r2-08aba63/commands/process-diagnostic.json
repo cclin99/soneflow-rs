@@ -1,0 +1,8 @@
+{
+  "command": "Get-CimInstance Win32_Process (cargo/rustc filter)",
+  "cwd": "acceptance root",
+  "exit_code": 1,
+  "tail": [
+    "Access denied. Supplemental process diagnostic, not a gate."
+  ]
+}

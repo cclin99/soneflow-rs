@@ -1,0 +1,24 @@
+{
+  "manifest_files": 107,
+  "manifest_excludes": [
+    "MANIFEST.sha256"
+  ],
+  "exact_filename_coverage": true,
+  "all_sha256_match": true,
+  "strict_final_exit_code": 0,
+  "strict_final_tail": [
+    "clean"
+  ],
+  "skipped_files": [],
+  "utf8_text_only": true,
+  "unknown_identifying_paths": [],
+  "reviewed_standard_system_paths": [
+    "commands/extract-base.json",
+    "commands/extract-new.json",
+    "commands/extract-prev.json"
+  ],
+  "summary_sha256": "2cec4a43e36d0c6b96e0c10a4440343b693549018812fc653710476acdcfd184",
+  "summary_semantics_checked": true,
+  "gitattributes": "* -text",
+  "git_status_empty": true
+}

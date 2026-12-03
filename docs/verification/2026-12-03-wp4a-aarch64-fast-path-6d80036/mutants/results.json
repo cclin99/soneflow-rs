@@ -1,0 +1,84 @@
+{
+  "run1-6ad23c9/mutants-macos-15": {
+    "caught": [
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with None",
+      "soneflow/src/numeric_guard.rs:247:5: replace restore_unit_env with ()",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:278:24: replace == with != in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with | in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with ^ in is_fpcr_qualified"
+    ],
+    "missed": [
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with None"
+    ],
+    "unviable": [
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with Some(Default::default())",
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with Some(Default::default())"
+    ],
+    "timeout": []
+  },
+  "run1-6ad23c9/mutants-ubuntu-24.04-arm": {
+    "caught": [
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with None",
+      "soneflow/src/numeric_guard.rs:247:5: replace restore_unit_env with ()",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:278:24: replace == with != in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with | in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with ^ in is_fpcr_qualified"
+    ],
+    "missed": [
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with None"
+    ],
+    "unviable": [
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with Some(Default::default())",
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with Some(Default::default())"
+    ],
+    "timeout": []
+  },
+  "run2-6d80036/mutants-macos-15": {
+    "caught": [
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with None",
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with None",
+      "soneflow/src/numeric_guard.rs:247:5: replace restore_unit_env with ()",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:278:24: replace == with != in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with | in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with ^ in is_fpcr_qualified"
+    ],
+    "missed": [],
+    "unviable": [
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with Some(Default::default())",
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with Some(Default::default())"
+    ],
+    "timeout": []
+  },
+  "run2-6d80036/mutants-ubuntu-24.04-arm": {
+    "caught": [
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:150:5: replace unit_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with None",
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with None",
+      "soneflow/src/numeric_guard.rs:247:5: replace restore_unit_env with ()",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with true",
+      "soneflow/src/numeric_guard.rs:278:5: replace is_fpcr_qualified -> bool with false",
+      "soneflow/src/numeric_guard.rs:278:24: replace == with != in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with | in is_fpcr_qualified",
+      "soneflow/src/numeric_guard.rs:278:10: replace & with ^ in is_fpcr_qualified"
+    ],
+    "missed": [],
+    "unviable": [
+      "soneflow/src/numeric_guard.rs:192:5: replace capture_unit_env -> Option<UnitEnv> with Some(Default::default())",
+      "soneflow/src/numeric_guard.rs:216:5: replace read_unit_env -> Option<UnitEnv> with Some(Default::default())"
+    ],
+    "timeout": []
+  }
+}

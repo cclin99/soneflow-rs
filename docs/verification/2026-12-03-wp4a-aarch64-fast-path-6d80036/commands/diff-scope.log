@@ -1,0 +1,31 @@
+ .github/workflows/bench-ab.yml                    | 362 ++++++++++++++++++
+ CHANGELOG.md                                      |   6 +
+ README.md                                         |   2 +-
+ README.zh-TW.md                                   |   2 +-
+ docs/ROADMAP.md                                   |  12 +-
+ docs/ROADMAP.zh-TW.md                             |  12 +-
+ soneflow/src/numeric_guard.rs                     | 173 ++++++++-
+ soneflow/src/numeric_guard/test_env.rs            | 444 ++++++++++++++++++++++
+ soneflow/src/zwtv/batch_checked/avx2.rs           |   4 +-
+ soneflow/src/zwtv/batch_checked/env_tests.rs      | 244 ++++++++++++
+ soneflow/src/zwtv/batch_checked/levels.rs         |  85 ++---
+ soneflow/src/zwtv/batch_checked/mod.rs            |   2 +
+ soneflow/src/zwtv/batch_checked/nonlinear.rs      |   6 +-
+ soneflow/src/zwtv/batch_checked/shared.rs         |   7 +-
+ soneflow/src/zwtv/batch_checked/temporal.rs       |   4 +-
+ soneflow/src/zwtv/batch_checked/test_counters.rs  |  11 -
+ soneflow/src/zwtv/batch_checked/tests.rs          | 186 ++++-----
+ soneflow/src/zwtv/slopes.rs                       |   3 +-
+ soneflow/src/zwtv/stream/emitter.rs               |  10 -
+ soneflow/src/zwtv/stream/env_tests.rs             | 298 +++++++++++++++
+ soneflow/src/zwtv/stream/{fast_x86.rs => fast.rs} |  42 +-
+ soneflow/src/zwtv/stream/mod.rs                   |  47 +--
+ soneflow/src/zwtv/stream/nl_stage.rs              |   3 +-
+ soneflow/src/zwtv/stream/push_hooks.rs            |  18 -
+ soneflow/src/zwtv/stream/stream_hooks.rs          |  15 -
+ soneflow/src/zwtv/stream/test_stream_hooks.rs     |  30 +-
+ soneflow/src/zwtv/stream/tests.rs                 | 128 +++----
+ soneflow/src/zwtv/stream/tol_stage.rs             |  31 +-
+ soneflow/src/zwtv/third_octave_levels/scalar.rs   |   8 +-
+ tools/arch_rules.toml                             |   2 +-
+ 30 files changed, 1792 insertions(+), 405 deletions(-)

@@ -1,0 +1,43 @@
+{
+  "command": [
+    "<WORK_DIR>\\build-perf-old\\release\\deps\\loudness-ee146f937b014b4c.exe",
+    "--bench",
+    "--noplot",
+    "zwtv_10s_t1|stream_push_10s_480chunk"
+  ],
+  "cwd": "perf-old/soneflow",
+  "env_overrides": {
+    "CRITERION_HOME": "<WORK_DIR>\\tmp\\criterion-x86\\round-22\\old",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "start": "2026-12-03T09:05:38.469942+08:00",
+  "end": "2026-12-03T09:06:38.094273+08:00",
+  "exit_code": 0,
+  "tail": [
+    "Benchmarking zwtv_10s_t1/avx2/480000: Collecting 10 samples in estimated 9.9652 s (110 iterations)",
+    "Benchmarking zwtv_10s_t1/avx2/480000: Analyzing",
+    "zwtv_10s_t1/avx2/480000 time:   [89.930 ms 90.226 ms 90.564 ms]",
+    "                        thrpt:  [5.3001 Melem/s 5.3200 Melem/s 5.3375 Melem/s]",
+    "Found 3 outliers among 10 measurements (30.00%)",
+    "  1 (10.00%) low mild",
+    "  2 (20.00%) high severe",
+    "",
+    "Benchmarking stream_push_10s_480chunk/scalar",
+    "Benchmarking stream_push_10s_480chunk/scalar: Warming up for 3.0000 s",
+    "",
+    "Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 9.5s or enable flat sampling.",
+    "Benchmarking stream_push_10s_480chunk/scalar: Collecting 10 samples in estimated 9.5222 s (55 iterations)",
+    "Benchmarking stream_push_10s_480chunk/scalar: Analyzing",
+    "stream_push_10s_480chunk/scalar",
+    "                        time:   [172.80 ms 173.14 ms 173.39 ms]",
+    "Benchmarking stream_push_10s_480chunk/avx2",
+    "Benchmarking stream_push_10s_480chunk/avx2: Warming up for 3.0000 s",
+    "Benchmarking stream_push_10s_480chunk/avx2: Collecting 10 samples in estimated 8.0970 s (110 iterations)",
+    "Benchmarking stream_push_10s_480chunk/avx2: Analyzing",
+    "stream_push_10s_480chunk/avx2",
+    "                        time:   [73.675 ms 73.874 ms 74.088 ms]",
+    "Found 1 outliers among 10 measurements (10.00%)",
+    "  1 (10.00%) high mild",
+    ""
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "headSha": "6d80036dd8ae852b17406bb1c95a436f898abb81",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "tools",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run python tools/redact_paths.py --check --strict docs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/doc_pairs.py --check",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "coverage-aarch64",
+      "conclusion": "success",
+      "relevant_steps": []
+    },
+    {
+      "name": "py (windows-latest)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "test (windows-latest)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --features internals -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc --features internals",
+          "conclusion": "success"
+        },
+        {
+          "name": "rustdoc without warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "ffi (ubuntu-latest)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --all-features -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "header up-to-date (cbindgen regen + diff)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "ffi (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --all-features -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "header up-to-date (cbindgen regen + diff)",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "test (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --features internals -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc --features internals",
+          "conclusion": "success"
+        },
+        {
+          "name": "rustdoc without warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "py (macos-15)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "semver",
+      "conclusion": "success",
+      "relevant_steps": []
+    },
+    {
+      "name": "test (ubuntu-latest)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --features internals -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc --features internals",
+          "conclusion": "success"
+        },
+        {
+          "name": "rustdoc without warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "py (ubuntu-latest)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "ffi (macos-15)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --all-features -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "header up-to-date (cbindgen regen + diff)",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "test (macos-15)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --features internals -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --doc --features internals",
+          "conclusion": "success"
+        },
+        {
+          "name": "rustdoc without warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "ffi (windows-latest)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets --all-features -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "header up-to-date (cbindgen regen + diff)",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "py (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "relevant_steps": [
+        {
+          "name": "Run cargo fmt --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --all-targets -- -D warnings",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "arch",
+      "conclusion": "success",
+      "relevant_steps": []
+    },
+    {
+      "name": "contracts",
+      "conclusion": "success",
+      "relevant_steps": []
+    }
+  ]
+}

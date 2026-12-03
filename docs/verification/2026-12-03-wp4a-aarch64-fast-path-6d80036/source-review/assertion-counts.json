@@ -1,0 +1,101 @@
+{
+  "soneflow/src/zwtv/stream/tests.rs": {
+    "reset_matches_a_new_stream_on_every_backend": {
+      "old": 2,
+      "new": 2,
+      "not_reduced": true
+    },
+    "product_hooks_match_an_empty_hook_schedule": {
+      "old": 3,
+      "new": 3,
+      "not_reduced": true
+    },
+    "order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch": {
+      "old": 39,
+      "new": 39,
+      "not_reduced": true
+    },
+    "order4_downstream_restart_flush_and_due_ab": {
+      "old": 33,
+      "new": 33,
+      "not_reduced": true
+    },
+    "ac2_d1_catches_post_last_emission_tol_fault": {
+      "old": 9,
+      "new": 9,
+      "not_reduced": true
+    },
+    "ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame": {
+      "old": 3,
+      "new": 3,
+      "not_reduced": true
+    },
+    "order5_stream_hooks_and_due_rule_c": {
+      "old": 15,
+      "new": 15,
+      "not_reduced": true
+    },
+    "order6_stream_d0_dispatch_due_flush_and_levels_dedup": {
+      "old": 24,
+      "new": 24,
+      "not_reduced": true
+    }
+  },
+  "soneflow/src/zwtv/batch_checked/tests.rs": {
+    "product_tw_hooks_match_an_empty_hook_schedule": {
+      "old": 2,
+      "new": 2,
+      "not_reduced": true
+    },
+    "product_nl_hooks_match_an_empty_hook_schedule": {
+      "old": 2,
+      "new": 2,
+      "not_reduced": true
+    },
+    "c4_temporal_lengths_bits_and_first_error_index": {
+      "old": 2,
+      "new": 2,
+      "not_reduced": true
+    },
+    "slope_faults_use_internal_time_then_band": {
+      "old": 3,
+      "new": 3,
+      "not_reduced": true
+    },
+    "checked_stages_preserve_normal_backend_bits": {
+      "old": 4,
+      "new": 4,
+      "not_reduced": true
+    },
+    "order1_mxcsr_qualification_predicate_exhaustive": {
+      "old": 1,
+      "new": 1,
+      "not_reduced": true
+    },
+    "order1_batch_tol_dispatch_counters_and_precedence": {
+      "old": 21,
+      "new": 21,
+      "not_reduced": true
+    },
+    "order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore": {
+      "old": 23,
+      "new": 23,
+      "not_reduced": true
+    },
+    "order5_batch_hooks_snapshots_due_cd_and_ie_case1": {
+      "old": 14,
+      "new": 14,
+      "not_reduced": true
+    },
+    "order5_batch_avx2_lane_isolation_tol_and_nl": {
+      "old": 6,
+      "new": 6,
+      "not_reduced": true
+    },
+    "order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry": {
+      "old": 38,
+      "new": 38,
+      "not_reduced": true
+    }
+  }
+}

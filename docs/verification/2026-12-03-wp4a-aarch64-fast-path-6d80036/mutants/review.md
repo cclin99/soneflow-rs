@@ -1,0 +1,9 @@
+# Mutation interpretation / 變異判讀
+
+Raw artifacts: inputs/mutants/run1-6ad23c9 (run46984956697) and run2-6d80036 (run46989049064), each macos-15/ubuntu-24.04-arm. results.json enumerates every mutant by status and source location. Run1 each9caught/1missed/2unviable/0timeout; run2 each10caught/0missed/2unviable/0timeout. unviable-evidence.json records all8 E0277 diagnostics: UnitEnv lacks Default, so Some(Default::default()) cannot compile. Unviable is not counted as caught.
+
+read_unit_env=None in run1 kept stale entry flags for subsequent blocks. With current arithmetic not consulting sticky flags and outer DenormalGuard restoring caller state, public output/environment tests could pass while the replay-entry invariant was untested. Thus the implementer's classification as a test gap is supported, not an equivalent mutation. T7b records after restore/before checked, checks known caller+prior-block inexact flags with no speculative overflow, and asserts2spec/1replay. Both run2 platforms catch that mutant.
+
+unit_qualified/is_fpcr_qualified constant true/false, is_fpcr equality inversion and bitwise-operator replacements, captureNone and restore() are caught. Actual individual-mask-bit deletion mutants do not appear in the artifacts; pure T1 bit truth-table assertions are complementary evidence, not those mutant runs. Whole restore() covers the mechanism across its users but does not prove independent deletion of every replay call site would be caught. Source, T7/T7b, batchUFC and disassembly support the present implementation; finer deletion coverage remains a limitation. No x86 cargo-mutants rerun was needed or performed. No additional CI was triggered.
+
+逐項結果在 results.json；missed、unviable、timeout 分開列，沒有把不可編譯當成測試抓到。還原整個 helper 變空不等於逐一刪呼叫點；遮罩運算子突變不等於少一位。這些範圍限制已如實保留，沒有擴大驗收或改產品碼。

@@ -1,0 +1,116 @@
+[
+  {
+    "label": "historical",
+    "debug_entries": [
+      {
+        "entry_offset": 228960,
+        "type": 2,
+        "size": 54,
+        "rva": 2600940,
+        "pointer": 2594796,
+        "payload_hex": "52534453683c5f047248d94e828c7e269a85d174010000006c6f75646e657373"
+      },
+      {
+        "entry_offset": 228988,
+        "type": 12,
+        "size": 20,
+        "rva": 2600996,
+        "pointer": 2594852,
+        "payload_hex": "9f00000020000000200000000000000020000000"
+      },
+      {
+        "entry_offset": 229016,
+        "type": 13,
+        "size": 796,
+        "rva": 2601016,
+        "pointer": 2594872,
+        "payload_hex": "0000000000100000300d23002e74657874000000301d2300d00c00002e746578"
+      }
+    ],
+    "rdata_masked_sha256": "e98e5ae8f7836b926404c46301d4b0f42864d60cf4ac0a85f4f92891f0215007",
+    "sections": {
+      ".text": "f78ed85914a018d632392cd2fbf45f0de2bc227ce05b6834c6d2f13e5b00e43f",
+      ".rdata": "8fc31cdcc8dd45c7223b65b8e7083ecbf11c758f32a90bf9d08a6e53e58c3637",
+      ".data": "6dc46547e6d4aabfdcbf8b7807bc90216774184e7785ee5dcf494acd681ddc67",
+      ".pdata": "4523216d7edc68294cd0a0a2f5b4eaf26b56bbeb6751766af167458f0c40bbd0",
+      ".reloc": "2ccab3adce25a702026e4ab08ec0c1672fe6b8dfb8eba7e312b8b41577da8c2c"
+    },
+    "rdata_size": 583680
+  },
+  {
+    "label": "prev",
+    "debug_entries": [
+      {
+        "entry_offset": 228960,
+        "type": 2,
+        "size": 54,
+        "rva": 2600940,
+        "pointer": 2594796,
+        "payload_hex": "525344539851f7064ca4574eb81284fe40bd9146010000006c6f75646e657373"
+      },
+      {
+        "entry_offset": 228988,
+        "type": 12,
+        "size": 20,
+        "rva": 2600996,
+        "pointer": 2594852,
+        "payload_hex": "9f00000020000000200000000000000020000000"
+      },
+      {
+        "entry_offset": 229016,
+        "type": 13,
+        "size": 796,
+        "rva": 2601016,
+        "pointer": 2594872,
+        "payload_hex": "0000000000100000300d23002e74657874000000301d2300d00c00002e746578"
+      }
+    ],
+    "rdata_masked_sha256": "e98e5ae8f7836b926404c46301d4b0f42864d60cf4ac0a85f4f92891f0215007",
+    "sections": {
+      ".text": "f78ed85914a018d632392cd2fbf45f0de2bc227ce05b6834c6d2f13e5b00e43f",
+      ".rdata": "1416a8738fcddbc04845207afd87efcba8e75193707168754084b6c602dfd68b",
+      ".data": "6dc46547e6d4aabfdcbf8b7807bc90216774184e7785ee5dcf494acd681ddc67",
+      ".pdata": "4523216d7edc68294cd0a0a2f5b4eaf26b56bbeb6751766af167458f0c40bbd0",
+      ".reloc": "2ccab3adce25a702026e4ab08ec0c1672fe6b8dfb8eba7e312b8b41577da8c2c"
+    },
+    "rdata_size": 583680
+  },
+  {
+    "label": "new",
+    "debug_entries": [
+      {
+        "entry_offset": 228960,
+        "type": 2,
+        "size": 54,
+        "rva": 2600940,
+        "pointer": 2594796,
+        "payload_hex": "52534453e64769483268f04cb1907afaeb7b3a17010000006c6f75646e657373"
+      },
+      {
+        "entry_offset": 228988,
+        "type": 12,
+        "size": 20,
+        "rva": 2600996,
+        "pointer": 2594852,
+        "payload_hex": "9f00000020000000200000000000000020000000"
+      },
+      {
+        "entry_offset": 229016,
+        "type": 13,
+        "size": 796,
+        "rva": 2601016,
+        "pointer": 2594872,
+        "payload_hex": "0000000000100000300d23002e74657874000000301d2300d00c00002e746578"
+      }
+    ],
+    "rdata_masked_sha256": "e98e5ae8f7836b926404c46301d4b0f42864d60cf4ac0a85f4f92891f0215007",
+    "sections": {
+      ".text": "f78ed85914a018d632392cd2fbf45f0de2bc227ce05b6834c6d2f13e5b00e43f",
+      ".rdata": "2654d8dae1d1c89e658fe4b2c233fbbc8448fa5665997c4aade745d270fc804b",
+      ".data": "6dc46547e6d4aabfdcbf8b7807bc90216774184e7785ee5dcf494acd681ddc67",
+      ".pdata": "4523216d7edc68294cd0a0a2f5b4eaf26b56bbeb6751766af167458f0c40bbd0",
+      ".reloc": "2ccab3adce25a702026e4ab08ec0c1672fe6b8dfb8eba7e312b8b41577da8c2c"
+    },
+    "rdata_size": 583680
+  }
+]

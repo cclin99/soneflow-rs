@@ -1,0 +1,131 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 5c22a18..b9d5021 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -10,6 +10,12 @@ happened in a private repository and is not published.
+ 
+ ### Changed
+ 
++- On aarch64 (Linux, and macOS on Apple Silicon), batch calls and the
++  stream now take the same scalar fast path as x86-64 when the
++  floating-point environment qualifies: round to nearest, every trap
++  disabled, the default-NaN and alternate handling modes off (flush-to-zero
++  either way). Output is bit for bit unchanged. Any other environment
++  still runs on the checked path.
+ - Lower the architecture gate's per-file limit on product code lines under
+   `zwtv` from 740 to 550.
+ - Validate bilingual behaviour-contract test references against Rust test
+diff --git a/README.md b/README.md
+index d09219e..6c3d440 100644
+--- a/README.md
++++ b/README.md
+@@ -36,7 +36,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
+ - The main loudness factors that do not depend on the input are computed once per process, by the first call made under round-to-nearest; creating a stream under round-to-nearest is such a call. A stream created under another rounding mode does not compute them, so if it is then used under round-to-nearest and no earlier call has computed them, its first `push` does. That `push` takes longer.
+ - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
+ - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
+-- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the checked scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). aarch64 has no fast path and no NEON kernel yet, and its speed has not been measured. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
++- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) they take the same scalar fast path as x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. aarch64 has no NEON kernel yet, and its speed has not been measured. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
+ - Only ISO 532-1 loudness is implemented. Sharpness, roughness, tonality, and other standards are outside this implementation.
+ 
+ ## Architecture
+diff --git a/README.zh-TW.md b/README.zh-TW.md
+index f1cf2f2..f065c5d 100644
+--- a/README.zh-TW.md
++++ b/README.zh-TW.md
+@@ -36,7 +36,7 @@
+ - main loudness 階段裡與輸入無關的因子，每個 process 只算一次，由第一個在 round-to-nearest 下執行的呼叫算好；在 round-to-nearest 下建立串流也算這樣的呼叫。在其他捨入模式下建立的串流不會先算，之後若改在 round-to-nearest 下使用，而先前沒有任何呼叫算過，就由它的第一次 `push` 來算。那一次 `push` 會比較久。
+ - Batch ZWTV 使用 Rayon 增加吞吐量；batch benchmark 不能直接當作 audio callback deadline 證據。
+ - 本 repo 尚未提供完成的 VST／DAW plugin 或可觀測面板。
+-- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 的檢查路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。aarch64 還沒有快路徑，也沒有 NEON kernel，速度也還沒有量測。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
++- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。浮點環境合格時（也就是預設的環境：捨入到最近、沒有開啟浮點陷阱、沒有設 default-NaN 或其他替代處理模式；flush-to-zero 開或關都可以），走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑都不影響輸出。aarch64 還沒有 NEON kernel，速度也還沒有量測。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
+ - 目前僅實作 ISO 532-1 響度；sharpness、roughness、tonality 及其他標準尚未納入。
+ 
+ ## 架構圖
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index c46b33f..635f327 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -1,5 +1,5 @@
+ # soneflow project roadmap
+-> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-11-30
++> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-03
+ 
+ Current state (0.3.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30.
+ 
+@@ -59,7 +59,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ 
+ ## 5. Cross-platform: Linux (Ubuntu) and Apple M series
+ 
+-**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute on the checked scalar path; there is no fast path and no NEON kernel yet. The points below are the parts that do not depend on the platform by design:
++**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute on the scalar path: in a qualified floating-point environment they take the same scalar fast path as x86-64, otherwise the checked path. There is no NEON kernel yet. The points below are the parts that do not depend on the platform by design:
+ 
+ - Pure Rust with pure Rust dependencies (thiserror, hound, criterion); no platform-specific system calls.
+ - The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation and the scalar path is taken automatically.
+@@ -72,7 +72,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ | Platform | Build / correctness | SIMD acceleration |
+ |---|---|---|
+ | Windows / Linux x86-64 | ✅ (CI) | AVX2+FMA (runtime detection) |
+-| Linux aarch64, Apple M series | ✅ (CI), scalar on the checked path, no fast path; frozen hashes asserted on Linux, printed on macOS | NEON kernel pending (see below) |
++| Linux aarch64, Apple M series | ✅ (CI), scalar: fast path in a qualified floating-point environment, checked path otherwise; frozen hashes asserted on Linux, printed on macOS | NEON kernel pending (see below) |
+ 
+ **Closed when aarch64 entered CI:**
+ 
+@@ -82,9 +82,13 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ - The frozen values of `hash_gate` are grouped by (operating system, architecture): Linux aarch64 asserts the two scalar snapshots; macOS has none and prints.
+ - The Python N hashes for Linux aarch64 are frozen from the dump on that runner and asserted; macOS has none and prints.
+ 
++**Added after that:**
++
++- The scalar fast path: in a qualified floating-point environment (FPCR set to round to nearest, every trap disabled, the default-NaN and alternate handling modes off; flush-to-zero either way) batch and stream take the same scalar fast path as x86-64; any other environment stays on the checked path. Which path runs does not change the output, bit for bit.
++
+ **Not done yet on aarch64:**
+ 
+-- The fast path: batch and stream run on the checked path throughout.
++- The NEON kernel (below).
+ 
+ **Apple M series NEON kernel (next main line):**
+ 
+diff --git a/docs/ROADMAP.zh-TW.md b/docs/ROADMAP.zh-TW.md
+index 713067d..9d18361 100644
+--- a/docs/ROADMAP.zh-TW.md
++++ b/docs/ROADMAP.zh-TW.md
+@@ -1,5 +1,5 @@
+ # soneflow 專案 Roadmap
+-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-11-30
++> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-03
+ 
+ 目前狀態（0.3.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。
+ 
+@@ -59,7 +59,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ 
+ ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
+ 
+-**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，走 scalar 的檢查路徑；還沒有快路徑，也沒有 NEON kernel。以下是設計上與平台無關的部分：
++**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，走 scalar 路徑：浮點環境合格時走與 x86-64 相同的 scalar 快路徑，否則走檢查路徑。還沒有 NEON kernel。以下是設計上與平台無關的部分：
+ 
+ - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
+ - AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
+@@ -72,7 +72,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ | 平台 | 編譯/正確性 | SIMD 加速 |
+ |---|---|---|
+ | Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
+-| Linux aarch64、Apple M 系列 | ✅（CI），scalar、檢查路徑，沒有快路徑；凍結雜湊在 Linux 斷言、在 macOS 只印出 | 待補 NEON kernel（見下） |
++| Linux aarch64、Apple M 系列 | ✅（CI），scalar：浮點環境合格時走快路徑，否則走檢查路徑；凍結雜湊在 Linux 斷言、在 macOS 只印出 | 待補 NEON kernel（見下） |
+ 
+ **aarch64 進 CI 時補上的：**
+ 
+@@ -82,9 +82,13 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ - `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。
+ - Linux aarch64 的 Python N 雜湊已從那個 runner 的 dump 凍結並斷言；macOS 沒有凍結值、只印出。
+ 
++**之後補上的：**
++
++- scalar 快路徑：浮點環境合格時（FPCR 設為捨入到最近、所有陷阱關閉、default-NaN 與替代處理模式關閉；flush-to-zero 開或關都可以），批次與串流走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑，輸出都逐位元相同。
++
+ **aarch64 還沒做的：**
+ 
+-- 快路徑：aarch64 的批次與串流目前全程走檢查路徑。
++- NEON kernel（見下）。
+ 
+ **Apple M 系列 NEON kernel（下一個主線項目）：**
+ 

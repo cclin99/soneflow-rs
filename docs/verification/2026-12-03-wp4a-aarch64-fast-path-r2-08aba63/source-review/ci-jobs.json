@@ -1,0 +1,121 @@
+{
+  "headSha": "08aba6323ca3c1a291eafa8a9093d4592621c2f3",
+  "attempt": 2,
+  "jobs": [
+    {
+      "name": "test (macos-15)",
+      "conclusion": "success",
+      "skipped": [
+        "require AVX2 on x86_64",
+        "print the Python contract hashes (linux aarch64)"
+      ]
+    },
+    {
+      "name": "py (macos-15)",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "test (windows-latest)",
+      "conclusion": "success",
+      "skipped": [
+        "print the Python contract hashes (linux aarch64)"
+      ]
+    },
+    {
+      "name": "tools",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "py (ubuntu-latest)",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "ffi (macos-15)",
+      "conclusion": "success",
+      "skipped": [
+        "Run taiki-e/install-action@v2",
+        "header up-to-date (cbindgen regen + diff)",
+        "C smoke (gcc)",
+        "Run TheMrMilchmann/setup-msvc-dev@v4",
+        "C smoke (MSVC)"
+      ]
+    },
+    {
+      "name": "ffi (windows-latest)",
+      "conclusion": "success",
+      "skipped": [
+        "Run taiki-e/install-action@v2",
+        "header up-to-date (cbindgen regen + diff)",
+        "C smoke (gcc)",
+        "C smoke (cc, macOS)"
+      ]
+    },
+    {
+      "name": "arch",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "test (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "skipped": [
+        "require AVX2 on x86_64"
+      ]
+    },
+    {
+      "name": "py (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "py (windows-latest)",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "coverage-aarch64",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "ffi (ubuntu-latest)",
+      "conclusion": "success",
+      "skipped": [
+        "C smoke (cc, macOS)",
+        "Run TheMrMilchmann/setup-msvc-dev@v4",
+        "C smoke (MSVC)"
+      ]
+    },
+    {
+      "name": "test (ubuntu-latest)",
+      "conclusion": "success",
+      "skipped": [
+        "print the Python contract hashes (linux aarch64)"
+      ]
+    },
+    {
+      "name": "semver",
+      "conclusion": "success",
+      "skipped": []
+    },
+    {
+      "name": "ffi (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "skipped": [
+        "Run taiki-e/install-action@v2",
+        "header up-to-date (cbindgen regen + diff)",
+        "C smoke (cc, macOS)",
+        "Run TheMrMilchmann/setup-msvc-dev@v4",
+        "C smoke (MSVC)"
+      ]
+    },
+    {
+      "name": "contracts",
+      "conclusion": "success",
+      "skipped": []
+    }
+  ]
+}

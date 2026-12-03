@@ -1,0 +1,42 @@
+[
+  {
+    "file": "inputs\\mutants\\run1-6ad23c9\\mutants-macos-15\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_192_col_5_001.log",
+    "line": 97,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  },
+  {
+    "file": "inputs\\mutants\\run1-6ad23c9\\mutants-macos-15\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_216_col_5_001.log",
+    "line": 98,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  },
+  {
+    "file": "inputs\\mutants\\run1-6ad23c9\\mutants-ubuntu-24.04-arm\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_192_col_5_001.log",
+    "line": 97,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  },
+  {
+    "file": "inputs\\mutants\\run1-6ad23c9\\mutants-ubuntu-24.04-arm\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_216_col_5_001.log",
+    "line": 98,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  },
+  {
+    "file": "inputs\\mutants\\run2-6d80036\\mutants-macos-15\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_192_col_5_001.log",
+    "line": 97,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  },
+  {
+    "file": "inputs\\mutants\\run2-6d80036\\mutants-macos-15\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_216_col_5_001.log",
+    "line": 98,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  },
+  {
+    "file": "inputs\\mutants\\run2-6d80036\\mutants-ubuntu-24.04-arm\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_192_col_5_001.log",
+    "line": 97,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  },
+  {
+    "file": "inputs\\mutants\\run2-6d80036\\mutants-ubuntu-24.04-arm\\mutants.out\\log\\soneflow__src__numeric_guard.rs_line_216_col_5_001.log",
+    "line": 98,
+    "text": "\u001b[1m\u001b[91merror[E0277]\u001b[0m\u001b[1m: the trait bound `UnitEnv: Default` is not satisfied\u001b[0m"
+  }
+]

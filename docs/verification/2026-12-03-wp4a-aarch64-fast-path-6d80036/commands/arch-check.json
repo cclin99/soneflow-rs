@@ -1,0 +1,36 @@
+{
+  "command": [
+    "python",
+    "tools/arch_check.py",
+    "--skip-crap",
+    "--json",
+    "<WORK_DIR>\\delivery\\2026-12-03-wp4a-aarch64-fast-path-6d80036\\source-review\\arch.json"
+  ],
+  "cwd": "repo",
+  "env_overrides": {},
+  "start": "2026-12-03T08:19:26.712433+08:00",
+  "end": "2026-12-03T08:19:29.211868+08:00",
+  "exit_code": 0,
+  "tail": [
+    "src: <WORK_DIR>\\repo\\soneflow\\src  rules: <WORK_DIR>\\repo\\tools\\arch_rules.toml",
+    "modules: 70  edges: 212",
+    "cycles: PASS",
+    "layers: PASS",
+    "unruled: PASS",
+    "unsupported: PASS",
+    "crap: SKIPPED (--skip-crap)",
+    "size: PASS",
+    "forbid: PASS",
+    "largest files (non-test code lines):",
+    "  427 zwtv/stream/emitter.rs",
+    "  341 zwtv/stream/tol_stage.rs",
+    "  316 zwtv/nonlinear_decay/avx2.rs",
+    "  271 zwtv/batch_checked/avx2.rs",
+    "  265 zwtv/third_octave_levels/avx2.rs",
+    "  255 zwtv/stream/diagnostics.rs",
+    "  245 tables.rs",
+    "  239 numeric_guard.rs",
+    "  225 zwtv/stream/mod.rs",
+    "  193 tables_noct.rs"
+  ]
+}

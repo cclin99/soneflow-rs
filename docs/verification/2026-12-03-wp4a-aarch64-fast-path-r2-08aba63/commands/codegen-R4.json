@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python",
+    "r2_codegen.py",
+    "R4"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 4.591622591018677,
+  "tail": [
+    "ar-extract-base-cgu1 0 ",
+    "",
+    "ar-extract-new-cgu1 0 ",
+    "",
+    "{",
+    "  \"old_functions\": 447,",
+    "  \"new_functions\": 447,",
+    "  \"same\": 446,",
+    "  \"different\": [],",
+    "  \"only_old\": [",
+    "    \"soneflow::zwtv::stream::fast_x86::push_cold_replay_with_mxcsr_restore\"",
+    "  ],",
+    "  \"only_new\": [",
+    "    \"soneflow::zwtv::stream::fast::push_cold_replay_with_env_restore\"",
+    "  ]",
+    "}",
+    "object checks {}",
+    "renamed [{'old': 'soneflow::zwtv::stream::fast_x86::push_cold_replay_with_mxcsr_restore', 'new': 'soneflow::zwtv::stream::fast::push_cold_replay_with_env_restore', 'instructions_old': [17], 'instructions_new': [17], 'equal_after_rename': True}]"
+  ]
+}

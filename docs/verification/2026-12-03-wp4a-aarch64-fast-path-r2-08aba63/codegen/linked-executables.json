@@ -1,0 +1,98 @@
+[
+  {
+    "label": "historical-6d80036",
+    "file": "build-perf-new\\release\\deps\\loudness-ee146f937b014b4c.exe",
+    "sha256": "e6819e18480a9e9f17d1af17a9f6b373c735773b43cae20bbd5c1d917c76cfe5",
+    "sections": [
+      {
+        "name": ".text",
+        "size": 2364416,
+        "sha256": "f78ed85914a018d632392cd2fbf45f0de2bc227ce05b6834c6d2f13e5b00e43f"
+      },
+      {
+        "name": ".rdata",
+        "size": 583680,
+        "sha256": "8fc31cdcc8dd45c7223b65b8e7083ecbf11c758f32a90bf9d08a6e53e58c3637"
+      },
+      {
+        "name": ".data",
+        "size": 1024,
+        "sha256": "6dc46547e6d4aabfdcbf8b7807bc90216774184e7785ee5dcf494acd681ddc67"
+      },
+      {
+        "name": ".pdata",
+        "size": 91136,
+        "sha256": "4523216d7edc68294cd0a0a2f5b4eaf26b56bbeb6751766af167458f0c40bbd0"
+      },
+      {
+        "name": ".reloc",
+        "size": 5632,
+        "sha256": "2ccab3adce25a702026e4ab08ec0c1672fe6b8dfb8eba7e312b8b41577da8c2c"
+      }
+    ]
+  },
+  {
+    "label": "fresh-6d80036",
+    "file": "build-r2-prev\\release\\deps\\loudness-ee146f937b014b4c.exe",
+    "sha256": "40238bc7ca7c946a36ec12908c2e48a3b0db4d4df8ca0f17c578c6d0fdec70ec",
+    "sections": [
+      {
+        "name": ".text",
+        "size": 2364416,
+        "sha256": "f78ed85914a018d632392cd2fbf45f0de2bc227ce05b6834c6d2f13e5b00e43f"
+      },
+      {
+        "name": ".rdata",
+        "size": 583680,
+        "sha256": "1416a8738fcddbc04845207afd87efcba8e75193707168754084b6c602dfd68b"
+      },
+      {
+        "name": ".data",
+        "size": 1024,
+        "sha256": "6dc46547e6d4aabfdcbf8b7807bc90216774184e7785ee5dcf494acd681ddc67"
+      },
+      {
+        "name": ".pdata",
+        "size": 91136,
+        "sha256": "4523216d7edc68294cd0a0a2f5b4eaf26b56bbeb6751766af167458f0c40bbd0"
+      },
+      {
+        "name": ".reloc",
+        "size": 5632,
+        "sha256": "2ccab3adce25a702026e4ab08ec0c1672fe6b8dfb8eba7e312b8b41577da8c2c"
+      }
+    ]
+  },
+  {
+    "label": "candidate-08aba63",
+    "file": "build-r2-new\\release\\deps\\loudness-ee146f937b014b4c.exe",
+    "sha256": "a0a77ad0df7f14fb47e5ec98aea25ae3603db4263566e3ff4f4fc269597abef3",
+    "sections": [
+      {
+        "name": ".text",
+        "size": 2364416,
+        "sha256": "f78ed85914a018d632392cd2fbf45f0de2bc227ce05b6834c6d2f13e5b00e43f"
+      },
+      {
+        "name": ".rdata",
+        "size": 583680,
+        "sha256": "2654d8dae1d1c89e658fe4b2c233fbbc8448fa5665997c4aade745d270fc804b"
+      },
+      {
+        "name": ".data",
+        "size": 1024,
+        "sha256": "6dc46547e6d4aabfdcbf8b7807bc90216774184e7785ee5dcf494acd681ddc67"
+      },
+      {
+        "name": ".pdata",
+        "size": 91136,
+        "sha256": "4523216d7edc68294cd0a0a2f5b4eaf26b56bbeb6751766af167458f0c40bbd0"
+      },
+      {
+        "name": ".reloc",
+        "size": 5632,
+        "sha256": "2ccab3adce25a702026e4ab08ec0c1672fe6b8dfb8eba7e312b8b41577da8c2c"
+      }
+    ]
+  }
+]

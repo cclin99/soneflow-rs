@@ -1,0 +1,7 @@
+{
+  "command": "python r2_finalize.py",
+  "exit_code": 1,
+  "tail": [
+    "Additional path scan flagged three canonical Windows System32 tar.exe paths in archive-extraction commands. Redaction write and strict check had both succeeded. Manually reviewed as non-identifying standard OS tool paths; no product/evidence failure."
+  ]
+}

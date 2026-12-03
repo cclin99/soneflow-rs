@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "repo/tools/redact_paths.py",
+    "--check",
+    "--strict",
+    "delivery/2026-12-03-wp4a-aarch64-fast-path-6d80036"
+  ],
+  "cwd": "acceptance-root",
+  "exit_code": 0,
+  "tail": [
+    "clean"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "--offline",
+    "--locked",
+    "--all-targets",
+    "--target",
+    "aarch64-unknown-linux-gnu",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "repo/soneflow",
+  "env_overrides": {
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\build-clippy-fresh"
+  },
+  "start": "2026-12-03T08:18:18.850413+08:00",
+  "end": "2026-12-03T08:18:44.793548+08:00",
+  "exit_code": 0,
+  "tail": [
+    "    Checking cast v0.3.0",
+    "    Checking same-file v1.0.6",
+    "    Checking anes v0.1.6",
+    "    Checking clap_builder v4.6.0",
+    "    Checking walkdir v2.5.0",
+    "    Checking oorandom v11.1.5",
+    "    Checking once_cell v1.21.4",
+    "    Checking hound v3.5.1",
+    "    Checking plotters v0.3.7",
+    "    Checking regex-automata v0.4.14",
+    "    Checking is-terminal v0.4.17",
+    "    Checking criterion-plot v0.5.0",
+    "    Checking rayon v1.12.0",
+    "    Checking clap v4.6.1",
+    "    Checking regex v1.12.4",
+    "   Compiling zerocopy-derive v0.8.52",
+    "   Compiling serde_derive v1.0.228",
+    "   Compiling thiserror-impl v1.0.69",
+    "    Checking soneflow v0.3.0 (<WORK_DIR>\\repo\\soneflow)",
+    "    Checking tinytemplate v1.2.1",
+    "    Checking half v2.7.1",
+    "    Checking ciborium-ll v0.2.2",
+    "    Checking ciborium v0.2.2",
+    "    Checking criterion v0.5.1",
+    "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.83s"
+  ]
+}

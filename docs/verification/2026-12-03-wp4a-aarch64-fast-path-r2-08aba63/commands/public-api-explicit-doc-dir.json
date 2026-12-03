@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "tools/public_api.py",
+    "--check",
+    "--doc-dir",
+    "<WORK_DIR>\\build-r2-test\\doc\\soneflow"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "environment_overrides": {},
+  "exit_code": 0,
+  "seconds": 0.2700679302215576,
+  "tail": [
+    "public_api: ok (266 lines)"
+  ]
+}

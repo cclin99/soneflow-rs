@@ -1,0 +1,477 @@
+6714: 0000000000000000 <<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::ops::range::Range<usize>, core::slice::iter::ChunksMut<f64>>, &soneflow::zwtv::batch_checked::shared::dispatch<soneflow::zwtv::batch_checked::levels::levels_with_backend::{closure#0}>::{closure#0}> as core::iter::traits::iterator::Iterator>::fold::<(), core::iter::traits::iterator::Iterator::for_each::call<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>, <alloc::vec::Vec<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>>>::extend_trusted<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::ops::range::Range<usize>, core::slice::iter::ChunksMut<f64>>, &soneflow::zwtv::batch_checked::shared::dispatch<soneflow::zwtv::batch_checked::levels::levels_with_backend::{closure#0}>::{closure#0}>>::{closure#0}>::{closure#0}>>:
+6754:       9c: aa1303e5     	mov	x5, x19
+6755:       a0: 94000000     	bl	0xa0
+6756: 		00000000000000a0:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_fast
+6757:       a4: 3cc083e0     	ldur	q0, [sp, #0x8]
+6767:       cc: 54fffb40     	b.eq	0x34
+6768:       d0: f9400348     	ldr	x8, [x26]
+6769:       d4: eb1c031f     	cmp	x24, x28
+6770:       d8: 9a9c3306     	csel	x6, x24, x28, lo
+6771:       dc: a9400d02     	ldp	x2, x3, [x8]
+6772:       e0: d53b4400     	mrs	x0, FPCR
+6773:       e4: ea15001f     	tst	x0, x21
+6774:       e8: d53b4421     	mrs	x1, FPSR
+6775:       ec: 54fffd40     	b.eq	0x94
+6776:       f0: 910023e8     	add	x8, sp, #0x8
+6777:       f4: aa0203e0     	mov	x0, x2
+6778:       f8: aa0303e1     	mov	x1, x3
+6779:       fc: aa1403e2     	mov	x2, x20
+6780:      100: aa1303e3     	mov	x3, x19
+6781:      104: aa0603e4     	mov	x4, x6
+6782:      108: 94000000     	bl	0x108
+6783: 		0000000000000108:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_checked
+6784:      10c: 17ffffe6     	b	0xa4
+6785:      110: f94003e8     	ldr	x8, [sp]
+6786:      114: f9000116     	str	x22, [x8]
+6787:      118: 94000000     	bl	0x118
+6788: 		0000000000000118:  R_AARCH64_CALL26	_Unwind_Resume
+
+7104: 0000000000000000 <<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::slice::iter::ChunksMut<f64>>, soneflow::zwtv::batch_checked::shared::dispatch<soneflow::zwtv::batch_checked::levels::levels_with_backend::{closure#0}>::{closure#1}> as core::iter::traits::iterator::Iterator>::fold::<(), core::iter::traits::iterator::Iterator::for_each::call<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>, <alloc::vec::Vec<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>>>::extend_trusted<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::slice::iter::ChunksMut<f64>>, soneflow::zwtv::batch_checked::shared::dispatch<soneflow::zwtv::batch_checked::levels::levels_with_backend::{closure#0}>::{closure#1}>>::{closure#0}>::{closure#0}>>:
+7127:       58: aa1503e6     	mov	x6, x21
+7128:       5c: 94000000     	bl	0x5c
+7129: 		000000000000005c:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_fast
+7130:       60: 3cc083e0     	ldur	q0, [sp, #0x8]
+7139:       84: b4000238     	cbz	x24, 0xc8
+7140:       88: eb18035f     	cmp	x26, x24
+7141:       8c: 9a983355     	csel	x21, x26, x24, lo
+7142:       90: b40001d4     	cbz	x20, 0xc8
+7143:       94: a9400f62     	ldp	x2, x3, [x27]
+7144:       98: d53b4400     	mrs	x0, FPCR
+7145:       9c: ea1c001f     	tst	x0, x28
+7146:       a0: d53b4421     	mrs	x1, FPSR
+7147:       a4: 54fffd40     	b.eq	0x4c
+7148:       a8: 910023e8     	add	x8, sp, #0x8
+7149:       ac: aa0203e0     	mov	x0, x2
+7150:       b0: aa0303e1     	mov	x1, x3
+7151:       b4: aa1303e2     	mov	x2, x19
+7152:       b8: aa1403e3     	mov	x3, x20
+7153:       bc: aa1503e4     	mov	x4, x21
+7154:       c0: 94000000     	bl	0xc0
+7155: 		00000000000000c0:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_checked
+7156:       c4: 17ffffe7     	b	0x60
+7157:       c8: f90002d7     	str	x23, [x22]
+7158:       cc: a9474ff4     	ldp	x20, x19, [sp, #0x70]
+7159:       d0: a94657f6     	ldp	x22, x21, [sp, #0x60]
+7160:       d4: a9455ff8     	ldp	x24, x23, [sp, #0x50]
+
+7586: 0000000000000000 <<&soneflow::zwtv::batch_checked::shared::dispatch<soneflow::zwtv::batch_checked::levels::levels_with_backend::{closure#0}>::{closure#0} as core::ops::function::FnMut<((usize, &mut [f64]),)>>::call_mut>:
+7589:        8: f9400826     	ldr	x6, [x1, #0x10]
+7590:        c: f9400129     	ldr	x9, [x9]
+7591:       10: a9400d22     	ldp	x2, x3, [x9]
+7592:       14: 5293e0e9     	mov	w9, #0x9f07             // =40711
+7593:       18: 72a05809     	movk	w9, #0x2c0, lsl #16
+7594:       1c: d53b4400     	mrs	x0, FPCR
+7595:       20: d53b4421     	mrs	x1, FPSR
+7596:       24: ea09001f     	tst	x0, x9
+7597:       28: 540000e0     	b.eq	0x44
+7598:       2c: aa0203e0     	mov	x0, x2
+7599:       30: aa0303e1     	mov	x1, x3
+7600:       34: aa0403e2     	mov	x2, x4
+7601:       38: aa0503e3     	mov	x3, x5
+7602:       3c: aa0603e4     	mov	x4, x6
+7603:       40: 14000000     	b	0x40
+7604: 		0000000000000040:  R_AARCH64_JUMP26	soneflow::zwtv::batch_checked::levels::levels_scalar_checked
+7605:       44: 14000000     	b	0x44
+7606: 		0000000000000044:  R_AARCH64_JUMP26	soneflow::zwtv::batch_checked::levels::levels_scalar_fast
+7607: 
+7608: Disassembly of section .text._RNvXs_NtNtNtCsaWcbhsS8OaW_4core3ops8function5implsRNCINvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv13batch_checked6shared8dispatchNCNvNtBU_9nonlinear22nonlinear_with_backend0E0INtB6_5FnMutTTjQSdEEE8call_mutBY_:
+7609: 
+
+9215: 0000000000000000 <<rayon::iter::collect::consumer::CollectResult<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>> as rayon::iter::plumbing::Folder<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>>>::consume_iter::<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::ops::range::Range<usize>, core::slice::iter::ChunksMut<f64>>, &soneflow::zwtv::batch_checked::shared::dispatch<soneflow::zwtv::batch_checked::levels::levels_with_backend::{closure#0}>::{closure#0}>>>:
+9248:       80: eb1c031f     	cmp	x24, x28
+9249:       84: 9a9c3306     	csel	x6, x24, x28, lo
+9250:       88: a9400d02     	ldp	x2, x3, [x8]
+9251:       8c: 5293e0e8     	mov	w8, #0x9f07             // =40711
+9252:       90: 72a05808     	movk	w8, #0x2c0, lsl #16
+9253:       94: d53b4400     	mrs	x0, FPCR
+9254:       98: d53b4421     	mrs	x1, FPSR
+9255:       9c: ea08001f     	tst	x0, x8
+9256:       a0: 910063e8     	add	x8, sp, #0x18
+9257:       a4: 54000160     	b.eq	0xd0
+9258:       a8: aa0203e0     	mov	x0, x2
+9259:       ac: aa0303e1     	mov	x1, x3
+9260:       b0: aa1603e2     	mov	x2, x22
+9261:       b4: aa1503e3     	mov	x3, x21
+9262:       b8: aa0603e4     	mov	x4, x6
+9263:       bc: 94000000     	bl	0xbc
+9264: 		00000000000000bc:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_checked
+9265:       c0: 3940a3e8     	ldrb	w8, [sp, #0x28]
+9266:       c4: 7103f91f     	cmp	w8, #0xfe
+9267:       c8: 54000101     	b.ne	0xe8
+9268:       cc: 14000017     	b	0x128
+9270:       d4: aa1503e5     	mov	x5, x21
+9271:       d8: 94000000     	bl	0xd8
+9272: 		00000000000000d8:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_fast
+9273:       dc: 3940a3e8     	ldrb	w8, [sp, #0x28]
+
+10802: 0000000000000000 <<alloc::vec::Vec<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>> as alloc::vec::spec_from_iter::SpecFromIter<core::result::Result<(), (usize, usize, soneflow::numeric_guard::DomainFault)>, core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::slice::iter::ChunksMut<f64>>, soneflow::zwtv::batch_checked::shared::dispatch<soneflow::zwtv::batch_checked::levels::levels_with_backend::{closure#0}>::{closure#1}>>>::from_iter>:
+10873:      10c: aa1603e6     	mov	x6, x22
+10874:      110: 94000000     	bl	0x110
+10875: 		0000000000000110:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_fast
+10876:      114: 3cc183e0     	ldur	q0, [sp, #0x18]
+10885:      138: b4fffa17     	cbz	x23, 0x78
+10886:      13c: eb17031f     	cmp	x24, x23
+10887:      140: 9a973316     	csel	x22, x24, x23, lo
+10888:      144: b4fff9b4     	cbz	x20, 0x78
+10889:      148: a9400f62     	ldp	x2, x3, [x27]
+10890:      14c: d53b4400     	mrs	x0, FPCR
+10891:      150: ea1c001f     	tst	x0, x28
+10892:      154: d53b4421     	mrs	x1, FPSR
+10893:      158: 54fffd40     	b.eq	0x100
+10894:      15c: 910063e8     	add	x8, sp, #0x18
+10895:      160: aa0203e0     	mov	x0, x2
+10896:      164: aa0303e1     	mov	x1, x3
+10897:      168: aa1503e2     	mov	x2, x21
+10898:      16c: aa1403e3     	mov	x3, x20
+10899:      170: aa1603e4     	mov	x4, x22
+10900:      174: 94000000     	bl	0x174
+10901: 		0000000000000174:  R_AARCH64_CALL26	soneflow::zwtv::batch_checked::levels::levels_scalar_checked
+10902:      178: 17ffffe7     	b	0x114
+10903:      17c: 52800100     	mov	w0, #0x8                // =8
+10904:      180: f100037f     	cmp	x27, #0x0
+10905:      184: a90003ff     	stp	xzr, x0, [sp]
+10906:      188: 9a990722     	cinc	x2, x25, ne
+
+21554: 0000000000000000 <soneflow::zwtv::batch_checked::nonlinear::nl_band::<soneflow::zwtv::batch_checked::nl_unit::NoNlHooks>>:
+21567:       30: aa0103f4     	mov	x20, x1
+21568:       34: aa0003f7     	mov	x23, x0
+21569:       38: aa0803f3     	mov	x19, x8
+21570:       3c: 340000e7     	cbz	w7, 0x58
+21571:       40: 5293e0e9     	mov	w9, #0x9f07             // =40711
+21572:       44: d53b4408     	mrs	x8, FPCR
+21573:       48: 72a05809     	movk	w9, #0x2c0, lsl #16
+21574:       4c: ea09011f     	tst	x8, x9
+21575:       50: 1a9f17e8     	cset	w8, eq
+21576:       54: 14000002     	b	0x5c
+21577:       58: 2a1f03e8     	mov	w8, wzr
+21578:       5c: d1000680     	sub	x0, x20, #0x1
+21579:       60: b4001b14     	cbz	x20, 0x3c0
+21580:       64: 2f00e400     	movi	d0, #0000000000000000
+21581:       68: 36000115     	tbz	w21, #0x0, 0x88
+21582:       6c: fc607ae1     	ldr	d1, [x23, x0, lsl #3]
+21583:       70: 1e671002     	fmov	d2, #24.00000000
+21584:       74: 1e613800     	fsub	d0, d0, d1
+21585:       78: 1e621800     	fdiv	d0, d0, d2
+21586:       7c: 1e66f002     	fmov	d2, #23.00000000
+
+25103: 0000000000000000 <soneflow::zwtv::batch_checked::levels::levels_scalar_cold_replay>:
+25104:        0: d51b4422     	msr	FPSR, x2
+25105:        4: aa0003e8     	mov	x8, x0
+25106:        8: aa0303e0     	mov	x0, x3
+25107:        c: d51b4401     	msr	FPCR, x1
+25108:       10: aa0403e1     	mov	x1, x4
+25109:       14: aa0503e2     	mov	x2, x5
+25110:       18: aa0603e3     	mov	x3, x6
+25111:       1c: aa0703e4     	mov	x4, x7
+25112:       20: 14000000     	b	0x20
+25113: 		0000000000000020:  R_AARCH64_JUMP26	soneflow::zwtv::batch_checked::levels::levels_scalar_checked
+25114: 
+25115: Disassembly of section .text.unlikely._RNvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv13batch_checked9nonlinear22nl_band_entry_fallback:
+25116: 
+
+25763: 0000000000000000 <<rayon::iter::fold::FoldFolder<rayon::iter::reduce::ReduceFolder<soneflow::zwtv::slopes::slopes_into_d0::{closure#2}, alloc::vec::Vec<usize>>, alloc::vec::Vec<usize>, soneflow::zwtv::slopes::slopes_into_d0::{closure#1}> as rayon::iter::plumbing::Folder<(usize, (&mut [f64], &mut [f64]))>>::consume_iter::<core::iter::adapters::zip::Zip<core::ops::range::Range<usize>, core::iter::adapters::zip::Zip<core::slice::iter::ChunksMut<f64>, core::slice::iter::ChunksMut<f64>>>>>:
+25841:      11c: f90057e8     	str	x8, [sp, #0xa8]
+25842:      120: d37ef5c8     	lsl	x8, x14, #2
+25843:      124: 9a893054     	csel	x20, x2, x9, lo
+25844:      128: a90833ee     	stp	x14, x12, [sp, #0x80]
+25845:      12c: a91153f5     	stp	x21, x20, [sp, #0x110]
+25846:      130: d53b4416     	mrs	x22, FPCR
+25847:      134: 3dc00000     	ldr	q0, [x0]
+25848:      138: f9004be8     	str	x8, [sp, #0x90]
+25849:      13c: f81c83a8     	stur	x8, [x29, #-0x38]
+25850:      140: f9400808     	ldr	x8, [x0, #0x10]
+25851:      144: 3d804be0     	str	q0, [sp, #0x120]
+25852:      148: a91313e8     	stp	x8, x4, [sp, #0x130]
+25853:      14c: d103a3a0     	sub	x0, x29, #0xe8
+25854:      150: 910483e1     	add	x1, sp, #0x120
+25855:      154: 94000000     	bl	0x154
+25856: 		0000000000000154:  R_AARCH64_CALL26	.text._RINvNtCsaWcbhsS8OaW_4core5array11try_from_fnINtNtNtB4_3ops9try_trait17NeverShortCircuitdEKj15_NCINvMBJ_BG_10wrap_mut_1jNCNCNvNtNtCs48ww9jKMLMM_8soneflow4zwtv6slopes14slopes_into_d000E0EB23_
+25857:      158: d103a3a9     	sub	x9, x29, #0xe8
+25858:      15c: f85b83a8     	ldur	x8, [x29, #-0x48]
+25859:      160: f103c29f     	cmp	x20, #0xf0
+25860:      164: ad440520     	ldp	q0, q1, [x9, #0x80]
+
+27128: 0000000000000000 <soneflow::zwtv::batch_checked::temporal::temporal>:
+27148: 		0000000000000040:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.cst16+0xb0
+27149:       44: aa0003f4     	mov	x20, x0
+27150:       48: 3dc00101     	ldr	q1, [x8]
+27151: 		0000000000000048:  R_AARCH64_LDST128_ABS_LO12_NC	.rodata.cst16+0xb0
+27152:       4c: 5293e0e8     	mov	w8, #0x9f07             // =40711
+27153:       50: d53b4409     	mrs	x9, FPCR
+27154:       54: 72a05808     	movk	w8, #0x2c0, lsl #16
+27155:       58: a9007fff     	stp	xzr, xzr, [sp]
+27156:       5c: ea08013f     	tst	x9, x8
+27157:       60: ad0087e0     	stp	q0, q1, [sp, #0x10]
+27158:       64: f9001bff     	str	xzr, [sp, #0x30]
+27159:       68: 3900e3ff     	strb	wzr, [sp, #0x38]
+27160:       6c: 540000e0     	b.eq	0x88
+27161:       70: 910003e1     	mov	x1, sp
+27162:       74: aa1303e0     	mov	x0, x19
+27163:       78: aa1403e2     	mov	x2, x20
+27164:       7c: aa1703e3     	mov	x3, x23
+27165:       80: 94000000     	bl	0x80
+27166: 		0000000000000080:  R_AARCH64_CALL26	.text._RINvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv13batch_checked8temporal21temporal_checked_loopNtB2_9NoTwHooksEB8_
+27167:       84: 14000129     	b	0x528
+
+33535: 0000000000000000 <<soneflow::zwtv::stream::ZwtvStream>::push_impl::<soneflow::zwtv::stream::push_hooks::NoPushHooks>>:
+33542:       18: 910003fd     	mov	x29, sp
+33543:       1c: d14007ff     	sub	sp, sp, #0x1, lsl #12   // =0x1000
+33544:       20: f94003ff     	ldr	xzr, [sp]
+33545:       24: d11183ff     	sub	sp, sp, #0x460
+33546:       28: f94003ff     	ldr	xzr, [sp]
+33547:       2c: d53b4414     	mrs	x20, FPCR
+33548:       30: b2680288     	orr	x8, x20, #0x1000000
+33549:       34: d53b4433     	mrs	x19, FPSR
+33550:       38: d51b4408     	msr	FPCR, x8
+33551:       3c: f90027e2     	str	x2, [sp, #0x48]
+33552:       40: b4000342     	cbz	x2, 0xa8
+33553:       44: 39512408     	ldrb	w8, [x0, #0x449]
+33554:       48: aa0103f8     	mov	x24, x1
+33555:       4c: aa0003f5     	mov	x21, x0
+33556:       50: a90713e3     	stp	x3, x4, [sp, #0x70]
+33557:       54: a9081be5     	stp	x5, x6, [sp, #0x80]
+33558:       58: f9004bff     	str	xzr, [sp, #0x90]
+33559:       5c: 350000e8     	cbnz	w8, 0x78
+33560:       60: 5293e0e8     	mov	w8, #0x9f07             // =40711
+33561:       64: d53b4409     	mrs	x9, FPCR
+33562:       68: 72a05808     	movk	w8, #0x2c0, lsl #16
+33563:       6c: ea08013f     	tst	x9, x8
+33564:       70: d53b4428     	mrs	x8, FPSR
+33565:       74: 54000320     	b.eq	0xd8
+33566:       78: f94027e5     	ldr	x5, [sp, #0x48]
+33567:       7c: 9110a2a0     	add	x0, x21, #0x428
+33568:       80: 9110e2a1     	add	x1, x21, #0x438
+33569:       84: 911102a3     	add	x3, x21, #0x440
+33570:       88: 9101c3e6     	add	x6, sp, #0x70
+33571:       8c: aa1503e2     	mov	x2, x21
+33572:       90: aa1803e4     	mov	x4, x24
+33573:       94: 94000000     	bl	0x94
+33574: 		0000000000000094:  R_AARCH64_CALL26	.text.unlikely._RNvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv6stream7checked28push_checked_range_on_kernel
+33575:       98: f9404be0     	ldr	x0, [sp, #0x90]
+33576:       9c: d51b4414     	msr	FPCR, x20
+33577:       a0: d51b4433     	msr	FPSR, x19
+33578:       a4: 14000004     	b	0xb4
+33579:       a8: d51b4414     	msr	FPCR, x20
+33580:       ac: aa1f03e0     	mov	x0, xzr
+33581:       b0: d51b4433     	msr	FPSR, x19
+33582:       b4: 914007ff     	add	sp, sp, #0x1, lsl #12   // =0x1000
+33583:       b8: 911183ff     	add	sp, sp, #0x460
+33584:       bc: a9454ff4     	ldp	x20, x19, [sp, #0x50]
+33585:       c0: a94457f6     	ldp	x22, x21, [sp, #0x40]
+33586:       c4: a9435ff8     	ldp	x24, x23, [sp, #0x30]
+33587:       c8: a94267fa     	ldp	x26, x25, [sp, #0x20]
+33588:       cc: a9416ffc     	ldp	x28, x27, [sp, #0x10]
+33589:       d0: a8c67bfd     	ldp	x29, x30, [sp], #0x60
+33590:       d4: d65f03c0     	ret
+33591:       d8: 5280203c     	mov	w28, #0x101             // =257
+33592:       dc: 910263e0     	add	x0, sp, #0x98
+33593:       e0: 2a1f03e1     	mov	w1, wzr
+33594:       e4: 52825802     	mov	w2, #0x12c0             // =4800
+33595:       e8: a90327e8     	stp	x8, x9, [sp, #0x30]
+33608:      118: f90023f8     	str	x24, [sp, #0x40]
+33609:      11c: 9107828a     	add	x10, x20, #0x1e0
+33610:      120: eb0a027f     	cmp	x19, x10
+33611:      124: 9a8a327a     	csel	x26, x19, x10, lo
+33612:      128: 370000a9     	tbnz	w9, #0x0, 0x13c
+33613:      12c: d53b4409     	mrs	x9, FPCR
+33614:      130: f9001fe9     	str	x9, [sp, #0x38]
+33615:      134: d53b4429     	mrs	x9, FPSR
+33616:      138: f9001be9     	str	x9, [sp, #0x30]
+33617:      13c: 8b140f16     	add	x22, x24, x20, lsl #3
+33618:      140: f94002e0     	ldr	x0, [x23]
+33619:      144: cb140345     	sub	x5, x26, x20
+33620:      148: 36000588     	tbz	w8, #0x0, 0x1f8
+33621:      14c: aa1f03e8     	mov	x8, xzr
+33622:      150: aa1f03eb     	mov	x11, xzr
+33623:      154: aa1f03ea     	mov	x10, xzr
+33624:      158: 8b080009     	add	x9, x0, x8
+33625:      15c: 91036108     	add	x8, x8, #0xd8
+33626:      160: 14000005     	b	0x174
+33627:      164: f840856d     	ldr	x13, [x11], #0x8
+33628:      168: d374f9ad     	ubfx	x13, x13, #52, #11
+33629:      16c: f11ff9bf     	cmp	x13, #0x7fe
+33792:      3ec: aa1603e4     	mov	x4, x22
+33793:      3f0: 94000000     	bl	0x3f0
+33794: 		00000000000003f0:  R_AARCH64_CALL26	.text.unlikely._RNvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv6stream7checked28push_checked_range_on_kernel
+33795:      3f4: 5280203c     	mov	w28, #0x101             // =257
+34220:      a74: aa1c03e2     	mov	x2, x28
+34221:      a78: 94000000     	bl	0xa78
+34222: 		0000000000000a78:  R_AARCH64_CALL26	core::slice::index::slice_index_fail
+34223:      a7c: d4200020     	brk	#0x1
+34224:      a80: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34225:      a84: d51b4414     	msr	FPCR, x20
+34226:      a88: d51b4433     	msr	FPSR, x19
+34227:      a8c: 94000000     	bl	0xa8c
+34228: 		0000000000000a8c:  R_AARCH64_CALL26	_Unwind_Resume
+34229:      a90: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34230:      a94: d51b4414     	msr	FPCR, x20
+34231:      a98: d51b4433     	msr	FPSR, x19
+34232:      a9c: 94000000     	bl	0xa9c
+34233: 		0000000000000a9c:  R_AARCH64_CALL26	_Unwind_Resume
+34234:      aa0: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34235:      aa4: d51b4414     	msr	FPCR, x20
+34236:      aa8: d51b4433     	msr	FPSR, x19
+34237:      aac: 94000000     	bl	0xaac
+34238: 		0000000000000aac:  R_AARCH64_CALL26	_Unwind_Resume
+34239:      ab0: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34240:      ab4: d51b4414     	msr	FPCR, x20
+34241:      ab8: d51b4433     	msr	FPSR, x19
+34242:      abc: 94000000     	bl	0xabc
+34243: 		0000000000000abc:  R_AARCH64_CALL26	_Unwind_Resume
+34244:      ac0: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34245:      ac4: d51b4414     	msr	FPCR, x20
+34246:      ac8: d51b4433     	msr	FPSR, x19
+34247:      acc: 94000000     	bl	0xacc
+34248: 		0000000000000acc:  R_AARCH64_CALL26	_Unwind_Resume
+34249:      ad0: d51b4414     	msr	FPCR, x20
+34250:      ad4: d51b4433     	msr	FPSR, x19
+34251:      ad8: 94000000     	bl	0xad8
+34252: 		0000000000000ad8:  R_AARCH64_CALL26	_Unwind_Resume
+34253: 
+34254: Disassembly of section .text._RINvNtCsaWcbhsS8OaW_4core3ptr9drop_glueINtNtNtCs8xgM0BUnUxT_5rayon4iter6extend13ListVecFolderAdj15_EECs48ww9jKMLMM_8soneflow.llvm.3473073120677451693:
+34255: 
+
+35636: 0000000000000000 <soneflow::zwtv::stream::fast::push_cold_replay_with_env_restore>:
+35637:        0: aa0603e8     	mov	x8, x6
+35638:        4: f94003e6     	ldr	x6, [sp]
+35639:        8: d51b4421     	msr	FPSR, x1
+35640:        c: d51b4400     	msr	FPCR, x0
+35641:       10: aa0203e0     	mov	x0, x2
+35642:       14: aa0303e1     	mov	x1, x3
+35643:       18: aa0403e2     	mov	x2, x4
+35644:       1c: aa0503e3     	mov	x3, x5
+35645:       20: aa0803e4     	mov	x4, x8
+35646:       24: aa0703e5     	mov	x5, x7
+35647:       28: 14000000     	b	0x28
+35648: 		0000000000000028:  R_AARCH64_JUMP26	.text.unlikely._RNvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv6stream7checked28push_checked_range_on_kernel
+35649: 
+35650: Disassembly of section .text.unlikely._RNvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv6stream7checked28push_checked_range_on_kernel:
+35651: 
+
+Additional push_impl fast-call and return path excerpts (full-dump line numbers):
+33570:       88: 9101c3e6     	add	x6, sp, #0x70
+33571:       8c: aa1503e2     	mov	x2, x21
+33572:       90: aa1803e4     	mov	x4, x24
+33573:       94: 94000000     	bl	0x94
+33574: 		0000000000000094:  R_AARCH64_CALL26	.text.unlikely._RNvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv6stream7checked28push_checked_range_on_kernel
+33575:       98: f9404be0     	ldr	x0, [sp, #0x90]
+33576:       9c: d51b4414     	msr	FPCR, x20
+33577:       a0: d51b4433     	msr	FPSR, x19
+33578:       a4: 14000004     	b	0xb4
+33579:       a8: d51b4414     	msr	FPCR, x20
+33580:       ac: aa1f03e0     	mov	x0, xzr
+33581:       b0: d51b4433     	msr	FPSR, x19
+33582:       b4: 914007ff     	add	sp, sp, #0x1, lsl #12   // =0x1000
+33583:       b8: 911183ff     	add	sp, sp, #0x460
+33584:       bc: a9454ff4     	ldp	x20, x19, [sp, #0x50]
+33585:       c0: a94457f6     	ldp	x22, x21, [sp, #0x40]
+33586:       c4: a9435ff8     	ldp	x24, x23, [sp, #0x30]
+33587:       c8: a94267fa     	ldp	x26, x25, [sp, #0x20]
+33588:       cc: a9416ffc     	ldp	x28, x27, [sp, #0x10]
+33589:       d0: a8c67bfd     	ldp	x29, x30, [sp], #0x60
+33590:       d4: d65f03c0     	ret
+33660:      1e8: b5000f89     	cbnz	x9, 0x3d8
+33661:      1ec: 5282f409     	mov	w9, #0x17a0             // =6048
+33662:      1f0: eb09011f     	cmp	x8, x9
+33663:      1f4: 54fffae1     	b.ne	0x150
+33664:      1f8: f94222bb     	ldr	x27, [x21, #0x440]
+33665:      1fc: f9421aa1     	ldr	x1, [x21, #0x430]
+33666:      200: cb140348     	sub	x8, x26, x20
+33667:      204: f9421ea4     	ldr	x4, [x21, #0x438]
+33668:      208: f9002be8     	str	x8, [sp, #0x50]
+33669:      20c: 914007e8     	add	x8, sp, #0x1, lsl #12   // =0x1000
+33670:      210: cb140343     	sub	x3, x26, x20
+33671:      214: 910263e6     	add	x6, sp, #0x98
+33672:      218: 910d6108     	add	x8, x8, #0x358
+33673:      21c: aa1603e2     	mov	x2, x22
+33674:      220: aa1b03e5     	mov	x5, x27
+33675:      224: 94000000     	bl	0x224
+33676: 		0000000000000224:  R_AARCH64_CALL26	soneflow::zwtv::stream::tol_stage::run_scalar_fast_block
+33677:      228: 914007e8     	add	x8, sp, #0x1, lsl #12   // =0x1000
+33678:      22c: 910d6108     	add	x8, x8, #0x358
+33679:      230: 39404119     	ldrb	w25, [x8, #0x10]
+33680:      234: 36003e39     	tbz	w25, #0x0, 0x9f8
+34040:      7c0: 3d85ad00     	str	q0, [x8, #0x16b0]
+34041:      7c4: f9421aa8     	ldr	x8, [x21, #0x430]
+34042:      7c8: f9004bfb     	str	x27, [sp, #0x90]
+34043:      7cc: 91066109     	add	x9, x8, #0x198
+34044:      7d0: ad000100     	stp	q0, q0, [x8]
+34045:      7d4: ad000120     	stp	q0, q0, [x9]
+34046:      7d8: ad010120     	stp	q0, q0, [x9, #0x20]
+34047:      7dc: 910d2109     	add	x9, x8, #0x348
+34048:      7e0: ad000120     	stp	q0, q0, [x9]
+34049:      7e4: ad010120     	stp	q0, q0, [x9, #0x20]
+34050:      7e8: 9113e109     	add	x9, x8, #0x4f8
+34051:      7ec: ad000120     	stp	q0, q0, [x9]
+34052:      7f0: ad010120     	stp	q0, q0, [x9, #0x20]
+34053:      7f4: 911aa109     	add	x9, x8, #0x6a8
+34054:      7f8: ad000120     	stp	q0, q0, [x9]
+34055:      7fc: ad010120     	stp	q0, q0, [x9, #0x20]
+34056:      800: 91216109     	add	x9, x8, #0x858
+34057:      804: ad000120     	stp	q0, q0, [x9]
+34058:      808: ad010120     	stp	q0, q0, [x9, #0x20]
+34059:      80c: 91282109     	add	x9, x8, #0xa08
+34060:      810: ad000120     	stp	q0, q0, [x9]
+34200: 		0000000000000a38:  R_AARCH64_ADR_PREL_PG_HI21	.data.rel.ro..Lanon.556df80babec53f912c75e42a4120f5d.19
+34201:      a3c: 91000063     	add	x3, x3, #0x0
+34202: 		0000000000000a3c:  R_AARCH64_ADD_ABS_LO12_NC	.data.rel.ro..Lanon.556df80babec53f912c75e42a4120f5d.19
+34203:      a40: 1400000a     	b	0xa68
+34204:      a44: aa1f03fb     	mov	x27, xzr
+34205:      a48: 5280029c     	mov	w28, #0x14              // =20
+34206:      a4c: 90000003     	adrp	x3, 0x0
+34207: 		0000000000000a4c:  R_AARCH64_ADR_PREL_PG_HI21	.data.rel.ro..Lanon.556df80babec53f912c75e42a4120f5d.1
+34208:      a50: 91000063     	add	x3, x3, #0x0
+34209: 		0000000000000a50:  R_AARCH64_ADD_ABS_LO12_NC	.data.rel.ro..Lanon.556df80babec53f912c75e42a4120f5d.1
+34210:      a54: 14000005     	b	0xa68
+34211:      a58: aa1603f7     	mov	x23, x22
+34212:      a5c: aa1603fc     	mov	x28, x22
+34213:      a60: 90000003     	adrp	x3, 0x0
+34214: 		0000000000000a60:  R_AARCH64_ADR_PREL_PG_HI21	.data.rel.ro..Lanon.556df80babec53f912c75e42a4120f5d.18
+34215:      a64: 91000063     	add	x3, x3, #0x0
+34216: 		0000000000000a64:  R_AARCH64_ADD_ABS_LO12_NC	.data.rel.ro..Lanon.556df80babec53f912c75e42a4120f5d.18
+34217:      a68: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34218:      a6c: aa1b03e0     	mov	x0, x27
+34219:      a70: aa1703e1     	mov	x1, x23
+34220:      a74: aa1c03e2     	mov	x2, x28
+34221:      a78: 94000000     	bl	0xa78
+34222: 		0000000000000a78:  R_AARCH64_CALL26	core::slice::index::slice_index_fail
+34223:      a7c: d4200020     	brk	#0x1
+34224:      a80: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34225:      a84: d51b4414     	msr	FPCR, x20
+34226:      a88: d51b4433     	msr	FPSR, x19
+34227:      a8c: 94000000     	bl	0xa8c
+34228: 		0000000000000a8c:  R_AARCH64_CALL26	_Unwind_Resume
+34229:      a90: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34230:      a94: d51b4414     	msr	FPCR, x20
+
+Final normal path: all stores precede branch back to guard restore.
+34168:      9c0: 52800028     	mov	w8, #0x1                // =1
+34169:      9c4: f9021ea8     	str	x8, [x21, #0x438]
+34170:      9c8: 91000708     	add	x8, x24, #0x1
+34171:      9cc: 8b08013a     	add	x26, x9, x8
+34172:      9d0: f90222a8     	str	x8, [x21, #0x440]
+34173:      9d4: f94023f8     	ldr	x24, [sp, #0x40]
+34174:      9d8: b94067f9     	ldr	w25, [sp, #0x64]
+34175:      9dc: 9110a2b7     	add	x23, x21, #0x428
+34176:      9e0: 52000328     	eor	w8, w25, #0x1
+34177:      9e4: 2a1f03e9     	mov	w9, wzr
+34178:      9e8: eb13035f     	cmp	x26, x19
+34179:      9ec: aa1a03f4     	mov	x20, x26
+34180:      9f0: 54ffb963     	b.lo	0x11c
+34181:      9f4: 1400000e     	b	0xa2c
+34182:      9f8: a94303e1     	ldp	x1, x0, [sp, #0x30]
+34183:      9fc: 9110a2a2     	add	x2, x21, #0x428
+34184:      a00: f9402be7     	ldr	x7, [sp, #0x50]
+34185:      a04: 9110e2a3     	add	x3, x21, #0x438
+34186:      a08: 911102a5     	add	x5, x21, #0x440
+34187:      a0c: aa1503e4     	mov	x4, x21
+34188:      a10: aa1603e6     	mov	x6, x22
+34189:      a14: 9101c3e8     	add	x8, sp, #0x70
+34190:      a18: f90003e8     	str	x8, [sp]
+34191:      a1c: 94000000     	bl	0xa1c
+34192: 		0000000000000a1c:  R_AARCH64_CALL26	.text.unlikely._RNvNtNtNtCs48ww9jKMLMM_8soneflow4zwtv6stream4fast33push_cold_replay_with_env_restore
+34193:      a20: 5280203c     	mov	w28, #0x101             // =257
+34194:      a24: 72a0003c     	movk	w28, #0x1, lsl #16
+34195:      a28: 17ffffee     	b	0x9e0
+34196:      a2c: a9414ff4     	ldp	x20, x19, [sp, #0x10]
+34197:      a30: 17fffd9a     	b	0x98
