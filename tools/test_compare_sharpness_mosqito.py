@@ -22,13 +22,14 @@ def bound(ref):
 
 
 def exact_boundary_pair(sign):
-    """A reference and a result whose difference is exactly the bound."""
+    """A reference, a result exactly on the bound and one a ULP of the bound beyond."""
     for k in range(30):
         for m in (1, 3, 5, 7):
             ref = m * 2.0 ** -k
-            test = ref + sign * bound(ref)
-            if abs(test - ref) == bound(ref):
-                return ref, test
+            past = float(np.nextafter(bound(ref), np.inf))
+            test, beyond = ref + sign * bound(ref), ref + sign * past
+            if abs(test - ref) == bound(ref) and abs(beyond - ref) == past:
+                return ref, test, beyond
     raise AssertionError("no exactly representable boundary pair found")
 
 
@@ -57,12 +58,11 @@ class EndToEnd(unittest.TestCase):
 
     def test_exactly_on_the_bound_passes_and_one_ulp_more_is_a_violation(self):
         for sign in (1, -1):
-            ref, test = exact_boundary_pair(sign)
+            ref, test, beyond = exact_boundary_pair(sign)
             on_bound = e2e([test], [ref])
             self.assertEqual(on_bound["valid_points"], 1)
             self.assertEqual(on_bound["violations"], 0, (sign, ref, test))
             self.assertEqual(on_bound["max_abs_diff"], bound(ref))
-            beyond = np.nextafter(test, sign * np.inf)
             self.assertGreater(abs(beyond - ref), bound(ref))
             self.assertEqual(e2e([beyond], [ref])["violations"], 1, (sign, ref, beyond))
 
