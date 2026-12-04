@@ -343,10 +343,30 @@ impl ZwtvStream {
         quality: &mut [FrameQualityV1],
         sharpness: &mut [f64],
     ) -> Result<usize, StreamUsageError> {
-        let written = self.push_with_quality(chunk, out, quality)?;
-        let fill = written.min(sharpness.len());
-        sharpness[..fill].fill(f64::NAN);
-        Ok(written)
+        #[cfg(test)]
+        stream_hooks::begin_public_call();
+        if self.flushed {
+            return Err(StreamUsageError::AfterFlush);
+        }
+        self.check_timeline(chunk.len())?;
+        let required = Self::max_frames_for_chunk(chunk.len());
+        if out.len() < required {
+            return Err(StreamUsageError::OutputCapacity);
+        }
+        if quality.len() < required {
+            return Err(StreamUsageError::QualityCapacity);
+        }
+        if sharpness.len() < required {
+            return Err(StreamUsageError::OutputCapacity);
+        }
+        self.check_environment()?;
+        let sink = FrameSink {
+            out,
+            quality: Some(quality),
+            sharpness: Some(sharpness),
+            written: 0,
+        };
+        Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
     }
 
     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
@@ -379,22 +399,34 @@ impl ZwtvStream {
         Ok(())
     }
 
+    #[inline(always)]
     fn push_impl<H: PushHooks>(
         &mut self,
         chunk: &[f64],
         out: &mut [StreamFrame],
         quality: Option<&mut [FrameQualityV1]>,
+        hooks: H,
+    ) -> usize {
+        let sink = FrameSink {
+            out,
+            quality,
+            sharpness: None,
+            written: 0,
+        };
+        self.push_into(chunk, sink, hooks)
+    }
+
+    /// The body of every push: `chunk` into the buffers of `sink`.
+    fn push_into<H: PushHooks>(
+        &mut self,
+        chunk: &[f64],
+        mut sink: FrameSink<'_>,
         mut hooks: H,
     ) -> usize {
         let _guard = DenormalGuard::new();
         if chunk.is_empty() {
             return 0;
         }
-        let mut sink = FrameSink {
-            out,
-            quality,
-            written: 0,
-        };
         // A stream created outside round-to-nearest runs the whole call checked (R) on
         // kernel. Otherwise the first block's environment read inside DenormalGuard also
         // checks qualification.
@@ -427,7 +459,7 @@ impl ZwtvStream {
         stream_hooks::begin_public_call();
         assert!(!out.is_empty());
         self.check_timeline(0).expect("stream timeline exhausted");
-        self.flush_impl(out, None)
+        self.flush_impl(out, None, None)
     }
 
     /// Finish the existing held slot without inventing input samples. The
@@ -448,7 +480,7 @@ impl ZwtvStream {
             return Err(StreamUsageError::QualityCapacity);
         }
         self.check_environment()?;
-        Ok(self.flush_impl(out, Some(quality)))
+        Ok(self.flush_impl(out, Some(quality), None))
     }
 
     /// Finish the held slot as
@@ -507,16 +539,27 @@ impl ZwtvStream {
         quality: &mut [FrameQualityV1],
         sharpness: &mut [f64],
     ) -> Result<usize, StreamUsageError> {
-        let written = self.flush_with_quality(out, quality)?;
-        let fill = written.min(sharpness.len());
-        sharpness[..fill].fill(f64::NAN);
-        Ok(written)
+        #[cfg(test)]
+        stream_hooks::begin_public_call();
+        self.check_timeline(0)?;
+        if out.is_empty() {
+            return Err(StreamUsageError::OutputCapacity);
+        }
+        if quality.is_empty() {
+            return Err(StreamUsageError::QualityCapacity);
+        }
+        if sharpness.is_empty() {
+            return Err(StreamUsageError::OutputCapacity);
+        }
+        self.check_environment()?;
+        Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
     }
 
     fn flush_impl(
         &mut self,
         out: &mut [StreamFrame],
         quality: Option<&mut [FrameQualityV1]>,
+        sharpness: Option<&mut [f64]>,
     ) -> usize {
         let _guard = DenormalGuard::new();
         #[cfg(test)]
@@ -529,9 +572,13 @@ impl ZwtvStream {
         if let Err((band, reason)) = self.tol.validate_numeric() {
             self.filter_fault(band, reason, &mut transaction);
         }
-        let written = self
-            .emitter
-            .finish(self.consumed_samples, &mut transaction, out, quality);
+        let written = self.emitter.finish(
+            self.consumed_samples,
+            &mut transaction,
+            out,
+            quality,
+            sharpness,
+        );
         if transaction {
             self.tol.reset_numeric();
         }

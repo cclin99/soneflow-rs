@@ -2,8 +2,9 @@
 use super::diagnostics::{DiagnosticState, FrameQualityV1, Incident};
 use super::frame::{FrameFlags, StreamFrame, N_WARMUP_FRAMES};
 use super::nl_stage::NlStage;
-use crate::core::calc_slopes::calc_slopes_n_only;
+use crate::core::calc_slopes::{calc_slopes_into, calc_slopes_n_only};
 use crate::core::main_loudness::main_loudness_clamped;
+use crate::core::sharpness::sharpness_din;
 use crate::numeric_guard::{
     classify_nonnegative_bounded, validate_core, DomainFault, TW_INPUT_MAX,
 };
@@ -60,6 +61,11 @@ pub(super) struct FrameEmitter {
     emitted_internal: u64,
     pending: FrameFlags,
     pub(super) diagnostics: DiagnosticState,
+    /// The 240 specific-loudness values of the last internal frame computed
+    /// for a sharpness call. Only an output frame of a sharpness call writes
+    /// it, and only the same emission reads it back (see `frame_sharpness`),
+    /// so it carries nothing from frame to frame and `reset` leaves it.
+    spec: [f64; 240],
 }
 
 pub(super) type Fault = (u32, usize, DomainFault);
@@ -101,6 +107,7 @@ impl FrameEmitter {
             emitted_internal: 0,
             pending: FrameFlags::default(),
             diagnostics: DiagnosticState::new(creation_invalid),
+            spec: [0.0; 240],
         }
     }
 
@@ -189,6 +196,7 @@ impl FrameEmitter {
         transaction: &mut bool,
         out: &mut [StreamFrame],
         quality: Option<&mut [FrameQualityV1]>,
+        sharpness: Option<&mut [f64]>,
     ) -> usize {
         let mut current = CoreSlot {
             values: [0.0; 21],
@@ -220,7 +228,16 @@ impl FrameEmitter {
             current.values = [0.0; 21];
         }
         let written = match self.held_core.take() {
-            Some(held) => self.emit(held, &mut current, true, sample, transaction, out, quality),
+            Some(held) => self.emit(
+                held,
+                &mut current,
+                true,
+                sample,
+                transaction,
+                out,
+                quality,
+                sharpness,
+            ),
             None => 0,
         };
         self.held_core = Some(current);
@@ -272,6 +289,7 @@ impl FrameEmitter {
         due: DownstreamDue,
         out: &mut [StreamFrame],
         quality: Option<&mut [FrameQualityV1]>,
+        sharpness: Option<&mut [f64]>,
     ) -> D0Emit {
         #[cfg(test)]
         super::test_stream_hooks::record_d0_on_levels();
@@ -281,7 +299,15 @@ impl FrameEmitter {
             self.check_due_d0(sample, due, &mut current, &mut transaction);
         }
         let written = match self.held_core.take() {
-            Some(held) => self.emit_d0(held, &mut current, sample, &mut transaction, out, quality),
+            Some(held) => self.emit_d0(
+                held,
+                &mut current,
+                sample,
+                &mut transaction,
+                out,
+                quality,
+                sharpness,
+            ),
             None => 0,
         };
         self.held_core = Some(current);
@@ -344,6 +370,7 @@ impl FrameEmitter {
         transaction: &mut bool,
         out: &mut [StreamFrame],
         quality: Option<&mut [FrameQualityV1]>,
+        sharpness: Option<&mut [f64]>,
     ) -> usize {
         if let Err(fault) = self.validate_numeric() {
             self.fault(sample, fault, transaction);
@@ -353,17 +380,75 @@ impl FrameEmitter {
             tainted: false,
         };
         match self.held_core.take() {
-            Some(held) => self.emit(held, &mut next, false, sample, transaction, out, quality),
+            Some(held) => self.emit(
+                held,
+                &mut next,
+                false,
+                sample,
+                transaction,
+                out,
+                quality,
+                sharpness,
+            ),
             None => 0,
         }
     }
 
+    /// Whether the internal frame about to be emitted needs its 240 values:
+    /// a sharpness call writes it as an output frame.
+    #[inline(always)]
+    fn wants_spec(&self, sharpness: bool) -> bool {
+        sharpness && self.emitted_internal.is_multiple_of(OUT_DECIM as u64)
+    }
+
+    /// Total loudness of `nl` (`calc_slopes_n_only`); with `with_spec`, also
+    /// its 240 specific-loudness values into `self.spec` (`calc_slopes_into`,
+    /// the same total bits).
+    #[inline(always)]
+    fn slopes(&mut self, nl: &[f64; 21], with_spec: bool) -> f64 {
+        if with_spec {
+            self.slopes_with_spec(nl)
+        } else {
+            calc_slopes_n_only(nl)
+        }
+    }
+
     #[inline]
-    fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21]) -> f64 {
+    fn slopes_with_spec(&mut self, nl: &[f64; 21]) -> f64 {
+        let total = calc_slopes_into(nl, &mut self.spec);
+        #[cfg(test)]
+        super::test_stream_hooks::record_spec_calc(total);
+        total
+    }
+
+    /// DIN 45692 sharpness of the output frame just written with `n_visible`
+    /// (its `StreamFrame.n`). Below 0.1 sone, which covers tainted, failed
+    /// and fault-fallback frames (`n_visible = 0`), the core returns 0
+    /// without reading `self.spec`; otherwise this frame computed `self.spec`
+    /// in this emission.
+    #[inline]
+    fn frame_sharpness(&self, n_visible: f64) -> f64 {
+        // `None` (a quotient that is not finite) is unreachable by inference,
+        // so it writes 0.0 without touching diagnostics or quality records:
+        // the last step of the temporal weighting is `y_fast = bf.0 * total
+        // + bf.1 * y_fast` with non-negative state, so `n >= 0.47 * bf.0 *
+        // total ~= 0.00278 * total` (`bf.0 = 1 - exp(-1/168)`,
+        // `zwtv/temporal_weighting.rs`, `advance`), and the numerator is at
+        // most `max(w_i) * Σ N'_i`. If `Σ 0.1 * N'_i <= k * total`, then
+        // `S <= 5290 * k` whatever the magnitude (WP3 T9 checks both
+        // premises).
+        let s = sharpness_din(n_visible, &self.spec).unwrap_or(0.0);
+        #[cfg(test)]
+        super::test_stream_hooks::record_sharpness_write(n_visible, &self.spec, s);
+        s
+    }
+
+    #[inline]
+    fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21], with_spec: bool) -> f64 {
         #[cfg(test)]
         super::test_stream_hooks::record_d0_calculate();
         let nl = self.nl.advance(held, next);
-        let total = calc_slopes_n_only(&nl);
+        let total = self.slopes(&nl, with_spec);
         self.tw.advance(total)
     }
 
@@ -376,13 +461,15 @@ impl FrameEmitter {
         transaction: &mut bool,
         out: &mut [StreamFrame],
         quality: Option<&mut [FrameQualityV1]>,
+        sharpness: Option<&mut [f64]>,
     ) -> usize {
         let _ = sample;
         let tainted = held.tainted || next.tainted;
+        let with_spec = self.wants_spec(sharpness.is_some());
         let n = if tainted {
             0.0
         } else {
-            self.calculate_d0(&held.values, &next.values)
+            self.calculate_d0(&held.values, &next.values, with_spec)
         };
         let internal = self.emitted_internal;
         self.emitted_internal += 1;
@@ -403,9 +490,10 @@ impl FrameEmitter {
             through,
         );
         let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
+        let n_visible = if fallback { 0.0 } else { n };
         out[0] = StreamFrame {
             t_frame_index: index,
-            n: if fallback { 0.0 } else { n },
+            n: n_visible,
             n_phon: if fallback { 0.0 } else { sone2phon(n) },
             flags,
             _reserved: 0,
@@ -413,10 +501,18 @@ impl FrameEmitter {
         if let Some(quality) = quality {
             quality[0] = record;
         }
+        if let Some(sharpness) = sharpness {
+            sharpness[0] = self.frame_sharpness(n_visible);
+        }
         1
     }
 
-    fn calculate(&mut self, held: &[f64; 21], next: &[f64; 21]) -> Result<f64, Fault> {
+    fn calculate(
+        &mut self,
+        held: &[f64; 21],
+        next: &[f64; 21],
+        with_spec: bool,
+    ) -> Result<f64, Fault> {
         #[cfg(test)]
         super::test_stream_hooks::record_checked_calculate();
         let nl = self
@@ -424,7 +520,7 @@ impl FrameEmitter {
             .advance_checked(held, next)
             .map_err(|(b, e)| (3, b, e))?;
         validate_core(&nl).map_err(|(b, e)| (3, b, e))?;
-        let total = calc_slopes_n_only(&nl);
+        let total = self.slopes(&nl, with_spec);
         classify_nonnegative_bounded(total, TW_INPUT_MAX).map_err(|e| (4, usize::MAX, e))?;
         let n = self
             .tw
@@ -446,12 +542,14 @@ impl FrameEmitter {
         transaction: &mut bool,
         out: &mut [StreamFrame],
         quality: Option<&mut [FrameQualityV1]>,
+        sharpness: Option<&mut [f64]>,
     ) -> usize {
         let mut tainted = held.tainted || next.tainted;
+        let with_spec = self.wants_spec(sharpness.is_some());
         let n = if tainted {
             0.0
         } else {
-            match self.calculate(&held.values, &next.values) {
+            match self.calculate(&held.values, &next.values, with_spec) {
                 Ok(n) => n,
                 Err(fault) => {
                     self.fault(sample, fault, transaction);
@@ -488,15 +586,19 @@ impl FrameEmitter {
         // earlier, hidden tick still requires a placeholder here. This output
         // decision must not feed back into contributor taint or clean ticks.
         let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
+        let n_visible = if fallback { 0.0 } else { n };
         out[0] = StreamFrame {
             t_frame_index: index,
-            n: if fallback { 0.0 } else { n },
+            n: n_visible,
             n_phon: if fallback { 0.0 } else { sone2phon(n) },
             flags,
             _reserved: 0,
         };
         if let Some(quality) = quality {
             quality[0] = record;
+        }
+        if let Some(sharpness) = sharpness {
+            sharpness[0] = self.frame_sharpness(n_visible);
         }
         1
     }

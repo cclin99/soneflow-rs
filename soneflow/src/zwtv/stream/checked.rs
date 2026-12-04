@@ -122,9 +122,15 @@ pub(super) fn push_checked_range_on_kernel(
         };
         if let Some(levels) = levels {
             let was_fault = transaction;
-            let (out, quality) = sink.rest();
-            sink.written +=
-                emitter.on_levels(levels, *consumed_samples, &mut transaction, out, quality);
+            let (out, quality, sharpness) = sink.rest();
+            sink.written += emitter.on_levels(
+                levels,
+                *consumed_samples,
+                &mut transaction,
+                out,
+                quality,
+                sharpness,
+            );
             if transaction && !was_fault {
                 kernel.reset();
             }
