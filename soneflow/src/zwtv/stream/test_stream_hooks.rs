@@ -128,3 +128,80 @@ pub(super) fn record_d0_calculate() {
 pub(super) fn record_checked_calculate() {
     D0_COUNTS.with(|c| c.borrow_mut().checked_calculate += 1);
 }
+
+/// One output frame written with its sharpness (WP3 T9): the unweighted
+/// total of the same internal frame, `Σ 0.1·N'ᵢ` of its 240 values summed in
+/// order, the `n` written to the frame, and the sharpness written.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct SharpnessRecord {
+    pub total: f64,
+    pub tenth_sum: f64,
+    pub n_visible: f64,
+    pub s: f64,
+}
+
+/// The stream's `calc_slopes_into` calls (WP3 T7b) and sharpness records
+/// (T9). Kept apart from `StreamTolCounts` and `StreamD0Counts`, which
+/// existing tests compare as whole structs.
+struct SharpnessLog {
+    spec_calcs: usize,
+    pending_total: Option<f64>,
+    records: Vec<SharpnessRecord>,
+}
+
+thread_local! {
+    static SHARPNESS_LOG: RefCell<SharpnessLog> = const { RefCell::new(SharpnessLog {
+        spec_calcs: 0,
+        pending_total: None,
+        records: Vec::new(),
+    }) };
+}
+
+pub(super) fn reset_sharpness() {
+    SHARPNESS_LOG.with(|l| {
+        let mut log = l.borrow_mut();
+        log.spec_calcs = 0;
+        log.pending_total = None;
+        log.records.clear();
+    });
+}
+
+/// How many times the stream called `calc_slopes_into` since the last reset.
+pub(super) fn spec_calcs() -> usize {
+    SHARPNESS_LOG.with(|l| l.borrow().spec_calcs)
+}
+
+/// The sharpness records since the last call, oldest first.
+pub(super) fn take_sharpness_records() -> Vec<SharpnessRecord> {
+    SHARPNESS_LOG.with(|l| std::mem::take(&mut l.borrow_mut().records))
+}
+
+/// The stream computed the 240 values of an internal frame, with total
+/// `total`; the next sharpness write of the same emission pairs with it.
+#[inline]
+pub(super) fn record_spec_calc(total: f64) {
+    SHARPNESS_LOG.with(|l| {
+        let mut log = l.borrow_mut();
+        log.spec_calcs += 1;
+        log.pending_total = Some(total);
+    });
+}
+
+/// The stream wrote sharpness `s` for an output frame with `n_visible`; a
+/// record is kept only when this frame's 240 values were computed (a total
+/// is pending), so a tainted or failed frame adds none.
+#[inline]
+pub(super) fn record_sharpness_write(n_visible: f64, spec: &[f64; 240], s: f64) {
+    SHARPNESS_LOG.with(|l| {
+        let mut log = l.borrow_mut();
+        if let Some(total) = log.pending_total.take() {
+            let tenth_sum = spec.iter().fold(0.0, |sum, &v| sum + 0.1 * v);
+            log.records.push(SharpnessRecord {
+                total,
+                tenth_sum,
+                n_visible,
+                s,
+            });
+        }
+    });
+}

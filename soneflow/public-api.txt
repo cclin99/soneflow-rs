@@ -231,11 +231,13 @@ method soneflow::ZwtvStream::ack_diagnostics
 method soneflow::ZwtvStream::diagnostics
 method soneflow::ZwtvStream::flush
 method soneflow::ZwtvStream::flush_with_quality
+method soneflow::ZwtvStream::flush_with_sharpness_din
 method soneflow::ZwtvStream::latency_samples
 method soneflow::ZwtvStream::max_frames_for_chunk
 method soneflow::ZwtvStream::new
 method soneflow::ZwtvStream::push
 method soneflow::ZwtvStream::push_with_quality
+method soneflow::ZwtvStream::push_with_sharpness_din
 method soneflow::ZwtvStream::reset
 method soneflow::ZwtvStream::reset_with_diagnostics
 method soneflow::ZwtvStream::residual_flags

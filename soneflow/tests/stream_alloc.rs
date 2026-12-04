@@ -31,4 +31,22 @@ fn push_and_flush_do_not_allocate() {
     stream.flush(&mut out);
     stream.reset();
     assert_eq!(ALLOCS.load(Ordering::Relaxed), before);
+
+    // WP3 T8: the sharpness calls do not allocate either. The stream and
+    // the three buffers are built before counting.
+    let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);
+    let mut out = vec![soneflow::StreamFrame::default(); 64];
+    let mut quality = vec![soneflow::FrameQualityV1::default(); 64];
+    let mut sharpness = vec![0.0; 64];
+    let before = ALLOCS.load(Ordering::Relaxed);
+    for chunk in signal.chunks(480) {
+        stream
+            .push_with_sharpness_din(chunk, &mut out, &mut quality, &mut sharpness)
+            .unwrap();
+    }
+    stream
+        .flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)
+        .unwrap();
+    stream.reset();
+    assert_eq!(ALLOCS.load(Ordering::Relaxed), before);
 }

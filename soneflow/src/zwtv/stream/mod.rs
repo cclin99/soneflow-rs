@@ -252,6 +252,103 @@ impl ZwtvStream {
         Ok(self.push_impl(chunk, out, Some(quality), push_hooks(chunk.len())))
     }
 
+    /// Process `chunk` as [`push_with_quality`](Self::push_with_quality)
+    /// does, and also write the DIN 45692 sharpness of every written frame,
+    /// in acum, to `sharpness`.
+    ///
+    /// Returns the number of frames written; `out[i]`, `quality[i]` and
+    /// `sharpness[i]` for `i < written` belong to the same frame. The frames
+    /// and quality records are bit for bit those `push_with_quality` writes
+    /// in the same stream state, and the diagnostic state changes the same
+    /// way.
+    ///
+    /// Each written frame gets one value `S = (Σ w_i · N'_i) / N`: the 240
+    /// specific-loudness values of the same internal frame, weighted as in
+    /// [`LoudnessTimeVarying::sharpness_din`](crate::LoudnessTimeVarying::sharpness_din),
+    /// over that frame's `n`. `S = 0.0` when `n < 0.1` sone. A frame whose
+    /// quality record carries the fault-fallback bit (bit 1) has the
+    /// placeholder `n = 0` and therefore `S = 0.0` too: read the quality
+    /// record, not the value. The values peak at onsets; this is a property
+    /// of the model, not an error: the specific loudness in the numerator is
+    /// not weighted over time, while `n` in the denominator is.
+    ///
+    /// A stream created with [`new`](Self::new) (zero initial state) gives,
+    /// for any chunking, the values of
+    /// [`sharpness_din_tv`](crate::sharpness_din_tv) on the whole signal, bit
+    /// for bit, through the tail that
+    /// [`flush_with_sharpness_din`](Self::flush_with_sharpness_din) writes.
+    /// Calls may be mixed: frames written by `push` or `push_with_quality`
+    /// carry no sharpness, and the values this method writes are those it
+    /// would write had every call been this one.
+    ///
+    /// # Errors
+    ///
+    /// Every check precedes any change; on error nothing is written to any
+    /// of the three buffers, no input is consumed and the diagnostic state is
+    /// unchanged. In this order:
+    /// - [`AfterFlush`](StreamUsageError::AfterFlush) after `flush` without
+    ///   a `reset` in between;
+    /// - [`TimelineExhausted`](StreamUsageError::TimelineExhausted) if the
+    ///   chunk would run past the end of the stream timeline;
+    /// - [`OutputCapacity`](StreamUsageError::OutputCapacity) if `out` is
+    ///   shorter than [`max_frames_for_chunk`](Self::max_frames_for_chunk)`(chunk.len())`;
+    /// - [`QualityCapacity`](StreamUsageError::QualityCapacity) if `quality`
+    ///   is;
+    /// - `OutputCapacity` if `sharpness` is (the error's message names the
+    ///   frame buffer);
+    /// - the floating-point environment, at creation before at this call:
+    ///   [`UnsupportedRoundingMode`](StreamUsageError::UnsupportedRoundingMode)
+    ///   outside round-to-nearest, and
+    ///   [`UnsupportedEnvironment`](StreamUsageError::UnsupportedEnvironment)
+    ///   on targets other than x86_64 and aarch64, as for
+    ///   `push_with_quality`.
+    ///
+    /// An empty chunk passes the same checks and returns `Ok(0)`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use soneflow::{sharpness_din_tv, FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
+    /// use std::f64::consts::{PI, SQRT_2};
+    ///
+    /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
+    /// let signal: Vec<f64> = (0..24_000)
+    ///     .map(|i| amplitude * (2.0 * PI * 4_000.0 * i as f64 / 48_000.0).sin())
+    ///     .collect();
+    ///
+    /// let mut stream = ZwtvStream::new(FieldType::Free);
+    /// let capacity = ZwtvStream::max_frames_for_chunk(480);
+    /// let mut out = vec![StreamFrame::default(); capacity];
+    /// let mut quality = vec![FrameQualityV1::default(); capacity];
+    /// let mut sharpness = vec![0.0; capacity];
+    /// let mut values = Vec::new();
+    /// for chunk in signal.chunks(480) {
+    ///     let written =
+    ///         stream.push_with_sharpness_din(chunk, &mut out, &mut quality, &mut sharpness)?;
+    ///     values.extend_from_slice(&sharpness[..written]);
+    /// }
+    /// let written = stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?;
+    /// values.extend_from_slice(&sharpness[..written]);
+    ///
+    /// let batch = sharpness_din_tv(&signal, 48_000.0, FieldType::Free)?;
+    /// assert_eq!(values.len(), batch.len());
+    /// assert!(values.iter().zip(&batch).all(|(s, b)| s.to_bits() == b.to_bits()));
+    /// assert!(*values.last().unwrap() > 0.0);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn push_with_sharpness_din(
+        &mut self,
+        chunk: &[f64],
+        out: &mut [StreamFrame],
+        quality: &mut [FrameQualityV1],
+        sharpness: &mut [f64],
+    ) -> Result<usize, StreamUsageError> {
+        let written = self.push_with_quality(chunk, out, quality)?;
+        let fill = written.min(sharpness.len());
+        sharpness[..fill].fill(f64::NAN);
+        Ok(written)
+    }
+
     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;
         self.consumed_samples
@@ -352,6 +449,68 @@ impl ZwtvStream {
         }
         self.check_environment()?;
         Ok(self.flush_impl(out, Some(quality)))
+    }
+
+    /// Finish the held slot as
+    /// [`flush_with_quality`](Self::flush_with_quality) does, and write the
+    /// DIN 45692 sharpness of the written frame, in acum, to `sharpness[0]`;
+    /// returns the number of frames written (0 or 1).
+    ///
+    /// The frame and quality record are bit for bit those
+    /// `flush_with_quality` writes. The value follows the rules of
+    /// [`push_with_sharpness_din`](Self::push_with_sharpness_din): `S = 0.0`
+    /// when `n < 0.1` sone, and for a fault-fallback frame (whose `n` is the
+    /// placeholder 0); values peak at onsets (a property of the model). With
+    /// zero initial state, the pushed and flushed values together are those
+    /// of [`sharpness_din_tv`](crate::sharpness_din_tv), bit for bit.
+    ///
+    /// # Errors
+    ///
+    /// Every check precedes any change, in this order:
+    /// [`TimelineExhausted`](StreamUsageError::TimelineExhausted);
+    /// [`OutputCapacity`](StreamUsageError::OutputCapacity) if `out` is
+    /// empty; [`QualityCapacity`](StreamUsageError::QualityCapacity) if
+    /// `quality` is; `OutputCapacity` if `sharpness` is (the error's message
+    /// names the frame buffer); then the floating-point environment as for
+    /// `push_with_sharpness_din` (`UnsupportedRoundingMode`, and
+    /// `UnsupportedEnvironment` on targets other than x86_64 and aarch64).
+    /// After a flush the checks still apply; when they pass, it returns
+    /// `Ok(0)` and writes nothing.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use soneflow::{FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
+    /// use std::f64::consts::{PI, SQRT_2};
+    ///
+    /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
+    /// let chunk: Vec<f64> = (0..4_800)
+    ///     .map(|i| amplitude * (2.0 * PI * 1_000.0 * i as f64 / 48_000.0).sin())
+    ///     .collect();
+    /// let mut stream = ZwtvStream::new(FieldType::Free);
+    /// let capacity = ZwtvStream::max_frames_for_chunk(chunk.len());
+    /// let mut out = vec![StreamFrame::default(); capacity];
+    /// let mut quality = vec![FrameQualityV1::default(); capacity];
+    /// let mut sharpness = vec![0.0; capacity];
+    /// stream.push_with_sharpness_din(&chunk, &mut out, &mut quality, &mut sharpness)?;
+    ///
+    /// let written = stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?;
+    /// assert_eq!(written, 1);
+    /// assert!(out[0].n >= 0.1 && sharpness[0] > 0.0);
+    /// // A second flush writes nothing.
+    /// assert_eq!(stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?, 0);
+    /// # Ok::<(), soneflow::StreamUsageError>(())
+    /// ```
+    pub fn flush_with_sharpness_din(
+        &mut self,
+        out: &mut [StreamFrame],
+        quality: &mut [FrameQualityV1],
+        sharpness: &mut [f64],
+    ) -> Result<usize, StreamUsageError> {
+        let written = self.flush_with_quality(out, quality)?;
+        let fill = written.min(sharpness.len());
+        sharpness[..fill].fill(f64::NAN);
+        Ok(written)
     }
 
     fn flush_impl(
@@ -469,5 +628,7 @@ mod containment_tests;
 
 #[cfg(test)]
 mod env_tests;
+#[cfg(test)]
+mod sharpness_tests;
 #[cfg(test)]
 mod tests;

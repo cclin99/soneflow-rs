@@ -2,7 +2,7 @@
 mod common;
 
 use soneflow::NlInit;
-use soneflow::{simd, FieldType, ZwtvProcessor};
+use soneflow::{sharpness_din_st, sharpness_din_tv, simd, FieldType, ZwtvProcessor};
 
 const FS: f64 = 48_000.0;
 
@@ -89,6 +89,60 @@ const EXPECTED_AVX2: (u64, u64, u64) = (0, 0, 0);
 ))]
 const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
 
+// WP3 T10: frozen (fnv1a(sharpness_din_st), fnv1a(sharpness_din_tv),
+// fnv1a(MosqitoTail sharpness_din)) of the same signal, per backend, grouped
+// by platform as above. All (0, 0, 0) until frozen from the dumps
+// (`sharpness scalar: ...`, `sharpness avx2: ...`); while unfrozen the
+// sharpness part only prints.
+#[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+#[cfg(all(target_os = "windows", target_arch = "x86_64"))]
+const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+
+// Linux aarch64: scalar only.
+#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+
+// unfrozen (macOS among them)
+#[cfg(not(any(
+    all(target_os = "windows", target_arch = "x86_64"),
+    all(target_os = "linux", target_arch = "x86_64"),
+    all(target_os = "linux", target_arch = "aarch64"),
+)))]
+const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+#[cfg(all(
+    target_arch = "x86_64",
+    not(any(target_os = "windows", target_os = "linux"))
+))]
+const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+
+fn sharpness_hashes(signal: &[f64]) -> (u64, u64, u64) {
+    let st = sharpness_din_st(signal, FS, FieldType::Free).unwrap();
+    let tv = sharpness_din_tv(signal, FS, FieldType::Free).unwrap();
+    let tv_tail = ZwtvProcessor::new()
+        .process_with(signal, FS, FieldType::Free, NlInit::MosqitoTail)
+        .unwrap()
+        .sharpness_din()
+        .unwrap();
+    (
+        common::fnv1a_f64(&[st]),
+        common::fnv1a_f64(&tv),
+        common::fnv1a_f64(&tv_tail),
+    )
+}
+
+fn print_sharpness(label: &str, h: (u64, u64, u64)) {
+    eprintln!(
+        "sharpness {label}: st={:#018x} tv={:#018x} tv_tail={:#018x}",
+        h.0, h.1, h.2
+    );
+}
+
 fn run_hashes(signal: &[f64], init: NlInit) -> (u64, u64, u64) {
     let r = ZwtvProcessor::new()
         .process_with(signal, FS, FieldType::Free, init)
@@ -135,6 +189,20 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
     #[cfg(not(target_arch = "x86_64"))]
     eprintln!("avx2: no such backend on this architecture");
 
+    // WP3 T10: sharpness hashes, computed and printed before any assertion.
+    simd::set_force_scalar(true);
+    let sharpness_scalar = sharpness_hashes(&signal);
+    simd::set_force_scalar(false);
+    print_sharpness("scalar", sharpness_scalar);
+    #[cfg(target_arch = "x86_64")]
+    let sharpness_avx2 = if common::require_avx2_or_skip("sharpness hashes avx2") {
+        let h = sharpness_hashes(&signal);
+        print_sharpness("avx2", h);
+        Some(h)
+    } else {
+        None
+    };
+
     let dump_only = EXPECTED_SCALAR == (0, 0, 0)
         || std::env::var("HASH_GATE_DUMP_ONLY").is_ok_and(|v| v == "1");
     if dump_only {
@@ -163,4 +231,27 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
         asserted.push("avx2 mosqito_tail");
     }
     eprintln!("hash gate: asserted {asserted:?}");
+
+    // WP3 T10: the sharpness hashes, once frozen for this platform.
+    #[cfg(target_arch = "x86_64")]
+    let unfrozen = EXPECTED_SHARPNESS_SCALAR == (0, 0, 0)
+        || (sharpness_avx2.is_some() && EXPECTED_SHARPNESS_AVX2 == (0, 0, 0));
+    #[cfg(not(target_arch = "x86_64"))]
+    let unfrozen = EXPECTED_SHARPNESS_SCALAR == (0, 0, 0);
+    if unfrozen {
+        eprintln!("sharpness hash gate: dump only, not frozen");
+        return;
+    }
+    let mut sharpness_asserted = Vec::new();
+    assert_eq!(
+        sharpness_scalar, EXPECTED_SHARPNESS_SCALAR,
+        "scalar sharpness hash drifted"
+    );
+    sharpness_asserted.push("scalar");
+    #[cfg(target_arch = "x86_64")]
+    if let Some(h) = sharpness_avx2 {
+        assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");
+        sharpness_asserted.push("avx2");
+    }
+    eprintln!("sharpness hash gate: asserted {sharpness_asserted:?}");
 }

@@ -87,6 +87,11 @@ impl FrameEmitter {
             _ => panic!("test stage"),
         }
     }
+    /// The internal frame counter, for tests that exhaust the timeline.
+    #[cfg(test)]
+    pub(super) fn emitted_internal_mut(&mut self) -> &mut u64 {
+        &mut self.emitted_internal
+    }
     pub(super) fn new(field: FieldType, avx2: bool, creation_invalid: bool) -> Self {
         Self {
             field,
