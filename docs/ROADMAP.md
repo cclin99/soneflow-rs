@@ -1,7 +1,7 @@
 # soneflow project roadmap
-> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-03
+> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-05
 
-Current state (0.3.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30.
+Current state (0.3.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. Sharpness (DIN 45692, batch and streaming, Rust/C/Python) is complete on the main line and is planned for release in 0.4.0.
 
 The items below are follow-on directions (recorded 2026-07-03; scope and order revised 2026-11-28). **None of them is in scope for 0.3.0.** They are listed here because they constrain the current implementation; stating the constraints now avoids rework later.
 
@@ -12,7 +12,7 @@ soneflow holds the metrics of the Zwicker model only: loudness and sharpness. Ot
 ```text
 This project: soneflow (Zwicker model)
   loudness (ISO 532-1:2017) -> N(t) sone, N'(z) sone/Bark, loudness level in phon
-    `-- sharpness (DIN 45692, acum)   computed from the specific loudness N'; next main line
+    `-- sharpness (DIN 45692, acum)   computed from the specific loudness N'; batch and streaming done, planned for 0.4.0
 
 Separate project (not started): Sottek hearing model (ECMA-418-2)
   loudness, tonality, roughness, fluctuation strength
@@ -29,7 +29,7 @@ Add-ons: physical and broadcast meters (what the signal is)
 - Other models (for example Moore-Glasberg loudness, ISO 532-2) would also be separate projects. Documentation names each standard with its full reference, for example "ISO 532-1:2017".
 - Add-on meters live outside the core crates (for example a `soneflow-meters` crate or the panel). LUFS and true peak can reuse the existing `ebur128` crate instead of a new implementation.
 - `dsp/` (sosfilt, filtfilt, SIMD filter bank kernel) is independent of any one standard; it is an internal module, not a shared public interface.
-- Sharpness can consume `n_specific` from `LoudnessStationary` / `LoudnessTimeVarying` directly; the output already contains the full 240-point specific loudness. The stream outputs total loudness only today (`StreamFrame` carries no specific loudness), so streaming sharpness needs an added output; both batch and streaming are to be supported.
+- Batch sharpness is computed directly from `n_specific` (the full 240-point specific loudness) of `LoudnessStationary` / `LoudnessTimeVarying` (`.sharpness_din()`). The stream's `StreamFrame` still carries total loudness only; sharpness comes as a separate output of `push_with_sharpness_din` / `flush_with_sharpness_din`, one value per frame. Both batch and streaming are supported.
 
 ## 2. 64-track VST plug-in (real-time loudness metering)
 
@@ -101,7 +101,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 ## Suggested execution order
 
-1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI
-2. Next main line: sharpness (DIN 45692, batch and streaming), NEON kernel for aarch64
+1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI; sharpness (DIN 45692, batch and streaming, Rust/C/Python) done, not yet released, planned for 0.4.0
+2. Next main line: NEON kernel for aarch64
 3. Separate project: Sottek hearing model (ECMA-418-2), including roughness and fluctuation strength
 4. Separate project: VST plug-in and panel

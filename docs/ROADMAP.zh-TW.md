@@ -1,7 +1,7 @@
 # soneflow 專案 Roadmap
-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-03
+> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-05
 
-目前狀態（0.3.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。
+目前狀態（0.3.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。尖銳度（DIN 45692，批次與串流，Rust／C／Python）已在主線完成，預定隨 0.4.0 發布。
 
 以下為後續方向（2026-07-03 記錄，2026-11-28 修訂範圍與順序）。**均不在 0.3.0 的範圍內**，但列出對現行實作的架構影響，避免之後重工。
 
@@ -12,7 +12,7 @@ soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模�
 ```text
 本專案：soneflow（Zwicker 模型）
   響度（ISO 532-1:2017）-> N(t) sone、N'(z) sone/Bark、響度位準 phon
-    `-- 尖銳度（DIN 45692，acum）   由比響度 N' 算出；下一個主線項目
+    `-- 尖銳度（DIN 45692，acum）   由比響度 N' 算出；批次與串流已完成，預定 0.4.0 發布
 
 獨立專案（尚未開始）：Sottek 聽覺模型（ECMA-418-2）
   響度、調性、粗糙度、波動度
@@ -29,7 +29,7 @@ soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模�
 - 其他模型（例如 Moore-Glasberg 響度，ISO 532-2）若要做，同樣另開獨立專案。文件中引用標準時寫完整編號，例如「ISO 532-1:2017」。
 - 附加量表放在核心 crate 之外（例如 `soneflow-meters` crate 或面板）。LUFS 與 true peak 可直接沿用現成的 `ebur128` crate，不另行實作。
 - `dsp/`（sosfilt、filtfilt、SIMD filter bank kernel）不綁任何單一標準；它是內部模組，不是對外的共用介面。
-- 尖銳度可以直接吃 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`；輸出已含完整 240 點比響度。串流目前只輸出總響度（`StreamFrame` 不帶比響度），所以串流的尖銳度要另外加輸出；批次與串流都要支援。
+- 批次的尖銳度直接由 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`（完整 240 點比響度）算出（`.sharpness_din()`）。串流的 `StreamFrame` 仍只帶總響度，尖銳度由 `push_with_sharpness_din`／`flush_with_sharpness_din` 另外輸出，每個 frame 一個值；批次與串流都已支援。
 
 ## 2. 64 軌 VST 插件（即時響度量測）
 
@@ -101,7 +101,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 
 ## 執行順序建議
 
-1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI
-2. 下一個主線：尖銳度（DIN 45692，批次與串流）、aarch64 的 NEON kernel
+1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI；尖銳度（DIN 45692，批次與串流，Rust／C／Python）已完成，尚未發版，預定 0.4.0
+2. 下一個主線：aarch64 的 NEON kernel
 3. 獨立專案：Sottek 聽覺模型（ECMA-418-2），含粗糙度與波動度
 4. 獨立專案：VST 插件與面板
