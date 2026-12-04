@@ -1,14 +1,38 @@
 //! DIN 45692 sharpness of one frame of specific loudness (acum).
+//!
+//! The batch methods (stationary and time-varying) and the stream all call
+//! [`sharpness_din`] on one frame of 240 values, so they share its bits.
 use crate::tables_sharpness::SHARPNESS_DIN_W;
 
-/// DIN 45692 sharpness of one frame: `Some(0.0)` when `n < 0.1`, otherwise
-/// the weighted sum of `n_specific` over `n`, or `None` when that is not
-/// finite.
+/// DIN 45692 sharpness of one frame, in acum: `Some(0.0)` when `n < 0.1`
+/// (also for `n = -0.0`), otherwise `(Σ w_i · n_specific[i]) / n` if that is
+/// finite, else `None`. The input is not validated: `n = NaN` is not below
+/// 0.1 and reaches the quotient, which gives `None`.
+///
+/// The sum runs from i = 0 to 239 in order, from an accumulator of `0.0`,
+/// with plain `*` and `+` (no `mul_add`, which `core` forbids), followed by
+/// one division. This fixed order of correctly rounded operations, with the
+/// weights a compile-time table (no `exp` at run time), gives the same bits
+/// on every backend (scalar, AVX2) and platform.
+///
+/// Overflow: for a time-varying result the quotient is bounded through the
+/// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=
+/// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the
+/// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass
+/// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within
+/// a factor of about 1 / 0.00278 of the unweighted sharpness and does not
+/// overflow for any value the batch loudness can produce. `None` is still
+/// returned, not hidden, if it ever does.
 pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {
-    // PLACEHOLDER (red commit): the weighted sum replaces this in the green
-    // commit.
-    let _ = (n, n_specific, SHARPNESS_DIN_W);
-    None
+    if n < 0.1 {
+        return Some(0.0);
+    }
+    let mut sum = 0.0;
+    for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {
+        sum += w * v;
+    }
+    let quotient = sum / n;
+    quotient.is_finite().then_some(quotient)
 }
 
 #[cfg(test)]

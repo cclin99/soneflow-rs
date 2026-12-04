@@ -47,8 +47,15 @@ impl LoudnessStationary {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     pub fn sharpness_din(&self) -> Result<f64, SharpnessInputError> {
-        // PLACEHOLDER (red commit): no validation, no specific loudness.
-        frame_sharpness(0, self.n, &[0.0; N_BARK])
+        let n_specific = &self.n_specific;
+        if n_specific.len() != N_BARK {
+            return Err(SharpnessInputError::Shape {
+                frames: 1,
+                n_specific_len: n_specific.len(),
+            });
+        }
+        validate_frame(0, self.n, |bark| n_specific[bark])?;
+        frame_sharpness(0, self.n, &std::array::from_fn(|bark| n_specific[bark]))
     }
 }
 
@@ -95,9 +102,22 @@ impl LoudnessTimeVarying {
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {
-        // PLACEHOLDER (red commit): no validation, no specific loudness.
-        (0..self.n.len())
-            .map(|j| frame_sharpness(j, self.n[j], &[0.0; N_BARK]))
+        let (n, n_specific) = (&self.n, &self.n_specific);
+        let frames = n.len();
+        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {
+            return Err(SharpnessInputError::Shape {
+                frames,
+                n_specific_len: n_specific.len(),
+            });
+        }
+        // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].
+        let point = |j: usize, bark: usize| n_specific[bark * frames + j];
+        for (j, &n_j) in n.iter().enumerate() {
+            validate_frame(j, n_j, |bark| point(j, bark))?;
+        }
+        n.iter()
+            .enumerate()
+            .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))
             .collect()
     }
 }
@@ -181,8 +201,30 @@ pub fn sharpness_din_tv(
         .map_err(numeric_fault)
 }
 
-/// Sharpness of one validated frame; a quotient that is not finite is
-/// `Overflow { frame }`.
+/// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark
+/// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`
+/// (`-0.0` is not).
+fn validate_frame(
+    frame: usize,
+    n: f64,
+    point: impl Fn(usize) -> f64,
+) -> Result<(), SharpnessInputError> {
+    check_value(frame, None, n)?;
+    (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))
+}
+
+fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {
+    if !value.is_finite() {
+        Err(SharpnessInputError::NonFinite { frame, bark })
+    } else if value < 0.0 {
+        Err(SharpnessInputError::Negative { frame, bark })
+    } else {
+        Ok(())
+    }
+}
+
+/// Sharpness of one validated frame (`crate::core::sharpness`); a quotient
+/// that is not finite is `Overflow { frame }`.
 fn frame_sharpness(
     frame: usize,
     n: f64,
