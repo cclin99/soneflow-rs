@@ -1,9 +1,9 @@
 # 行為契約
-> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-30
+> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-12-05
 
 下表每一列是本函式庫的一項承諾，以及承諾被打破時會失敗的測試。測試寫成 `路徑::名稱`（路徑從 repo 根目錄算起）。`python tools/contract_tests.py` 檢查表上每個測試都存在、中英兩版列的測試相同；CI 會跑這支腳本。
 
-除了 §8 另有說明的以外，這裡列的測試都不需要外部資料，也都在 CI 裡跑。還沒有測試守住的承諾列在 §7，不放進表格。
+除了 §9 另有說明的以外，這裡列的測試都不需要外部資料，也都在 CI 裡跑。還沒有測試守住的承諾列在 §8，不放進表格。
 
 ## 1. 輸入
 
@@ -68,11 +68,29 @@
 | 有檢查的 C 串流呼叫在改變狀態前先檢查版本和緩衝區。 | `soneflow-ffi/tests/quality_v1.rs::checked_buffers_versions_and_lifecycle_are_atomic`、`soneflow-ffi/tests/quality_v1.rs::null_precedes_version_and_zeroes_only_written`、`soneflow-ffi/tests/quality_v1.rs::environment_errors_preserve_payloads_and_creation_is_sticky` |
 | Python 把每種錯誤對應到固定的例外型別；dtype 或 shape 不對時拒絕，不動串流的診斷。 | `soneflow-py/tests/test_smoke.py::test_error_mapping`、`soneflow-py/tests/test_smoke.py::test_strict_input_contract`、`soneflow-py/tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics` |
 
-## 7. 還沒有測試的承諾
+## 7. 尖銳度（DIN 45692）
+
+| 承諾 | 測試 |
+|---|---|
+| 尖銳度的單位是 acum。0.1、0.2、…、24 Bark 這 240 個位置的 DIN 45692 權重是產生出來的編譯期常數表，各平台位元相同：15.8 Bark 以下每個權重逐位元等於線性權重，以上照指數提高，15.8 Bark 以上恰有 82 個點。 | `soneflow/src/core/sharpness.rs::t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise`、`soneflow/src/core/sharpness.rs::t1_weights_above_15_8_bark_match_runtime_exp`、`soneflow/src/core/sharpness.rs::t1_exactly_82_bark_points_lie_above_15_8` |
+| `S = (Σ w_i · N'_i) / N`，對 240 個比響度值求和；時變的每個 frame 與穩態公式套在該欄上的結果逐位元相同。 | `soneflow/src/sharpness/tests.rs::t2_below_15_8_bark_matches_closed_form`、`soneflow/src/sharpness/tests.rs::t2_single_point_equals_weight_times_value_over_n_bitwise`、`soneflow/src/sharpness/tests.rs::t2_uniform_specific_loudness_matches_independent_exp`、`soneflow/src/sharpness/tests.rs::t2_time_varying_frames_match_stationary_columns_bitwise` |
+| 總響度低於 0.1 sone 的點 `S = +0.0`，穩態與時變相同，與比響度多大無關；0.1 sone 起照公式。 | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`、`soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`、`soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |
+| 由響度結果算尖銳度時，先檢查整個輸入再計算，回傳第一個錯誤 `SharpnessInputError`（Python 是 `ValueError`；型別錯是 `TypeError`）：先 `Shape`，再逐 frame 檢查 `n` 的 `NonFinite` 或 `Negative`，然後依 Bark 順序檢查比響度（`-0.0` 不算負值），最後商不是有限值時為 `Overflow`。不回傳部分結果。 | `soneflow/src/sharpness/tests.rs::t4_stationary_with_239_values_is_shape`、`soneflow/src/sharpness/tests.rs::t4_time_varying_length_mismatch_is_shape`、`soneflow/src/sharpness/tests.rs::t4_zero_frames_with_nonempty_specific_is_shape`、`soneflow/src/sharpness/tests.rs::t4_zero_frames_with_empty_specific_is_empty`、`soneflow/src/sharpness/tests.rs::t4_non_finite_values_are_reported_with_their_position`、`soneflow/src/sharpness/tests.rs::t4_negative_values_are_reported_with_their_position`、`soneflow/src/sharpness/tests.rs::t4_negative_zero_is_not_an_error`、`soneflow/src/sharpness/tests.rs::t4_negative_infinity_is_non_finite_not_negative`、`soneflow/src/sharpness/tests.rs::t4_later_non_finite_precedes_earlier_overflow`、`soneflow/src/sharpness/tests.rs::t4_total_is_checked_before_specific_loudness`、`soneflow/src/sharpness/tests.rs::t4_two_bad_points_report_the_smaller_bark`、`soneflow/src/sharpness/tests.rs::t4_overflow_at_0_1_with_1e306_everywhere`、`soneflow/src/core/sharpness.rs::t4_core_ordinary_frame_returns_some`、`soneflow/src/core/sharpness.rs::t4_core_overflow_returns_none`、`soneflow/src/core/sharpness.rs::t4_core_nan_total_returns_none`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_type_errors`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_shape_errors`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_value_errors` |
+| `sharpness_din_st`、`sharpness_din_tv` 與 `loudness_zwst`／`loudness_zwtv` 接 `.sharpness_din()` 的結果逐位元相同，scalar 與 AVX2 後端都是；Python 在 `nl_init="mosqito_tail"` 時也一樣。 | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
+| 從第一個 frame 到 `flush_with_sharpness_din` 寫出的尾端，串流的尖銳度與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同；任何切塊方式、`reset` 之後、與其他 push 方法混用、快路徑與檢查路徑都是。 | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
+| 尖銳度的串流呼叫寫出的 frame、品質紀錄與診斷，與 `push_with_quality` 相同，數值故障期間也一樣；故障備援的 frame `S = +0.0`，與它的 `n` 為 0 相同。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`、`soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`、`soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
+| 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 計算一次。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
+| 尖銳度的串流呼叫在建立之後不配置記憶體，也不啟動 Rayon。 | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`、`soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
+| `push_with_sharpness_din`、`flush_with_sharpness_din` 在改變任何狀態之前，依固定順序檢查引數與環境；被拒絕的呼叫什麼都不改變，經由 C ABI 也一樣。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_push_checks_run_first_in_order_and_change_nothing`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_flush_checks_run_first_in_order_and_change_nothing`、`soneflow-ffi/tests/sharpness.rs::stream_push_errors_are_atomic`、`soneflow-ffi/tests/sharpness.rs::stream_flush_errors_are_atomic` |
+| 極端輸入下，串流的尖銳度仍是有限、非負的值。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
+| C ABI 的尖銳度與 Rust 逐位元相同，批次與串流都是；出錯時回傳 Rust 的錯誤碼，不寫輸出。 | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`、`soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`、`soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`、`soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |
+
+## 8. 還沒有測試的承諾
 
 - Python binding 在批次計算期間釋放 GIL。這可以在 `soneflow-py/src/lib.rs`（`detach`）看到，但沒有測試檢查。
 - C 標頭 `soneflow-ffi/include/soneflow.h` 與 Rust 宣告一致。CI 用 cbindgen 重新產生並在有差異時失敗；那是 CI 步驟，不是具名的測試。
+- 尖銳度與 MoSQITo 1.2.1 一致。這由 `tools/compare_sharpness_mosqito.py` 在本機量（需要 MoSQITo），不是 CI 測試。
 
-## 8. 需要本機資料的測試
+## 9. 需要本機資料的測試
 
 與 MoSQITo 1.2.1 的一致性（`soneflow/tests/golden_*.rs`、`soneflow-py/tests/test_parity_mosqito.py`），以及與 ISO 532-1 Annex B 測試訊號的一致性（`soneflow/tests/annexb.rs`、`soneflow/tests/stream_golden.rs`），由讀取 `data/` 的測試檢查；`data/` 不在 repo 裡。這些測試在本機跑，見 `README.zh-TW.md` 的「驗證範圍」。
