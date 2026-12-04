@@ -159,6 +159,61 @@ impl SoneflowError {
     }
 }
 
+/// Errors of `LoudnessStationary::sharpness_din` and
+/// `LoudnessTimeVarying::sharpness_din`, which compute DIN 45692 sharpness
+/// from a loudness result.
+///
+/// The whole input is checked before anything is computed, and the first
+/// error is returned:
+///
+/// 1. `Shape`: `n_specific` must hold 240 values per frame (one frame for a
+///    stationary result, `n.len()` frames for a time-varying one).
+/// 2. Frame by frame, first `n` (`bark: None`), then the specific loudness in
+///    Bark order (`bark: Some(i)`, i = 0..=239): a NaN or infinite value is
+///    `NonFinite`, otherwise a value below zero is `Negative` (`-0.0` is not).
+/// 3. Frame by frame, a sharpness that is not finite is `Overflow`.
+///
+/// So a `NonFinite` or `Negative` value in a later frame is reported before
+/// an `Overflow` in an earlier one.
+///
+/// # Examples
+///
+/// ```
+/// use soneflow::{LoudnessStationary, SharpnessInputError};
+///
+/// let short = LoudnessStationary { n: 1.0, n_specific: vec![0.0; 239], bark_axis: vec![] };
+/// let err = short.sharpness_din().unwrap_err();
+/// assert_eq!(err, SharpnessInputError::Shape { frames: 1, n_specific_len: 239 });
+///
+/// let mut bad = LoudnessStationary { n: 1.0, n_specific: vec![0.0; 240], bark_axis: vec![] };
+/// bad.n_specific[17] = -1.0;
+/// let err = bad.sharpness_din().unwrap_err();
+/// assert_eq!(err, SharpnessInputError::Negative { frame: 0, bark: Some(17) });
+/// assert_eq!(
+///     err.to_string(),
+///     "negative value in frame 0 at Some(17) (None is the total loudness n)"
+/// );
+/// ```
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, Error, PartialEq, Eq)]
+pub enum SharpnessInputError {
+    /// `n_specific_len != 240 * frames`.
+    #[error("specific loudness has {n_specific_len} values; {frames} frame(s) need 240 each")]
+    Shape {
+        frames: usize,
+        n_specific_len: usize,
+    },
+    /// A NaN or infinite value; `bark` is `None` for the total loudness `n`.
+    #[error("non-finite value in frame {frame} at {bark:?} (None is the total loudness n)")]
+    NonFinite { frame: usize, bark: Option<usize> },
+    /// A value below zero; `bark` is `None` for the total loudness `n`.
+    #[error("negative value in frame {frame} at {bark:?} (None is the total loudness n)")]
+    Negative { frame: usize, bark: Option<usize> },
+    /// The sharpness of this frame is not a finite number.
+    #[error("sharpness of frame {frame} is not finite")]
+    Overflow { frame: usize },
+}
+
 #[cfg(test)]
 mod tests {
     use super::{SoneflowError, StreamUsageError};

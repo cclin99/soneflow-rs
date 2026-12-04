@@ -64,11 +64,19 @@
 /// ```
 ///
 /// ```compile_fail
+/// use soneflow::sharpness;
+/// ```
+///
+/// ```compile_fail
 /// use soneflow::tables;
 /// ```
 ///
 /// ```compile_fail
 /// use soneflow::tables_noct;
+/// ```
+///
+/// ```compile_fail
+/// use soneflow::tables_sharpness;
 /// ```
 ///
 /// ```compile_fail
@@ -99,15 +107,20 @@ mod error;
 #[cfg(feature = "internals")]
 pub mod internals;
 mod numeric_guard;
+mod sharpness;
 pub mod simd;
 mod sone2phon;
 mod tables;
 mod tables_noct;
+mod tables_sharpness;
 mod types;
 mod zwst;
 mod zwtv;
 
-pub use error::{NumericFaultReason, NumericFaultStage, SoneflowError, StreamUsageError};
+pub use error::{
+    NumericFaultReason, NumericFaultStage, SharpnessInputError, SoneflowError, StreamUsageError,
+};
+pub use sharpness::{sharpness_din_st, sharpness_din_tv};
 pub use sone2phon::sone2phon;
 pub use types::{FieldType, LoudnessStationary, LoudnessTimeVarying};
 pub use zwst::loudness_zwst;
