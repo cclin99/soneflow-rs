@@ -268,7 +268,7 @@ jobs:
           python-version: "3.11"
       - name: install locked coefficient generator dependencies
         run: python -m pip install -c tools/requirements.lock numpy scipy
-      - run: python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py
+      - run: python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py
       - run: python tools/gen_tables.py --check
       - run: python tools/gen_sharpness_weights.py --check
       # Committed reports and evidence carry no workstation paths (AGENTS.md).
