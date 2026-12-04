@@ -42,4 +42,23 @@ fn dump_py_bitwise_contract_hashes() {
         fnv1a_f64(&tail.n),
         fnv1a_f64(&tail.time_axis)
     );
+    // WP3 stage C: the anchors of S_HASHES in soneflow-py/tests/test_sharpness.py.
+    let st = soneflow::sharpness_din_st(&contract_signal(), 48_000.0, FieldType::Free).unwrap();
+    let tv = soneflow::sharpness_din_tv(&contract_signal(), 48_000.0, FieldType::Free).unwrap();
+    let tv_tail = soneflow::ZwtvProcessor::new()
+        .process_with(
+            &contract_signal(),
+            48_000.0,
+            FieldType::Free,
+            soneflow::NlInit::MosqitoTail,
+        )
+        .unwrap()
+        .sharpness_din()
+        .unwrap();
+    eprintln!(
+        "py-contract sharpness: st={:#018x} tv={:#018x} tv_tail={:#018x}",
+        fnv1a_f64(&[st]),
+        fnv1a_f64(&tv),
+        fnv1a_f64(&tv_tail)
+    );
 }

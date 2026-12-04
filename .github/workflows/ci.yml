@@ -110,11 +110,12 @@ jobs:
       - run: cargo test --test annexb_validator -- --skip csv_
       # Unit tests inside examples/cli.rs (argument parsing).
       - run: cargo test --example cli
-      # The Python N hashes for linux/aarch64 (soneflow-py/tests/test_smoke.py)
-      # can only be frozen from a dump on this runner: print them here, from
-      # the Rust side, so a refreeze starts from an actual dump.
-      - name: print the Python contract hashes (linux aarch64)
-        if: matrix.os == 'ubuntu-24.04-arm'
+      # The Python contract hashes for linux on x86_64 and aarch64
+      # (soneflow-py/tests/test_smoke.py, test_sharpness.py) are frozen from a
+      # dump on these runners: print them here, from the Rust side, so a
+      # refreeze starts from an actual dump.
+      - name: print the Python contract hashes (linux)
+        if: matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04-arm'
         run: cargo test --test py_contract_dump -- --ignored --nocapture
 
       - uses: actions/upload-artifact@v6
@@ -382,7 +383,7 @@ jobs:
           python -m venv sv
           if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
           "$VP" -m pip install --quiet dist/*.whl pytest
-          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py -v -rP --junitxml=../test-lists/pytest.xml
+          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py tests/test_sharpness.py -v -rP --junitxml=../test-lists/pytest.xml
       - name: collect executed Python tests
         run: >
           python ../tools/list_tests.py pytest-junit --out ../test-lists/pytest.jsonl

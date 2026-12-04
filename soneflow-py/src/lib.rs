@@ -33,6 +33,17 @@ type QualityOutput<'py> = (
     Bound<'py, PyAny>,
 );
 
+type SharpnessOutput<'py> = (
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<u64>>,
+    Bound<'py, PyArray1<u32>>,
+    Bound<'py, PyAny>,
+    Bound<'py, PyArray1<f64>>,
+);
+
+type SharpnessTvOutput<'py> = (Bound<'py, PyArray1<f64>>, Bound<'py, PyArray1<f64>>);
+
 fn usage_error(error: soneflow_core::StreamUsageError) -> PyErr {
     let message = format!("{error:?}");
     match error.code() {
@@ -217,6 +228,81 @@ fn loudness_zwst<'py>(
     ))
 }
 
+/// Stationary DIN 45692 sharpness, in acum: `loudness_zwst` followed by the
+/// DIN 45692 weighting (the implementation that agrees with MoSQITo 1.2.1).
+///
+/// Returns a float. A total loudness below 0.1 sone gives 0.0.
+///
+/// Raises TypeError when `signal` is not a C-contiguous 1-D float64 ndarray;
+/// ValueError for an invalid input (sample rate, too short, a NaN or infinite
+/// sample, above 120 dB, an unknown `field_type`); RuntimeError for an
+/// internal numeric fault.
+#[pyfunction]
+#[pyo3(signature = (signal, fs, field_type = "free"))]
+fn sharpness_din_st<'py>(
+    py: Python<'py>,
+    signal: PyReadonlyArray1<'py, f64>,
+    fs: f64,
+    field_type: &str,
+) -> PyResult<f64> {
+    let _ = (py, signal, fs, field_type);
+    Err(PyNotImplementedError::new_err("stage C shell"))
+}
+
+/// DIN 45692 sharpness over time, in acum: `loudness_zwtv` followed by the
+/// DIN 45692 weighting of every frame (the implementation that agrees with
+/// MoSQITo 1.2.1). Returns (s[frames], time_axis[frames]), both 1-D float64,
+/// on the 2 ms output grid of `loudness_zwtv`.
+///
+/// `nl_init` is as for `loudness_zwtv`. With `"zero"` (default) the values are
+/// bitwise identical to those of `ZwtvStream.push_with_sharpness_din` and its
+/// flush on the same signal. A frame whose total loudness is below 0.1 sone
+/// gives 0.0. The values peak at onsets; this is a property of the model.
+/// MoSQITo's `skip` argument is not provided: to drop the start, slice the
+/// returned arrays (for example `s[k:]` and `time_axis[k:]`).
+///
+/// Raises TypeError when `signal` is not a C-contiguous 1-D float64 ndarray;
+/// ValueError for an invalid input (sample rate, too short, a NaN or infinite
+/// sample, above 120 dB, an unknown `field_type` or `nl_init`); RuntimeError
+/// for an internal numeric fault.
+#[pyfunction]
+#[pyo3(signature = (signal, fs, field_type = "free", nl_init = "zero"))]
+fn sharpness_din_tv<'py>(
+    py: Python<'py>,
+    signal: PyReadonlyArray1<'py, f64>,
+    fs: f64,
+    field_type: &str,
+    nl_init: &str,
+) -> PyResult<SharpnessTvOutput<'py>> {
+    let _ = (py, signal, fs, field_type, nl_init);
+    Err(PyNotImplementedError::new_err("stage C shell"))
+}
+
+/// DIN 45692 sharpness, in acum, of a loudness result; the counterpart of
+/// MoSQITo's `sharpness_din_from_loudness`.
+///
+/// - `n` a number (float, int or numpy scalar) and `n_specific` of shape
+///   (240,), as returned by `loudness_zwst`: returns a float.
+/// - `n` a 1-D ndarray of length `frames` and `n_specific` of shape
+///   (240, frames), as returned by `loudness_zwtv`: returns a 1-D float64
+///   array of length `frames`.
+///
+/// The arrays must be C-contiguous float64 ndarrays. The 240 values are taken
+/// at the fixed Bark positions 0.1, 0.2, ..., 24 Bark. A frame whose total
+/// loudness is below 0.1 sone gives 0.0.
+///
+/// Raises TypeError for a wrong type, dtype or memory order (checked first);
+/// ValueError for a wrong shape (checked next); ValueError for a negative,
+/// NaN or infinite value, or a sharpness that is not finite.
+#[pyfunction]
+fn sharpness_din_from_loudness<'py>(
+    n: &Bound<'py, PyAny>,
+    n_specific: &Bound<'py, PyAny>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let _ = (n, n_specific);
+    Err(PyNotImplementedError::new_err("stage C shell"))
+}
+
 /// Convert loudness in sone to loudness level in phon (same frozen formula as `soneflow::sone2phon`).
 #[pyfunction]
 fn sone2phon(n: f64) -> PyResult<f64> {
@@ -354,6 +440,38 @@ impl PyZwtvStream {
         ))
     }
 
+    /// `push_with_quality` plus DIN 45692 sharpness, in acum (the
+    /// implementation that agrees with MoSQITo 1.2.1). Returns
+    /// (n, n_phon, t_frame_index, flags, quality, s): the first five are what
+    /// `push_with_quality` returns for the same call, and `s` is a 1-D float64
+    /// array with one value per frame.
+    ///
+    /// `s` is 0.0 for a frame whose total loudness is below 0.1 sone, and 0.0
+    /// for a frame whose quality record has QUALITY_FAULT_FALLBACK, as `n` is;
+    /// tell the two apart with `quality`. The values peak at onsets; this is a
+    /// property of the model. From a fresh stream, the values of all pushes
+    /// and the flush are bitwise identical to `sharpness_din_tv` of the whole
+    /// signal. Calls may be mixed with the other push methods.
+    ///
+    /// Raises TypeError when `chunk` is not a C-contiguous 1-D float64 ndarray;
+    /// RuntimeError after any flush (call `reset()` first); otherwise the
+    /// exceptions of `push_with_quality`.
+    fn push_with_sharpness_din<'py>(
+        &mut self,
+        py: Python<'py>,
+        chunk: PyReadonlyArray1<'py, f64>,
+    ) -> PyResult<SharpnessOutput<'py>> {
+        let _ = (py, chunk);
+        Err(PyNotImplementedError::new_err("stage C shell"))
+    }
+
+    /// Checked tail processing with DIN 45692 sharpness; returns the six arrays
+    /// of `push_with_sharpness_din`. Repeated calls return six empty arrays.
+    fn flush_with_sharpness_din<'py>(&mut self, py: Python<'py>) -> PyResult<SharpnessOutput<'py>> {
+        let _ = py;
+        Err(PyNotImplementedError::new_err("stage C shell"))
+    }
+
     /// Non-consuming summary. Legacy push/flush callers must query after each
     /// processing call and after flush to assess numerical measurement validity.
     #[getter]
@@ -405,6 +523,9 @@ fn add_api(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(loudness_zwtv, m)?)?;
     m.add_function(wrap_pyfunction!(loudness_zwst, m)?)?;
     m.add_function(wrap_pyfunction!(sone2phon, m)?)?;
+    m.add_function(wrap_pyfunction!(sharpness_din_st, m)?)?;
+    m.add_function(wrap_pyfunction!(sharpness_din_tv, m)?)?;
+    m.add_function(wrap_pyfunction!(sharpness_din_from_loudness, m)?)?;
     m.add_class::<PyZwtvStream>()?;
     Ok(())
 }

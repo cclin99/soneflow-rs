@@ -44,6 +44,110 @@ static SnfDiagnosticSnapshotV1 peek(SnfStream *stream) {
     return snapshot;
 }
 
+#define SHARP_LEN 48000
+#define SHARP_CHUNK 480
+#define SHARP_FRAMES 500 /* snf_zwtv_out_frames(SHARP_LEN) */
+#define SHARP_CAP 32
+
+static void check_sharpness(double n, double s) {
+    assert(isfinite(s) && s >= 0.0);
+    if (n >= 0.1) {
+        assert(s > 0.0);
+    } else {
+        assert(s == 0.0);
+    }
+}
+
+/* DIN 45692 sharpness through the stream and batch C ABI: rejected calls
+ * write nothing, the frames and quality records equal those of
+ * snf_stream_push_with_quality_v1, and the stream values equal the batch. */
+static void sharpness_smoke(void) {
+    static double sig[SHARP_LEN];
+    static double s_stream[SHARP_FRAMES], s_batch[SHARP_FRAMES];
+    static SnfStreamFrame frames[SHARP_CAP], frames_q[SHARP_CAP], saved_frames[SHARP_CAP];
+    static SnfFrameQualityV1 quality[SHARP_CAP], quality_q[SHARP_CAP], saved_quality[SHARP_CAP];
+    static double sharp[SHARP_CAP], saved_sharp[SHARP_CAP];
+    SnfStream *stream = snf_stream_new(SNF_FIELD_FREE);
+    SnfStream *legacy = snf_stream_new(SNF_FIELD_FREE);
+    size_t cap = snf_stream_max_frames(SHARP_CHUNK), offset, written, written_q, total = 0, i;
+    assert(stream != NULL && legacy != NULL && cap <= SHARP_CAP);
+    assert(snf_zwtv_out_frames(SHARP_LEN) == SHARP_FRAMES);
+    for (i = 0; i < SHARP_LEN; ++i) sig[i] = (double)(i % 480) / 480.0 * 0.02 - 0.01;
+
+    memset(frames, 0xa5, sizeof(frames));
+    memset(quality, 0x5a, sizeof(quality));
+    memset(sharp, 0x7f, sizeof(sharp));
+    memcpy(saved_frames, frames, sizeof(frames));
+    memcpy(saved_quality, quality, sizeof(quality));
+    memcpy(saved_sharp, sharp, sizeof(sharp));
+    written = 99;
+    assert(snf_stream_push_with_sharpness_din_v1(stream, sig, SHARP_CHUNK, frames, cap,
+        quality, cap, 1, sizeof(*quality), sharp, 0, &written) == SNF_ERR_INTERNAL);
+    assert(written == 0);
+    assert(memcmp(frames, saved_frames, sizeof(frames)) == 0);
+    assert(memcmp(quality, saved_quality, sizeof(quality)) == 0);
+    assert(memcmp(sharp, saved_sharp, sizeof(sharp)) == 0);
+    written = 99;
+    assert(snf_stream_push_with_sharpness_din_v1(stream, sig, SHARP_CHUNK, frames, cap,
+        quality, cap, 1, sizeof(*quality), NULL, cap, &written) == SNF_ERR_NULL_POINTER);
+    assert(written == 0);
+    assert(memcmp(frames, saved_frames, sizeof(frames)) == 0);
+    assert(memcmp(quality, saved_quality, sizeof(quality)) == 0);
+    assert(memcmp(sharp, saved_sharp, sizeof(sharp)) == 0);
+    written = 99;
+    assert(snf_stream_push_with_sharpness_din_v1(stream, sig, SHARP_CHUNK, frames, cap,
+        quality, cap, 2, sizeof(*quality), sharp, cap, &written) == SNF_ERR_UNSUPPORTED_VERSION);
+    assert(written == 0);
+    assert(memcmp(frames, saved_frames, sizeof(frames)) == 0);
+    assert(memcmp(quality, saved_quality, sizeof(quality)) == 0);
+    assert(memcmp(sharp, saved_sharp, sizeof(sharp)) == 0);
+
+    for (offset = 0; offset < SHARP_LEN; offset += SHARP_CHUNK) {
+        assert(snf_stream_push_with_sharpness_din_v1(stream, sig + offset, SHARP_CHUNK,
+            frames, cap, quality, cap, 1, sizeof(*quality), sharp, cap, &written) == SNF_OK);
+        assert(snf_stream_push_with_quality_v1(legacy, sig + offset, SHARP_CHUNK,
+            frames_q, cap, quality_q, cap, 1, sizeof(*quality_q), &written_q) == SNF_OK);
+        assert(written == written_q && total + written <= SHARP_FRAMES);
+        assert(memcmp(frames, frames_q, written * sizeof(*frames)) == 0);
+        assert(memcmp(quality, quality_q, written * sizeof(*quality)) == 0);
+        for (i = 0; i < written; ++i) {
+            check_sharpness(frames[i].n, sharp[i]);
+            s_stream[total + i] = sharp[i];
+        }
+        total += written;
+    }
+    assert(snf_stream_flush_with_sharpness_din_v1(stream, frames, cap, quality, cap,
+        1, sizeof(*quality), sharp, cap, &written) == SNF_OK);
+    assert(snf_stream_flush_with_quality_v1(legacy, frames_q, cap, quality_q, cap,
+        1, sizeof(*quality_q), &written_q) == SNF_OK);
+    assert(written == written_q && total + written <= SHARP_FRAMES);
+    assert(memcmp(frames, frames_q, written * sizeof(*frames)) == 0);
+    assert(memcmp(quality, quality_q, written * sizeof(*quality)) == 0);
+    for (i = 0; i < written; ++i) {
+        check_sharpness(frames[i].n, sharp[i]);
+        s_stream[total + i] = sharp[i];
+    }
+    total += written;
+    assert(total == SHARP_FRAMES);
+
+    memcpy(frames, saved_frames, sizeof(frames));
+    memcpy(quality, saved_quality, sizeof(quality));
+    memcpy(sharp, saved_sharp, sizeof(sharp));
+    written = 99;
+    assert(snf_stream_flush_with_sharpness_din_v1(stream, frames, cap, quality, cap,
+        1, sizeof(*quality), sharp, cap, &written) == SNF_OK);
+    assert(written == 0);
+    assert(memcmp(frames, saved_frames, sizeof(frames)) == 0);
+    assert(memcmp(quality, saved_quality, sizeof(quality)) == 0);
+    assert(memcmp(sharp, saved_sharp, sizeof(sharp)) == 0);
+
+    assert(snf_sharpness_din_tv(sig, SHARP_LEN, 48000.0, SNF_FIELD_FREE, s_batch) == SNF_OK);
+    assert(memcmp(s_stream, s_batch, sizeof(s_batch)) == 0);
+    snf_stream_free(stream);
+    snf_stream_free(legacy);
+    puts("PASS native C ABI sharpness: stream, batch parity, atomic rejection");
+}
+
 int main(void) {
     SnfStream *stream = snf_stream_new(SNF_FIELD_FREE);
     SnfStreamFrame frames[32], saved_frames[32];
@@ -118,6 +222,7 @@ int main(void) {
     assert(snf_stream_flush_with_quality_v1(stream, frames, cap, quality, cap,
         1, sizeof(*quality), &written) == 0);
     snf_stream_free(stream);
+    sharpness_smoke();
     puts("PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback");
     return 0;
 }

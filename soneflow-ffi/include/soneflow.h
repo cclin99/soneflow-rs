@@ -267,6 +267,65 @@ int32_t snf_stream_flush_with_quality_v1(struct SnfStream *handle,
                                          size_t *out_written);
 
 /**
+ * Checked processing with a parallel quality buffer and a parallel DIN 45692
+ * sharpness buffer (acum); the sharpness is the DIN 45692 implementation that
+ * agrees with MoSQITo 1.2.1. Version must be 1 and struct_size 56.
+ *
+ * out_cap, quality_cap and sharpness_cap must each be at least
+ * snf_stream_max_frames(chunk_len). The frames and quality records written
+ * are the same as those of snf_stream_push_with_quality_v1. For every frame
+ * written, sharpness receives one value at the same index: 0 for a frame
+ * whose total loudness is below 0.1 sone, and 0 for a frame whose quality
+ * record has SNF_QUALITY_FAULT_FALLBACK (as its loudness is). An insufficient
+ * sharpness_cap returns -4. On any error the three buffers are not written,
+ * the stream state is unchanged and *out_written is zero. Unexpected panic
+ * returns -2 and poisons the handle; only snf_stream_free is valid after -2.
+ * Calls may be mixed with the other push functions on the same handle.
+ *
+ * # Safety
+ * All pointers must be aligned, valid for their stated lengths and disjoint;
+ * handle must be live and exclusively accessed. A null chunk is allowed only
+ * when chunk_len is zero. Caller memory must remain valid for the entire call.
+ */
+int32_t snf_stream_push_with_sharpness_din_v1(struct SnfStream *handle,
+                                              const double *chunk,
+                                              size_t chunk_len,
+                                              struct SnfStreamFrame *out,
+                                              size_t out_cap,
+                                              struct SnfFrameQualityV1 *quality,
+                                              size_t quality_cap,
+                                              uint32_t version,
+                                              size_t struct_size,
+                                              double *sharpness,
+                                              size_t sharpness_cap,
+                                              size_t *out_written);
+
+/**
+ * Checked flush with a parallel DIN 45692 sharpness buffer (acum);
+ * version=1, struct_size=56, each output capacity (out_cap, quality_cap,
+ * sharpness_cap) at least one. The frame and quality record written are the
+ * same as those of snf_stream_flush_with_quality_v1, and sharpness receives
+ * one value per frame written, as for snf_stream_push_with_sharpness_din_v1.
+ * sharpness_cap zero returns -4. On any error the three buffers are not
+ * written and *out_written is zero. Repeated flushes still validate the call
+ * and return zero written on success. Only snf_stream_free is valid after -2.
+ *
+ * # Safety
+ * Same handle, alignment, exclusive-access and disjoint-buffer requirements as
+ * snf_stream_push_with_sharpness_din_v1; out_written must be writable.
+ */
+int32_t snf_stream_flush_with_sharpness_din_v1(struct SnfStream *handle,
+                                               struct SnfStreamFrame *out,
+                                               size_t out_cap,
+                                               struct SnfFrameQualityV1 *quality,
+                                               size_t quality_cap,
+                                               uint32_t version,
+                                               size_t struct_size,
+                                               double *sharpness,
+                                               size_t sharpness_cap,
+                                               size_t *out_written);
+
+/**
  * Peek without consuming diagnostics, including after flush. Version=1, size=104.
  * On error the snapshot payload is unchanged.
  *
@@ -363,6 +422,49 @@ int32_t snf_loudness_zwst(const double *signal,
                           double *out_n,
                           double *out_n_specific,
                           double *out_bark);
+
+/**
+ * Stationary DIN 45692 sharpness, in acum, of a signal: snf_loudness_zwst
+ * followed by the DIN 45692 weighting (the implementation that agrees with
+ * MoSQITo 1.2.1). Caller allocates out_s[1]. A total loudness below 0.1 sone
+ * gives 0. Returns 0 on success (see error-code defines); on error out_s is
+ * not written.
+ *
+ * # Safety
+ * `signal` must be non-null, 8-byte aligned (a valid `double*`), and valid
+ * for `signal_len` reads; `out_s` must be valid (and 8-byte aligned) for one
+ * write. `field_type` must be SNF_FIELD_FREE (0) or SNF_FIELD_DIFFUSE (1);
+ * other values return SNF_ERR_INVALID_FIELD_TYPE.
+ */
+int32_t snf_sharpness_din_st(const double *signal,
+                             size_t signal_len,
+                             double fs,
+                             int32_t field_type,
+                             double *out_s);
+
+/**
+ * Time-varying DIN 45692 sharpness, in acum, of a signal: snf_loudness_zwtv
+ * followed by the DIN 45692 weighting of every frame (the implementation that
+ * agrees with MoSQITo 1.2.1). Caller allocates out_s[frames];
+ * frames = snf_zwtv_out_frames(signal_len), on the same 2 ms output grid. A
+ * frame whose total loudness is below 0.1 sone gives 0. The nonlinear decay
+ * starts from zero state, so the values are bitwise identical to those of
+ * snf_stream_push_with_sharpness_din_v1 and its flush on the same signal.
+ * The values peak at onsets; this is a property of the model. Returns 0 on
+ * success (see error-code defines); on error out_s is not written. Uses a
+ * process-wide thread pool (rayon), as snf_loudness_zwtv does.
+ *
+ * # Safety
+ * `signal` must be non-null, 8-byte aligned (a valid `double*`), and valid
+ * for `signal_len` reads; `out_s` must be valid (and 8-byte aligned) for the
+ * writes documented above. `field_type` must be SNF_FIELD_FREE (0) or
+ * SNF_FIELD_DIFFUSE (1); other values return SNF_ERR_INVALID_FIELD_TYPE.
+ */
+int32_t snf_sharpness_din_tv(const double *signal,
+                             size_t signal_len,
+                             double fs,
+                             int32_t field_type,
+                             double *out_s);
 
 #ifdef __cplusplus
 }  // extern "C"

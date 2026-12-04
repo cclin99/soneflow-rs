@@ -114,6 +114,46 @@ int main(void) {
         return 1;
     }
 
+    /* DIN 45692 sharpness (acum): calling convention only; the values are
+     * compared bitwise with Rust in tests/sharpness.rs. */
+    {
+        static double out_s_tv[FRAMES];
+        double out_s_st = -1.0;
+        code = snf_sharpness_din_st(sig_in, LEN, 48000.0, SNF_FIELD_FREE, &out_s_st);
+        if (code != SNF_OK) {
+            fprintf(stderr, "sharpness st: code %d\n", (int)code);
+            return 1;
+        }
+        if (!isfinite(out_s_st) || out_s_st < 0.0) {
+            fprintf(stderr, "sharpness st: S = %f\n", out_s_st);
+            return 1;
+        }
+        code = snf_sharpness_din_tv(sig_in, LEN, 48000.0, SNF_FIELD_FREE, out_s_tv);
+        if (code != SNF_OK) {
+            fprintf(stderr, "sharpness tv: code %d\n", (int)code);
+            return 1;
+        }
+        for (i = 0; i < FRAMES; i++) {
+            if (!isfinite(out_s_tv[i]) || out_s_tv[i] < 0.0) {
+                fprintf(stderr, "sharpness tv: S[%zu] = %f\n", i, out_s_tv[i]);
+                return 1;
+            }
+        }
+        code = snf_sharpness_din_st(sig_in, LEN, 44100.0, SNF_FIELD_FREE, &out_s_st);
+        if (code != SNF_ERR_UNSUPPORTED_SAMPLE_RATE) {
+            fprintf(stderr, "sharpness st at 44100 Hz: got %d want %d\n", (int)code,
+                    SNF_ERR_UNSUPPORTED_SAMPLE_RATE);
+            return 1;
+        }
+        code = snf_sharpness_din_tv(sig_in, LEN, 44100.0, SNF_FIELD_FREE, out_s_tv);
+        if (code != SNF_ERR_UNSUPPORTED_SAMPLE_RATE) {
+            fprintf(stderr, "sharpness tv at 44100 Hz: got %d want %d\n", (int)code,
+                    SNF_ERR_UNSUPPORTED_SAMPLE_RATE);
+            return 1;
+        }
+        printf("sharpness ok: st=%f tv[%d]=%f\n", out_s_st, FRAMES - 1, out_s_tv[FRAMES - 1]);
+    }
+
     printf("smoke ok: frames=%zu zwtv_n0=%f\n", frames, out_n[0]);
     return 0;
 }
