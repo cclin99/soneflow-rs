@@ -6,6 +6,7 @@ Rust implementation of ISO 532-1:2017 Zwicker loudness for calibrated pressure s
 
 - Stationary loudness: `loudness_zwst`
 - Time-varying loudness: `loudness_zwtv`
+- DIN 45692 sharpness in acum (a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1): `sharpness_din_st`, `sharpness_din_tv` and `.sharpness_din()` on a loudness result; in the stream, `ZwtvStream::push_with_sharpness_din` and `ZwtvStream::flush_with_sharpness_din`
 - Input sample rate: 48 kHz only
 - Output units: total loudness in sone and specific loudness in sone/Bark
 - SIMD: AVX2+FMA dispatch for the time-varying filter bank and nonlinear decay kernels when supported by the host CPU
@@ -32,6 +33,17 @@ use soneflow::{loudness_zwtv, FieldType};
 let signal = vec![0.0; 48_000];
 let loudness = loudness_zwtv(&signal, 48_000.0, FieldType::Free)?;
 println!("{} time samples", loudness.n.len());
+# Ok(())
+# }
+```
+
+```rust
+use soneflow::{sharpness_din_st, FieldType};
+
+# fn main() -> Result<(), soneflow::SoneflowError> {
+let signal = vec![0.0; 48_000];
+let s = sharpness_din_st(&signal, 48_000.0, FieldType::Free)?;
+println!("S = {s:.3} acum");
 # Ok(())
 # }
 ```

@@ -19,6 +19,7 @@
 - ISO 532-1 時變響度（`loudness_zwtv`）
 - 總響度 **sone** 與比響度 **sone/Bark**
 - sone 轉 phon
+- DIN 45692 尖銳度（單位 **acum**），穩態、時變與串流：與 MoSQITo 1.2.1 一致的 DIN 45692 尖銳度實作
 - 48 kHz、有狀態、2 ms 輸出網格的串流處理
 - 支援的 x86-64 CPU 自動使用 AVX2+FMA，否則回退 scalar
 - Rust、C ABI 與 Python 介面
@@ -37,7 +38,7 @@
 - Batch ZWTV 使用 Rayon 增加吞吐量；batch benchmark 不能直接當作 audio callback deadline 證據。
 - 本 repo 尚未提供完成的 VST／DAW plugin 或可觀測面板。
 - aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。浮點環境合格時（也就是預設的環境：捨入到最近、沒有開啟浮點陷阱、沒有設 default-NaN 或其他替代處理模式；flush-to-zero 開或關都可以），走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑都不影響輸出。aarch64 還沒有 NEON kernel；下方的實測結果只有 x86-64。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
-- 目前僅實作 ISO 532-1 響度；sharpness、roughness、tonality 及其他標準尚未納入。
+- 已實作 ISO 532-1 響度與 DIN 45692 尖銳度；roughness、tonality 及其他標準不在範圍內。
 
 ## 架構圖
 
@@ -140,6 +141,21 @@ fn analyze(pressure_pa: &[f64]) -> Result<(), soneflow::SoneflowError> {
 }
 ```
 
+尖銳度（DIN 45692，acum）：
+
+```rust
+use soneflow::{sharpness_din_st, sharpness_din_tv, FieldType};
+
+fn main() -> Result<(), soneflow::SoneflowError> {
+    // 請換成已校準、48 kHz、單位 Pa 的聲壓 samples。
+    let pressure_pa = vec![0.0_f64; 48_000];
+    let s = sharpness_din_st(&pressure_pa, 48_000.0, FieldType::Free)?;
+    let s_over_time = sharpness_din_tv(&pressure_pa, 48_000.0, FieldType::Free)?;
+    println!("{s:.3} acum；2 ms 網格上共有 {} frames", s_over_time.len());
+    Ok(())
+}
+```
+
 ### Python
 
 使用 Maturin 建立本機 extension：
@@ -170,6 +186,23 @@ n, n_phon, frame_index, flags = stream.push(pressure_pa[:480])
 tail = stream.flush()
 ```
 
+尖銳度（DIN 45692，acum）：
+
+```python
+s = soneflow.sharpness_din_st(pressure_pa, 48_000.0, "free")  # float
+s_t, time_s = soneflow.sharpness_din_tv(pressure_pa, 48_000.0, "free")
+
+# 由響度結果算：與上面 sharpness_din_st 的結果逐位元相同。
+n, n_specific, bark = soneflow.loudness_zwst(pressure_pa, 48_000.0, "free")
+assert soneflow.sharpness_din_from_loudness(n, n_specific) == s
+
+stream = soneflow.ZwtvStream("free")
+n, n_phon, frame_index, flags, quality, s_frames = stream.push_with_sharpness_din(
+    pressure_pa[:480]
+)
+tail = stream.flush_with_sharpness_din()
+```
+
 Python 輸入契約為 contiguous `float64`。批次函式（`loudness_zwst`、`loudness_zwtv`）遇到 NaN 或無限大 sample 會拒絕並丟出 `ValueError`（核心錯誤 `NonFiniteInput`，C ABI 錯誤碼 `SNF_ERR_NONFINITE_INPUT` = 4），不寫任何輸出；串流則將該 sample 歸零並以 `NONFINITE_INPUT` flag 回報，因為音訊執行緒上不能失敗。兩種語意是刻意分開設計的。
 
 ### 本函式庫的 C ABI
@@ -185,6 +218,8 @@ cargo build -p soneflow-ffi --release
 - `snf_loudness_zwst`
 - `snf_loudness_zwtv`
 - `snf_stream_new` / `snf_stream_push` / `snf_stream_flush` / `snf_stream_free`
+- `snf_sharpness_din_st` / `snf_sharpness_din_tv`
+- `snf_stream_push_with_sharpness_din_v1` / `snf_stream_flush_with_sharpness_din_v1`
 
 Batch 輸出 buffers 全部由 caller 配置；stream handle 是單執行緒物件，不可被多執行緒同時呼叫。
 
@@ -195,6 +230,27 @@ cargo run -p soneflow --example cli -- path\to\mono-48k.wav --calib 0.632455532
 ```
 
 `--calib` 是「正規化 WAV sample 轉換成 Pa」的線性倍率，**不是 dB 數值**。範例會把多聲道 WAV downmix 成 mono，目前只計算自由場穩態響度。
+
+## 尖銳度（DIN 45692）
+
+soneflow 由自己的 ISO 532-1 比響度，以 DIN 45692 的加權算出尖銳度：與 MoSQITo 1.2.1 一致的 DIN 45692 尖銳度實作。
+
+- **單位與權重。** 尖銳度的單位是 acum。加權是 DIN 45692 的加權（15.8 Bark 以上提高）。240 個權重對應 0.1、0.2、…、24 Bark 的每一個比響度值，是編譯期的常數表，由 `tools/gen_sharpness_weights.py` 產生並檢查，所以在每個平台上位元都相同。
+- **響度很低時。** 總響度 `N` 低於 0.1 sone 的點，`S = 0`，穩態與時變相同。這裡與 MoSQITo 不同：MoSQITo 的穩態在 `0 < N < 0.1` 時照公式給值，`N = 0` 時回 `NaN`。soneflow 一律給 0，輸出一定是有限值。
+- **起音的尖峰。** 時變的分母是經過時間加權的總響度 `n`，分子用的比響度沒有時間加權（與 MoSQITo 相同）。所以聲音剛開始的幾個 frame，`S` 會出現遠高於穩態值的尖峰。這是模型的性質，不是錯誤。
+- **沒有 `skip`。** 沒有 MoSQITo 的 `skip` 參數。要裁掉開頭，對回傳的陣列取切片。
+- **批次。**
+  - Rust：`sharpness_din_st` 與 `sharpness_din_tv`（非線性衰減從零狀態開始，`NlInit::Zero`），以及 `LoudnessStationary`、`LoudnessTimeVarying` 結果上的 `.sharpness_din()`。要 `NlInit::MosqitoTail` 時用 `ZwtvProcessor::new().process_with(…)?.sharpness_din()`。
+  - C：`snf_sharpness_din_st`、`snf_sharpness_din_tv`。
+  - Python：`sharpness_din_st`、`sharpness_din_tv`（可指定 `nl_init`）、`sharpness_din_from_loudness`。
+  - 錯誤：由響度結果算尖銳度時，輸入不合法（形狀不對、負值或非有限值、結果不是有限值）回報為 `SharpnessInputError`（Python 是 `ValueError`）。由訊號算時，錯誤與響度函式相同。
+- **串流。**
+  - Rust：`push_with_sharpness_din` 與 `flush_with_sharpness_din`；C：`snf_stream_push_with_sharpness_din_v1` 與 `snf_stream_flush_with_sharpness_din_v1`；Python：同名的方法，回傳六個陣列。
+  - 每寫出一個 frame 就寫一個 `S`。寫出的 frame 與品質紀錄和 `push_with_quality` 相同。
+  - 從第一個 frame 到 `flush` 寫出的尾端，數值與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同。
+  - 品質紀錄帶有故障備援位元（`FAULT_FALLBACK`；C 是 `SNF_QUALITY_FAULT_FALLBACK`，Python 是 `QUALITY_FAULT_FALLBACK`）的 frame，`S = 0`，與它的 `n` 為 0 相同；要靠品質紀錄才能和安靜的 frame 區分。
+  - 可以與其他 push 方法混用。不要求尖銳度的呼叫不會多算任何東西。
+- **平台。** 在 x86-64 與 aarch64 以外的目標上，串流尖銳度回傳 `UnsupportedEnvironment`，與 `push_with_quality` 相同。
 
 ## 對接工具
 
