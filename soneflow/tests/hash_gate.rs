@@ -91,22 +91,30 @@ const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
 
 // WP3 T10: frozen (fnv1a(sharpness_din_st), fnv1a(sharpness_din_tv),
 // fnv1a(MosqitoTail sharpness_din)) of the same signal, per backend, grouped
-// by platform as above. All (0, 0, 0) until frozen from the dumps
-// (`sharpness scalar: ...`, `sharpness avx2: ...`); while unfrozen the
-// sharpness part only prints.
+// by platform as above, frozen from the dumps (`sharpness scalar: ...`,
+// `sharpness avx2: ...`): Linux x86_64 and Linux aarch64 from CI run
+// 47344417192 at 8bef3c7 (ubuntu-latest, ubuntu-24.04-arm; aarch64 scalar
+// equals x86_64 scalar bit for bit), Windows on the machine that froze the
+// loudness values above (windows CI prints a different MosqitoTail AVX2
+// value, as UCRT varies by machine). Unfrozen platforms (macOS) only print.
 #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
-const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
+    (0x4304f899364ff4cf, 0xcda358167dac76d7, 0x5a431d6858b6489d);
 #[cfg(all(target_os = "windows", target_arch = "x86_64"))]
-const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) =
+    (0x4304f899364ff4cf, 0x1f0a9c4e042a7bc7, 0xf385060bc18bc897);
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
+    (0x286a120386410eec, 0xb0f9cf54f62c5293, 0x2dcfe72dfcf50435);
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
-const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) =
+    (0x286a120386410eec, 0x43764069325e0d74, 0x5cc12bd5f92825d5);
 
 // Linux aarch64: scalar only.
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
-const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
+    (0x286a120386410eec, 0xb0f9cf54f62c5293, 0x2dcfe72dfcf50435);
 
 // unfrozen (macOS among them)
 #[cfg(not(any(
