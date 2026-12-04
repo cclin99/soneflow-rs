@@ -4,12 +4,15 @@
 //! without an extra copy.
 
 use numpy::ndarray::Array2;
-use numpy::{IntoPyArray, PyArray1, PyArray2, PyReadonlyArray1};
+use numpy::{
+    IntoPyArray, PyArray1, PyArray2, PyArrayDescrMethods, PyArrayDyn, PyArrayMethods,
+    PyReadonlyArray1, PyUntypedArray, PyUntypedArrayMethods,
+};
 use pyo3::exceptions::{
     PyNotImplementedError, PyOverflowError, PyRuntimeError, PyTypeError, PyValueError,
 };
 use pyo3::prelude::*;
-use pyo3::types::{PyDict, PyList};
+use pyo3::types::{PyDict, PyFloat, PyList};
 
 type ZwtvOutput<'py> = (
     Bound<'py, PyArray1<f64>>,
@@ -245,8 +248,10 @@ fn sharpness_din_st<'py>(
     fs: f64,
     field_type: &str,
 ) -> PyResult<f64> {
-    let _ = (py, signal, fs, field_type);
-    Err(PyNotImplementedError::new_err("stage C shell"))
+    let field = parse_field(field_type)?;
+    let owned = contiguous(&signal)?.to_vec();
+    py.detach(move || soneflow_core::sharpness_din_st(&owned, fs, field))
+        .map_err(batch_error)
 }
 
 /// DIN 45692 sharpness over time, in acum: `loudness_zwtv` followed by the
@@ -274,8 +279,19 @@ fn sharpness_din_tv<'py>(
     field_type: &str,
     nl_init: &str,
 ) -> PyResult<SharpnessTvOutput<'py>> {
-    let _ = (py, signal, fs, field_type, nl_init);
-    Err(PyNotImplementedError::new_err("stage C shell"))
+    let field = parse_field(field_type)?;
+    let init = parse_nl_init(nl_init)?;
+    let owned = contiguous(&signal)?.to_vec();
+    let r = py
+        .detach(move || soneflow_core::ZwtvProcessor::new().process_with(&owned, fs, field, init))
+        .map_err(batch_error)?;
+    // Unreachable by inference (stage A, S10): a successful loudness result
+    // is finite, non-negative and has 240 values per frame. Rust maps the same
+    // error to InternalNumericFault (code 5), which is RuntimeError here.
+    let s = r
+        .sharpness_din()
+        .map_err(|error| PyRuntimeError::new_err(error.to_string()))?;
+    Ok((s.into_pyarray(py), r.time_axis.into_pyarray(py)))
 }
 
 /// DIN 45692 sharpness, in acum, of a loudness result; the counterpart of
@@ -299,8 +315,95 @@ fn sharpness_din_from_loudness<'py>(
     n: &Bound<'py, PyAny>,
     n_specific: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyAny>> {
-    let _ = (n, n_specific);
-    Err(PyNotImplementedError::new_err("stage C shell"))
+    let py = n.py();
+    let spec = float64_array(n_specific, "n_specific")?;
+    let Ok(n_array) = n.cast::<PyUntypedArray>() else {
+        let n: f64 = n.extract().map_err(|_| {
+            PyTypeError::new_err("n must be a number or a C-contiguous 1-D float64 ndarray")
+        })?;
+        check_shape(
+            &spec,
+            &[N_BARK],
+            "n_specific must have shape (240,) for a scalar n",
+        )?;
+        let loudness = soneflow_core::LoudnessStationary {
+            n,
+            n_specific: float64_values(&spec)?,
+            bark_axis: Vec::new(),
+        };
+        let s = loudness.sharpness_din().map_err(sharpness_input_error)?;
+        return Ok(PyFloat::new(py, s).into_any());
+    };
+    let n_array = float64_array(n_array, "n")?;
+    if n_array.ndim() != 1 {
+        return Err(PyValueError::new_err(format!(
+            "n must be a number or a 1-D ndarray, got shape {:?}",
+            n_array.shape()
+        )));
+    }
+    let frames = n_array.shape()[0];
+    check_shape(
+        &spec,
+        &[N_BARK, frames],
+        "n_specific must have shape (240, len(n)) for a 1-D n",
+    )?;
+    let loudness = soneflow_core::LoudnessTimeVarying {
+        n: float64_values(&n_array)?,
+        n_specific: float64_values(&spec)?,
+        bark_axis: Vec::new(),
+        time_axis: Vec::new(),
+    };
+    let s = loudness.sharpness_din().map_err(sharpness_input_error)?;
+    Ok(s.into_pyarray(py).into_any())
+}
+
+/// Specific-loudness values per frame.
+const N_BARK: usize = 240;
+
+/// `value` as an ndarray of float64 in C order, else TypeError.
+fn float64_array<'py>(
+    value: &Bound<'py, PyAny>,
+    name: &str,
+) -> PyResult<Bound<'py, PyUntypedArray>> {
+    let array = value
+        .cast::<PyUntypedArray>()
+        .map_err(|_| PyTypeError::new_err(format!("{name} must be a numpy ndarray")))?;
+    let float64 = numpy::dtype::<f64>(value.py());
+    if !array.dtype().is_equiv_to(&float64) || !array.is_c_contiguous() {
+        return Err(PyTypeError::new_err(format!(
+            "{name} must be a C-contiguous float64 ndarray"
+        )));
+    }
+    Ok(array.clone())
+}
+
+/// ValueError with `message` unless `array` has exactly `shape`.
+fn check_shape(array: &Bound<'_, PyUntypedArray>, shape: &[usize], message: &str) -> PyResult<()> {
+    if array.shape() == shape {
+        Ok(())
+    } else {
+        Err(PyValueError::new_err(format!(
+            "{message}, got {:?}",
+            array.shape()
+        )))
+    }
+}
+
+/// A copy of the values of a C-contiguous float64 ndarray (checked by
+/// `float64_array`; TypeError if that does not hold).
+fn float64_values(array: &Bound<'_, PyUntypedArray>) -> PyResult<Vec<f64>> {
+    let not_float64 = || PyTypeError::new_err("expected a C-contiguous float64 ndarray");
+    let typed = array.cast::<PyArrayDyn<f64>>().map_err(|_| not_float64())?;
+    let values = typed
+        .readonly()
+        .as_slice()
+        .map_err(|_| not_float64())?
+        .to_vec();
+    Ok(values)
+}
+
+fn sharpness_input_error(error: soneflow_core::SharpnessInputError) -> PyErr {
+    PyValueError::new_err(error.to_string())
 }
 
 /// Convert loudness in sone to loudness level in phon (same frozen formula as `soneflow::sone2phon`).
@@ -331,6 +434,7 @@ struct PyZwtvStream {
     inner: Box<soneflow_core::ZwtvStream>,
     scratch: Vec<soneflow_core::StreamFrame>,
     quality_scratch: Vec<soneflow_core::FrameQualityV1>,
+    sharpness_scratch: Vec<f64>,
     flushed: bool,
 }
 
@@ -343,6 +447,7 @@ impl PyZwtvStream {
             inner: Box::new(soneflow_core::ZwtvStream::new(parse_field(field_type)?)),
             scratch: Vec::new(),
             quality_scratch: Vec::new(),
+            sharpness_scratch: Vec::new(),
             flushed: false,
         })
     }
@@ -461,15 +566,43 @@ impl PyZwtvStream {
         py: Python<'py>,
         chunk: PyReadonlyArray1<'py, f64>,
     ) -> PyResult<SharpnessOutput<'py>> {
-        let _ = (py, chunk);
-        Err(PyNotImplementedError::new_err("stage C shell"))
+        let owned = contiguous(&chunk)?.to_vec();
+        if self.flushed {
+            return Err(usage_error(soneflow_core::StreamUsageError::AfterFlush));
+        }
+        let cap = soneflow_core::ZwtvStream::max_frames_for_chunk(owned.len()).max(1);
+        self.scratch.resize(cap, Default::default());
+        self.quality_scratch.resize(cap, Default::default());
+        self.sharpness_scratch.resize(cap, 0.0);
+        let (inner, out, quality, sharpness) = (
+            &mut self.inner,
+            &mut self.scratch[..],
+            &mut self.quality_scratch[..],
+            &mut self.sharpness_scratch[..],
+        );
+        let written = py
+            .detach(move || inner.push_with_sharpness_din(&owned, out, quality, sharpness))
+            .map_err(usage_error)?;
+        self.sharpness_output(py, written)
     }
 
     /// Checked tail processing with DIN 45692 sharpness; returns the six arrays
     /// of `push_with_sharpness_din`. Repeated calls return six empty arrays.
     fn flush_with_sharpness_din<'py>(&mut self, py: Python<'py>) -> PyResult<SharpnessOutput<'py>> {
-        let _ = py;
-        Err(PyNotImplementedError::new_err("stage C shell"))
+        self.scratch.resize(1, Default::default());
+        self.quality_scratch.resize(1, Default::default());
+        self.sharpness_scratch.resize(1, 0.0);
+        let (inner, out, quality, sharpness) = (
+            &mut self.inner,
+            &mut self.scratch[..],
+            &mut self.quality_scratch[..],
+            &mut self.sharpness_scratch[..],
+        );
+        let written = py
+            .detach(move || inner.flush_with_sharpness_din(out, quality, sharpness))
+            .map_err(usage_error)?;
+        self.flushed = true;
+        self.sharpness_output(py, written)
     }
 
     /// Non-consuming summary. Legacy push/flush callers must query after each
@@ -507,6 +640,25 @@ impl PyZwtvStream {
     #[staticmethod]
     fn max_frames_for_chunk(chunk_len: usize) -> usize {
         soneflow_core::ZwtvStream::max_frames_for_chunk(chunk_len)
+    }
+}
+
+impl PyZwtvStream {
+    /// The six arrays of the first `written` scratch entries.
+    fn sharpness_output<'py>(
+        &self,
+        py: Python<'py>,
+        written: usize,
+    ) -> PyResult<SharpnessOutput<'py>> {
+        let (n, phon, time, flags) = frames_to_arrays(py, &self.scratch[..written]);
+        Ok((
+            n,
+            phon,
+            time,
+            flags,
+            quality_array(py, &self.quality_scratch[..written])?,
+            self.sharpness_scratch[..written].to_vec().into_pyarray(py),
+        ))
     }
 }
 
