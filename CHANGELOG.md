@@ -8,6 +8,41 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+### Added
+
+- DIN 45692 sharpness, in acum: a DIN 45692 sharpness implementation
+  consistent with MoSQITo 1.2.1, computed from the ISO 532-1 specific
+  loudness with the DIN 45692 weights at 0.1, 0.2, ..., 24 Bark.
+  - Rust batch: `sharpness_din_st` and `sharpness_din_tv` (nonlinear decay
+    from zero state) and `.sharpness_din()` on `LoudnessStationary` and
+    `LoudnessTimeVarying`. Computing sharpness from a loudness result
+    reports invalid input as the new error type `SharpnessInputError`.
+  - Rust stream: `ZwtvStream::push_with_sharpness_din` and
+    `ZwtvStream::flush_with_sharpness_din` write one sharpness value per
+    frame, next to the frames and quality records of `push_with_quality`.
+    From the first frame through the flush tail the values are bit for
+    bit those of batch time-varying sharpness on the same signal.
+  - C ABI: `snf_sharpness_din_st`, `snf_sharpness_din_tv`,
+    `snf_stream_push_with_sharpness_din_v1` and
+    `snf_stream_flush_with_sharpness_din_v1`.
+  - Python: `sharpness_din_st`, `sharpness_din_tv` (with `nl_init`),
+    `sharpness_din_from_loudness`, and the stream methods
+    `push_with_sharpness_din` and `flush_with_sharpness_din`.
+  - A point whose total loudness is below 0.1 sone has sharpness 0, in the
+    stationary and the time-varying case, so the output is always finite.
+    MoSQITo's stationary sharpness instead follows the formula below
+    0.1 sone and is `NaN` at 0 sone.
+  - Time-varying sharpness peaks at onsets: the specific loudness in the
+    numerator is not weighted over time, while the total loudness in the
+    denominator is. This is a property of the model, as in MoSQITo.
+- `tools/compare_sharpness_mosqito.py` compares sharpness with MoSQITo
+  1.2.1 locally, on generated signals, and writes a JSON report with a
+  PASS, FAIL or STOP verdict.
+- Two stream benchmarks in `soneflow/benches/loudness.rs`,
+  `stream_push_quality_10s_480chunk` and
+  `stream_push_sharpness_10s_480chunk`, measure the cost of sharpness over
+  `push_with_quality`.
+
 ### Changed
 
 - On aarch64 (Linux, and macOS on Apple Silicon), batch calls and the
