@@ -58,7 +58,7 @@ pub const SNF_STREAM_FLAG_NONFINITE_INPUT: u32 = 2;
 pub const SNF_STREAM_FLAG_WARMUP: u32 = 4;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
-use soneflow::{loudness_zwst, loudness_zwtv, FieldType};
+use soneflow::{loudness_zwst, loudness_zwtv, sharpness_din_st, sharpness_din_tv, FieldType};
 
 /// 統一 panic 邊界:所有 extern fn 的函式體都必須整體通過這裡。
 fn guarded_or<T>(default: T, f: impl FnOnce() -> T) -> T {
@@ -468,26 +468,51 @@ pub unsafe extern "C" fn snf_stream_push_with_sharpness_din_v1(
     out_written: *mut usize,
 ) -> i32 {
     guarded(|| {
-        let _ = (
-            handle,
-            chunk,
-            chunk_len,
-            out,
-            out_cap,
-            quality,
-            quality_cap,
-            version,
-            struct_size,
-            sharpness,
-            sharpness_cap,
-        );
-        if !out_written.is_null() {
-            // SAFETY: `out_written` is non-null (checked above) and writable by the # Safety contract.
-            unsafe {
-                *out_written = 0;
-            }
+        if out_written.is_null() {
+            return SNF_ERR_NULL_POINTER;
         }
-        SNF_ERR_INTERNAL
+        // SAFETY: `out_written` is non-null (checked above) and writable by the # Safety contract.
+        unsafe {
+            *out_written = 0;
+        }
+        if handle.is_null()
+            || out.is_null()
+            || quality.is_null()
+            || sharpness.is_null()
+            || (chunk.is_null() && chunk_len != 0)
+        {
+            return SNF_ERR_NULL_POINTER;
+        }
+        if version != 1 || struct_size != 56 {
+            return SNF_ERR_UNSUPPORTED_VERSION;
+        }
+        // SAFETY: caller owns valid non-overlapping storage; layouts are asserted above.
+        let (stream, chunk, out, quality, sharpness) = unsafe {
+            (
+                &mut (*handle).inner,
+                if chunk_len == 0 {
+                    &[]
+                } else {
+                    std::slice::from_raw_parts(chunk, chunk_len)
+                },
+                std::slice::from_raw_parts_mut(out.cast::<soneflow::StreamFrame>(), out_cap),
+                std::slice::from_raw_parts_mut(
+                    quality.cast::<soneflow::FrameQualityV1>(),
+                    quality_cap,
+                ),
+                std::slice::from_raw_parts_mut(sharpness, sharpness_cap),
+            )
+        };
+        match stream.push_with_sharpness_din(chunk, out, quality, sharpness) {
+            Ok(written) => {
+                // SAFETY: `out_written` was checked non-null above and is writable by the # Safety contract.
+                unsafe {
+                    *out_written = written;
+                }
+                SNF_OK
+            }
+            Err(error) => error.code(),
+        }
     })
 }
 
@@ -517,24 +542,41 @@ pub unsafe extern "C" fn snf_stream_flush_with_sharpness_din_v1(
     out_written: *mut usize,
 ) -> i32 {
     guarded(|| {
-        let _ = (
-            handle,
-            out,
-            out_cap,
-            quality,
-            quality_cap,
-            version,
-            struct_size,
-            sharpness,
-            sharpness_cap,
-        );
-        if !out_written.is_null() {
-            // SAFETY: `out_written` is non-null (checked above) and writable by the # Safety contract.
-            unsafe {
-                *out_written = 0;
-            }
+        if out_written.is_null() {
+            return SNF_ERR_NULL_POINTER;
         }
-        SNF_ERR_INTERNAL
+        // SAFETY: `out_written` is non-null (checked above) and writable by the # Safety contract.
+        unsafe {
+            *out_written = 0;
+        }
+        if handle.is_null() || out.is_null() || quality.is_null() || sharpness.is_null() {
+            return SNF_ERR_NULL_POINTER;
+        }
+        if version != 1 || struct_size != 56 {
+            return SNF_ERR_UNSUPPORTED_VERSION;
+        }
+        // SAFETY: valid caller storage and compile-time checked layout correspondence.
+        let (stream, out, quality, sharpness) = unsafe {
+            (
+                &mut (*handle).inner,
+                std::slice::from_raw_parts_mut(out.cast::<soneflow::StreamFrame>(), out_cap),
+                std::slice::from_raw_parts_mut(
+                    quality.cast::<soneflow::FrameQualityV1>(),
+                    quality_cap,
+                ),
+                std::slice::from_raw_parts_mut(sharpness, sharpness_cap),
+            )
+        };
+        match stream.flush_with_sharpness_din(out, quality, sharpness) {
+            Ok(written) => {
+                // SAFETY: `out_written` was checked non-null above and is writable by the # Safety contract.
+                unsafe {
+                    *out_written = written;
+                }
+                SNF_OK
+            }
+            Err(error) => error.code(),
+        }
     })
 }
 
@@ -789,8 +831,24 @@ pub unsafe extern "C" fn snf_sharpness_din_st(
     out_s: *mut f64,
 ) -> i32 {
     guarded(|| {
-        let _ = (signal, signal_len, fs, field_type, out_s);
-        SNF_ERR_INTERNAL
+        if signal.is_null() || out_s.is_null() {
+            return SNF_ERR_NULL_POINTER;
+        }
+        let Ok(field) = FieldType::try_from(field_type) else {
+            return SNF_ERR_INVALID_FIELD_TYPE;
+        };
+        // SAFETY: `signal` is non-null (checked above) and valid for `signal_len` reads by the # Safety contract.
+        let signal = unsafe { std::slice::from_raw_parts(signal, signal_len) };
+        match sharpness_din_st(signal, fs, field) {
+            Ok(s) => {
+                // SAFETY: `out_s` is non-null (checked above) and valid for one write by the # Safety contract.
+                unsafe {
+                    *out_s = s;
+                }
+                SNF_OK
+            }
+            Err(e) => e.code(),
+        }
     })
 }
 
@@ -819,8 +877,28 @@ pub unsafe extern "C" fn snf_sharpness_din_tv(
     out_s: *mut f64,
 ) -> i32 {
     guarded(|| {
-        let _ = (signal, signal_len, fs, field_type, out_s);
-        SNF_ERR_INTERNAL
+        if signal.is_null() || out_s.is_null() {
+            return SNF_ERR_NULL_POINTER;
+        }
+        let Ok(field) = FieldType::try_from(field_type) else {
+            return SNF_ERR_INVALID_FIELD_TYPE;
+        };
+        // SAFETY: `signal` is non-null (checked above) and valid for `signal_len` reads by the # Safety contract.
+        let signal = unsafe { std::slice::from_raw_parts(signal, signal_len) };
+        match sharpness_din_tv(signal, fs, field) {
+            Ok(s) => {
+                if s.len() != soneflow::zwtv_out_frames(signal_len) {
+                    return SNF_ERR_INTERNAL;
+                }
+                // SAFETY: `out_s` is non-null (checked above) and valid for
+                // `snf_zwtv_out_frames(signal_len)` writes (= `s.len()`, checked above) by the # Safety contract.
+                unsafe {
+                    std::ptr::copy_nonoverlapping(s.as_ptr(), out_s, s.len());
+                }
+                SNF_OK
+            }
+            Err(e) => e.code(),
+        }
     })
 }
 
