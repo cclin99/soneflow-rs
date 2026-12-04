@@ -435,3 +435,65 @@ fn t4_overflow_at_0_1_with_1e306_everywhere() {
     let result = tv(vec![1.0, 0.1], &[vec![0.5; 240], vec![1e306; 240]]).sharpness_din();
     assert_eq!(result, Err(Overflow { frame: 1 }));
 }
+
+// ---------------------------------------------------------------- numeric_fault
+
+/// The mapping of `numeric_fault` (`SharpnessInputError` of the signal
+/// functions to `InternalNumericFault` at stage `Output`), one call per
+/// variant, field by field.
+#[test]
+fn numeric_fault_maps_every_variant_to_internal_numeric_fault_at_output() {
+    use super::numeric_fault;
+    use crate::error::{NumericFaultReason, NumericFaultStage, SoneflowError};
+    let cases = [
+        (
+            Overflow { frame: 7 },
+            NumericFaultReason::AboveValidDomain,
+            7,
+            None,
+        ),
+        (
+            NonFinite {
+                frame: 3,
+                bark: Some(12),
+            },
+            NumericFaultReason::NonFinite,
+            3,
+            Some(12),
+        ),
+        (
+            Negative {
+                frame: 5,
+                bark: None,
+            },
+            NumericFaultReason::NegativeDomain,
+            5,
+            None,
+        ),
+        (
+            Shape {
+                frames: 2,
+                n_specific_len: 7,
+            },
+            NumericFaultReason::AboveValidDomain,
+            0,
+            None,
+        ),
+    ];
+    for (error, reason, index, band) in cases {
+        match numeric_fault(error) {
+            SoneflowError::InternalNumericFault {
+                stage,
+                reason: got_reason,
+                index: got_index,
+                band: got_band,
+            } => {
+                assert_eq!(stage, NumericFaultStage::Output, "{error:?}");
+                assert_eq!(got_reason, reason, "{error:?}");
+                assert_eq!(got_index, index, "{error:?}");
+                assert_eq!(got_band, band, "{error:?}");
+            }
+            other => panic!("{error:?} mapped to {other:?}"),
+        }
+    }
+}
