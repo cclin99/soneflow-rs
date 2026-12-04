@@ -91,5 +91,117 @@ fn bench_stream_push(c: &mut Criterion) {
     group.finish();
 }
 
-criterion_group!(benches, bench_zwtv_pipeline, bench_stream_push);
+fn bench_stream_push_quality(c: &mut Criterion) {
+    let signal = bench_signal();
+    let mut group = c.benchmark_group("stream_push_quality_10s_480chunk");
+    group.sample_size(10);
+    group.measurement_time(Duration::from_secs(6));
+    group.bench_function("scalar", |b| {
+        simd::set_force_scalar(true);
+        b.iter(|| {
+            let mut stream = ZwtvStream::new(FieldType::Free);
+            let mut out = [StreamFrame::default(); 64];
+            let mut quality = [soneflow::FrameQualityV1::default(); 64];
+            for chunk in signal.chunks(480) {
+                let written = stream
+                    .push_with_quality(black_box(chunk), &mut out, &mut quality)
+                    .expect("benchmark chunk is a valid quality push");
+                black_box(written);
+            }
+            black_box(
+                stream
+                    .flush_with_quality(&mut out, &mut quality)
+                    .expect("benchmark flush is a valid quality flush"),
+            )
+        })
+    });
+    simd::set_force_scalar(false);
+    group.bench_function(auto_dispatch_label(), |b| {
+        b.iter(|| {
+            simd::set_force_scalar(false);
+            let mut stream = ZwtvStream::new(FieldType::Free);
+            let mut out = [StreamFrame::default(); 64];
+            let mut quality = [soneflow::FrameQualityV1::default(); 64];
+            for chunk in signal.chunks(480) {
+                let written = stream
+                    .push_with_quality(black_box(chunk), &mut out, &mut quality)
+                    .expect("benchmark chunk is a valid quality push");
+                black_box(written);
+            }
+            black_box(
+                stream
+                    .flush_with_quality(&mut out, &mut quality)
+                    .expect("benchmark flush is a valid quality flush"),
+            )
+        })
+    });
+    group.finish();
+}
+
+fn bench_stream_push_sharpness(c: &mut Criterion) {
+    let signal = bench_signal();
+    let mut group = c.benchmark_group("stream_push_sharpness_10s_480chunk");
+    group.sample_size(10);
+    group.measurement_time(Duration::from_secs(6));
+    group.bench_function("scalar", |b| {
+        simd::set_force_scalar(true);
+        b.iter(|| {
+            let mut stream = ZwtvStream::new(FieldType::Free);
+            let mut out = [StreamFrame::default(); 64];
+            let mut quality = [soneflow::FrameQualityV1::default(); 64];
+            let mut sharpness = [0.0f64; 64];
+            for chunk in signal.chunks(480) {
+                let written = stream
+                    .push_with_sharpness_din(
+                        black_box(chunk),
+                        &mut out,
+                        &mut quality,
+                        &mut sharpness,
+                    )
+                    .expect("benchmark chunk is a valid sharpness push");
+                black_box(written);
+            }
+            black_box(
+                stream
+                    .flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)
+                    .expect("benchmark flush is a valid sharpness flush"),
+            )
+        })
+    });
+    simd::set_force_scalar(false);
+    group.bench_function(auto_dispatch_label(), |b| {
+        b.iter(|| {
+            simd::set_force_scalar(false);
+            let mut stream = ZwtvStream::new(FieldType::Free);
+            let mut out = [StreamFrame::default(); 64];
+            let mut quality = [soneflow::FrameQualityV1::default(); 64];
+            let mut sharpness = [0.0f64; 64];
+            for chunk in signal.chunks(480) {
+                let written = stream
+                    .push_with_sharpness_din(
+                        black_box(chunk),
+                        &mut out,
+                        &mut quality,
+                        &mut sharpness,
+                    )
+                    .expect("benchmark chunk is a valid sharpness push");
+                black_box(written);
+            }
+            black_box(
+                stream
+                    .flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)
+                    .expect("benchmark flush is a valid sharpness flush"),
+            )
+        })
+    });
+    group.finish();
+}
+
+criterion_group!(
+    benches,
+    bench_zwtv_pipeline,
+    bench_stream_push,
+    bench_stream_push_quality,
+    bench_stream_push_sharpness
+);
 criterion_main!(benches);
