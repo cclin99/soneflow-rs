@@ -516,7 +516,9 @@ impl ZwtvStream {
     /// use std::f64::consts::{PI, SQRT_2};
     ///
     /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
-    /// let chunk: Vec<f64> = (0..4_800)
+    /// // 4,824 samples = 201 internal frames: push writes 50 output frames,
+    /// // and output frame 50 (internal frame 200) stays held until flush.
+    /// let chunk: Vec<f64> = (0..4_824)
     ///     .map(|i| amplitude * (2.0 * PI * 1_000.0 * i as f64 / 48_000.0).sin())
     ///     .collect();
     /// let mut stream = ZwtvStream::new(FieldType::Free);
