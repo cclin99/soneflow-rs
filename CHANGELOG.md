@@ -79,6 +79,9 @@ or newer.
   `TypeError` for an integer `n` outside the range of `float`. The row on how
   often the sharpness stream calls compute the specific loudness says which
   frames count as computed: those whose calculation reaches the slopes stage.
+- The README's measured results (speed, agreement with MoSQITo) are those of
+  0.4.0, and the agreement section adds DIN 45692 sharpness from
+  `tools/compare_sharpness_mosqito.py`.
 - The roadmap's current state and execution order cover 0.4.0; the next main
   line is the aarch64 NEON kernel. The release checklist's measured-results
   step names 0.4.0.
