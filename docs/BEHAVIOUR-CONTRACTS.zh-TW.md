@@ -85,11 +85,17 @@
 | 極端輸入下，串流的尖銳度仍是有限、非負的值。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
 | C ABI 的尖銳度與 Rust 逐位元相同，批次與串流都是；出錯時回傳 Rust 的錯誤碼，不寫輸出。 | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`、`soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`、`soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`、`soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |
 
+模型的兩個性質，寫在這裡以免被當成錯誤：
+
+- 低於 0.1 sone 時，soneflow 與 MoSQITo 1.2.1 的穩態尖銳度不同：MoSQITo 在 `0 < N < 0.1` 時照公式給值，`N = 0` 時是 `NaN`；soneflow 在這裡給 `S = +0.0`，所以輸出一定是有限值。
+- 時變尖銳度在起音處有尖峰。分母是經過時間加權的總響度 `n`，分子用的比響度沒有時間加權（與 MoSQITo 相同），所以聲音剛開始的幾個 frame，`S` 會遠高於穩態值。
+
 ## 8. 還沒有測試的承諾
 
 - Python binding 在批次計算期間釋放 GIL。這可以在 `soneflow-py/src/lib.rs`（`detach`）看到，但沒有測試檢查。
 - C 標頭 `soneflow-ffi/include/soneflow.h` 與 Rust 宣告一致。CI 用 cbindgen 重新產生並在有差異時失敗；那是 CI 步驟，不是具名的測試。
 - 尖銳度與 MoSQITo 1.2.1 一致。這由 `tools/compare_sharpness_mosqito.py` 在本機量（需要 MoSQITo），不是 CI 測試。
+- 在 x86-64 與 aarch64 以外的目標上，`push_with_sharpness_din` 與 `flush_with_sharpness_din` 回傳 `UnsupportedEnvironment`，與 `push_with_quality` 相同。CI 只建置與測試 x86-64 和 aarch64，所以沒有測試在這類目標上執行。
 
 ## 9. 需要本機資料的測試
 

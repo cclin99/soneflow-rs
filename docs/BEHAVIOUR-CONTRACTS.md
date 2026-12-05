@@ -85,11 +85,17 @@ All tests listed here run without external data and run in CI, except where §9 
 | Stream sharpness stays finite and non-negative for extreme inputs. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
 | The C ABI gives the Rust sharpness bit for bit, batch and stream, and returns the Rust error codes without writing output on an error. | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`, `soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`, `soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`, `soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |
 
+Two properties of the model, stated so that they are not read as faults:
+
+- Below 0.1 sone soneflow differs from MoSQITo 1.2.1's stationary sharpness, which follows the formula for `0 < N < 0.1` and is `NaN` at `N = 0`; soneflow gives `S = +0.0` there, so its output is always finite.
+- Time-varying sharpness peaks at onsets. The denominator is the temporally weighted total loudness `n`, while the specific loudness in the numerator is not weighted over time (as in MoSQITo), so in the first frames after a sound starts `S` lies well above its steady value.
+
 ## 8. Promises without a test
 
 - The Python binding releases the GIL during batch work. This is visible in `soneflow-py/src/lib.rs` (`detach`) but no test checks it.
 - The C header `soneflow-ffi/include/soneflow.h` matches the Rust declarations. CI regenerates it with cbindgen and fails on a difference; that is a CI step, not a named test.
 - Sharpness agrees with MoSQITo 1.2.1. This is measured locally with `tools/compare_sharpness_mosqito.py`, which needs MoSQITo; it is not a CI test.
+- On targets other than x86-64 and aarch64, `push_with_sharpness_din` and `flush_with_sharpness_din` return `UnsupportedEnvironment`, as `push_with_quality` does. CI builds and tests only x86-64 and aarch64, so no test runs on such a target.
 
 ## 9. Tests that need local data
 

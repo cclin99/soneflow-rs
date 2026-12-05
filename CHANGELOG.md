@@ -35,6 +35,8 @@ happened in a private repository and is not published.
   - Time-varying sharpness peaks at onsets: the specific loudness in the
     numerator is not weighted over time, while the total loudness in the
     denominator is. This is a property of the model, as in MoSQITo.
+  - On targets other than x86-64 and aarch64 the two sharpness stream
+    methods return `UnsupportedEnvironment`, as `push_with_quality` does.
 - `tools/compare_sharpness_mosqito.py` compares sharpness with MoSQITo
   1.2.1 locally, on generated signals, and writes a JSON report with a
   PASS, FAIL or STOP verdict.
