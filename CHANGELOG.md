@@ -6,7 +6,16 @@ All notable changes to this project will be documented here. The project follows
 This repository restarts the version series at 0.1.0. Earlier development
 happened in a private repository and is not published.
 
-## Unreleased
+## 0.4.0 - 2026-12-05
+
+DIN 45692 sharpness, in Rust (batch and stream), through the C ABI and in
+Python. On aarch64 (Linux, and macOS on Apple Silicon), batch calls and the
+stream take the scalar fast path when the floating-point environment
+qualifies; output does not change. Loudness output is bit for bit that of
+0.3.0: the frozen output hashes are unchanged, and CI asserts them on Linux
+x86-64 and Linux aarch64. The public Rust API, C ABI v1 and the Python
+interface only gain additions. Building from source still requires Rust 1.88
+or newer.
 
 ### Added
 
@@ -53,6 +62,33 @@ happened in a private repository and is not published.
   disabled, the default-NaN and alternate handling modes off (flush-to-zero
   either way). Output is bit for bit unchanged. Any other environment
   still runs on the checked path.
+- The first line of the C header `soneflow-ffi/include/soneflow.h` uses `--`
+  instead of an em dash (U+2014), so the header is ASCII only. MSVC under the
+  CP950 or CP932 code page reported warning C4819 for it, which fails a build
+  with `/WX`. The ABI does not change.
+
+### Documentation
+
+- The README (both languages) and the crate README describe DIN 45692
+  sharpness; the README and the roadmap describe the aarch64 scalar fast
+  path.
+- The behaviour contracts have a sharpness section (section 7) with its
+  tests, two properties of the model and two limits of the interfaces: the
+  Bark positions are computed as `0.1 + (24 - 0.1)*i/239`, not with NumPy's
+  `linspace` as in MoSQITo, and Python `sharpness_din_from_loudness` raises
+  `TypeError` for an integer `n` outside the range of `float`. The row on how
+  often the sharpness stream calls compute the specific loudness says which
+  frames count as computed: those whose calculation reaches the slopes stage.
+- The roadmap's current state and execution order cover 0.4.0; the next main
+  line is the aarch64 NEON kernel. The release checklist's measured-results
+  step names 0.4.0.
+- The package descriptions of `soneflow` and of the Python binding
+  (`soneflow-py/Cargo.toml` and `pyproject.toml`) and the first sentence of
+  the crate README name DIN 45692 sharpness, and `CITATION.cff` lists
+  `DIN 45692` and `sharpness` among its keywords.
+
+### Tools
+
 - Lower the architecture gate's per-file limit on product code lines under
   `zwtv` from 740 to 550.
 - Validate bilingual behaviour-contract test references against Rust test
