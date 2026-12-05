@@ -1,0 +1,5 @@
+error: the argument '--in-place' cannot be used with '--jobs <JOBS>'
+
+Usage: cargo mutants --in-place --package <package> --file <FILE> --re <EXAMINE_RE> --exclude-re <EXCLUDE_RE> --no-shuffle --output <OUTPUT> --caught --unviable -- <CARGO_TEST_ARGS>...
+
+For more information, try '--help'.

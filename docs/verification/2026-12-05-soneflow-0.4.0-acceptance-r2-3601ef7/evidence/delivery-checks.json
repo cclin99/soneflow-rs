@@ -1,0 +1,70 @@
+{
+  "stage": "final delivery",
+  "redaction": [
+    {
+      "name": "redaction-normal",
+      "cwd": "<WORK_DIR>/repo",
+      "argv": [
+        "<WORK_DIR>/venv-py/Scripts/python.exe",
+        "tools/redact_paths.py",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7"
+      ],
+      "exit": 0,
+      "tail": [
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_353_col_22_001.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_353_col_22_002.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_356_col_26.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_356_col_26_001.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_356_col_26_002.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_359_col_28.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_359_col_28_001.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_359_col_28_002.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_544_col_9.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\log\\soneflow__src__zwtv__stream__mod.rs_line_544_col_9_001.log: 65 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutants.out\\outcomes.json: 121 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutation-command.json: 7 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\mutation-phase-commands.md: 1833 replaced",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7\\evidence\\python-freeze.log: 1 replaced",
+        "79 file(s) changed"
+      ]
+    },
+    {
+      "name": "redaction-strict",
+      "cwd": "<WORK_DIR>/repo",
+      "argv": [
+        "<WORK_DIR>/venv-py/Scripts/python.exe",
+        "tools/redact_paths.py",
+        "--check",
+        "--strict",
+        "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-r2-3601ef7"
+      ],
+      "exit": 0,
+      "tail": [
+        "clean"
+      ]
+    }
+  ],
+  "strict_clean": true,
+  "skipped": 0,
+  "warnings": 0,
+  "utf8_files_checked_before_this_summary": 238,
+  "extensions": {
+    ".md": 4,
+    ".log": 123,
+    ".json": 23,
+    ".py": 20,
+    ".txt": 8,
+    ".diff": 60
+  },
+  "binary_zip_non_utf8": [],
+  "replacement_char_files": [],
+  "regex_and_whitelist_preserved": true,
+  "note": "Original input/output/binary hashes retain original meaning. MANIFEST is generated after all redaction and hashes delivered bytes.",
+  "delivery_diff_review": {
+    "command_exit": 1,
+    "meaning": "expected entirely new delivery versus empty directory",
+    "all_entries_reviewed_as_new": true,
+    "format_review": "UTF-8 text only; no binary, ZIP, non-UTF8, NUL or replacement characters",
+    "prior_delivery_unchanged": true
+  }
+}

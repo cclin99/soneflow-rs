@@ -1,0 +1,14 @@
+{
+  "id": "B1",
+  "criterion": "BRIEF section 2.1(c): rounding must be correct; section 2.1(d): four sharpness numbers supported by independent JSON",
+  "source_commit": "03ee16cddbeb6ff00334cb4b11566c5cf069cee6",
+  "signal": "sine_4k_60",
+  "json_pointer": "/signals/sine_4k_60/stationary/end_to_end/max_rel_diff",
+  "actual_max_rel_diff": 8.146904925861459e-05,
+  "direct_two_significant_digits": "0.000081",
+  "python_format_2g": "8.1e-05",
+  "published_both_languages": "8.2e-5",
+  "verdict": "FAIL",
+  "explanation": "Nearest two-significant-digit rounding is 8.1e-5. Rounding first to 8.15e-5 and then to two digits would double-round to 8.2e-5; the README does not declare upward rounding. Its conservative magnitude does not satisfy the explicit rounding criterion.",
+  "stop_rule": "inputs/reports/plan-excerpt.md section 8: 金絲雀出現未被抓到的非等價突變（D-M 採甲或丙時），或驗收有阻擋項。"
+}

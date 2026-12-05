@@ -1,0 +1,5 @@
+{
+  "msvc_env_before_manual_redaction_sha256": "3291f814e8a8f76145afb07e587768a14f7ae8739f88f84fb1d2dffca0619dd5",
+  "action": "Removed inherited PATH entries unrelated to compiler/SDK initialization; retained compiler/SDK paths. The actual local compiler environment is unchanged.",
+  "extra_review": "Delivery will contain UTF-8 text/JSON only; no raw CP950, binary or ZIP."
+}

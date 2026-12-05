@@ -1,0 +1,21 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(1.0)
+@@ -225,17 +225,17 @@
+ 
+ /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient
+ /// that is not finite is `Overflow { frame }`.
+ fn frame_sharpness(
+     frame: usize,
+     n: f64,
+     n_specific: &[f64; N_BARK],
+ ) -> Result<f64, SharpnessInputError> {
+-    frame_quotient(n, n_specific).ok_or(SharpnessInputError::Overflow { frame })
++    Ok(1.0) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Maps a `SharpnessInputError` of `sharpness_din_st` / `sharpness_din_tv`
+ /// to `SoneflowError::InternalNumericFault` at stage `Output`.
+ ///
+ /// Unreachable by inference, so no test drives it; each arm says why:
+ /// - `Shape`: the batch loudness functions build `n_specific` with 240
+ ///   values per frame by construction.

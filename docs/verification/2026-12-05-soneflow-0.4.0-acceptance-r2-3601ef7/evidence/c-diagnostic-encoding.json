@@ -1,0 +1,7 @@
+{
+  "original_sha256": "8af8b8b5af4007e01e4ff934a270b7ea0c51eac9431ed7abb05d5632e3fc641c",
+  "actual_stdout_encoding": "utf-8",
+  "source_codepage": 950,
+  "initial_decode": "cp950 with replacement; corrected using original bytes without rerun",
+  "diagnostic": "smoke.c\r\ntests\\smoke.c(1): warning C4819: 檔案含有無法在目前字碼頁 (950) 中表示的字元。請以 Unicode 格式儲存檔案以防止資料遺失\r\n"
+}

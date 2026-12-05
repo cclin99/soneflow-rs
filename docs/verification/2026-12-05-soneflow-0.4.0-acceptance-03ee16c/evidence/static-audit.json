@@ -1,0 +1,1311 @@
+{
+  "crates": {
+    "soneflow/Cargo.toml": {
+      "name": "soneflow",
+      "version": "0.4.0",
+      "edition": "2021",
+      "rust-version": "1.88",
+      "description": "ISO 532-1:2017 Zwicker loudness (stationary + time-varying) and DIN 45692 sharpness; AVX2 on x86-64, scalar on aarch64",
+      "license": "Apache-2.0"
+    },
+    "soneflow-ffi/Cargo.toml": {
+      "name": "soneflow-ffi",
+      "version": "0.4.0",
+      "edition": "2021",
+      "rust-version": "1.88",
+      "description": "C ABI v1 for the soneflow crate",
+      "license": "Apache-2.0"
+    },
+    "soneflow-py/Cargo.toml": {
+      "name": "soneflow-py",
+      "version": "0.4.0",
+      "edition": "2021",
+      "rust-version": "1.88",
+      "description": "Python bindings for the soneflow crate (ISO 532-1:2017 Zwicker loudness and DIN 45692 sharpness)",
+      "license": "Apache-2.0"
+    }
+  },
+  "lock_versions": {
+    "cast": "0.3.0",
+    "soneflow": "0.4.0",
+    "soneflow-ffi": "0.4.0",
+    "soneflow-py": "0.4.0"
+  },
+  "header": {
+    "ascii": true,
+    "has_cr": false,
+    "sha256": "6e3bcc01672e8afa6ddc188e5f1d194e91fc40e2b0d352d2466ad9b3154349d5"
+  },
+  "soneflow-py/pyproject.toml_compatibility": true,
+  "soneflow-py/Cargo.toml_compatibility": true,
+  "changelog_tools_verbatim": true,
+  "docs/BEHAVIOUR-CONTRACTS.md_test_references_unchanged": true,
+  "docs/BEHAVIOUR-CONTRACTS.zh-TW.md_test_references_unchanged": true,
+  "ci": {
+    "metadata": {
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "headSha": "03ee16cddbeb6ff00334cb4b11566c5cf069cee6",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "test (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (ubuntu-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "name": "test (windows-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (ubuntu-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "name": "coverage-aarch64"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (windows-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "semver"
+        },
+        {
+          "conclusion": "success",
+          "name": "tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "test (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "name": "test (ubuntu-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (windows-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "name": "arch"
+        },
+        {
+          "conclusion": "success",
+          "name": "contracts"
+        }
+      ]
+    },
+    "log_sha256": "9b0770e2ca7496ff27f360b9fe9ebf54d6fe347e611ef52a95980c2660bc15db",
+    "selected_observations": [
+      {
+        "line": 789,
+        "job": "test (macos-15)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:33.0077770Z sharpness scalar: st=0x9b73795bfe1e8af7 tv=0x44af4988ab17daae tv_tail=0x08e1a883f34731ad"
+      },
+      {
+        "line": 791,
+        "job": "test (macos-15)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:33.0182710Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+      },
+      {
+        "line": 2516,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:03.4195341Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 2519,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:03.4197154Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 2520,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:03.4197627Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 2523,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:03.4199098Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486 (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 3626,
+        "job": "test (windows-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:28:11.4444895Z sharpness scalar: st=0x4304f899364ff4cf tv=0xcda358167dac76d7 tv_tail=0x5a431d6858b6489d"
+      },
+      {
+        "line": 3627,
+        "job": "test (windows-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:28:11.7696642Z sharpness avx2: st=0x4304f899364ff4cf tv=0x1f0a9c4e042a7bc7 tv_tail=0xc1d9f1e8751d3468"
+      },
+      {
+        "line": 3628,
+        "job": "test (windows-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:28:11.7698163Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+      },
+      {
+        "line": 4703,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:20.8931816Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 4706,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:20.8933617Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 4707,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:20.8933997Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 4710,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:20.8935214Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 6950,
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T12:26:53.2126719Z sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435"
+      },
+      {
+        "line": 6951,
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T12:26:53.2127481Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+      },
+      {
+        "line": 6952,
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T12:26:53.2128054Z sharpness hash gate: asserted [\"scalar\"]"
+      },
+      {
+        "line": 8249,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "﻿2026-12-05T12:25:40.6475512Z ##[group]Run baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)"
+      },
+      {
+        "line": 8250,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6476116Z baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)"
+      },
+      {
+        "line": 8251,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6476744Z cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev \"$baseline\""
+      },
+      {
+        "line": 8252,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6512634Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+      },
+      {
+        "line": 8253,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6512990Z env:"
+      },
+      {
+        "line": 8254,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6513198Z   CARGO_HOME: /home/runner/.cargo"
+      },
+      {
+        "line": 8255,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6513460Z   CARGO_INCREMENTAL: 0"
+      },
+      {
+        "line": 8256,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6513693Z   CARGO_TERM_COLOR: always"
+      },
+      {
+        "line": 8257,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:40.6513921Z ##[endgroup]"
+      },
+      {
+        "line": 8258,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:43.2290795Z      Cloning v0.3.0"
+      },
+      {
+        "line": 8259,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:43.8963822Z     Building soneflow v0.4.0 (current)"
+      },
+      {
+        "line": 8260,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:52.8992299Z        Built [   9.003s] (current)"
+      },
+      {
+        "line": 8261,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:52.8993193Z      Parsing soneflow v0.4.0 (current)"
+      },
+      {
+        "line": 8262,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:52.9127780Z       Parsed [   0.014s] (current)"
+      },
+      {
+        "line": 8263,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:53.0882956Z     Building soneflow v0.3.0 (baseline)"
+      },
+      {
+        "line": 8264,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:56.1258830Z        Built [   3.038s] (baseline)"
+      },
+      {
+        "line": 8265,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:56.1259840Z      Parsing soneflow v0.3.0 (baseline)"
+      },
+      {
+        "line": 8266,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:56.1375077Z       Parsed [   0.012s] (baseline)"
+      },
+      {
+        "line": 8267,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:56.1685406Z     Checking soneflow v0.3.0 -> v0.4.0 (assume patch change)"
+      },
+      {
+        "line": 8268,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:56.2771714Z      Checked [   0.109s] 229 checks: 229 pass, 31 skip"
+      },
+      {
+        "line": 8269,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:56.2772694Z      Summary no semver update required"
+      },
+      {
+        "line": 8270,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T12:25:56.2780506Z     Finished [  12.873s] soneflow"
+      },
+      {
+        "line": 9175,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "﻿2026-12-05T12:26:07.8425385Z ##[group]Run python tools/redact_paths.py --check --strict docs"
+      },
+      {
+        "line": 9176,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8425727Z python tools/redact_paths.py --check --strict docs"
+      },
+      {
+        "line": 9177,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8442011Z shell: /usr/bin/bash -e {0}"
+      },
+      {
+        "line": 9178,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8442217Z env:"
+      },
+      {
+        "line": 9179,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8442390Z   CARGO_HOME: /home/runner/.cargo"
+      },
+      {
+        "line": 9180,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8442591Z   CARGO_INCREMENTAL: 0"
+      },
+      {
+        "line": 9181,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8442786Z   CARGO_TERM_COLOR: always"
+      },
+      {
+        "line": 9182,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8443021Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 9183,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8443343Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig"
+      },
+      {
+        "line": 9184,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8443661Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 9185,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8443950Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 9186,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8444235Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 9187,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8444519Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib"
+      },
+      {
+        "line": 9188,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:07.8444758Z ##[endgroup]"
+      },
+      {
+        "line": 9189,
+        "job": "tools",
+        "step": "Run python tools/redact_paths.py --check --strict docs",
+        "text": "2026-12-05T12:26:21.1937093Z clean"
+      },
+      {
+        "line": 10036,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:22.7402118Z sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435"
+      },
+      {
+        "line": 10037,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:22.7402660Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+      },
+      {
+        "line": 10038,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:22.7402961Z sharpness hash gate: asserted [\"scalar\"]"
+      },
+      {
+        "line": 10378,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T12:27:29.1278764Z py-contract: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500"
+      },
+      {
+        "line": 10379,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T12:27:29.2051945Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537"
+      },
+      {
+        "line": 10380,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T12:27:29.5440514Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486"
+      },
+      {
+        "line": 11387,
+        "job": "test (ubuntu-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:50.0765914Z sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435"
+      },
+      {
+        "line": 11388,
+        "job": "test (ubuntu-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:50.3374152Z sharpness avx2: st=0x286a120386410eec tv=0x43764069325e0d74 tv_tail=0x5cc12bd5f92825d5"
+      },
+      {
+        "line": 11389,
+        "job": "test (ubuntu-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:50.3375242Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+      },
+      {
+        "line": 11391,
+        "job": "test (ubuntu-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T12:26:50.3376539Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+      },
+      {
+        "line": 11739,
+        "job": "test (ubuntu-latest)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T12:27:52.0350282Z py-contract: n=0x0903a8cd5d00e13d time=0xf076bcb342595537 frames=500"
+      },
+      {
+        "line": 11740,
+        "job": "test (ubuntu-latest)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T12:27:52.1034063Z py-contract mosqito_tail: n=0xd6208c5d3656eecb time=0xf076bcb342595537"
+      },
+      {
+        "line": 11741,
+        "job": "test (ubuntu-latest)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T12:27:52.3679123Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b"
+      },
+      {
+        "line": 12510,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:27:16.2060043Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 12513,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:27:16.2061442Z py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 12514,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:27:16.2062020Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 12517,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:27:16.2063379Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x7a7fe9f871202ba8 tv_tail=0x90044d44db50fb92 (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 13260,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:08.5427280Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 13263,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:08.5429920Z py-contract mosqito_tail: n=0x8347e1379f1f3f43 (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 13264,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:08.5430960Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 13267,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T12:26:08.5433100Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x1c64407c89268eb0 tv_tail=0xc0823640f5b0d1a3 (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 14464,
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T12:29:40.2428896Z sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435"
+      },
+      {
+        "line": 14465,
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T12:29:40.7349059Z sharpness avx2: st=0x286a120386410eec tv=0x43764069325e0d74 tv_tail=0x5cc12bd5f92825d5"
+      },
+      {
+        "line": 14466,
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T12:29:40.7350070Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+      },
+      {
+        "line": 14467,
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T12:29:40.7350699Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+      },
+      {
+        "line": 14664,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "﻿2026-12-05T12:29:54.0865209Z ##[group]Run python tools/arch_check.py --crap crap.json"
+      },
+      {
+        "line": 14665,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0865662Z python tools/arch_check.py --crap crap.json"
+      },
+      {
+        "line": 14666,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0887770Z shell: /usr/bin/bash -e {0}"
+      },
+      {
+        "line": 14667,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0888071Z env:"
+      },
+      {
+        "line": 14668,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0888283Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 14669,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0888516Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 14670,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0888769Z   CARGO_HOME: /home/runner/.cargo"
+      },
+      {
+        "line": 14671,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0889060Z   CARGO_INCREMENTAL: 0"
+      },
+      {
+        "line": 14672,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0889296Z   CARGO_TERM_COLOR: always"
+      },
+      {
+        "line": 14673,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0889547Z   CACHE_ON_FAILURE: false"
+      },
+      {
+        "line": 14674,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0889851Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 14675,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0890275Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig"
+      },
+      {
+        "line": 14676,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0890729Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 14677,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0891125Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 14678,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0891509Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 14679,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0891978Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib"
+      },
+      {
+        "line": 14680,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:54.0892319Z ##[endgroup]"
+      },
+      {
+        "line": 14681,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1969388Z src: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src  rules: /home/runner/work/soneflow-rs/soneflow-rs/tools/arch_rules.toml"
+      },
+      {
+        "line": 14682,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1970332Z modules: 73  edges: 220"
+      },
+      {
+        "line": 14683,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1970677Z cycles: PASS"
+      },
+      {
+        "line": 14684,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1970900Z layers: PASS"
+      },
+      {
+        "line": 14685,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1971574Z unruled: PASS"
+      },
+      {
+        "line": 14686,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1971800Z unsupported: PASS"
+      },
+      {
+        "line": 14687,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1972037Z crap: PASS"
+      },
+      {
+        "line": 14688,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1972247Z size: PASS"
+      },
+      {
+        "line": 14689,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1972457Z forbid: PASS"
+      },
+      {
+        "line": 14690,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1976000Z crap diagnostics: {'analyzed_files': 78, 'lcov_files': 64, 'matched_files': 63, 'source_only': {'count': 15, 'examples': ['/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/analytic.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/area_domain.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/cut_clamp.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/extremes.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/pieces.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/targeted.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/terminal_slice.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/numeric_guard/c4_tests.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/sharpness/tests.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/env_tests.rs']}, 'lcov_only': {'count': 1, 'examples': ['/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/tables.rs']}}"
+      },
+      {
+        "line": 14691,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1979978Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/analytic.rs: test-only module"
+      },
+      {
+        "line": 14692,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1980802Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/area_domain.rs: test-only module"
+      },
+      {
+        "line": 14693,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1981598Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/cut_clamp.rs: test-only module"
+      },
+      {
+        "line": 14694,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1982390Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/extremes.rs: test-only module"
+      },
+      {
+        "line": 14695,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1983175Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/pieces.rs: test-only module"
+      },
+      {
+        "line": 14696,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1983949Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/targeted.rs: test-only module"
+      },
+      {
+        "line": 14697,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1984965Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/terminal_slice.rs: test-only module"
+      },
+      {
+        "line": 14698,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1985774Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/numeric_guard/c4_tests.rs: test-only module"
+      },
+      {
+        "line": 14699,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1986706Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/sharpness/tests.rs: test-only module"
+      },
+      {
+        "line": 14700,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1987443Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/env_tests.rs: test-only module"
+      },
+      {
+        "line": 14701,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1988208Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/tests.rs: test-only module"
+      },
+      {
+        "line": 14702,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1988990Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/containment_tests.rs: test-only module"
+      },
+      {
+        "line": 14703,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1989746Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/env_tests.rs: test-only module"
+      },
+      {
+        "line": 14704,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1990498Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/sharpness_tests.rs: test-only module"
+      },
+      {
+        "line": 14705,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1991220Z   allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/tests.rs: test-only module"
+      },
+      {
+        "line": 14706,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1991762Z crap per crate: soneflow: 363, soneflow-ffi: 23"
+      },
+      {
+        "line": 14707,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1992128Z crap: 386 functions {'core': 40, 'zwtv': 260}, highest:"
+      },
+      {
+        "line": 14708,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1992547Z   CRAP 20.0 CC 4 cov 0.0 product_model core/calc_slopes/product.rs:10"
+      },
+      {
+        "line": 14709,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1993009Z   CRAP 13.0 CC 13 cov 96.55172413793103 run_unit zwtv/batch_checked/nl_unit.rs:50"
+      },
+      {
+        "line": 14710,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1993598Z   CRAP 12.2 CC 12 cov 89.83050847457628 FrameEmitter::emit zwtv/stream/emitter.rs:536"
+      },
+      {
+        "line": 14711,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1994148Z   CRAP 12.0 CC 12 cov 93.33333333333333 TolKernel::advance_sample_checked zwtv/stream/tol_stage.rs:379"
+      },
+      {
+        "line": 14712,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1994917Z   CRAP 10.0 CC 10 cov 96.15384615384616 TolBandState::advance_checked zwtv/third_octave_levels/scalar.rs:54"
+      },
+      {
+        "line": 14713,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1995666Z   CRAP 10.0 CC 10 cov 96.29629629629629 TwState::advance_checked zwtv/temporal_weighting.rs:65"
+      },
+      {
+        "line": 14714,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1996130Z   CRAP 10.0 CC 10 cov 100.0 loudness_zwst zwst/mod.rs:68"
+      },
+      {
+        "line": 14715,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1996530Z   CRAP 9.2 CC 9 cov 87.09677419354838 sos_mapped dsp/checked.rs:9"
+      },
+      {
+        "line": 14716,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1997005Z   CRAP 9.0 CC 9 cov 95.83333333333334 FrameEmitter::on_levels zwtv/stream/emitter.rs:192"
+      },
+      {
+        "line": 14717,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1997463Z   CRAP 9.0 CC 9 cov 95.83333333333334 band_rms zwst/checked.rs:25"
+      },
+      {
+        "line": 14718,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1997820Z largest files (non-test code lines):"
+      },
+      {
+        "line": 14719,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1998121Z   498 zwtv/stream/emitter.rs"
+      },
+      {
+        "line": 14720,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1998404Z   341 zwtv/stream/tol_stage.rs"
+      },
+      {
+        "line": 14721,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1998675Z   316 zwtv/nonlinear_decay/avx2.rs"
+      },
+      {
+        "line": 14722,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1998959Z   289 zwtv/stream/mod.rs"
+      },
+      {
+        "line": 14723,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1999218Z   271 zwtv/batch_checked/avx2.rs"
+      },
+      {
+        "line": 14724,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1999500Z   265 zwtv/third_octave_levels/avx2.rs"
+      },
+      {
+        "line": 14725,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.1999786Z   255 zwtv/stream/diagnostics.rs"
+      },
+      {
+        "line": 14726,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.2000049Z   245 tables.rs"
+      },
+      {
+        "line": 14727,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.2000288Z   243 tables_sharpness.rs"
+      },
+      {
+        "line": 14728,
+        "job": "arch",
+        "step": "Run python tools/arch_check.py --crap crap.json",
+        "text": "2026-12-05T12:29:56.2000545Z   239 numeric_guard.rs"
+      },
+      {
+        "line": 15020,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "﻿2026-12-05T12:29:55.8787158Z ##[group]Run python tools/contract_tests.py --lists test-lists"
+      },
+      {
+        "line": 15021,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8787564Z python tools/contract_tests.py --lists test-lists"
+      },
+      {
+        "line": 15022,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8829566Z shell: /usr/bin/bash -e {0}"
+      },
+      {
+        "line": 15023,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8829803Z env:"
+      },
+      {
+        "line": 15024,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8830022Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 15025,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8830350Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig"
+      },
+      {
+        "line": 15026,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8830663Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 15027,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8830960Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 15028,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8831271Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64"
+      },
+      {
+        "line": 15029,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8831703Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib"
+      },
+      {
+        "line": 15030,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:55.8832146Z ##[endgroup]"
+      },
+      {
+        "line": 15031,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4975954Z list test-lists/test-list-ffi-macos-15/ffi.jsonl: 29 tests"
+      },
+      {
+        "line": 15032,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4976695Z list test-lists/test-list-ffi-ubuntu-24.04-arm/ffi.jsonl: 29 tests"
+      },
+      {
+        "line": 15033,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4977403Z list test-lists/test-list-ffi-ubuntu-latest/ffi.jsonl: 29 tests"
+      },
+      {
+        "line": 15034,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4977939Z list test-lists/test-list-ffi-windows-latest/ffi.jsonl: 29 tests"
+      },
+      {
+        "line": 15035,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4978456Z list test-lists/test-list-py-macos-15/pytest.jsonl: 84 tests"
+      },
+      {
+        "line": 15036,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4978988Z list test-lists/test-list-py-ubuntu-24.04-arm/pytest.jsonl: 84 tests"
+      },
+      {
+        "line": 15037,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4979543Z list test-lists/test-list-py-ubuntu-latest/pytest.jsonl: 84 tests"
+      },
+      {
+        "line": 15038,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4980079Z list test-lists/test-list-py-windows-latest/pytest.jsonl: 84 tests"
+      },
+      {
+        "line": 15039,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4980620Z list test-lists/test-list-test-macos-15/hash-gate.jsonl: 1 tests"
+      },
+      {
+        "line": 15040,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4981156Z list test-lists/test-list-test-macos-15/integration.jsonl: 38 tests"
+      },
+      {
+        "line": 15041,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4981683Z list test-lists/test-list-test-macos-15/internals.jsonl: 43 tests"
+      },
+      {
+        "line": 15042,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4982161Z list test-lists/test-list-test-macos-15/lib.jsonl: 173 tests"
+      },
+      {
+        "line": 15043,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4982959Z list test-lists/test-list-test-ubuntu-24.04-arm/hash-gate.jsonl: 1 tests"
+      },
+      {
+        "line": 15044,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4983755Z list test-lists/test-list-test-ubuntu-24.04-arm/integration.jsonl: 38 tests"
+      },
+      {
+        "line": 15045,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4984315Z list test-lists/test-list-test-ubuntu-24.04-arm/internals.jsonl: 43 tests"
+      },
+      {
+        "line": 15046,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4984890Z list test-lists/test-list-test-ubuntu-24.04-arm/lib.jsonl: 173 tests"
+      },
+      {
+        "line": 15047,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4985409Z list test-lists/test-list-test-ubuntu-latest/hash-gate.jsonl: 1 tests"
+      },
+      {
+        "line": 15048,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4985966Z list test-lists/test-list-test-ubuntu-latest/integration.jsonl: 37 tests"
+      },
+      {
+        "line": 15049,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4986540Z list test-lists/test-list-test-ubuntu-latest/internals.jsonl: 45 tests"
+      },
+      {
+        "line": 15050,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4987551Z list test-lists/test-list-test-ubuntu-latest/lib.jsonl: 186 tests"
+      },
+      {
+        "line": 15051,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4988102Z list test-lists/test-list-test-windows-latest/hash-gate.jsonl: 1 tests"
+      },
+      {
+        "line": 15052,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4988669Z list test-lists/test-list-test-windows-latest/integration.jsonl: 37 tests"
+      },
+      {
+        "line": 15053,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4989250Z list test-lists/test-list-test-windows-latest/internals.jsonl: 45 tests"
+      },
+      {
+        "line": 15054,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4989819Z list test-lists/test-list-test-windows-latest/lib.jsonl: 186 tests"
+      },
+      {
+        "line": 15055,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4990291Z contract_tests: matched 159/159 references"
+      },
+      {
+        "line": 15056,
+        "job": "contracts",
+        "step": "Run python tools/contract_tests.py --lists test-lists",
+        "text": "2026-12-05T12:29:56.4990657Z contract_tests: ok (159 tests)"
+      }
+    ]
+  },
+  "criterion_medians_ms": {
+    "estimates\\filter_bank\\filter_bank_10s_t12__avx2__480000.json": 5.384754761904762,
+    "estimates\\filter_bank\\filter_bank_10s_t12__scalar__480000.json": 12.875898710317461,
+    "estimates\\t12\\stream_push_10s_480chunk__avx2.json": 74.17981909722222,
+    "estimates\\t12\\stream_push_10s_480chunk__scalar.json": 172.40219404761905,
+    "estimates\\t12\\stream_push_quality_10s_480chunk__avx2.json": 74.25104,
+    "estimates\\t12\\stream_push_quality_10s_480chunk__scalar.json": 173.1431861111111,
+    "estimates\\t12\\stream_push_sharpness_10s_480chunk__avx2.json": 76.29859833333335,
+    "estimates\\t12\\stream_push_sharpness_10s_480chunk__scalar.json": 175.1976883333333,
+    "estimates\\t12\\zwtv_10s_t12__avx2__480000.json": 27.998031944444445,
+    "estimates\\t12\\zwtv_10s_t12__scalar__480000.json": 40.88211560846561,
+    "estimates\\t1_run1\\avx2.json": 92.2134,
+    "estimates\\t1_run1\\scalar.json": 186.3905,
+    "estimates\\t1_run2\\avx2.json": 91.519178125,
+    "estimates\\t1_run2\\scalar.json": 183.5998958333333,
+    "estimates\\t1_run3\\avx2.json": 91.4448625,
+    "estimates\\t1_run3\\scalar.json": 182.659215
+  },
+  "mstat_equal": true,
+  "ab_recalculation": {
+    "rows": 60,
+    "rounds": 30,
+    "alternating_order": true,
+    "duplicates": false,
+    "old_mean_ms": 90.94737740013227,
+    "new_mean_ms": 90.83304696130952,
+    "dbar_ms": -0.11433043882275294,
+    "sample_sd_ms": 0.42809219818066,
+    "se_ms": 0.07815858454517317,
+    "upper_ms": 0.018460996319496284,
+    "upper_pct": 0.020298547189849407
+  },
+  "tarball_sha256": "50c0ebdc5102c67cfe4362178ce07d7e6b3211d7cb3e6051082e503ff019f16f",
+  "tripwire": {
+    "batch_scalar": {
+      "new_ms": 183.5998958333333,
+      "baseline_ms": 181.193,
+      "pct": 1.3283602751393842
+    },
+    "stream_scalar": {
+      "new_ms": 172.40219404761905,
+      "baseline_ms": 173.33,
+      "pct": -0.5352829587382257
+    },
+    "batch_avx2": {
+      "new_ms": 91.519178125,
+      "baseline_ms": 89.66,
+      "pct": 2.073587023198753
+    },
+    "stream_avx2": {
+      "new_ms": 74.17981909722222,
+      "baseline_ms": 73.564,
+      "pct": 0.8371201908844439
+    }
+  },
+  "tripwire_readme_rounded": {
+    "batch_scalar": {
+      "baseline_ms": 181.2,
+      "new_ms": 183.5998958333333,
+      "pct": 1.3244458241353785
+    },
+    "batch_avx2": {
+      "baseline_ms": 89.7,
+      "new_ms": 91.519178125,
+      "pct": 2.0280692586398974
+    },
+    "stream_scalar": {
+      "baseline_ms": 173.3,
+      "new_ms": 172.40219404761905,
+      "pct": -0.5180646003352329
+    },
+    "stream_avx2": {
+      "baseline_ms": 73.6,
+      "new_ms": 74.17981909722222,
+      "pct": 0.7877976864432368
+    }
+  },
+  "compare_accuracy_lines_equal": true,
+  "python_middle_run": {
+    "means_seconds": [
+      "0.008042",
+      "0.007952",
+      "0.008378"
+    ],
+    "selected_run": 1,
+    "mean_ms": 8.042,
+    "sd_ms": 0.478,
+    "mosq_mean_s": 6.686955,
+    "mosq_sd_s": 0.017709,
+    "speed_ratio": 831.54,
+    "real_time_soneflow": 373.0565,
+    "real_time_mosqito": 0.4486
+  },
+  "discarded_set2": {
+    "discarded_t1_set2\\t1_run1\\avx2.json": 93.96095833333334,
+    "discarded_t1_set2\\t1_run1\\scalar.json": 182.2203119047619,
+    "discarded_t1_set2\\t1_run2\\avx2.json": 90.81032291666666,
+    "discarded_t1_set2\\t1_run2\\scalar.json": 183.4554125,
+    "discarded_t1_set2\\t1_run3\\avx2.json": 92.9522525,
+    "discarded_t1_set2\\t1_run3\\scalar.json": 183.02223428571426
+  },
+  "tracked_inventory_review": {
+    "count_excluding_old_verification": 211,
+    "data_private_paths": [],
+    "binary_archive_candidates": [],
+    "credential_name_candidates": []
+  }
+}

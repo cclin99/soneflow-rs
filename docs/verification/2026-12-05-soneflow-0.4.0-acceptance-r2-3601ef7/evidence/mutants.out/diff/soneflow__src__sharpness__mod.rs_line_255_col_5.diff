@@ -1,0 +1,34 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace numeric_fault -> SoneflowError with Default::default()
+@@ -247,30 +247,13 @@
+ ///   `max(w) * 240 * N'_max`, `max(w) ~= 1.4644`) stays finite. The divisor
+ ///   is `n >= 0.1` (a smaller `n` gives 0 without dividing). A time-varying
+ ///   frame also has the temporal-weighting lower bound `n >= 0.47 * bf.0 *
+ ///   N_inst ~= 0.00278 * N_inst`, where `N_inst` is the unweighted total of
+ ///   the same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935`
+ ///   (`zwtv/temporal_weighting.rs`, `advance`): the quotient stays within a
+ ///   factor of about 1 / 0.00278 of the unweighted (instantaneous) sharpness.
+ fn numeric_fault(error: SharpnessInputError) -> SoneflowError {
+-    let (reason, index, band) = match error {
+-        SharpnessInputError::Overflow { frame } => {
+-            (NumericFaultReason::AboveValidDomain, frame, None)
+-        }
+-        SharpnessInputError::NonFinite { frame, bark } => {
+-            (NumericFaultReason::NonFinite, frame, bark)
+-        }
+-        SharpnessInputError::Negative { frame, bark } => {
+-            (NumericFaultReason::NegativeDomain, frame, bark)
+-        }
+-        SharpnessInputError::Shape { .. } => (NumericFaultReason::AboveValidDomain, 0, None),
+-    };
+-    SoneflowError::InternalNumericFault {
+-        stage: NumericFaultStage::Output,
+-        reason,
+-        index,
+-        band,
+-    }
++    Default::default() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ #[cfg(test)]
+ mod tests;

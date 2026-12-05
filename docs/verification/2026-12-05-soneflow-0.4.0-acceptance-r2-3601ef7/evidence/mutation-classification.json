@@ -1,0 +1,15 @@
+{
+  "unviable": [
+    {
+      "name": "soneflow/src/sharpness/mod.rs:255:5: replace numeric_fault -> SoneflowError with Default::default()",
+      "build_exit": 101,
+      "compiler": "E0277: SoneflowError does not implement Default",
+      "test_executed": false,
+      "classification": "Invalid generated program; not caught, not missed, and not evidence that the registered unreachable mapping branch was exercised.",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_255_col_5.log"
+    }
+  ],
+  "missed": [],
+  "timeout": [],
+  "status": "final; all 60 outcomes reviewed"
+}

@@ -1,0 +1,132 @@
+
+*** soneflow/src/sharpness/mod.rs:255:5: replace numeric_fault -> SoneflowError with Default::default()
+
+*** mutation diff:
+--- soneflow/src/sharpness/mod.rs
++++ replace numeric_fault -> SoneflowError with Default::default()
+@@ -247,30 +247,13 @@
+ ///   `max(w) * 240 * N'_max`, `max(w) ~= 1.4644`) stays finite. The divisor
+ ///   is `n >= 0.1` (a smaller `n` gives 0 without dividing). A time-varying
+ ///   frame also has the temporal-weighting lower bound `n >= 0.47 * bf.0 *
+ ///   N_inst ~= 0.00278 * N_inst`, where `N_inst` is the unweighted total of
+ ///   the same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935`
+ ///   (`zwtv/temporal_weighting.rs`, `advance`): the quotient stays within a
+ ///   factor of about 1 / 0.00278 of the unweighted (instantaneous) sharpness.
+ fn numeric_fault(error: SharpnessInputError) -> SoneflowError {
+-    let (reason, index, band) = match error {
+-        SharpnessInputError::Overflow { frame } => {
+-            (NumericFaultReason::AboveValidDomain, frame, None)
+-        }
+-        SharpnessInputError::NonFinite { frame, bark } => {
+-            (NumericFaultReason::NonFinite, frame, bark)
+-        }
+-        SharpnessInputError::Negative { frame, bark } => {
+-            (NumericFaultReason::NegativeDomain, frame, bark)
+-        }
+-        SharpnessInputError::Shape { .. } => (NumericFaultReason::AboveValidDomain, 0, None),
+-    };
+-    SoneflowError::InternalNumericFault {
+-        stage: NumericFaultStage::Output,
+-        reason,
+-        index,
+-        band,
+-    }
++    Default::default() /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ #[cfg(test)]
+ mod tests;
+
+
+*** <USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe test --no-run --verbose --package=soneflow@0.4.0 --lib --test=sharpness --test=stream_sharpness --test=hash_gate --test=api_errors --offline
+       Fresh unicode-ident v1.0.24
+       Fresh windows-link v0.2.1
+       Fresh either v1.16.0
+       Fresh proc-macro2 v1.0.106
+       Fresh windows-sys v0.61.2
+       Fresh autocfg v1.5.1
+       Fresh cfg-if v1.0.4
+       Fresh quote v1.0.46
+       Fresh crossbeam-utils v0.8.22
+       Fresh serde_core v1.0.228
+       Fresh winapi-util v0.1.11
+       Fresh zmij v1.0.21
+       Fresh itoa v1.0.18
+       Fresh anstyle v1.0.14
+       Fresh regex-syntax v0.8.11
+       Fresh memchr v2.8.2
+       Fresh clap_lex v1.1.0
+       Fresh syn v2.0.119
+       Fresh crossbeam-epoch v0.9.20
+       Fresh plotters-backend v0.3.7
+       Fresh ciborium-io v0.2.2
+       Fresh regex-automata v0.4.14
+       Fresh same-file v1.0.6
+       Fresh clap_builder v4.6.0
+       Fresh itertools v0.10.5
+       Fresh cast v0.3.0
+       Fresh is-terminal v0.4.17
+       Fresh zerocopy-derive v0.8.52
+       Fresh crossbeam-deque v0.8.7
+       Fresh serde_derive v1.0.228
+       Fresh thiserror-impl v1.0.69
+       Fresh plotters-svg v0.3.7
+       Fresh serde_json v1.0.150
+       Fresh num-traits v0.2.19
+       Fresh regex v1.12.4
+       Fresh walkdir v2.5.0
+       Fresh clap v4.6.1
+       Fresh criterion-plot v0.5.0
+       Fresh oorandom v11.1.5
+       Fresh once_cell v1.21.4
+       Fresh zerocopy v0.8.52
+       Fresh serde v1.0.228
+       Fresh rayon-core v1.13.0
+       Fresh thiserror v1.0.69
+       Fresh plotters v0.3.7
+       Fresh anes v0.1.6
+       Fresh hound v3.5.1
+       Fresh half v2.7.1
+       Fresh rayon v1.12.0
+       Fresh tinytemplate v1.2.1
+       Fresh ciborium-ll v0.2.2
+       Dirty soneflow v0.4.0 (<WORK_DIR>\mut2\soneflow): the file `soneflow\src\sharpness\mod.rs` has changed (13440956299.106401600s, 1m 40s after last build at 13440956199.930577300s)
+   Compiling soneflow v0.4.0 (<WORK_DIR>\mut2\soneflow)
+       Fresh ciborium v0.2.2
+       Fresh criterion v0.5.1
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name soneflow --edition=2021 soneflow\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=d95e0303d8b12cae -C extra-filename=-0c80a55abd1dd77c --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern criterion=<WORK_DIR>\mut2-target\debug\deps\libcriterion-8f31e912f0d22224.rlib --extern hound=<WORK_DIR>\mut2-target\debug\deps\libhound-e0454054ad1b5f3c.rlib --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rlib --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rlib`
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name soneflow --edition=2021 soneflow\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=2666eb2dcd74a31f -C extra-filename=-e8dc770d634661cf --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rmeta --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rmeta`
+warning: unused imports: `NumericFaultReason` and `NumericFaultStage`
+ --> soneflow\src\sharpness\mod.rs:9:20
+  |
+9 | use crate::error::{NumericFaultReason, NumericFaultStage, SharpnessInputError, SoneflowError};
+  |                    ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: the trait bound `SoneflowError: Default` is not satisfied
+   --> soneflow\src\sharpness\mod.rs:255:5
+    |
+255 |     Default::default() /* ~ changed by cargo-mutants ~ */
+    |     ^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `Default` is not implemented for `SoneflowError`
+   --> soneflow\src\error.rs:99:1
+    |
+ 99 | pub enum SoneflowError {
+    | ^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `soneflow` (lib) generated 1 warning
+error: could not compile `soneflow` (lib) due to 1 previous error; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name soneflow --edition=2021 soneflow\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=2666eb2dcd74a31f -C extra-filename=-e8dc770d634661cf --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rmeta --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rmeta` (exit code: 1)
+warning: build failed, waiting for other jobs to finish...
+warning: `soneflow` (lib test) generated 1 warning (1 duplicate)
+error: could not compile `soneflow` (lib test) due to 1 previous error; 1 warning emitted
+
+Caused by:
+  process didn't exit successfully: `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name soneflow --edition=2021 soneflow\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=d95e0303d8b12cae -C extra-filename=-0c80a55abd1dd77c --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern criterion=<WORK_DIR>\mut2-target\debug\deps\libcriterion-8f31e912f0d22224.rlib --extern hound=<WORK_DIR>\mut2-target\debug\deps\libhound-e0454054ad1b5f3c.rlib --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rlib --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rlib` (exit code: 1)
+
+*** result: Failure(101)

@@ -1,0 +1,64 @@
+Found 60 mutants to test
+ok       Unmutated baseline in 0s build + 103s test
+ INFO Auto-set test timeout to 520s
+caught   soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(0.0) in 1s build + 137s test
+caught   soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(1.0) in 1s build + 128s test
+caught   soneflow/src/sharpness/mod.rs:51:29: replace != with == in LoudnessStationary::sharpness_din in 1s build + 127s test
+caught   soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![]) in 2s build + 100s test
+caught   soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![0.0]) in 1s build + 99s test
+caught   soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![1.0]) in 1s build + 101s test
+caught   soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![-1.0]) in 1s build + 99s test
+caught   soneflow/src/sharpness/mod.rs:107:39: replace != with == in LoudnessTimeVarying::sharpness_din in 2s build + 98s test
+caught   soneflow/src/sharpness/mod.rs:114:70: replace + with - in LoudnessTimeVarying::sharpness_din in 1s build + 97s test
+caught   soneflow/src/sharpness/mod.rs:114:70: replace + with * in LoudnessTimeVarying::sharpness_din in 1s build + 96s test
+caught   soneflow/src/sharpness/mod.rs:114:61: replace * with + in LoudnessTimeVarying::sharpness_din in 1s build + 98s test
+caught   soneflow/src/sharpness/mod.rs:114:61: replace * with / in LoudnessTimeVarying::sharpness_din in 1s build + 101s test
+caught   soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(0.0) in 1s build + 126s test
+caught   soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(1.0) in 1s build + 123s test
+caught   soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(-1.0) in 1s build + 125s test
+caught   soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![]) in 1s build + 126s test
+caught   soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![0.0]) in 1s build + 126s test
+caught   soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![1.0]) in 2s build + 125s test
+caught   soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![-1.0]) in 2s build + 126s test
+caught   soneflow/src/sharpness/mod.rs:212:5: replace validate_frame -> Result<(), SharpnessInputError> with Ok(()) in 1s build + 125s test
+caught   soneflow/src/sharpness/mod.rs:217:5: replace check_value -> Result<(), SharpnessInputError> with Ok(()) in 2s build + 127s test
+caught   soneflow/src/sharpness/mod.rs:217:8: delete ! in check_value in 1s build + 99s test
+caught   soneflow/src/sharpness/mod.rs:219:21: replace < with == in check_value in 1s build + 98s test
+caught   soneflow/src/sharpness/mod.rs:219:21: replace < with > in check_value in 2s build + 97s test
+caught   soneflow/src/sharpness/mod.rs:219:21: replace < with <= in check_value in 1s build + 96s test
+caught   soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(0.0) in 2s build + 98s test
+caught   soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(1.0) in 1s build + 100s test
+caught   soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(-1.0) in 1s build + 97s test
+unviable soneflow/src/sharpness/mod.rs:255:5: replace numeric_fault -> SoneflowError with Default::default() in 0s build
+caught   soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with None in 2s build + 71s test
+caught   soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(0.0) in 2s build + 77s test
+caught   soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(1.0) in 1s build + 79s test
+caught   soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(-1.0) in 1s build + 75s test
+caught   soneflow/src/core/sharpness.rs:27:10: replace < with == in sharpness_din in 2s build + 96s test
+caught   soneflow/src/core/sharpness.rs:27:10: replace < with > in sharpness_din in 1s build + 72s test
+caught   soneflow/src/core/sharpness.rs:27:10: replace < with <= in sharpness_din in 1s build + 126s test
+caught   soneflow/src/core/sharpness.rs:32:13: replace += with -= in sharpness_din in 1s build + 74s test
+caught   soneflow/src/core/sharpness.rs:32:13: replace += with *= in sharpness_din in 1s build + 74s test
+caught   soneflow/src/core/sharpness.rs:32:18: replace * with + in sharpness_din in 1s build + 128s test
+caught   soneflow/src/core/sharpness.rs:32:18: replace * with / in sharpness_din in 1s build + 71s test
+caught   soneflow/src/core/sharpness.rs:34:24: replace / with % in sharpness_din in 1s build + 127s test
+caught   soneflow/src/core/sharpness.rs:34:24: replace / with * in sharpness_din in 1s build + 127s test
+caught   soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0) in 2s build + 83s test
+caught   soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1) in 1s build + 112s test
+caught   soneflow/src/zwtv/stream/mod.rs:353:22: replace < with == in ZwtvStream::push_with_sharpness_din in 1s build + 74s test
+caught   soneflow/src/zwtv/stream/mod.rs:353:22: replace < with > in ZwtvStream::push_with_sharpness_din in 1s build + 103s test
+caught   soneflow/src/zwtv/stream/mod.rs:353:22: replace < with <= in ZwtvStream::push_with_sharpness_din in 1s build + 71s test
+caught   soneflow/src/zwtv/stream/mod.rs:356:26: replace < with == in ZwtvStream::push_with_sharpness_din in 1s build + 74s test
+caught   soneflow/src/zwtv/stream/mod.rs:356:26: replace < with > in ZwtvStream::push_with_sharpness_din in 1s build + 102s test
+caught   soneflow/src/zwtv/stream/mod.rs:356:26: replace < with <= in ZwtvStream::push_with_sharpness_din in 1s build + 73s test
+caught   soneflow/src/zwtv/stream/mod.rs:359:28: replace < with == in ZwtvStream::push_with_sharpness_din in 1s build + 74s test
+caught   soneflow/src/zwtv/stream/mod.rs:359:28: replace < with > in ZwtvStream::push_with_sharpness_din in 1s build + 101s test
+caught   soneflow/src/zwtv/stream/mod.rs:359:28: replace < with <= in ZwtvStream::push_with_sharpness_din in 1s build + 74s test
+caught   soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0) in 1s build + 75s test
+caught   soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1) in 1s build + 73s test
+caught   soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with true in 1s build + 137s test
+caught   soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with false in 1s build + 86s test
+caught   soneflow/src/zwtv/stream/emitter.rs:401:19: replace && with || in FrameEmitter::wants_spec in 1s build + 127s test
+caught   soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 0.0 in 1s build + 135s test
+caught   soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 1.0 in 1s build + 76s test
+60 mutants tested in 2h: 59 caught, 1 unviable

@@ -1,0 +1,21 @@
+--- soneflow/src/core/sharpness.rs
++++ replace += with -= in sharpness_din
+@@ -24,17 +24,17 @@
+ /// overflow for any value the batch loudness can produce. `None` is still
+ /// returned, not hidden, if it ever does.
+ pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {
+     if n < 0.1 {
+         return Some(0.0);
+     }
+     let mut sum = 0.0;
+     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {
+-        sum += w * v;
++        sum -= /* ~ changed by cargo-mutants ~ */ w * v;
+     }
+     let quotient = sum / n;
+     quotient.is_finite().then_some(quotient)
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::sharpness_din;

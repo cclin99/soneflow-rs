@@ -1,0 +1,29 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(0.0)
+@@ -42,25 +42,17 @@
+     /// };
+     /// let low = loudness_zwst(&tone(1_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;
+     /// let high = loudness_zwst(&tone(8_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;
+     /// assert!(low > 0.5 && low < 2.0, "S = {low} acum");
+     /// assert!(high > low);
+     /// # Ok::<(), Box<dyn std::error::Error>>(())
+     /// ```
+     pub fn sharpness_din(&self) -> Result<f64, SharpnessInputError> {
+-        let n_specific = &self.n_specific;
+-        if n_specific.len() != N_BARK {
+-            return Err(SharpnessInputError::Shape {
+-                frames: 1,
+-                n_specific_len: n_specific.len(),
+-            });
+-        }
+-        validate_frame(0, self.n, |bark| n_specific[bark])?;
+-        frame_sharpness(0, self.n, &std::array::from_fn(|bark| n_specific[bark]))
++        Ok(0.0) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ impl LoudnessTimeVarying {
+     /// DIN 45692 sharpness of every frame of this result, in acum; one value
+     /// per element of `n`.
+     ///
+     /// Frame `j` uses `n[j]` and the specific loudness `n_specific[i *

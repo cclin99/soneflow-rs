@@ -1,0 +1,1922 @@
+[
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(0.0)\n@@ -42,25 +42,17 @@\n     /// };\n     /// let low = loudness_zwst(&tone(1_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;\n     /// let high = loudness_zwst(&tone(8_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;\n     /// assert!(low > 0.5 && low < 2.0, \"S = {low} acum\");\n     /// assert!(high > low);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<f64, SharpnessInputError> {\n-        let n_specific = &self.n_specific;\n-        if n_specific.len() != N_BARK {\n-            return Err(SharpnessInputError::Shape {\n-                frames: 1,\n-                n_specific_len: n_specific.len(),\n-            });\n-        }\n-        validate_frame(0, self.n, |bark| n_specific[bark])?;\n-        frame_sharpness(0, self.n, &std::array::from_fn(|bark| n_specific[bark]))\n+        Ok(0.0) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl LoudnessTimeVarying {\n     /// DIN 45692 sharpness of every frame of this result, in acum; one value\n     /// per element of `n`.\n     ///\n     /// Frame `j` uses `n[j]` and the specific loudness `n_specific[i *\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessStationary::sharpness_din",
+      "return_type": "-> Result<f64, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 59
+        },
+        "start": {
+          "column": 5,
+          "line": 18
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(0.0)",
+    "package": "soneflow",
+    "replacement": "Ok(0.0)",
+    "span": {
+      "end": {
+        "column": 82,
+        "line": 58
+      },
+      "start": {
+        "column": 9,
+        "line": 50
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(1.0)\n@@ -42,25 +42,17 @@\n     /// };\n     /// let low = loudness_zwst(&tone(1_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;\n     /// let high = loudness_zwst(&tone(8_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;\n     /// assert!(low > 0.5 && low < 2.0, \"S = {low} acum\");\n     /// assert!(high > low);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<f64, SharpnessInputError> {\n-        let n_specific = &self.n_specific;\n-        if n_specific.len() != N_BARK {\n-            return Err(SharpnessInputError::Shape {\n-                frames: 1,\n-                n_specific_len: n_specific.len(),\n-            });\n-        }\n-        validate_frame(0, self.n, |bark| n_specific[bark])?;\n-        frame_sharpness(0, self.n, &std::array::from_fn(|bark| n_specific[bark]))\n+        Ok(1.0) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n impl LoudnessTimeVarying {\n     /// DIN 45692 sharpness of every frame of this result, in acum; one value\n     /// per element of `n`.\n     ///\n     /// Frame `j` uses `n[j]` and the specific loudness `n_specific[i *\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessStationary::sharpness_din",
+      "return_type": "-> Result<f64, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 59
+        },
+        "start": {
+          "column": 5,
+          "line": 18
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(1.0)",
+    "package": "soneflow",
+    "replacement": "Ok(1.0)",
+    "span": {
+      "end": {
+        "column": 82,
+        "line": 58
+      },
+      "start": {
+        "column": 9,
+        "line": 50
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace != with == in LoudnessStationary::sharpness_din\n@@ -43,17 +43,17 @@\n     /// let low = loudness_zwst(&tone(1_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;\n     /// let high = loudness_zwst(&tone(8_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;\n     /// assert!(low > 0.5 && low < 2.0, \"S = {low} acum\");\n     /// assert!(high > low);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<f64, SharpnessInputError> {\n         let n_specific = &self.n_specific;\n-        if n_specific.len() != N_BARK {\n+        if n_specific.len() == /* ~ changed by cargo-mutants ~ */ N_BARK {\n             return Err(SharpnessInputError::Shape {\n                 frames: 1,\n                 n_specific_len: n_specific.len(),\n             });\n         }\n         validate_frame(0, self.n, |bark| n_specific[bark])?;\n         frame_sharpness(0, self.n, &std::array::from_fn(|bark| n_specific[bark]))\n     }\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessStationary::sharpness_din",
+      "return_type": "-> Result<f64, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 59
+        },
+        "start": {
+          "column": 5,
+          "line": 18
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:51:29: replace != with == in LoudnessStationary::sharpness_din",
+    "package": "soneflow",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 31,
+        "line": 51
+      },
+      "start": {
+        "column": 29,
+        "line": 51
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![])\n@@ -97,33 +97,17 @@\n     /// let loudness = loudness_zwtv(&signal, 48_000.0, FieldType::Free)?;\n     /// let sharpness = loudness.sharpness_din()?;\n     /// assert_eq!(sharpness.len(), loudness.n.len());\n     /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));\n     /// assert!(*sharpness.last().unwrap() > 0.0);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {\n-        let (n, n_specific) = (&self.n, &self.n_specific);\n-        let frames = n.len();\n-        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n-            return Err(SharpnessInputError::Shape {\n-                frames,\n-                n_specific_len: n_specific.len(),\n-            });\n-        }\n-        // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n-        for (j, &n_j) in n.iter().enumerate() {\n-            validate_frame(j, n_j, |bark| point(j, bark))?;\n-        }\n-        n.iter()\n-            .enumerate()\n-            .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n-            .collect()\n+        Ok(vec![]) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// DIN 45692 sharpness, in acum, of a 48 kHz pressure signal in Pa:\n /// [`loudness_zwst`] followed by [`LoudnessStationary::sharpness_din`], so\n /// the two give the same bits.\n ///\n /// `S = 0.0` when the total loudness is below 0.1 sone.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![])",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 121
+      },
+      "start": {
+        "column": 9,
+        "line": 105
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![0.0])\n@@ -97,33 +97,17 @@\n     /// let loudness = loudness_zwtv(&signal, 48_000.0, FieldType::Free)?;\n     /// let sharpness = loudness.sharpness_din()?;\n     /// assert_eq!(sharpness.len(), loudness.n.len());\n     /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));\n     /// assert!(*sharpness.last().unwrap() > 0.0);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {\n-        let (n, n_specific) = (&self.n, &self.n_specific);\n-        let frames = n.len();\n-        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n-            return Err(SharpnessInputError::Shape {\n-                frames,\n-                n_specific_len: n_specific.len(),\n-            });\n-        }\n-        // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n-        for (j, &n_j) in n.iter().enumerate() {\n-            validate_frame(j, n_j, |bark| point(j, bark))?;\n-        }\n-        n.iter()\n-            .enumerate()\n-            .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n-            .collect()\n+        Ok(vec![0.0]) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// DIN 45692 sharpness, in acum, of a 48 kHz pressure signal in Pa:\n /// [`loudness_zwst`] followed by [`LoudnessStationary::sharpness_din`], so\n /// the two give the same bits.\n ///\n /// `S = 0.0` when the total loudness is below 0.1 sone.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![0.0])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![0.0])",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 121
+      },
+      "start": {
+        "column": 9,
+        "line": 105
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![1.0])\n@@ -97,33 +97,17 @@\n     /// let loudness = loudness_zwtv(&signal, 48_000.0, FieldType::Free)?;\n     /// let sharpness = loudness.sharpness_din()?;\n     /// assert_eq!(sharpness.len(), loudness.n.len());\n     /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));\n     /// assert!(*sharpness.last().unwrap() > 0.0);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {\n-        let (n, n_specific) = (&self.n, &self.n_specific);\n-        let frames = n.len();\n-        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n-            return Err(SharpnessInputError::Shape {\n-                frames,\n-                n_specific_len: n_specific.len(),\n-            });\n-        }\n-        // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n-        for (j, &n_j) in n.iter().enumerate() {\n-            validate_frame(j, n_j, |bark| point(j, bark))?;\n-        }\n-        n.iter()\n-            .enumerate()\n-            .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n-            .collect()\n+        Ok(vec![1.0]) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// DIN 45692 sharpness, in acum, of a 48 kHz pressure signal in Pa:\n /// [`loudness_zwst`] followed by [`LoudnessStationary::sharpness_din`], so\n /// the two give the same bits.\n ///\n /// `S = 0.0` when the total loudness is below 0.1 sone.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![1.0])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![1.0])",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 121
+      },
+      "start": {
+        "column": 9,
+        "line": 105
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![-1.0])\n@@ -97,33 +97,17 @@\n     /// let loudness = loudness_zwtv(&signal, 48_000.0, FieldType::Free)?;\n     /// let sharpness = loudness.sharpness_din()?;\n     /// assert_eq!(sharpness.len(), loudness.n.len());\n     /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));\n     /// assert!(*sharpness.last().unwrap() > 0.0);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {\n-        let (n, n_specific) = (&self.n, &self.n_specific);\n-        let frames = n.len();\n-        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n-            return Err(SharpnessInputError::Shape {\n-                frames,\n-                n_specific_len: n_specific.len(),\n-            });\n-        }\n-        // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n-        for (j, &n_j) in n.iter().enumerate() {\n-            validate_frame(j, n_j, |bark| point(j, bark))?;\n-        }\n-        n.iter()\n-            .enumerate()\n-            .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n-            .collect()\n+        Ok(vec![-1.0]) /* ~ changed by cargo-mutants ~ */\n     }\n }\n \n /// DIN 45692 sharpness, in acum, of a 48 kHz pressure signal in Pa:\n /// [`loudness_zwst`] followed by [`LoudnessStationary::sharpness_din`], so\n /// the two give the same bits.\n ///\n /// `S = 0.0` when the total loudness is below 0.1 sone.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![-1.0])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![-1.0])",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 121
+      },
+      "start": {
+        "column": 9,
+        "line": 105
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace != with == in LoudnessTimeVarying::sharpness_din\n@@ -99,17 +99,17 @@\n     /// assert_eq!(sharpness.len(), loudness.n.len());\n     /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));\n     /// assert!(*sharpness.last().unwrap() > 0.0);\n     /// # Ok::<(), Box<dyn std::error::Error>>(())\n     /// ```\n     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {\n         let (n, n_specific) = (&self.n, &self.n_specific);\n         let frames = n.len();\n-        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n+        if frames.checked_mul(N_BARK) == /* ~ changed by cargo-mutants ~ */ Some(n_specific.len()) {\n             return Err(SharpnessInputError::Shape {\n                 frames,\n                 n_specific_len: n_specific.len(),\n             });\n         }\n         // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n         let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n         for (j, &n_j) in n.iter().enumerate() {\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:107:39: replace != with == in LoudnessTimeVarying::sharpness_din",
+    "package": "soneflow",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 41,
+        "line": 107
+      },
+      "start": {
+        "column": 39,
+        "line": 107
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace + with - in LoudnessTimeVarying::sharpness_din\n@@ -106,17 +106,17 @@\n         let frames = n.len();\n         if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n             return Err(SharpnessInputError::Shape {\n                 frames,\n                 n_specific_len: n_specific.len(),\n             });\n         }\n         // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n+        let point = |j: usize, bark: usize| n_specific[bark * frames - /* ~ changed by cargo-mutants ~ */ j];\n         for (j, &n_j) in n.iter().enumerate() {\n             validate_frame(j, n_j, |bark| point(j, bark))?;\n         }\n         n.iter()\n             .enumerate()\n             .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n             .collect()\n     }\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:114:70: replace + with - in LoudnessTimeVarying::sharpness_din",
+    "package": "soneflow",
+    "replacement": "-",
+    "span": {
+      "end": {
+        "column": 71,
+        "line": 114
+      },
+      "start": {
+        "column": 70,
+        "line": 114
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace + with * in LoudnessTimeVarying::sharpness_din\n@@ -106,17 +106,17 @@\n         let frames = n.len();\n         if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n             return Err(SharpnessInputError::Shape {\n                 frames,\n                 n_specific_len: n_specific.len(),\n             });\n         }\n         // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n+        let point = |j: usize, bark: usize| n_specific[bark * frames * /* ~ changed by cargo-mutants ~ */ j];\n         for (j, &n_j) in n.iter().enumerate() {\n             validate_frame(j, n_j, |bark| point(j, bark))?;\n         }\n         n.iter()\n             .enumerate()\n             .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n             .collect()\n     }\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:114:70: replace + with * in LoudnessTimeVarying::sharpness_din",
+    "package": "soneflow",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 71,
+        "line": 114
+      },
+      "start": {
+        "column": 70,
+        "line": 114
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace * with + in LoudnessTimeVarying::sharpness_din\n@@ -106,17 +106,17 @@\n         let frames = n.len();\n         if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n             return Err(SharpnessInputError::Shape {\n                 frames,\n                 n_specific_len: n_specific.len(),\n             });\n         }\n         // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n+        let point = |j: usize, bark: usize| n_specific[bark + /* ~ changed by cargo-mutants ~ */ frames + j];\n         for (j, &n_j) in n.iter().enumerate() {\n             validate_frame(j, n_j, |bark| point(j, bark))?;\n         }\n         n.iter()\n             .enumerate()\n             .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n             .collect()\n     }\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:114:61: replace * with + in LoudnessTimeVarying::sharpness_din",
+    "package": "soneflow",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 62,
+        "line": 114
+      },
+      "start": {
+        "column": 61,
+        "line": 114
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace * with / in LoudnessTimeVarying::sharpness_din\n@@ -106,17 +106,17 @@\n         let frames = n.len();\n         if frames.checked_mul(N_BARK) != Some(n_specific.len()) {\n             return Err(SharpnessInputError::Shape {\n                 frames,\n                 n_specific_len: n_specific.len(),\n             });\n         }\n         // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].\n-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];\n+        let point = |j: usize, bark: usize| n_specific[bark / /* ~ changed by cargo-mutants ~ */ frames + j];\n         for (j, &n_j) in n.iter().enumerate() {\n             validate_frame(j, n_j, |bark| point(j, bark))?;\n         }\n         n.iter()\n             .enumerate()\n             .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))\n             .collect()\n     }\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "LoudnessTimeVarying::sharpness_din",
+      "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 122
+        },
+        "start": {
+          "column": 5,
+          "line": 63
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:114:61: replace * with / in LoudnessTimeVarying::sharpness_din",
+    "package": "soneflow",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 62,
+        "line": 114
+      },
+      "start": {
+        "column": 61,
+        "line": 114
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(0.0)\n@@ -147,19 +147,17 @@\n ///     .collect();\n /// let s = sharpness_din_st(&signal, 48_000.0, FieldType::Free)?;\n /// let from_loudness = loudness_zwst(&signal, 48_000.0, FieldType::Free)?.sharpness_din()?;\n /// assert_eq!(s.to_bits(), from_loudness.to_bits());\n /// assert!(s > 0.0);\n /// # Ok::<(), Box<dyn std::error::Error>>(())\n /// ```\n pub fn sharpness_din_st(signal: &[f64], fs: f64, field: FieldType) -> Result<f64, SoneflowError> {\n-    loudness_zwst(signal, fs, field)?\n-        .sharpness_din()\n-        .map_err(numeric_fault)\n+    Ok(0.0) /* ~ changed by cargo-mutants ~ */\n }\n \n /// DIN 45692 sharpness over time, in acum, of a 48 kHz pressure signal in Pa:\n /// [`loudness_zwtv`] followed by [`LoudnessTimeVarying::sharpness_din`], so\n /// the two give the same bits.\n ///\n /// The result has [`zwtv_out_frames`](crate::zwtv_out_frames)`(signal.len())`\n /// values on the 2 ms output grid of `loudness_zwtv`, with the nonlinear decay\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "sharpness_din_st",
+      "return_type": "-> Result<f64, SoneflowError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 158
+        },
+        "start": {
+          "column": 1,
+          "line": 125
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(0.0)",
+    "package": "soneflow",
+    "replacement": "Ok(0.0)",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 157
+      },
+      "start": {
+        "column": 5,
+        "line": 155
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(1.0)\n@@ -147,19 +147,17 @@\n ///     .collect();\n /// let s = sharpness_din_st(&signal, 48_000.0, FieldType::Free)?;\n /// let from_loudness = loudness_zwst(&signal, 48_000.0, FieldType::Free)?.sharpness_din()?;\n /// assert_eq!(s.to_bits(), from_loudness.to_bits());\n /// assert!(s > 0.0);\n /// # Ok::<(), Box<dyn std::error::Error>>(())\n /// ```\n pub fn sharpness_din_st(signal: &[f64], fs: f64, field: FieldType) -> Result<f64, SoneflowError> {\n-    loudness_zwst(signal, fs, field)?\n-        .sharpness_din()\n-        .map_err(numeric_fault)\n+    Ok(1.0) /* ~ changed by cargo-mutants ~ */\n }\n \n /// DIN 45692 sharpness over time, in acum, of a 48 kHz pressure signal in Pa:\n /// [`loudness_zwtv`] followed by [`LoudnessTimeVarying::sharpness_din`], so\n /// the two give the same bits.\n ///\n /// The result has [`zwtv_out_frames`](crate::zwtv_out_frames)`(signal.len())`\n /// values on the 2 ms output grid of `loudness_zwtv`, with the nonlinear decay\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "sharpness_din_st",
+      "return_type": "-> Result<f64, SoneflowError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 158
+        },
+        "start": {
+          "column": 1,
+          "line": 125
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(1.0)",
+    "package": "soneflow",
+    "replacement": "Ok(1.0)",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 157
+      },
+      "start": {
+        "column": 5,
+        "line": 155
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(-1.0)\n@@ -147,19 +147,17 @@\n ///     .collect();\n /// let s = sharpness_din_st(&signal, 48_000.0, FieldType::Free)?;\n /// let from_loudness = loudness_zwst(&signal, 48_000.0, FieldType::Free)?.sharpness_din()?;\n /// assert_eq!(s.to_bits(), from_loudness.to_bits());\n /// assert!(s > 0.0);\n /// # Ok::<(), Box<dyn std::error::Error>>(())\n /// ```\n pub fn sharpness_din_st(signal: &[f64], fs: f64, field: FieldType) -> Result<f64, SoneflowError> {\n-    loudness_zwst(signal, fs, field)?\n-        .sharpness_din()\n-        .map_err(numeric_fault)\n+    Ok(-1.0) /* ~ changed by cargo-mutants ~ */\n }\n \n /// DIN 45692 sharpness over time, in acum, of a 48 kHz pressure signal in Pa:\n /// [`loudness_zwtv`] followed by [`LoudnessTimeVarying::sharpness_din`], so\n /// the two give the same bits.\n ///\n /// The result has [`zwtv_out_frames`](crate::zwtv_out_frames)`(signal.len())`\n /// values on the 2 ms output grid of `loudness_zwtv`, with the nonlinear decay\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "sharpness_din_st",
+      "return_type": "-> Result<f64, SoneflowError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 158
+        },
+        "start": {
+          "column": 1,
+          "line": 125
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(-1.0)",
+    "package": "soneflow",
+    "replacement": "Ok(-1.0)",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 157
+      },
+      "start": {
+        "column": 5,
+        "line": 155
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![])\n@@ -191,19 +191,17 @@\n /// assert!(*s.last().unwrap() > 0.0);\n /// # Ok::<(), soneflow::SoneflowError>(())\n /// ```\n pub fn sharpness_din_tv(\n     signal: &[f64],\n     fs: f64,\n     field: FieldType,\n ) -> Result<Vec<f64>, SoneflowError> {\n-    loudness_zwtv(signal, fs, field)?\n-        .sharpness_din()\n-        .map_err(numeric_fault)\n+    Ok(vec![]) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark\n /// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`\n /// (`-0.0` is not).\n fn validate_frame(\n     frame: usize,\n     n: f64,\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "sharpness_din_tv",
+      "return_type": "-> Result<Vec<f64>, SoneflowError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 202
+        },
+        "start": {
+          "column": 1,
+          "line": 160
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![])",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 201
+      },
+      "start": {
+        "column": 5,
+        "line": 199
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![0.0])\n@@ -191,19 +191,17 @@\n /// assert!(*s.last().unwrap() > 0.0);\n /// # Ok::<(), soneflow::SoneflowError>(())\n /// ```\n pub fn sharpness_din_tv(\n     signal: &[f64],\n     fs: f64,\n     field: FieldType,\n ) -> Result<Vec<f64>, SoneflowError> {\n-    loudness_zwtv(signal, fs, field)?\n-        .sharpness_din()\n-        .map_err(numeric_fault)\n+    Ok(vec![0.0]) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark\n /// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`\n /// (`-0.0` is not).\n fn validate_frame(\n     frame: usize,\n     n: f64,\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "sharpness_din_tv",
+      "return_type": "-> Result<Vec<f64>, SoneflowError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 202
+        },
+        "start": {
+          "column": 1,
+          "line": 160
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![0.0])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![0.0])",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 201
+      },
+      "start": {
+        "column": 5,
+        "line": 199
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![1.0])\n@@ -191,19 +191,17 @@\n /// assert!(*s.last().unwrap() > 0.0);\n /// # Ok::<(), soneflow::SoneflowError>(())\n /// ```\n pub fn sharpness_din_tv(\n     signal: &[f64],\n     fs: f64,\n     field: FieldType,\n ) -> Result<Vec<f64>, SoneflowError> {\n-    loudness_zwtv(signal, fs, field)?\n-        .sharpness_din()\n-        .map_err(numeric_fault)\n+    Ok(vec![1.0]) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark\n /// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`\n /// (`-0.0` is not).\n fn validate_frame(\n     frame: usize,\n     n: f64,\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "sharpness_din_tv",
+      "return_type": "-> Result<Vec<f64>, SoneflowError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 202
+        },
+        "start": {
+          "column": 1,
+          "line": 160
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![1.0])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![1.0])",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 201
+      },
+      "start": {
+        "column": 5,
+        "line": 199
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![-1.0])\n@@ -191,19 +191,17 @@\n /// assert!(*s.last().unwrap() > 0.0);\n /// # Ok::<(), soneflow::SoneflowError>(())\n /// ```\n pub fn sharpness_din_tv(\n     signal: &[f64],\n     fs: f64,\n     field: FieldType,\n ) -> Result<Vec<f64>, SoneflowError> {\n-    loudness_zwtv(signal, fs, field)?\n-        .sharpness_din()\n-        .map_err(numeric_fault)\n+    Ok(vec![-1.0]) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark\n /// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`\n /// (`-0.0` is not).\n fn validate_frame(\n     frame: usize,\n     n: f64,\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "sharpness_din_tv",
+      "return_type": "-> Result<Vec<f64>, SoneflowError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 202
+        },
+        "start": {
+          "column": 1,
+          "line": 160
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![-1.0])",
+    "package": "soneflow",
+    "replacement": "Ok(vec![-1.0])",
+    "span": {
+      "end": {
+        "column": 32,
+        "line": 201
+      },
+      "start": {
+        "column": 5,
+        "line": 199
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace validate_frame -> Result<(), SharpnessInputError> with Ok(())\n@@ -204,18 +204,17 @@\n /// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark\n /// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`\n /// (`-0.0` is not).\n fn validate_frame(\n     frame: usize,\n     n: f64,\n     point: impl Fn(usize) -> f64,\n ) -> Result<(), SharpnessInputError> {\n-    check_value(frame, None, n)?;\n-    (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))\n+    Ok(()) /* ~ changed by cargo-mutants ~ */\n }\n \n fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {\n     if !value.is_finite() {\n         Err(SharpnessInputError::NonFinite { frame, bark })\n     } else if value < 0.0 {\n         Err(SharpnessInputError::Negative { frame, bark })\n     } else {\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "validate_frame",
+      "return_type": "-> Result<(), SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 214
+        },
+        "start": {
+          "column": 1,
+          "line": 204
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:212:5: replace validate_frame -> Result<(), SharpnessInputError> with Ok(())",
+    "package": "soneflow",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 81,
+        "line": 213
+      },
+      "start": {
+        "column": 5,
+        "line": 212
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace check_value -> Result<(), SharpnessInputError> with Ok(())\n@@ -209,23 +209,17 @@\n     n: f64,\n     point: impl Fn(usize) -> f64,\n ) -> Result<(), SharpnessInputError> {\n     check_value(frame, None, n)?;\n     (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))\n }\n \n fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {\n-    if !value.is_finite() {\n-        Err(SharpnessInputError::NonFinite { frame, bark })\n-    } else if value < 0.0 {\n-        Err(SharpnessInputError::Negative { frame, bark })\n-    } else {\n-        Ok(())\n-    }\n+    Ok(()) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient\n /// that is not finite is `Overflow { frame }`.\n fn frame_sharpness(\n     frame: usize,\n     n: f64,\n     n_specific: &[f64; N_BARK],\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "check_value",
+      "return_type": "-> Result<(), SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 224
+        },
+        "start": {
+          "column": 1,
+          "line": 216
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:217:5: replace check_value -> Result<(), SharpnessInputError> with Ok(())",
+    "package": "soneflow",
+    "replacement": "Ok(())",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 223
+      },
+      "start": {
+        "column": 5,
+        "line": 217
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ delete ! in check_value\n@@ -209,17 +209,17 @@\n     n: f64,\n     point: impl Fn(usize) -> f64,\n ) -> Result<(), SharpnessInputError> {\n     check_value(frame, None, n)?;\n     (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))\n }\n \n fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {\n-    if !value.is_finite() {\n+    if  /* ~ changed by cargo-mutants ~ */value.is_finite() {\n         Err(SharpnessInputError::NonFinite { frame, bark })\n     } else if value < 0.0 {\n         Err(SharpnessInputError::Negative { frame, bark })\n     } else {\n         Ok(())\n     }\n }\n \n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "check_value",
+      "return_type": "-> Result<(), SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 224
+        },
+        "start": {
+          "column": 1,
+          "line": 216
+        }
+      }
+    },
+    "genre": "UnaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:217:8: delete ! in check_value",
+    "package": "soneflow",
+    "replacement": "",
+    "span": {
+      "end": {
+        "column": 9,
+        "line": 217
+      },
+      "start": {
+        "column": 8,
+        "line": 217
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace < with == in check_value\n@@ -211,17 +211,17 @@\n ) -> Result<(), SharpnessInputError> {\n     check_value(frame, None, n)?;\n     (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))\n }\n \n fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {\n     if !value.is_finite() {\n         Err(SharpnessInputError::NonFinite { frame, bark })\n-    } else if value < 0.0 {\n+    } else if value == /* ~ changed by cargo-mutants ~ */ 0.0 {\n         Err(SharpnessInputError::Negative { frame, bark })\n     } else {\n         Ok(())\n     }\n }\n \n /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient\n /// that is not finite is `Overflow { frame }`.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "check_value",
+      "return_type": "-> Result<(), SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 224
+        },
+        "start": {
+          "column": 1,
+          "line": 216
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with == in check_value",
+    "package": "soneflow",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 219
+      },
+      "start": {
+        "column": 21,
+        "line": 219
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace < with > in check_value\n@@ -211,17 +211,17 @@\n ) -> Result<(), SharpnessInputError> {\n     check_value(frame, None, n)?;\n     (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))\n }\n \n fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {\n     if !value.is_finite() {\n         Err(SharpnessInputError::NonFinite { frame, bark })\n-    } else if value < 0.0 {\n+    } else if value > /* ~ changed by cargo-mutants ~ */ 0.0 {\n         Err(SharpnessInputError::Negative { frame, bark })\n     } else {\n         Ok(())\n     }\n }\n \n /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient\n /// that is not finite is `Overflow { frame }`.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "check_value",
+      "return_type": "-> Result<(), SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 224
+        },
+        "start": {
+          "column": 1,
+          "line": 216
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with > in check_value",
+    "package": "soneflow",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 219
+      },
+      "start": {
+        "column": 21,
+        "line": 219
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace < with <= in check_value\n@@ -211,17 +211,17 @@\n ) -> Result<(), SharpnessInputError> {\n     check_value(frame, None, n)?;\n     (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))\n }\n \n fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {\n     if !value.is_finite() {\n         Err(SharpnessInputError::NonFinite { frame, bark })\n-    } else if value < 0.0 {\n+    } else if value <= /* ~ changed by cargo-mutants ~ */ 0.0 {\n         Err(SharpnessInputError::Negative { frame, bark })\n     } else {\n         Ok(())\n     }\n }\n \n /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient\n /// that is not finite is `Overflow { frame }`.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "check_value",
+      "return_type": "-> Result<(), SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 224
+        },
+        "start": {
+          "column": 1,
+          "line": 216
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with <= in check_value",
+    "package": "soneflow",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 22,
+        "line": 219
+      },
+      "start": {
+        "column": 21,
+        "line": 219
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(0.0)\n@@ -225,17 +225,17 @@\n \n /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient\n /// that is not finite is `Overflow { frame }`.\n fn frame_sharpness(\n     frame: usize,\n     n: f64,\n     n_specific: &[f64; N_BARK],\n ) -> Result<f64, SharpnessInputError> {\n-    frame_quotient(n, n_specific).ok_or(SharpnessInputError::Overflow { frame })\n+    Ok(0.0) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Maps a `SharpnessInputError` of `sharpness_din_st` / `sharpness_din_tv`\n /// to `SoneflowError::InternalNumericFault` at stage `Output`.\n ///\n /// Unreachable by inference, so no test drives it; each arm says why:\n /// - `Shape`: the batch loudness functions build `n_specific` with 240\n ///   values per frame by construction.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "frame_sharpness",
+      "return_type": "-> Result<f64, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 234
+        },
+        "start": {
+          "column": 1,
+          "line": 226
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(0.0)",
+    "package": "soneflow",
+    "replacement": "Ok(0.0)",
+    "span": {
+      "end": {
+        "column": 81,
+        "line": 233
+      },
+      "start": {
+        "column": 5,
+        "line": 233
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(1.0)\n@@ -225,17 +225,17 @@\n \n /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient\n /// that is not finite is `Overflow { frame }`.\n fn frame_sharpness(\n     frame: usize,\n     n: f64,\n     n_specific: &[f64; N_BARK],\n ) -> Result<f64, SharpnessInputError> {\n-    frame_quotient(n, n_specific).ok_or(SharpnessInputError::Overflow { frame })\n+    Ok(1.0) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Maps a `SharpnessInputError` of `sharpness_din_st` / `sharpness_din_tv`\n /// to `SoneflowError::InternalNumericFault` at stage `Output`.\n ///\n /// Unreachable by inference, so no test drives it; each arm says why:\n /// - `Shape`: the batch loudness functions build `n_specific` with 240\n ///   values per frame by construction.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "frame_sharpness",
+      "return_type": "-> Result<f64, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 234
+        },
+        "start": {
+          "column": 1,
+          "line": 226
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(1.0)",
+    "package": "soneflow",
+    "replacement": "Ok(1.0)",
+    "span": {
+      "end": {
+        "column": 81,
+        "line": 233
+      },
+      "start": {
+        "column": 5,
+        "line": 233
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(-1.0)\n@@ -225,17 +225,17 @@\n \n /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient\n /// that is not finite is `Overflow { frame }`.\n fn frame_sharpness(\n     frame: usize,\n     n: f64,\n     n_specific: &[f64; N_BARK],\n ) -> Result<f64, SharpnessInputError> {\n-    frame_quotient(n, n_specific).ok_or(SharpnessInputError::Overflow { frame })\n+    Ok(-1.0) /* ~ changed by cargo-mutants ~ */\n }\n \n /// Maps a `SharpnessInputError` of `sharpness_din_st` / `sharpness_din_tv`\n /// to `SoneflowError::InternalNumericFault` at stage `Output`.\n ///\n /// Unreachable by inference, so no test drives it; each arm says why:\n /// - `Shape`: the batch loudness functions build `n_specific` with 240\n ///   values per frame by construction.\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "frame_sharpness",
+      "return_type": "-> Result<f64, SharpnessInputError>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 234
+        },
+        "start": {
+          "column": 1,
+          "line": 226
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(-1.0)",
+    "package": "soneflow",
+    "replacement": "Ok(-1.0)",
+    "span": {
+      "end": {
+        "column": 81,
+        "line": 233
+      },
+      "start": {
+        "column": 5,
+        "line": 233
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/sharpness/mod.rs\n+++ replace numeric_fault -> SoneflowError with Default::default()\n@@ -247,30 +247,13 @@\n ///   `max(w) * 240 * N'_max`, `max(w) ~= 1.4644`) stays finite. The divisor\n ///   is `n >= 0.1` (a smaller `n` gives 0 without dividing). A time-varying\n ///   frame also has the temporal-weighting lower bound `n >= 0.47 * bf.0 *\n ///   N_inst ~= 0.00278 * N_inst`, where `N_inst` is the unweighted total of\n ///   the same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935`\n ///   (`zwtv/temporal_weighting.rs`, `advance`): the quotient stays within a\n ///   factor of about 1 / 0.00278 of the unweighted (instantaneous) sharpness.\n fn numeric_fault(error: SharpnessInputError) -> SoneflowError {\n-    let (reason, index, band) = match error {\n-        SharpnessInputError::Overflow { frame } => {\n-            (NumericFaultReason::AboveValidDomain, frame, None)\n-        }\n-        SharpnessInputError::NonFinite { frame, bark } => {\n-            (NumericFaultReason::NonFinite, frame, bark)\n-        }\n-        SharpnessInputError::Negative { frame, bark } => {\n-            (NumericFaultReason::NegativeDomain, frame, bark)\n-        }\n-        SharpnessInputError::Shape { .. } => (NumericFaultReason::AboveValidDomain, 0, None),\n-    };\n-    SoneflowError::InternalNumericFault {\n-        stage: NumericFaultStage::Output,\n-        reason,\n-        index,\n-        band,\n-    }\n+    Default::default() /* ~ changed by cargo-mutants ~ */\n }\n \n #[cfg(test)]\n mod tests;\n",
+    "file": "soneflow/src/sharpness/mod.rs",
+    "function": {
+      "function_name": "numeric_fault",
+      "return_type": "-> SoneflowError",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 273
+        },
+        "start": {
+          "column": 1,
+          "line": 236
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/sharpness/mod.rs:255:5: replace numeric_fault -> SoneflowError with Default::default()",
+    "package": "soneflow",
+    "replacement": "Default::default()",
+    "span": {
+      "end": {
+        "column": 6,
+        "line": 272
+      },
+      "start": {
+        "column": 5,
+        "line": 255
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace sharpness_din -> Option<f64> with None\n@@ -19,25 +19,17 @@\n /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=\n /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the\n /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass\n /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within\n /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n-    if n < 0.1 {\n-        return Some(0.0);\n-    }\n-    let mut sum = 0.0;\n-    for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n-    }\n-    let quotient = sum / n;\n-    quotient.is_finite().then_some(quotient)\n+    None /* ~ changed by cargo-mutants ~ */\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n     use crate::core::bark_axis::bark_axis;\n     use crate::tables_sharpness::SHARPNESS_DIN_W;\n \n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with None",
+    "package": "soneflow",
+    "replacement": "None",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 35
+      },
+      "start": {
+        "column": 5,
+        "line": 27
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace sharpness_din -> Option<f64> with Some(0.0)\n@@ -19,25 +19,17 @@\n /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=\n /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the\n /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass\n /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within\n /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n-    if n < 0.1 {\n-        return Some(0.0);\n-    }\n-    let mut sum = 0.0;\n-    for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n-    }\n-    let quotient = sum / n;\n-    quotient.is_finite().then_some(quotient)\n+    Some(0.0) /* ~ changed by cargo-mutants ~ */\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n     use crate::core::bark_axis::bark_axis;\n     use crate::tables_sharpness::SHARPNESS_DIN_W;\n \n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(0.0)",
+    "package": "soneflow",
+    "replacement": "Some(0.0)",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 35
+      },
+      "start": {
+        "column": 5,
+        "line": 27
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace sharpness_din -> Option<f64> with Some(1.0)\n@@ -19,25 +19,17 @@\n /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=\n /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the\n /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass\n /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within\n /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n-    if n < 0.1 {\n-        return Some(0.0);\n-    }\n-    let mut sum = 0.0;\n-    for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n-    }\n-    let quotient = sum / n;\n-    quotient.is_finite().then_some(quotient)\n+    Some(1.0) /* ~ changed by cargo-mutants ~ */\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n     use crate::core::bark_axis::bark_axis;\n     use crate::tables_sharpness::SHARPNESS_DIN_W;\n \n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(1.0)",
+    "package": "soneflow",
+    "replacement": "Some(1.0)",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 35
+      },
+      "start": {
+        "column": 5,
+        "line": 27
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace sharpness_din -> Option<f64> with Some(-1.0)\n@@ -19,25 +19,17 @@\n /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=\n /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the\n /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass\n /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within\n /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n-    if n < 0.1 {\n-        return Some(0.0);\n-    }\n-    let mut sum = 0.0;\n-    for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n-    }\n-    let quotient = sum / n;\n-    quotient.is_finite().then_some(quotient)\n+    Some(-1.0) /* ~ changed by cargo-mutants ~ */\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n     use crate::core::bark_axis::bark_axis;\n     use crate::tables_sharpness::SHARPNESS_DIN_W;\n \n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(-1.0)",
+    "package": "soneflow",
+    "replacement": "Some(-1.0)",
+    "span": {
+      "end": {
+        "column": 45,
+        "line": 35
+      },
+      "start": {
+        "column": 5,
+        "line": 27
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace < with == in sharpness_din\n@@ -19,17 +19,17 @@\n /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=\n /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the\n /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass\n /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within\n /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n-    if n < 0.1 {\n+    if n == /* ~ changed by cargo-mutants ~ */ 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n         sum += w * v;\n     }\n     let quotient = sum / n;\n     quotient.is_finite().then_some(quotient)\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:27:10: replace < with == in sharpness_din",
+    "package": "soneflow",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 11,
+        "line": 27
+      },
+      "start": {
+        "column": 10,
+        "line": 27
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace < with > in sharpness_din\n@@ -19,17 +19,17 @@\n /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=\n /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the\n /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass\n /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within\n /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n-    if n < 0.1 {\n+    if n > /* ~ changed by cargo-mutants ~ */ 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n         sum += w * v;\n     }\n     let quotient = sum / n;\n     quotient.is_finite().then_some(quotient)\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:27:10: replace < with > in sharpness_din",
+    "package": "soneflow",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 11,
+        "line": 27
+      },
+      "start": {
+        "column": 10,
+        "line": 27
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace < with <= in sharpness_din\n@@ -19,17 +19,17 @@\n /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=\n /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the\n /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass\n /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within\n /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n-    if n < 0.1 {\n+    if n <= /* ~ changed by cargo-mutants ~ */ 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n         sum += w * v;\n     }\n     let quotient = sum / n;\n     quotient.is_finite().then_some(quotient)\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:27:10: replace < with <= in sharpness_din",
+    "package": "soneflow",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 11,
+        "line": 27
+      },
+      "start": {
+        "column": 10,
+        "line": 27
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace += with -= in sharpness_din\n@@ -24,17 +24,17 @@\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n     if n < 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n+        sum -= /* ~ changed by cargo-mutants ~ */ w * v;\n     }\n     let quotient = sum / n;\n     quotient.is_finite().then_some(quotient)\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:32:13: replace += with -= in sharpness_din",
+    "package": "soneflow",
+    "replacement": "-=",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 32
+      },
+      "start": {
+        "column": 13,
+        "line": 32
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace += with *= in sharpness_din\n@@ -24,17 +24,17 @@\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n     if n < 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n+        sum *= /* ~ changed by cargo-mutants ~ */ w * v;\n     }\n     let quotient = sum / n;\n     quotient.is_finite().then_some(quotient)\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:32:13: replace += with *= in sharpness_din",
+    "package": "soneflow",
+    "replacement": "*=",
+    "span": {
+      "end": {
+        "column": 15,
+        "line": 32
+      },
+      "start": {
+        "column": 13,
+        "line": 32
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace * with + in sharpness_din\n@@ -24,17 +24,17 @@\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n     if n < 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n+        sum += w + /* ~ changed by cargo-mutants ~ */ v;\n     }\n     let quotient = sum / n;\n     quotient.is_finite().then_some(quotient)\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:32:18: replace * with + in sharpness_din",
+    "package": "soneflow",
+    "replacement": "+",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 32
+      },
+      "start": {
+        "column": 18,
+        "line": 32
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace * with / in sharpness_din\n@@ -24,17 +24,17 @@\n /// overflow for any value the batch loudness can produce. `None` is still\n /// returned, not hidden, if it ever does.\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n     if n < 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n-        sum += w * v;\n+        sum += w / /* ~ changed by cargo-mutants ~ */ v;\n     }\n     let quotient = sum / n;\n     quotient.is_finite().then_some(quotient)\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:32:18: replace * with / in sharpness_din",
+    "package": "soneflow",
+    "replacement": "/",
+    "span": {
+      "end": {
+        "column": 19,
+        "line": 32
+      },
+      "start": {
+        "column": 18,
+        "line": 32
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace / with % in sharpness_din\n@@ -26,17 +26,17 @@\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n     if n < 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n         sum += w * v;\n     }\n-    let quotient = sum / n;\n+    let quotient = sum % /* ~ changed by cargo-mutants ~ */ n;\n     quotient.is_finite().then_some(quotient)\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n     use crate::core::bark_axis::bark_axis;\n     use crate::tables_sharpness::SHARPNESS_DIN_W;\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:34:24: replace / with % in sharpness_din",
+    "package": "soneflow",
+    "replacement": "%",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 34
+      },
+      "start": {
+        "column": 24,
+        "line": 34
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/core/sharpness.rs\n+++ replace / with * in sharpness_din\n@@ -26,17 +26,17 @@\n pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {\n     if n < 0.1 {\n         return Some(0.0);\n     }\n     let mut sum = 0.0;\n     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {\n         sum += w * v;\n     }\n-    let quotient = sum / n;\n+    let quotient = sum * /* ~ changed by cargo-mutants ~ */ n;\n     quotient.is_finite().then_some(quotient)\n }\n \n #[cfg(test)]\n mod tests {\n     use super::sharpness_din;\n     use crate::core::bark_axis::bark_axis;\n     use crate::tables_sharpness::SHARPNESS_DIN_W;\n",
+    "file": "soneflow/src/core/sharpness.rs",
+    "function": {
+      "function_name": "sharpness_din",
+      "return_type": "-> Option<f64>",
+      "span": {
+        "end": {
+          "column": 2,
+          "line": 36
+        },
+        "start": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/core/sharpness.rs:34:24: replace / with * in sharpness_din",
+    "package": "soneflow",
+    "replacement": "*",
+    "span": {
+      "end": {
+        "column": 25,
+        "line": 34
+      },
+      "start": {
+        "column": 24,
+        "line": 34
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)\n@@ -338,40 +338,17 @@\n     /// ```\n     pub fn push_with_sharpness_din(\n         &mut self,\n         chunk: &[f64],\n         out: &mut [StreamFrame],\n         quality: &mut [FrameQualityV1],\n         sharpness: &mut [f64],\n     ) -> Result<usize, StreamUsageError> {\n-        #[cfg(test)]\n-        stream_hooks::begin_public_call();\n-        if self.flushed {\n-            return Err(StreamUsageError::AfterFlush);\n-        }\n-        self.check_timeline(chunk.len())?;\n-        let required = Self::max_frames_for_chunk(chunk.len());\n-        if out.len() < required {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        if quality.len() < required {\n-            return Err(StreamUsageError::QualityCapacity);\n-        }\n-        if sharpness.len() < required {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        self.check_environment()?;\n-        let sink = FrameSink {\n-            out,\n-            quality: Some(quality),\n-            sharpness: Some(sharpness),\n-            written: 0,\n-        };\n-        Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))\n+        Ok(0) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {\n         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;\n         self.consumed_samples\n             .checked_add(samples)\n             .ok_or(StreamUsageError::TimelineExhausted)?;\n         let slots = samples / DEC_FACTOR as u64 + u64::from(samples % DEC_FACTOR as u64 != 0);\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)",
+    "package": "soneflow",
+    "replacement": "Ok(0)",
+    "span": {
+      "end": {
+        "column": 65,
+        "line": 369
+      },
+      "start": {
+        "column": 9,
+        "line": 346
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)\n@@ -338,40 +338,17 @@\n     /// ```\n     pub fn push_with_sharpness_din(\n         &mut self,\n         chunk: &[f64],\n         out: &mut [StreamFrame],\n         quality: &mut [FrameQualityV1],\n         sharpness: &mut [f64],\n     ) -> Result<usize, StreamUsageError> {\n-        #[cfg(test)]\n-        stream_hooks::begin_public_call();\n-        if self.flushed {\n-            return Err(StreamUsageError::AfterFlush);\n-        }\n-        self.check_timeline(chunk.len())?;\n-        let required = Self::max_frames_for_chunk(chunk.len());\n-        if out.len() < required {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        if quality.len() < required {\n-            return Err(StreamUsageError::QualityCapacity);\n-        }\n-        if sharpness.len() < required {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        self.check_environment()?;\n-        let sink = FrameSink {\n-            out,\n-            quality: Some(quality),\n-            sharpness: Some(sharpness),\n-            written: 0,\n-        };\n-        Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))\n+        Ok(1) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {\n         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;\n         self.consumed_samples\n             .checked_add(samples)\n             .ok_or(StreamUsageError::TimelineExhausted)?;\n         let slots = samples / DEC_FACTOR as u64 + u64::from(samples % DEC_FACTOR as u64 != 0);\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)",
+    "package": "soneflow",
+    "replacement": "Ok(1)",
+    "span": {
+      "end": {
+        "column": 65,
+        "line": 369
+      },
+      "start": {
+        "column": 9,
+        "line": 346
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with == in ZwtvStream::push_with_sharpness_din\n@@ -345,17 +345,17 @@\n     ) -> Result<usize, StreamUsageError> {\n         #[cfg(test)]\n         stream_hooks::begin_public_call();\n         if self.flushed {\n             return Err(StreamUsageError::AfterFlush);\n         }\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n-        if out.len() < required {\n+        if out.len() == /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         if quality.len() < required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n         if sharpness.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with == in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 353
+      },
+      "start": {
+        "column": 22,
+        "line": 353
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with > in ZwtvStream::push_with_sharpness_din\n@@ -345,17 +345,17 @@\n     ) -> Result<usize, StreamUsageError> {\n         #[cfg(test)]\n         stream_hooks::begin_public_call();\n         if self.flushed {\n             return Err(StreamUsageError::AfterFlush);\n         }\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n-        if out.len() < required {\n+        if out.len() > /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         if quality.len() < required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n         if sharpness.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with > in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 353
+      },
+      "start": {
+        "column": 22,
+        "line": 353
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with <= in ZwtvStream::push_with_sharpness_din\n@@ -345,17 +345,17 @@\n     ) -> Result<usize, StreamUsageError> {\n         #[cfg(test)]\n         stream_hooks::begin_public_call();\n         if self.flushed {\n             return Err(StreamUsageError::AfterFlush);\n         }\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n-        if out.len() < required {\n+        if out.len() <= /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         if quality.len() < required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n         if sharpness.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with <= in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 23,
+        "line": 353
+      },
+      "start": {
+        "column": 22,
+        "line": 353
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with == in ZwtvStream::push_with_sharpness_din\n@@ -348,17 +348,17 @@\n         if self.flushed {\n             return Err(StreamUsageError::AfterFlush);\n         }\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n         if out.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n-        if quality.len() < required {\n+        if quality.len() == /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n         if sharpness.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         self.check_environment()?;\n         let sink = FrameSink {\n             out,\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with == in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 356
+      },
+      "start": {
+        "column": 26,
+        "line": 356
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with > in ZwtvStream::push_with_sharpness_din\n@@ -348,17 +348,17 @@\n         if self.flushed {\n             return Err(StreamUsageError::AfterFlush);\n         }\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n         if out.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n-        if quality.len() < required {\n+        if quality.len() > /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n         if sharpness.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         self.check_environment()?;\n         let sink = FrameSink {\n             out,\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with > in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 356
+      },
+      "start": {
+        "column": 26,
+        "line": 356
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with <= in ZwtvStream::push_with_sharpness_din\n@@ -348,17 +348,17 @@\n         if self.flushed {\n             return Err(StreamUsageError::AfterFlush);\n         }\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n         if out.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n-        if quality.len() < required {\n+        if quality.len() <= /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n         if sharpness.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         self.check_environment()?;\n         let sink = FrameSink {\n             out,\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with <= in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 27,
+        "line": 356
+      },
+      "start": {
+        "column": 26,
+        "line": 356
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with == in ZwtvStream::push_with_sharpness_din\n@@ -351,17 +351,17 @@\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n         if out.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         if quality.len() < required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n-        if sharpness.len() < required {\n+        if sharpness.len() == /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         self.check_environment()?;\n         let sink = FrameSink {\n             out,\n             quality: Some(quality),\n             sharpness: Some(sharpness),\n             written: 0,\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with == in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": "==",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 359
+      },
+      "start": {
+        "column": 28,
+        "line": 359
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with > in ZwtvStream::push_with_sharpness_din\n@@ -351,17 +351,17 @@\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n         if out.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         if quality.len() < required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n-        if sharpness.len() < required {\n+        if sharpness.len() > /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         self.check_environment()?;\n         let sink = FrameSink {\n             out,\n             quality: Some(quality),\n             sharpness: Some(sharpness),\n             written: 0,\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with > in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": ">",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 359
+      },
+      "start": {
+        "column": 28,
+        "line": 359
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace < with <= in ZwtvStream::push_with_sharpness_din\n@@ -351,17 +351,17 @@\n         self.check_timeline(chunk.len())?;\n         let required = Self::max_frames_for_chunk(chunk.len());\n         if out.len() < required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         if quality.len() < required {\n             return Err(StreamUsageError::QualityCapacity);\n         }\n-        if sharpness.len() < required {\n+        if sharpness.len() <= /* ~ changed by cargo-mutants ~ */ required {\n             return Err(StreamUsageError::OutputCapacity);\n         }\n         self.check_environment()?;\n         let sink = FrameSink {\n             out,\n             quality: Some(quality),\n             sharpness: Some(sharpness),\n             written: 0,\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::push_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 370
+        },
+        "start": {
+          "column": 5,
+          "line": 255
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with <= in ZwtvStream::push_with_sharpness_din",
+    "package": "soneflow",
+    "replacement": "<=",
+    "span": {
+      "end": {
+        "column": 29,
+        "line": 359
+      },
+      "start": {
+        "column": 28,
+        "line": 359
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)\n@@ -536,30 +536,17 @@\n     /// # Ok::<(), soneflow::StreamUsageError>(())\n     /// ```\n     pub fn flush_with_sharpness_din(\n         &mut self,\n         out: &mut [StreamFrame],\n         quality: &mut [FrameQualityV1],\n         sharpness: &mut [f64],\n     ) -> Result<usize, StreamUsageError> {\n-        #[cfg(test)]\n-        stream_hooks::begin_public_call();\n-        self.check_timeline(0)?;\n-        if out.is_empty() {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        if quality.is_empty() {\n-            return Err(StreamUsageError::QualityCapacity);\n-        }\n-        if sharpness.is_empty() {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        self.check_environment()?;\n-        Ok(self.flush_impl(out, Some(quality), Some(sharpness)))\n+        Ok(0) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn flush_impl(\n         &mut self,\n         out: &mut [StreamFrame],\n         quality: Option<&mut [FrameQualityV1]>,\n         sharpness: Option<&mut [f64]>,\n     ) -> usize {\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::flush_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 558
+        },
+        "start": {
+          "column": 5,
+          "line": 486
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)",
+    "package": "soneflow",
+    "replacement": "Ok(0)",
+    "span": {
+      "end": {
+        "column": 65,
+        "line": 557
+      },
+      "start": {
+        "column": 9,
+        "line": 544
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/mod.rs\n+++ replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)\n@@ -536,30 +536,17 @@\n     /// # Ok::<(), soneflow::StreamUsageError>(())\n     /// ```\n     pub fn flush_with_sharpness_din(\n         &mut self,\n         out: &mut [StreamFrame],\n         quality: &mut [FrameQualityV1],\n         sharpness: &mut [f64],\n     ) -> Result<usize, StreamUsageError> {\n-        #[cfg(test)]\n-        stream_hooks::begin_public_call();\n-        self.check_timeline(0)?;\n-        if out.is_empty() {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        if quality.is_empty() {\n-            return Err(StreamUsageError::QualityCapacity);\n-        }\n-        if sharpness.is_empty() {\n-            return Err(StreamUsageError::OutputCapacity);\n-        }\n-        self.check_environment()?;\n-        Ok(self.flush_impl(out, Some(quality), Some(sharpness)))\n+        Ok(1) /* ~ changed by cargo-mutants ~ */\n     }\n \n     fn flush_impl(\n         &mut self,\n         out: &mut [StreamFrame],\n         quality: Option<&mut [FrameQualityV1]>,\n         sharpness: Option<&mut [f64]>,\n     ) -> usize {\n",
+    "file": "soneflow/src/zwtv/stream/mod.rs",
+    "function": {
+      "function_name": "ZwtvStream::flush_with_sharpness_din",
+      "return_type": "-> Result<usize, StreamUsageError>",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 558
+        },
+        "start": {
+          "column": 5,
+          "line": 486
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)",
+    "package": "soneflow",
+    "replacement": "Ok(1)",
+    "span": {
+      "end": {
+        "column": 65,
+        "line": 557
+      },
+      "start": {
+        "column": 9,
+        "line": 544
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/emitter.rs\n+++ replace FrameEmitter::wants_spec -> bool with true\n@@ -393,17 +393,17 @@\n             None => 0,\n         }\n     }\n \n     /// Whether the internal frame about to be emitted needs its 240 values:\n     /// a sharpness call writes it as an output frame.\n     #[inline(always)]\n     fn wants_spec(&self, sharpness: bool) -> bool {\n-        sharpness && self.emitted_internal.is_multiple_of(OUT_DECIM as u64)\n+        true /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Total loudness of `nl` (`calc_slopes_n_only`); with `with_spec`, also\n     /// its 240 specific-loudness values into `self.spec` (`calc_slopes_into`,\n     /// the same total bits).\n     #[inline(always)]\n     fn slopes(&mut self, nl: &[f64; 21], with_spec: bool) -> f64 {\n         if with_spec {\n",
+    "file": "soneflow/src/zwtv/stream/emitter.rs",
+    "function": {
+      "function_name": "FrameEmitter::wants_spec",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 402
+        },
+        "start": {
+          "column": 5,
+          "line": 397
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with true",
+    "package": "soneflow",
+    "replacement": "true",
+    "span": {
+      "end": {
+        "column": 76,
+        "line": 401
+      },
+      "start": {
+        "column": 9,
+        "line": 401
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/emitter.rs\n+++ replace FrameEmitter::wants_spec -> bool with false\n@@ -393,17 +393,17 @@\n             None => 0,\n         }\n     }\n \n     /// Whether the internal frame about to be emitted needs its 240 values:\n     /// a sharpness call writes it as an output frame.\n     #[inline(always)]\n     fn wants_spec(&self, sharpness: bool) -> bool {\n-        sharpness && self.emitted_internal.is_multiple_of(OUT_DECIM as u64)\n+        false /* ~ changed by cargo-mutants ~ */\n     }\n \n     /// Total loudness of `nl` (`calc_slopes_n_only`); with `with_spec`, also\n     /// its 240 specific-loudness values into `self.spec` (`calc_slopes_into`,\n     /// the same total bits).\n     #[inline(always)]\n     fn slopes(&mut self, nl: &[f64; 21], with_spec: bool) -> f64 {\n         if with_spec {\n",
+    "file": "soneflow/src/zwtv/stream/emitter.rs",
+    "function": {
+      "function_name": "FrameEmitter::wants_spec",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 402
+        },
+        "start": {
+          "column": 5,
+          "line": 397
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with false",
+    "package": "soneflow",
+    "replacement": "false",
+    "span": {
+      "end": {
+        "column": 76,
+        "line": 401
+      },
+      "start": {
+        "column": 9,
+        "line": 401
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/emitter.rs\n+++ replace && with || in FrameEmitter::wants_spec\n@@ -393,17 +393,17 @@\n             None => 0,\n         }\n     }\n \n     /// Whether the internal frame about to be emitted needs its 240 values:\n     /// a sharpness call writes it as an output frame.\n     #[inline(always)]\n     fn wants_spec(&self, sharpness: bool) -> bool {\n-        sharpness && self.emitted_internal.is_multiple_of(OUT_DECIM as u64)\n+        sharpness || /* ~ changed by cargo-mutants ~ */ self.emitted_internal.is_multiple_of(OUT_DECIM as u64)\n     }\n \n     /// Total loudness of `nl` (`calc_slopes_n_only`); with `with_spec`, also\n     /// its 240 specific-loudness values into `self.spec` (`calc_slopes_into`,\n     /// the same total bits).\n     #[inline(always)]\n     fn slopes(&mut self, nl: &[f64; 21], with_spec: bool) -> f64 {\n         if with_spec {\n",
+    "file": "soneflow/src/zwtv/stream/emitter.rs",
+    "function": {
+      "function_name": "FrameEmitter::wants_spec",
+      "return_type": "-> bool",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 402
+        },
+        "start": {
+          "column": 5,
+          "line": 397
+        }
+      }
+    },
+    "genre": "BinaryOperator",
+    "name": "soneflow/src/zwtv/stream/emitter.rs:401:19: replace && with || in FrameEmitter::wants_spec",
+    "package": "soneflow",
+    "replacement": "||",
+    "span": {
+      "end": {
+        "column": 21,
+        "line": 401
+      },
+      "start": {
+        "column": 19,
+        "line": 401
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/emitter.rs\n+++ replace FrameEmitter::frame_sharpness -> f64 with 0.0\n@@ -432,20 +432,17 @@\n         // so it writes 0.0 without touching diagnostics or quality records:\n         // the last step of the temporal weighting is `y_fast = bf.0 * total\n         // + bf.1 * y_fast` with non-negative state, so `n >= 0.47 * bf.0 *\n         // total ~= 0.00278 * total` (`bf.0 = 1 - exp(-1/168)`,\n         // `zwtv/temporal_weighting.rs`, `advance`), and the numerator is at\n         // most `max(w_i) * Σ N'_i`. If `Σ 0.1 * N'_i <= k * total`, then\n         // `S <= 5290 * k` whatever the magnitude (WP3 T9 checks both\n         // premises).\n-        let s = sharpness_din(n_visible, &self.spec).unwrap_or(0.0);\n-        #[cfg(test)]\n-        super::test_stream_hooks::record_sharpness_write(n_visible, &self.spec, s);\n-        s\n+        0.0 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21], with_spec: bool) -> f64 {\n         #[cfg(test)]\n         super::test_stream_hooks::record_d0_calculate();\n         let nl = self.nl.advance(held, next);\n         let total = self.slopes(&nl, with_spec);\n",
+    "file": "soneflow/src/zwtv/stream/emitter.rs",
+    "function": {
+      "function_name": "FrameEmitter::frame_sharpness",
+      "return_type": "-> f64",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 444
+        },
+        "start": {
+          "column": 5,
+          "line": 424
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 0.0",
+    "package": "soneflow",
+    "replacement": "0.0",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 443
+      },
+      "start": {
+        "column": 9,
+        "line": 440
+      }
+    }
+  },
+  {
+    "diff": "--- soneflow/src/zwtv/stream/emitter.rs\n+++ replace FrameEmitter::frame_sharpness -> f64 with 1.0\n@@ -432,20 +432,17 @@\n         // so it writes 0.0 without touching diagnostics or quality records:\n         // the last step of the temporal weighting is `y_fast = bf.0 * total\n         // + bf.1 * y_fast` with non-negative state, so `n >= 0.47 * bf.0 *\n         // total ~= 0.00278 * total` (`bf.0 = 1 - exp(-1/168)`,\n         // `zwtv/temporal_weighting.rs`, `advance`), and the numerator is at\n         // most `max(w_i) * Σ N'_i`. If `Σ 0.1 * N'_i <= k * total`, then\n         // `S <= 5290 * k` whatever the magnitude (WP3 T9 checks both\n         // premises).\n-        let s = sharpness_din(n_visible, &self.spec).unwrap_or(0.0);\n-        #[cfg(test)]\n-        super::test_stream_hooks::record_sharpness_write(n_visible, &self.spec, s);\n-        s\n+        1.0 /* ~ changed by cargo-mutants ~ */\n     }\n \n     #[inline]\n     fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21], with_spec: bool) -> f64 {\n         #[cfg(test)]\n         super::test_stream_hooks::record_d0_calculate();\n         let nl = self.nl.advance(held, next);\n         let total = self.slopes(&nl, with_spec);\n",
+    "file": "soneflow/src/zwtv/stream/emitter.rs",
+    "function": {
+      "function_name": "FrameEmitter::frame_sharpness",
+      "return_type": "-> f64",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 444
+        },
+        "start": {
+          "column": 5,
+          "line": 424
+        }
+      }
+    },
+    "genre": "FnValue",
+    "name": "soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 1.0",
+    "package": "soneflow",
+    "replacement": "1.0",
+    "span": {
+      "end": {
+        "column": 10,
+        "line": 443
+      },
+      "start": {
+        "column": 9,
+        "line": 440
+      }
+    }
+  }
+]

@@ -1,0 +1,44 @@
+--- soneflow/src/zwtv/stream/mod.rs
++++ replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)
+@@ -338,40 +338,17 @@
+     /// ```
+     pub fn push_with_sharpness_din(
+         &mut self,
+         chunk: &[f64],
+         out: &mut [StreamFrame],
+         quality: &mut [FrameQualityV1],
+         sharpness: &mut [f64],
+     ) -> Result<usize, StreamUsageError> {
+-        #[cfg(test)]
+-        stream_hooks::begin_public_call();
+-        if self.flushed {
+-            return Err(StreamUsageError::AfterFlush);
+-        }
+-        self.check_timeline(chunk.len())?;
+-        let required = Self::max_frames_for_chunk(chunk.len());
+-        if out.len() < required {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
+-        if quality.len() < required {
+-            return Err(StreamUsageError::QualityCapacity);
+-        }
+-        if sharpness.len() < required {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
+-        self.check_environment()?;
+-        let sink = FrameSink {
+-            out,
+-            quality: Some(quality),
+-            sharpness: Some(sharpness),
+-            written: 0,
+-        };
+-        Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
++        Ok(0) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
+         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;
+         self.consumed_samples
+             .checked_add(samples)
+             .ok_or(StreamUsageError::TimelineExhausted)?;
+         let slots = samples / DEC_FACTOR as u64 + u64::from(samples % DEC_FACTOR as u64 != 0);

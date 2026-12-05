@@ -1,0 +1,11 @@
+import hashlib, tomllib
+run('release-product-diff',['git','diff','cf4e0a7','03ee16c','--','soneflow/src','soneflow-ffi/src','soneflow-py/src'])
+run('release-metadata-diff',['git','diff','cf4e0a7','03ee16c','--','Cargo.lock','CITATION.cff','soneflow/Cargo.toml','soneflow-py/Cargo.toml','soneflow-py/pyproject.toml','soneflow-ffi/Cargo.toml','soneflow/README.md','docs/BEHAVIOUR-CONTRACTS.md','docs/BEHAVIOUR-CONTRACTS.zh-TW.md','docs/ROADMAP.md','docs/ROADMAP.zh-TW.md','docs/RELEASE-CHECKLIST.md','docs/RELEASE-CHECKLIST.zh-TW.md'])
+run('historical-version-references',['git','grep','-n','-F','0.3.0','--','.',':!docs/verification'])
+run('hash-constants-diff',['git','diff','v0.3.0','03ee16c','--','soneflow/tests/hash_gate.rs','soneflow-py/tests/test_smoke.py'])
+run('api-diff',['git','diff','v0.3.0','03ee16c','--','soneflow/public-api.txt'])
+run('header-diff',['git','diff','v0.3.0','03ee16c','--','soneflow-ffi/include/soneflow.h'])
+run('arch-gates-diff',['git','diff','cf4e0a7','03ee16c','--','tools/arch_rules.toml','.github/workflows/ci.yml'])
+run('tracked-files',['git','ls-files'])
+run('mutants-help',['cargo','mutants','--help'],REPO/'soneflow')
+print('tarball',hashlib.sha256((ROOT/'inputs/mosqito/mosqito-1.2.1.tar.gz').read_bytes()).hexdigest())

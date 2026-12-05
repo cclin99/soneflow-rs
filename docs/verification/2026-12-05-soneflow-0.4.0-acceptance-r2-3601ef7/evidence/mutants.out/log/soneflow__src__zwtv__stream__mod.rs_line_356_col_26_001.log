@@ -1,0 +1,407 @@
+
+*** soneflow/src/zwtv/stream/mod.rs:356:26: replace < with > in ZwtvStream::push_with_sharpness_din
+
+*** mutation diff:
+--- soneflow/src/zwtv/stream/mod.rs
++++ replace < with > in ZwtvStream::push_with_sharpness_din
+@@ -348,17 +348,17 @@
+         if self.flushed {
+             return Err(StreamUsageError::AfterFlush);
+         }
+         self.check_timeline(chunk.len())?;
+         let required = Self::max_frames_for_chunk(chunk.len());
+         if out.len() < required {
+             return Err(StreamUsageError::OutputCapacity);
+         }
+-        if quality.len() < required {
++        if quality.len() > /* ~ changed by cargo-mutants ~ */ required {
+             return Err(StreamUsageError::QualityCapacity);
+         }
+         if sharpness.len() < required {
+             return Err(StreamUsageError::OutputCapacity);
+         }
+         self.check_environment()?;
+         let sink = FrameSink {
+             out,
+
+
+*** <USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe test --no-run --verbose --package=soneflow@0.4.0 --lib --test=sharpness --test=stream_sharpness --test=hash_gate --test=api_errors --offline
+       Fresh unicode-ident v1.0.24
+       Fresh windows-link v0.2.1
+       Fresh either v1.16.0
+       Fresh proc-macro2 v1.0.106
+       Fresh windows-sys v0.61.2
+       Fresh autocfg v1.5.1
+       Fresh cfg-if v1.0.4
+       Fresh quote v1.0.46
+       Fresh crossbeam-utils v0.8.22
+       Fresh serde_core v1.0.228
+       Fresh winapi-util v0.1.11
+       Fresh zmij v1.0.21
+       Fresh ciborium-io v0.2.2
+       Fresh clap_lex v1.1.0
+       Fresh anstyle v1.0.14
+       Fresh itoa v1.0.18
+       Fresh memchr v2.8.2
+       Fresh regex-syntax v0.8.11
+       Fresh syn v2.0.119
+       Fresh crossbeam-epoch v0.9.20
+       Fresh plotters-backend v0.3.7
+       Fresh clap_builder v4.6.0
+       Fresh regex-automata v0.4.14
+       Fresh same-file v1.0.6
+       Fresh itertools v0.10.5
+       Fresh cast v0.3.0
+       Fresh is-terminal v0.4.17
+       Fresh oorandom v11.1.5
+       Fresh zerocopy-derive v0.8.52
+       Fresh crossbeam-deque v0.8.7
+       Fresh serde_derive v1.0.228
+       Fresh num-traits v0.2.19
+       Fresh plotters-svg v0.3.7
+       Fresh serde_json v1.0.150
+       Fresh thiserror-impl v1.0.69
+       Fresh criterion-plot v0.5.0
+       Fresh regex v1.12.4
+       Fresh clap v4.6.1
+       Fresh walkdir v2.5.0
+       Fresh once_cell v1.21.4
+       Fresh zerocopy v0.8.52
+       Fresh serde v1.0.228
+       Fresh rayon-core v1.13.0
+       Fresh plotters v0.3.7
+       Fresh thiserror v1.0.69
+       Fresh anes v0.1.6
+       Fresh hound v3.5.1
+       Fresh half v2.7.1
+       Fresh rayon v1.12.0
+       Fresh tinytemplate v1.2.1
+       Fresh ciborium-ll v0.2.2
+       Dirty soneflow v0.4.0 (<WORK_DIR>\mut2\soneflow): the file `soneflow\src\zwtv\stream\mod.rs` has changed (13440958058.208176600s, 1m 16s after last build at 13440957982.360444200s)
+   Compiling soneflow v0.4.0 (<WORK_DIR>\mut2\soneflow)
+       Fresh ciborium v0.2.2
+       Fresh criterion v0.5.1
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name soneflow --edition=2021 soneflow\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=d95e0303d8b12cae -C extra-filename=-0c80a55abd1dd77c --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern criterion=<WORK_DIR>\mut2-target\debug\deps\libcriterion-8f31e912f0d22224.rlib --extern hound=<WORK_DIR>\mut2-target\debug\deps\libhound-e0454054ad1b5f3c.rlib --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rlib --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rlib`
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name soneflow --edition=2021 soneflow\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=2666eb2dcd74a31f -C extra-filename=-e8dc770d634661cf --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rmeta --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rmeta`
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name sharpness --edition=2021 soneflow\tests\sharpness.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=36167de5c0838a1b -C extra-filename=-91e298e1bfd14435 --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern criterion=<WORK_DIR>\mut2-target\debug\deps\libcriterion-8f31e912f0d22224.rlib --extern hound=<WORK_DIR>\mut2-target\debug\deps\libhound-e0454054ad1b5f3c.rlib --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rlib --extern soneflow=<WORK_DIR>\mut2-target\debug\deps\libsoneflow-e8dc770d634661cf.rlib --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rlib`
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name hash_gate --edition=2021 soneflow\tests\hash_gate.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=afd8fb2357bb3ed2 -C extra-filename=-2a78f8ec70292999 --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern criterion=<WORK_DIR>\mut2-target\debug\deps\libcriterion-8f31e912f0d22224.rlib --extern hound=<WORK_DIR>\mut2-target\debug\deps\libhound-e0454054ad1b5f3c.rlib --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rlib --extern soneflow=<WORK_DIR>\mut2-target\debug\deps\libsoneflow-e8dc770d634661cf.rlib --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rlib`
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name api_errors --edition=2021 soneflow\tests\api_errors.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=74a26baa736e001b -C extra-filename=-487794814ab24eec --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern criterion=<WORK_DIR>\mut2-target\debug\deps\libcriterion-8f31e912f0d22224.rlib --extern hound=<WORK_DIR>\mut2-target\debug\deps\libhound-e0454054ad1b5f3c.rlib --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rlib --extern soneflow=<WORK_DIR>\mut2-target\debug\deps\libsoneflow-e8dc770d634661cf.rlib --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rlib`
+     Running `<USER_HOME>\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name stream_sharpness --edition=2021 soneflow\tests\stream_sharpness.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 --test --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"internals\"))" -C metadata=631da6023dadd6e3 -C extra-filename=-855e2365ae6aec89 --out-dir <WORK_DIR>\mut2-target\debug\deps -C incremental=<WORK_DIR>\mut2-target\debug\incremental -L dependency=<WORK_DIR>\mut2-target\debug\deps --extern criterion=<WORK_DIR>\mut2-target\debug\deps\libcriterion-8f31e912f0d22224.rlib --extern hound=<WORK_DIR>\mut2-target\debug\deps\libhound-e0454054ad1b5f3c.rlib --extern rayon=<WORK_DIR>\mut2-target\debug\deps\librayon-f0c94f314bcbb1cf.rlib --extern soneflow=<WORK_DIR>\mut2-target\debug\deps\libsoneflow-e8dc770d634661cf.rlib --extern thiserror=<WORK_DIR>\mut2-target\debug\deps\libthiserror-82e30c696a96c518.rlib`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.68s
+  Executable `<WORK_DIR>\mut2-target\debug\deps\soneflow-0c80a55abd1dd77c.exe`
+  Executable `<WORK_DIR>\mut2-target\debug\deps\api_errors-487794814ab24eec.exe`
+  Executable `<WORK_DIR>\mut2-target\debug\deps\hash_gate-2a78f8ec70292999.exe`
+  Executable `<WORK_DIR>\mut2-target\debug\deps\sharpness-91e298e1bfd14435.exe`
+  Executable `<WORK_DIR>\mut2-target\debug\deps\stream_sharpness-855e2365ae6aec89.exe`
+
+*** result: Success
+
+*** <USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe test --verbose --package=soneflow@0.4.0 --lib --test=sharpness --test=stream_sharpness --test=hash_gate --test=api_errors --offline --no-fail-fast
+       Fresh unicode-ident v1.0.24
+       Fresh windows-link v0.2.1
+       Fresh either v1.16.0
+       Fresh autocfg v1.5.1
+       Fresh proc-macro2 v1.0.106
+       Fresh windows-sys v0.61.2
+       Fresh cfg-if v1.0.4
+       Fresh quote v1.0.46
+       Fresh crossbeam-utils v0.8.22
+       Fresh serde_core v1.0.228
+       Fresh winapi-util v0.1.11
+       Fresh itoa v1.0.18
+       Fresh memchr v2.8.2
+       Fresh regex-syntax v0.8.11
+       Fresh clap_lex v1.1.0
+       Fresh anstyle v1.0.14
+       Fresh syn v2.0.119
+       Fresh crossbeam-epoch v0.9.20
+       Fresh zmij v1.0.21
+       Fresh ciborium-io v0.2.2
+       Fresh plotters-backend v0.3.7
+       Fresh regex-automata v0.4.14
+       Fresh clap_builder v4.6.0
+       Fresh num-traits v0.2.19
+       Fresh same-file v1.0.6
+       Fresh itertools v0.10.5
+       Fresh cast v0.3.0
+       Fresh zerocopy-derive v0.8.52
+       Fresh crossbeam-deque v0.8.7
+       Fresh serde_derive v1.0.228
+       Fresh serde_json v1.0.150
+       Fresh plotters-svg v0.3.7
+       Fresh thiserror-impl v1.0.69
+       Fresh regex v1.12.4
+       Fresh clap v4.6.1
+       Fresh criterion-plot v0.5.0
+       Fresh walkdir v2.5.0
+       Fresh is-terminal v0.4.17
+       Fresh anes v0.1.6
+       Fresh once_cell v1.21.4
+       Fresh zerocopy v0.8.52
+       Fresh rayon-core v1.13.0
+       Fresh serde v1.0.228
+       Fresh plotters v0.3.7
+       Fresh thiserror v1.0.69
+       Fresh oorandom v11.1.5
+       Fresh hound v3.5.1
+       Fresh half v2.7.1
+       Fresh rayon v1.12.0
+       Fresh tinytemplate v1.2.1
+       Fresh ciborium-ll v0.2.2
+       Fresh ciborium v0.2.2
+       Fresh criterion v0.5.1
+       Fresh soneflow v0.4.0 (<WORK_DIR>\mut2\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running `<WORK_DIR>\mut2-target\debug\deps\soneflow-0c80a55abd1dd77c.exe`
+
+running 186 tests
+test core::calc_slopes::checked_tests::invalid_domain_preserves_output_and_reports_first_band ... ok
+test core::calc_slopes::checked_tests::output_length_precedes_domain_and_never_writes ... ok
+test core::calc_slopes::checked_tests::error_messages_are_frozen ... ok
+test core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks ... ok
+test core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits ... ok
+test core::calc_slopes::tests::analytic::invalid_models ... ok
+test core::calc_slopes::tests::analytic::flat_and_interfaces ... ok
+test core::calc_slopes::tests::analytic::core_hit_and_jump ... ok
+test core::calc_slopes::product::tests::const_product_matches_validated_r11_constructor ... ok
+test core::calc_slopes::tests::analytic::continued_descent ... ok
+test core::calc_slopes::tests::analytic::wrong_slice - should panic ... ok
+test core::calc_slopes::tests::area_domain::zero_width_pieces_preserve_valid_finite_area ... ok
+test core::calc_slopes::tests::area_domain::maximum_valid_endpoints_and_area_stay_finite ... ok
+test core::calc_slopes::tests::area_domain::adjacent_subnormal_endpoints_remain_bounded ... ok
+test core::calc_slopes::tests::cut_clamp::drop_overflow_stays_on_unchanged_reach_branch ... ok
+test core::calc_slopes::tests::extremes::invalid_and_above_domain_cores ... ok
+test core::calc_slopes::tests::cut_clamp::band_cut_predicate_neighbors ... ok
+test core::calc_slopes::tests::pieces::all_ranges_inside_band_and_sample_endpoint ... ok
+test core::calc_slopes::tests::cut_clamp::subnormal_cut_and_signed_zero_targets ... ok
+test core::calc_slopes::tests::pieces::exact_shared_edge_and_upward_jump ... ok
+test core::calc_slopes::tests::pieces::last_tenth_and_many_pieces_between_samples ... ok
+test core::calc_slopes::tests::extremes::scales_zero_width_and_overflow_distance ... ok
+test core::calc_slopes::tests::pieces::nonfinite_models_and_collapsed_edges ... ok
+test core::calc_slopes::tests::pieces::range_uses_below_threshold_slope ... ok
+test core::calc_slopes::tests::policy::sanitizer_bit_boundaries ... ok
+test core::calc_slopes::tests::targeted::high_single_piece_samples_and_edges ... ok
+test core::calc_slopes::tests::terminal_slice::assigned_endpoint_differs_from_recomputed_value ... ok
+test core::calc_slopes::tests::terminal_slice::terminal_cut_sample_uses_computed_endpoint ... ok
+test core::calc_slopes::tests::terminal_slice::terminal_extension_keeps_last_sample_inside_piece ... ok
+test core::calc_slopes::tests::terminal_slice::terminal_threshold_sample_uses_assigned_endpoint ... ok
+test core::calc_slopes::tests::terminal_slice::terminal_piece_with_no_samples_does_not_move_cursor ... ok
+test core::main_loudness::c_constants::tests::c_constants_are_the_widened_float32_literals ... ok
+test core::main_loudness::c_constants::tests::run_time_table_equals_the_const_table ... ok
+test core::calc_slopes::tests::extremes::threshold_ties_and_neighbors ... ok
+test core::main_loudness::core_band::tests::band0_correction_applies_only_while_korry_is_at_most_one ... ok
+test core::main_loudness::core_band::tests::core_loudness_starts_above_threshold_plus_dcb ... ok
+test core::main_loudness::core_band::tests::diffuse_and_free_field_differ_only_by_ddf ... ok
+test core::main_loudness::core_band::tests::excitation_at_the_threshold_gives_zero_core_loudness ... ok
+test core::main_loudness::core_band::tests::free_field_excitation_subtracts_the_transmission_term ... ok
+test core::main_loudness::core_band::tests::nan_excitation_gives_zero_core_loudness ... ok
+test core::main_loudness::low_freq::tests::group_level_is_ten_log10_of_the_summed_intensity ... ok
+test core::main_loudness::low_freq::tests::intensity_applies_the_annex_a_dll_correction_of_the_selected_row ... ok
+test core::main_loudness::low_freq::tests::low_freq_dll_row_matches_annex_a_at_every_threshold ... ok
+test core::main_loudness::low_freq::tests::low_freq_last_row_is_reachable_below_120_db ... ok
+test core::main_loudness::low_freq::tests::low_freq_thresholds_are_strictly_increasing_per_band ... ok
+test core::main_loudness::low_freq::tests::no_energy_leaves_the_three_lowest_critical_bands_at_zero ... ok
+test core::main_loudness::low_freq::tests::third_octave_bands_group_six_three_two_into_critical_bands ... ok
+test core::main_loudness::tests::clamped_variant_flags_and_matches_at_120 ... ok
+test core::main_loudness::tests::clamped_variant_shares_the_row_selection_below_the_clamp ... ok
+test core::calc_slopes::tests::targeted::sparse_and_walking_range_transitions ... ok
+test core::sharpness::tests::t1_exactly_82_bark_points_lie_above_15_8 ... ok
+test core::sharpness::tests::t1_weights_above_15_8_bark_match_runtime_exp ... ok
+test core::sharpness::tests::t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise ... ok
+test core::sharpness::tests::t4_core_nan_total_returns_none ... ok
+test core::sharpness::tests::t4_core_ordinary_frame_returns_some ... ok
+test core::sharpness::tests::t4_core_overflow_returns_none ... ok
+test core::main_loudness::tests::frame_major_batch_matches_per_frame_main_loudness ... ok
+test dsp::checked::tests::hidden_delay_overflow_is_rejected_even_with_finite_output ... ok
+test dsp::checked::tests::padded_and_reverse_coordinates_share_original_sample_grid ... ok
+test dsp::checked::tests::valid_prefix_cutoff_is_separate_from_reverse_fault_order ... ok
+test error::tests::check_finite_reports_first_offending_index ... ok
+test error::tests::batch_input_checks_rate_then_length_then_finiteness ... ok
+test error::tests::error_codes_are_frozen ... ok
+test error::tests::stream_usage_error_codes_are_frozen ... ok
+test numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane ... ok
+test numeric_guard::c4_tests::c4_tw_prestate_fault_cannot_be_hidden_by_overwrite ... ok
+test numeric_guard::test_env::x86_words_match_the_former_hand_written_values ... ok
+test numeric_guard::tests::bounds_and_adjacent_values ... ok
+test numeric_guard::tests::daz_does_not_hide_negative_subnormal ... ok
+test numeric_guard::tests::fault_precedence_and_first_band ... ok
+test numeric_guard::tests::fpcr_qualification_predicate_truth_table ... ok
+test sharpness::tests::numeric_fault_maps_every_variant_to_internal_numeric_fault_at_output ... ok
+test numeric_guard::tests::modes_are_read_only_and_restore_on_unwind ... ok
+test sharpness::tests::t2_below_15_8_bark_matches_closed_form ... ok
+test sharpness::tests::t2_single_point_equals_weight_times_value_over_n_bitwise ... ok
+test sharpness::tests::t2_uniform_specific_loudness_matches_independent_exp ... ok
+test sharpness::tests::t2_time_varying_frames_match_stationary_columns_bitwise ... ok
+test sharpness::tests::t3_total_at_and_above_0_1_follows_formula ... ok
+test sharpness::tests::t3_total_below_0_1_gives_positive_zero ... ok
+test sharpness::tests::t4_later_non_finite_precedes_earlier_overflow ... ok
+test sharpness::tests::t3_total_below_0_1_with_huge_specific_loudness_gives_zero ... ok
+test sharpness::tests::t4_negative_infinity_is_non_finite_not_negative ... ok
+test sharpness::tests::t4_negative_values_are_reported_with_their_position ... ok
+test sharpness::tests::t4_negative_zero_is_not_an_error ... ok
+test sharpness::tests::t4_overflow_at_0_1_with_1e306_everywhere ... ok
+test sharpness::tests::t4_stationary_with_239_values_is_shape ... ok
+test sharpness::tests::t4_non_finite_values_are_reported_with_their_position ... ok
+test sharpness::tests::t4_time_varying_length_mismatch_is_shape ... ok
+test sharpness::tests::t4_total_is_checked_before_specific_loudness ... ok
+test sharpness::tests::t4_two_bad_points_report_the_smaller_bark ... ok
+test sharpness::tests::t4_zero_frames_with_empty_specific_is_empty ... ok
+test sharpness::tests::t4_zero_frames_with_nonempty_specific_is_shape ... ok
+test tables::tests::table_shapes_and_spot_values ... ok
+test types::field_type_tests::from_str_matches_py_vocabulary ... ok
+test types::field_type_tests::try_from_i32_matches_abi_table ... ok
+test zwtv::batch_checked::tests::order1_mxcsr_qualification_predicate_exhaustive ... ok
+test zwtv::batch_checked::tests::c4_temporal_lengths_bits_and_first_error_index ... ok
+test zwtv::batch_checked::tests::order5_batch_avx2_lane_isolation_tol_and_nl ... ok
+test zwst::checked::tests::checked_decimation_preserves_normal_bits ... ok
+test sone2phon::tests::anchors_and_branch_monotonicity ... ok
+test zwtv::batch_checked::tests::product_tw_hooks_match_an_empty_hook_schedule ... ok
+test zwtv::batch_checked::tests::slope_faults_use_internal_time_then_band ... ok
+test zwtv::grid::tests::internal_rate_is_input_rate_over_decimation ... ok
+test zwtv::nonlinear_decay::avx2::checked_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok
+test zwtv::nonlinear_decay::avx2::checked_tests::lowest_lane_in_either_persistent_field_is_reported ... ok
+test zwtv::nonlinear_decay::avx2::checked_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok
+test zwtv::nonlinear_decay::scalar::checked_tests::selected_states_and_normal_subnormal_interpolation ... ok
+test zwtv::nonlinear_decay::scalar::tests::zero_init_default_and_mosqito_seed_formula ... ok
+test zwtv::batch_checked::tests::product_nl_hooks_match_an_empty_hook_schedule ... ok
+test zwtv::nonlinear_decay::tests::dispatching_entry_points_use_zero_state ... ok
+test core::calc_slopes::tests::extremes::seeded_frames_all_paths ... ok
+test zwtv::nonlinear_decay::tests::single_and_two_frame_inputs_do_not_panic_and_start_from_zero ... ok
+test zwtv::nonlinear_decay::tests::silent_tail_makes_both_initialisations_identical ... ok
+test zwtv::nonlinear_decay::tests::avx2_and_scalar_agree_for_both_initialisations ... ok
+test zwtv::par::tests::both_modes_visit_every_chunk_once_in_index_order ... ok
+test zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits ... ok
+test zwtv::nonlinear_decay::tests::tail_seed_only_changes_the_start_of_the_output ... ok
+test zwst::checked::tests::spectrum_and_levels_match_original_bits ... ok
+test zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry ... ok
+test numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr ... ok
+test zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag ... ok
+test zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic ... ok
+test zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush ... ok
+test zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once ... ok
+test zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset ... ok
+test zwtv::stream::diagnostics::tests::acknowledged_then_new_fault_keeps_old_active_origin ... ok
+test zwtv::stream::diagnostics::tests::acknowledgement_does_not_erase_active_or_pending_coverage ... ok
+test zwtv::stream::diagnostics::tests::clean_counter_does_not_read_pending_or_unacked_history ... ok
+test zwtv::stream::diagnostics::tests::exhausted_session_reset_is_atomic ... ok
+test zwtv::stream::diagnostics::tests::explicit_reset_returns_old_summary_and_preserves_creation_validity ... ok
+test zwtv::stream::diagnostics::tests::flush_placeholder_never_increments_clean_counter ... ok
+test zwtv::stream::diagnostics::tests::frozen_pod_layouts ... ok
+test zwtv::stream::diagnostics::tests::healthy_and_creation_environment_are_distinct ... ok
+test zwtv::stream::diagnostics::tests::incident_reaches_frame_and_sticky_independently ... ok
+test zwtv::stream::diagnostics::tests::merging_same_transaction_does_not_count_a_new_incident ... ok
+test zwtv::stream::diagnostics::tests::old_pending_origin_survives_new_recovery_until_delivery_only ... ok
+test zwtv::stream::diagnostics::tests::pending_recovery_delivers_once_without_feedback ... ok
+test zwtv::stream::diagnostics::tests::repeated_fault_restarts_quarantine_and_coalesces_history ... ok
+test zwtv::stream::diagnostics::tests::saturated_sequence_cannot_be_acknowledged ... ok
+test zwtv::stream::diagnostics::tests::saturated_sequence_keeps_first_and_latest_origins ... ok
+test zwtv::stream::diagnostics::tests::tail_and_multiple_peeks_do_not_consume_incident ... ok
+test zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity ... ok
+test zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly ... ok
+test zwtv::stream::env_tests::cold_replay_in_a_later_block_starts_from_that_block_entry_flags ... ok
+test zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output ... ok
+test zwtv::stream::frame::tests::flag_bits_and_frame_layout_are_frozen ... ok
+test zwtv::stream::frame::tests::insert_contains_and_take ... ok
+test zwtv::stream::env_tests::cold_replay_starts_from_the_block_entry_flags ... ok
+test zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush ... ok
+test zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1 ... ok
+test zwtv::stream::env_tests::enabled_trap_falls_back ... ok
+test zwtv::stream::sharpness_tests::t6_push_checks_run_first_in_order_and_change_nothing ... FAILED
+test zwtv::stream::sharpness_tests::t6_flush_checks_run_first_in_order_and_change_nothing ... ok
+test zwtv::stream::sharpness_tests::t6_cold_replay_keeps_loudness_and_the_sharpness_rules ... ok
+test zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit ... ok
+test zwtv::stream::sharpness_tests::t9_recorder_pairs_each_computed_frame_with_its_write ... ok
+test zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault ... ok
+test zwtv::stream::tests::ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame ... ok
+test zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin ... ok
+test zwtv::stream::tests::order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch ... ok
+test zwtv::stream::tests::order5_stream_hooks_and_due_rule_c ... ok
+test zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits ... ok
+test zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup ... ok
+test zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery ... ok
+test zwtv::temporal_weighting::checked_tests::dormant_and_active_state_prechecks_cannot_be_masked_by_output ... ok
+test zwtv::temporal_weighting::checked_tests::normal_and_subnormal_bits_are_preserved ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c4_field_first_selection_is_not_lane_precedence ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok
+test zwtv::stream::env_tests::directed_rounding_at_call_or_creation_falls_back ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_fault_vector ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_nonnegative_flag ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::lowest_lane_wins_across_all_persistent_fields ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::normal_vector_updates_keep_all_lane_bits ... ok
+test zwtv::third_octave_levels::scalar::checked_tests::checked_filter_preserves_normal_bits_and_reports_overflow ... ok
+test zwtv::third_octave_levels::scalar::checked_tests::persistent_delays_and_smoothers_checked_before_update ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok
+test zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab ... ok
+test zwtv::stream::tests::product_hooks_match_an_empty_hook_schedule ... ok
+test zwtv::stream::tests::reset_matches_a_new_stream_on_every_backend ... ok
+test zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence ... ok
+test zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore ... ok
+test zwtv::stream::sharpness_tests::t7b_only_sharpness_calls_compute_specific_loudness ... ok
+test zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults ... FAILED
+test zwtv::stream::sharpness_tests::t9_extreme_inputs_and_the_premises_of_the_overflow_bound ... ok
+test zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack ... ok
+test zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis ... ok
+
+failures:
+
+---- zwtv::stream::sharpness_tests::t6_push_checks_run_first_in_order_and_change_nothing stdout ----
+
+thread 'zwtv::stream::sharpness_tests::t6_push_checks_run_first_in_order_and_change_nothing' (44588) panicked at soneflow\src\zwtv\stream\sharpness_tests.rs:441:5:
+assertion `left == right` failed: quality and sharpness short: quality first, avx2=false
+  left: Err(OutputCapacity)
+ right: Err(QualityCapacity)
+
+---- zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults stdout ----
+
+thread 'zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults' (19936) panicked at soneflow\src\zwtv\stream\sharpness_tests.rs:207:18:
+called `Result::unwrap()` on an `Err` value: QualityCapacity
+
+
+failures:
+    zwtv::stream::sharpness_tests::t6_push_checks_run_first_in_order_and_change_nothing
+    zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults
+
+test result: FAILED. 184 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.02s
+
+error: test failed, to rerun pass `-p soneflow --lib`
+     Running `<WORK_DIR>\mut2-target\debug\deps\api_errors-487794814ab24eec.exe`
+
+running 10 tests
+test loudness_zwst_rejects_unsupported_sample_rate ... ok
+test loudness_zwtv_rejects_short_signal ... ok
+test loudness_zwst_rejects_short_signal ... ok
+test nonfinite_error_code_is_frozen_at_4 ... ok
+test loudness_zwtv_rejects_unsupported_sample_rate ... ok
+test batch_reports_the_first_offending_sample ... ok
+test sample_rate_and_length_errors_take_precedence_over_finiteness ... ok
+test batch_rejects_nan_and_infinities_at_head_middle_and_tail ... ok
+test stream_still_flags_instead_of_failing ... ok
+test subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running `<WORK_DIR>\mut2-target\debug\deps\hash_gate-2a78f8ec70292999.exe`
+
+running 1 test
+test zwtv_backend_hashes_match_frozen_snapshot ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+
+     Running `<WORK_DIR>\mut2-target\debug\deps\sharpness-91e298e1bfd14435.exe`
+
+running 1 test
+test sharpness_from_signal_equals_sharpness_from_loudness_bitwise ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+
+     Running `<WORK_DIR>\mut2-target\debug\deps\stream_sharpness-855e2365ae6aec89.exe`
+
+running 1 test
+test stream_sharpness_equals_batch_sharpness_bitwise ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.57s
+
+error: 1 target failed:
+    `-p soneflow --lib`
+
+*** result: Failure(101)

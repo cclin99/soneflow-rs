@@ -1,0 +1,34 @@
+--- soneflow/src/zwtv/stream/mod.rs
++++ replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)
+@@ -536,30 +536,17 @@
+     /// # Ok::<(), soneflow::StreamUsageError>(())
+     /// ```
+     pub fn flush_with_sharpness_din(
+         &mut self,
+         out: &mut [StreamFrame],
+         quality: &mut [FrameQualityV1],
+         sharpness: &mut [f64],
+     ) -> Result<usize, StreamUsageError> {
+-        #[cfg(test)]
+-        stream_hooks::begin_public_call();
+-        self.check_timeline(0)?;
+-        if out.is_empty() {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
+-        if quality.is_empty() {
+-            return Err(StreamUsageError::QualityCapacity);
+-        }
+-        if sharpness.is_empty() {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
+-        self.check_environment()?;
+-        Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
++        Ok(1) /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     fn flush_impl(
+         &mut self,
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
+         sharpness: Option<&mut [f64]>,
+     ) -> usize {

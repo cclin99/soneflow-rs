@@ -1,0 +1,8 @@
+MUT=ROOT/'mut2'
+old=json.loads((PRIOR/'evidence/command-records.json').read_text())['subprocess_commands'];args=next(r['argv'] for r in old if r['name']=='mutation-list-selected');args+=['--offline']
+args[args.index('--exclude-re')+1]='^soneflow/src/sharpness/mod[.]rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok[(]-1[.]0[)]$|^soneflow/src/zwtv/stream/emitter[.]rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with -1[.]0$'
+p=run('mut2-list-selected',args,MUT/'soneflow');selected=json.loads(p.stdout);prior=json.loads((PRIOR/'evidence/mutation-selection.json').read_text());names=[m['name'] for m in selected];assert sorted(names)==sorted(prior['selected']) and len(names)==60
+(E/'mutation-selection.json').write_text(json.dumps({'selected_count':60,'identical_to_prior':True,'prior_path':'../'+PRIOR.name+'/evidence/mutation-selection.json','reason':prior['reason'],'omitted':prior['omitted'],'selected':names,'generator_limit':prior['write_branch_note'],'initial_listing_note':'The first reused command contained redaction placeholders inside its regex, yielding 62 instead of 60 candidates. Reconstructed the same two excluded names using character classes; retained initial listing; no mutation executed or outcome-based selection.'},indent=2),encoding='utf-8');(ROOT/'tmp-r2/mutation-args.json').write_text(json.dumps(args),encoding='utf-8')
+env=os.environ.copy();env['CARGO_TARGET_DIR']=str(ROOT/'mut2-target')
+p=run('mut2-unmutated-hash',['cargo','test','--offline','--test','hash_gate','--','--nocapture'],MUT/'soneflow',env)
+assert p.returncode==0 and b'hash gate: asserted' in p.stdout and b'sharpness hash gate: asserted' in p.stdout

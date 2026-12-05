@@ -1,0 +1,23 @@
+{
+  "codepage": 950,
+  "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+  "results": [
+    {
+      "name": "smoke",
+      "compile_exit": 0,
+      "C4819": [
+        "tests\\smoke.c(1): warning C4819: 檔案含有無法在目前字碼頁 (950) 中表示的字元。請以 Unicode 格式儲存檔案以防止資料遺失"
+      ],
+      "source_stdout_sha256": "8af8b8b5af4007e01e4ff934a270b7ea0c51eac9431ed7abb05d5632e3fc641c",
+      "run_exit": 0
+    },
+    {
+      "name": "quality_v1_smoke",
+      "compile_exit": 0,
+      "C4819": [],
+      "source_stdout_sha256": "534370a97a230c81ae4e4ed7ae5ed7f0655cefbc1070bb093b66e3d66838a0f4",
+      "run_exit": 0
+    }
+  ],
+  "stdout_encoding_note": "The compiler interpreted source under CP950 (chcp 950), but its redirected diagnostic was UTF-8. Initial CP950 decoding was corrected from unchanged raw bytes; no compilation/test rerun."
+}

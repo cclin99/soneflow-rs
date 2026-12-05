@@ -1,0 +1,21 @@
+{
+  "tested_commit": "3601ef702b1ae71a548b075c9de0bc155ffc950e",
+  "meaning": "Original local native artifacts used by this acceptance. No binaries are delivered; these hashes do not claim equality with redacted text or future user builds.",
+  "source_tree_matches_mut2_archive": true,
+  "compared_tree_and_blob_paths": [
+    "soneflow",
+    "soneflow-ffi",
+    "soneflow-py",
+    ".github",
+    "Cargo.toml",
+    "Cargo.lock",
+    "README.md",
+    "README.zh-TW.md"
+  ],
+  "files": {
+    "tffi\\release\\soneflow_ffi.dll": "a4b75dfb49a6d687a4788f6b4326ca3f655a7f180d32801f82cc384abc6b5674",
+    "tffi\\release\\soneflow_ffi.lib": "27481e4060450f25f65a9308fe3eed8b78cbeda4b368fc8150eadbb048c1cfb4",
+    "tmp-r2\\c-smoke\\smoke.exe": "13d8810845d16b2a0f552639e85dad8e5215da7383c03d80bfce91fa557ac8bd",
+    "tmp-r2\\c-smoke\\quality_v1_smoke.exe": "5ca0b320f9f60721e8adb3bc81ccbd13c919ee08977ab2663f6ffe7dd1285d3b"
+  }
+}

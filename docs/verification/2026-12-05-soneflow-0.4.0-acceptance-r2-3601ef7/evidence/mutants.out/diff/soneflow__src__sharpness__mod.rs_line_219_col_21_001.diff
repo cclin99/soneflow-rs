@@ -1,0 +1,21 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace < with > in check_value
+@@ -211,17 +211,17 @@
+ ) -> Result<(), SharpnessInputError> {
+     check_value(frame, None, n)?;
+     (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))
+ }
+ 
+ fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {
+     if !value.is_finite() {
+         Err(SharpnessInputError::NonFinite { frame, bark })
+-    } else if value < 0.0 {
++    } else if value > /* ~ changed by cargo-mutants ~ */ 0.0 {
+         Err(SharpnessInputError::Negative { frame, bark })
+     } else {
+         Ok(())
+     }
+ }
+ 
+ /// Sharpness of one validated frame (`crate::core::sharpness`); a quotient
+ /// that is not finite is `Overflow { frame }`.

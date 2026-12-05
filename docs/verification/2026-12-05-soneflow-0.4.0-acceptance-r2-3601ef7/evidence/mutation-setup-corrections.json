@@ -1,0 +1,23 @@
+{
+  "argument_parse_failure": {
+    "exit": 1,
+    "reason": "--in-place conflicts with --jobs 1",
+    "no_cargo_or_mutant_executed": true
+  },
+  "interrupted_baseline": {
+    "outer_exit": 1,
+    "build_exit": 0,
+    "test_exit": "interrupted, no natural exit",
+    "actual_test_targets": [
+      "lib",
+      "sharpness",
+      "stream_sharpness",
+      "hash_gate",
+      "api_errors"
+    ],
+    "mutant_outcomes": 0,
+    "source_status_clean": true,
+    "restricted_tests_executed": false
+  },
+  "decision": "If --cargo-arg accepts the identical whitelist for all invocations, use it; otherwise mark tool blocked. --list parsing exit 0 and all 60 selected names match. Parent authorized formal-parameter correction."
+}

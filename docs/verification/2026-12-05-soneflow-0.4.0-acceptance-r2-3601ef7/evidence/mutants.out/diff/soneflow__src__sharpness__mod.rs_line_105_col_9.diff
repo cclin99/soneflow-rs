@@ -1,0 +1,37 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![])
+@@ -97,33 +97,17 @@
+     /// let loudness = loudness_zwtv(&signal, 48_000.0, FieldType::Free)?;
+     /// let sharpness = loudness.sharpness_din()?;
+     /// assert_eq!(sharpness.len(), loudness.n.len());
+     /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));
+     /// assert!(*sharpness.last().unwrap() > 0.0);
+     /// # Ok::<(), Box<dyn std::error::Error>>(())
+     /// ```
+     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {
+-        let (n, n_specific) = (&self.n, &self.n_specific);
+-        let frames = n.len();
+-        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {
+-            return Err(SharpnessInputError::Shape {
+-                frames,
+-                n_specific_len: n_specific.len(),
+-            });
+-        }
+-        // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].
+-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];
+-        for (j, &n_j) in n.iter().enumerate() {
+-            validate_frame(j, n_j, |bark| point(j, bark))?;
+-        }
+-        n.iter()
+-            .enumerate()
+-            .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))
+-            .collect()
++        Ok(vec![]) /* ~ changed by cargo-mutants ~ */
+     }
+ }
+ 
+ /// DIN 45692 sharpness, in acum, of a 48 kHz pressure signal in Pa:
+ /// [`loudness_zwst`] followed by [`LoudnessStationary::sharpness_din`], so
+ /// the two give the same bits.
+ ///
+ /// `S = 0.0` when the total loudness is below 0.1 sone.

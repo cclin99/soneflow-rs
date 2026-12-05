@@ -1,0 +1,24 @@
+--- soneflow/src/zwtv/stream/emitter.rs
++++ replace FrameEmitter::frame_sharpness -> f64 with 1.0
+@@ -432,20 +432,17 @@
+         // so it writes 0.0 without touching diagnostics or quality records:
+         // the last step of the temporal weighting is `y_fast = bf.0 * total
+         // + bf.1 * y_fast` with non-negative state, so `n >= 0.47 * bf.0 *
+         // total ~= 0.00278 * total` (`bf.0 = 1 - exp(-1/168)`,
+         // `zwtv/temporal_weighting.rs`, `advance`), and the numerator is at
+         // most `max(w_i) * Σ N'_i`. If `Σ 0.1 * N'_i <= k * total`, then
+         // `S <= 5290 * k` whatever the magnitude (WP3 T9 checks both
+         // premises).
+-        let s = sharpness_din(n_visible, &self.spec).unwrap_or(0.0);
+-        #[cfg(test)]
+-        super::test_stream_hooks::record_sharpness_write(n_visible, &self.spec, s);
+-        s
++        1.0 /* ~ changed by cargo-mutants ~ */
+     }
+ 
+     #[inline]
+     fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21], with_spec: bool) -> f64 {
+         #[cfg(test)]
+         super::test_stream_hooks::record_d0_calculate();
+         let nl = self.nl.advance(held, next);
+         let total = self.slopes(&nl, with_spec);

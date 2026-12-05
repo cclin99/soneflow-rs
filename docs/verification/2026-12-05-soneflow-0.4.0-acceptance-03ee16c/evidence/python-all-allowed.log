@@ -1,0 +1,104 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- <WORK_DIR>\venv-py\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <WORK_DIR>\repo\soneflow-py
+configfile: pyproject.toml
+collecting ... collected 84 items
+
+tests/test_quality_v1.py::test_quality_keeps_legacy_arrays_and_supplies_structured_rows PASSED [  1%]
+tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush PASSED [  2%]
+tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics PASSED [  3%]
+tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error PASSED [  4%]
+tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed PASSED [  5%]
+tests/test_sharpness.py::test_st_returns_float PASSED                    [  7%]
+tests/test_sharpness.py::test_tv_returns_two_float64_arrays_on_the_loudness_time_axis PASSED [  8%]
+tests/test_sharpness.py::test_stream_methods_return_six_arrays_like_push_with_quality PASSED [  9%]
+tests/test_sharpness.py::test_repeated_flush_with_sharpness_returns_six_empty_arrays PASSED [ 10%]
+tests/test_sharpness.py::test_st_matches_from_loudness_bitwise PASSED    [ 11%]
+tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[zero] PASSED [ 13%]
+tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[mosqito_tail] PASSED [ 14%]
+tests/test_sharpness.py::test_scalar_n_accepts_python_and_numpy_numbers PASSED [ 15%]
+tests/test_sharpness.py::test_empty_frames_give_an_empty_array PASSED    [ 16%]
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific float32] PASSED [ 17%]
+tests/test_sharpness.py::test_from_loudness_type_errors[float32 before shape] PASSED [ 19%]
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific Fortran order] PASSED [ 20%]
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific strided] PASSED [ 21%]
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific list] PASSED [ 22%]
+tests/test_sharpness.py::test_from_loudness_type_errors[n float32 array] PASSED [ 23%]
+tests/test_sharpness.py::test_from_loudness_type_errors[n str] PASSED    [ 25%]
+tests/test_sharpness.py::test_from_loudness_type_errors[n None] PASSED   [ 26%]
+tests/test_sharpness.py::test_from_loudness_shape_errors[scalar n with (240, 3)] PASSED [ 27%]
+tests/test_sharpness.py::test_from_loudness_shape_errors[3 frames with (240, 4)] PASSED [ 28%]
+tests/test_sharpness.py::test_from_loudness_shape_errors[n_specific (239,)] PASSED [ 29%]
+tests/test_sharpness.py::test_from_loudness_shape_errors[n 0-d ndarray] PASSED [ 30%]
+tests/test_sharpness.py::test_from_loudness_value_errors PASSED          [ 32%]
+tests/test_sharpness.py::test_signal_errors[st] PASSED                   [ 33%]
+tests/test_sharpness.py::test_signal_errors[tv] PASSED                   [ 34%]
+tests/test_sharpness.py::test_tv_rejects_unknown_nl_init PASSED          [ 35%]
+tests/test_sharpness.py::test_st_numeric_fault_is_runtime_error PASSED   [ 36%]
+tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[480] PASSED [ 38%]
+tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[97] PASSED [ 39%]
+tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[random] PASSED [ 40%]
+tests/test_sharpness.py::test_flush_with_sharpness_rejects_every_push PASSED [ 41%]
+tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush] PASSED [ 42%]
+tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush_with_quality] PASSED [ 44%]
+tests/test_sharpness.py::test_reset_restores_a_fresh_stream_bitwise PASSED [ 45%]
+tests/test_sharpness.py::test_interleaved_push_and_push_with_sharpness PASSED [ 46%]
+tests/test_sharpness.py::test_float32_chunk_is_type_error_and_keeps_diagnostics PASSED [ 47%]
+tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness PASSED [ 48%]
+tests/test_sharpness.py::test_cross_language_sharpness_hashes PASSED     [ 50%]
+tests/test_smoke.py::test_zwtv_shapes_and_axes PASSED                    [ 51%]
+tests/test_smoke.py::test_zwtv_diffuse_accepted PASSED                   [ 52%]
+tests/test_smoke.py::test_zwst_shapes PASSED                             [ 53%]
+tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [ 54%]
+tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [ 55%]
+tests/test_smoke.py::test_nl_init_rejects_unknown_value PASSED           [ 57%]
+tests/test_smoke.py::test_error_mapping PASSED                           [ 58%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-nan] PASSED    [ 59%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-inf] PASSED    [ 60%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[0--inf] PASSED   [ 61%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-nan] PASSED [ 63%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-inf] PASSED [ 64%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000--inf] PASSED [ 65%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-nan] PASSED [ 66%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-inf] PASSED [ 67%]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999--inf] PASSED [ 69%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4800] PASSED         [ 70%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4801] PASSED         [ 71%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4823] PASSED         [ 72%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4824] PASSED         [ 73%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4825] PASSED         [ 75%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4895] PASSED         [ 76%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4896] PASSED         [ 77%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4897] PASSED         [ 78%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47905] PASSED        [ 79%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47927] PASSED        [ 80%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47928] PASSED        [ 82%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47999] PASSED        [ 83%]
+tests/test_smoke.py::test_zwtv_output_grid_contract[48000] PASSED        [ 84%]
+tests/test_smoke.py::test_strict_input_contract PASSED                   [ 85%]
+tests/test_smoke.py::test_sone2phon_matches_frozen_formula PASSED        [ 86%]
+tests/test_smoke.py::test_sone2phon_rejects_negative_sone PASSED         [ 88%]
+tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[nan] PASSED   [ 89%]
+tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[inf] PASSED   [ 90%]
+tests/test_stream.py::test_constants_are_frozen PASSED                   [ 91%]
+tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output PASSED [ 92%]
+tests/test_stream.py::test_chunk_invariance_bitwise PASSED               [ 94%]
+tests/test_stream.py::test_stream_matches_batch_after_warmup PASSED      [ 95%]
+tests/test_stream.py::test_nan_is_flagged_not_raised PASSED              [ 96%]
+tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags PASSED    [ 97%]
+tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers PASSED [ 98%]
+tests/test_stream.py::test_input_validation PASSED                       [100%]
+
+=================================== PASSES ====================================
+____________________ test_cross_language_sharpness_hashes _____________________
+---------------------------- Captured stdout call -----------------------------
+py-contract sharpness: st=0x53172cb2126f1a2a tv=0xd0585e0a285103ce tv_tail=0x33e0cf164b92acb9 (asserted on ('win32', 'x86_64'))
+____________________ test_bitwise_contract_n_and_time_axis ____________________
+---------------------------- Captured stdout call -----------------------------
+py-contract zero: n=0x14ea93cd3db8ee1e (asserted on ('win32', 'x86_64'))
+___________________ test_bitwise_contract_mosqito_tail_init ___________________
+---------------------------- Captured stdout call -----------------------------
+py-contract mosqito_tail: n=0x6b9dfe6cb1b8dc0a (asserted on ('win32', 'x86_64'))
+py-contract zero: n=0x14ea93cd3db8ee1e (asserted on ('win32', 'x86_64'))
+============================= 84 passed in 1.22s ==============================

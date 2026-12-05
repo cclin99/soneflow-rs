@@ -1,0 +1,3 @@
+<WORK_DIR>\venv-mosq\Lib\site-packages\mosqito\sq_metrics\sharpness\sharpness_din\sharpness_din_from_loudness.py:140: RuntimeWarning: invalid value encountered in divide
+  S = 0.11 * sum(N_specific * g * z * 0.1, axis=0) / N
+compare_sharpness_mosqito: PASS formula_max_rel=2.616e-15 violations=0 (json: <WORK_DIR>\repo\docs\verification\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\evidence\t13.json)

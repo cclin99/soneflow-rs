@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "file": "libsoneflow-76f4affee144ba88.rlib",
+      "binary_sha256": "56310c723310a4e6c4c1c1c231c2894750836ce9b575c4c8f8cd245abb3069b4",
+      "objdump_exit": 0,
+      "raw_output_sha256": "4510e13a2f146e2a8ed1f2a1c3fc88bdf739fc7d7a473d2bba86445b36d26c1c",
+      "init_blocks": 4,
+      "pow_relocations": 20,
+      "features": [
+        "internals"
+      ],
+      "dependency_fingerprints": [
+        [
+          8008191657135824715,
+          "thiserror",
+          false,
+          5593181149093960856
+        ],
+        [
+          11910974697091955563,
+          "rayon",
+          false,
+          12791675784866718348
+        ]
+      ]
+    },
+    {
+      "file": "libsoneflow-aa4dcacf06835ca5.rlib",
+      "binary_sha256": "6a21c413ce67eb59093c2fd8f75b3c0b42f3c2f9ab0a5312fceb5164158d5d53",
+      "objdump_exit": 0,
+      "raw_output_sha256": "b63cbdff5f8a99c27d8c9f1a059993aecf4f0f8a34f52ce4dd3c8d0c499dec0d",
+      "init_blocks": 4,
+      "pow_relocations": 20,
+      "features": [],
+      "dependency_fingerprints": [
+        [
+          8008191657135824715,
+          "thiserror",
+          false,
+          10759102631696720494
+        ],
+        [
+          11910974697091955563,
+          "rayon",
+          false,
+          11973466994738167885
+        ]
+      ]
+    },
+    {
+      "file": "libsoneflow-d8c9cf20550153ee.rlib",
+      "binary_sha256": "10a10ec65286db304bc32e3ed2c7b42e9ffd4c751dd161ac0e4c0412e6fe862c",
+      "objdump_exit": 0,
+      "raw_output_sha256": "3449f526ab5932ca71114069a08abce4110a6ef8e6737e726b2a09b77da87272",
+      "init_blocks": 4,
+      "pow_relocations": 20,
+      "features": [],
+      "dependency_fingerprints": [
+        [
+          8008191657135824715,
+          "thiserror",
+          false,
+          5593181149093960856
+        ],
+        [
+          11910974697091955563,
+          "rayon",
+          false,
+          12791675784866718348
+        ]
+      ]
+    }
+  ],
+  "initial_harness_assumption": "Expected exactly two rlibs; actual build graph also has a wheel dependency variant. The initial summary assertion exited 1 after all three objdump commands exited 0 and counted 20. Reclassified from existing Cargo fingerprints, without rerunning or discarding output.",
+  "verdict": "PASS"
+}

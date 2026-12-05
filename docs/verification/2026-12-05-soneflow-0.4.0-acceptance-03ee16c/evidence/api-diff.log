@@ -1,0 +1,89 @@
+diff --git a/soneflow/public-api.txt b/soneflow/public-api.txt
+index 5d7c83f..64b521f 100644
+--- a/soneflow/public-api.txt
++++ b/soneflow/public-api.txt
+@@ -10,6 +10,7 @@ enum soneflow::FieldType
+ enum soneflow::NlInit
+ enum soneflow::NumericFaultReason
+ enum soneflow::NumericFaultStage
++enum soneflow::SharpnessInputError
+ enum soneflow::SoneflowError
+ enum soneflow::StreamUsageError
+ field soneflow::DiagnosticSnapshotV1::covered_through_internal
+@@ -53,6 +54,8 @@ field soneflow::StreamFrame::n_phon
+ field soneflow::StreamFrame::t_frame_index
+ fn soneflow::loudness_zwst
+ fn soneflow::loudness_zwtv
++fn soneflow::sharpness_din_st
++fn soneflow::sharpness_din_tv
+ fn soneflow::simd::avx2_available
+ fn soneflow::simd::set_force_scalar
+ fn soneflow::simd::use_avx2
+@@ -154,6 +157,19 @@ impl soneflow::NumericFaultStage: StructuralPartialEq
+ impl soneflow::NumericFaultStage: Sync
+ impl soneflow::NumericFaultStage: Unpin
+ impl soneflow::NumericFaultStage: UnwindSafe
++impl soneflow::SharpnessInputError: Clone
++impl soneflow::SharpnessInputError: Copy
++impl soneflow::SharpnessInputError: Debug
++impl soneflow::SharpnessInputError: Display
++impl soneflow::SharpnessInputError: Eq
++impl soneflow::SharpnessInputError: Error
++impl soneflow::SharpnessInputError: PartialEq
++impl soneflow::SharpnessInputError: RefUnwindSafe
++impl soneflow::SharpnessInputError: Send
++impl soneflow::SharpnessInputError: StructuralPartialEq
++impl soneflow::SharpnessInputError: Sync
++impl soneflow::SharpnessInputError: Unpin
++impl soneflow::SharpnessInputError: UnwindSafe
+ impl soneflow::SoneflowError: Debug
+ impl soneflow::SoneflowError: Display
+ impl soneflow::SoneflowError: Error
+@@ -204,6 +220,8 @@ method soneflow::FrameFlags::bits
+ method soneflow::FrameFlags::contains
+ method soneflow::FrameFlags::insert
+ method soneflow::FrameFlags::take
++method soneflow::LoudnessStationary::sharpness_din
++method soneflow::LoudnessTimeVarying::sharpness_din
+ method soneflow::SoneflowError::code
+ method soneflow::StreamUsageError::code
+ method soneflow::ZwtvProcessor::new
+@@ -213,11 +231,13 @@ method soneflow::ZwtvStream::ack_diagnostics
+ method soneflow::ZwtvStream::diagnostics
+ method soneflow::ZwtvStream::flush
+ method soneflow::ZwtvStream::flush_with_quality
++method soneflow::ZwtvStream::flush_with_sharpness_din
+ method soneflow::ZwtvStream::latency_samples
+ method soneflow::ZwtvStream::max_frames_for_chunk
+ method soneflow::ZwtvStream::new
+ method soneflow::ZwtvStream::push
+ method soneflow::ZwtvStream::push_with_quality
++method soneflow::ZwtvStream::push_with_sharpness_din
+ method soneflow::ZwtvStream::reset
+ method soneflow::ZwtvStream::reset_with_diagnostics
+ method soneflow::ZwtvStream::residual_flags
+@@ -245,6 +265,10 @@ variant soneflow::NumericFaultStage::Nonlinear
+ variant soneflow::NumericFaultStage::Output
+ variant soneflow::NumericFaultStage::Slope
+ variant soneflow::NumericFaultStage::TemporalWeighting
++variant soneflow::SharpnessInputError::Negative
++variant soneflow::SharpnessInputError::NonFinite
++variant soneflow::SharpnessInputError::Overflow
++variant soneflow::SharpnessInputError::Shape
+ variant soneflow::SoneflowError::InternalNumericFault
+ variant soneflow::SoneflowError::LevelExceeds120dB
+ variant soneflow::SoneflowError::NonFiniteInput
+@@ -259,6 +283,13 @@ variant soneflow::StreamUsageError::StaleSequence
+ variant soneflow::StreamUsageError::TimelineExhausted
+ variant soneflow::StreamUsageError::UnsupportedEnvironment
+ variant soneflow::StreamUsageError::UnsupportedRoundingMode
++variant-field soneflow::SharpnessInputError::Negative::bark
++variant-field soneflow::SharpnessInputError::Negative::frame
++variant-field soneflow::SharpnessInputError::NonFinite::bark
++variant-field soneflow::SharpnessInputError::NonFinite::frame
++variant-field soneflow::SharpnessInputError::Overflow::frame
++variant-field soneflow::SharpnessInputError::Shape::frames
++variant-field soneflow::SharpnessInputError::Shape::n_specific_len
+ variant-field soneflow::SoneflowError::InternalNumericFault::band
+ variant-field soneflow::SoneflowError::InternalNumericFault::index
+ variant-field soneflow::SoneflowError::InternalNumericFault::reason

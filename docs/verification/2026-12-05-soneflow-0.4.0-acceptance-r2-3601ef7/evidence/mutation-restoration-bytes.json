@@ -1,0 +1,45 @@
+{
+  "note": "First normal status reports M although diff is empty; verify raw original Git blob bytes and Git-normalized blob before index refresh. No source checkout/reset/write performed.",
+  "files": [
+    {
+      "path": "soneflow/src/core/sharpness.rs",
+      "head_blob": "c48e93114c586e866807b7d5ce21a0e85774d2cf",
+      "normalized_worktree_blob": "c48e93114c586e866807b7d5ce21a0e85774d2cf",
+      "original_blob_sha256": "f651dc3d1ad124308258e776e52d9d463c0d21e78468d9a07e972437ad94da99",
+      "worktree_raw_sha256": "f651dc3d1ad124308258e776e52d9d463c0d21e78468d9a07e972437ad94da99",
+      "raw_bytes_equal": true,
+      "normalized_equal": true,
+      "CR_count": 0
+    },
+    {
+      "path": "soneflow/src/sharpness/mod.rs",
+      "head_blob": "748b92f2158e47c4eea2dd832bf11bf357ba91d0",
+      "normalized_worktree_blob": "748b92f2158e47c4eea2dd832bf11bf357ba91d0",
+      "original_blob_sha256": "c744c0b319e584b4964985eb1e15073edfdff178cecfb81c435383305f90edc2",
+      "worktree_raw_sha256": "c744c0b319e584b4964985eb1e15073edfdff178cecfb81c435383305f90edc2",
+      "raw_bytes_equal": true,
+      "normalized_equal": true,
+      "CR_count": 0
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/emitter.rs",
+      "head_blob": "a93c18c95083742635a37e9131a3baf601303a8b",
+      "normalized_worktree_blob": "a93c18c95083742635a37e9131a3baf601303a8b",
+      "original_blob_sha256": "4036fc4f1bf8910711493f974b89d5e11654ae088e7919bcd874c2b0145256f4",
+      "worktree_raw_sha256": "4036fc4f1bf8910711493f974b89d5e11654ae088e7919bcd874c2b0145256f4",
+      "raw_bytes_equal": true,
+      "normalized_equal": true,
+      "CR_count": 0
+    },
+    {
+      "path": "soneflow/src/zwtv/stream/mod.rs",
+      "head_blob": "4a1eb34f0555b718541c3598a026b2975514b09e",
+      "normalized_worktree_blob": "4a1eb34f0555b718541c3598a026b2975514b09e",
+      "original_blob_sha256": "7401aeca8216348b21a18924db893f89439f81f51137a2faf94447a60071e4e9",
+      "worktree_raw_sha256": "7401aeca8216348b21a18924db893f89439f81f51137a2faf94447a60071e4e9",
+      "raw_bytes_equal": true,
+      "normalized_equal": true,
+      "CR_count": 0
+    }
+  ]
+}

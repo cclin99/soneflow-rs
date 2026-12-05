@@ -1,0 +1,45 @@
+......................................................................contract_tests: no `path::name` references in C.md
+.contract_tests: 2 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+..contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+...usage: python.exe -m unittest [-h] [--root ROOT] [--doc DOC] --lists LISTS
+python.exe -m unittest: error: the following arguments are required: --lists
+..contract_tests: 1 problem(s)
+...contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+..contract_tests: 1 problem(s)
+..contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 2 problem(s)
+.contract_tests: no `path::name` references in C.md
+.contract_tests: 2 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.........................................................................public_api: 1 added, 0 removed vs api.txt
+..public_api: 0 added, 1 removed vs api.txt
+...................................................................
+----------------------------------------------------------------------
+Ran 244 tests in 10.670s
+
+OK
+list <WORK_DIR>\tmp\tmpqmjoxuoa\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpqmjoxuoa\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmpqmjoxuoa\list.jsonl: 1 tests
+list_tests: 3 tests -> <WORK_DIR>\tmp\tmp21bqar4d\nested\list.jsonl
+list <WORK_DIR>\tmp\tmp21bqar4d\nested\list.jsonl: 3 tests
+list_tests: 6 tests -> <WORK_DIR>\tmp\tmp4_ciwuhj\lists\test.jsonl
+list <WORK_DIR>\tmp\tmp4_ciwuhj\lists\test.jsonl: 6 tests

@@ -1,0 +1,23 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(1.0)
+@@ -147,19 +147,17 @@
+ ///     .collect();
+ /// let s = sharpness_din_st(&signal, 48_000.0, FieldType::Free)?;
+ /// let from_loudness = loudness_zwst(&signal, 48_000.0, FieldType::Free)?.sharpness_din()?;
+ /// assert_eq!(s.to_bits(), from_loudness.to_bits());
+ /// assert!(s > 0.0);
+ /// # Ok::<(), Box<dyn std::error::Error>>(())
+ /// ```
+ pub fn sharpness_din_st(signal: &[f64], fs: f64, field: FieldType) -> Result<f64, SoneflowError> {
+-    loudness_zwst(signal, fs, field)?
+-        .sharpness_din()
+-        .map_err(numeric_fault)
++    Ok(1.0) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// DIN 45692 sharpness over time, in acum, of a 48 kHz pressure signal in Pa:
+ /// [`loudness_zwtv`] followed by [`LoudnessTimeVarying::sharpness_din`], so
+ /// the two give the same bits.
+ ///
+ /// The result has [`zwtv_out_frames`](crate::zwtv_out_frames)`(signal.len())`
+ /// values on the 2 ms output grid of `loudness_zwtv`, with the nonlinear decay

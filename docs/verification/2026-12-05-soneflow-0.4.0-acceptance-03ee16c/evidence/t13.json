@@ -1,0 +1,633 @@
+{
+  "tool": "compare_sharpness_mosqito",
+  "verdict": "PASS",
+  "reasons": [],
+  "versions": {
+    "soneflow": "0.4.0",
+    "source": "03ee16c",
+    "mosqito": "1.2.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "python": "3.11.9"
+  },
+  "rules": {
+    "fs_hz": 48000,
+    "field_type": "free",
+    "n_floor_sone": 0.1,
+    "end_to_end_bound": "|S - S_ref| <= rel_tol * |S_ref| + abs_tol",
+    "rel_tol": 0.001,
+    "abs_tol_acum": 0.0001,
+    "formula_rel_limit": 1e-12,
+    "formula_zero_test": "a value counts as zero when value == 0.0 (+0.0 and -0.0 both)",
+    "trimmed_frames": 100,
+    "verdict_nl_init": "mosqito_tail",
+    "frame_alignment": "by output frame index; no interpolation, no shift"
+  },
+  "categories": {
+    "sine": {
+      "valid_points": 403,
+      "violations": 0,
+      "formula_max_rel": 2.6160439007228757e-15
+    },
+    "white_noise": {
+      "valid_points": 1,
+      "violations": 0,
+      "formula_max_rel": 1.647087169976398e-16
+    },
+    "tone_pulse": {
+      "valid_points": 111,
+      "violations": 0,
+      "formula_max_rel": 1.606999472562613e-15
+    },
+    "step": {
+      "valid_points": 400,
+      "violations": 0,
+      "formula_max_rel": 2.616065224087066e-15
+    },
+    "high_frequency": {
+      "valid_points": 401,
+      "violations": 0,
+      "formula_max_rel": 1.0667821999995939e-15
+    }
+  },
+  "violations": 0,
+  "formula_max_rel": 2.616065224087066e-15,
+  "signals": {
+    "sine_1k_60": {
+      "category": "sine",
+      "samples": 48000,
+      "stationary": {
+        "values": {
+          "s_soneflow": 1.0068462900137012,
+          "s_mosqito": 1.0068733661231404,
+          "n_soneflow": 4.0902517808506245,
+          "n_mosqito": 4.09
+        },
+        "end_to_end": {
+          "total_points": 1,
+          "both_at_or_above_floor": 1,
+          "classification_mismatch": 0,
+          "both_below_floor": 0,
+          "zero_reference": 0,
+          "valid_points": 1,
+          "valid_fraction": 1.0,
+          "max_abs_diff": 2.7076109439194695e-05,
+          "max_abs_index": 0,
+          "max_abs_reference": 1.0068733661231404,
+          "max_rel_diff": 2.6891275854726794e-05,
+          "max_rel_index": 0,
+          "max_rel_reference": 1.0068733661231404,
+          "violations": 0
+        },
+        "formula": {
+          "points": 1,
+          "nonzero_reference_points": 1,
+          "zero_reference_points": 0,
+          "zero_reference_nonzero_test": 0,
+          "nonfinite_test": 0,
+          "max_rel_diff": 2.205347599999695e-16,
+          "max_rel_index": 0,
+          "passed": true
+        }
+      },
+      "time_varying": {
+        "frames": 500,
+        "mosqito_tv_equals_its_loudness_then_formula": true,
+        "mosqito_tail": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 400,
+            "classification_mismatch": 0,
+            "both_below_floor": 0,
+            "zero_reference": 0,
+            "valid_points": 400,
+            "valid_fraction": 1.0,
+            "max_abs_diff": 7.404334892835429e-05,
+            "max_abs_index": 499,
+            "max_abs_reference": 1.0136022132400129,
+            "max_rel_diff": 7.304971117976576e-05,
+            "max_rel_index": 499,
+            "max_rel_reference": 1.0136022132400129,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 499,
+            "classification_mismatch": 0,
+            "both_below_floor": 1,
+            "zero_reference": 0,
+            "valid_points": 499,
+            "valid_fraction": 0.998,
+            "max_abs_diff": 0.0018613954733304183,
+            "max_abs_index": 1,
+            "max_abs_reference": 16.575740827862237,
+            "max_rel_diff": 0.00011229636688102594,
+            "max_rel_index": 1,
+            "max_rel_reference": 16.575740827862237,
+            "violations": 0
+          },
+          "formula": {
+            "points": 499,
+            "nonzero_reference_points": 499,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 2.6160439007228757e-15,
+            "max_rel_index": 163,
+            "passed": true
+          }
+        },
+        "zero": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 400,
+            "classification_mismatch": 0,
+            "both_below_floor": 0,
+            "zero_reference": 0,
+            "valid_points": 400,
+            "valid_fraction": 1.0,
+            "max_abs_diff": 8.069916152697587e-05,
+            "max_abs_index": 100,
+            "max_abs_reference": 1.0437418093096498,
+            "max_rel_diff": 7.731716867828817e-05,
+            "max_rel_index": 100,
+            "max_rel_reference": 1.0437418093096498,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 499,
+            "classification_mismatch": 0,
+            "both_below_floor": 1,
+            "zero_reference": 0,
+            "valid_points": 499,
+            "valid_fraction": 0.998,
+            "max_abs_diff": 0.9421923431222439,
+            "max_abs_index": 1,
+            "max_abs_reference": 16.575740827862237,
+            "max_rel_diff": 0.05684164303163503,
+            "max_rel_index": 1,
+            "max_rel_reference": 16.575740827862237,
+            "violations": 4
+          },
+          "formula": {
+            "points": 499,
+            "nonzero_reference_points": 499,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 2.6160380558867607e-15,
+            "max_rel_index": 163,
+            "passed": true
+          }
+        }
+      },
+      "judged_max_rel_diff": 7.304971117976576e-05
+    },
+    "sine_250_80": {
+      "category": "sine",
+      "samples": 48000,
+      "stationary": {
+        "values": {
+          "s_soneflow": 0.424177748885469,
+          "s_mosqito": 0.4241524016869694,
+          "n_soneflow": 14.900698483167607,
+          "n_mosqito": 14.901
+        },
+        "end_to_end": {
+          "total_points": 1,
+          "both_at_or_above_floor": 1,
+          "classification_mismatch": 0,
+          "both_below_floor": 0,
+          "zero_reference": 0,
+          "valid_points": 1,
+          "valid_fraction": 1.0,
+          "max_abs_diff": 2.534719849961453e-05,
+          "max_abs_index": 0,
+          "max_abs_reference": 0.4241524016869694,
+          "max_rel_diff": 5.975964865176251e-05,
+          "max_rel_index": 0,
+          "max_rel_reference": 0.4241524016869694,
+          "violations": 0
+        },
+        "formula": {
+          "points": 1,
+          "nonzero_reference_points": 1,
+          "zero_reference_points": 0,
+          "zero_reference_nonzero_test": 0,
+          "nonfinite_test": 0,
+          "max_rel_diff": 5.234706570734927e-16,
+          "max_rel_index": 0,
+          "passed": true
+        }
+      },
+      "judged_max_rel_diff": 5.975964865176251e-05
+    },
+    "sine_4k_60": {
+      "category": "sine",
+      "samples": 48000,
+      "stationary": {
+        "values": {
+          "s_soneflow": 2.824726579256279,
+          "s_mosqito": 2.8244964702142163,
+          "n_soneflow": 6.158728953230034,
+          "n_mosqito": 6.159
+        },
+        "end_to_end": {
+          "total_points": 1,
+          "both_at_or_above_floor": 1,
+          "classification_mismatch": 0,
+          "both_below_floor": 0,
+          "zero_reference": 0,
+          "valid_points": 1,
+          "valid_fraction": 1.0,
+          "max_abs_diff": 0.00023010904206266503,
+          "max_abs_index": 0,
+          "max_abs_reference": 2.8244964702142163,
+          "max_rel_diff": 8.146904925861459e-05,
+          "max_rel_index": 0,
+          "max_rel_reference": 2.8244964702142163,
+          "violations": 0
+        },
+        "formula": {
+          "points": 1,
+          "nonzero_reference_points": 1,
+          "zero_reference_points": 0,
+          "zero_reference_nonzero_test": 0,
+          "nonfinite_test": 0,
+          "max_rel_diff": 1.5721493652209927e-16,
+          "max_rel_index": 0,
+          "passed": true
+        }
+      },
+      "judged_max_rel_diff": 8.146904925861459e-05
+    },
+    "white_60": {
+      "category": "white_noise",
+      "samples": 48000,
+      "stationary": {
+        "values": {
+          "s_soneflow": 2.6962095142567724,
+          "s_mosqito": 2.696301738045576,
+          "n_soneflow": 10.2014738329579,
+          "n_mosqito": 10.201
+        },
+        "end_to_end": {
+          "total_points": 1,
+          "both_at_or_above_floor": 1,
+          "classification_mismatch": 0,
+          "both_below_floor": 0,
+          "zero_reference": 0,
+          "valid_points": 1,
+          "valid_fraction": 1.0,
+          "max_abs_diff": 9.222378880346938e-05,
+          "max_abs_index": 0,
+          "max_abs_reference": 2.696301738045576,
+          "max_rel_diff": 3.420380868437897e-05,
+          "max_rel_index": 0,
+          "max_rel_reference": 2.696301738045576,
+          "violations": 0
+        },
+        "formula": {
+          "points": 1,
+          "nonzero_reference_points": 1,
+          "zero_reference_points": 0,
+          "zero_reference_nonzero_test": 0,
+          "nonfinite_test": 0,
+          "max_rel_diff": 1.647087169976398e-16,
+          "max_rel_index": 0,
+          "passed": true
+        }
+      },
+      "judged_max_rel_diff": 3.420380868437897e-05
+    },
+    "pulse_1k_70": {
+      "category": "tone_pulse",
+      "samples": 48000,
+      "time_varying": {
+        "frames": 500,
+        "mosqito_tv_equals_its_loudness_then_formula": true,
+        "mosqito_tail": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 111,
+            "classification_mismatch": 0,
+            "both_below_floor": 289,
+            "zero_reference": 0,
+            "valid_points": 111,
+            "valid_fraction": 0.2775,
+            "max_abs_diff": 0.005808081624216754,
+            "max_abs_index": 251,
+            "max_abs_reference": 16.84812767778926,
+            "max_rel_diff": 0.0006817898956110787,
+            "max_rel_index": 329,
+            "max_rel_reference": 0.0012971568610242545,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 111,
+            "classification_mismatch": 0,
+            "both_below_floor": 389,
+            "zero_reference": 0,
+            "valid_points": 111,
+            "valid_fraction": 0.222,
+            "max_abs_diff": 0.005808081624216754,
+            "max_abs_index": 251,
+            "max_abs_reference": 16.84812767778926,
+            "max_rel_diff": 0.0006817898956110787,
+            "max_rel_index": 329,
+            "max_rel_reference": 0.0012971568610242545,
+            "violations": 0
+          },
+          "formula": {
+            "points": 111,
+            "nonzero_reference_points": 111,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 1.606999472562613e-15,
+            "max_rel_index": 344,
+            "passed": true
+          }
+        },
+        "zero": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 111,
+            "classification_mismatch": 0,
+            "both_below_floor": 289,
+            "zero_reference": 0,
+            "valid_points": 111,
+            "valid_fraction": 0.2775,
+            "max_abs_diff": 0.005808081624216754,
+            "max_abs_index": 251,
+            "max_abs_reference": 16.84812767778926,
+            "max_rel_diff": 0.0006817898956110787,
+            "max_rel_index": 329,
+            "max_rel_reference": 0.0012971568610242545,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 111,
+            "classification_mismatch": 0,
+            "both_below_floor": 389,
+            "zero_reference": 0,
+            "valid_points": 111,
+            "valid_fraction": 0.222,
+            "max_abs_diff": 0.005808081624216754,
+            "max_abs_index": 251,
+            "max_abs_reference": 16.84812767778926,
+            "max_rel_diff": 0.0006817898956110787,
+            "max_rel_index": 329,
+            "max_rel_reference": 0.0012971568610242545,
+            "violations": 0
+          },
+          "formula": {
+            "points": 111,
+            "nonzero_reference_points": 111,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 1.606999472562613e-15,
+            "max_rel_index": 344,
+            "passed": true
+          }
+        }
+      },
+      "judged_max_rel_diff": 0.0006817898956110787
+    },
+    "step_60_80": {
+      "category": "step",
+      "samples": 48000,
+      "time_varying": {
+        "frames": 500,
+        "mosqito_tv_equals_its_loudness_then_formula": true,
+        "mosqito_tail": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 400,
+            "classification_mismatch": 0,
+            "both_below_floor": 0,
+            "zero_reference": 0,
+            "valid_points": 400,
+            "valid_fraction": 1.0,
+            "max_abs_diff": 0.0007434464088991177,
+            "max_abs_index": 251,
+            "max_abs_reference": 3.851263464963745,
+            "max_rel_diff": 0.00027194553109967634,
+            "max_rel_index": 499,
+            "max_rel_reference": 1.0472322425113603,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 499,
+            "classification_mismatch": 0,
+            "both_below_floor": 1,
+            "zero_reference": 0,
+            "valid_points": 499,
+            "valid_fraction": 0.998,
+            "max_abs_diff": 0.0019525139710303563,
+            "max_abs_index": 1,
+            "max_abs_reference": 13.798457673011804,
+            "max_rel_diff": 0.00027194553109967634,
+            "max_rel_index": 499,
+            "max_rel_reference": 1.0472322425113603,
+            "violations": 0
+          },
+          "formula": {
+            "points": 499,
+            "nonzero_reference_points": 499,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 2.616065224087066e-15,
+            "max_rel_index": 163,
+            "passed": true
+          }
+        },
+        "zero": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 400,
+            "classification_mismatch": 0,
+            "both_below_floor": 0,
+            "zero_reference": 0,
+            "valid_points": 400,
+            "valid_fraction": 1.0,
+            "max_abs_diff": 0.0007461747287051956,
+            "max_abs_index": 251,
+            "max_abs_reference": 3.851263464963745,
+            "max_rel_diff": 0.0002719457041479239,
+            "max_rel_index": 499,
+            "max_rel_reference": 1.0472322425113603,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 499,
+            "classification_mismatch": 0,
+            "both_below_floor": 1,
+            "zero_reference": 0,
+            "valid_points": 499,
+            "valid_fraction": 0.998,
+            "max_abs_diff": 3.7194754979726774,
+            "max_abs_index": 1,
+            "max_abs_reference": 13.798457673011804,
+            "max_rel_diff": 0.26955733648750785,
+            "max_rel_index": 1,
+            "max_rel_reference": 13.798457673011804,
+            "violations": 15
+          },
+          "formula": {
+            "points": 499,
+            "nonzero_reference_points": 499,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 2.6160380558867607e-15,
+            "max_rel_index": 163,
+            "passed": true
+          }
+        }
+      },
+      "judged_max_rel_diff": 0.00027194553109967634
+    },
+    "sine_8k_60": {
+      "category": "high_frequency",
+      "samples": 48000,
+      "stationary": {
+        "values": {
+          "s_soneflow": 6.476086419575512,
+          "s_mosqito": 6.4755619537950295,
+          "n_soneflow": 3.3908469456136867,
+          "n_mosqito": 3.391
+        },
+        "end_to_end": {
+          "total_points": 1,
+          "both_at_or_above_floor": 1,
+          "classification_mismatch": 0,
+          "both_below_floor": 0,
+          "zero_reference": 0,
+          "valid_points": 1,
+          "valid_fraction": 1.0,
+          "max_abs_diff": 0.0005244657804821529,
+          "max_abs_index": 0,
+          "max_abs_reference": 6.4755619537950295,
+          "max_rel_diff": 8.099154702315642e-05,
+          "max_rel_index": 0,
+          "max_rel_reference": 6.4755619537950295,
+          "violations": 0
+        },
+        "formula": {
+          "points": 1,
+          "nonzero_reference_points": 1,
+          "zero_reference_points": 0,
+          "zero_reference_nonzero_test": 0,
+          "nonfinite_test": 0,
+          "max_rel_diff": 4.1144220235328936e-16,
+          "max_rel_index": 0,
+          "passed": true
+        }
+      },
+      "time_varying": {
+        "frames": 500,
+        "mosqito_tv_equals_its_loudness_then_formula": true,
+        "mosqito_tail": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 400,
+            "classification_mismatch": 0,
+            "both_below_floor": 0,
+            "zero_reference": 0,
+            "valid_points": 400,
+            "valid_fraction": 1.0,
+            "max_abs_diff": 0.00026595298363929487,
+            "max_abs_index": 499,
+            "max_abs_reference": 6.51461251209764,
+            "max_rel_diff": 4.0824067915846105e-05,
+            "max_rel_index": 499,
+            "max_rel_reference": 6.51461251209764,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 499,
+            "classification_mismatch": 0,
+            "both_below_floor": 1,
+            "zero_reference": 0,
+            "valid_points": 499,
+            "valid_fraction": 0.998,
+            "max_abs_diff": 0.0036607272346742548,
+            "max_abs_index": 1,
+            "max_abs_reference": 39.2555856555917,
+            "max_rel_diff": 9.325366501449223e-05,
+            "max_rel_index": 1,
+            "max_rel_reference": 39.2555856555917,
+            "violations": 0
+          },
+          "formula": {
+            "points": 499,
+            "nonzero_reference_points": 499,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 1.0667821999995939e-15,
+            "max_rel_index": 30,
+            "passed": true
+          }
+        },
+        "zero": {
+          "trimmed": {
+            "total_points": 400,
+            "both_at_or_above_floor": 400,
+            "classification_mismatch": 0,
+            "both_below_floor": 0,
+            "zero_reference": 0,
+            "valid_points": 400,
+            "valid_fraction": 1.0,
+            "max_abs_diff": 0.00027496569231377777,
+            "max_abs_index": 100,
+            "max_abs_reference": 6.712563937055063,
+            "max_rel_diff": 4.096405026070225e-05,
+            "max_rel_index": 102,
+            "max_rel_reference": 6.701254405074921,
+            "violations": 0
+          },
+          "whole": {
+            "total_points": 500,
+            "both_at_or_above_floor": 499,
+            "classification_mismatch": 0,
+            "both_below_floor": 1,
+            "zero_reference": 0,
+            "valid_points": 499,
+            "valid_fraction": 0.998,
+            "max_abs_diff": 0.2157280074004575,
+            "max_abs_index": 1,
+            "max_abs_reference": 39.2555856555917,
+            "max_rel_diff": 0.005495472906534728,
+            "max_rel_index": 1,
+            "max_rel_reference": 39.2555856555917,
+            "violations": 2
+          },
+          "formula": {
+            "points": 499,
+            "nonzero_reference_points": 499,
+            "zero_reference_points": 0,
+            "zero_reference_nonzero_test": 0,
+            "nonfinite_test": 0,
+            "max_rel_diff": 9.542934820554366e-16,
+            "max_rel_index": 350,
+            "passed": true
+          }
+        }
+      },
+      "judged_max_rel_diff": 8.099154702315642e-05
+    }
+  },
+  "mosqito_messages": {
+    "[Warning] when computing sharpness from time-varying loudness, a transient effect appears on the first points. To cut it, use 'skip='": 4
+  }
+}

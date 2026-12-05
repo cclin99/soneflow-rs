@@ -1,0 +1,21 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace * with / in LoudnessTimeVarying::sharpness_din
+@@ -106,17 +106,17 @@
+         let frames = n.len();
+         if frames.checked_mul(N_BARK) != Some(n_specific.len()) {
+             return Err(SharpnessInputError::Shape {
+                 frames,
+                 n_specific_len: n_specific.len(),
+             });
+         }
+         // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].
+-        let point = |j: usize, bark: usize| n_specific[bark * frames + j];
++        let point = |j: usize, bark: usize| n_specific[bark / /* ~ changed by cargo-mutants ~ */ frames + j];
+         for (j, &n_j) in n.iter().enumerate() {
+             validate_frame(j, n_j, |bark| point(j, bark))?;
+         }
+         n.iter()
+             .enumerate()
+             .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))
+             .collect()
+     }

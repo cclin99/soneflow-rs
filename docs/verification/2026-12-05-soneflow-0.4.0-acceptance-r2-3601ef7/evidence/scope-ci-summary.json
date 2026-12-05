@@ -1,0 +1,448 @@
+{
+  "commit": "3601ef702b1ae71a548b075c9de0bc155ffc950e",
+  "prior_manifest": {
+    "sha256": "8bd579fa820c4faf71958a14853ddbe816f03e7816de8fcb76e9486d9f20f034",
+    "entries": 98,
+    "mismatch": []
+  },
+  "ci": {
+    "metadata": {
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "headSha": "3601ef702b1ae71a548b075c9de0bc155ffc950e",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "name": "semver"
+        },
+        {
+          "conclusion": "success",
+          "name": "coverage-aarch64"
+        },
+        {
+          "conclusion": "success",
+          "name": "test (windows-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (windows-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "name": "test (ubuntu-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (windows-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (ubuntu-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "test (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "name": "py (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "name": "test (ubuntu-24.04-arm)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (ubuntu-latest)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ffi (macos-15)"
+        },
+        {
+          "conclusion": "success",
+          "name": "arch"
+        },
+        {
+          "conclusion": "success",
+          "name": "contracts"
+        }
+      ]
+    },
+    "sha256": "a739cafb59ca8409af6f65eedfe6540895defc23e62690492b6be39a8dc9b576",
+    "observations": [
+      {
+        "line": 1905,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "﻿2026-12-05T13:19:58.2559662Z ##[group]Run baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)"
+      },
+      {
+        "line": 1906,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2560272Z baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)"
+      },
+      {
+        "line": 1907,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2560906Z cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev \"$baseline\""
+      },
+      {
+        "line": 1908,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2596200Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+      },
+      {
+        "line": 1909,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2596582Z env:"
+      },
+      {
+        "line": 1910,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2596800Z   CARGO_HOME: /home/runner/.cargo"
+      },
+      {
+        "line": 1911,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2597093Z   CARGO_INCREMENTAL: 0"
+      },
+      {
+        "line": 1912,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2597350Z   CARGO_TERM_COLOR: always"
+      },
+      {
+        "line": 1913,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:19:58.2597601Z ##[endgroup]"
+      },
+      {
+        "line": 1914,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:00.9283752Z      Cloning v0.3.0"
+      },
+      {
+        "line": 1915,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:01.6390925Z     Building soneflow v0.4.0 (current)"
+      },
+      {
+        "line": 1916,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:10.8849147Z        Built [   9.246s] (current)"
+      },
+      {
+        "line": 1917,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:10.8850055Z      Parsing soneflow v0.4.0 (current)"
+      },
+      {
+        "line": 1918,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:10.8962657Z       Parsed [   0.011s] (current)"
+      },
+      {
+        "line": 1919,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:11.0589705Z     Building soneflow v0.3.0 (baseline)"
+      },
+      {
+        "line": 1920,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:13.9024529Z        Built [   2.843s] (baseline)"
+      },
+      {
+        "line": 1921,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:13.9025528Z      Parsing soneflow v0.3.0 (baseline)"
+      },
+      {
+        "line": 1922,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:13.9141791Z       Parsed [   0.012s] (baseline)"
+      },
+      {
+        "line": 1923,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:13.9432811Z     Checking soneflow v0.3.0 -> v0.4.0 (assume patch change)"
+      },
+      {
+        "line": 1924,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:14.0546459Z      Checked [   0.111s] 229 checks: 229 pass, 31 skip"
+      },
+      {
+        "line": 1925,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:14.0546986Z      Summary no semver update required"
+      },
+      {
+        "line": 1926,
+        "job": "semver",
+        "step": "check patch compatibility for soneflow",
+        "text": "2026-12-05T13:20:14.0550213Z     Finished [  12.949s] soneflow"
+      },
+      {
+        "line": 2826,
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T13:21:05.4293807Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+      },
+      {
+        "line": 2827,
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T13:21:05.4294182Z sharpness hash gate: asserted [\"scalar\"]"
+      },
+      {
+        "line": 3816,
+        "job": "test (windows-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T13:21:51.0162190Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+      },
+      {
+        "line": 4797,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:21:12.4041986Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 4800,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:21:12.4043834Z py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 4801,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:21:12.4044462Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 4804,
+        "job": "py (windows-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:21:12.4046247Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x7a7fe9f871202ba8 tv_tail=0x90044d44db50fb92 (dump only, not asserted, on ('win32', 'x86_64'))"
+      },
+      {
+        "line": 5507,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:28.9904790Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 5510,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:28.9909570Z py-contract mosqito_tail: n=0x8347e1379f1f3f43 (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 5511,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:28.9911120Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 5514,
+        "job": "py (macos-15)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:28.9915850Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x1c64407c89268eb0 tv_tail=0xc0823640f5b0d1a3 (dump only, not asserted, on ('darwin', 'aarch64'))"
+      },
+      {
+        "line": 6439,
+        "job": "test (ubuntu-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T13:21:07.3866002Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+      },
+      {
+        "line": 6440,
+        "job": "test (ubuntu-latest)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T13:21:07.3866456Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+      },
+      {
+        "line": 6789,
+        "job": "test (ubuntu-latest)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T13:22:09.3254121Z py-contract: n=0x0903a8cd5d00e13d time=0xf076bcb342595537 frames=500"
+      },
+      {
+        "line": 6790,
+        "job": "test (ubuntu-latest)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T13:22:09.3962271Z py-contract mosqito_tail: n=0xd6208c5d3656eecb time=0xf076bcb342595537"
+      },
+      {
+        "line": 6791,
+        "job": "test (ubuntu-latest)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T13:22:09.6773018Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b"
+      },
+      {
+        "line": 8121,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:23.9566336Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 8124,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:23.9567545Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 8125,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:23.9567826Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 8128,
+        "job": "py (ubuntu-latest)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:23.9568715Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'x86_64'))"
+      },
+      {
+        "line": 9024,
+        "job": "test (macos-15)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T13:20:44.5213940Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+      },
+      {
+        "line": 9997,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:27.8014981Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 10000,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:27.8016619Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 10001,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:27.8017086Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 10004,
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "install wheel into clean venv, run smoke suite",
+        "text": "2026-12-05T13:20:27.8018557Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486 (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 10886,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T13:20:20.3726857Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+      },
+      {
+        "line": 10887,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "Run cargo test --test hash_gate -- --nocapture",
+        "text": "2026-12-05T13:20:20.3727101Z sharpness hash gate: asserted [\"scalar\"]"
+      },
+      {
+        "line": 11227,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T13:21:03.7165242Z py-contract: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500"
+      },
+      {
+        "line": 11228,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T13:21:03.7678822Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537"
+      },
+      {
+        "line": 11229,
+        "job": "test (ubuntu-24.04-arm)",
+        "step": "print the Python contract hashes (linux)",
+        "text": "2026-12-05T13:21:04.0284469Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486"
+      },
+      {
+        "line": 13486,
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T13:23:07.3776534Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+      },
+      {
+        "line": 13487,
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "text": "2026-12-05T13:23:07.3777272Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+      }
+    ]
+  },
+  "verified_platform_assertions": {
+    "ubuntu-latest": {
+      "rust_loudness": true,
+      "rust_sharpness": true,
+      "python_zero": true,
+      "python_tail": true,
+      "python_sharpness": true
+    },
+    "ubuntu-24.04-arm": {
+      "rust_loudness": true,
+      "rust_sharpness": true,
+      "python_zero": true,
+      "python_tail": true,
+      "python_sharpness": true
+    }
+  },
+  "semver_summary": [
+    {
+      "line": 1923,
+      "job": "semver",
+      "step": "check patch compatibility for soneflow",
+      "text": "2026-12-05T13:20:13.9432811Z     Checking soneflow v0.3.0 -> v0.4.0 (assume patch change)"
+    },
+    {
+      "line": 1924,
+      "job": "semver",
+      "step": "check patch compatibility for soneflow",
+      "text": "2026-12-05T13:20:14.0546459Z      Checked [   0.111s] 229 checks: 229 pass, 31 skip"
+    },
+    {
+      "line": 1925,
+      "job": "semver",
+      "step": "check patch compatibility for soneflow",
+      "text": "2026-12-05T13:20:14.0546986Z      Summary no semver update required"
+    }
+  ]
+}

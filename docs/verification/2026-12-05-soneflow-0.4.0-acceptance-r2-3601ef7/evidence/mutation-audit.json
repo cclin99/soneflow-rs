@@ -1,0 +1,1214 @@
+{
+  "counts": {
+    "total_mutants": 60,
+    "caught": 59,
+    "missed": 0,
+    "unviable": 1,
+    "timeout": 0
+  },
+  "all_selected_names_exactly_once": true,
+  "phase_count": 121,
+  "all_build_and_test_whitelists_verified": true,
+  "all_offline": true,
+  "all_test_no_fail_fast": true,
+  "start_time": "2026-12-05T14:03:49.4713709Z",
+  "end_time": "2026-12-05T15:46:57.5113599Z",
+  "cargo_mutants_version": "27.1.0",
+  "outcomes": [
+    {
+      "name": "soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(0.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_50_col_9.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_50_col_9.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9983592
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 137.7268627
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(1.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_50_col_9_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_50_col_9_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9831675
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 128.3783246
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:51:29: replace != with == in LoudnessStationary::sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_51_col_29.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_51_col_29.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9815945
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 127.5631313
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_105_col_9.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_105_col_9.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.6385184
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 100.800076
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![0.0])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_105_col_9_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_105_col_9_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8264443
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 99.8596984
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![1.0])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_105_col_9_002.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_105_col_9_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9442285
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 101.7376834
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![-1.0])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_105_col_9_003.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_105_col_9_003.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9477917
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 99.330293
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:107:39: replace != with == in LoudnessTimeVarying::sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_107_col_39.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_107_col_39.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.4867461
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 98.9280108
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:114:70: replace + with - in LoudnessTimeVarying::sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_114_col_70.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_114_col_70.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8314053000000001
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 97.0920943
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:114:70: replace + with * in LoudnessTimeVarying::sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_114_col_70_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_114_col_70_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7805422
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 96.0290415
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:114:61: replace * with + in LoudnessTimeVarying::sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_114_col_61.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_114_col_61.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8789259
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 98.6690122
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:114:61: replace * with / in LoudnessTimeVarying::sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_114_col_61_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_114_col_61_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7796959
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 101.1191217
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(0.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_155_col_5.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_155_col_5.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8793938
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 126.2551627
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(1.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_155_col_5_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_155_col_5_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8820307
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 123.7833031
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(-1.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_155_col_5_002.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_155_col_5_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7778059000000002
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 125.8886094
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_199_col_5.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_199_col_5.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8791959999999999
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 126.8510099
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![0.0])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_199_col_5_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_199_col_5_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7768405999999999
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 126.8351341
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![1.0])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_199_col_5_002.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_199_col_5_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.1179508
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 125.0177619
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![-1.0])",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_199_col_5_003.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_199_col_5_003.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.0326051
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 126.4597533
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:212:5: replace validate_frame -> Result<(), SharpnessInputError> with Ok(())",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_212_col_5.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_212_col_5.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9867502
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 125.9791171
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:217:5: replace check_value -> Result<(), SharpnessInputError> with Ok(())",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_217_col_5.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_217_col_5.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.0864273
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 127.54653
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:217:8: delete ! in check_value",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_217_col_8.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_217_col_8.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9874078
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 99.3082049
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with == in check_value",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_219_col_21.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_219_col_21.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7858057
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 98.4876902
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with > in check_value",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_219_col_21_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_219_col_21_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.0030516
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 97.1741228
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with <= in check_value",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_219_col_21_002.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_219_col_21_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9791284
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 96.1783148
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(0.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_233_col_5.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_233_col_5.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.0774612
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 98.9585276
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(1.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_233_col_5_001.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_233_col_5_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8263558
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 100.9694572
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(-1.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_233_col_5_002.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_233_col_5_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8774372000000001
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 97.4436364
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/sharpness/mod.rs:255:5: replace numeric_fault -> SoneflowError with Default::default()",
+      "summary": "Unviable",
+      "log": "mutants.out/log/soneflow__src__sharpness__mod.rs_line_255_col_5.log",
+      "diff": "mutants.out/diff/soneflow__src__sharpness__mod.rs_line_255_col_5.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 0.9145227
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with None",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_27_col_5.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_27_col_5.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.3626182
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 71.3294474
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(0.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_27_col_5_001.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_27_col_5_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.0467019
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 77.1937761
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(1.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_27_col_5_002.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_27_col_5_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8802161
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 79.0791299
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(-1.0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_27_col_5_003.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_27_col_5_003.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8238644000000002
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 75.6236548
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:27:10: replace < with == in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_27_col_10.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_27_col_10.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.1859685
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 96.7989059
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:27:10: replace < with > in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_27_col_10_001.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_27_col_10_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8759538999999998
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 72.343306
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:27:10: replace < with <= in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_27_col_10_002.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_27_col_10_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7240776
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 126.1445364
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:32:13: replace += with -= in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_32_col_13.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_32_col_13.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7286664
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 74.9990407
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:32:13: replace += with *= in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_32_col_13_001.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_32_col_13_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7789651
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 74.4956854
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:32:18: replace * with + in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_32_col_18.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_32_col_18.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8306388
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 128.1174173
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:32:18: replace * with / in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_32_col_18_001.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_32_col_18_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9806606
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 71.9428828
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:34:24: replace / with % in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_34_col_24.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_34_col_24.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9298908
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 127.7855192
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/core/sharpness.rs:34:24: replace / with * in sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__core__sharpness.rs_line_34_col_24_001.log",
+      "diff": "mutants.out/diff/soneflow__src__core__sharpness.rs_line_34_col_24_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8805589
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 127.1490152
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_346_col_9.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_346_col_9.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 2.0286242
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 83.2314953
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_346_col_9_001.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_346_col_9_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7753415000000001
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 112.4825605
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with == in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_353_col_22.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_353_col_22.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9840902
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 74.5205242
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with > in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_001.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7282832
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 103.3920987
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with <= in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_002.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7762784
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 71.171611
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with == in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_356_col_26.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_356_col_26.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9837399
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 74.0083838
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with > in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_001.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7303043
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 102.3169931
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with <= in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_002.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7793742
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 73.0383982
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with == in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_359_col_28.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_359_col_28.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8283631
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 74.2402081
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with > in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_001.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8268049
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 101.912386
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with <= in ZwtvStream::push_with_sharpness_din",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_002.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_002.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8813941
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 74.2224441
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_544_col_9.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_544_col_9.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7794101
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 75.5834685
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__mod.rs_line_544_col_9_001.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__mod.rs_line_544_col_9_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7793691
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 73.5845582
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with true",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8793438
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 137.0566715
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with false",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9_001.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.7274422999999999
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 86.1512431
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/emitter.rs:401:19: replace && with || in FrameEmitter::wants_spec",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__emitter.rs_line_401_col_19.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__emitter.rs_line_401_col_19.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.8812651
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 127.367299
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 0.0",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.9819075000000002
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 135.8695456
+        }
+      ]
+    },
+    {
+      "name": "soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 1.0",
+      "summary": "CaughtMutant",
+      "log": "mutants.out/log/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9_001.log",
+      "diff": "mutants.out/diff/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9_001.diff",
+      "phase_statuses": [
+        {
+          "phase": "Build",
+          "status": "Success",
+          "duration": 1.783555
+        },
+        {
+          "phase": "Test",
+          "status": {
+            "Failure": 101
+          },
+          "duration": 76.0626132
+        }
+      ]
+    }
+  ]
+}

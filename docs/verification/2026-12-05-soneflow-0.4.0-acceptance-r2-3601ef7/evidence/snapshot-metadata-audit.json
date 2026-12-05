@@ -1,0 +1,37 @@
+{
+  "comparison": "mut2 initial self-created commit versus tested 3601ef7; not a run-before/run-after content change",
+  "tools_differences": [
+    {
+      "path": "tools/architecture-controls.json",
+      "tested": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "61ec29c502855cb835f329015c060dda9f365c2b"
+      },
+      "mut2_initial_commit": {
+        "mode": "100644",
+        "type": "blob",
+        "object": "c25ccbf844e27269dbe04e767a9660f585a289d0"
+      }
+    }
+  ],
+  "source_restoration_raw_sha256_before_after_index_restat_equal": true,
+  "restored_source_sha256": {
+    "soneflow/src/core/sharpness.rs": "f651dc3d1ad124308258e776e52d9d463c0d21e78468d9a07e972437ad94da99",
+    "soneflow/src/sharpness/mod.rs": "c744c0b319e584b4964985eb1e15073edfdff178cecfb81c435383305f90edc2",
+    "soneflow/src/zwtv/stream/emitter.rs": "4036fc4f1bf8910711493f974b89d5e11654ae088e7919bcd874c2b0145256f4",
+    "soneflow/src/zwtv/stream/mod.rs": "7401aeca8216348b21a18924db893f89439f81f51137a2faf94447a60071e4e9"
+  },
+  "tools_difference_analysis": {
+    "path": "tools/architecture-controls.json",
+    "tested_blob_sha256": "3bf7c461f2505663b4846e348b477db07fce4a790818802f9ca99999d6a59219",
+    "mut2_initial_blob_sha256": "15c0349c04f6fd2da4119fcfb6a668d7323a87946793dac6f1b3c32de1431678",
+    "worktree_raw_sha256": "3bf7c461f2505663b4846e348b477db07fce4a790818802f9ca99999d6a59219",
+    "tested_CR": 678,
+    "mut2_initial_CR": 0,
+    "worktree_CR": 678,
+    "worktree_equals_tested_raw": true,
+    "only_CRLF_normalization_in_mut2_initial_index": true,
+    "relevance": "Architecture tooling JSON; not a mutation build/test input. Product/whitelist-test trees, Cargo and CI objects match the tested commit. No tools content was modified during mutation."
+  }
+}

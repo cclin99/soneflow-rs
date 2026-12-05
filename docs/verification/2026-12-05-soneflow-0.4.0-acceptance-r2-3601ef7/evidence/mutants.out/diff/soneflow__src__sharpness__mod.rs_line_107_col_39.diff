@@ -1,0 +1,21 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace != with == in LoudnessTimeVarying::sharpness_din
+@@ -99,17 +99,17 @@
+     /// assert_eq!(sharpness.len(), loudness.n.len());
+     /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));
+     /// assert!(*sharpness.last().unwrap() > 0.0);
+     /// # Ok::<(), Box<dyn std::error::Error>>(())
+     /// ```
+     pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {
+         let (n, n_specific) = (&self.n, &self.n_specific);
+         let frames = n.len();
+-        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {
++        if frames.checked_mul(N_BARK) == /* ~ changed by cargo-mutants ~ */ Some(n_specific.len()) {
+             return Err(SharpnessInputError::Shape {
+                 frames,
+                 n_specific_len: n_specific.len(),
+             });
+         }
+         // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].
+         let point = |j: usize, bark: usize| n_specific[bark * frames + j];
+         for (j, &n_j) in n.iter().enumerate() {

@@ -1,0 +1,4719 @@
+{
+  "outcomes": [
+    {
+      "scenario": "Baseline",
+      "summary": "Success",
+      "log_path": "log/baseline.log",
+      "diff_path": null,
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.1543748,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 103.9844212,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(0.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessStationary::sharpness_din",
+            "return_type": "-> Result<f64, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 18,
+                "column": 5
+              },
+              "end": {
+                "line": 59,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 50,
+              "column": 9
+            },
+            "end": {
+              "line": 58,
+              "column": 82
+            }
+          },
+          "replacement": "Ok(0.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_50_col_9.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_50_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9983592,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 137.7268627,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:50:9: replace LoudnessStationary::sharpness_din -> Result<f64, SharpnessInputError> with Ok(1.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessStationary::sharpness_din",
+            "return_type": "-> Result<f64, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 18,
+                "column": 5
+              },
+              "end": {
+                "line": 59,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 50,
+              "column": 9
+            },
+            "end": {
+              "line": 58,
+              "column": 82
+            }
+          },
+          "replacement": "Ok(1.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_50_col_9_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_50_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9831675,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 128.3783246,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:51:29: replace != with == in LoudnessStationary::sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessStationary::sharpness_din",
+            "return_type": "-> Result<f64, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 18,
+                "column": 5
+              },
+              "end": {
+                "line": 59,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 51,
+              "column": 29
+            },
+            "end": {
+              "line": 51,
+              "column": 31
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_51_col_29.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_51_col_29.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9815945,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 127.5631313,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 105,
+              "column": 9
+            },
+            "end": {
+              "line": 121,
+              "column": 23
+            }
+          },
+          "replacement": "Ok(vec![])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_105_col_9.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_105_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.6385184,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 100.800076,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![0.0])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 105,
+              "column": 9
+            },
+            "end": {
+              "line": 121,
+              "column": 23
+            }
+          },
+          "replacement": "Ok(vec![0.0])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_105_col_9_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_105_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8264443,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 99.8596984,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![1.0])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 105,
+              "column": 9
+            },
+            "end": {
+              "line": 121,
+              "column": 23
+            }
+          },
+          "replacement": "Ok(vec![1.0])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_105_col_9_002.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_105_col_9_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9442285,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 101.7376834,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:105:9: replace LoudnessTimeVarying::sharpness_din -> Result<Vec<f64>, SharpnessInputError> with Ok(vec![-1.0])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 105,
+              "column": 9
+            },
+            "end": {
+              "line": 121,
+              "column": 23
+            }
+          },
+          "replacement": "Ok(vec![-1.0])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_105_col_9_003.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_105_col_9_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9477917,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 99.330293,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:107:39: replace != with == in LoudnessTimeVarying::sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 107,
+              "column": 39
+            },
+            "end": {
+              "line": 107,
+              "column": 41
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_107_col_39.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_107_col_39.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.4867461,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 98.9280108,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:114:70: replace + with - in LoudnessTimeVarying::sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 114,
+              "column": 70
+            },
+            "end": {
+              "line": 114,
+              "column": 71
+            }
+          },
+          "replacement": "-",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_114_col_70.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_114_col_70.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8314053000000001,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 97.0920943,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:114:70: replace + with * in LoudnessTimeVarying::sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 114,
+              "column": 70
+            },
+            "end": {
+              "line": 114,
+              "column": 71
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_114_col_70_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_114_col_70_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7805422,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 96.0290415,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:114:61: replace * with + in LoudnessTimeVarying::sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 114,
+              "column": 61
+            },
+            "end": {
+              "line": 114,
+              "column": 62
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_114_col_61.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_114_col_61.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8789259,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 98.6690122,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:114:61: replace * with / in LoudnessTimeVarying::sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "LoudnessTimeVarying::sharpness_din",
+            "return_type": "-> Result<Vec<f64>, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 63,
+                "column": 5
+              },
+              "end": {
+                "line": 122,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 114,
+              "column": 61
+            },
+            "end": {
+              "line": 114,
+              "column": 62
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_114_col_61_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_114_col_61_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7796959,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 101.1191217,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(0.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "sharpness_din_st",
+            "return_type": "-> Result<f64, SoneflowError>",
+            "span": {
+              "start": {
+                "line": 125,
+                "column": 1
+              },
+              "end": {
+                "line": 158,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 155,
+              "column": 5
+            },
+            "end": {
+              "line": 157,
+              "column": 32
+            }
+          },
+          "replacement": "Ok(0.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_155_col_5.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_155_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8793938,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 126.2551627,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(1.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "sharpness_din_st",
+            "return_type": "-> Result<f64, SoneflowError>",
+            "span": {
+              "start": {
+                "line": 125,
+                "column": 1
+              },
+              "end": {
+                "line": 158,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 155,
+              "column": 5
+            },
+            "end": {
+              "line": 157,
+              "column": 32
+            }
+          },
+          "replacement": "Ok(1.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_155_col_5_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_155_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8820307,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 123.7833031,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:155:5: replace sharpness_din_st -> Result<f64, SoneflowError> with Ok(-1.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "sharpness_din_st",
+            "return_type": "-> Result<f64, SoneflowError>",
+            "span": {
+              "start": {
+                "line": 125,
+                "column": 1
+              },
+              "end": {
+                "line": 158,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 155,
+              "column": 5
+            },
+            "end": {
+              "line": 157,
+              "column": 32
+            }
+          },
+          "replacement": "Ok(-1.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_155_col_5_002.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_155_col_5_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7778059000000002,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 125.8886094,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "sharpness_din_tv",
+            "return_type": "-> Result<Vec<f64>, SoneflowError>",
+            "span": {
+              "start": {
+                "line": 160,
+                "column": 1
+              },
+              "end": {
+                "line": 202,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 199,
+              "column": 5
+            },
+            "end": {
+              "line": 201,
+              "column": 32
+            }
+          },
+          "replacement": "Ok(vec![])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_199_col_5.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_199_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8791959999999999,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 126.8510099,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![0.0])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "sharpness_din_tv",
+            "return_type": "-> Result<Vec<f64>, SoneflowError>",
+            "span": {
+              "start": {
+                "line": 160,
+                "column": 1
+              },
+              "end": {
+                "line": 202,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 199,
+              "column": 5
+            },
+            "end": {
+              "line": 201,
+              "column": 32
+            }
+          },
+          "replacement": "Ok(vec![0.0])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_199_col_5_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_199_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7768405999999999,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 126.8351341,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![1.0])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "sharpness_din_tv",
+            "return_type": "-> Result<Vec<f64>, SoneflowError>",
+            "span": {
+              "start": {
+                "line": 160,
+                "column": 1
+              },
+              "end": {
+                "line": 202,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 199,
+              "column": 5
+            },
+            "end": {
+              "line": 201,
+              "column": 32
+            }
+          },
+          "replacement": "Ok(vec![1.0])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_199_col_5_002.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_199_col_5_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.1179508,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 125.0177619,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:199:5: replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![-1.0])",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "sharpness_din_tv",
+            "return_type": "-> Result<Vec<f64>, SoneflowError>",
+            "span": {
+              "start": {
+                "line": 160,
+                "column": 1
+              },
+              "end": {
+                "line": 202,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 199,
+              "column": 5
+            },
+            "end": {
+              "line": 201,
+              "column": 32
+            }
+          },
+          "replacement": "Ok(vec![-1.0])",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_199_col_5_003.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_199_col_5_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.0326051,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 126.4597533,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:212:5: replace validate_frame -> Result<(), SharpnessInputError> with Ok(())",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "validate_frame",
+            "return_type": "-> Result<(), SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 204,
+                "column": 1
+              },
+              "end": {
+                "line": 214,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 212,
+              "column": 5
+            },
+            "end": {
+              "line": 213,
+              "column": 81
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_212_col_5.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_212_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9867502,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 125.9791171,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:217:5: replace check_value -> Result<(), SharpnessInputError> with Ok(())",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "check_value",
+            "return_type": "-> Result<(), SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 216,
+                "column": 1
+              },
+              "end": {
+                "line": 224,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 217,
+              "column": 5
+            },
+            "end": {
+              "line": 223,
+              "column": 6
+            }
+          },
+          "replacement": "Ok(())",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_217_col_5.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_217_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.0864273,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 127.54653,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:217:8: delete ! in check_value",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "check_value",
+            "return_type": "-> Result<(), SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 216,
+                "column": 1
+              },
+              "end": {
+                "line": 224,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 217,
+              "column": 8
+            },
+            "end": {
+              "line": 217,
+              "column": 9
+            }
+          },
+          "replacement": "",
+          "genre": "UnaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_217_col_8.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_217_col_8.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9874078,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 99.3082049,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with == in check_value",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "check_value",
+            "return_type": "-> Result<(), SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 216,
+                "column": 1
+              },
+              "end": {
+                "line": 224,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 219,
+              "column": 21
+            },
+            "end": {
+              "line": 219,
+              "column": 22
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_219_col_21.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_219_col_21.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7858057,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 98.4876902,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with > in check_value",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "check_value",
+            "return_type": "-> Result<(), SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 216,
+                "column": 1
+              },
+              "end": {
+                "line": 224,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 219,
+              "column": 21
+            },
+            "end": {
+              "line": 219,
+              "column": 22
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_219_col_21_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_219_col_21_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.0030516,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 97.1741228,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:219:21: replace < with <= in check_value",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "check_value",
+            "return_type": "-> Result<(), SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 216,
+                "column": 1
+              },
+              "end": {
+                "line": 224,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 219,
+              "column": 21
+            },
+            "end": {
+              "line": 219,
+              "column": 22
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_219_col_21_002.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_219_col_21_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9791284,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 96.1783148,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(0.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "frame_sharpness",
+            "return_type": "-> Result<f64, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 226,
+                "column": 1
+              },
+              "end": {
+                "line": 234,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 233,
+              "column": 5
+            },
+            "end": {
+              "line": 233,
+              "column": 81
+            }
+          },
+          "replacement": "Ok(0.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_233_col_5.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_233_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.0774612,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 98.9585276,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(1.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "frame_sharpness",
+            "return_type": "-> Result<f64, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 226,
+                "column": 1
+              },
+              "end": {
+                "line": 234,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 233,
+              "column": 5
+            },
+            "end": {
+              "line": 233,
+              "column": 81
+            }
+          },
+          "replacement": "Ok(1.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_233_col_5_001.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_233_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8263558,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 100.9694572,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:233:5: replace frame_sharpness -> Result<f64, SharpnessInputError> with Ok(-1.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "frame_sharpness",
+            "return_type": "-> Result<f64, SharpnessInputError>",
+            "span": {
+              "start": {
+                "line": 226,
+                "column": 1
+              },
+              "end": {
+                "line": 234,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 233,
+              "column": 5
+            },
+            "end": {
+              "line": 233,
+              "column": 81
+            }
+          },
+          "replacement": "Ok(-1.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_233_col_5_002.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_233_col_5_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8774372000000001,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 97.4436364,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/sharpness/mod.rs:255:5: replace numeric_fault -> SoneflowError with Default::default()",
+          "package": "soneflow",
+          "file": "soneflow/src/sharpness/mod.rs",
+          "function": {
+            "function_name": "numeric_fault",
+            "return_type": "-> SoneflowError",
+            "span": {
+              "start": {
+                "line": 236,
+                "column": 1
+              },
+              "end": {
+                "line": 273,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 255,
+              "column": 5
+            },
+            "end": {
+              "line": 272,
+              "column": 6
+            }
+          },
+          "replacement": "Default::default()",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "Unviable",
+      "log_path": "log/soneflow__src__sharpness__mod.rs_line_255_col_5.log",
+      "diff_path": "diff/soneflow__src__sharpness__mod.rs_line_255_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 0.9145227,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with None",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 5
+            },
+            "end": {
+              "line": 35,
+              "column": 45
+            }
+          },
+          "replacement": "None",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_27_col_5.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_27_col_5.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.3626182,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 71.3294474,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(0.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 5
+            },
+            "end": {
+              "line": 35,
+              "column": 45
+            }
+          },
+          "replacement": "Some(0.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_27_col_5_001.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_27_col_5_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.0467019,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 77.1937761,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(1.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 5
+            },
+            "end": {
+              "line": 35,
+              "column": 45
+            }
+          },
+          "replacement": "Some(1.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_27_col_5_002.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_27_col_5_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8802161,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 79.0791299,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:27:5: replace sharpness_din -> Option<f64> with Some(-1.0)",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 5
+            },
+            "end": {
+              "line": 35,
+              "column": 45
+            }
+          },
+          "replacement": "Some(-1.0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_27_col_5_003.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_27_col_5_003.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8238644000000002,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 75.6236548,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:27:10: replace < with == in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 10
+            },
+            "end": {
+              "line": 27,
+              "column": 11
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_27_col_10.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_27_col_10.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.1859685,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 96.7989059,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:27:10: replace < with > in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 10
+            },
+            "end": {
+              "line": 27,
+              "column": 11
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_27_col_10_001.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_27_col_10_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8759538999999998,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 72.343306,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:27:10: replace < with <= in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 10
+            },
+            "end": {
+              "line": 27,
+              "column": 11
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_27_col_10_002.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_27_col_10_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7240776,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 126.1445364,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:32:13: replace += with -= in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 32,
+              "column": 13
+            },
+            "end": {
+              "line": 32,
+              "column": 15
+            }
+          },
+          "replacement": "-=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_32_col_13.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_32_col_13.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7286664,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 74.9990407,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:32:13: replace += with *= in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 32,
+              "column": 13
+            },
+            "end": {
+              "line": 32,
+              "column": 15
+            }
+          },
+          "replacement": "*=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_32_col_13_001.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_32_col_13_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7789651,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 74.4956854,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:32:18: replace * with + in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 32,
+              "column": 18
+            },
+            "end": {
+              "line": 32,
+              "column": 19
+            }
+          },
+          "replacement": "+",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_32_col_18.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_32_col_18.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8306388,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 128.1174173,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:32:18: replace * with / in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 32,
+              "column": 18
+            },
+            "end": {
+              "line": 32,
+              "column": 19
+            }
+          },
+          "replacement": "/",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_32_col_18_001.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_32_col_18_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9806606,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 71.9428828,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:34:24: replace / with % in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 34,
+              "column": 24
+            },
+            "end": {
+              "line": 34,
+              "column": 25
+            }
+          },
+          "replacement": "%",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_34_col_24.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_34_col_24.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9298908,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 127.7855192,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/core/sharpness.rs:34:24: replace / with * in sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/core/sharpness.rs",
+          "function": {
+            "function_name": "sharpness_din",
+            "return_type": "-> Option<f64>",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1
+              },
+              "end": {
+                "line": 36,
+                "column": 2
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 34,
+              "column": 24
+            },
+            "end": {
+              "line": 34,
+              "column": 25
+            }
+          },
+          "replacement": "*",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__core__sharpness.rs_line_34_col_24_001.log",
+      "diff_path": "diff/soneflow__src__core__sharpness.rs_line_34_col_24_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8805589,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 127.1490152,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 346,
+              "column": 9
+            },
+            "end": {
+              "line": 369,
+              "column": 65
+            }
+          },
+          "replacement": "Ok(0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_346_col_9.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_346_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 2.0286242,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 83.2314953,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:346:9: replace ZwtvStream::push_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 346,
+              "column": 9
+            },
+            "end": {
+              "line": 369,
+              "column": 65
+            }
+          },
+          "replacement": "Ok(1)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_346_col_9_001.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_346_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7753415000000001,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 112.4825605,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with == in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 353,
+              "column": 22
+            },
+            "end": {
+              "line": 353,
+              "column": 23
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_353_col_22.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_353_col_22.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9840902,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 74.5205242,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with > in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 353,
+              "column": 22
+            },
+            "end": {
+              "line": 353,
+              "column": 23
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_001.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7282832,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 103.3920987,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:353:22: replace < with <= in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 353,
+              "column": 22
+            },
+            "end": {
+              "line": 353,
+              "column": 23
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_002.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_353_col_22_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7762784,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 71.171611,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with == in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 356,
+              "column": 26
+            },
+            "end": {
+              "line": 356,
+              "column": 27
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_356_col_26.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_356_col_26.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9837399,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 74.0083838,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with > in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 356,
+              "column": 26
+            },
+            "end": {
+              "line": 356,
+              "column": 27
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_001.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7303043,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 102.3169931,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:356:26: replace < with <= in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 356,
+              "column": 26
+            },
+            "end": {
+              "line": 356,
+              "column": 27
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_002.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_356_col_26_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7793742,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 73.0383982,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with == in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 359,
+              "column": 28
+            },
+            "end": {
+              "line": 359,
+              "column": 29
+            }
+          },
+          "replacement": "==",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_359_col_28.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_359_col_28.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8283631,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 74.2402081,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with > in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 359,
+              "column": 28
+            },
+            "end": {
+              "line": 359,
+              "column": 29
+            }
+          },
+          "replacement": ">",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_001.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8268049,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 101.912386,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:359:28: replace < with <= in ZwtvStream::push_with_sharpness_din",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::push_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 255,
+                "column": 5
+              },
+              "end": {
+                "line": 370,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 359,
+              "column": 28
+            },
+            "end": {
+              "line": 359,
+              "column": 29
+            }
+          },
+          "replacement": "<=",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_002.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_359_col_28_002.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8813941,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 74.2224441,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(0)",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::flush_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 486,
+                "column": 5
+              },
+              "end": {
+                "line": 558,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 544,
+              "column": 9
+            },
+            "end": {
+              "line": 557,
+              "column": 65
+            }
+          },
+          "replacement": "Ok(0)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_544_col_9.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_544_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7794101,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 75.5834685,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/mod.rs:544:9: replace ZwtvStream::flush_with_sharpness_din -> Result<usize, StreamUsageError> with Ok(1)",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/mod.rs",
+          "function": {
+            "function_name": "ZwtvStream::flush_with_sharpness_din",
+            "return_type": "-> Result<usize, StreamUsageError>",
+            "span": {
+              "start": {
+                "line": 486,
+                "column": 5
+              },
+              "end": {
+                "line": 558,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 544,
+              "column": 9
+            },
+            "end": {
+              "line": 557,
+              "column": 65
+            }
+          },
+          "replacement": "Ok(1)",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__mod.rs_line_544_col_9_001.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__mod.rs_line_544_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7793691,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 73.5845582,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with true",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/emitter.rs",
+          "function": {
+            "function_name": "FrameEmitter::wants_spec",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 397,
+                "column": 5
+              },
+              "end": {
+                "line": 402,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 401,
+              "column": 9
+            },
+            "end": {
+              "line": 401,
+              "column": 76
+            }
+          },
+          "replacement": "true",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8793438,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 137.0566715,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/emitter.rs:401:9: replace FrameEmitter::wants_spec -> bool with false",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/emitter.rs",
+          "function": {
+            "function_name": "FrameEmitter::wants_spec",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 397,
+                "column": 5
+              },
+              "end": {
+                "line": 402,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 401,
+              "column": 9
+            },
+            "end": {
+              "line": 401,
+              "column": 76
+            }
+          },
+          "replacement": "false",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9_001.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__emitter.rs_line_401_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.7274422999999999,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 86.1512431,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/emitter.rs:401:19: replace && with || in FrameEmitter::wants_spec",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/emitter.rs",
+          "function": {
+            "function_name": "FrameEmitter::wants_spec",
+            "return_type": "-> bool",
+            "span": {
+              "start": {
+                "line": 397,
+                "column": 5
+              },
+              "end": {
+                "line": 402,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 401,
+              "column": 19
+            },
+            "end": {
+              "line": 401,
+              "column": 21
+            }
+          },
+          "replacement": "||",
+          "genre": "BinaryOperator"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__emitter.rs_line_401_col_19.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__emitter.rs_line_401_col_19.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.8812651,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 127.367299,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 0.0",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/emitter.rs",
+          "function": {
+            "function_name": "FrameEmitter::frame_sharpness",
+            "return_type": "-> f64",
+            "span": {
+              "start": {
+                "line": 424,
+                "column": 5
+              },
+              "end": {
+                "line": 444,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 440,
+              "column": 9
+            },
+            "end": {
+              "line": 443,
+              "column": 10
+            }
+          },
+          "replacement": "0.0",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.9819075000000002,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 135.8695456,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "Mutant": {
+          "name": "soneflow/src/zwtv/stream/emitter.rs:440:9: replace FrameEmitter::frame_sharpness -> f64 with 1.0",
+          "package": "soneflow",
+          "file": "soneflow/src/zwtv/stream/emitter.rs",
+          "function": {
+            "function_name": "FrameEmitter::frame_sharpness",
+            "return_type": "-> f64",
+            "span": {
+              "start": {
+                "line": 424,
+                "column": 5
+              },
+              "end": {
+                "line": 444,
+                "column": 6
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 440,
+              "column": 9
+            },
+            "end": {
+              "line": 443,
+              "column": 10
+            }
+          },
+          "replacement": "1.0",
+          "genre": "FnValue"
+        }
+      },
+      "summary": "CaughtMutant",
+      "log_path": "log/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9_001.log",
+      "diff_path": "diff/soneflow__src__zwtv__stream__emitter.rs_line_440_col_9_001.diff",
+      "phase_results": [
+        {
+          "phase": "Build",
+          "duration": 1.783555,
+          "process_status": "Success",
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--no-run",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline"
+          ]
+        },
+        {
+          "phase": "Test",
+          "duration": 76.0626132,
+          "process_status": {
+            "Failure": 101
+          },
+          "argv": [
+            "<USER_HOME>\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+            "test",
+            "--verbose",
+            "--package=soneflow@0.4.0",
+            "--lib",
+            "--test=sharpness",
+            "--test=stream_sharpness",
+            "--test=hash_gate",
+            "--test=api_errors",
+            "--offline",
+            "--no-fail-fast"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_mutants": 60,
+  "missed": 0,
+  "caught": 59,
+  "timeout": 0,
+  "unviable": 1,
+  "success": 0,
+  "start_time": "2026-12-05T14:03:49.4713709Z",
+  "end_time": "2026-12-05T15:46:57.5113599Z",
+  "cargo_mutants_version": "27.1.0"
+}

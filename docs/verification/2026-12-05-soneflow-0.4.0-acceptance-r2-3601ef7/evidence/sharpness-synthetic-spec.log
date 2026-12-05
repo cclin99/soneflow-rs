@@ -1,0 +1,21 @@
+tools/compare_sharpness_mosqito.py:47:N_FLOOR = 0.1
+tools/compare_sharpness_mosqito.py:51:TRIM_FRAMES = 100
+tools/compare_sharpness_mosqito.py:57:    ("sine_1k_60", "sine", True, True),
+tools/compare_sharpness_mosqito.py:58:    ("sine_250_80", "sine", True, False),
+tools/compare_sharpness_mosqito.py:59:    ("sine_4k_60", "sine", True, False),
+tools/compare_sharpness_mosqito.py:60:    ("white_60", "white_noise", True, False),
+tools/compare_sharpness_mosqito.py:62:    ("step_60_80", "step", False, True),
+tools/compare_sharpness_mosqito.py:63:    ("sine_8k_60", "high_frequency", True, True),
+tools/compare_sharpness_mosqito.py:71:    "n_floor_sone": N_FLOOR,
+tools/compare_sharpness_mosqito.py:77:    "trimmed_frames": TRIM_FRAMES,
+tools/compare_sharpness_mosqito.py:112:    above_test = n_test >= N_FLOOR
+tools/compare_sharpness_mosqito.py:113:    above_ref = n_ref >= N_FLOOR
+tools/compare_sharpness_mosqito.py:169:    positions = np.flatnonzero(n >= N_FLOOR)
+tools/compare_sharpness_mosqito.py:270:        "sine_1k_60": lambda: sine(1000, 60, 1.0),
+tools/compare_sharpness_mosqito.py:271:        "sine_250_80": lambda: sine(250, 80, 1.0),
+tools/compare_sharpness_mosqito.py:272:        "sine_4k_60": lambda: sine(4000, 60, 1.0),
+tools/compare_sharpness_mosqito.py:273:        "white_60": lambda: white_noise(60),
+tools/compare_sharpness_mosqito.py:275:        "step_60_80": lambda: np.concatenate([sine(1000, 60, 0.5), sine(1000, 80, 0.5)]),
+tools/compare_sharpness_mosqito.py:276:        "sine_8k_60": lambda: sine(8000, 60, 1.0),
+tools/compare_sharpness_mosqito.py:353:                s_test[TRIM_FRAMES:], s_ref[TRIM_FRAMES:], n_test[TRIM_FRAMES:], n_ref[TRIM_FRAMES:],
+tools/compare_sharpness_mosqito.py:354:                offset=TRIM_FRAMES,

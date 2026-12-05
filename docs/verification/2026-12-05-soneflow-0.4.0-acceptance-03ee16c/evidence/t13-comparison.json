@@ -1,0 +1,65 @@
+{
+  "identical_except_versions": true,
+  "actual_versions": {
+    "soneflow": "0.4.0",
+    "source": "03ee16c",
+    "mosqito": "1.2.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "python": "3.11.9"
+  },
+  "provided_versions": {
+    "soneflow": "0.4.0",
+    "source": "0bc8388",
+    "mosqito": "1.2.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "python": "3.11.9"
+  },
+  "formula_max_rel": 2.616065224087066e-15,
+  "verdict": "PASS",
+  "rules": {
+    "fs_hz": 48000,
+    "field_type": "free",
+    "n_floor_sone": 0.1,
+    "end_to_end_bound": "|S - S_ref| <= rel_tol * |S_ref| + abs_tol",
+    "rel_tol": 0.001,
+    "abs_tol_acum": 0.0001,
+    "formula_rel_limit": 1e-12,
+    "formula_zero_test": "a value counts as zero when value == 0.0 (+0.0 and -0.0 both)",
+    "trimmed_frames": 100,
+    "verdict_nl_init": "mosqito_tail",
+    "frame_alignment": "by output frame index; no interpolation, no shift"
+  },
+  "derived_maxima": {
+    "stationary": {
+      "signals": 5,
+      "max_abs": 0.0005244657804821529,
+      "max_rel": 8.146904925861459e-05
+    },
+    "mosqito_tail_trimmed": {
+      "signals": 4,
+      "max_abs": 0.005808081624216754,
+      "max_rel": 0.0006817898956110787,
+      "violations": 0
+    },
+    "mosqito_tail_whole": {
+      "signals": 4,
+      "max_abs": 0.005808081624216754,
+      "max_rel": 0.0006817898956110787,
+      "violations": 0
+    },
+    "zero_trimmed": {
+      "signals": 4,
+      "max_abs": 0.005808081624216754,
+      "max_rel": 0.0006817898956110787,
+      "violations": 0
+    },
+    "zero_whole": {
+      "signals": 4,
+      "max_abs": 3.7194754979726774,
+      "max_rel": 0.26955733648750785,
+      "violations": 21
+    }
+  }
+}

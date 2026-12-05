@@ -1,0 +1,21 @@
+--- soneflow/src/zwtv/stream/mod.rs
++++ replace < with <= in ZwtvStream::push_with_sharpness_din
+@@ -351,17 +351,17 @@
+         self.check_timeline(chunk.len())?;
+         let required = Self::max_frames_for_chunk(chunk.len());
+         if out.len() < required {
+             return Err(StreamUsageError::OutputCapacity);
+         }
+         if quality.len() < required {
+             return Err(StreamUsageError::QualityCapacity);
+         }
+-        if sharpness.len() < required {
++        if sharpness.len() <= /* ~ changed by cargo-mutants ~ */ required {
+             return Err(StreamUsageError::OutputCapacity);
+         }
+         self.check_environment()?;
+         let sink = FrameSink {
+             out,
+             quality: Some(quality),
+             sharpness: Some(sharpness),
+             written: 0,

@@ -1,0 +1,22 @@
+{
+  "normal": {
+    "command": "<WORK_DIR>\\venv-py\\Scripts\\python.exe tools/redact_paths.py <WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c",
+    "cwd": "<WORK_DIR>/repo",
+    "exit": 0,
+    "output": "<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\commands.md: 177 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\acceptance-scripts\\runner.py: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\acceptance-scripts\\static5.py: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\command-records.json: 180 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\gen-sharpness.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\gen-tables.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\hash-debug.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\hash-release.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\install-wheel-mosq.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\install-wheel-py.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\machine-path-review.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\mosq-freeze.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\mutation-git-init.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\mutation-unmutated-hash.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\python-all-allowed.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\python-contract.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\release-internals-lib.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\rust-clippy-internals.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\rust-clippy.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\rust-default-tests.log: 13 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\rust-doc-internals.log: 1 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\rust-example.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\rust-internals-tests.log: 9 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\rust-lib.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\t13.log: 2 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\tools-unittest.log: 7 replaced\r\n<WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c\\evidence\\wheel-build.log: 3 replaced\r\n27 file(s) changed\r\n"
+  },
+  "manual_format_review": {
+    "all_utf8": true,
+    "binary_or_zip_detected": 0,
+    "unsupported_formats": 0,
+    "input_copies_distributed": false
+  },
+  "strict": {
+    "command": "<WORK_DIR>\\venv-py\\Scripts\\python.exe tools/redact_paths.py --check --strict <WORK_DIR>\\repo\\docs\\verification\\2026-12-05-soneflow-0.4.0-acceptance-03ee16c",
+    "cwd": "<WORK_DIR>/repo",
+    "exit": 0,
+    "output": "clean\r\n"
+  },
+  "skipped": 0,
+  "warnings": 0
+}

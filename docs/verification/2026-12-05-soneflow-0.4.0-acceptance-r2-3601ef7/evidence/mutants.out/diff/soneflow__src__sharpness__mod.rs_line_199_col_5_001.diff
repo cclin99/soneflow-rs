@@ -1,0 +1,23 @@
+--- soneflow/src/sharpness/mod.rs
++++ replace sharpness_din_tv -> Result<Vec<f64>, SoneflowError> with Ok(vec![0.0])
+@@ -191,19 +191,17 @@
+ /// assert!(*s.last().unwrap() > 0.0);
+ /// # Ok::<(), soneflow::SoneflowError>(())
+ /// ```
+ pub fn sharpness_din_tv(
+     signal: &[f64],
+     fs: f64,
+     field: FieldType,
+ ) -> Result<Vec<f64>, SoneflowError> {
+-    loudness_zwtv(signal, fs, field)?
+-        .sharpness_din()
+-        .map_err(numeric_fault)
++    Ok(vec![0.0]) /* ~ changed by cargo-mutants ~ */
+ }
+ 
+ /// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark
+ /// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`
+ /// (`-0.0` is not).
+ fn validate_frame(
+     frame: usize,
+     n: f64,
