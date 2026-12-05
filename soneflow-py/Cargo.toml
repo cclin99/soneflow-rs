@@ -3,7 +3,7 @@ name = "soneflow-py"
 version = "0.4.0"
 edition = "2021"
 rust-version = "1.88"
-description = "Python bindings for the soneflow crate (ISO 532-1:2017 Zwicker loudness)"
+description = "Python bindings for the soneflow crate (ISO 532-1:2017 Zwicker loudness and DIN 45692 sharpness)"
 license = "Apache-2.0"
 
 [lib]

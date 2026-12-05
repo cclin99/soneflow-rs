@@ -1,6 +1,6 @@
 # soneflow
 
-Rust implementation of ISO 532-1:2017 Zwicker loudness for calibrated pressure signals.
+Rust implementation of ISO 532-1:2017 Zwicker loudness and DIN 45692 sharpness for calibrated pressure signals.
 
 ## Scope
 

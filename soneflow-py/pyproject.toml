@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "soneflow"
-description = "ISO 532-1:2017 Zwicker loudness (Rust soneflow crate bindings)"
+description = "ISO 532-1:2017 Zwicker loudness and DIN 45692 sharpness (Rust soneflow crate bindings)"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.24"]
 dynamic = ["version"]
