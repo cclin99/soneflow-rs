@@ -79,7 +79,7 @@
 | `sharpness_din_st`、`sharpness_din_tv` 與 `loudness_zwst`／`loudness_zwtv` 接 `.sharpness_din()` 的結果逐位元相同，scalar 與 AVX2 後端都是；Python 在 `nl_init="mosqito_tail"` 時也一樣。 | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
 | 從第一個 frame 到 `flush_with_sharpness_din` 寫出的尾端，串流的尖銳度與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同；任何切塊方式、`reset` 之後、與其他 push 方法混用、快路徑與檢查路徑都是。 | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
 | 尖銳度的串流呼叫寫出的 frame、品質紀錄與診斷，與 `push_with_quality` 相同，數值故障期間也一樣；故障備援的 frame `S = +0.0`，與它的 `n` 為 0 相同。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`、`soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`、`soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
-| 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 最多計算一次：響度有計算的 frame 各算一次，由受污染數值寫出的 frame 不算（它的 `n` 與 `S` 都是 0）。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
+| 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 最多計算一次：響度有計算的 frame 各算一次（指計算走到斜率（slopes）階段、得出總響度的 frame；checked 計算在斜率階段之前就失敗的 frame 不計算比響度），由受污染數值寫出的 frame 不算（它的 `n` 與 `S` 都是 0）。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
 | 尖銳度的串流呼叫在建立之後不配置記憶體，也不啟動 Rayon。 | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`、`soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
 | `push_with_sharpness_din`、`flush_with_sharpness_din` 在改變任何狀態之前，依固定順序檢查引數與環境；被拒絕的呼叫什麼都不改變，經由 C ABI 也一樣。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_push_checks_run_first_in_order_and_change_nothing`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_flush_checks_run_first_in_order_and_change_nothing`、`soneflow-ffi/tests/sharpness.rs::stream_push_errors_are_atomic`、`soneflow-ffi/tests/sharpness.rs::stream_flush_errors_are_atomic` |
 | 極端輸入下，串流的尖銳度仍是有限、非負的值。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
@@ -89,6 +89,11 @@
 
 - 低於 0.1 sone 時，soneflow 與 MoSQITo 1.2.1 的穩態尖銳度不同：MoSQITo 在 `0 < N < 0.1` 時照公式給值，`N = 0` 時是 `NaN`；soneflow 在這裡給 `S = +0.0`，所以輸出一定是有限值。
 - 時變尖銳度在起音處有尖峰。分母是經過時間加權的總響度 `n`，分子用的比響度沒有時間加權（與 MoSQITo 相同），所以聲音剛開始的幾個 frame，`S` 會遠高於穩態值。
+
+介面的兩個限制，記在這裡以免被當成錯誤回報：
+
+- Bark 軸：比響度的 Bark 位置算成 `0.1 + (24 − 0.1)·i/239`（`soneflow/src/core/bark_axis.rs`），MoSQITo 用 NumPy 的 `linspace(0.1, 24, 240)`，所以有些位置的末位可能不同。影響只出現在公式層：`tools/compare_sharpness_mosqito.py` 公式層比對的相對差在 1e-15 量級，遠在它 1e-12 的上限內。改軸會改變既有的響度輸出，所以不改。
+- Python `sharpness_din_from_loudness`：`n` 傳入超出 `float` 範圍的 Python 整數（例如 `10**400`）時拋 `TypeError`（`n must be a number or a C-contiguous 1-D float64 ndarray`），不是 `ValueError` 或 `OverflowError`。`n_specific` 只收 ndarray，不涉及。
 
 ## 8. 還沒有測試的承諾
 
