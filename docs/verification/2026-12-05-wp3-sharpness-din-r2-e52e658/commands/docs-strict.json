@@ -1,0 +1,17 @@
+{
+  "name": "docs-strict",
+  "command": [
+    "<WORK_DIR>\\venv-py\\Scripts\\python.exe",
+    "tools/redact_paths.py",
+    "--check",
+    "--strict",
+    "docs"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "start": "2026-12-05T15:01:11.182533+08:00",
+  "end": "2026-12-05T15:01:31.288963+08:00",
+  "exit_code": 0,
+  "tail": [
+    "clean"
+  ]
+}

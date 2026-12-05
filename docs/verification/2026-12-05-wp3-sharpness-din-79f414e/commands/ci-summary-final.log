@@ -1,0 +1,97 @@
+arch rust tests 311 python 0
+  2026-12-05T00:28:28.9326161Z test result: ok. 186 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.15s
+  2026-12-05T00:28:29.5400894Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+  2026-12-05T00:28:29.6013045Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  2026-12-05T00:28:37.2627635Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.66s
+  2026-12-05T00:28:37.5636658Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+  2026-12-05T00:28:37.5857501Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+  2026-12-05T00:28:37.8675266Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+  2026-12-05T00:28:37.8705964Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  2026-12-05T00:28:39.5209112Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
+  2026-12-05T00:28:42.8305486Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.31s
+  2026-12-05T00:28:42.8333862Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  2026-12-05T00:28:45.0864610Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
+  2026-12-05T00:28:45.0888061Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  2026-12-05T00:28:45.1419230Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+  2026-12-05T00:28:45.1853452Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  2026-12-05T00:28:46.2256748Z test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.04s
+  2026-12-05T00:28:46.2811430Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+  2026-12-05T00:28:46.3187623Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  2026-12-05T00:28:46.4515049Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+  2026-12-05T00:28:52.9430991Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.49s
+  2026-12-05T00:28:52.9536869Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+  2026-12-05T00:28:55.0209217Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s
+  2026-12-05T00:28:55.6459556Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+  2026-12-05T00:28:58.6204098Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  2026-12-05T00:28:58.8709488Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+  2026-12-05T00:28:58.9129083Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  2026-12-05T00:29:01.1635389Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
+  2026-12-05T00:29:05.9954874Z cycles: PASS
+  2026-12-05T00:29:05.9955172Z layers: PASS
+  2026-12-05T00:29:05.9955450Z unruled: PASS
+  2026-12-05T00:29:05.9955753Z unsupported: PASS
+  2026-12-05T00:29:05.9956055Z crap: PASS
+  2026-12-05T00:29:05.9956336Z size: PASS
+  2026-12-05T00:29:05.9956600Z forbid: PASS
+  2026-12-05T00:29:05.9991013Z   CRAP 20.0 CC 4 cov 0.0 product_model core/calc_slopes/product.rs:10
+  2026-12-05T00:29:05.9991757Z   CRAP 13.0 CC 13 cov 96.55172413793103 run_unit zwtv/batch_checked/nl_unit.rs:50
+  2026-12-05T00:29:05.9992699Z   CRAP 12.2 CC 12 cov 89.83050847457628 FrameEmitter::emit zwtv/stream/emitter.rs:536
+  2026-12-05T00:29:05.9993645Z   CRAP 12.0 CC 12 cov 93.33333333333333 TolKernel::advance_sample_checked zwtv/stream/tol_stage.rs:379
+  2026-12-05T00:29:05.9994793Z   CRAP 10.0 CC 10 cov 96.15384615384616 TolBandState::advance_checked zwtv/third_octave_levels/scalar.rs:54
+  2026-12-05T00:29:05.9995864Z   CRAP 10.0 CC 10 cov 96.29629629629629 TwState::advance_checked zwtv/temporal_weighting.rs:65
+  2026-12-05T00:29:05.9996665Z   CRAP 10.0 CC 10 cov 100.0 loudness_zwst zwst/mod.rs:68
+  2026-12-05T00:29:05.9997302Z   CRAP 9.2 CC 9 cov 87.09677419354838 sos_mapped dsp/checked.rs:9
+  2026-12-05T00:29:05.9998014Z   CRAP 9.0 CC 9 cov 95.83333333333334 FrameEmitter::on_levels zwtv/stream/emitter.rs:192
+  2026-12-05T00:29:05.9998902Z   CRAP 9.0 CC 9 cov 95.83333333333334 band_rms zwst/checked.rs:25
+contracts rust tests 0 python 0
+  2026-12-05T00:30:17.3989647Z contract_tests: matched 159/159 references
+coverage-aarch64 rust tests 297 python 0
+ffi (macos-15) rust tests 29 python 0
+ffi (ubuntu-24.04-arm) rust tests 29 python 0
+ffi (ubuntu-latest) rust tests 29 python 0
+ffi (windows-latest) rust tests 29 python 0
+py (macos-15) rust tests 0 python 84
+  2026-12-05T00:27:03.2226450Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))
+  2026-12-05T00:27:03.2232040Z py-contract mosqito_tail: n=0x8347e1379f1f3f43 (dump only, not asserted, on ('darwin', 'aarch64'))
+  2026-12-05T00:27:03.2235100Z py-contract zero: n=0xfd44f0041ca5b1dd (dump only, not asserted, on ('darwin', 'aarch64'))
+  2026-12-05T00:27:03.2239820Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x1c64407c89268eb0 tv_tail=0xc0823640f5b0d1a3 (dump only, not asserted, on ('darwin', 'aarch64'))
+  2026-12-05T00:27:03.2243110Z ============================== 84 passed in 2.21s ==============================
+py (ubuntu-24.04-arm) rust tests 0 python 84
+  2026-12-05T00:26:44.5263843Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))
+  2026-12-05T00:26:44.5265958Z py-contract mosqito_tail: n=0xe234c0d052d7e3bd (asserted on ('linux', 'aarch64'))
+  2026-12-05T00:26:44.5266439Z py-contract zero: n=0xe620694f2130d45b (asserted on ('linux', 'aarch64'))
+  2026-12-05T00:26:44.5267940Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486 (asserted on ('linux', 'aarch64'))
+  2026-12-05T00:26:44.5269408Z ============================== 84 passed in 1.47s ==============================
+py (ubuntu-latest) rust tests 0 python 84
+  2026-12-05T00:26:47.3252331Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))
+  2026-12-05T00:26:47.3255425Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))
+  2026-12-05T00:26:47.3256319Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))
+  2026-12-05T00:26:47.3259372Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'x86_64'))
+  2026-12-05T00:26:47.3261812Z ============================== 84 passed in 1.07s ==============================
+py (windows-latest) rust tests 0 python 84
+  2026-12-05T00:27:18.4038996Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))
+  2026-12-05T00:27:18.4040031Z py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))
+  2026-12-05T00:27:18.4040347Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))
+  2026-12-05T00:27:18.4041211Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x7a7fe9f871202ba8 tv_tail=0x90044d44db50fb92 (dump only, not asserted, on ('win32', 'x86_64'))
+  2026-12-05T00:27:18.4042150Z ============================= 84 passed in 0.80s ==============================
+semver rust tests 0 python 0
+  2026-12-05T00:26:23.6342484Z   tool: cargo-semver-checks@0.51.0
+  2026-12-05T00:26:23.6448964Z   INPUT_TOOL: cargo-semver-checks@0.51.0
+  2026-12-05T00:26:23.6844477Z info: installing cargo-semver-checks@0.51.0
+  2026-12-05T00:26:23.7061448Z info: downloading https://github.com/obi1kenobi/cargo-semver-checks/releases/download/v0.51.0/cargo-semver-checks-x86_64-unknown-linux-musl.tar.gz
+  2026-12-05T00:26:23.9210715Z info: verifying sha256 checksum for cargo-semver-checks-x86_64-unknown-linux-musl.tar.gz
+  2026-12-05T00:26:24.0431289Z info: cargo-semver-checks installed at /home/runner/.cargo/bin/cargo-semver-checks
+  2026-12-05T00:26:24.0435001Z + cargo-semver-checks semver-checks --version
+  2026-12-05T00:26:24.0447931Z cargo-semver-checks 0.51.0
+  2026-12-05T00:26:24.0605086Z ^[[36;1mcargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev "$baseline"^[[0m
+test (macos-15) rust tests 277 python 0
+test (ubuntu-24.04-arm) rust tests 278 python 0
+test (ubuntu-latest) rust tests 292 python 0
+test (windows-latest) rust tests 291 python 0
+tools rust tests 0 python 0
+  2026-12-05T00:26:29.3964797Z Given CC 9 in core and CC 20 (CRAP 20) in app, then only the core function is reported. ... ok
+  2026-12-05T00:26:29.4161874Z Given a function outside every scope with CRAP 31, then the global limit reports it. ... ok
+  2026-12-05T00:26:30.8730364Z Given CRAP 42 in core/tests/helper.rs and 56 in core/x86_tests.rs, then crap passes. ... ok
+  2026-12-05T00:26:30.8761674Z Given CRAP 56 in the product file core/a.rs, then crap reports it. ... ok
+  2026-12-05T00:26:32.2860022Z Ran 234 tests in 2.893s
+  2026-12-05T00:26:42.5967974Z Ran 10 tests in 0.028s

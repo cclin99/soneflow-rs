@@ -1,0 +1,31 @@
+[
+  {
+    "name": "seal-redact",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "delivery/2026-12-05-wp3-sharpness-din-79f414e"
+    ],
+    "exit_code": 0,
+    "tail": [
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\commands\\sealed-source-head.json: 1 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\commands\\sealed-source-remotes.json: 1 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\commands\\sealed-source-status.json: 1 replaced",
+      "3 file(s) changed"
+    ]
+  },
+  {
+    "name": "seal-strict",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "delivery/2026-12-05-wp3-sharpness-din-79f414e"
+    ],
+    "exit_code": 0,
+    "tail": [
+      "clean"
+    ]
+  }
+]

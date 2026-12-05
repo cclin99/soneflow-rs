@@ -1,0 +1,209 @@
+{
+  "commit": "e52e65872d7ee93dcbfa50942d52ad2bd3291ed1",
+  "properties": {
+    "Onset peaks / 起音尖峰": {
+      "README.md": [
+        {
+          "line": 240,
+          "text": "- **Onset peaks.** In the time-varying case the denominator is the temporally weighted total loudness `n`, while the specific loudness in the numerator is not weighted over time (as in MoSQITo). In the first frames after a sound starts, `S` therefore peaks well above its steady value. This is a property of the model, not an error."
+        }
+      ],
+      "README.zh-TW.md": [
+        {
+          "line": 240,
+          "text": "- **起音的尖峰。** 時變的分母是經過時間加權的總響度 `n`，分子用的比響度沒有時間加權（與 MoSQITo 相同）。所以聲音剛開始的幾個 frame，`S` 會出現遠高於穩態值的尖峰。這是模型的性質，不是錯誤。"
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.md": [
+        {
+          "line": 91,
+          "text": "- Time-varying sharpness peaks at onsets. The denominator is the temporally weighted total loudness `n`, while the specific loudness in the numerator is not weighted over time (as in MoSQITo), so in the first frames after a sound starts `S` lies well above its steady value."
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.zh-TW.md": [
+        {
+          "line": 91,
+          "text": "- 時變尖銳度在起音處有尖峰。分母是經過時間加權的總響度 `n`，分子用的比響度沒有時間加權（與 MoSQITo 相同），所以聲音剛開始的幾個 frame，`S` 會遠高於穩態值。"
+        }
+      ],
+      "CHANGELOG.md": [
+        {
+          "line": 35,
+          "text": "  - Time-varying sharpness peaks at onsets: the specific loudness in the"
+        },
+        {
+          "line": 36,
+          "text": "    numerator is not weighted over time, while the total loudness in the"
+        },
+        {
+          "line": 37,
+          "text": "    denominator is. This is a property of the model, as in MoSQITo."
+        }
+      ]
+    },
+    "N < 0.1 -> S = 0 / 低響度正零": {
+      "README.md": [
+        {
+          "line": 239,
+          "text": "- **Low loudness.** A point whose total loudness `N` is below 0.1 sone has `S = 0`, in the stationary and the time-varying case alike. MoSQITo differs here: its stationary sharpness follows the formula for `0 < N < 0.1` and gives `NaN` for `N = 0`. soneflow always gives 0, and its output is always finite."
+        }
+      ],
+      "README.zh-TW.md": [
+        {
+          "line": 239,
+          "text": "- **響度很低時。** 總響度 `N` 低於 0.1 sone 的點，`S = 0`，穩態與時變相同。這裡與 MoSQITo 不同：MoSQITo 的穩態在 `0 < N < 0.1` 時照公式給值，`N = 0` 時回 `NaN`。soneflow 一律給 0，輸出一定是有限值。"
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.md": [
+        {
+          "line": 77,
+          "text": "| A point whose total loudness is below 0.1 sone has `S = +0.0`, in the stationary and the time-varying case and whatever the specific loudness; from 0.1 sone up, `S` follows the formula. | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`, `soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`, `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |"
+        },
+        {
+          "line": 90,
+          "text": "- Below 0.1 sone soneflow differs from MoSQITo 1.2.1's stationary sharpness, which follows the formula for `0 < N < 0.1` and is `NaN` at `N = 0`; soneflow gives `S = +0.0` there, so its output is always finite."
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.zh-TW.md": [
+        {
+          "line": 77,
+          "text": "| 總響度低於 0.1 sone 的點 `S = +0.0`，穩態與時變相同，與比響度多大無關；0.1 sone 起照公式。 | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`、`soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`、`soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |"
+        },
+        {
+          "line": 90,
+          "text": "- 低於 0.1 sone 時，soneflow 與 MoSQITo 1.2.1 的穩態尖銳度不同：MoSQITo 在 `0 < N < 0.1` 時照公式給值，`N = 0` 時是 `NaN`；soneflow 在這裡給 `S = +0.0`，所以輸出一定是有限值。"
+        }
+      ],
+      "CHANGELOG.md": [
+        {
+          "line": 31,
+          "text": "  - A point whose total loudness is below 0.1 sone has sharpness 0, in the"
+        },
+        {
+          "line": 32,
+          "text": "    stationary and the time-varying case, so the output is always finite."
+        }
+      ]
+    },
+    "MoSQITo stationary difference / 穩態差異": {
+      "README.md": [
+        {
+          "line": 239,
+          "text": "- **Low loudness.** A point whose total loudness `N` is below 0.1 sone has `S = 0`, in the stationary and the time-varying case alike. MoSQITo differs here: its stationary sharpness follows the formula for `0 < N < 0.1` and gives `NaN` for `N = 0`. soneflow always gives 0, and its output is always finite."
+        }
+      ],
+      "README.zh-TW.md": [
+        {
+          "line": 239,
+          "text": "- **響度很低時。** 總響度 `N` 低於 0.1 sone 的點，`S = 0`，穩態與時變相同。這裡與 MoSQITo 不同：MoSQITo 的穩態在 `0 < N < 0.1` 時照公式給值，`N = 0` 時回 `NaN`。soneflow 一律給 0，輸出一定是有限值。"
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.md": [
+        {
+          "line": 90,
+          "text": "- Below 0.1 sone soneflow differs from MoSQITo 1.2.1's stationary sharpness, which follows the formula for `0 < N < 0.1` and is `NaN` at `N = 0`; soneflow gives `S = +0.0` there, so its output is always finite."
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.zh-TW.md": [
+        {
+          "line": 90,
+          "text": "- 低於 0.1 sone 時，soneflow 與 MoSQITo 1.2.1 的穩態尖銳度不同：MoSQITo 在 `0 < N < 0.1` 時照公式給值，`N = 0` 時是 `NaN`；soneflow 在這裡給 `S = +0.0`，所以輸出一定是有限值。"
+        }
+      ],
+      "CHANGELOG.md": [
+        {
+          "line": 33,
+          "text": "    MoSQITo's stationary sharpness instead follows the formula below"
+        },
+        {
+          "line": 34,
+          "text": "    0.1 sone and is `NaN` at 0 sone."
+        }
+      ]
+    },
+    "DIN implementation and MoSQITo agreement / 對外說法": {
+      "README.md": [
+        {
+          "line": 236,
+          "text": "soneflow computes sharpness from its ISO 532-1 specific loudness with the DIN 45692 weighting: a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1."
+        }
+      ],
+      "README.zh-TW.md": [
+        {
+          "line": 236,
+          "text": "soneflow 由自己的 ISO 532-1 比響度，以 DIN 45692 的加權算出尖銳度：與 MoSQITo 1.2.1 一致的 DIN 45692 尖銳度實作。"
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.md": [
+        {
+          "line": 71,
+          "text": "## 7. Sharpness (DIN 45692)"
+        },
+        {
+          "line": 97,
+          "text": "- Sharpness agrees with MoSQITo 1.2.1. This is measured locally with `tools/compare_sharpness_mosqito.py`, which needs MoSQITo; it is not a CI test."
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.zh-TW.md": [
+        {
+          "line": 71,
+          "text": "## 7. 尖銳度（DIN 45692）"
+        },
+        {
+          "line": 97,
+          "text": "- 尖銳度與 MoSQITo 1.2.1 一致。這由 `tools/compare_sharpness_mosqito.py` 在本機量（需要 MoSQITo），不是 CI 測試。"
+        }
+      ],
+      "CHANGELOG.md": [
+        {
+          "line": 13,
+          "text": "- DIN 45692 sharpness, in acum: a DIN 45692 sharpness implementation"
+        },
+        {
+          "line": 14,
+          "text": "  consistent with MoSQITo 1.2.1, computed from the ISO 532-1 specific"
+        },
+        {
+          "line": 15,
+          "text": "  loudness with the DIN 45692 weights at 0.1, 0.2, ..., 24 Bark."
+        }
+      ]
+    },
+    "Unsupported target / 平台限制": {
+      "README.md": [
+        {
+          "line": 253,
+          "text": "- **Platforms.** On targets other than x86-64 and aarch64, streaming sharpness returns `UnsupportedEnvironment`, as `push_with_quality` does."
+        }
+      ],
+      "README.zh-TW.md": [
+        {
+          "line": 253,
+          "text": "- **平台。** 在 x86-64 與 aarch64 以外的目標上，串流尖銳度回傳 `UnsupportedEnvironment`，與 `push_with_quality` 相同。"
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.md": [
+        {
+          "line": 98,
+          "text": "- On targets other than x86-64 and aarch64, `push_with_sharpness_din` and `flush_with_sharpness_din` return `UnsupportedEnvironment`, as `push_with_quality` does. CI builds and tests only x86-64 and aarch64, so no test runs on such a target."
+        }
+      ],
+      "docs/BEHAVIOUR-CONTRACTS.zh-TW.md": [
+        {
+          "line": 98,
+          "text": "- 在 x86-64 與 aarch64 以外的目標上，`push_with_sharpness_din` 與 `flush_with_sharpness_din` 回傳 `UnsupportedEnvironment`，與 `push_with_quality` 相同。CI 只建置與測試 x86-64 和 aarch64，所以沒有測試在這類目標上執行。"
+        }
+      ],
+      "CHANGELOG.md": [
+        {
+          "line": 38,
+          "text": "  - On targets other than x86-64 and aarch64 the two sharpness stream"
+        },
+        {
+          "line": 39,
+          "text": "    methods return `UnsupportedEnvironment`, as `push_with_quality` does."
+        }
+      ]
+    }
+  }
+}

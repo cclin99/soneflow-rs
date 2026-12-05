@@ -1,0 +1,29 @@
+{
+  "name": "source-check",
+  "command": [
+    "<WORK_DIR>\\venv-py\\Scripts\\python.exe",
+    "<WORK_DIR>\\tmp\\r2\\source_check.py"
+  ],
+  "cwd": "<WORK_DIR>",
+  "start": "2026-12-05T15:02:25.692040+08:00",
+  "end": "2026-12-05T15:02:26.182196+08:00",
+  "exit_code": 0,
+  "tail": [
+    "sharpness_din_from_loudness.py:140:     S = 0.11 * sum(N_specific * g * z * 0.1, axis=0) / N",
+    "sharpness_din_from_loudness.py:141: ",
+    "sharpness_din_from_loudness.py:142:     if S.size == 1:",
+    "sharpness_din_from_loudness.py:143:         S = S.flat[0]",
+    "sharpness_din_from_loudness.py:144:     else:",
+    "sharpness_din_from_loudness.py:145:         S = squeeze(S)",
+    "sharpness_din_from_loudness.py:146:         S[ind] = 0",
+    "sharpness_din_from_loudness.py:147: ",
+    "sharpness_din_from_loudness.py:148:     return S",
+    "sharpness_din_st.py:115:     # Compute loudness",
+    "sharpness_din_st.py:116:     N, N_specific, _ = loudness_zwst(signal, fs, field_type=field_type)",
+    "sharpness_din_st.py:117: ",
+    "sharpness_din_st.py:118:     # Compute sharpness from loudness",
+    "sharpness_din_st.py:119:     S = sharpness_din_from_loudness(N, N_specific, weighting=weighting)",
+    "sharpness_din_st.py:120: ",
+    "sharpness_din_st.py:121:     return S"
+  ]
+}

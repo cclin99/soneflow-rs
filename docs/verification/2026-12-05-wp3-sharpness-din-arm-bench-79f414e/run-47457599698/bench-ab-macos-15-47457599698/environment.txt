@@ -1,0 +1,26 @@
+runner label: macos-15
+image: macos15 20261130.0572.1
+workflow ref: refs/heads/main @ 9c0a43b63a7ff17a088010cd8872dea207ec6949
+run: 47457599698 attempt 1
+old: 9c0a43b63a7ff17a088010cd8872dea207ec6949
+new: 79f414e43084f429e5e583e90081b706feaf6ee3
+rounds: 30
+filter: stream_push_10s_480chunk/scalar|zwtv_10s_t1/scalar
+RAYON_NUM_THREADS: 1
+--- toolchain
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+--- system
+Darwin iad20-gt1024-3fcf1cba-3366-473e-b883-c28ddefa71b4-46026C815263.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64
+ProductName:		macOS
+ProductVersion:		15.8.2
+BuildVersion:		24H232
+Apple M1 (Virtual)
+hw.ncpu: 3
+hw.memsize: 7516192768

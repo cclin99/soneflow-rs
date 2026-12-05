@@ -1,0 +1,26 @@
+[
+  {
+    "command": "Get-CimInstance Win32_Process -Filter <verification process names>",
+    "exit_code": 1,
+    "tail": [
+      "Access denied"
+    ],
+    "resolution": "Repeated read-only process inspection with approved escalation succeeded; no process was killed."
+  },
+  {
+    "command": "Get-Content tmp/evidence/commands/diff-rules.log while cwd=repo",
+    "exit_code": 1,
+    "tail": [
+      "Path not found under repo/tmp"
+    ],
+    "resolution": "Correct acceptance-root path subsequently read; this was exploratory reading, not a failed product gate."
+  },
+  {
+    "command": "Get-Process -Id 40380 during build progress inspection",
+    "exit_code": 1,
+    "tail": [
+      "Process identifier not found"
+    ],
+    "resolution": "Observed build script had already exited; build subsequently completed successfully."
+  }
+]

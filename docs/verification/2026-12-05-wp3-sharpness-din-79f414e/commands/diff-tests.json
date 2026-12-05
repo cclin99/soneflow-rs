@@ -1,0 +1,50 @@
+{
+  "name": "diff-tests",
+  "command": [
+    "git",
+    "diff",
+    "9c0a43b",
+    "79f414e",
+    "--",
+    "soneflow/tests/hash_gate.rs",
+    "soneflow/tests/stream_alloc.rs",
+    "soneflow/tests/stream_no_rayon.rs",
+    "soneflow/tests/py_contract_dump.rs",
+    "soneflow/src/zwtv/stream/test_stream_hooks.rs",
+    "soneflow-py/tests/test_smoke.py"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:33:23.157464+08:00",
+  "end": "2026-12-05T09:33:23.189095+08:00",
+  "exit_code": 0,
+  "tail": [
+    "     stream.flush(&mut out);",
+    "+    // WP3 T8: the sharpness calls do not enter Rayon either.",
+    "+    let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);",
+    "+    let mut quality = vec![soneflow::FrameQualityV1::default(); 64];",
+    "+    let mut sharpness = vec![0.0; 64];",
+    "+    for chunk in signal.chunks(480) {",
+    "+        stream",
+    "+            .push_with_sharpness_din(chunk, &mut out, &mut quality, &mut sharpness)",
+    "+            .unwrap();",
+    "+    }",
+    "+    stream",
+    "+        .flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)",
+    "+        .unwrap();",
+    "     assert!(",
+    "         rayon::ThreadPoolBuilder::new()",
+    "             .num_threads(1)"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-6ae027b02d72f5b1.exe",
+    "--bench",
+    "--noplot",
+    "zwtv_10s_t1|stream_push_10s_480chunk"
+  ],
+  "start": "2026-12-05T12:15:24.059284+08:00",
+  "end": "2026-12-05T12:16:23.046642+08:00",
+  "exit_code": 0,
+  "round": 27,
+  "arm": "new",
+  "criterion_home": "<WORK_DIR>\\crit-regression-27-new",
+  "rayon_num_threads": 1,
+  "tail": [
+    "Benchmarking stream_push_10s_480chunk/scalar: Analyzing",
+    "stream_push_10s_480chunk/scalar",
+    "                        time:   [171.12 ms 171.15 ms 171.18 ms]",
+    "Benchmarking stream_push_10s_480chunk/avx2",
+    "Benchmarking stream_push_10s_480chunk/avx2: Warming up for 3.0000 s",
+    "Benchmarking stream_push_10s_480chunk/avx2: Collecting 10 samples in estimated 8.0636 s (110 iterations)",
+    "Benchmarking stream_push_10s_480chunk/avx2: Analyzing",
+    "stream_push_10s_480chunk/avx2",
+    "                        time:   [72.947 ms 72.986 ms 73.059 ms]",
+    "Found 1 outliers among 10 measurements (10.00%)",
+    "  1 (10.00%) high severe",
+    ""
+  ]
+}

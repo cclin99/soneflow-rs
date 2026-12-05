@@ -1,0 +1,28 @@
+soneflow/src/zwtv/stream/sharpness_tests.rs:858: /// compute the 240 values; the sharpness calls compute them exactly once
+soneflow/src/zwtv/stream/sharpness_tests.rs:859: /// per written frame, on the speculative and on the checked path.
+soneflow/src/zwtv/stream/sharpness_tests.rs:860: #[test]
+soneflow/src/zwtv/stream/sharpness_tests.rs:861: fn t7b_only_sharpness_calls_compute_specific_loudness() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:862:     let _restore = FpEnv::guard();
+soneflow/src/zwtv/stream/sharpness_tests.rs:863:     let signal = tone();
+soneflow/src/zwtv/stream/sharpness_tests.rs:864:     for &avx2 in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:865:         let mut path_counts = Vec::new();
+soneflow/src/zwtv/stream/sharpness_tests.rs:866:         for env in [FpEnv::DEFAULT, FpEnv::DEFAULT.checked_twin()] {
+soneflow/src/zwtv/stream/sharpness_tests.rs:867:             let label = format!("avx2={avx2}, env {env:#x}");
+soneflow/src/zwtv/stream/sharpness_tests.rs:868:             for api in [Api::Legacy, Api::Quality] {
+soneflow/src/zwtv/stream/sharpness_tests.rs:869:                 let (run, _) = run_in(env, avx2, &signal, 480, api);
+soneflow/src/zwtv/stream/sharpness_tests.rs:870:                 assert!(!run.frames.is_empty(), "{label} {api:?}");
+soneflow/src/zwtv/stream/sharpness_tests.rs:871:                 assert_eq!(test_stream_hooks::spec_calcs(), 0, "{label} {api:?}");
+soneflow/src/zwtv/stream/sharpness_tests.rs:872:             }
+soneflow/src/zwtv/stream/sharpness_tests.rs:873:             let (run, counts) = run_in(env, avx2, &signal, 480, Api::Sharpness);
+soneflow/src/zwtv/stream/sharpness_tests.rs:874:             assert_eq!(
+soneflow/src/zwtv/stream/sharpness_tests.rs:875:                 test_stream_hooks::spec_calcs(),
+soneflow/src/zwtv/stream/sharpness_tests.rs:876:                 run.frames.len(),
+soneflow/src/zwtv/stream/sharpness_tests.rs:877:                 "{label}: one computation per written frame"
+soneflow/src/zwtv/stream/sharpness_tests.rs:878:             );
+soneflow/src/zwtv/stream/sharpness_tests.rs:879:             path_counts.push(counts);
+soneflow/src/zwtv/stream/sharpness_tests.rs:880:         }
+soneflow/src/zwtv/stream/sharpness_tests.rs:881:         let (fast, checked) = (path_counts[0], path_counts[1]);
+soneflow/src/zwtv/stream/sharpness_tests.rs:882:         assert!(fast.spec_blocks > 0 && fast.env_fallbacks == 0, "{fast:?}");
+soneflow/src/zwtv/stream/sharpness_tests.rs:883:         assert!(
+soneflow/src/zwtv/stream/sharpness_tests.rs:884:             checked.spec_blocks == 0 && checked.env_fallbacks > 0,
+soneflow/src/zwtv/stream/sharpness_tests.rs:885:             "{checked:?}"

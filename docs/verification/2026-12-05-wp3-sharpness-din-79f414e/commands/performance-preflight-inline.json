@@ -1,0 +1,43 @@
+{
+  "name": "performance-preflight-inline",
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "$ErrorActionPreference = 'Stop'\n$taskRoot = '<WORK_DIR>'\n$outPath = Join-Path $taskRoot 'tmp\\evidence\\performance\\x86'\nNew-Item -ItemType Directory -Path $outPath -Force | Out-Null\n$start = Get-Date\n$first = @{}\nGet-Process | ForEach-Object { if ($null -ne $_.CPU) { $first[$_.Id] = $_.CPU } }\nStart-Sleep -Seconds 1\n$end = Get-Date\n$elapsed = ($end - $start).TotalSeconds\n$procs = @(Get-Process)\n$sample = @($procs | ForEach-Object { if ($first.ContainsKey($_.Id) -and $null -ne $_.CPU) { [PSCustomObject]@{Id=$_.Id;Name=$_.ProcessName;CPU_seconds_total=$_.CPU;CPU_seconds_delta=($_.CPU-$first[$_.Id]);Percent_one_core=100*($_.CPU-$first[$_.Id])/$elapsed} } } | Sort-Object CPU_seconds_delta -Descending | Select-Object -First 20)\n$cumulative = @($procs | Sort-Object CPU -Descending | Select-Object -First 20 Id,ProcessName,CPU)\n$builds = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(cargo|rustc|rustdoc|link|cl|msbuild|ninja|cmake|loudness.*)\\.exe$' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine)\n$agents = @($procs | Where-Object { $_.ProcessName -match 'codex|claude|python|node' } | Select-Object Id,ProcessName,CPU)\n$cpu = Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed\n$vars = @{}\nforeach ($key in @('RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTC_WRAPPER','RUSTUP_TOOLCHAIN','CARGO_BUILD_TARGET','CARGO_PROFILE_RELEASE_CODEGEN_UNITS','CARGO_PROFILE_BENCH_CODEGEN_UNITS','CARGO_PROFILE_BENCH_LTO','RAYON_NUM_THREADS')) { $vars[$key]=[Environment]::GetEnvironmentVariable($key) }\n[PSCustomObject]@{start=$start.ToString('o');end=$end.ToString('o');sample_seconds=$elapsed;cpu=$cpu;top20_current=$sample;top20_cumulative=$cumulative;build_processes=$builds;possible_agent_helpers=$agents;inherited_environment=$vars;note='Parent agent explicitly stopped local work; process names alone do not prove whether unrelated user/editor helpers are active. No user process was terminated.'} | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath (Join-Path $outPath 'preflight.json') -Encoding utf8\nWrite-Output ('Preflight build/bench processes: '+$builds.Count)\n$sample | Format-Table -AutoSize\n"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T10:18:09.190131+08:00",
+  "end": "2026-12-05T10:18:20.911010+08:00",
+  "exit_code": 0,
+  "tail": [
+    "20336 chrome             6344.3125          1.296875  25.2895853748224",
+    "40328 chrome            423.421875           0.71875  14.0159147860462",
+    "25624 chrome                361.75           0.40625  7.92203879211305",
+    "32440 chrome             70.421875           0.40625  7.92203879211305",
+    "31544 chrome            572.265625          0.203125  3.96101939605652",
+    "29352 chrome             48.890625          0.171875  3.35163179666321",
+    "26776 Code             3475.734375          0.109375  2.13285659787659",
+    " 4476 Code             2897.984375          0.078125  1.52346899848328",
+    "10200 explorer          999.515625          0.078125  1.52346899848328",
+    " 5104 claude             63.328125            0.0625  1.21877519878662",
+    "26960 audiodg              21.9375            0.0625  1.21877519878662",
+    "13496 Code               4421.8125          0.046875 0.914081399089967",
+    "17268 Notion           1059.109375           0.03125 0.609387599393311",
+    "14312 claude             250.40625           0.03125 0.609387599393311",
+    "",
+    ""
+  ]
+}

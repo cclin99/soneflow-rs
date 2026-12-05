@@ -1,0 +1,5 @@
+# Redaction and integrity / 去識別化與完整性
+
+The modifying pass and --check --strict both exited 0; skipped files 0, warnings 0. Every delivered file decoded as UTF-8 (BOM allowed), no NUL/binary or unsupported artifact format. All path-processing diffs exactly match the official path substitutions; regenerated command-record timestamps/output were classified separately and both prior generations retained; numerical text and original source/input/prior-delivery hashes were unchanged. source-review/redaction-review.json records the review. The first strict scan exited 1 because the verifier wrote an identifying cwd after the modifying pass; first-pass records are preserved. Recording that cwd as a placeholder fixed only verifier bookkeeping. The final modifying/strict passes both exit 0 before MANIFEST generation.
+
+寫入處理與 --check --strict 實際皆 exit 0；skipped、警告、非UTF-8、binary 皆0。逐一核對路徑處理diff僅為官方替換；重新產生的命令時間／輸出另分類且保留前兩次紀錄。首次strict曾exit 1，原因是寫入處理後才新增的驗證命令cwd；原始失敗紀錄保留，僅將此欄改為placeholder。最後再處理並strict成功才建立MANIFEST；清單涵蓋全檔、排除自身，上層SUMMARY另核對。前輪目錄未改，原始輸入／來源／前輪清單hash保留原義。ISO材料檢查交使用者，未執行。

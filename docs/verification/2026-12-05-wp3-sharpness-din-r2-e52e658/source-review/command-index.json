@@ -1,0 +1,167 @@
+[
+  {
+    "name": "changed-files",
+    "exit_code": 0,
+    "record": "changed-files.json"
+  },
+  {
+    "name": "commit-one-files",
+    "exit_code": 0,
+    "record": "commit-one-files.json"
+  },
+  {
+    "name": "commit-two-files",
+    "exit_code": 0,
+    "record": "commit-two-files.json"
+  },
+  {
+    "name": "commits",
+    "exit_code": 0,
+    "record": "commits.json"
+  },
+  {
+    "name": "delivery-redact-first",
+    "exit_code": 0,
+    "record": "delivery-redact-first.json"
+  },
+  {
+    "name": "delivery-redact-second",
+    "exit_code": 0,
+    "record": "delivery-redact-second.json"
+  },
+  {
+    "name": "delivery-redact",
+    "exit_code": 0,
+    "record": "delivery-redact.json"
+  },
+  {
+    "name": "delivery-strict-first",
+    "exit_code": 1,
+    "record": "delivery-strict-first.json"
+  },
+  {
+    "name": "delivery-strict-second",
+    "exit_code": 0,
+    "record": "delivery-strict-second.json"
+  },
+  {
+    "name": "delivery-strict",
+    "exit_code": 0,
+    "record": "delivery-strict.json"
+  },
+  {
+    "name": "diff-check",
+    "exit_code": 0,
+    "record": "diff-check.json"
+  },
+  {
+    "name": "doc-pairs",
+    "exit_code": 0,
+    "record": "doc-pairs.json"
+  },
+  {
+    "name": "docs-strict",
+    "exit_code": 0,
+    "record": "docs-strict.json"
+  },
+  {
+    "name": "document-readers",
+    "exit_code": 0,
+    "record": "document-readers.json"
+  },
+  {
+    "name": "documents-diff",
+    "exit_code": 0,
+    "record": "documents-diff.json"
+  },
+  {
+    "name": "final-head",
+    "exit_code": 0,
+    "record": "final-head.json"
+  },
+  {
+    "name": "final-remotes",
+    "exit_code": 0,
+    "record": "final-remotes.json"
+  },
+  {
+    "name": "final-status",
+    "exit_code": 0,
+    "record": "final-status.json"
+  },
+  {
+    "name": "finalize-first",
+    "exit_code": 1,
+    "record": "finalize-first.json"
+  },
+  {
+    "name": "finalize-second",
+    "exit_code": 1,
+    "record": "finalize-second.json"
+  },
+  {
+    "name": "identity",
+    "exit_code": 0,
+    "record": "identity.json"
+  },
+  {
+    "name": "include-readers",
+    "exit_code": 0,
+    "record": "include-readers.json"
+  },
+  {
+    "name": "more-review",
+    "exit_code": 0,
+    "record": "more-review.json"
+  },
+  {
+    "name": "protected-unchanged",
+    "exit_code": 0,
+    "record": "protected-unchanged.json"
+  },
+  {
+    "name": "readers-check",
+    "exit_code": 0,
+    "record": "readers-check.json"
+  },
+  {
+    "name": "remotes",
+    "exit_code": 0,
+    "record": "remotes.json"
+  },
+  {
+    "name": "reports-build",
+    "exit_code": 0,
+    "record": "reports-build.json"
+  },
+  {
+    "name": "review-validation",
+    "exit_code": 0,
+    "record": "review-validation.json"
+  },
+  {
+    "name": "scope-stat",
+    "exit_code": 0,
+    "record": "scope-stat.json"
+  },
+  {
+    "name": "section-references",
+    "exit_code": 0,
+    "record": "section-references.json"
+  },
+  {
+    "name": "source-check",
+    "exit_code": 0,
+    "record": "source-check.json"
+  },
+  {
+    "name": "status-initial",
+    "exit_code": 0,
+    "record": "status-initial.json"
+  },
+  {
+    "name": "write-review",
+    "exit_code": 0,
+    "record": "write-review.json"
+  }
+]

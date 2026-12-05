@@ -1,0 +1,110 @@
+soneflow/src/zwtv/stream/mod.rs:290:     ///   a `reset` in between;
+soneflow/src/zwtv/stream/mod.rs:291:     /// - [`TimelineExhausted`](StreamUsageError::TimelineExhausted) if the
+soneflow/src/zwtv/stream/mod.rs:292:     ///   chunk would run past the end of the stream timeline;
+soneflow/src/zwtv/stream/mod.rs:293:     /// - [`OutputCapacity`](StreamUsageError::OutputCapacity) if `out` is
+soneflow/src/zwtv/stream/mod.rs:294:     ///   shorter than [`max_frames_for_chunk`](Self::max_frames_for_chunk)`(chunk.len())`;
+soneflow/src/zwtv/stream/mod.rs:295:     /// - [`QualityCapacity`](StreamUsageError::QualityCapacity) if `quality`
+soneflow/src/zwtv/stream/mod.rs:296:     ///   is;
+soneflow/src/zwtv/stream/mod.rs:297:     /// - `OutputCapacity` if `sharpness` is (the error's message names the
+soneflow/src/zwtv/stream/mod.rs:298:     ///   frame buffer);
+soneflow/src/zwtv/stream/mod.rs:299:     /// - the floating-point environment, at creation before at this call:
+soneflow/src/zwtv/stream/mod.rs:300:     ///   [`UnsupportedRoundingMode`](StreamUsageError::UnsupportedRoundingMode)
+soneflow/src/zwtv/stream/mod.rs:301:     ///   outside round-to-nearest, and
+soneflow/src/zwtv/stream/mod.rs:302:     ///   [`UnsupportedEnvironment`](StreamUsageError::UnsupportedEnvironment)
+soneflow/src/zwtv/stream/mod.rs:303:     ///   on targets other than x86_64 and aarch64, as for
+soneflow/src/zwtv/stream/mod.rs:304:     ///   `push_with_quality`.
+soneflow/src/zwtv/stream/mod.rs:305:     ///
+soneflow/src/zwtv/stream/mod.rs:306:     /// An empty chunk passes the same checks and returns `Ok(0)`.
+soneflow/src/zwtv/stream/mod.rs:307:     ///
+soneflow/src/zwtv/stream/mod.rs:308:     /// # Examples
+soneflow/src/zwtv/stream/mod.rs:309:     ///
+soneflow/src/zwtv/stream/mod.rs:310:     /// ```
+soneflow/src/zwtv/stream/mod.rs:311:     /// use soneflow::{sharpness_din_tv, FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
+soneflow/src/zwtv/stream/mod.rs:312:     /// use std::f64::consts::{PI, SQRT_2};
+soneflow/src/zwtv/stream/mod.rs:313:     ///
+soneflow/src/zwtv/stream/mod.rs:314:     /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
+soneflow/src/zwtv/stream/mod.rs:315:     /// let signal: Vec<f64> = (0..24_000)
+soneflow/src/zwtv/stream/mod.rs:316:     ///     .map(|i| amplitude * (2.0 * PI * 4_000.0 * i as f64 / 48_000.0).sin())
+soneflow/src/zwtv/stream/mod.rs:317:     ///     .collect();
+soneflow/src/zwtv/stream/mod.rs:318:     ///
+soneflow/src/zwtv/stream/mod.rs:319:     /// let mut stream = ZwtvStream::new(FieldType::Free);
+soneflow/src/zwtv/stream/mod.rs:320:     /// let capacity = ZwtvStream::max_frames_for_chunk(480);
+soneflow/src/zwtv/stream/mod.rs:321:     /// let mut out = vec![StreamFrame::default(); capacity];
+soneflow/src/zwtv/stream/mod.rs:322:     /// let mut quality = vec![FrameQualityV1::default(); capacity];
+soneflow/src/zwtv/stream/mod.rs:323:     /// let mut sharpness = vec![0.0; capacity];
+soneflow/src/zwtv/stream/mod.rs:324:     /// let mut values = Vec::new();
+soneflow/src/zwtv/stream/mod.rs:325:     /// for chunk in signal.chunks(480) {
+soneflow/src/zwtv/stream/mod.rs:326:     ///     let written =
+soneflow/src/zwtv/stream/mod.rs:327:     ///         stream.push_with_sharpness_din(chunk, &mut out, &mut quality, &mut sharpness)?;
+soneflow/src/zwtv/stream/mod.rs:377:         let slots = samples / DEC_FACTOR as u64 + u64::from(samples % DEC_FACTOR as u64 != 0);
+soneflow/src/zwtv/stream/mod.rs:378:         if !self.emitter.timeline_fits(slots) {
+soneflow/src/zwtv/stream/mod.rs:379:             return Err(StreamUsageError::TimelineExhausted);
+soneflow/src/zwtv/stream/mod.rs:380:         }
+soneflow/src/zwtv/stream/mod.rs:381:         Ok(())
+soneflow/src/zwtv/stream/mod.rs:382:     }
+soneflow/src/zwtv/stream/mod.rs:383: 
+soneflow/src/zwtv/stream/mod.rs:384:     fn check_environment(&self) -> Result<(), StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:385:         for (environment, creation) in [
+soneflow/src/zwtv/stream/mod.rs:386:             (self.creation_environment, true),
+soneflow/src/zwtv/stream/mod.rs:387:             (read_rounding_environment(), false),
+soneflow/src/zwtv/stream/mod.rs:388:         ] {
+soneflow/src/zwtv/stream/mod.rs:389:             match environment {
+soneflow/src/zwtv/stream/mod.rs:390:                 RoundingEnvironment::KnownRn => {}
+soneflow/src/zwtv/stream/mod.rs:391:                 RoundingEnvironment::NonRn => {
+soneflow/src/zwtv/stream/mod.rs:392:                     return Err(StreamUsageError::UnsupportedRoundingMode { creation })
+soneflow/src/zwtv/stream/mod.rs:393:                 }
+soneflow/src/zwtv/stream/mod.rs:394:                 RoundingEnvironment::Unknown => {
+soneflow/src/zwtv/stream/mod.rs:395:                     return Err(StreamUsageError::UnsupportedEnvironment { creation })
+soneflow/src/zwtv/stream/mod.rs:396:                 }
+soneflow/src/zwtv/stream/mod.rs:397:             }
+soneflow/src/zwtv/stream/mod.rs:398:         }
+soneflow/src/zwtv/stream/mod.rs:399:         Ok(())
+soneflow/src/zwtv/stream/mod.rs:400:     }
+soneflow/src/zwtv/stream/mod.rs:401: 
+soneflow/src/zwtv/stream/mod.rs:402:     #[inline(always)]
+soneflow/src/zwtv/stream/mod.rs:403:     fn push_impl<H: PushHooks>(
+soneflow/src/zwtv/stream/mod.rs:496:     /// zero initial state, the pushed and flushed values together are those
+soneflow/src/zwtv/stream/mod.rs:497:     /// of [`sharpness_din_tv`](crate::sharpness_din_tv), bit for bit.
+soneflow/src/zwtv/stream/mod.rs:498:     ///
+soneflow/src/zwtv/stream/mod.rs:499:     /// # Errors
+soneflow/src/zwtv/stream/mod.rs:500:     ///
+soneflow/src/zwtv/stream/mod.rs:501:     /// Every check precedes any change, in this order:
+soneflow/src/zwtv/stream/mod.rs:502:     /// [`TimelineExhausted`](StreamUsageError::TimelineExhausted);
+soneflow/src/zwtv/stream/mod.rs:503:     /// [`OutputCapacity`](StreamUsageError::OutputCapacity) if `out` is
+soneflow/src/zwtv/stream/mod.rs:504:     /// empty; [`QualityCapacity`](StreamUsageError::QualityCapacity) if
+soneflow/src/zwtv/stream/mod.rs:505:     /// `quality` is; `OutputCapacity` if `sharpness` is (the error's message
+soneflow/src/zwtv/stream/mod.rs:506:     /// names the frame buffer); then the floating-point environment as for
+soneflow/src/zwtv/stream/mod.rs:507:     /// `push_with_sharpness_din` (`UnsupportedRoundingMode`, and
+soneflow/src/zwtv/stream/mod.rs:508:     /// `UnsupportedEnvironment` on targets other than x86_64 and aarch64).
+soneflow/src/zwtv/stream/mod.rs:509:     /// After a flush the checks still apply; when they pass, it returns
+soneflow/src/zwtv/stream/mod.rs:510:     /// `Ok(0)` and writes nothing.
+soneflow/src/zwtv/stream/mod.rs:511:     ///
+soneflow/src/zwtv/stream/mod.rs:512:     /// # Examples
+soneflow/src/zwtv/stream/mod.rs:513:     ///
+soneflow/src/zwtv/stream/mod.rs:514:     /// ```
+soneflow/src/zwtv/stream/mod.rs:515:     /// use soneflow::{FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
+soneflow/src/zwtv/stream/mod.rs:516:     /// use std::f64::consts::{PI, SQRT_2};
+soneflow/src/zwtv/stream/mod.rs:517:     ///
+soneflow/src/zwtv/stream/mod.rs:518:     /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
+soneflow/src/zwtv/stream/mod.rs:519:     /// // 4,824 samples = 201 internal frames: push writes 50 output frames,
+soneflow/src/zwtv/stream/mod.rs:520:     /// // and output frame 50 (internal frame 200) stays held until flush.
+soneflow/src/zwtv/stream/mod.rs:521:     /// let chunk: Vec<f64> = (0..4_824)
+soneflow/src/zwtv/stream/mod.rs:522:     ///     .map(|i| amplitude * (2.0 * PI * 1_000.0 * i as f64 / 48_000.0).sin())
+soneflow/src/zwtv/stream/mod.rs:523:     ///     .collect();
+soneflow/src/zwtv/stream/mod.rs:524:     /// let mut stream = ZwtvStream::new(FieldType::Free);
+soneflow/src/zwtv/stream/mod.rs:525:     /// let capacity = ZwtvStream::max_frames_for_chunk(chunk.len());
+soneflow/src/zwtv/stream/mod.rs:526:     /// let mut out = vec![StreamFrame::default(); capacity];
+soneflow/src/zwtv/stream/mod.rs:527:     /// let mut quality = vec![FrameQualityV1::default(); capacity];
+soneflow/src/zwtv/stream/mod.rs:528:     /// let mut sharpness = vec![0.0; capacity];
+soneflow/src/zwtv/stream/mod.rs:529:     /// stream.push_with_sharpness_din(&chunk, &mut out, &mut quality, &mut sharpness)?;
+soneflow/src/zwtv/stream/mod.rs:530:     ///
+soneflow/src/zwtv/stream/mod.rs:531:     /// let written = stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?;
+soneflow/src/zwtv/stream/mod.rs:532:     /// assert_eq!(written, 1);
+soneflow/src/zwtv/stream/mod.rs:533:     /// assert!(out[0].n >= 0.1 && sharpness[0] > 0.0);
+soneflow/src/zwtv/stream/mod.rs:534:     /// // A second flush writes nothing.
+soneflow/src/zwtv/stream/mod.rs:535:     /// assert_eq!(stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?, 0);
+soneflow/src/zwtv/stream/mod.rs:536:     /// # Ok::<(), soneflow::StreamUsageError>(())
+soneflow/src/zwtv/stream/mod.rs:537:     /// ```
+soneflow/src/zwtv/stream/mod.rs:538:     pub fn flush_with_sharpness_din(
+soneflow/src/zwtv/stream/mod.rs:539:         &mut self,
+soneflow/src/zwtv/stream/mod.rs:540:         out: &mut [StreamFrame],

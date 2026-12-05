@@ -1,0 +1,191 @@
+{
+  "run": 47482796209,
+  "candidate": "e52e65872d7ee93dcbfa50942d52ad2bd3291ed1",
+  "jobs": [
+    {
+      "job": "coverage-aarch64",
+      "conclusion": "success"
+    },
+    {
+      "job": "test (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "job": "test (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "job": "test (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "job": "semver",
+      "conclusion": "success"
+    },
+    {
+      "job": "tools",
+      "conclusion": "success"
+    },
+    {
+      "job": "ffi (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "job": "ffi (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "job": "test (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "job": "ffi (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "job": "py (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "job": "ffi (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "job": "py (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "job": "py (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "job": "py (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "job": "arch",
+      "conclusion": "success"
+    },
+    {
+      "job": "contracts",
+      "conclusion": "success"
+    }
+  ],
+  "head_evidence_lines": {
+    "coverage-aarch64": [
+      107,
+      109,
+      113,
+      125
+    ],
+    "test (ubuntu-24.04-arm)": [
+      1122,
+      1124,
+      1128,
+      1140
+    ],
+    "test (macos-15)": [
+      2294,
+      2296,
+      2300,
+      2312
+    ],
+    "test (ubuntu-latest)": [
+      3446,
+      3448,
+      3452,
+      3464
+    ],
+    "semver": [
+      4679,
+      4691
+    ],
+    "tools": [
+      5094,
+      5096,
+      5100,
+      5112
+    ],
+    "ffi (ubuntu-latest)": [
+      6067,
+      6069,
+      6073,
+      6085
+    ],
+    "ffi (windows-latest)": [
+      6700,
+      6702,
+      6706,
+      6718
+    ],
+    "test (windows-latest)": [
+      7364,
+      7366,
+      7370,
+      7382
+    ],
+    "ffi (ubuntu-24.04-arm)": [
+      8568,
+      8570,
+      8574,
+      8586
+    ],
+    "py (macos-15)": [
+      9133,
+      9135,
+      9139,
+      9151
+    ],
+    "ffi (macos-15)": [
+      9843,
+      9845,
+      9849,
+      9861
+    ],
+    "py (windows-latest)": [
+      10397,
+      10399,
+      10403,
+      10415
+    ],
+    "py (ubuntu-24.04-arm)": [
+      11105,
+      11107,
+      11111,
+      11123
+    ],
+    "py (ubuntu-latest)": [
+      11818,
+      11820,
+      11824,
+      11836
+    ],
+    "arch": [
+      12534,
+      12536,
+      12540,
+      12552
+    ],
+    "contracts": [
+      13815,
+      13817,
+      13821,
+      13833
+    ]
+  },
+  "contracts": [
+    159,
+    159
+  ],
+  "tools_counts": [
+    234,
+    10
+  ],
+  "arch_categories": 7,
+  "semver": {
+    "passed": 229,
+    "skipped": 31,
+    "summary": "no semver update required"
+  },
+  "python_passed_each": 84
+}

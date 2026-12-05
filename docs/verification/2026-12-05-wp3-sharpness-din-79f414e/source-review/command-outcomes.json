@@ -1,0 +1,552 @@
+[
+  {
+    "name": "arch",
+    "exit_code": 0,
+    "record": "arch.json"
+  },
+  {
+    "name": "archive-new",
+    "exit_code": 0,
+    "record": "archive-new.json"
+  },
+  {
+    "name": "archive-old",
+    "exit_code": 0,
+    "record": "archive-old.json"
+  },
+  {
+    "name": "authorized-service-stop",
+    "exit_code": 0,
+    "record": "authorized-service-stop.json"
+  },
+  {
+    "name": "bench-build-new",
+    "exit_code": 0,
+    "record": "bench-build-new.json"
+  },
+  {
+    "name": "bench-build-old",
+    "exit_code": 0,
+    "record": "bench-build-old.json"
+  },
+  {
+    "name": "c-smoke",
+    "exit_code": 0,
+    "record": "c-smoke.json"
+  },
+  {
+    "name": "ci-summary-final",
+    "exit_code": 0,
+    "record": "ci-summary-final.json"
+  },
+  {
+    "name": "clippy-arm-internals",
+    "exit_code": 0,
+    "record": "clippy-arm-internals.json"
+  },
+  {
+    "name": "clippy-arm",
+    "exit_code": 0,
+    "record": "clippy-arm.json"
+  },
+  {
+    "name": "clippy-ffi",
+    "exit_code": 0,
+    "record": "clippy-ffi.json"
+  },
+  {
+    "name": "clippy-internals",
+    "exit_code": 0,
+    "record": "clippy-internals.json"
+  },
+  {
+    "name": "clippy-py",
+    "exit_code": 0,
+    "record": "clippy-py.json"
+  },
+  {
+    "name": "clippy",
+    "exit_code": 0,
+    "record": "clippy.json"
+  },
+  {
+    "name": "delivery-finalize",
+    "exit_code": 0,
+    "record": "delivery-finalize.json"
+  },
+  {
+    "name": "delivery-redact",
+    "exit_code": 0,
+    "record": "delivery-redaction.json"
+  },
+  {
+    "name": "delivery-redact-check",
+    "exit_code": 0,
+    "record": "delivery-redaction.json"
+  },
+  {
+    "name": "delivery-final-redact",
+    "exit_code": 0,
+    "record": "delivery-redaction.json"
+  },
+  {
+    "name": "delivery-final-strict",
+    "exit_code": 0,
+    "record": "delivery-redaction.json"
+  },
+  {
+    "name": "diff-api",
+    "exit_code": 0,
+    "record": "diff-api.json"
+  },
+  {
+    "name": "diff-boundary",
+    "exit_code": 0,
+    "record": "diff-boundary.json"
+  },
+  {
+    "name": "diff-docs",
+    "exit_code": 0,
+    "record": "diff-docs.json"
+  },
+  {
+    "name": "diff-product",
+    "exit_code": 0,
+    "record": "diff-product.json"
+  },
+  {
+    "name": "diff-rules",
+    "exit_code": 0,
+    "record": "diff-rules.json"
+  },
+  {
+    "name": "diff-scope",
+    "exit_code": 0,
+    "record": "diff-scope.json"
+  },
+  {
+    "name": "diff-tests",
+    "exit_code": 0,
+    "record": "diff-tests.json"
+  },
+  {
+    "name": "doc-internals",
+    "exit_code": 0,
+    "record": "doc-internals.json"
+  },
+  {
+    "name": "doc-pairs",
+    "exit_code": 0,
+    "record": "doc-pairs.json"
+  },
+  {
+    "name": "doc",
+    "exit_code": 0,
+    "record": "doc.json"
+  },
+  {
+    "name": "docs-redact",
+    "exit_code": 0,
+    "record": "docs-redact.json"
+  },
+  {
+    "name": "example",
+    "exit_code": 0,
+    "record": "example.json"
+  },
+  {
+    "name": "extract-new",
+    "exit_code": 0,
+    "record": "extract-new.json"
+  },
+  {
+    "name": "extract-old",
+    "exit_code": 0,
+    "record": "extract-old.json"
+  },
+  {
+    "name": "facts-first",
+    "exit_code": 1,
+    "record": "facts-first.json"
+  },
+  {
+    "name": "facts-retry",
+    "exit_code": 0,
+    "record": "facts-retry.json"
+  },
+  {
+    "name": "ffi-build",
+    "exit_code": 0,
+    "record": "ffi-build.json"
+  },
+  {
+    "name": "ffi-test",
+    "exit_code": 0,
+    "record": "ffi-test.json"
+  },
+  {
+    "name": "final-repo-status",
+    "exit_code": 0,
+    "record": "final-repo-status.json"
+  },
+  {
+    "name": "fmt",
+    "exit_code": 0,
+    "record": "fmt.json"
+  },
+  {
+    "name": "fnmetrics-json",
+    "exit_code": 0,
+    "record": "fnmetrics-json.json"
+  },
+  {
+    "name": "fnmetrics",
+    "exit_code": 0,
+    "record": "fnmetrics.json"
+  },
+  {
+    "name": "graph",
+    "exit_code": 0,
+    "record": "graph.json"
+  },
+  {
+    "name": "hash",
+    "exit_code": 0,
+    "record": "hash.json"
+  },
+  {
+    "name": "identity",
+    "exit_code": 0,
+    "record": "identity.json"
+  },
+  {
+    "name": "initial-status",
+    "exit_code": 0,
+    "record": "initial-status.json"
+  },
+  {
+    "name": "install-mosq",
+    "exit_code": 0,
+    "record": "install-mosq.json"
+  },
+  {
+    "name": "install-py",
+    "exit_code": 0,
+    "record": "install-py.json"
+  },
+  {
+    "name": "integration-list-new",
+    "exit_code": 0,
+    "record": "integration-list-new.json"
+  },
+  {
+    "name": "integration-list-old",
+    "exit_code": 0,
+    "record": "integration-list-old.json"
+  },
+  {
+    "name": "integration",
+    "exit_code": 0,
+    "record": "integration.json"
+  },
+  {
+    "name": "internals",
+    "exit_code": 0,
+    "record": "internals.json"
+  },
+  {
+    "name": "lib-internals",
+    "exit_code": 0,
+    "record": "lib-internals.json"
+  },
+  {
+    "name": "lib",
+    "exit_code": 0,
+    "record": "lib.json"
+  },
+  {
+    "name": "list-lib-new-False",
+    "exit_code": 0,
+    "record": "list-lib-new-False.json"
+  },
+  {
+    "name": "list-lib-new-True",
+    "exit_code": 0,
+    "record": "list-lib-new-True.json"
+  },
+  {
+    "name": "list-lib-old-False",
+    "exit_code": 0,
+    "record": "list-lib-old-False.json"
+  },
+  {
+    "name": "list-lib-old-True",
+    "exit_code": 0,
+    "record": "list-lib-old-True.json"
+  },
+  {
+    "name": "manual-observations",
+    "exit_code": 1,
+    "record": "manual-observations.json"
+  },
+  {
+    "name": "manual-observations",
+    "exit_code": 1,
+    "record": "manual-observations.json"
+  },
+  {
+    "name": "manual-observations",
+    "exit_code": 1,
+    "record": "manual-observations.json"
+  },
+  {
+    "name": "maturin",
+    "exit_code": 0,
+    "record": "maturin.json"
+  },
+  {
+    "name": "mosq-freeze",
+    "exit_code": 0,
+    "record": "mosq-freeze.json"
+  },
+  {
+    "name": "performance-preflight-after-stop",
+    "exit_code": 0,
+    "record": "performance-preflight-after-stop.json"
+  },
+  {
+    "name": "performance-preflight-inline",
+    "exit_code": 0,
+    "record": "performance-preflight-inline.json"
+  },
+  {
+    "name": "performance-preflight-measurement-start",
+    "exit_code": 0,
+    "record": "performance-preflight-measurement-start.json"
+  },
+  {
+    "name": "performance-preflight",
+    "exit_code": 1,
+    "record": "performance-preflight.json"
+  },
+  {
+    "name": "preflight-remaining-active-processes",
+    "exit_code": 0,
+    "record": "preflight-remaining-active-processes.json"
+  },
+  {
+    "name": "protected-0",
+    "exit_code": 0,
+    "record": "protected-0.json"
+  },
+  {
+    "name": "protected-1",
+    "exit_code": 0,
+    "record": "protected-1.json"
+  },
+  {
+    "name": "protected-2",
+    "exit_code": 0,
+    "record": "protected-2.json"
+  },
+  {
+    "name": "protected-3",
+    "exit_code": 0,
+    "record": "protected-3.json"
+  },
+  {
+    "name": "protected-4",
+    "exit_code": 0,
+    "record": "protected-4.json"
+  },
+  {
+    "name": "protected-5",
+    "exit_code": 0,
+    "record": "protected-5.json"
+  },
+  {
+    "name": "protected-6",
+    "exit_code": 0,
+    "record": "protected-6.json"
+  },
+  {
+    "name": "public-api-explicit-docdir",
+    "exit_code": 0,
+    "record": "public-api-explicit-docdir.json"
+  },
+  {
+    "name": "public-api",
+    "exit_code": 1,
+    "record": "public-api.json"
+  },
+  {
+    "name": "py-contract-rust",
+    "exit_code": 0,
+    "record": "py-contract-rust.json"
+  },
+  {
+    "name": "py-freeze",
+    "exit_code": 0,
+    "record": "py-freeze.json"
+  },
+  {
+    "name": "pytest-collect-new",
+    "exit_code": 0,
+    "record": "pytest-collect-new.json"
+  },
+  {
+    "name": "pytest-collect-old",
+    "exit_code": 0,
+    "record": "pytest-collect-old.json"
+  },
+  {
+    "name": "pytest",
+    "exit_code": 0,
+    "record": "pytest.json"
+  },
+  {
+    "name": "readme-python",
+    "exit_code": 0,
+    "record": "readme-python.json"
+  },
+  {
+    "name": "readme-rust",
+    "exit_code": 0,
+    "record": "readme-rust.json"
+  },
+  {
+    "name": "redaction-review-final",
+    "exit_code": 0,
+    "record": "redaction-review-final.json"
+  },
+  {
+    "name": "redaction-review-first",
+    "exit_code": 1,
+    "record": "redaction-review-first.json"
+  },
+  {
+    "name": "references",
+    "exit_code": 0,
+    "record": "references.json"
+  },
+  {
+    "name": "remotes",
+    "exit_code": 0,
+    "record": "remotes.json"
+  },
+  {
+    "name": "report-zh-build",
+    "exit_code": 0,
+    "record": "report-zh-build.json"
+  },
+  {
+    "name": "reports-build",
+    "exit_code": 0,
+    "record": "reports-build.json"
+  },
+  {
+    "name": "rustc",
+    "exit_code": 0,
+    "record": "rustc.json"
+  },
+  {
+    "name": "rustdoc-False",
+    "exit_code": 0,
+    "record": "rustdoc-False.json"
+  },
+  {
+    "name": "rustdoc-True",
+    "exit_code": 0,
+    "record": "rustdoc-True.json"
+  },
+  {
+    "name": "seal-redact",
+    "exit_code": 0,
+    "record": "seal-redaction.json"
+  },
+  {
+    "name": "seal-strict",
+    "exit_code": 0,
+    "record": "seal-redaction.json"
+  },
+  {
+    "name": "sealed-source-head",
+    "exit_code": 0,
+    "record": "sealed-source-head.json"
+  },
+  {
+    "name": "sealed-source-remotes",
+    "exit_code": 0,
+    "record": "sealed-source-remotes.json"
+  },
+  {
+    "name": "sealed-source-status",
+    "exit_code": 0,
+    "record": "sealed-source-status.json"
+  },
+  {
+    "name": "summarize-final",
+    "exit_code": 0,
+    "record": "summarize-final.json"
+  },
+  {
+    "name": "summarize-first",
+    "exit_code": 1,
+    "record": "summarize-first.json"
+  },
+  {
+    "name": "t13-independent",
+    "exit_code": 0,
+    "record": "t13-independent.json"
+  },
+  {
+    "name": "t13-unit",
+    "exit_code": 0,
+    "record": "t13-unit.json"
+  },
+  {
+    "name": "t13",
+    "exit_code": 0,
+    "record": "t13.json"
+  },
+  {
+    "name": "targets",
+    "exit_code": 0,
+    "record": "targets.json"
+  },
+  {
+    "name": "unit-collect-new",
+    "exit_code": 0,
+    "record": "unit-collect-new.json"
+  },
+  {
+    "name": "unit-collect-old",
+    "exit_code": 0,
+    "record": "unit-collect-old.json"
+  },
+  {
+    "name": "unit-tools",
+    "exit_code": 0,
+    "record": "unit-tools.json"
+  },
+  {
+    "name": "verifier-syntax",
+    "exit_code": 0,
+    "record": "verifier-syntax.json"
+  },
+  {
+    "name": "weights",
+    "exit_code": 0,
+    "record": "weights.json"
+  },
+  {
+    "name": "x86-method",
+    "exit_code": 0,
+    "record": "x86-method.json"
+  },
+  {
+    "name": "x86-statistics",
+    "exit_code": 0,
+    "record": "x86-statistics.json"
+  }
+]

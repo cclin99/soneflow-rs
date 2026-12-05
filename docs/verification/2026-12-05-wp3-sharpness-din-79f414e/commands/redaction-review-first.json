@@ -1,0 +1,9 @@
+{
+  "name": "redaction-review-first",
+  "command": "inline Python full diff/JSON/AST/path review",
+  "exit_code": 1,
+  "tail": [
+    "Unexpected-path guard flagged 50 occurrences of generic C:/hostedtoolcache/windows/Python/3.11.9/x64 CI tool paths."
+  ],
+  "resolution": "Reviewed as generic GitHub-hosted runner paths; added that explicit non-identifying category. No content hidden, numerical change or product edit."
+}

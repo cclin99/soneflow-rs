@@ -1,0 +1,81 @@
+[
+  {
+    "name": "delivery-redact",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "delivery/2026-12-05-wp3-sharpness-din-79f414e"
+    ],
+    "cwd": "<WORK_DIR>",
+    "start": "2026-12-05T12:53:38.901787+08:00",
+    "exit_code": 0,
+    "tail": [
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-25-old.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-26-new.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-26-old.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-27-new.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-27-old.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-28-new.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-28-old.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-29-new.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-29-old.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-30-new.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\performance\\x86\\regression-30-old.json: 2 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\source-review\\c-smoke.cmd: 13 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\source-review\\run-47344417192-8bef3c7-excerpts.json: 7 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\source-review\\run-47345383580-ec8fe09-excerpts.json: 7 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\source-review\\run-47368528170-e99dc84-excerpts.json: 7 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\source-review\\run-47370350172-7ce87d5-excerpts.json: 7 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\source-review\\run-47454348164-79f414e-excerpts.json: 7 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\t13\\independent-stdout.log: 1 replaced",
+      "delivery\\2026-12-05-wp3-sharpness-din-79f414e\\t13\\stdout.log: 2 replaced",
+      "266 file(s) changed"
+    ]
+  },
+  {
+    "name": "delivery-redact-check",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "delivery/2026-12-05-wp3-sharpness-din-79f414e"
+    ],
+    "cwd": "<WORK_DIR>",
+    "start": "2026-12-05T12:53:42.332794+08:00",
+    "exit_code": 0,
+    "tail": [
+      "clean"
+    ]
+  },
+  {
+    "name": "delivery-final-redact",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "delivery/2026-12-05-wp3-sharpness-din-79f414e"
+    ],
+    "cwd": "<WORK_DIR>",
+    "start": "2026-12-05T12:53:45.241155+08:00",
+    "exit_code": 0,
+    "tail": [
+      "0 file(s) changed"
+    ]
+  },
+  {
+    "name": "delivery-final-strict",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "delivery/2026-12-05-wp3-sharpness-din-79f414e"
+    ],
+    "cwd": "<WORK_DIR>",
+    "start": "2026-12-05T12:53:47.969392+08:00",
+    "exit_code": 0,
+    "tail": [
+      "clean"
+    ]
+  }
+]

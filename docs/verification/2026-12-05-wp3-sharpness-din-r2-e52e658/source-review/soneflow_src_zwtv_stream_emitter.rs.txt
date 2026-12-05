@@ -1,0 +1,208 @@
+soneflow/src/zwtv/stream/emitter.rs:395:     }
+soneflow/src/zwtv/stream/emitter.rs:396: 
+soneflow/src/zwtv/stream/emitter.rs:397:     /// Whether the internal frame about to be emitted needs its 240 values:
+soneflow/src/zwtv/stream/emitter.rs:398:     /// a sharpness call writes it as an output frame.
+soneflow/src/zwtv/stream/emitter.rs:399:     #[inline(always)]
+soneflow/src/zwtv/stream/emitter.rs:400:     fn wants_spec(&self, sharpness: bool) -> bool {
+soneflow/src/zwtv/stream/emitter.rs:401:         sharpness && self.emitted_internal.is_multiple_of(OUT_DECIM as u64)
+soneflow/src/zwtv/stream/emitter.rs:402:     }
+soneflow/src/zwtv/stream/emitter.rs:403: 
+soneflow/src/zwtv/stream/emitter.rs:404:     /// Total loudness of `nl` (`calc_slopes_n_only`); with `with_spec`, also
+soneflow/src/zwtv/stream/emitter.rs:405:     /// its 240 specific-loudness values into `self.spec` (`calc_slopes_into`,
+soneflow/src/zwtv/stream/emitter.rs:406:     /// the same total bits).
+soneflow/src/zwtv/stream/emitter.rs:407:     #[inline(always)]
+soneflow/src/zwtv/stream/emitter.rs:408:     fn slopes(&mut self, nl: &[f64; 21], with_spec: bool) -> f64 {
+soneflow/src/zwtv/stream/emitter.rs:409:         if with_spec {
+soneflow/src/zwtv/stream/emitter.rs:410:             self.slopes_with_spec(nl)
+soneflow/src/zwtv/stream/emitter.rs:411:         } else {
+soneflow/src/zwtv/stream/emitter.rs:412:             calc_slopes_n_only(nl)
+soneflow/src/zwtv/stream/emitter.rs:413:         }
+soneflow/src/zwtv/stream/emitter.rs:414:     }
+soneflow/src/zwtv/stream/emitter.rs:415: 
+soneflow/src/zwtv/stream/emitter.rs:416:     #[inline]
+soneflow/src/zwtv/stream/emitter.rs:417:     fn slopes_with_spec(&mut self, nl: &[f64; 21]) -> f64 {
+soneflow/src/zwtv/stream/emitter.rs:418:         let total = calc_slopes_into(nl, &mut self.spec);
+soneflow/src/zwtv/stream/emitter.rs:419:         #[cfg(test)]
+soneflow/src/zwtv/stream/emitter.rs:420:         super::test_stream_hooks::record_spec_calc(total);
+soneflow/src/zwtv/stream/emitter.rs:421:         total
+soneflow/src/zwtv/stream/emitter.rs:422:     }
+soneflow/src/zwtv/stream/emitter.rs:423: 
+soneflow/src/zwtv/stream/emitter.rs:424:     /// DIN 45692 sharpness of the output frame just written with `n_visible`
+soneflow/src/zwtv/stream/emitter.rs:425:     /// (its `StreamFrame.n`). Below 0.1 sone, which covers tainted, failed
+soneflow/src/zwtv/stream/emitter.rs:426:     /// and fault-fallback frames (`n_visible = 0`), the core returns 0
+soneflow/src/zwtv/stream/emitter.rs:427:     /// without reading `self.spec`; otherwise this frame computed `self.spec`
+soneflow/src/zwtv/stream/emitter.rs:428:     /// in this emission.
+soneflow/src/zwtv/stream/emitter.rs:429:     #[inline]
+soneflow/src/zwtv/stream/emitter.rs:430:     fn frame_sharpness(&self, n_visible: f64) -> f64 {
+soneflow/src/zwtv/stream/emitter.rs:431:         // `None` (a quotient that is not finite) is unreachable by inference,
+soneflow/src/zwtv/stream/emitter.rs:432:         // so it writes 0.0 without touching diagnostics or quality records:
+soneflow/src/zwtv/stream/emitter.rs:433:         // the last step of the temporal weighting is `y_fast = bf.0 * total
+soneflow/src/zwtv/stream/emitter.rs:434:         // + bf.1 * y_fast` with non-negative state, so `n >= 0.47 * bf.0 *
+soneflow/src/zwtv/stream/emitter.rs:435:         // total ~= 0.00278 * total` (`bf.0 = 1 - exp(-1/168)`,
+soneflow/src/zwtv/stream/emitter.rs:436:         // `zwtv/temporal_weighting.rs`, `advance`), and the numerator is at
+soneflow/src/zwtv/stream/emitter.rs:437:         // most `max(w_i) * Σ N'_i`. If `Σ 0.1 * N'_i <= k * total`, then
+soneflow/src/zwtv/stream/emitter.rs:438:         // `S <= 5290 * k` whatever the magnitude (WP3 T9 checks both
+soneflow/src/zwtv/stream/emitter.rs:439:         // premises).
+soneflow/src/zwtv/stream/emitter.rs:440:         let s = sharpness_din(n_visible, &self.spec).unwrap_or(0.0);
+soneflow/src/zwtv/stream/emitter.rs:441:         #[cfg(test)]
+soneflow/src/zwtv/stream/emitter.rs:442:         super::test_stream_hooks::record_sharpness_write(n_visible, &self.spec, s);
+soneflow/src/zwtv/stream/emitter.rs:443:         s
+soneflow/src/zwtv/stream/emitter.rs:444:     }
+soneflow/src/zwtv/stream/emitter.rs:445: 
+soneflow/src/zwtv/stream/emitter.rs:446:     #[inline]
+soneflow/src/zwtv/stream/emitter.rs:447:     fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21], with_spec: bool) -> f64 {
+soneflow/src/zwtv/stream/emitter.rs:448:         #[cfg(test)]
+soneflow/src/zwtv/stream/emitter.rs:449:         super::test_stream_hooks::record_d0_calculate();
+soneflow/src/zwtv/stream/emitter.rs:450:         let nl = self.nl.advance(held, next);
+soneflow/src/zwtv/stream/emitter.rs:451:         let total = self.slopes(&nl, with_spec);
+soneflow/src/zwtv/stream/emitter.rs:452:         self.tw.advance(total)
+soneflow/src/zwtv/stream/emitter.rs:456:     fn emit_d0(
+soneflow/src/zwtv/stream/emitter.rs:457:         &mut self,
+soneflow/src/zwtv/stream/emitter.rs:458:         held: CoreSlot,
+soneflow/src/zwtv/stream/emitter.rs:459:         next: &mut CoreSlot,
+soneflow/src/zwtv/stream/emitter.rs:460:         sample: u64,
+soneflow/src/zwtv/stream/emitter.rs:461:         transaction: &mut bool,
+soneflow/src/zwtv/stream/emitter.rs:462:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/emitter.rs:463:         quality: Option<&mut [FrameQualityV1]>,
+soneflow/src/zwtv/stream/emitter.rs:464:         sharpness: Option<&mut [f64]>,
+soneflow/src/zwtv/stream/emitter.rs:465:     ) -> usize {
+soneflow/src/zwtv/stream/emitter.rs:466:         let _ = sample;
+soneflow/src/zwtv/stream/emitter.rs:467:         let tainted = held.tainted || next.tainted;
+soneflow/src/zwtv/stream/emitter.rs:468:         let with_spec = self.wants_spec(sharpness.is_some());
+soneflow/src/zwtv/stream/emitter.rs:469:         let n = if tainted {
+soneflow/src/zwtv/stream/emitter.rs:470:             0.0
+soneflow/src/zwtv/stream/emitter.rs:471:         } else {
+soneflow/src/zwtv/stream/emitter.rs:472:             self.calculate_d0(&held.values, &next.values, with_spec)
+soneflow/src/zwtv/stream/emitter.rs:473:         };
+soneflow/src/zwtv/stream/emitter.rs:474:         let internal = self.emitted_internal;
+soneflow/src/zwtv/stream/emitter.rs:475:         self.emitted_internal += 1;
+soneflow/src/zwtv/stream/emitter.rs:476:         let through = internal + 1;
+soneflow/src/zwtv/stream/emitter.rs:477:         self.diagnostics
+soneflow/src/zwtv/stream/emitter.rs:478:             .emission_quality(internal, through, !*transaction, tainted);
+soneflow/src/zwtv/stream/emitter.rs:479:         if !internal.is_multiple_of(OUT_DECIM as u64) {
+soneflow/src/zwtv/stream/emitter.rs:480:             return 0;
+soneflow/src/zwtv/stream/emitter.rs:481:         }
+soneflow/src/zwtv/stream/emitter.rs:482:         let index = internal / OUT_DECIM as u64;
+soneflow/src/zwtv/stream/emitter.rs:483:         let mut flags = self.pending.take();
+soneflow/src/zwtv/stream/emitter.rs:484:         if index < N_WARMUP_FRAMES {
+soneflow/src/zwtv/stream/emitter.rs:485:             flags.insert(FrameFlags::WARMUP);
+soneflow/src/zwtv/stream/emitter.rs:486:         }
+soneflow/src/zwtv/stream/emitter.rs:487:         let record = self.diagnostics.take_frame_quality(
+soneflow/src/zwtv/stream/emitter.rs:488:             index,
+soneflow/src/zwtv/stream/emitter.rs:489:             internal.saturating_sub(OUT_DECIM as u64 - 1),
+soneflow/src/zwtv/stream/emitter.rs:490:             through,
+soneflow/src/zwtv/stream/emitter.rs:491:         );
+soneflow/src/zwtv/stream/emitter.rs:492:         let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
+soneflow/src/zwtv/stream/emitter.rs:493:         let n_visible = if fallback { 0.0 } else { n };
+soneflow/src/zwtv/stream/emitter.rs:494:         out[0] = StreamFrame {
+soneflow/src/zwtv/stream/emitter.rs:495:             t_frame_index: index,
+soneflow/src/zwtv/stream/emitter.rs:496:             n: n_visible,
+soneflow/src/zwtv/stream/emitter.rs:497:             n_phon: if fallback { 0.0 } else { sone2phon(n) },
+soneflow/src/zwtv/stream/emitter.rs:498:             flags,
+soneflow/src/zwtv/stream/emitter.rs:499:             _reserved: 0,
+soneflow/src/zwtv/stream/emitter.rs:500:         };
+soneflow/src/zwtv/stream/emitter.rs:501:         if let Some(quality) = quality {
+soneflow/src/zwtv/stream/emitter.rs:502:             quality[0] = record;
+soneflow/src/zwtv/stream/emitter.rs:503:         }
+soneflow/src/zwtv/stream/emitter.rs:504:         if let Some(sharpness) = sharpness {
+soneflow/src/zwtv/stream/emitter.rs:505:             sharpness[0] = self.frame_sharpness(n_visible);
+soneflow/src/zwtv/stream/emitter.rs:506:         }
+soneflow/src/zwtv/stream/emitter.rs:507:         1
+soneflow/src/zwtv/stream/emitter.rs:508:     }
+soneflow/src/zwtv/stream/emitter.rs:509: 
+soneflow/src/zwtv/stream/emitter.rs:510:     fn calculate(
+soneflow/src/zwtv/stream/emitter.rs:511:         &mut self,
+soneflow/src/zwtv/stream/emitter.rs:512:         held: &[f64; 21],
+soneflow/src/zwtv/stream/emitter.rs:513:         next: &[f64; 21],
+soneflow/src/zwtv/stream/emitter.rs:514:         with_spec: bool,
+soneflow/src/zwtv/stream/emitter.rs:515:     ) -> Result<f64, Fault> {
+soneflow/src/zwtv/stream/emitter.rs:516:         #[cfg(test)]
+soneflow/src/zwtv/stream/emitter.rs:517:         super::test_stream_hooks::record_checked_calculate();
+soneflow/src/zwtv/stream/emitter.rs:518:         let nl = self
+soneflow/src/zwtv/stream/emitter.rs:519:             .nl
+soneflow/src/zwtv/stream/emitter.rs:520:             .advance_checked(held, next)
+soneflow/src/zwtv/stream/emitter.rs:521:             .map_err(|(b, e)| (3, b, e))?;
+soneflow/src/zwtv/stream/emitter.rs:522:         validate_core(&nl).map_err(|(b, e)| (3, b, e))?;
+soneflow/src/zwtv/stream/emitter.rs:523:         let total = self.slopes(&nl, with_spec);
+soneflow/src/zwtv/stream/emitter.rs:524:         classify_nonnegative_bounded(total, TW_INPUT_MAX).map_err(|e| (4, usize::MAX, e))?;
+soneflow/src/zwtv/stream/emitter.rs:525:         let n = self
+soneflow/src/zwtv/stream/emitter.rs:526:             .tw
+soneflow/src/zwtv/stream/emitter.rs:527:             .advance_checked(total)
+soneflow/src/zwtv/stream/emitter.rs:528:             .map_err(|e| (5, usize::MAX, e))?;
+soneflow/src/zwtv/stream/emitter.rs:529:         if !sone2phon(n).is_finite() {
+soneflow/src/zwtv/stream/emitter.rs:530:             return Err((6, usize::MAX, DomainFault::NonFinite));
+soneflow/src/zwtv/stream/emitter.rs:531:         }
+soneflow/src/zwtv/stream/emitter.rs:532:         Ok(n)
+soneflow/src/zwtv/stream/emitter.rs:533:     }
+soneflow/src/zwtv/stream/emitter.rs:534: 
+soneflow/src/zwtv/stream/emitter.rs:535:     #[allow(clippy::too_many_arguments)]
+soneflow/src/zwtv/stream/emitter.rs:536:     fn emit(
+soneflow/src/zwtv/stream/emitter.rs:537:         &mut self,
+soneflow/src/zwtv/stream/emitter.rs:538:         held: CoreSlot,
+soneflow/src/zwtv/stream/emitter.rs:539:         next: &mut CoreSlot,
+soneflow/src/zwtv/stream/emitter.rs:540:         real_successor: bool,
+soneflow/src/zwtv/stream/emitter.rs:541:         sample: u64,
+soneflow/src/zwtv/stream/emitter.rs:542:         transaction: &mut bool,
+soneflow/src/zwtv/stream/emitter.rs:543:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/emitter.rs:544:         quality: Option<&mut [FrameQualityV1]>,
+soneflow/src/zwtv/stream/emitter.rs:545:         sharpness: Option<&mut [f64]>,
+soneflow/src/zwtv/stream/emitter.rs:546:     ) -> usize {
+soneflow/src/zwtv/stream/emitter.rs:547:         let mut tainted = held.tainted || next.tainted;
+soneflow/src/zwtv/stream/emitter.rs:548:         let with_spec = self.wants_spec(sharpness.is_some());
+soneflow/src/zwtv/stream/emitter.rs:549:         let n = if tainted {
+soneflow/src/zwtv/stream/emitter.rs:550:             0.0
+soneflow/src/zwtv/stream/emitter.rs:551:         } else {
+soneflow/src/zwtv/stream/emitter.rs:552:             match self.calculate(&held.values, &next.values, with_spec) {
+soneflow/src/zwtv/stream/emitter.rs:553:                 Ok(n) => n,
+soneflow/src/zwtv/stream/emitter.rs:554:                 Err(fault) => {
+soneflow/src/zwtv/stream/emitter.rs:555:                     self.fault(sample, fault, transaction);
+soneflow/src/zwtv/stream/emitter.rs:556:                     next.values = [0.0; 21];
+soneflow/src/zwtv/stream/emitter.rs:557:                     next.tainted = true;
+soneflow/src/zwtv/stream/emitter.rs:558:                     tainted = true;
+soneflow/src/zwtv/stream/emitter.rs:559:                     0.0
+soneflow/src/zwtv/stream/emitter.rs:560:                 }
+soneflow/src/zwtv/stream/emitter.rs:561:             }
+soneflow/src/zwtv/stream/emitter.rs:562:         };
+soneflow/src/zwtv/stream/emitter.rs:563:         let internal = self.emitted_internal;
+soneflow/src/zwtv/stream/emitter.rs:564:         self.emitted_internal += 1;
+soneflow/src/zwtv/stream/emitter.rs:565:         let through = internal + u64::from(real_successor);
+soneflow/src/zwtv/stream/emitter.rs:566:         self.diagnostics.emission_quality(
+soneflow/src/zwtv/stream/emitter.rs:567:             internal,
+soneflow/src/zwtv/stream/emitter.rs:568:             through,
+soneflow/src/zwtv/stream/emitter.rs:569:             real_successor && !*transaction,
+soneflow/src/zwtv/stream/emitter.rs:570:             tainted,
+soneflow/src/zwtv/stream/emitter.rs:571:         );
+soneflow/src/zwtv/stream/emitter.rs:572:         if !internal.is_multiple_of(OUT_DECIM as u64) {
+soneflow/src/zwtv/stream/emitter.rs:573:             return 0;
+soneflow/src/zwtv/stream/emitter.rs:574:         }
+soneflow/src/zwtv/stream/emitter.rs:575:         let index = internal / OUT_DECIM as u64;
+soneflow/src/zwtv/stream/emitter.rs:576:         let mut flags = self.pending.take();
+soneflow/src/zwtv/stream/emitter.rs:577:         if index < N_WARMUP_FRAMES {
+soneflow/src/zwtv/stream/emitter.rs:578:             flags.insert(FrameFlags::WARMUP);
+soneflow/src/zwtv/stream/emitter.rs:579:         }
+soneflow/src/zwtv/stream/emitter.rs:580:         let record = self.diagnostics.take_frame_quality(
+soneflow/src/zwtv/stream/emitter.rs:581:             index,
+soneflow/src/zwtv/stream/emitter.rs:582:             internal.saturating_sub(OUT_DECIM as u64 - 1),
+soneflow/src/zwtv/stream/emitter.rs:583:             through,
+soneflow/src/zwtv/stream/emitter.rs:584:         );
+soneflow/src/zwtv/stream/emitter.rs:585:         // Visibility covers the complete decimation interval. A fault in an
+soneflow/src/zwtv/stream/emitter.rs:586:         // earlier, hidden tick still requires a placeholder here. This output
+soneflow/src/zwtv/stream/emitter.rs:587:         // decision must not feed back into contributor taint or clean ticks.
+soneflow/src/zwtv/stream/emitter.rs:588:         let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
+soneflow/src/zwtv/stream/emitter.rs:589:         let n_visible = if fallback { 0.0 } else { n };
+soneflow/src/zwtv/stream/emitter.rs:590:         out[0] = StreamFrame {
+soneflow/src/zwtv/stream/emitter.rs:591:             t_frame_index: index,
+soneflow/src/zwtv/stream/emitter.rs:592:             n: n_visible,
+soneflow/src/zwtv/stream/emitter.rs:593:             n_phon: if fallback { 0.0 } else { sone2phon(n) },
+soneflow/src/zwtv/stream/emitter.rs:594:             flags,
+soneflow/src/zwtv/stream/emitter.rs:595:             _reserved: 0,
+soneflow/src/zwtv/stream/emitter.rs:596:         };
+soneflow/src/zwtv/stream/emitter.rs:597:         if let Some(quality) = quality {
+soneflow/src/zwtv/stream/emitter.rs:598:             quality[0] = record;
+soneflow/src/zwtv/stream/emitter.rs:599:         }
+soneflow/src/zwtv/stream/emitter.rs:600:         if let Some(sharpness) = sharpness {
+soneflow/src/zwtv/stream/emitter.rs:601:             sharpness[0] = self.frame_sharpness(n_visible);
+soneflow/src/zwtv/stream/emitter.rs:602:         }
+soneflow/src/zwtv/stream/emitter.rs:603:         1
+soneflow/src/zwtv/stream/emitter.rs:604:     }
+soneflow/src/zwtv/stream/emitter.rs:605: }

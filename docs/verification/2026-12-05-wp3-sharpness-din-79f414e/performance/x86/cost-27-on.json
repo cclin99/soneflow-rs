@@ -1,0 +1,29 @@
+{
+  "command": [
+    "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-6ae027b02d72f5b1.exe",
+    "--bench",
+    "--noplot",
+    "stream_push_sharpness_10s_480chunk"
+  ],
+  "start": "2026-12-05T12:47:26.279662+08:00",
+  "end": "2026-12-05T12:47:54.941182+08:00",
+  "exit_code": 0,
+  "round": 27,
+  "arm": "on",
+  "criterion_home": "<WORK_DIR>\\crit-cost-27-on",
+  "rayon_num_threads": 1,
+  "tail": [
+    "Benchmarking stream_push_sharpness_10s_480chunk/scalar: Analyzing",
+    "stream_push_sharpness_10s_480chunk/scalar",
+    "                        time:   [174.30 ms 175.07 ms 176.02 ms]",
+    "Benchmarking stream_push_sharpness_10s_480chunk/avx2",
+    "Benchmarking stream_push_sharpness_10s_480chunk/avx2: Warming up for 3.0000 s",
+    "Benchmarking stream_push_sharpness_10s_480chunk/avx2: Collecting 10 samples in estimated 8.3116 s (110 iterations)",
+    "Benchmarking stream_push_sharpness_10s_480chunk/avx2: Analyzing",
+    "stream_push_sharpness_10s_480chunk/avx2",
+    "                        time:   [75.405 ms 75.471 ms 75.539 ms]",
+    "Found 1 outliers among 10 measurements (10.00%)",
+    "  1 (10.00%) high mild",
+    ""
+  ]
+}

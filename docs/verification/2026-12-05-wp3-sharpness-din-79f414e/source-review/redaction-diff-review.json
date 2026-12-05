@@ -1,0 +1,32 @@
+{
+  "changed_files": 268,
+  "exact_allowed_redaction_comparison_count": 268,
+  "unexplained_text_changes": [],
+  "manual_other_service_files": {
+    "commands/authorized-service-stop.json": 1,
+    "commands/preflight-remaining-active-processes.json": 1,
+    "commands/preflight-remaining-active-processes.log": 1,
+    "performance/x86/authorized-service-stop.json": 1
+  },
+  "all_json_valid": 620,
+  "all_python_syntax_valid": 13,
+  "remaining_drive_path_categories": {
+    "generic installed tools": 46,
+    "GitHub hosted runner": 86
+  },
+  "unexpected_drive_paths": [],
+  "formats": {
+    "(no suffix)": 1,
+    ".json": 620,
+    ".sha256": 1,
+    ".md": 6,
+    ".log": 217,
+    ".csv": 3,
+    ".py": 13,
+    ".ps1": 1,
+    ".txt": 1,
+    ".cmd": 1,
+    ".rs": 1
+  },
+  "note": "Every changed file matched original text transformed only by the official redactor plus three observed service-root substitutions. Full diff retained privately. Raw estimates/numerical values/source-input hashes unchanged. Generic hostedtoolcache paths were explicitly reviewed as non-identifying hosted-CI paths, after the initial review guard flagged them."
+}

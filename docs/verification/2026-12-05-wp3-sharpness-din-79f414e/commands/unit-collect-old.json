@@ -1,0 +1,42 @@
+{
+  "name": "unit-collect-old",
+  "command": [
+    "<WORK_DIR>\\venv-mosq\\Scripts\\python.exe",
+    "-c",
+    "import unittest,json; names=['tools.test_arch_check', 'tools.test_redact_paths', 'tools.test_env_guards', 'tools.test_public_api', 'tools.test_contract_tests', 'tools.test_fnmetrics', 'tools.test_module_graph', 'tools.test_gen_tables', 'tools.test_list_tests']; loader=unittest.TestLoader(); suites=[loader.loadTestsFromName(n) for n in names]; walk=lambda s: sum([walk(t) if isinstance(t,unittest.TestSuite) else [t.id()] for t in s],[]); print(json.dumps(sum([walk(s) for s in suites],[]),indent=2)); assert not loader.errors,loader.errors"
+  ],
+  "cwd": "<WORK_DIR>\\perf-old",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T10:08:37.212163+08:00",
+  "end": "2026-12-05T10:08:38.810789+08:00",
+  "exit_code": 0,
+  "tail": [
+    "  \"tools.test_gen_tables.TableDriftCheck.test_check_missing_target_fails_without_creating_it\",",
+    "  \"tools.test_gen_tables.TableDriftCheck.test_check_normalizes_crlf_and_never_writes\",",
+    "  \"tools.test_gen_tables.TableDriftCheck.test_check_reports_extra_line_and_missing_final_newline\",",
+    "  \"tools.test_gen_tables.TableDriftCheck.test_check_reports_first_differing_line\",",
+    "  \"tools.test_gen_tables.TableDriftCheck.test_write_mode_emits_lf_even_on_windows\",",
+    "  \"tools.test_list_tests.InventoryTests.test_annexb_validator_is_never_launched\",",
+    "  \"tools.test_list_tests.InventoryTests.test_empty_and_unrecognized_junit_fail\",",
+    "  \"tools.test_list_tests.InventoryTests.test_identical_cargo_arguments_and_ignored_subset\",",
+    "  \"tools.test_list_tests.InventoryTests.test_ignored_must_be_collected\",",
+    "  \"tools.test_list_tests.InventoryTests.test_invalid_listing_fails\",",
+    "  \"tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence\",",
+    "  \"tools.test_list_tests.InventoryTests.test_inventory_schema_and_empty_directory_fail_closed\",",
+    "  \"tools.test_list_tests.InventoryTests.test_junit_pass_skip_and_xfail\",",
+    "  \"tools.test_list_tests.InventoryTests.test_junit_preserves_class_identity_and_parameter_case\",",
+    "  \"tools.test_list_tests.InventoryTests.test_missing_artifacts_fail\"",
+    "]"
+  ]
+}

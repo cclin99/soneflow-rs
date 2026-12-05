@@ -1,0 +1,72 @@
+[
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 456,
+    "text": "pub unsafe extern \"C\" fn snf_stream_push_with_sharpness_din_v1("
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 475,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 490,
+    "text": "        let (stream, chunk, out, quality, sharpness) = unsafe {"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 509,
+    "text": "                unsafe {"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 532,
+    "text": "pub unsafe extern \"C\" fn snf_stream_flush_with_sharpness_din_v1("
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 549,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 559,
+    "text": "        let (stream, out, quality, sharpness) = unsafe {"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 573,
+    "text": "                unsafe {"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 826,
+    "text": "pub unsafe extern \"C\" fn snf_sharpness_din_st("
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 841,
+    "text": "        let signal = unsafe { std::slice::from_raw_parts(signal, signal_len) };"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 845,
+    "text": "                unsafe {"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 872,
+    "text": "pub unsafe extern \"C\" fn snf_sharpness_din_tv("
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 887,
+    "text": "        let signal = unsafe { std::slice::from_raw_parts(signal, signal_len) };"
+  },
+  {
+    "file": "soneflow-ffi/src/lib.rs",
+    "line": 895,
+    "text": "                unsafe {"
+  }
+]

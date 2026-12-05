@@ -1,0 +1,49 @@
+{
+  "name": "clippy-arm",
+  "command": [
+    "cargo",
+    "clippy",
+    "--offline",
+    "--locked",
+    "--all-targets",
+    "--target",
+    "aarch64-unknown-linux-gnu",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-lint",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T10:02:17.557221+08:00",
+  "end": "2026-12-05T10:04:24.328336+08:00",
+  "exit_code": 0,
+  "tail": [
+    "    Checking plotters v0.3.7",
+    "    Checking is-terminal v0.4.17",
+    "    Checking rayon v1.12.0",
+    "    Checking criterion-plot v0.5.0",
+    "    Checking clap v4.6.1",
+    "    Checking regex v1.12.4",
+    "   Compiling zerocopy-derive v0.8.52",
+    "   Compiling serde_derive v1.0.228",
+    "   Compiling thiserror-impl v1.0.69",
+    "    Checking soneflow v0.3.0 (<WORK_DIR>\\repo\\soneflow)",
+    "    Checking tinytemplate v1.2.1",
+    "    Checking half v2.7.1",
+    "    Checking ciborium-ll v0.2.2",
+    "    Checking ciborium v0.2.2",
+    "    Checking criterion v0.5.1",
+    "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 06s"
+  ]
+}

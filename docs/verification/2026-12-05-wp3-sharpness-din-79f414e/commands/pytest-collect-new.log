@@ -1,0 +1,86 @@
+tests/test_smoke.py::test_zwtv_shapes_and_axes
+tests/test_smoke.py::test_zwtv_diffuse_accepted
+tests/test_smoke.py::test_zwst_shapes
+tests/test_smoke.py::test_bitwise_contract_n_and_time_axis
+tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init
+tests/test_smoke.py::test_nl_init_rejects_unknown_value
+tests/test_smoke.py::test_error_mapping
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-nan]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-inf]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[0--inf]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-nan]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-inf]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000--inf]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-nan]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-inf]
+tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999--inf]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4800]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4801]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4823]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4824]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4825]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4895]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4896]
+tests/test_smoke.py::test_zwtv_output_grid_contract[4897]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47905]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47927]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47928]
+tests/test_smoke.py::test_zwtv_output_grid_contract[47999]
+tests/test_smoke.py::test_zwtv_output_grid_contract[48000]
+tests/test_smoke.py::test_strict_input_contract
+tests/test_smoke.py::test_sone2phon_matches_frozen_formula
+tests/test_smoke.py::test_sone2phon_rejects_negative_sone
+tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[nan]
+tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[inf]
+tests/test_stream.py::test_constants_are_frozen
+tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output
+tests/test_stream.py::test_chunk_invariance_bitwise
+tests/test_stream.py::test_stream_matches_batch_after_warmup
+tests/test_stream.py::test_nan_is_flagged_not_raised
+tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags
+tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers
+tests/test_stream.py::test_input_validation
+tests/test_quality_v1.py::test_quality_keeps_legacy_arrays_and_supplies_structured_rows
+tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush
+tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics
+tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error
+tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed
+tests/test_sharpness.py::test_st_returns_float
+tests/test_sharpness.py::test_tv_returns_two_float64_arrays_on_the_loudness_time_axis
+tests/test_sharpness.py::test_stream_methods_return_six_arrays_like_push_with_quality
+tests/test_sharpness.py::test_repeated_flush_with_sharpness_returns_six_empty_arrays
+tests/test_sharpness.py::test_st_matches_from_loudness_bitwise
+tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[zero]
+tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[mosqito_tail]
+tests/test_sharpness.py::test_scalar_n_accepts_python_and_numpy_numbers
+tests/test_sharpness.py::test_empty_frames_give_an_empty_array
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific float32]
+tests/test_sharpness.py::test_from_loudness_type_errors[float32 before shape]
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific Fortran order]
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific strided]
+tests/test_sharpness.py::test_from_loudness_type_errors[n_specific list]
+tests/test_sharpness.py::test_from_loudness_type_errors[n float32 array]
+tests/test_sharpness.py::test_from_loudness_type_errors[n str]
+tests/test_sharpness.py::test_from_loudness_type_errors[n None]
+tests/test_sharpness.py::test_from_loudness_shape_errors[scalar n with (240, 3)]
+tests/test_sharpness.py::test_from_loudness_shape_errors[3 frames with (240, 4)]
+tests/test_sharpness.py::test_from_loudness_shape_errors[n_specific (239,)]
+tests/test_sharpness.py::test_from_loudness_shape_errors[n 0-d ndarray]
+tests/test_sharpness.py::test_from_loudness_value_errors
+tests/test_sharpness.py::test_signal_errors[st]
+tests/test_sharpness.py::test_signal_errors[tv]
+tests/test_sharpness.py::test_tv_rejects_unknown_nl_init
+tests/test_sharpness.py::test_st_numeric_fault_is_runtime_error
+tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[480]
+tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[97]
+tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[random]
+tests/test_sharpness.py::test_flush_with_sharpness_rejects_every_push
+tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush]
+tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush_with_quality]
+tests/test_sharpness.py::test_reset_restores_a_fresh_stream_bitwise
+tests/test_sharpness.py::test_interleaved_push_and_push_with_sharpness
+tests/test_sharpness.py::test_float32_chunk_is_type_error_and_keeps_diagnostics
+tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness
+tests/test_sharpness.py::test_cross_language_sharpness_hashes
+
+84 tests collected in 0.20s

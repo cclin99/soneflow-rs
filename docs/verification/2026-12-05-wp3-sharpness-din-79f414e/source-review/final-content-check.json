@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-05T12:56:40.634735+08:00",
+  "head": "79f414e43084f429e5e583e90081b706feaf6ee3",
+  "status_clean": true,
+  "remotes_empty": true,
+  "brief_hash_unchanged": true,
+  "bilingual_table_lines": 101,
+  "bilingual_tables_equal": true,
+  "measurement_arms": 120,
+  "all_exits_zero": true,
+  "odd_even_order_and_nonoverlap": true,
+  "overall": "FAIL",
+  "blockers": 1,
+  "gates": {
+    "V1": "PASS",
+    "V2": "PASS",
+    "V3": "PASS (U separate)",
+    "V4": "PASS",
+    "V5": "FAIL",
+    "U": "USER PENDING"
+  }
+}

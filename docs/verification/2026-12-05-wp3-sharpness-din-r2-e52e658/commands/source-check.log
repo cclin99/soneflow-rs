@@ -1,0 +1,47 @@
+references: 159 each; old/new and English/Chinese sets identical
+sharpness_din_from_loudness.py:110:     # 1D-array => 2D-array
+sharpness_din_from_loudness.py:111:     if not isinstance(N, ndarray):
+sharpness_din_from_loudness.py:112:         N = array([N])
+sharpness_din_from_loudness.py:113:     if N.ndim <= 1:
+sharpness_din_from_loudness.py:114:         ind = where(N < 0.1)
+sharpness_din_from_loudness.py:115:         N = N[newaxis, :]
+sharpness_din_from_loudness.py:116:     if N_specific.ndim <= 1:
+sharpness_din_from_loudness.py:117:         N_specific = N_specific[:, newaxis]
+sharpness_din_from_loudness.py:118: 
+sharpness_din_from_loudness.py:119:     # Bark axis
+sharpness_din_from_loudness.py:120:     z = linspace(0.1, 24, int(24 / 0.1))[:, newaxis]
+sharpness_din_from_loudness.py:121: 
+sharpness_din_from_loudness.py:122:     # weighting function
+sharpness_din_from_loudness.py:123:     if weighting == "din":
+sharpness_din_from_loudness.py:124:         g = ones(z.shape)
+sharpness_din_from_loudness.py:125:         g[z > 15.8] = 0.15 * exp(0.42 * (z[z > 15.8] - 15.8)) + 0.85
+sharpness_din_from_loudness.py:126:     elif weighting == "aures":
+sharpness_din_from_loudness.py:127:         g = 0.078 * (exp(0.171 * z) / z) * (N / log(N * 0.05 + 1))
+sharpness_din_from_loudness.py:128:     elif weighting == "bismarck":
+sharpness_din_from_loudness.py:129:         g = ones(z.shape)
+sharpness_din_from_loudness.py:130:         g[z > 15] = 0.2 * exp(0.308 * (z[z > 15] - 15)) + 0.8
+sharpness_din_from_loudness.py:131:     elif weighting == "fastl":
+sharpness_din_from_loudness.py:132:         g = interp(z, x, y)
+sharpness_din_from_loudness.py:133:     else:
+sharpness_din_from_loudness.py:134:         raise ValueError(
+sharpness_din_from_loudness.py:135:             "ERROR: weighting must be 'din', 'aures', 'bismarck' or 'fastl'"
+sharpness_din_from_loudness.py:136:         )
+sharpness_din_from_loudness.py:137: 
+sharpness_din_from_loudness.py:138:     # S = zeros(N.shape)
+sharpness_din_from_loudness.py:139:     # ind = where(N >= 0.1)[1]
+sharpness_din_from_loudness.py:140:     S = 0.11 * sum(N_specific * g * z * 0.1, axis=0) / N
+sharpness_din_from_loudness.py:141: 
+sharpness_din_from_loudness.py:142:     if S.size == 1:
+sharpness_din_from_loudness.py:143:         S = S.flat[0]
+sharpness_din_from_loudness.py:144:     else:
+sharpness_din_from_loudness.py:145:         S = squeeze(S)
+sharpness_din_from_loudness.py:146:         S[ind] = 0
+sharpness_din_from_loudness.py:147: 
+sharpness_din_from_loudness.py:148:     return S
+sharpness_din_st.py:115:     # Compute loudness
+sharpness_din_st.py:116:     N, N_specific, _ = loudness_zwst(signal, fs, field_type=field_type)
+sharpness_din_st.py:117: 
+sharpness_din_st.py:118:     # Compute sharpness from loudness
+sharpness_din_st.py:119:     S = sharpness_din_from_loudness(N, N_specific, weighting=weighting)
+sharpness_din_st.py:120: 
+sharpness_din_st.py:121:     return S

@@ -1,0 +1,8 @@
+{
+  "name": "redaction-review-final",
+  "command": "inline Python exact redactor+3-service-prefix diff comparison; JSON parse; AST parse; drive path classification",
+  "exit_code": 0,
+  "tail": [
+    "All 268 changed files match authorized text-only transforms; 620 JSON and 13 Python files valid; unexpected drive paths 0."
+  ]
+}

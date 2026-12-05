@@ -1,0 +1,43 @@
+{
+  "name": "preflight-remaining-active-processes",
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "Get-CimInstance Win32_Process -Filter 'ProcessId=22132 OR ProcessId=2484 OR ProcessId=40328 OR ProcessId=34392 OR ProcessId=28400' | Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Depth 4"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T11:20:52.277016+08:00",
+  "end": "2026-12-05T11:20:52.764373+08:00",
+  "exit_code": 0,
+  "tail": [
+    "        \"Name\":  \"node.exe\",",
+    "        \"CommandLine\":  \"\\\"node\\\"   \\\"<OTHER_SERVICE_C>\\\\node_modules\\\\.bin\\\\\\\\..\\\\vite\\\\bin\\\\vite.js\\\" --port 4406 --strictPort --host 127.0.0.1\"",
+    "    },",
+    "    {",
+    "        \"ProcessId\":  22132,",
+    "        \"ParentProcessId\":  2484,",
+    "        \"Name\":  \"chrome.exe\",",
+    "        \"CommandLine\":  \"\\\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\\\" --type=renderer --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescriptors --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=zh-TW --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6143 --launch-time-ticks=262702460918 --metrics-shmem-handle=13220,i,6090597157279658351,3152080614163820795,1572864 --field-trial-handle=2064,i,16714422194295758645,13778487804065945264,262144 --variations-seed-version=20261202-090045.536000-production --pseudonymization-salt-handle=2076,i,11213579412846278290,5892618208600981786,4 --trace-process-track-uuid=3190714742559949901 --mojo-platform-channel-handle=13232 /prefetch:1\"",
+    "    },",
+    "    {",
+    "        \"ProcessId\":  40328,",
+    "        \"ParentProcessId\":  2484,",
+    "        \"Name\":  \"chrome.exe\",",
+    "        \"CommandLine\":  \"\\\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\\\" --type=renderer --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescriptors --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=zh-TW --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6145 --launch-time-ticks=262735790606 --metrics-shmem-handle=20552,i,8309926221912750512,7516027746903019204,1572864 --field-trial-handle=2064,i,16714422194295758645,13778487804065945264,262144 --variations-seed-version=20261202-090045.536000-production --pseudonymization-salt-handle=2076,i,11213579412846278290,5892618208600981786,4 --trace-process-track-uuid=3190714744434033599 --mojo-platform-channel-handle=20708 /prefetch:1\"",
+    "    }",
+    "]"
+  ]
+}

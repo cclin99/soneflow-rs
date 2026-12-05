@@ -1,0 +1,148 @@
+   Compiling soneflow v0.3.0 (<WORK_DIR>\repo\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.22s
+     Running tests\api_errors.rs (<WORK_DIR>\target-list-new\debug\deps\api_errors-5c4e9246bf4b3c8e.exe)
+batch_rejects_nan_and_infinities_at_head_middle_and_tail: test
+batch_reports_the_first_offending_sample: test
+loudness_zwst_rejects_short_signal: test
+loudness_zwst_rejects_unsupported_sample_rate: test
+loudness_zwtv_rejects_short_signal: test
+loudness_zwtv_rejects_unsupported_sample_rate: test
+nonfinite_error_code_is_frozen_at_4: test
+sample_rate_and_length_errors_take_precedence_over_finiteness: test
+stream_still_flags_instead_of_failing: test
+subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite: test
+
+10 tests, 0 benchmarks
+     Running tests\core_characterization.rs (<WORK_DIR>\target-list-new\debug\deps\core_characterization-c9ac8c856209df6f.exe)
+a_low_band_above_120_db_is_rejected_and_120_db_is_accepted: test
+a_negative_band_0_leaves_the_upper_bands_unchanged: test
+band_0_starts_from_zero_and_does_not_look_back_at_band_20: test
+band_0_stays_flat_in_the_valid_domain: test
+band_0_valid_values_stay_flat_and_negative_values_are_rejected: test
+bands_from_the_twelfth_up_are_not_limited_to_120_db: test
+core_loudness_is_never_negative: test
+equal_core_loudness_gives_a_flat_pattern: test
+falling_core_loudness_descends_along_the_upper_slope: test
+finite_input_beyond_the_bounds_returns_without_panicking: test
+finite_out_of_domain_input_within_b2_returns_a_finite_non_negative_total: test
+levels_far_below_threshold_give_zero_core_loudness: test
+negative_core_is_rejected_without_inventing_walk_back_area: test
+non_finite_input_returns_without_panicking: test
+out_of_domain_input_is_finite_up_to_b2: test
+raising_one_band_never_lowers_any_core_loudness: test
+rising_core_loudness_jumps_up_at_the_band_edge: test
+the_valid_domain_is_finite_up_to_b1: test
+total_loudness_is_never_negative: test
+total_only_and_with_pattern_give_bitwise_equal_totals: test
+
+20 tests, 0 benchmarks
+     Running tests\determinism.rs (<WORK_DIR>\target-list-new\debug\deps\determinism-b7c000b5b0a5bd80.exe)
+zwtv_output_is_bitwise_deterministic_over_20_runs: test
+
+1 test, 0 benchmarks
+     Running tests\fp_environment.rs (<WORK_DIR>\target-list-new\debug\deps\fp_environment-ee255b0ce03c5f42.exe)
+batch_calls_reject_every_directed_rounding_mode: test
+plain_push_and_flush_compute_in_every_rounding_mode: test
+quality_stream_calls_name_the_wrong_environment: test
+
+3 tests, 0 benchmarks
+     Running tests\hash_gate.rs (<WORK_DIR>\target-list-new\debug\deps\hash_gate-d2a6fef0c57137f6.exe)
+zwtv_backend_hashes_match_frozen_snapshot: test
+
+1 test, 0 benchmarks
+     Running tests\l4_batch_fault.rs (<WORK_DIR>\target-list-new\debug\deps\l4_batch_fault-8d696cbc5c71c663.exe)
+stationary_finite_extremes_are_internal_faults: test
+stationary_input_error_precedence_stays_rate_length_finiteness: test
+temporal_extreme_fault_does_not_poison_reusable_processor: test
+
+3 tests, 0 benchmarks
+     Running tests\low_freq_correction.rs (<WORK_DIR>\target-list-new\debug\deps\low_freq_correction-b531bcb88c24c914.exe)
+core_band0_118_000001_db_reaches_the_last_dll_row: test
+core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it: test
+core_diffuse_field_uses_the_same_row_selection: test
+stream_25hz_119db_sine_matches_batch_and_is_not_clamped: test
+zwst_25hz_119db_sine_is_pinned: test
+zwtv_25hz_119db_sine_max_is_pinned: test
+
+6 tests, 0 benchmarks
+     Running tests\main_loudness_rounding.rs (<WORK_DIR>\target-list-new\debug\deps\main_loudness_rounding-a5cbb5e9c0f71b19.exe)
+toward_zero_first_then_round_to_nearest_match_run_time_values: test
+
+1 test, 0 benchmarks
+     Running tests\nl_zero_init.rs (<WORK_DIR>\target-list-new\debug\deps\nl_zero_init-dae9835d69b1c985.exe)
+batch_matches_the_causal_stream_bitwise_from_frame_zero: test
+batch_prefix_is_invariant_to_the_future_tail: test
+both_initialisations_agree_when_the_signal_ends_in_silence: test
+mosqito_tail_init_reproduces_the_audited_pre_fix_numbers: test
+processor_reuse_does_not_leak_state_between_calls: test
+silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts: test
+
+6 tests, 0 benchmarks
+     Running tests\output_grid.rs (<WORK_DIR>\target-list-new\debug\deps\output_grid-52a9332923e91bb6.exe)
+cli_grids_are_prefixes_of_the_rust_grid: test
+every_point_is_prefix_determined_under_real_continuation: test
+every_point_is_prefix_determined_under_zero_padding: test
+frame_count_is_ceil_of_ceil_for_every_field: test
+shortest_legal_input_is_4800_samples_and_50_points: test
+stream_frame_count_equals_batch_for_any_chunking: test
+time_axis_is_an_exact_2ms_grid_from_zero: test
+
+7 tests, 0 benchmarks
+     Running tests\py_contract_dump.rs (<WORK_DIR>\target-list-new\debug\deps\py_contract_dump-22668f47cbf6e775.exe)
+dump_py_bitwise_contract_hashes: test
+fnv1a_known_answer_matches_python_testkit: test
+
+2 tests, 0 benchmarks
+     Running tests\sharpness.rs (<WORK_DIR>\target-list-new\debug\deps\sharpness-a7af5b4b0e84111c.exe)
+sharpness_from_signal_equals_sharpness_from_loudness_bitwise: test
+
+1 test, 0 benchmarks
+     Running tests\simd_dispatch.rs (<WORK_DIR>\target-list-new\debug\deps\simd_dispatch-4e662282d0025261.exe)
+force_scalar_overrides_runtime_detection: test
+
+1 test, 0 benchmarks
+     Running tests\simd_parity.rs (<WORK_DIR>\target-list-new\debug\deps\simd_parity-bdbf2f24becfe41e.exe)
+filter_bank_avx2_matches_scalar: test
+nl_loudness_avx2_matches_scalar: test
+
+2 tests, 0 benchmarks
+     Running tests\stream_alloc.rs (<WORK_DIR>\target-list-new\debug\deps\stream_alloc-d5c9be2cbbfc5928.exe)
+push_and_flush_do_not_allocate: test
+
+1 test, 0 benchmarks
+     Running tests\stream_contract.rs (<WORK_DIR>\target-list-new\debug\deps\stream_contract-da23430a11f2dd13.exe)
+batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero: test
+chunk_size_invariance_is_bitwise: test
+flush_reset_after_partial_nonfinite_chunk_matches_a_new_stream: test
+nonfinite_input_flags_and_recovers: test
+over_120db_is_clamped_and_stream_continues: test
+push_and_flush_restore_mxcsr: test
+reset_matches_a_new_stream: test
+silence_throughput_within_20pct_of_sine: test
+stream_constants_and_single_push_reference: test
+tail_nonfinite_input_is_reported_as_residual_flag: test
+warmup_constant_is_frozen: test
+
+11 tests, 0 benchmarks
+     Running tests\stream_fault_rt.rs (<WORK_DIR>\target-list-new\debug\deps\stream_fault_rt-d43721c5c9a26af1.exe)
+fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon: test
+
+1 test, 0 benchmarks
+     Running tests\stream_no_rayon.rs (<WORK_DIR>\target-list-new\debug\deps\stream_no_rayon-565c2a823dca9cad.exe)
+stream_does_not_initialize_rayon_pool: test
+
+1 test, 0 benchmarks
+     Running tests\stream_scalar.rs (<WORK_DIR>\target-list-new\debug\deps\stream_scalar-01440d84bb8e59a7.exe)
+forced_scalar_stream_matches_scalar_zerostate_reference: test
+
+1 test, 0 benchmarks
+     Running tests\stream_sharpness.rs (<WORK_DIR>\target-list-new\debug\deps\stream_sharpness-cc32d2f60da881ff.exe)
+stream_sharpness_equals_batch_sharpness_bitwise: test
+
+1 test, 0 benchmarks
+     Running tests\zup_eps.rs (<WORK_DIR>\target-list-new\debug\deps\zup_eps-34acac7a174db6e9.exe)
+complete_writes_repeatability_and_three_total_apis_remain_bitwise: test
+flat_core_has_analytic_area_including_frozen_edge_extension: test
+independent_fraction_intervals_preserve_original_one_e_minus_twelve_gate: test
+
+3 tests, 0 benchmarks

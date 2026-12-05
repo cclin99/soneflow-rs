@@ -1,0 +1,29 @@
+{
+  "command": [
+    "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-6ae027b02d72f5b1.exe",
+    "--bench",
+    "--noplot",
+    "zwtv_10s_t1|stream_push_10s_480chunk"
+  ],
+  "start": "2026-12-05T12:03:33.518207+08:00",
+  "end": "2026-12-05T12:04:33.350000+08:00",
+  "exit_code": 0,
+  "round": 21,
+  "arm": "new",
+  "criterion_home": "<WORK_DIR>\\crit-regression-21-new",
+  "rayon_num_threads": 1,
+  "tail": [
+    "Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 9.5s or enable flat sampling.",
+    "Benchmarking stream_push_10s_480chunk/scalar: Collecting 10 samples in estimated 9.4752 s (55 iterations)",
+    "Benchmarking stream_push_10s_480chunk/scalar: Analyzing",
+    "stream_push_10s_480chunk/scalar",
+    "                        time:   [171.78 ms 172.36 ms 172.86 ms]",
+    "Benchmarking stream_push_10s_480chunk/avx2",
+    "Benchmarking stream_push_10s_480chunk/avx2: Warming up for 3.0000 s",
+    "Benchmarking stream_push_10s_480chunk/avx2: Collecting 10 samples in estimated 8.0578 s (110 iterations)",
+    "Benchmarking stream_push_10s_480chunk/avx2: Analyzing",
+    "stream_push_10s_480chunk/avx2",
+    "                        time:   [73.604 ms 74.146 ms 74.500 ms]",
+    ""
+  ]
+}

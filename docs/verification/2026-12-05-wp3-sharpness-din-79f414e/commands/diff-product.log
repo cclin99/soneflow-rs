@@ -1,0 +1,3641 @@
+diff --git a/soneflow-ffi/src/lib.rs b/soneflow-ffi/src/lib.rs
+index 575b5f7..99762a3 100644
+--- a/soneflow-ffi/src/lib.rs
++++ b/soneflow-ffi/src/lib.rs
+@@ -58,7 +58,7 @@ pub const SNF_STREAM_FLAG_NONFINITE_INPUT: u32 = 2;
+ pub const SNF_STREAM_FLAG_WARMUP: u32 = 4;
+ use std::panic::{catch_unwind, AssertUnwindSafe};
+ 
+-use soneflow::{loudness_zwst, loudness_zwtv, FieldType};
++use soneflow::{loudness_zwst, loudness_zwtv, sharpness_din_st, sharpness_din_tv, FieldType};
+ 
+ /// 統一 panic 邊界:所有 extern fn 的函式體都必須整體通過這裡。
+ fn guarded_or<T>(default: T, f: impl FnOnce() -> T) -> T {
+@@ -433,6 +433,153 @@ pub unsafe extern "C" fn snf_stream_flush_with_quality_v1(
+     })
+ }
+ 
++/// Checked processing with a parallel quality buffer and a parallel DIN 45692
++/// sharpness buffer (acum); the sharpness is the DIN 45692 implementation that
++/// agrees with MoSQITo 1.2.1. Version must be 1 and struct_size 56.
++///
++/// out_cap, quality_cap and sharpness_cap must each be at least
++/// snf_stream_max_frames(chunk_len). The frames and quality records written
++/// are the same as those of snf_stream_push_with_quality_v1. For every frame
++/// written, sharpness receives one value at the same index: 0 for a frame
++/// whose total loudness is below 0.1 sone, and 0 for a frame whose quality
++/// record has SNF_QUALITY_FAULT_FALLBACK (as its loudness is). An insufficient
++/// sharpness_cap returns -4. On any error the three buffers are not written,
++/// the stream state is unchanged and *out_written is zero. Unexpected panic
++/// returns -2 and poisons the handle; only snf_stream_free is valid after -2.
++/// Calls may be mixed with the other push functions on the same handle.
++///
++/// # Safety
++/// All pointers must be aligned, valid for their stated lengths and disjoint;
++/// handle must be live and exclusively accessed. A null chunk is allowed only
++/// when chunk_len is zero. Caller memory must remain valid for the entire call.
++#[no_mangle]
++pub unsafe extern "C" fn snf_stream_push_with_sharpness_din_v1(
++    handle: *mut SnfStream,
++    chunk: *const f64,
++    chunk_len: usize,
++    out: *mut SnfStreamFrame,
++    out_cap: usize,
++    quality: *mut SnfFrameQualityV1,
++    quality_cap: usize,
++    version: u32,
++    struct_size: usize,
++    sharpness: *mut f64,
++    sharpness_cap: usize,
++    out_written: *mut usize,
++) -> i32 {
++    guarded(|| {
++        if out_written.is_null() {
++            return SNF_ERR_NULL_POINTER;
++        }
++        // SAFETY: `out_written` is non-null (checked above) and writable by the # Safety contract.
++        unsafe {
++            *out_written = 0;
++        }
++        if handle.is_null()
++            || out.is_null()
++            || quality.is_null()
++            || sharpness.is_null()
++            || (chunk.is_null() && chunk_len != 0)
++        {
++            return SNF_ERR_NULL_POINTER;
++        }
++        if version != 1 || struct_size != 56 {
++            return SNF_ERR_UNSUPPORTED_VERSION;
++        }
++        // SAFETY: caller owns valid non-overlapping storage; layouts are asserted above.
++        let (stream, chunk, out, quality, sharpness) = unsafe {
++            (
++                &mut (*handle).inner,
++                if chunk_len == 0 {
++                    &[]
++                } else {
++                    std::slice::from_raw_parts(chunk, chunk_len)
++                },
++                std::slice::from_raw_parts_mut(out.cast::<soneflow::StreamFrame>(), out_cap),
++                std::slice::from_raw_parts_mut(
++                    quality.cast::<soneflow::FrameQualityV1>(),
++                    quality_cap,
++                ),
++                std::slice::from_raw_parts_mut(sharpness, sharpness_cap),
++            )
++        };
++        match stream.push_with_sharpness_din(chunk, out, quality, sharpness) {
++            Ok(written) => {
++                // SAFETY: `out_written` was checked non-null above and is writable by the # Safety contract.
++                unsafe {
++                    *out_written = written;
++                }
++                SNF_OK
++            }
++            Err(error) => error.code(),
++        }
++    })
++}
++
++/// Checked flush with a parallel DIN 45692 sharpness buffer (acum);
++/// version=1, struct_size=56, each output capacity (out_cap, quality_cap,
++/// sharpness_cap) at least one. The frame and quality record written are the
++/// same as those of snf_stream_flush_with_quality_v1, and sharpness receives
++/// one value per frame written, as for snf_stream_push_with_sharpness_din_v1.
++/// sharpness_cap zero returns -4. On any error the three buffers are not
++/// written and *out_written is zero. Repeated flushes still validate the call
++/// and return zero written on success. Only snf_stream_free is valid after -2.
++///
++/// # Safety
++/// Same handle, alignment, exclusive-access and disjoint-buffer requirements as
++/// snf_stream_push_with_sharpness_din_v1; out_written must be writable.
++#[no_mangle]
++pub unsafe extern "C" fn snf_stream_flush_with_sharpness_din_v1(
++    handle: *mut SnfStream,
++    out: *mut SnfStreamFrame,
++    out_cap: usize,
++    quality: *mut SnfFrameQualityV1,
++    quality_cap: usize,
++    version: u32,
++    struct_size: usize,
++    sharpness: *mut f64,
++    sharpness_cap: usize,
++    out_written: *mut usize,
++) -> i32 {
++    guarded(|| {
++        if out_written.is_null() {
++            return SNF_ERR_NULL_POINTER;
++        }
++        // SAFETY: `out_written` is non-null (checked above) and writable by the # Safety contract.
++        unsafe {
++            *out_written = 0;
++        }
++        if handle.is_null() || out.is_null() || quality.is_null() || sharpness.is_null() {
++            return SNF_ERR_NULL_POINTER;
++        }
++        if version != 1 || struct_size != 56 {
++            return SNF_ERR_UNSUPPORTED_VERSION;
++        }
++        // SAFETY: valid caller storage and compile-time checked layout correspondence.
++        let (stream, out, quality, sharpness) = unsafe {
++            (
++                &mut (*handle).inner,
++                std::slice::from_raw_parts_mut(out.cast::<soneflow::StreamFrame>(), out_cap),
++                std::slice::from_raw_parts_mut(
++                    quality.cast::<soneflow::FrameQualityV1>(),
++                    quality_cap,
++                ),
++                std::slice::from_raw_parts_mut(sharpness, sharpness_cap),
++            )
++        };
++        match stream.flush_with_sharpness_din(out, quality, sharpness) {
++            Ok(written) => {
++                // SAFETY: `out_written` was checked non-null above and is writable by the # Safety contract.
++                unsafe {
++                    *out_written = written;
++                }
++                SNF_OK
++            }
++            Err(error) => error.code(),
++        }
++    })
++}
++
+ /// Peek without consuming diagnostics, including after flush. Version=1, size=104.
+ /// On error the snapshot payload is unchanged.
+ ///
+@@ -664,6 +811,97 @@ pub unsafe extern "C" fn snf_loudness_zwst(
+     })
+ }
+ 
++/// Stationary DIN 45692 sharpness, in acum, of a signal: snf_loudness_zwst
++/// followed by the DIN 45692 weighting (the implementation that agrees with
++/// MoSQITo 1.2.1). Caller allocates out_s[1]. A total loudness below 0.1 sone
++/// gives 0. Returns 0 on success (see error-code defines); on error out_s is
++/// not written.
++///
++/// # Safety
++/// `signal` must be non-null, 8-byte aligned (a valid `double*`), and valid
++/// for `signal_len` reads; `out_s` must be valid (and 8-byte aligned) for one
++/// write. `field_type` must be SNF_FIELD_FREE (0) or SNF_FIELD_DIFFUSE (1);
++/// other values return SNF_ERR_INVALID_FIELD_TYPE.
++#[no_mangle]
++pub unsafe extern "C" fn snf_sharpness_din_st(
++    signal: *const f64,
++    signal_len: usize,
++    fs: f64,
++    field_type: i32,
++    out_s: *mut f64,
++) -> i32 {
++    guarded(|| {
++        if signal.is_null() || out_s.is_null() {
++            return SNF_ERR_NULL_POINTER;
++        }
++        let Ok(field) = FieldType::try_from(field_type) else {
++            return SNF_ERR_INVALID_FIELD_TYPE;
++        };
++        // SAFETY: `signal` is non-null (checked above) and valid for `signal_len` reads by the # Safety contract.
++        let signal = unsafe { std::slice::from_raw_parts(signal, signal_len) };
++        match sharpness_din_st(signal, fs, field) {
++            Ok(s) => {
++                // SAFETY: `out_s` is non-null (checked above) and valid for one write by the # Safety contract.
++                unsafe {
++                    *out_s = s;
++                }
++                SNF_OK
++            }
++            Err(e) => e.code(),
++        }
++    })
++}
++
++/// Time-varying DIN 45692 sharpness, in acum, of a signal: snf_loudness_zwtv
++/// followed by the DIN 45692 weighting of every frame (the implementation that
++/// agrees with MoSQITo 1.2.1). Caller allocates out_s[frames];
++/// frames = snf_zwtv_out_frames(signal_len), on the same 2 ms output grid. A
++/// frame whose total loudness is below 0.1 sone gives 0. The nonlinear decay
++/// starts from zero state, so the values are bitwise identical to those of
++/// snf_stream_push_with_sharpness_din_v1 and its flush on the same signal.
++/// The values peak at onsets; this is a property of the model. Returns 0 on
++/// success (see error-code defines); on error out_s is not written. Uses a
++/// process-wide thread pool (rayon), as snf_loudness_zwtv does.
++///
++/// # Safety
++/// `signal` must be non-null, 8-byte aligned (a valid `double*`), and valid
++/// for `signal_len` reads; `out_s` must be valid (and 8-byte aligned) for the
++/// writes documented above. `field_type` must be SNF_FIELD_FREE (0) or
++/// SNF_FIELD_DIFFUSE (1); other values return SNF_ERR_INVALID_FIELD_TYPE.
++#[no_mangle]
++pub unsafe extern "C" fn snf_sharpness_din_tv(
++    signal: *const f64,
++    signal_len: usize,
++    fs: f64,
++    field_type: i32,
++    out_s: *mut f64,
++) -> i32 {
++    guarded(|| {
++        if signal.is_null() || out_s.is_null() {
++            return SNF_ERR_NULL_POINTER;
++        }
++        let Ok(field) = FieldType::try_from(field_type) else {
++            return SNF_ERR_INVALID_FIELD_TYPE;
++        };
++        // SAFETY: `signal` is non-null (checked above) and valid for `signal_len` reads by the # Safety contract.
++        let signal = unsafe { std::slice::from_raw_parts(signal, signal_len) };
++        match sharpness_din_tv(signal, fs, field) {
++            Ok(s) => {
++                if s.len() != soneflow::zwtv_out_frames(signal_len) {
++                    return SNF_ERR_INTERNAL;
++                }
++                // SAFETY: `out_s` is non-null (checked above) and valid for
++                // `snf_zwtv_out_frames(signal_len)` writes (= `s.len()`, checked above) by the # Safety contract.
++                unsafe {
++                    std::ptr::copy_nonoverlapping(s.as_ptr(), out_s, s.len());
++                }
++                SNF_OK
++            }
++            Err(e) => e.code(),
++        }
++    })
++}
++
+ // ---- panic 注入(僅 test-panic feature;不進 header)----
+ 
+ /// 驗證 guarded() 邊界。僅測試用;release 交付不含此符號。
+diff --git a/soneflow-py/src/lib.rs b/soneflow-py/src/lib.rs
+index 7c59afd..b076f0e 100644
+--- a/soneflow-py/src/lib.rs
++++ b/soneflow-py/src/lib.rs
+@@ -4,12 +4,15 @@
+ //! without an extra copy.
+ 
+ use numpy::ndarray::Array2;
+-use numpy::{IntoPyArray, PyArray1, PyArray2, PyReadonlyArray1};
++use numpy::{
++    IntoPyArray, PyArray1, PyArray2, PyArrayDescrMethods, PyArrayDyn, PyArrayMethods,
++    PyReadonlyArray1, PyUntypedArray, PyUntypedArrayMethods,
++};
+ use pyo3::exceptions::{
+     PyNotImplementedError, PyOverflowError, PyRuntimeError, PyTypeError, PyValueError,
+ };
+ use pyo3::prelude::*;
+-use pyo3::types::{PyDict, PyList};
++use pyo3::types::{PyDict, PyFloat, PyList};
+ 
+ type ZwtvOutput<'py> = (
+     Bound<'py, PyArray1<f64>>,
+@@ -33,6 +36,17 @@ type QualityOutput<'py> = (
+     Bound<'py, PyAny>,
+ );
+ 
++type SharpnessOutput<'py> = (
++    Bound<'py, PyArray1<f64>>,
++    Bound<'py, PyArray1<f64>>,
++    Bound<'py, PyArray1<u64>>,
++    Bound<'py, PyArray1<u32>>,
++    Bound<'py, PyAny>,
++    Bound<'py, PyArray1<f64>>,
++);
++
++type SharpnessTvOutput<'py> = (Bound<'py, PyArray1<f64>>, Bound<'py, PyArray1<f64>>);
++
+ fn usage_error(error: soneflow_core::StreamUsageError) -> PyErr {
+     let message = format!("{error:?}");
+     match error.code() {
+@@ -217,6 +231,181 @@ fn loudness_zwst<'py>(
+     ))
+ }
+ 
++/// Stationary DIN 45692 sharpness, in acum: `loudness_zwst` followed by the
++/// DIN 45692 weighting (the implementation that agrees with MoSQITo 1.2.1).
++///
++/// Returns a float. A total loudness below 0.1 sone gives 0.0.
++///
++/// Raises TypeError when `signal` is not a C-contiguous 1-D float64 ndarray;
++/// ValueError for an invalid input (sample rate, too short, a NaN or infinite
++/// sample, above 120 dB, an unknown `field_type`); RuntimeError for an
++/// internal numeric fault.
++#[pyfunction]
++#[pyo3(signature = (signal, fs, field_type = "free"))]
++fn sharpness_din_st<'py>(
++    py: Python<'py>,
++    signal: PyReadonlyArray1<'py, f64>,
++    fs: f64,
++    field_type: &str,
++) -> PyResult<f64> {
++    let field = parse_field(field_type)?;
++    let owned = contiguous(&signal)?.to_vec();
++    py.detach(move || soneflow_core::sharpness_din_st(&owned, fs, field))
++        .map_err(batch_error)
++}
++
++/// DIN 45692 sharpness over time, in acum: `loudness_zwtv` followed by the
++/// DIN 45692 weighting of every frame (the implementation that agrees with
++/// MoSQITo 1.2.1). Returns (s[frames], time_axis[frames]), both 1-D float64,
++/// on the 2 ms output grid of `loudness_zwtv`.
++///
++/// `nl_init` is as for `loudness_zwtv`. With `"zero"` (default) the values are
++/// bitwise identical to those of `ZwtvStream.push_with_sharpness_din` and its
++/// flush on the same signal. A frame whose total loudness is below 0.1 sone
++/// gives 0.0. The values peak at onsets; this is a property of the model.
++/// MoSQITo's `skip` argument is not provided: to drop the start, slice the
++/// returned arrays (for example `s[k:]` and `time_axis[k:]`).
++///
++/// Raises TypeError when `signal` is not a C-contiguous 1-D float64 ndarray;
++/// ValueError for an invalid input (sample rate, too short, a NaN or infinite
++/// sample, above 120 dB, an unknown `field_type` or `nl_init`); RuntimeError
++/// for an internal numeric fault.
++#[pyfunction]
++#[pyo3(signature = (signal, fs, field_type = "free", nl_init = "zero"))]
++fn sharpness_din_tv<'py>(
++    py: Python<'py>,
++    signal: PyReadonlyArray1<'py, f64>,
++    fs: f64,
++    field_type: &str,
++    nl_init: &str,
++) -> PyResult<SharpnessTvOutput<'py>> {
++    let field = parse_field(field_type)?;
++    let init = parse_nl_init(nl_init)?;
++    let owned = contiguous(&signal)?.to_vec();
++    let r = py
++        .detach(move || soneflow_core::ZwtvProcessor::new().process_with(&owned, fs, field, init))
++        .map_err(batch_error)?;
++    // Unreachable by inference (stage A, S10): a successful loudness result
++    // is finite, non-negative and has 240 values per frame. Rust maps the same
++    // error to InternalNumericFault (code 5), which is RuntimeError here.
++    let s = r
++        .sharpness_din()
++        .map_err(|error| PyRuntimeError::new_err(error.to_string()))?;
++    Ok((s.into_pyarray(py), r.time_axis.into_pyarray(py)))
++}
++
++/// DIN 45692 sharpness, in acum, of a loudness result; the counterpart of
++/// MoSQITo's `sharpness_din_from_loudness`.
++///
++/// - `n` a number (float, int or numpy scalar) and `n_specific` of shape
++///   (240,), as returned by `loudness_zwst`: returns a float.
++/// - `n` a 1-D ndarray of length `frames` and `n_specific` of shape
++///   (240, frames), as returned by `loudness_zwtv`: returns a 1-D float64
++///   array of length `frames`.
++///
++/// The arrays must be C-contiguous float64 ndarrays. The 240 values are taken
++/// at the fixed Bark positions 0.1, 0.2, ..., 24 Bark. A frame whose total
++/// loudness is below 0.1 sone gives 0.0.
++///
++/// Raises TypeError for a wrong type, dtype or memory order (checked first);
++/// ValueError for a wrong shape (checked next); ValueError for a negative,
++/// NaN or infinite value, or a sharpness that is not finite.
++#[pyfunction]
++fn sharpness_din_from_loudness<'py>(
++    n: &Bound<'py, PyAny>,
++    n_specific: &Bound<'py, PyAny>,
++) -> PyResult<Bound<'py, PyAny>> {
++    let py = n.py();
++    let spec = float64_array(n_specific, "n_specific")?;
++    let Ok(n_array) = n.cast::<PyUntypedArray>() else {
++        let n: f64 = n.extract().map_err(|_| {
++            PyTypeError::new_err("n must be a number or a C-contiguous 1-D float64 ndarray")
++        })?;
++        check_shape(
++            &spec,
++            &[N_BARK],
++            "n_specific must have shape (240,) for a scalar n",
++        )?;
++        let loudness = soneflow_core::LoudnessStationary {
++            n,
++            n_specific: float64_values(&spec)?,
++            bark_axis: Vec::new(),
++        };
++        let s = loudness.sharpness_din().map_err(sharpness_input_error)?;
++        return Ok(PyFloat::new(py, s).into_any());
++    };
++    let n_array = float64_array(n_array, "n")?;
++    if n_array.ndim() != 1 {
++        return Err(PyValueError::new_err(format!(
++            "n must be a number or a 1-D ndarray, got shape {:?}",
++            n_array.shape()
++        )));
++    }
++    let frames = n_array.shape()[0];
++    check_shape(
++        &spec,
++        &[N_BARK, frames],
++        "n_specific must have shape (240, len(n)) for a 1-D n",
++    )?;
++    let loudness = soneflow_core::LoudnessTimeVarying {
++        n: float64_values(&n_array)?,
++        n_specific: float64_values(&spec)?,
++        bark_axis: Vec::new(),
++        time_axis: Vec::new(),
++    };
++    let s = loudness.sharpness_din().map_err(sharpness_input_error)?;
++    Ok(s.into_pyarray(py).into_any())
++}
++
++/// Specific-loudness values per frame.
++const N_BARK: usize = 240;
++
++/// `value` as an ndarray of float64 in C order, else TypeError.
++fn float64_array<'py>(
++    value: &Bound<'py, PyAny>,
++    name: &str,
++) -> PyResult<Bound<'py, PyUntypedArray>> {
++    let array = value
++        .cast::<PyUntypedArray>()
++        .map_err(|_| PyTypeError::new_err(format!("{name} must be a numpy ndarray")))?;
++    let float64 = numpy::dtype::<f64>(value.py());
++    if !array.dtype().is_equiv_to(&float64) || !array.is_c_contiguous() {
++        return Err(PyTypeError::new_err(format!(
++            "{name} must be a C-contiguous float64 ndarray"
++        )));
++    }
++    Ok(array.clone())
++}
++
++/// ValueError with `message` unless `array` has exactly `shape`.
++fn check_shape(array: &Bound<'_, PyUntypedArray>, shape: &[usize], message: &str) -> PyResult<()> {
++    if array.shape() == shape {
++        Ok(())
++    } else {
++        Err(PyValueError::new_err(format!(
++            "{message}, got {:?}",
++            array.shape()
++        )))
++    }
++}
++
++/// A copy of the values of a C-contiguous float64 ndarray (checked by
++/// `float64_array`; TypeError if that does not hold).
++fn float64_values(array: &Bound<'_, PyUntypedArray>) -> PyResult<Vec<f64>> {
++    let not_float64 = || PyTypeError::new_err("expected a C-contiguous float64 ndarray");
++    let typed = array.cast::<PyArrayDyn<f64>>().map_err(|_| not_float64())?;
++    let values = typed
++        .readonly()
++        .as_slice()
++        .map_err(|_| not_float64())?
++        .to_vec();
++    Ok(values)
++}
++
++fn sharpness_input_error(error: soneflow_core::SharpnessInputError) -> PyErr {
++    PyValueError::new_err(error.to_string())
++}
++
+ /// Convert loudness in sone to loudness level in phon (same frozen formula as `soneflow::sone2phon`).
+ #[pyfunction]
+ fn sone2phon(n: f64) -> PyResult<f64> {
+@@ -245,6 +434,7 @@ struct PyZwtvStream {
+     inner: Box<soneflow_core::ZwtvStream>,
+     scratch: Vec<soneflow_core::StreamFrame>,
+     quality_scratch: Vec<soneflow_core::FrameQualityV1>,
++    sharpness_scratch: Vec<f64>,
+     flushed: bool,
+ }
+ 
+@@ -257,6 +447,7 @@ impl PyZwtvStream {
+             inner: Box::new(soneflow_core::ZwtvStream::new(parse_field(field_type)?)),
+             scratch: Vec::new(),
+             quality_scratch: Vec::new(),
++            sharpness_scratch: Vec::new(),
+             flushed: false,
+         })
+     }
+@@ -354,6 +545,66 @@ impl PyZwtvStream {
+         ))
+     }
+ 
++    /// `push_with_quality` plus DIN 45692 sharpness, in acum (the
++    /// implementation that agrees with MoSQITo 1.2.1). Returns
++    /// (n, n_phon, t_frame_index, flags, quality, s): the first five are what
++    /// `push_with_quality` returns for the same call, and `s` is a 1-D float64
++    /// array with one value per frame.
++    ///
++    /// `s` is 0.0 for a frame whose total loudness is below 0.1 sone, and 0.0
++    /// for a frame whose quality record has QUALITY_FAULT_FALLBACK, as `n` is;
++    /// tell the two apart with `quality`. The values peak at onsets; this is a
++    /// property of the model. From a fresh stream, the values of all pushes
++    /// and the flush are bitwise identical to `sharpness_din_tv` of the whole
++    /// signal. Calls may be mixed with the other push methods.
++    ///
++    /// Raises TypeError when `chunk` is not a C-contiguous 1-D float64 ndarray;
++    /// RuntimeError after any flush (call `reset()` first); otherwise the
++    /// exceptions of `push_with_quality`.
++    fn push_with_sharpness_din<'py>(
++        &mut self,
++        py: Python<'py>,
++        chunk: PyReadonlyArray1<'py, f64>,
++    ) -> PyResult<SharpnessOutput<'py>> {
++        let owned = contiguous(&chunk)?.to_vec();
++        if self.flushed {
++            return Err(usage_error(soneflow_core::StreamUsageError::AfterFlush));
++        }
++        let cap = soneflow_core::ZwtvStream::max_frames_for_chunk(owned.len()).max(1);
++        self.scratch.resize(cap, Default::default());
++        self.quality_scratch.resize(cap, Default::default());
++        self.sharpness_scratch.resize(cap, 0.0);
++        let (inner, out, quality, sharpness) = (
++            &mut self.inner,
++            &mut self.scratch[..],
++            &mut self.quality_scratch[..],
++            &mut self.sharpness_scratch[..],
++        );
++        let written = py
++            .detach(move || inner.push_with_sharpness_din(&owned, out, quality, sharpness))
++            .map_err(usage_error)?;
++        self.sharpness_output(py, written)
++    }
++
++    /// Checked tail processing with DIN 45692 sharpness; returns the six arrays
++    /// of `push_with_sharpness_din`. Repeated calls return six empty arrays.
++    fn flush_with_sharpness_din<'py>(&mut self, py: Python<'py>) -> PyResult<SharpnessOutput<'py>> {
++        self.scratch.resize(1, Default::default());
++        self.quality_scratch.resize(1, Default::default());
++        self.sharpness_scratch.resize(1, 0.0);
++        let (inner, out, quality, sharpness) = (
++            &mut self.inner,
++            &mut self.scratch[..],
++            &mut self.quality_scratch[..],
++            &mut self.sharpness_scratch[..],
++        );
++        let written = py
++            .detach(move || inner.flush_with_sharpness_din(out, quality, sharpness))
++            .map_err(usage_error)?;
++        self.flushed = true;
++        self.sharpness_output(py, written)
++    }
++
+     /// Non-consuming summary. Legacy push/flush callers must query after each
+     /// processing call and after flush to assess numerical measurement validity.
+     #[getter]
+@@ -392,6 +643,25 @@ impl PyZwtvStream {
+     }
+ }
+ 
++impl PyZwtvStream {
++    /// The six arrays of the first `written` scratch entries.
++    fn sharpness_output<'py>(
++        &self,
++        py: Python<'py>,
++        written: usize,
++    ) -> PyResult<SharpnessOutput<'py>> {
++        let (n, phon, time, flags) = frames_to_arrays(py, &self.scratch[..written]);
++        Ok((
++            n,
++            phon,
++            time,
++            flags,
++            quality_array(py, &self.quality_scratch[..written])?,
++            self.sharpness_scratch[..written].to_vec().into_pyarray(py),
++        ))
++    }
++}
++
+ #[pymodule]
+ fn soneflow(m: &Bound<'_, PyModule>) -> PyResult<()> {
+     add_api(m)?;
+@@ -405,6 +675,9 @@ fn add_api(m: &Bound<'_, PyModule>) -> PyResult<()> {
+     m.add_function(wrap_pyfunction!(loudness_zwtv, m)?)?;
+     m.add_function(wrap_pyfunction!(loudness_zwst, m)?)?;
+     m.add_function(wrap_pyfunction!(sone2phon, m)?)?;
++    m.add_function(wrap_pyfunction!(sharpness_din_st, m)?)?;
++    m.add_function(wrap_pyfunction!(sharpness_din_tv, m)?)?;
++    m.add_function(wrap_pyfunction!(sharpness_din_from_loudness, m)?)?;
+     m.add_class::<PyZwtvStream>()?;
+     Ok(())
+ }
+diff --git a/soneflow/src/core/mod.rs b/soneflow/src/core/mod.rs
+index a1233a0..ac5becf 100644
+--- a/soneflow/src/core/mod.rs
++++ b/soneflow/src/core/mod.rs
+@@ -5,3 +5,4 @@ pub use calc_slopes::{
+     try_calc_slopes, try_calc_slopes_into, try_calc_slopes_n_only, SlopeInputError,
+ };
+ pub mod main_loudness;
++pub(crate) mod sharpness;
+diff --git a/soneflow/src/core/sharpness.rs b/soneflow/src/core/sharpness.rs
+new file mode 100644
+index 0000000..c48e931
+--- /dev/null
++++ b/soneflow/src/core/sharpness.rs
+@@ -0,0 +1,110 @@
++//! DIN 45692 sharpness of one frame of specific loudness (acum).
++//!
++//! The batch methods (stationary and time-varying) and the stream all call
++//! [`sharpness_din`] on one frame of 240 values, so they share its bits.
++use crate::tables_sharpness::SHARPNESS_DIN_W;
++
++/// DIN 45692 sharpness of one frame, in acum: `Some(0.0)` when `n < 0.1`
++/// (also for `n = -0.0`), otherwise `(Σ w_i · n_specific[i]) / n` if that is
++/// finite, else `None`. The input is not validated: `n = NaN` is not below
++/// 0.1 and reaches the quotient, which gives `None`.
++///
++/// The sum runs from i = 0 to 239 in order, from an accumulator of `0.0`,
++/// with plain `*` and `+` (no `mul_add`, which `core` forbids), followed by
++/// one division. This fixed order of correctly rounded operations, with the
++/// weights a compile-time table (no `exp` at run time), gives the same bits
++/// on every backend (scalar, AVX2) and platform.
++///
++/// Overflow: for a time-varying result the quotient is bounded through the
++/// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=
++/// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the
++/// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass
++/// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within
++/// a factor of about 1 / 0.00278 of the unweighted sharpness and does not
++/// overflow for any value the batch loudness can produce. `None` is still
++/// returned, not hidden, if it ever does.
++pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {
++    if n < 0.1 {
++        return Some(0.0);
++    }
++    let mut sum = 0.0;
++    for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {
++        sum += w * v;
++    }
++    let quotient = sum / n;
++    quotient.is_finite().then_some(quotient)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::sharpness_din;
++    use crate::core::bark_axis::bark_axis;
++    use crate::tables_sharpness::SHARPNESS_DIN_W;
++
++    /// T1: at and below 15.8 Bark `g = 1`, so the weight is
++    /// `((0.11 * 0.1) * 1.0) * z`: no `exp`, the same bits on every platform.
++    #[test]
++    fn t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise() {
++        let z = bark_axis();
++        for (i, (&w, &zi)) in SHARPNESS_DIN_W.iter().zip(&z).enumerate().take(158) {
++            let want = ((0.11 * 0.1) * 1.0) * zi;
++            assert_eq!(
++                w.to_bits(),
++                want.to_bits(),
++                "i={i}: table {w:e}, want {want:e}"
++            );
++        }
++    }
++
++    /// T1: above 15.8 Bark the table agrees with a run-time `f64::exp`
++    /// recomputation to 1e-15 (the generator's libm may differ in the last
++    /// bit) and is above the `g = 1` weight.
++    #[test]
++    fn t1_weights_above_15_8_bark_match_runtime_exp() {
++        let z = bark_axis();
++        for (i, (&w, &zi)) in SHARPNESS_DIN_W.iter().zip(&z).enumerate().skip(158) {
++            let g = 0.15 * (0.42 * (zi - 15.8)).exp() + 0.85;
++            let want = ((0.11 * 0.1) * g) * zi;
++            let rel = ((w - want) / want).abs();
++            assert!(
++                rel <= 1e-15,
++                "i={i}: table {w:e}, want {want:e}, rel {rel:e}"
++            );
++            assert!(w > (0.11 * 0.1) * zi, "i={i}: {w:e} not above k*z");
++        }
++    }
++
++    /// T1: exactly 82 Bark points lie above 15.8 Bark, from i = 158
++    /// (`bark_axis()[157]` is 15.799999999999999).
++    #[test]
++    fn t1_exactly_82_bark_points_lie_above_15_8() {
++        let above: Vec<usize> = bark_axis()
++            .iter()
++            .enumerate()
++            .filter(|&(_, &z)| z > 15.8)
++            .map(|(i, _)| i)
++            .collect();
++        assert_eq!(above.len(), 82);
++        assert_eq!(above[0], 158);
++        assert_eq!(above[81], 239);
++    }
++
++    /// T4: an ordinary frame gives a finite sharpness.
++    #[test]
++    fn t4_core_ordinary_frame_returns_some() {
++        let s = sharpness_din(2.0, &[0.5; 240]);
++        assert!(s.is_some_and(|s| s.is_finite() && s > 0.0), "{s:?}");
++    }
++
++    /// T4: `n = 0.1` with every value at 1e306 overflows the quotient.
++    #[test]
++    fn t4_core_overflow_returns_none() {
++        assert_eq!(sharpness_din(0.1, &[1e306; 240]), None);
++    }
++
++    /// T4: `n = NaN` is not below 0.1, so it reaches the quotient.
++    #[test]
++    fn t4_core_nan_total_returns_none() {
++        assert_eq!(sharpness_din(f64::NAN, &[0.5; 240]), None);
++    }
++}
+diff --git a/soneflow/src/error.rs b/soneflow/src/error.rs
+index a09d7bf..beb6355 100644
+--- a/soneflow/src/error.rs
++++ b/soneflow/src/error.rs
+@@ -159,6 +159,61 @@ impl SoneflowError {
+     }
+ }
+ 
++/// Errors of `LoudnessStationary::sharpness_din` and
++/// `LoudnessTimeVarying::sharpness_din`, which compute DIN 45692 sharpness
++/// from a loudness result.
++///
++/// The whole input is checked before anything is computed, and the first
++/// error is returned:
++///
++/// 1. `Shape`: `n_specific` must hold 240 values per frame (one frame for a
++///    stationary result, `n.len()` frames for a time-varying one).
++/// 2. Frame by frame, first `n` (`bark: None`), then the specific loudness in
++///    Bark order (`bark: Some(i)`, i = 0..=239): a NaN or infinite value is
++///    `NonFinite`, otherwise a value below zero is `Negative` (`-0.0` is not).
++/// 3. Frame by frame, a sharpness that is not finite is `Overflow`.
++///
++/// So a `NonFinite` or `Negative` value in a later frame is reported before
++/// an `Overflow` in an earlier one.
++///
++/// # Examples
++///
++/// ```
++/// use soneflow::{LoudnessStationary, SharpnessInputError};
++///
++/// let short = LoudnessStationary { n: 1.0, n_specific: vec![0.0; 239], bark_axis: vec![] };
++/// let err = short.sharpness_din().unwrap_err();
++/// assert_eq!(err, SharpnessInputError::Shape { frames: 1, n_specific_len: 239 });
++///
++/// let mut bad = LoudnessStationary { n: 1.0, n_specific: vec![0.0; 240], bark_axis: vec![] };
++/// bad.n_specific[17] = -1.0;
++/// let err = bad.sharpness_din().unwrap_err();
++/// assert_eq!(err, SharpnessInputError::Negative { frame: 0, bark: Some(17) });
++/// assert_eq!(
++///     err.to_string(),
++///     "negative value in frame 0 at Some(17) (None is the total loudness n)"
++/// );
++/// ```
++#[non_exhaustive]
++#[derive(Clone, Copy, Debug, Error, PartialEq, Eq)]
++pub enum SharpnessInputError {
++    /// `n_specific_len != 240 * frames`.
++    #[error("specific loudness has {n_specific_len} values; {frames} frame(s) need 240 each")]
++    Shape {
++        frames: usize,
++        n_specific_len: usize,
++    },
++    /// A NaN or infinite value; `bark` is `None` for the total loudness `n`.
++    #[error("non-finite value in frame {frame} at {bark:?} (None is the total loudness n)")]
++    NonFinite { frame: usize, bark: Option<usize> },
++    /// A value below zero; `bark` is `None` for the total loudness `n`.
++    #[error("negative value in frame {frame} at {bark:?} (None is the total loudness n)")]
++    Negative { frame: usize, bark: Option<usize> },
++    /// The sharpness of this frame is not a finite number.
++    #[error("sharpness of frame {frame} is not finite")]
++    Overflow { frame: usize },
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::{SoneflowError, StreamUsageError};
+diff --git a/soneflow/src/lib.rs b/soneflow/src/lib.rs
+index 2a25bf7..fbe2254 100644
+--- a/soneflow/src/lib.rs
++++ b/soneflow/src/lib.rs
+@@ -64,6 +64,10 @@
+ /// ```
+ ///
+ /// ```compile_fail
++/// use soneflow::sharpness;
++/// ```
++///
++/// ```compile_fail
+ /// use soneflow::tables;
+ /// ```
+ ///
+@@ -72,6 +76,10 @@
+ /// ```
+ ///
+ /// ```compile_fail
++/// use soneflow::tables_sharpness;
++/// ```
++///
++/// ```compile_fail
+ /// use soneflow::zwst;
+ /// ```
+ ///
+@@ -99,15 +107,20 @@ mod error;
+ #[cfg(feature = "internals")]
+ pub mod internals;
+ mod numeric_guard;
++mod sharpness;
+ pub mod simd;
+ mod sone2phon;
+ mod tables;
+ mod tables_noct;
++mod tables_sharpness;
+ mod types;
+ mod zwst;
+ mod zwtv;
+ 
+-pub use error::{NumericFaultReason, NumericFaultStage, SoneflowError, StreamUsageError};
++pub use error::{
++    NumericFaultReason, NumericFaultStage, SharpnessInputError, SoneflowError, StreamUsageError,
++};
++pub use sharpness::{sharpness_din_st, sharpness_din_tv};
+ pub use sone2phon::sone2phon;
+ pub use types::{FieldType, LoudnessStationary, LoudnessTimeVarying};
+ pub use zwst::loudness_zwst;
+diff --git a/soneflow/src/sharpness/mod.rs b/soneflow/src/sharpness/mod.rs
+new file mode 100644
+index 0000000..748b92f
+--- /dev/null
++++ b/soneflow/src/sharpness/mod.rs
+@@ -0,0 +1,276 @@
++//! DIN 45692 sharpness (acum) of loudness results and of signals.
++//!
++//! Every frame uses the same rule: `S = 0` when `N < 0.1` sone, otherwise
++//! `S = (Σ w_i · N'_i) / N` over the 240 specific-loudness values, with the
++//! DIN 45692 weights at the fixed Bark positions 0.1, 0.2, …, 24 Bark
++//! (`crate::core::sharpness`). `bark_axis` of a result is not read.
++
++use crate::core::sharpness::sharpness_din as frame_quotient;
++use crate::error::{NumericFaultReason, NumericFaultStage, SharpnessInputError, SoneflowError};
++use crate::types::{FieldType, LoudnessStationary, LoudnessTimeVarying};
++use crate::zwst::loudness_zwst;
++use crate::zwtv::loudness_zwtv;
++
++/// Specific-loudness values per frame (0.1 Bark steps).
++const N_BARK: usize = 240;
++
++impl LoudnessStationary {
++    /// DIN 45692 sharpness of this result, in acum.
++    ///
++    /// `S = (Σ w_i · N'_i) / N` over the 240 values of `n_specific`, with
++    /// the DIN 45692 weights at the fixed Bark positions 0.1, 0.2, …, 24
++    /// Bark; `bark_axis` is not read. When `n < 0.1` sone, `S = 0.0`.
++    ///
++    /// # Errors
++    ///
++    /// The input is checked before anything is computed, in this order
++    /// (see [`SharpnessInputError`]): `Shape` unless `n_specific` has 240
++    /// values; `NonFinite` or `Negative` for `n`, then for `n_specific` in
++    /// Bark order; `Overflow` when the quotient is not finite.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use soneflow::{loudness_zwst, FieldType};
++    /// use std::f64::consts::{PI, SQRT_2};
++    ///
++    /// let tone = |f: f64| -> Vec<f64> {
++    ///     let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
++    ///     (0..24_000)
++    ///         .map(|i| amplitude * (2.0 * PI * f * i as f64 / 48_000.0).sin())
++    ///         .collect()
++    /// };
++    /// let low = loudness_zwst(&tone(1_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;
++    /// let high = loudness_zwst(&tone(8_000.0), 48_000.0, FieldType::Free)?.sharpness_din()?;
++    /// assert!(low > 0.5 && low < 2.0, "S = {low} acum");
++    /// assert!(high > low);
++    /// # Ok::<(), Box<dyn std::error::Error>>(())
++    /// ```
++    pub fn sharpness_din(&self) -> Result<f64, SharpnessInputError> {
++        let n_specific = &self.n_specific;
++        if n_specific.len() != N_BARK {
++            return Err(SharpnessInputError::Shape {
++                frames: 1,
++                n_specific_len: n_specific.len(),
++            });
++        }
++        validate_frame(0, self.n, |bark| n_specific[bark])?;
++        frame_sharpness(0, self.n, &std::array::from_fn(|bark| n_specific[bark]))
++    }
++}
++
++impl LoudnessTimeVarying {
++    /// DIN 45692 sharpness of every frame of this result, in acum; one value
++    /// per element of `n`.
++    ///
++    /// Frame `j` uses `n[j]` and the specific loudness `n_specific[i *
++    /// frames + j]`, i = 0..=239 (row-major `(240, frames)`), with the same
++    /// rule as [`LoudnessStationary::sharpness_din`]: `S = 0.0` when
++    /// `n[j] < 0.1` sone. `bark_axis` and `time_axis` are not read. An empty
++    /// result (no frames, empty `n_specific`) gives an empty vector.
++    ///
++    /// The values peak at onsets. This is a property of the model, not an
++    /// error: the specific loudness in the numerator is not weighted over
++    /// time, while the total loudness `n` in the denominator is, so `n` lags
++    /// behind a rising sound.
++    ///
++    /// # Errors
++    ///
++    /// The whole input is checked before anything is computed, and the first
++    /// error is returned (see [`SharpnessInputError`]): `Shape` unless
++    /// `n_specific.len() == 240 * n.len()`; then frame by frame, `NonFinite`
++    /// or `Negative` for `n[j]`, then for the specific loudness in Bark order;
++    /// then frame by frame, `Overflow` when the quotient is not finite. A
++    /// `NonFinite` or `Negative` value in a later frame is therefore reported
++    /// before an `Overflow` in an earlier one. No partial result is returned.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use soneflow::{loudness_zwtv, FieldType};
++    /// use std::f64::consts::{PI, SQRT_2};
++    ///
++    /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
++    /// let signal: Vec<f64> = (0..24_000)
++    ///     .map(|i| amplitude * (2.0 * PI * 1_000.0 * i as f64 / 48_000.0).sin())
++    ///     .collect();
++    /// let loudness = loudness_zwtv(&signal, 48_000.0, FieldType::Free)?;
++    /// let sharpness = loudness.sharpness_din()?;
++    /// assert_eq!(sharpness.len(), loudness.n.len());
++    /// assert!(sharpness.iter().all(|s| s.is_finite() && *s >= 0.0));
++    /// assert!(*sharpness.last().unwrap() > 0.0);
++    /// # Ok::<(), Box<dyn std::error::Error>>(())
++    /// ```
++    pub fn sharpness_din(&self) -> Result<Vec<f64>, SharpnessInputError> {
++        let (n, n_specific) = (&self.n, &self.n_specific);
++        let frames = n.len();
++        if frames.checked_mul(N_BARK) != Some(n_specific.len()) {
++            return Err(SharpnessInputError::Shape {
++                frames,
++                n_specific_len: n_specific.len(),
++            });
++        }
++        // Row-major (240, frames): point i of frame j is n_specific[i * frames + j].
++        let point = |j: usize, bark: usize| n_specific[bark * frames + j];
++        for (j, &n_j) in n.iter().enumerate() {
++            validate_frame(j, n_j, |bark| point(j, bark))?;
++        }
++        n.iter()
++            .enumerate()
++            .map(|(j, &n_j)| frame_sharpness(j, n_j, &std::array::from_fn(|bark| point(j, bark))))
++            .collect()
++    }
++}
++
++/// DIN 45692 sharpness, in acum, of a 48 kHz pressure signal in Pa:
++/// [`loudness_zwst`] followed by [`LoudnessStationary::sharpness_din`], so
++/// the two give the same bits.
++///
++/// `S = 0.0` when the total loudness is below 0.1 sone.
++///
++/// # Errors
++///
++/// The errors of [`loudness_zwst`]. A [`SharpnessInputError`] of the second
++/// step would be returned as `SoneflowError::InternalNumericFault` at stage
++/// `Output`; it cannot occur, because the loudness result of a successful
++/// call is finite, non-negative and has 240 values.
++///
++/// # Examples
++///
++/// ```
++/// use soneflow::{loudness_zwst, sharpness_din_st, FieldType};
++/// use std::f64::consts::{PI, SQRT_2};
++///
++/// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
++/// let signal: Vec<f64> = (0..24_000)
++///     .map(|i| amplitude * (2.0 * PI * 4_000.0 * i as f64 / 48_000.0).sin())
++///     .collect();
++/// let s = sharpness_din_st(&signal, 48_000.0, FieldType::Free)?;
++/// let from_loudness = loudness_zwst(&signal, 48_000.0, FieldType::Free)?.sharpness_din()?;
++/// assert_eq!(s.to_bits(), from_loudness.to_bits());
++/// assert!(s > 0.0);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
++pub fn sharpness_din_st(signal: &[f64], fs: f64, field: FieldType) -> Result<f64, SoneflowError> {
++    loudness_zwst(signal, fs, field)?
++        .sharpness_din()
++        .map_err(numeric_fault)
++}
++
++/// DIN 45692 sharpness over time, in acum, of a 48 kHz pressure signal in Pa:
++/// [`loudness_zwtv`] followed by [`LoudnessTimeVarying::sharpness_din`], so
++/// the two give the same bits.
++///
++/// The result has [`zwtv_out_frames`](crate::zwtv_out_frames)`(signal.len())`
++/// values on the 2 ms output grid of `loudness_zwtv`, with the nonlinear decay
++/// started from zero state (`NlInit::Zero`). For `NlInit::MosqitoTail` use
++/// `ZwtvProcessor::new().process_with(signal, fs, field,
++/// NlInit::MosqitoTail)?.sharpness_din()`. A frame whose total loudness is
++/// below 0.1 sone has `S = 0.0`; the values peak at onsets (see
++/// [`LoudnessTimeVarying::sharpness_din`]).
++///
++/// # Errors
++///
++/// The errors of [`loudness_zwtv`]. A [`SharpnessInputError`] of the second
++/// step would be returned as `SoneflowError::InternalNumericFault` at stage
++/// `Output`; it cannot occur, because the loudness result of a successful
++/// call is finite, non-negative and has 240 values per frame.
++///
++/// # Examples
++///
++/// ```
++/// use soneflow::{sharpness_din_tv, zwtv_out_frames, FieldType};
++/// use std::f64::consts::{PI, SQRT_2};
++///
++/// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
++/// let signal: Vec<f64> = (0..24_000)
++///     .map(|i| amplitude * (2.0 * PI * 4_000.0 * i as f64 / 48_000.0).sin())
++///     .collect();
++/// let s = sharpness_din_tv(&signal, 48_000.0, FieldType::Free)?;
++/// assert_eq!(s.len(), zwtv_out_frames(signal.len()));
++/// assert!(*s.last().unwrap() > 0.0);
++/// # Ok::<(), soneflow::SoneflowError>(())
++/// ```
++pub fn sharpness_din_tv(
++    signal: &[f64],
++    fs: f64,
++    field: FieldType,
++) -> Result<Vec<f64>, SoneflowError> {
++    loudness_zwtv(signal, fs, field)?
++        .sharpness_din()
++        .map_err(numeric_fault)
++}
++
++/// Checks `n` (`bark: None`), then the 240 values `point(0..240)` in Bark
++/// order: NaN or infinite is `NonFinite`, otherwise below zero is `Negative`
++/// (`-0.0` is not).
++fn validate_frame(
++    frame: usize,
++    n: f64,
++    point: impl Fn(usize) -> f64,
++) -> Result<(), SharpnessInputError> {
++    check_value(frame, None, n)?;
++    (0..N_BARK).try_for_each(|bark| check_value(frame, Some(bark), point(bark)))
++}
++
++fn check_value(frame: usize, bark: Option<usize>, value: f64) -> Result<(), SharpnessInputError> {
++    if !value.is_finite() {
++        Err(SharpnessInputError::NonFinite { frame, bark })
++    } else if value < 0.0 {
++        Err(SharpnessInputError::Negative { frame, bark })
++    } else {
++        Ok(())
++    }
++}
++
++/// Sharpness of one validated frame (`crate::core::sharpness`); a quotient
++/// that is not finite is `Overflow { frame }`.
++fn frame_sharpness(
++    frame: usize,
++    n: f64,
++    n_specific: &[f64; N_BARK],
++) -> Result<f64, SharpnessInputError> {
++    frame_quotient(n, n_specific).ok_or(SharpnessInputError::Overflow { frame })
++}
++
++/// Maps a `SharpnessInputError` of `sharpness_din_st` / `sharpness_din_tv`
++/// to `SoneflowError::InternalNumericFault` at stage `Output`.
++///
++/// Unreachable by inference, so no test drives it; each arm says why:
++/// - `Shape`: the batch loudness functions build `n_specific` with 240
++///   values per frame by construction.
++/// - `NonFinite`, `Negative`: every value of a successful batch loudness
++///   result has passed `batch_guard` (finite, non-negative, bounded).
++/// - `Overflow`: `batch_guard` bounds every specific-loudness value by
++///   `CORE_MAX` (1e306), and the values a finite signal reaches are many
++///   orders of magnitude below that, so the weighted sum (at most
++///   `max(w) * 240 * N'_max`, `max(w) ~= 1.4644`) stays finite. The divisor
++///   is `n >= 0.1` (a smaller `n` gives 0 without dividing). A time-varying
++///   frame also has the temporal-weighting lower bound `n >= 0.47 * bf.0 *
++///   N_inst ~= 0.00278 * N_inst`, where `N_inst` is the unweighted total of
++///   the same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935`
++///   (`zwtv/temporal_weighting.rs`, `advance`): the quotient stays within a
++///   factor of about 1 / 0.00278 of the unweighted (instantaneous) sharpness.
++fn numeric_fault(error: SharpnessInputError) -> SoneflowError {
++    let (reason, index, band) = match error {
++        SharpnessInputError::Overflow { frame } => {
++            (NumericFaultReason::AboveValidDomain, frame, None)
++        }
++        SharpnessInputError::NonFinite { frame, bark } => {
++            (NumericFaultReason::NonFinite, frame, bark)
++        }
++        SharpnessInputError::Negative { frame, bark } => {
++            (NumericFaultReason::NegativeDomain, frame, bark)
++        }
++        SharpnessInputError::Shape { .. } => (NumericFaultReason::AboveValidDomain, 0, None),
++    };
++    SoneflowError::InternalNumericFault {
++        stage: NumericFaultStage::Output,
++        reason,
++        index,
++        band,
++    }
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/soneflow/src/sharpness/tests.rs b/soneflow/src/sharpness/tests.rs
+new file mode 100644
+index 0000000..f8d566d
+--- /dev/null
++++ b/soneflow/src/sharpness/tests.rs
+@@ -0,0 +1,499 @@
++//! T2 (closed forms and properties), T3 (the 0.1 sone breakpoint) and T4
++//! (errors and their order) of the batch sharpness methods.
++
++use crate::core::bark_axis::bark_axis;
++use crate::error::SharpnessInputError;
++use crate::tables_sharpness::SHARPNESS_DIN_W;
++use crate::types::{LoudnessStationary, LoudnessTimeVarying};
++use SharpnessInputError::{Negative, NonFinite, Overflow, Shape};
++
++fn st(n: f64, n_specific: Vec<f64>) -> LoudnessStationary {
++    LoudnessStationary {
++        n,
++        n_specific,
++        bark_axis: bark_axis(),
++    }
++}
++
++/// A time-varying result from per-frame totals and per-frame columns of
++/// specific loudness, laid out row-major `(240, frames)` as in `types.rs`.
++fn tv(n: Vec<f64>, columns: &[Vec<f64>]) -> LoudnessTimeVarying {
++    let frames = n.len();
++    assert_eq!(columns.len(), frames);
++    let mut n_specific = vec![0.0; 240 * frames];
++    for (j, column) in columns.iter().enumerate() {
++        assert_eq!(column.len(), 240);
++        for (i, &value) in column.iter().enumerate() {
++            n_specific[i * frames + j] = value;
++        }
++    }
++    tv_raw(n, n_specific)
++}
++
++fn tv_raw(n: Vec<f64>, n_specific: Vec<f64>) -> LoudnessTimeVarying {
++    LoudnessTimeVarying {
++        time_axis: (0..n.len()).map(|j| j as f64 * 0.002).collect(),
++        n,
++        n_specific,
++        bark_axis: bark_axis(),
++    }
++}
++
++/// The defined formula, written out: `Σ w_i · N'_i` from i = 0 in order,
++/// accumulator from 0.0, one division.
++fn formula(n: f64, n_specific: &[f64]) -> f64 {
++    let mut sum = 0.0;
++    for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {
++        sum += w * v;
++    }
++    sum / n
++}
++
++fn ramp(seed: usize) -> Vec<f64> {
++    (0..240)
++        .map(|i| 0.05 + ((i * 7 + seed * 13) % 29) as f64 * 0.04)
++        .collect()
++}
++
++// ---------------------------------------------------------------- T2
++
++/// T2: with specific loudness only up to 15.8 Bark (g = 1) and `n = Σ
++/// 0.1·N'_i`, S is `0.11 · Σ z_i N'_i / Σ N'_i`.
++#[test]
++fn t2_below_15_8_bark_matches_closed_form() {
++    let z = bark_axis();
++    let mut n_specific = ramp(3);
++    n_specific[158..].fill(0.0);
++    let mut n = 0.0;
++    for &v in &n_specific {
++        n += 0.1 * v;
++    }
++    let (mut zn, mut sum_n) = (0.0, 0.0);
++    for (&zi, &v) in z.iter().zip(&n_specific) {
++        zn += zi * v;
++        sum_n += v;
++    }
++    let want = 0.11 * zn / sum_n;
++    let got = st(n, n_specific).sharpness_din().unwrap();
++    let rel = ((got - want) / want).abs();
++    assert!(
++        rel <= 1e-13,
++        "S = {got:e}, closed form {want:e}, rel {rel:e}"
++    );
++}
++
++/// T2: a single nonzero point gives `(w_i · v) / n` bit for bit.
++#[test]
++fn t2_single_point_equals_weight_times_value_over_n_bitwise() {
++    let (n, v) = (1.7, 3.3);
++    for i in [0, 1, 100, 157, 158, 200, 239] {
++        let mut n_specific = vec![0.0; 240];
++        n_specific[i] = v;
++        let got = st(n, n_specific).sharpness_din().unwrap();
++        let want = (SHARPNESS_DIN_W[i] * v) / n;
++        assert_eq!(got.to_bits(), want.to_bits(), "i={i}: {got:e} vs {want:e}");
++    }
++}
++
++/// T2: uniform specific loudness against an expectation computed here from
++/// the DIN 45692 weighting with a run-time `exp`, independent of the table.
++#[test]
++fn t2_uniform_specific_loudness_matches_independent_exp() {
++    let (n, c) = (4.0, 0.8);
++    let mut want = 0.0;
++    for i in 0..240 {
++        let z = 0.1 + (24.0 - 0.1) * i as f64 / 239.0;
++        let g = if z > 15.8 {
++            0.15 * (0.42 * (z - 15.8)).exp() + 0.85
++        } else {
++            1.0
++        };
++        want += 0.11 * 0.1 * g * z * c;
++    }
++    want /= n;
++    let got = st(n, vec![c; 240]).sharpness_din().unwrap();
++    let rel = ((got - want) / want).abs();
++    assert!(rel <= 1e-12, "S = {got:e}, want {want:e}, rel {rel:e}");
++}
++
++/// T2: each frame of a time-varying result equals its column taken alone as
++/// a stationary result, bit for bit (guards the row-major indexing).
++#[test]
++fn t2_time_varying_frames_match_stationary_columns_bitwise() {
++    let n = vec![0.7, 2.5, 11.0];
++    let columns = [ramp(0), ramp(1), ramp(2)];
++    assert_ne!(columns[0], columns[1]);
++    let got = tv(n.clone(), &columns).sharpness_din().unwrap();
++    assert_eq!(got.len(), 3);
++    for (j, column) in columns.iter().enumerate() {
++        let want = st(n[j], column.clone()).sharpness_din().unwrap();
++        assert_eq!(got[j].to_bits(), want.to_bits(), "frame {j}");
++    }
++}
++
++// ---------------------------------------------------------------- T3
++
++const BELOW_0_1: [f64; 3] = [0.0, -0.0, 0.09999999999999999];
++
++/// T3: `N = 0`, `N = -0.0` and the float just below 0.1 give `+0.0`.
++#[test]
++fn t3_total_below_0_1_gives_positive_zero() {
++    assert_eq!(BELOW_0_1[2], 0.1f64.next_down());
++    for n in BELOW_0_1 {
++        let s = st(n, vec![0.5; 240]).sharpness_din().unwrap();
++        assert_eq!(s.to_bits(), 0, "stationary n={n:e}: {s:e}");
++    }
++    let columns = vec![vec![0.5; 240]; 3];
++    let s = tv(BELOW_0_1.to_vec(), &columns).sharpness_din().unwrap();
++    for (j, s) in s.iter().enumerate() {
++        assert_eq!(s.to_bits(), 0, "time-varying frame {j}: {s:e}");
++    }
++}
++
++/// T3: `N = 0.1` and the float just above follow the formula and are not 0.
++#[test]
++fn t3_total_at_and_above_0_1_follows_formula() {
++    let at_and_above = [0.1, 0.1f64.next_up()];
++    let column = ramp(5);
++    for n in at_and_above {
++        let s = st(n, column.clone()).sharpness_din().unwrap();
++        let want = formula(n, &column);
++        assert!(s != 0.0, "stationary n={n:e}");
++        assert_eq!(s.to_bits(), want.to_bits(), "stationary n={n:e}");
++    }
++    let columns = vec![column.clone(); 2];
++    let s = tv(at_and_above.to_vec(), &columns).sharpness_din().unwrap();
++    for (j, (&s, n)) in s.iter().zip(at_and_above).enumerate() {
++        assert!(s != 0.0, "time-varying frame {j}");
++        assert_eq!(s.to_bits(), formula(n, &column).to_bits(), "frame {j}");
++    }
++}
++
++/// T3: below 0.1 sone, even 1e306 everywhere gives 0 and no `Overflow`.
++#[test]
++fn t3_total_below_0_1_with_huge_specific_loudness_gives_zero() {
++    for n in BELOW_0_1 {
++        assert_eq!(st(n, vec![1e306; 240]).sharpness_din(), Ok(0.0), "n={n:e}");
++    }
++    let columns = vec![vec![1e306; 240]; 3];
++    let s = tv(BELOW_0_1.to_vec(), &columns).sharpness_din().unwrap();
++    assert!(s.iter().all(|s| s.to_bits() == 0), "{s:?}");
++}
++
++// ---------------------------------------------------------------- T4
++
++const NON_FINITE: [f64; 3] = [f64::NAN, f64::INFINITY, f64::NEG_INFINITY];
++const NEGATIVE: [f64; 3] = [-1.0, -f64::MIN_POSITIVE, -f64::MAX];
++
++#[test]
++fn t4_stationary_with_239_values_is_shape() {
++    for len in [239, 241, 0] {
++        assert_eq!(
++            st(1.0, vec![0.5; len]).sharpness_din(),
++            Err(Shape {
++                frames: 1,
++                n_specific_len: len
++            })
++        );
++    }
++}
++
++#[test]
++fn t4_time_varying_length_mismatch_is_shape() {
++    for len in [479, 481, 240] {
++        assert_eq!(
++            tv_raw(vec![1.0, 1.0], vec![0.5; len]).sharpness_din(),
++            Err(Shape {
++                frames: 2,
++                n_specific_len: len
++            })
++        );
++    }
++}
++
++#[test]
++fn t4_zero_frames_with_nonempty_specific_is_shape() {
++    assert_eq!(
++        tv_raw(vec![], vec![0.5; 240]).sharpness_din(),
++        Err(Shape {
++            frames: 0,
++            n_specific_len: 240
++        })
++    );
++}
++
++#[test]
++fn t4_zero_frames_with_empty_specific_is_empty() {
++    assert_eq!(tv_raw(vec![], vec![]).sharpness_din(), Ok(vec![]));
++}
++
++/// NaN, +inf and -inf in `n` and in the specific loudness, stationary and
++/// time-varying (bad value in the second frame).
++#[test]
++fn t4_non_finite_values_are_reported_with_their_position() {
++    for bad in NON_FINITE {
++        assert_eq!(
++            st(bad, vec![0.5; 240]).sharpness_din(),
++            Err(NonFinite {
++                frame: 0,
++                bark: None
++            }),
++            "n={bad}"
++        );
++        let mut column = vec![0.5; 240];
++        column[5] = bad;
++        assert_eq!(
++            st(1.0, column.clone()).sharpness_din(),
++            Err(NonFinite {
++                frame: 0,
++                bark: Some(5)
++            }),
++            "N'[5]={bad}"
++        );
++        let good = vec![0.5; 240];
++        assert_eq!(
++            tv(vec![1.0, bad], &[good.clone(), good.clone()]).sharpness_din(),
++            Err(NonFinite {
++                frame: 1,
++                bark: None
++            }),
++            "n[1]={bad}"
++        );
++        assert_eq!(
++            tv(vec![1.0, 1.0], &[good, column]).sharpness_din(),
++            Err(NonFinite {
++                frame: 1,
++                bark: Some(5)
++            }),
++            "frame 1 N'[5]={bad}"
++        );
++    }
++}
++
++#[test]
++fn t4_negative_values_are_reported_with_their_position() {
++    for bad in NEGATIVE {
++        assert_eq!(
++            st(bad, vec![0.5; 240]).sharpness_din(),
++            Err(Negative {
++                frame: 0,
++                bark: None
++            }),
++            "n={bad}"
++        );
++        let mut column = vec![0.5; 240];
++        column[239] = bad;
++        assert_eq!(
++            st(1.0, column.clone()).sharpness_din(),
++            Err(Negative {
++                frame: 0,
++                bark: Some(239)
++            }),
++            "N'[239]={bad}"
++        );
++        let good = vec![0.5; 240];
++        assert_eq!(
++            tv(vec![1.0, bad], &[good.clone(), good.clone()]).sharpness_din(),
++            Err(Negative {
++                frame: 1,
++                bark: None
++            }),
++            "n[1]={bad}"
++        );
++        assert_eq!(
++            tv(vec![1.0, 1.0], &[good, column]).sharpness_din(),
++            Err(Negative {
++                frame: 1,
++                bark: Some(239)
++            }),
++            "frame 1 N'[239]={bad}"
++        );
++    }
++}
++
++#[test]
++fn t4_negative_zero_is_not_an_error() {
++    let mut column = vec![0.5; 240];
++    column[0] = -0.0;
++    column[200] = -0.0;
++    assert_eq!(
++        st(-0.0, column.clone()).sharpness_din().map(f64::to_bits),
++        Ok(0)
++    );
++    let s = st(1.0, column.clone()).sharpness_din().unwrap();
++    assert_eq!(s.to_bits(), formula(1.0, &column).to_bits());
++    let s = tv(vec![-0.0, 1.0], &[column.clone(), column]).sharpness_din();
++    assert!(s.is_ok(), "{s:?}");
++}
++
++#[test]
++fn t4_negative_infinity_is_non_finite_not_negative() {
++    assert_eq!(
++        st(f64::NEG_INFINITY, vec![0.5; 240]).sharpness_din(),
++        Err(NonFinite {
++            frame: 0,
++            bark: None
++        })
++    );
++    let mut column = vec![0.5; 240];
++    column[42] = f64::NEG_INFINITY;
++    assert_eq!(
++        st(1.0, column).sharpness_din(),
++        Err(NonFinite {
++            frame: 0,
++            bark: Some(42)
++        })
++    );
++}
++
++/// T4 order: frame 0 would overflow, frame 1 has a NaN: validation of every
++/// frame comes first, so the NaN is reported.
++#[test]
++fn t4_later_non_finite_precedes_earlier_overflow() {
++    let mut nan_column = vec![0.5; 240];
++    nan_column[3] = f64::NAN;
++    let result = tv(vec![0.1, 1.0], &[vec![1e306; 240], nan_column]).sharpness_din();
++    assert_eq!(
++        result,
++        Err(NonFinite {
++            frame: 1,
++            bark: Some(3)
++        })
++    );
++}
++
++/// T4 order: in one frame `n` is checked before the specific loudness.
++#[test]
++fn t4_total_is_checked_before_specific_loudness() {
++    let mut column = vec![0.5; 240];
++    column[0] = -1.0;
++    assert_eq!(
++        st(f64::NAN, column.clone()).sharpness_din(),
++        Err(NonFinite {
++            frame: 0,
++            bark: None
++        })
++    );
++    column[0] = f64::NAN;
++    assert_eq!(
++        st(-1.0, column.clone()).sharpness_din(),
++        Err(Negative {
++            frame: 0,
++            bark: None
++        })
++    );
++    let good = vec![0.5; 240];
++    assert_eq!(
++        tv(vec![1.0, -1.0], &[good, column]).sharpness_din(),
++        Err(Negative {
++            frame: 1,
++            bark: None
++        })
++    );
++}
++
++/// T4 order: of two bad points in one frame, the smaller Bark index wins,
++/// whatever the kind of each.
++#[test]
++fn t4_two_bad_points_report_the_smaller_bark() {
++    let mut column = vec![0.5; 240];
++    column[10] = -1.0;
++    column[200] = f64::NAN;
++    assert_eq!(
++        st(1.0, column.clone()).sharpness_din(),
++        Err(Negative {
++            frame: 0,
++            bark: Some(10)
++        })
++    );
++    column[10] = f64::INFINITY;
++    column[200] = -1.0;
++    assert_eq!(
++        st(1.0, column.clone()).sharpness_din(),
++        Err(NonFinite {
++            frame: 0,
++            bark: Some(10)
++        })
++    );
++    let good = vec![0.5; 240];
++    assert_eq!(
++        tv(vec![1.0, 1.0], &[good, column]).sharpness_din(),
++        Err(NonFinite {
++            frame: 1,
++            bark: Some(10)
++        })
++    );
++}
++
++/// T4: `N = 0.1` with 1e306 at all 240 points overflows the quotient.
++#[test]
++fn t4_overflow_at_0_1_with_1e306_everywhere() {
++    assert_eq!(
++        st(0.1, vec![1e306; 240]).sharpness_din(),
++        Err(Overflow { frame: 0 })
++    );
++    let result = tv(vec![1.0, 0.1], &[vec![0.5; 240], vec![1e306; 240]]).sharpness_din();
++    assert_eq!(result, Err(Overflow { frame: 1 }));
++}
++
++// ---------------------------------------------------------------- numeric_fault
++
++/// The mapping of `numeric_fault` (`SharpnessInputError` of the signal
++/// functions to `InternalNumericFault` at stage `Output`), one call per
++/// variant, field by field.
++#[test]
++fn numeric_fault_maps_every_variant_to_internal_numeric_fault_at_output() {
++    use super::numeric_fault;
++    use crate::error::{NumericFaultReason, NumericFaultStage, SoneflowError};
++    let cases = [
++        (
++            Overflow { frame: 7 },
++            NumericFaultReason::AboveValidDomain,
++            7,
++            None,
++        ),
++        (
++            NonFinite {
++                frame: 3,
++                bark: Some(12),
++            },
++            NumericFaultReason::NonFinite,
++            3,
++            Some(12),
++        ),
++        (
++            Negative {
++                frame: 5,
++                bark: None,
++            },
++            NumericFaultReason::NegativeDomain,
++            5,
++            None,
++        ),
++        (
++            Shape {
++                frames: 2,
++                n_specific_len: 7,
++            },
++            NumericFaultReason::AboveValidDomain,
++            0,
++            None,
++        ),
++    ];
++    for (error, reason, index, band) in cases {
++        match numeric_fault(error) {
++            SoneflowError::InternalNumericFault {
++                stage,
++                reason: got_reason,
++                index: got_index,
++                band: got_band,
++            } => {
++                assert_eq!(stage, NumericFaultStage::Output, "{error:?}");
++                assert_eq!(got_reason, reason, "{error:?}");
++                assert_eq!(got_index, index, "{error:?}");
++                assert_eq!(got_band, band, "{error:?}");
++            }
++            other => panic!("{error:?} mapped to {other:?}"),
++        }
++    }
++}
+diff --git a/soneflow/src/tables_sharpness.rs b/soneflow/src/tables_sharpness.rs
+new file mode 100644
+index 0000000..b265d6a
+--- /dev/null
++++ b/soneflow/src/tables_sharpness.rs
+@@ -0,0 +1,246 @@
++//! GENERATED by tools/gen_sharpness_weights.py -- do not edit by hand.
++//! DIN 45692 sharpness weights: w[i] = ((0.11 * 0.1) * g(z[i])) * z[i], z[i] = 0.1 + (24.0 - 0.1) * i / 239.0, g(z) = 0.15 * exp(0.42 * (z - 15.8)) + 0.85 for z > 15.8, else 1.0.
++
++#[rustfmt::skip]
++pub const SHARPNESS_DIN_W: [f64; 240] = [
++    f64::from_bits(0x3f5205bc01a36e2f), // 0.0011 (i = 0)
++    f64::from_bits(0x3f6205bc01a36e2f), // 0.0022 (i = 1)
++    f64::from_bits(0x3f6b089a02752547), // 0.0033000000000000004 (i = 2)
++    f64::from_bits(0x3f7205bc01a36e2e), // 0.004399999999999999 (i = 3)
++    f64::from_bits(0x3f76872b020c49bb), // 0.0055000000000000005 (i = 4)
++    f64::from_bits(0x3f7b089a02752547), // 0.006600000000000001 (i = 5)
++    f64::from_bits(0x3f7f8a0902de00d1), // 0.007699999999999999 (i = 6)
++    f64::from_bits(0x3f8205bc01a36e2f), // 0.0088 (i = 7)
++    f64::from_bits(0x3f84467381d7dbf5), // 0.0099 (i = 8)
++    f64::from_bits(0x3f86872b020c49bb), // 0.011000000000000001 (i = 9)
++    f64::from_bits(0x3f88c7e28240b781), // 0.012100000000000001 (i = 10)
++    f64::from_bits(0x3f8b089a02752547), // 0.013200000000000002 (i = 11)
++    f64::from_bits(0x3f8d495182a9930c), // 0.0143 (i = 12)
++    f64::from_bits(0x3f8f8a0902de00d3), // 0.015400000000000002 (i = 13)
++    f64::from_bits(0x3f90e5604189374c), // 0.0165 (i = 14)
++    f64::from_bits(0x3f9205bc01a36e2f), // 0.0176 (i = 15)
++    f64::from_bits(0x3f932617c1bda512), // 0.0187 (i = 16)
++    f64::from_bits(0x3f94467381d7dbf5), // 0.0198 (i = 17)
++    f64::from_bits(0x3f9566cf41f212d8), // 0.020900000000000002 (i = 18)
++    f64::from_bits(0x3f96872b020c49bb), // 0.022000000000000002 (i = 19)
++    f64::from_bits(0x3f97a786c226809e), // 0.023100000000000002 (i = 20)
++    f64::from_bits(0x3f98c7e28240b781), // 0.024200000000000003 (i = 21)
++    f64::from_bits(0x3f99e83e425aee63), // 0.0253 (i = 22)
++    f64::from_bits(0x3f9b089a02752547), // 0.026400000000000003 (i = 23)
++    f64::from_bits(0x3f9c28f5c28f5c28), // 0.027499999999999997 (i = 24)
++    f64::from_bits(0x3f9d495182a9930d), // 0.028600000000000004 (i = 25)
++    f64::from_bits(0x3f9e69ad42c3c9f0), // 0.029700000000000004 (i = 26)
++    f64::from_bits(0x3f9f8a0902de00d2), // 0.0308 (i = 27)
++    f64::from_bits(0x3fa05532617c1bdb), // 0.031900000000000005 (i = 28)
++    f64::from_bits(0x3fa0e5604189374c), // 0.033 (i = 29)
++    f64::from_bits(0x3fa1758e219652be), // 0.034100000000000005 (i = 30)
++    f64::from_bits(0x3fa205bc01a36e2f), // 0.0352 (i = 31)
++    f64::from_bits(0x3fa295e9e1b089a0), // 0.0363 (i = 32)
++    f64::from_bits(0x3fa32617c1bda512), // 0.0374 (i = 33)
++    f64::from_bits(0x3fa3b645a1cac083), // 0.0385 (i = 34)
++    f64::from_bits(0x3fa4467381d7dbf5), // 0.0396 (i = 35)
++    f64::from_bits(0x3fa4d6a161e4f767), // 0.04070000000000001 (i = 36)
++    f64::from_bits(0x3fa566cf41f212d8), // 0.041800000000000004 (i = 37)
++    f64::from_bits(0x3fa5f6fd21ff2e49), // 0.0429 (i = 38)
++    f64::from_bits(0x3fa6872b020c49ba), // 0.044 (i = 39)
++    f64::from_bits(0x3fa71758e219652c), // 0.0451 (i = 40)
++    f64::from_bits(0x3fa7a786c226809d), // 0.0462 (i = 41)
++    f64::from_bits(0x3fa837b4a2339c0f), // 0.0473 (i = 42)
++    f64::from_bits(0x3fa8c7e28240b780), // 0.0484 (i = 43)
++    f64::from_bits(0x3fa95810624dd2f1), // 0.049499999999999995 (i = 44)
++    f64::from_bits(0x3fa9e83e425aee63), // 0.0506 (i = 45)
++    f64::from_bits(0x3faa786c226809d4), // 0.051699999999999996 (i = 46)
++    f64::from_bits(0x3fab089a02752547), // 0.05280000000000001 (i = 47)
++    f64::from_bits(0x3fab98c7e28240b6), // 0.05389999999999999 (i = 48)
++    f64::from_bits(0x3fac28f5c28f5c28), // 0.05499999999999999 (i = 49)
++    f64::from_bits(0x3facb923a29c779b), // 0.056100000000000004 (i = 50)
++    f64::from_bits(0x3fad495182a9930c), // 0.0572 (i = 51)
++    f64::from_bits(0x3fadd97f62b6ae7e), // 0.058300000000000005 (i = 52)
++    f64::from_bits(0x3fae69ad42c3c9ed), // 0.05939999999999999 (i = 53)
++    f64::from_bits(0x3faef9db22d0e560), // 0.0605 (i = 54)
++    f64::from_bits(0x3faf8a0902de00d2), // 0.0616 (i = 55)
++    f64::from_bits(0x3fb00d1b71758e21), // 0.06269999999999999 (i = 56)
++    f64::from_bits(0x3fb05532617c1bdb), // 0.06380000000000001 (i = 57)
++    f64::from_bits(0x3fb09d495182a992), // 0.06489999999999999 (i = 58)
++    f64::from_bits(0x3fb0e5604189374c), // 0.066 (i = 59)
++    f64::from_bits(0x3fb12d77318fc505), // 0.0671 (i = 60)
++    f64::from_bits(0x3fb1758e219652bd), // 0.0682 (i = 61)
++    f64::from_bits(0x3fb1bda5119ce076), // 0.0693 (i = 62)
++    f64::from_bits(0x3fb205bc01a36e2e), // 0.07039999999999999 (i = 63)
++    f64::from_bits(0x3fb24dd2f1a9fbe7), // 0.0715 (i = 64)
++    f64::from_bits(0x3fb295e9e1b089a0), // 0.0726 (i = 65)
++    f64::from_bits(0x3fb2de00d1b71759), // 0.0737 (i = 66)
++    f64::from_bits(0x3fb32617c1bda512), // 0.0748 (i = 67)
++    f64::from_bits(0x3fb36e2eb1c432ca), // 0.0759 (i = 68)
++    f64::from_bits(0x3fb3b645a1cac083), // 0.077 (i = 69)
++    f64::from_bits(0x3fb3fe5c91d14e3c), // 0.0781 (i = 70)
++    f64::from_bits(0x3fb4467381d7dbf5), // 0.0792 (i = 71)
++    f64::from_bits(0x3fb48e8a71de69ae), // 0.08030000000000001 (i = 72)
++    f64::from_bits(0x3fb4d6a161e4f765), // 0.08139999999999999 (i = 73)
++    f64::from_bits(0x3fb51eb851eb851f), // 0.0825 (i = 74)
++    f64::from_bits(0x3fb566cf41f212d8), // 0.08360000000000001 (i = 75)
++    f64::from_bits(0x3fb5aee631f8a090), // 0.0847 (i = 76)
++    f64::from_bits(0x3fb5f6fd21ff2e49), // 0.0858 (i = 77)
++    f64::from_bits(0x3fb63f141205bc01), // 0.08689999999999999 (i = 78)
++    f64::from_bits(0x3fb6872b020c49ba), // 0.088 (i = 79)
++    f64::from_bits(0x3fb6cf41f212d773), // 0.0891 (i = 80)
++    f64::from_bits(0x3fb71758e219652c), // 0.0902 (i = 81)
++    f64::from_bits(0x3fb75f6fd21ff2e4), // 0.09129999999999999 (i = 82)
++    f64::from_bits(0x3fb7a786c226809d), // 0.0924 (i = 83)
++    f64::from_bits(0x3fb7ef9db22d0e57), // 0.09350000000000001 (i = 84)
++    f64::from_bits(0x3fb837b4a2339c0e), // 0.09459999999999999 (i = 85)
++    f64::from_bits(0x3fb87fcb923a29c8), // 0.09570000000000001 (i = 86)
++    f64::from_bits(0x3fb8c7e28240b780), // 0.0968 (i = 87)
++    f64::from_bits(0x3fb90ff972474539), // 0.0979 (i = 88)
++    f64::from_bits(0x3fb95810624dd2f2), // 0.099 (i = 89)
++    f64::from_bits(0x3fb9a027525460ab), // 0.10010000000000001 (i = 90)
++    f64::from_bits(0x3fb9e83e425aee63), // 0.1012 (i = 91)
++    f64::from_bits(0x3fba305532617c1c), // 0.1023 (i = 92)
++    f64::from_bits(0x3fba786c226809d4), // 0.10339999999999999 (i = 93)
++    f64::from_bits(0x3fbac083126e978e), // 0.10450000000000001 (i = 94)
++    f64::from_bits(0x3fbb089a02752547), // 0.10560000000000001 (i = 95)
++    f64::from_bits(0x3fbb50b0f27bb2fe), // 0.10669999999999999 (i = 96)
++    f64::from_bits(0x3fbb98c7e28240b7), // 0.10779999999999999 (i = 97)
++    f64::from_bits(0x3fbbe0ded288ce70), // 0.1089 (i = 98)
++    f64::from_bits(0x3fbc28f5c28f5c2a), // 0.11000000000000001 (i = 99)
++    f64::from_bits(0x3fbc710cb295e9e2), // 0.1111 (i = 100)
++    f64::from_bits(0x3fbcb923a29c7799), // 0.11219999999999998 (i = 101)
++    f64::from_bits(0x3fbd013a92a30553), // 0.1133 (i = 102)
++    f64::from_bits(0x3fbd495182a9930c), // 0.1144 (i = 103)
++    f64::from_bits(0x3fbd916872b020c5), // 0.1155 (i = 104)
++    f64::from_bits(0x3fbdd97f62b6ae7e), // 0.11660000000000001 (i = 105)
++    f64::from_bits(0x3fbe219652bd3c35), // 0.11769999999999999 (i = 106)
++    f64::from_bits(0x3fbe69ad42c3c9ef), // 0.1188 (i = 107)
++    f64::from_bits(0x3fbeb1c432ca57a7), // 0.11989999999999999 (i = 108)
++    f64::from_bits(0x3fbef9db22d0e561), // 0.12100000000000001 (i = 109)
++    f64::from_bits(0x3fbf41f212d7731a), // 0.12210000000000001 (i = 110)
++    f64::from_bits(0x3fbf8a0902de00d1), // 0.12319999999999999 (i = 111)
++    f64::from_bits(0x3fbfd21ff2e48e8a), // 0.1243 (i = 112)
++    f64::from_bits(0x3fc00d1b71758e21), // 0.12539999999999998 (i = 113)
++    f64::from_bits(0x3fc03126e978d4fe), // 0.1265 (i = 114)
++    f64::from_bits(0x3fc05532617c1bdb), // 0.12760000000000002 (i = 115)
++    f64::from_bits(0x3fc0793dd97f62b6), // 0.12869999999999998 (i = 116)
++    f64::from_bits(0x3fc09d495182a993), // 0.1298 (i = 117)
++    f64::from_bits(0x3fc0c154c985f06f), // 0.1309 (i = 118)
++    f64::from_bits(0x3fc0e5604189374c), // 0.132 (i = 119)
++    f64::from_bits(0x3fc1096bb98c7e28), // 0.1331 (i = 120)
++    f64::from_bits(0x3fc12d77318fc504), // 0.13419999999999999 (i = 121)
++    f64::from_bits(0x3fc15182a9930be1), // 0.1353 (i = 122)
++    f64::from_bits(0x3fc1758e219652bd), // 0.1364 (i = 123)
++    f64::from_bits(0x3fc199999999999a), // 0.1375 (i = 124)
++    f64::from_bits(0x3fc1bda5119ce076), // 0.1386 (i = 125)
++    f64::from_bits(0x3fc1e1b089a02752), // 0.1397 (i = 126)
++    f64::from_bits(0x3fc205bc01a36e2f), // 0.1408 (i = 127)
++    f64::from_bits(0x3fc229c779a6b50b), // 0.1419 (i = 128)
++    f64::from_bits(0x3fc24dd2f1a9fbe8), // 0.14300000000000002 (i = 129)
++    f64::from_bits(0x3fc271de69ad42c4), // 0.1441 (i = 130)
++    f64::from_bits(0x3fc295e9e1b089a0), // 0.1452 (i = 131)
++    f64::from_bits(0x3fc2b9f559b3d07d), // 0.1463 (i = 132)
++    f64::from_bits(0x3fc2de00d1b71759), // 0.1474 (i = 133)
++    f64::from_bits(0x3fc3020c49ba5e36), // 0.14850000000000002 (i = 134)
++    f64::from_bits(0x3fc32617c1bda512), // 0.1496 (i = 135)
++    f64::from_bits(0x3fc34a2339c0ebee), // 0.1507 (i = 136)
++    f64::from_bits(0x3fc36e2eb1c432ca), // 0.1518 (i = 137)
++    f64::from_bits(0x3fc3923a29c779a7), // 0.1529 (i = 138)
++    f64::from_bits(0x3fc3b645a1cac084), // 0.15400000000000003 (i = 139)
++    f64::from_bits(0x3fc3da5119ce0760), // 0.15510000000000002 (i = 140)
++    f64::from_bits(0x3fc3fe5c91d14e3b), // 0.15619999999999998 (i = 141)
++    f64::from_bits(0x3fc4226809d49518), // 0.1573 (i = 142)
++    f64::from_bits(0x3fc4467381d7dbf5), // 0.1584 (i = 143)
++    f64::from_bits(0x3fc46a7ef9db22d1), // 0.1595 (i = 144)
++    f64::from_bits(0x3fc48e8a71de69ae), // 0.16060000000000002 (i = 145)
++    f64::from_bits(0x3fc4b295e9e1b089), // 0.16169999999999998 (i = 146)
++    f64::from_bits(0x3fc4d6a161e4f766), // 0.1628 (i = 147)
++    f64::from_bits(0x3fc4faacd9e83e42), // 0.1639 (i = 148)
++    f64::from_bits(0x3fc51eb851eb851f), // 0.165 (i = 149)
++    f64::from_bits(0x3fc542c3c9eecbfc), // 0.16610000000000003 (i = 150)
++    f64::from_bits(0x3fc566cf41f212d7), // 0.1672 (i = 151)
++    f64::from_bits(0x3fc58adab9f559b4), // 0.1683 (i = 152)
++    f64::from_bits(0x3fc5aee631f8a090), // 0.1694 (i = 153)
++    f64::from_bits(0x3fc5d2f1a9fbe76d), // 0.1705 (i = 154)
++    f64::from_bits(0x3fc5f6fd21ff2e49), // 0.1716 (i = 155)
++    f64::from_bits(0x3fc61b089a027525), // 0.1727 (i = 156)
++    f64::from_bits(0x3fc63f141205bc02), // 0.1738 (i = 157)
++    f64::from_bits(0x3fc687ff8c16f1c3), // 0.17602533665002626 (i = 158)
++    f64::from_bits(0x3fc6d2f93cb98eca), // 0.178313402796553 (i = 159)
++    f64::from_bits(0x3fc7201a5e2fb0df), // 0.18066720580043857 (i = 160)
++    f64::from_bits(0x3fc76f7d5cebaf63), // 0.183089895602616 (i = 161)
++    f64::from_bits(0x3fc7c13de5f29d75), // 0.18558477142253663 (i = 162)
++    f64::from_bits(0x3fc81578f5ea7e5d), // 0.18815528876892787 (i = 163)
++    f64::from_bits(0x3fc86c4ce8dc2086), // 0.19080506677733328 (i = 164)
++    f64::from_bits(0x3fc8c5d98ab0f13a), // 0.19353789588957132 (i = 165)
++    f64::from_bits(0x3fc9224028757cfc), // 0.19635774589094257 (i = 166)
++    f64::from_bits(0x3fc981a3a269b791), // 0.19926877432174853 (i = 167)
++    f64::from_bits(0x3fc9e4287ee891d0), // 0.20227533528044583 (i = 168)
++    f64::from_bits(0x3fca49f4fe30d352), // 0.20538198863655538 (i = 169)
++    f64::from_bits(0x3fcab3312f19a425), // 0.20859350967228454 (i = 170)
++    f64::from_bits(0x3fcb200704bdac84), // 0.2119148991726868 (i = 171)
++    f64::from_bits(0x3fcb90a26d2831c3), // 0.2153513939851007 (i = 172)
++    f64::from_bits(0x3fcc053169101d79), // 0.2189084780695614 (i = 173)
++    f64::from_bits(0x3fcc7de424ad685d), // 0.22259189406287563 (i = 174)
++    f64::from_bits(0x3fccfaed11b5f554), // 0.22640765538009566 (i = 175)
++    f64::from_bits(0x3fcd7c81028f8241), // 0.23036205887821562 (i = 176)
++    f64::from_bits(0x3fce02d746c4f59e), // 0.23446169810806067 (i = 177)
++    f64::from_bits(0x3fce8e29c8cdf6b4), // 0.2387134771815248 (i = 178)
++    f64::from_bits(0x3fcf1eb52d386ee2), // 0.2431246252825679 (i = 179)
++    f64::from_bits(0x3fcfb4b8f3444980), // 0.2477027118516837 (i = 180)
++    f64::from_bits(0x3fd0283bcb8143eb), // 0.2524556624749141 (i = 181)
++    f64::from_bits(0x3fd0791b5a84c416), // 0.2573917755099172 (i = 182)
++    f64::from_bits(0x3fd0cd1f97e897f3), // 0.2625197394830813 (i = 183)
++    f64::from_bits(0x3fd1246eab65429c), // 0.26784865129324387 (i = 184)
++    f64::from_bits(0x3fd17f3087a39520), // 0.2733880352592042 (i = 185)
++    f64::from_bits(0x3fd1dd8effa30d6c), // 0.27914786304992023 (i = 186)
++    f64::from_bits(0x3fd23fb5dd1e0586), // 0.28513857453807423 (i = 187)
++    f64::from_bits(0x3fd2a5d2f7f76461), // 0.2913710996195445 (i = 188)
++    f64::from_bits(0x3fd310164ebe0bd0), // 0.2978568810432849 (i = 189)
++    f64::from_bits(0x3fd37eb22052cdfa), // 0.30460789829814383 (i = 190)
++    f64::from_bits(0x3fd3f1db06be4ae3), // 0.31163669260528887 (i = 191)
++    f64::from_bits(0x3fd469c81344b436), // 0.31895639306714274 (i = 192)
++    f64::from_bits(0x3fd4e6b2ebc61896), // 0.3265807440260543 (i = 193)
++    f64::from_bits(0x3fd568d7e97a8407), // 0.33452413368837636 (i = 194)
++    f64::from_bits(0x3fd5f0763919f6b9), // 0.34280162407217635 (i = 195)
++    f64::from_bits(0x3fd67dcffc80eddf), // 0.35142898233945447 (i = 196)
++    f64::from_bits(0x3fd7112a6de3000a), // 0.36042271357655464 (i = 197)
++    f64::from_bits(0x3fd7aace049dda56), // 0.36980009508935063 (i = 198)
++    f64::from_bits(0x3fd84b069bbfc2ae), // 0.3795792122828442 (i = 199)
++    f64::from_bits(0x3fd8f2239a55a463), // 0.3897789961980093 (i = 200)
++    f64::from_bits(0x3fd9a0781d9594f6), // 0.40041926278202256 (i = 201)
++    f64::from_bits(0x3fda565b24fbb687), // 0.4115207539715375 (i = 202)
++    f64::from_bits(0x3fdb1427c0705ba2), // 0.4231051806722751 (i = 203)
++    f64::from_bits(0x3fdbda3d408f5d23), // 0.4351952677220245 (i = 204)
++    f64::from_bits(0x3fdca8ff6929abcf), // 0.4478148009281399 (i = 205)
++    f64::from_bits(0x3fdd80d6a61b4a29), // 0.4609886762747544 (i = 206)
++    f64::from_bits(0x3fde623042911003), // 0.47474295139932127 (i = 207)
++    f64::from_bits(0x3fdf4d7ea2dad779), // 0.4891048994426153 (i = 208)
++    f64::from_bits(0x3fe0219cc0740166), // 0.5041030653810992 (i = 209)
++    f64::from_bits(0x3fe0a1ef15c6d4c4), // 0.5197673249555455 (i = 210)
++    f64::from_bits(0x3fe127f7e45b9380), // 0.5361289463149745 (i = 211)
++    f64::from_bits(0x3fe1b3fbcd51a312), // 0.5532206545004519 (i = 212)
++    f64::from_bits(0x3fe24642a428e9eb), // 0.5710766988989325 (i = 213)
++    f64::from_bits(0x3fe2df1794a38287), // 0.5897329238033117 (i = 214)
++    f64::from_bits(0x3fe37ec94a65e9e0), // 0.6092268422210587 (i = 215)
++    f64::from_bits(0x3fe425aa1a6a1e37), // 0.6295977130802787 (i = 216)
++    f64::from_bits(0x3fe4d4102e5b13d1), // 0.6508866219888835 (i = 217)
++    f64::from_bits(0x3fe58a55b1eeddce), // 0.6731365657096207 (i = 218)
++    f64::from_bits(0x3fe648d90256ef00), // 0.6963925405211455 (i = 219)
++    f64::from_bits(0x3fe70ffcdfdee8c8), // 0.7207016346431141 (i = 220)
++    f64::from_bits(0x3fe7e028a1d38923), // 0.7461131249113219 (i = 221)
++    f64::from_bits(0x3fe8b9c86ccc76a6), // 0.7726785778974843 (i = 222)
++    f64::from_bits(0x3fe99d4d6b74deaf), // 0.8004519556770527 (i = 223)
++    f64::from_bits(0x3fea8b2e09f0218f), // 0.8294897264577673 (i = 224)
++    f64::from_bits(0x3feb83e633f91e65), // 0.8598509802913666 (i = 225)
++    f64::from_bits(0x3fec87f795dc122f), // 0.8915975501009309 (i = 226)
++    f64::from_bits(0x3fed97e9e06c760e), // 0.9247941382670335 (i = 227)
++    f64::from_bits(0x3feeb44b1019cb4e), // 0.9595084490268648 (i = 228)
++    f64::from_bits(0x3fefddafb747dcb7), // 0.9958113269521139 (i = 229)
++    f64::from_bits(0x3ff08a59a60853bf), // 1.0337769017835254 (i = 230)
++    f64::from_bits(0x3ff12cfc3ccbec0f), // 1.0734827399126095 (i = 231)
++    f64::from_bits(0x3ff1d714ba8cceb3), // 1.1150100028143413 (i = 232)
++    f64::from_bits(0x3ff288fc2b703b39), // 1.1584436127483981 (i = 233)
++    f64::from_bits(0x3ff3430fbba7cfa3), // 1.2038724260610045 (i = 234)
++    f64::from_bits(0x3ff405b0e818ea13), // 1.2513894144345883 (i = 235)
++    f64::from_bits(0x3ff4d145b13f25f1), // 1.3010918544481422 (i = 236)
++    f64::from_bits(0x3ff5a638d06409f3), // 1.353081525827858 (i = 237)
++    f64::from_bits(0x3ff684f9ef47297f), // 1.4074649187847112 (i = 238)
++    f64::from_bits(0x3ff76dfde2533aef), // 1.4643534508538172 (i = 239)
++];
+diff --git a/soneflow/src/zwtv/stream/checked.rs b/soneflow/src/zwtv/stream/checked.rs
+index 8a1afb8..3bc137a 100644
+--- a/soneflow/src/zwtv/stream/checked.rs
++++ b/soneflow/src/zwtv/stream/checked.rs
+@@ -122,9 +122,15 @@ pub(super) fn push_checked_range_on_kernel(
+         };
+         if let Some(levels) = levels {
+             let was_fault = transaction;
+-            let (out, quality) = sink.rest();
+-            sink.written +=
+-                emitter.on_levels(levels, *consumed_samples, &mut transaction, out, quality);
++            let (out, quality, sharpness) = sink.rest();
++            sink.written += emitter.on_levels(
++                levels,
++                *consumed_samples,
++                &mut transaction,
++                out,
++                quality,
++                sharpness,
++            );
+             if transaction && !was_fault {
+                 kernel.reset();
+             }
+diff --git a/soneflow/src/zwtv/stream/emitter.rs b/soneflow/src/zwtv/stream/emitter.rs
+index 0161485..a93c18c 100644
+--- a/soneflow/src/zwtv/stream/emitter.rs
++++ b/soneflow/src/zwtv/stream/emitter.rs
+@@ -2,8 +2,9 @@
+ use super::diagnostics::{DiagnosticState, FrameQualityV1, Incident};
+ use super::frame::{FrameFlags, StreamFrame, N_WARMUP_FRAMES};
+ use super::nl_stage::NlStage;
+-use crate::core::calc_slopes::calc_slopes_n_only;
++use crate::core::calc_slopes::{calc_slopes_into, calc_slopes_n_only};
+ use crate::core::main_loudness::main_loudness_clamped;
++use crate::core::sharpness::sharpness_din;
+ use crate::numeric_guard::{
+     classify_nonnegative_bounded, validate_core, DomainFault, TW_INPUT_MAX,
+ };
+@@ -60,6 +61,11 @@ pub(super) struct FrameEmitter {
+     emitted_internal: u64,
+     pending: FrameFlags,
+     pub(super) diagnostics: DiagnosticState,
++    /// The 240 specific-loudness values of the last internal frame computed
++    /// for a sharpness call. Only an output frame of a sharpness call writes
++    /// it, and only the same emission reads it back (see `frame_sharpness`),
++    /// so it carries nothing from frame to frame and `reset` leaves it.
++    spec: [f64; 240],
+ }
+ 
+ pub(super) type Fault = (u32, usize, DomainFault);
+@@ -87,6 +93,11 @@ impl FrameEmitter {
+             _ => panic!("test stage"),
+         }
+     }
++    /// The internal frame counter, for tests that exhaust the timeline.
++    #[cfg(test)]
++    pub(super) fn emitted_internal_mut(&mut self) -> &mut u64 {
++        &mut self.emitted_internal
++    }
+     pub(super) fn new(field: FieldType, avx2: bool, creation_invalid: bool) -> Self {
+         Self {
+             field,
+@@ -96,6 +107,7 @@ impl FrameEmitter {
+             emitted_internal: 0,
+             pending: FrameFlags::default(),
+             diagnostics: DiagnosticState::new(creation_invalid),
++            spec: [0.0; 240],
+         }
+     }
+ 
+@@ -184,6 +196,7 @@ impl FrameEmitter {
+         transaction: &mut bool,
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
++        sharpness: Option<&mut [f64]>,
+     ) -> usize {
+         let mut current = CoreSlot {
+             values: [0.0; 21],
+@@ -215,7 +228,16 @@ impl FrameEmitter {
+             current.values = [0.0; 21];
+         }
+         let written = match self.held_core.take() {
+-            Some(held) => self.emit(held, &mut current, true, sample, transaction, out, quality),
++            Some(held) => self.emit(
++                held,
++                &mut current,
++                true,
++                sample,
++                transaction,
++                out,
++                quality,
++                sharpness,
++            ),
+             None => 0,
+         };
+         self.held_core = Some(current);
+@@ -267,6 +289,7 @@ impl FrameEmitter {
+         due: DownstreamDue,
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
++        sharpness: Option<&mut [f64]>,
+     ) -> D0Emit {
+         #[cfg(test)]
+         super::test_stream_hooks::record_d0_on_levels();
+@@ -276,7 +299,15 @@ impl FrameEmitter {
+             self.check_due_d0(sample, due, &mut current, &mut transaction);
+         }
+         let written = match self.held_core.take() {
+-            Some(held) => self.emit_d0(held, &mut current, sample, &mut transaction, out, quality),
++            Some(held) => self.emit_d0(
++                held,
++                &mut current,
++                sample,
++                &mut transaction,
++                out,
++                quality,
++                sharpness,
++            ),
+             None => 0,
+         };
+         self.held_core = Some(current);
+@@ -339,6 +370,7 @@ impl FrameEmitter {
+         transaction: &mut bool,
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
++        sharpness: Option<&mut [f64]>,
+     ) -> usize {
+         if let Err(fault) = self.validate_numeric() {
+             self.fault(sample, fault, transaction);
+@@ -348,17 +380,75 @@ impl FrameEmitter {
+             tainted: false,
+         };
+         match self.held_core.take() {
+-            Some(held) => self.emit(held, &mut next, false, sample, transaction, out, quality),
++            Some(held) => self.emit(
++                held,
++                &mut next,
++                false,
++                sample,
++                transaction,
++                out,
++                quality,
++                sharpness,
++            ),
+             None => 0,
+         }
+     }
+ 
++    /// Whether the internal frame about to be emitted needs its 240 values:
++    /// a sharpness call writes it as an output frame.
++    #[inline(always)]
++    fn wants_spec(&self, sharpness: bool) -> bool {
++        sharpness && self.emitted_internal.is_multiple_of(OUT_DECIM as u64)
++    }
++
++    /// Total loudness of `nl` (`calc_slopes_n_only`); with `with_spec`, also
++    /// its 240 specific-loudness values into `self.spec` (`calc_slopes_into`,
++    /// the same total bits).
++    #[inline(always)]
++    fn slopes(&mut self, nl: &[f64; 21], with_spec: bool) -> f64 {
++        if with_spec {
++            self.slopes_with_spec(nl)
++        } else {
++            calc_slopes_n_only(nl)
++        }
++    }
++
++    #[inline]
++    fn slopes_with_spec(&mut self, nl: &[f64; 21]) -> f64 {
++        let total = calc_slopes_into(nl, &mut self.spec);
++        #[cfg(test)]
++        super::test_stream_hooks::record_spec_calc(total);
++        total
++    }
++
++    /// DIN 45692 sharpness of the output frame just written with `n_visible`
++    /// (its `StreamFrame.n`). Below 0.1 sone, which covers tainted, failed
++    /// and fault-fallback frames (`n_visible = 0`), the core returns 0
++    /// without reading `self.spec`; otherwise this frame computed `self.spec`
++    /// in this emission.
++    #[inline]
++    fn frame_sharpness(&self, n_visible: f64) -> f64 {
++        // `None` (a quotient that is not finite) is unreachable by inference,
++        // so it writes 0.0 without touching diagnostics or quality records:
++        // the last step of the temporal weighting is `y_fast = bf.0 * total
++        // + bf.1 * y_fast` with non-negative state, so `n >= 0.47 * bf.0 *
++        // total ~= 0.00278 * total` (`bf.0 = 1 - exp(-1/168)`,
++        // `zwtv/temporal_weighting.rs`, `advance`), and the numerator is at
++        // most `max(w_i) * Σ N'_i`. If `Σ 0.1 * N'_i <= k * total`, then
++        // `S <= 5290 * k` whatever the magnitude (WP3 T9 checks both
++        // premises).
++        let s = sharpness_din(n_visible, &self.spec).unwrap_or(0.0);
++        #[cfg(test)]
++        super::test_stream_hooks::record_sharpness_write(n_visible, &self.spec, s);
++        s
++    }
++
+     #[inline]
+-    fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21]) -> f64 {
++    fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21], with_spec: bool) -> f64 {
+         #[cfg(test)]
+         super::test_stream_hooks::record_d0_calculate();
+         let nl = self.nl.advance(held, next);
+-        let total = calc_slopes_n_only(&nl);
++        let total = self.slopes(&nl, with_spec);
+         self.tw.advance(total)
+     }
+ 
+@@ -371,13 +461,15 @@ impl FrameEmitter {
+         transaction: &mut bool,
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
++        sharpness: Option<&mut [f64]>,
+     ) -> usize {
+         let _ = sample;
+         let tainted = held.tainted || next.tainted;
++        let with_spec = self.wants_spec(sharpness.is_some());
+         let n = if tainted {
+             0.0
+         } else {
+-            self.calculate_d0(&held.values, &next.values)
++            self.calculate_d0(&held.values, &next.values, with_spec)
+         };
+         let internal = self.emitted_internal;
+         self.emitted_internal += 1;
+@@ -398,9 +490,10 @@ impl FrameEmitter {
+             through,
+         );
+         let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
++        let n_visible = if fallback { 0.0 } else { n };
+         out[0] = StreamFrame {
+             t_frame_index: index,
+-            n: if fallback { 0.0 } else { n },
++            n: n_visible,
+             n_phon: if fallback { 0.0 } else { sone2phon(n) },
+             flags,
+             _reserved: 0,
+@@ -408,10 +501,18 @@ impl FrameEmitter {
+         if let Some(quality) = quality {
+             quality[0] = record;
+         }
++        if let Some(sharpness) = sharpness {
++            sharpness[0] = self.frame_sharpness(n_visible);
++        }
+         1
+     }
+ 
+-    fn calculate(&mut self, held: &[f64; 21], next: &[f64; 21]) -> Result<f64, Fault> {
++    fn calculate(
++        &mut self,
++        held: &[f64; 21],
++        next: &[f64; 21],
++        with_spec: bool,
++    ) -> Result<f64, Fault> {
+         #[cfg(test)]
+         super::test_stream_hooks::record_checked_calculate();
+         let nl = self
+@@ -419,7 +520,7 @@ impl FrameEmitter {
+             .advance_checked(held, next)
+             .map_err(|(b, e)| (3, b, e))?;
+         validate_core(&nl).map_err(|(b, e)| (3, b, e))?;
+-        let total = calc_slopes_n_only(&nl);
++        let total = self.slopes(&nl, with_spec);
+         classify_nonnegative_bounded(total, TW_INPUT_MAX).map_err(|e| (4, usize::MAX, e))?;
+         let n = self
+             .tw
+@@ -441,12 +542,14 @@ impl FrameEmitter {
+         transaction: &mut bool,
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
++        sharpness: Option<&mut [f64]>,
+     ) -> usize {
+         let mut tainted = held.tainted || next.tainted;
++        let with_spec = self.wants_spec(sharpness.is_some());
+         let n = if tainted {
+             0.0
+         } else {
+-            match self.calculate(&held.values, &next.values) {
++            match self.calculate(&held.values, &next.values, with_spec) {
+                 Ok(n) => n,
+                 Err(fault) => {
+                     self.fault(sample, fault, transaction);
+@@ -483,9 +586,10 @@ impl FrameEmitter {
+         // earlier, hidden tick still requires a placeholder here. This output
+         // decision must not feed back into contributor taint or clean ticks.
+         let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
++        let n_visible = if fallback { 0.0 } else { n };
+         out[0] = StreamFrame {
+             t_frame_index: index,
+-            n: if fallback { 0.0 } else { n },
++            n: n_visible,
+             n_phon: if fallback { 0.0 } else { sone2phon(n) },
+             flags,
+             _reserved: 0,
+@@ -493,6 +597,9 @@ impl FrameEmitter {
+         if let Some(quality) = quality {
+             quality[0] = record;
+         }
++        if let Some(sharpness) = sharpness {
++            sharpness[0] = self.frame_sharpness(n_visible);
++        }
+         1
+     }
+ }
+diff --git a/soneflow/src/zwtv/stream/fast.rs b/soneflow/src/zwtv/stream/fast.rs
+index 7d43e10..54c9240 100644
+--- a/soneflow/src/zwtv/stream/fast.rs
++++ b/soneflow/src/zwtv/stream/fast.rs
+@@ -161,13 +161,14 @@ impl super::ZwtvStream {
+             if emission.nonfinite_since_prev {
+                 self.emitter.raise(FrameFlags::NONFINITE_INPUT);
+             }
+-            let (out, quality) = sink.rest();
++            let (out, quality, sharpness) = sink.rest();
+             let emitted = self.emitter.on_levels_d0(
+                 emission.levels,
+                 emission.sample_ordinal,
+                 *due,
+                 out,
+                 quality,
++                sharpness,
+             );
+             *due = DownstreamDue::NONE;
+             sink.written += emitted.written;
+diff --git a/soneflow/src/zwtv/stream/mod.rs b/soneflow/src/zwtv/stream/mod.rs
+index 693155c..4a1eb34 100644
+--- a/soneflow/src/zwtv/stream/mod.rs
++++ b/soneflow/src/zwtv/stream/mod.rs
+@@ -252,6 +252,123 @@ impl ZwtvStream {
+         Ok(self.push_impl(chunk, out, Some(quality), push_hooks(chunk.len())))
+     }
+ 
++    /// Process `chunk` as [`push_with_quality`](Self::push_with_quality)
++    /// does, and also write the DIN 45692 sharpness of every written frame,
++    /// in acum, to `sharpness`.
++    ///
++    /// Returns the number of frames written; `out[i]`, `quality[i]` and
++    /// `sharpness[i]` for `i < written` belong to the same frame. The frames
++    /// and quality records are bit for bit those `push_with_quality` writes
++    /// in the same stream state, and the diagnostic state changes the same
++    /// way.
++    ///
++    /// Each written frame gets one value `S = (Σ w_i · N'_i) / N`: the 240
++    /// specific-loudness values of the same internal frame, weighted as in
++    /// [`LoudnessTimeVarying::sharpness_din`](crate::LoudnessTimeVarying::sharpness_din),
++    /// over that frame's `n`. `S = 0.0` when `n < 0.1` sone. A frame whose
++    /// quality record carries the fault-fallback bit (bit 1) has the
++    /// placeholder `n = 0` and therefore `S = 0.0` too: read the quality
++    /// record, not the value. The values peak at onsets; this is a property
++    /// of the model, not an error: the specific loudness in the numerator is
++    /// not weighted over time, while `n` in the denominator is.
++    ///
++    /// A stream created with [`new`](Self::new) (zero initial state) gives,
++    /// for any chunking, the values of
++    /// [`sharpness_din_tv`](crate::sharpness_din_tv) on the whole signal, bit
++    /// for bit, through the tail that
++    /// [`flush_with_sharpness_din`](Self::flush_with_sharpness_din) writes.
++    /// Calls may be mixed: frames written by `push` or `push_with_quality`
++    /// carry no sharpness, and the values this method writes are those it
++    /// would write had every call been this one.
++    ///
++    /// # Errors
++    ///
++    /// Every check precedes any change; on error nothing is written to any
++    /// of the three buffers, no input is consumed and the diagnostic state is
++    /// unchanged. In this order:
++    /// - [`AfterFlush`](StreamUsageError::AfterFlush) after `flush` without
++    ///   a `reset` in between;
++    /// - [`TimelineExhausted`](StreamUsageError::TimelineExhausted) if the
++    ///   chunk would run past the end of the stream timeline;
++    /// - [`OutputCapacity`](StreamUsageError::OutputCapacity) if `out` is
++    ///   shorter than [`max_frames_for_chunk`](Self::max_frames_for_chunk)`(chunk.len())`;
++    /// - [`QualityCapacity`](StreamUsageError::QualityCapacity) if `quality`
++    ///   is;
++    /// - `OutputCapacity` if `sharpness` is (the error's message names the
++    ///   frame buffer);
++    /// - the floating-point environment, at creation before at this call:
++    ///   [`UnsupportedRoundingMode`](StreamUsageError::UnsupportedRoundingMode)
++    ///   outside round-to-nearest, and
++    ///   [`UnsupportedEnvironment`](StreamUsageError::UnsupportedEnvironment)
++    ///   on targets other than x86_64 and aarch64, as for
++    ///   `push_with_quality`.
++    ///
++    /// An empty chunk passes the same checks and returns `Ok(0)`.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use soneflow::{sharpness_din_tv, FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
++    /// use std::f64::consts::{PI, SQRT_2};
++    ///
++    /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
++    /// let signal: Vec<f64> = (0..24_000)
++    ///     .map(|i| amplitude * (2.0 * PI * 4_000.0 * i as f64 / 48_000.0).sin())
++    ///     .collect();
++    ///
++    /// let mut stream = ZwtvStream::new(FieldType::Free);
++    /// let capacity = ZwtvStream::max_frames_for_chunk(480);
++    /// let mut out = vec![StreamFrame::default(); capacity];
++    /// let mut quality = vec![FrameQualityV1::default(); capacity];
++    /// let mut sharpness = vec![0.0; capacity];
++    /// let mut values = Vec::new();
++    /// for chunk in signal.chunks(480) {
++    ///     let written =
++    ///         stream.push_with_sharpness_din(chunk, &mut out, &mut quality, &mut sharpness)?;
++    ///     values.extend_from_slice(&sharpness[..written]);
++    /// }
++    /// let written = stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?;
++    /// values.extend_from_slice(&sharpness[..written]);
++    ///
++    /// let batch = sharpness_din_tv(&signal, 48_000.0, FieldType::Free)?;
++    /// assert_eq!(values.len(), batch.len());
++    /// assert!(values.iter().zip(&batch).all(|(s, b)| s.to_bits() == b.to_bits()));
++    /// assert!(*values.last().unwrap() > 0.0);
++    /// # Ok::<(), Box<dyn std::error::Error>>(())
++    /// ```
++    pub fn push_with_sharpness_din(
++        &mut self,
++        chunk: &[f64],
++        out: &mut [StreamFrame],
++        quality: &mut [FrameQualityV1],
++        sharpness: &mut [f64],
++    ) -> Result<usize, StreamUsageError> {
++        #[cfg(test)]
++        stream_hooks::begin_public_call();
++        if self.flushed {
++            return Err(StreamUsageError::AfterFlush);
++        }
++        self.check_timeline(chunk.len())?;
++        let required = Self::max_frames_for_chunk(chunk.len());
++        if out.len() < required {
++            return Err(StreamUsageError::OutputCapacity);
++        }
++        if quality.len() < required {
++            return Err(StreamUsageError::QualityCapacity);
++        }
++        if sharpness.len() < required {
++            return Err(StreamUsageError::OutputCapacity);
++        }
++        self.check_environment()?;
++        let sink = FrameSink {
++            out,
++            quality: Some(quality),
++            sharpness: Some(sharpness),
++            written: 0,
++        };
++        Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
++    }
++
+     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
+         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;
+         self.consumed_samples
+@@ -282,22 +399,34 @@ impl ZwtvStream {
+         Ok(())
+     }
+ 
++    #[inline(always)]
+     fn push_impl<H: PushHooks>(
+         &mut self,
+         chunk: &[f64],
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
++        hooks: H,
++    ) -> usize {
++        let sink = FrameSink {
++            out,
++            quality,
++            sharpness: None,
++            written: 0,
++        };
++        self.push_into(chunk, sink, hooks)
++    }
++
++    /// The body of every push: `chunk` into the buffers of `sink`.
++    fn push_into<H: PushHooks>(
++        &mut self,
++        chunk: &[f64],
++        mut sink: FrameSink<'_>,
+         mut hooks: H,
+     ) -> usize {
+         let _guard = DenormalGuard::new();
+         if chunk.is_empty() {
+             return 0;
+         }
+-        let mut sink = FrameSink {
+-            out,
+-            quality,
+-            written: 0,
+-        };
+         // A stream created outside round-to-nearest runs the whole call checked (R) on
+         // kernel. Otherwise the first block's environment read inside DenormalGuard also
+         // checks qualification.
+@@ -330,7 +459,7 @@ impl ZwtvStream {
+         stream_hooks::begin_public_call();
+         assert!(!out.is_empty());
+         self.check_timeline(0).expect("stream timeline exhausted");
+-        self.flush_impl(out, None)
++        self.flush_impl(out, None, None)
+     }
+ 
+     /// Finish the existing held slot without inventing input samples. The
+@@ -351,13 +480,88 @@ impl ZwtvStream {
+             return Err(StreamUsageError::QualityCapacity);
+         }
+         self.check_environment()?;
+-        Ok(self.flush_impl(out, Some(quality)))
++        Ok(self.flush_impl(out, Some(quality), None))
++    }
++
++    /// Finish the held slot as
++    /// [`flush_with_quality`](Self::flush_with_quality) does, and write the
++    /// DIN 45692 sharpness of the written frame, in acum, to `sharpness[0]`;
++    /// returns the number of frames written (0 or 1).
++    ///
++    /// The frame and quality record are bit for bit those
++    /// `flush_with_quality` writes. The value follows the rules of
++    /// [`push_with_sharpness_din`](Self::push_with_sharpness_din): `S = 0.0`
++    /// when `n < 0.1` sone, and for a fault-fallback frame (whose `n` is the
++    /// placeholder 0); values peak at onsets (a property of the model). With
++    /// zero initial state, the pushed and flushed values together are those
++    /// of [`sharpness_din_tv`](crate::sharpness_din_tv), bit for bit.
++    ///
++    /// # Errors
++    ///
++    /// Every check precedes any change, in this order:
++    /// [`TimelineExhausted`](StreamUsageError::TimelineExhausted);
++    /// [`OutputCapacity`](StreamUsageError::OutputCapacity) if `out` is
++    /// empty; [`QualityCapacity`](StreamUsageError::QualityCapacity) if
++    /// `quality` is; `OutputCapacity` if `sharpness` is (the error's message
++    /// names the frame buffer); then the floating-point environment as for
++    /// `push_with_sharpness_din` (`UnsupportedRoundingMode`, and
++    /// `UnsupportedEnvironment` on targets other than x86_64 and aarch64).
++    /// After a flush the checks still apply; when they pass, it returns
++    /// `Ok(0)` and writes nothing.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use soneflow::{FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
++    /// use std::f64::consts::{PI, SQRT_2};
++    ///
++    /// let amplitude = 2e-5 * 1000.0 * SQRT_2; // 60 dB SPL sine peak, Pa
++    /// // 4,824 samples = 201 internal frames: push writes 50 output frames,
++    /// // and output frame 50 (internal frame 200) stays held until flush.
++    /// let chunk: Vec<f64> = (0..4_824)
++    ///     .map(|i| amplitude * (2.0 * PI * 1_000.0 * i as f64 / 48_000.0).sin())
++    ///     .collect();
++    /// let mut stream = ZwtvStream::new(FieldType::Free);
++    /// let capacity = ZwtvStream::max_frames_for_chunk(chunk.len());
++    /// let mut out = vec![StreamFrame::default(); capacity];
++    /// let mut quality = vec![FrameQualityV1::default(); capacity];
++    /// let mut sharpness = vec![0.0; capacity];
++    /// stream.push_with_sharpness_din(&chunk, &mut out, &mut quality, &mut sharpness)?;
++    ///
++    /// let written = stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?;
++    /// assert_eq!(written, 1);
++    /// assert!(out[0].n >= 0.1 && sharpness[0] > 0.0);
++    /// // A second flush writes nothing.
++    /// assert_eq!(stream.flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)?, 0);
++    /// # Ok::<(), soneflow::StreamUsageError>(())
++    /// ```
++    pub fn flush_with_sharpness_din(
++        &mut self,
++        out: &mut [StreamFrame],
++        quality: &mut [FrameQualityV1],
++        sharpness: &mut [f64],
++    ) -> Result<usize, StreamUsageError> {
++        #[cfg(test)]
++        stream_hooks::begin_public_call();
++        self.check_timeline(0)?;
++        if out.is_empty() {
++            return Err(StreamUsageError::OutputCapacity);
++        }
++        if quality.is_empty() {
++            return Err(StreamUsageError::QualityCapacity);
++        }
++        if sharpness.is_empty() {
++            return Err(StreamUsageError::OutputCapacity);
++        }
++        self.check_environment()?;
++        Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
+     }
+ 
+     fn flush_impl(
+         &mut self,
+         out: &mut [StreamFrame],
+         quality: Option<&mut [FrameQualityV1]>,
++        sharpness: Option<&mut [f64]>,
+     ) -> usize {
+         let _guard = DenormalGuard::new();
+         #[cfg(test)]
+@@ -370,9 +574,13 @@ impl ZwtvStream {
+         if let Err((band, reason)) = self.tol.validate_numeric() {
+             self.filter_fault(band, reason, &mut transaction);
+         }
+-        let written = self
+-            .emitter
+-            .finish(self.consumed_samples, &mut transaction, out, quality);
++        let written = self.emitter.finish(
++            self.consumed_samples,
++            &mut transaction,
++            out,
++            quality,
++            sharpness,
++        );
+         if transaction {
+             self.tol.reset_numeric();
+         }
+@@ -470,4 +678,6 @@ mod containment_tests;
+ #[cfg(test)]
+ mod env_tests;
+ #[cfg(test)]
++mod sharpness_tests;
++#[cfg(test)]
+ mod tests;
+diff --git a/soneflow/src/zwtv/stream/sharpness_tests.rs b/soneflow/src/zwtv/stream/sharpness_tests.rs
+new file mode 100644
+index 0000000..8703ca0
+--- /dev/null
++++ b/soneflow/src/zwtv/stream/sharpness_tests.rs
+@@ -0,0 +1,1017 @@
++//! WP3 stage B, crate-internal tests of the stream sharpness: T6 (qualified
++//! and checked environments, cold replay, check order), T7 (sharpness does
++//! not change loudness, with faults), T7b (the 240 values are computed only
++//! for sharpness calls) and T9 (extreme inputs and the premises of the
++//! overflow bound).
++//!
++//! The checked-path reference environment is `FpEnv::DEFAULT.checked_twin()`.
++//! On x86_64 it unmasks the overflow exception, so nothing that overflows (an
++//! `f64::MAX` sample, a finite out-of-domain injection) runs under it.
++use super::*;
++use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
++use crate::numeric_guard::CORE_MAX;
++use std::f64::consts::{PI, SQRT_2};
++use std::hint::black_box;
++use stream_hooks::StreamHookEvent;
++use test_stream_hooks::{SharpnessRecord, StreamTolCounts};
++
++const FS: f64 = 48_000.0;
++const SENTINEL: f64 = f64::from_bits(0x7ff8_dead_beef_0001);
++/// The sample that gets `f64::MAX` or `NaN` in T6: inside the ninth
++/// 480-sample call, `[3_840, 4_320)`.
++const BAD_AT: usize = 4_000;
++
++fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
++    let peak = 2e-5 * 10f64.powf(db / 20.0) * SQRT_2;
++    (0..len)
++        .map(|i| peak * (2.0 * PI * freq * i as f64 / FS).sin())
++        .collect()
++}
++
++/// 1 kHz, 60 dB, 0.2 s.
++fn tone() -> Vec<f64> {
++    sine(1_000.0, 60.0, 9_600)
++}
++
++/// Deterministic white noise (xorshift64), uniform, `db` dB SPL RMS.
++fn white_noise(db: f64, len: usize) -> Vec<f64> {
++    let amplitude = 2e-5 * 10f64.powf(db / 20.0) * 3f64.sqrt();
++    let mut state = 0x9e37_79b9_7f4a_7c15_u64;
++    (0..len)
++        .map(|_| {
++            state ^= state << 13;
++            state ^= state >> 7;
++            state ^= state << 17;
++            let unit = (state >> 11) as f64 / (1u64 << 53) as f64;
++            amplitude * (2.0 * unit - 1.0)
++        })
++        .collect()
++}
++
++/// The five signals of the T6 integration test (`tests/stream_sharpness.rs`):
++/// `common::synth_signal()` written out, two 60 dB sines, a 70 dB tone burst,
++/// and silence followed by a sine.
++fn t6_signals() -> Vec<(&'static str, Vec<f64>)> {
++    let synth = (0..48_000)
++        .map(|i| {
++            let t = i as f64 / FS;
++            0.25 * (2.0 * PI * 440.0 * t).sin()
++                + 0.10 * (2.0 * PI * 1_760.0 * t).sin()
++                + 0.04 * (2.0 * PI * 6_400.0 * t).sin()
++        })
++        .collect();
++    let burst_tone = sine(1_000.0, 70.0, 480);
++    let burst = (0..24_000)
++        .map(|i| {
++            if (9_600..10_080).contains(&i) {
++                burst_tone[i - 9_600]
++            } else {
++                0.0
++            }
++        })
++        .collect();
++    let mut silence_then_sine = vec![0.0; 14_400];
++    silence_then_sine.extend(sine(1_000.0, 60.0, 19_200));
++    vec![
++        ("synthetic", synth),
++        ("sine 1 kHz 60 dB", sine(1_000.0, 60.0, 24_000)),
++        ("sine 8 kHz 60 dB", sine(8_000.0, 60.0, 24_000)),
++        ("tone burst 1 kHz 70 dB 10 ms", burst),
++        ("silence then sine", silence_then_sine),
++    ]
++}
++
++/// Index, `n` and `n_phon` bits, flags and the reserved word of a frame.
++type FrameBits = (u64, u64, u64, u32, u32);
++
++fn frame_bits(frame: &StreamFrame) -> FrameBits {
++    (
++        frame.t_frame_index,
++        frame.n.to_bits(),
++        frame.n_phon.to_bits(),
++        frame.flags.bits(),
++        frame._reserved,
++    )
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Api {
++    Legacy,
++    Quality,
++    Sharpness,
++}
++
++/// What one stream wrote: frames, quality records (not for `Legacy`),
++/// sharpness bits (`Sharpness` only), frames per public call (flush last)
++/// and the diagnostic snapshot at the end.
++#[derive(Clone, Debug, Default, PartialEq)]
++struct Run {
++    frames: Vec<FrameBits>,
++    quality: Vec<FrameQualityV1>,
++    s: Vec<u64>,
++    calls: Vec<usize>,
++    diag: Option<DiagnosticSnapshotV1>,
++}
++
++impl Run {
++    fn n(&self, i: usize) -> f64 {
++        f64::from_bits(self.frames[i].1)
++    }
++
++    /// Frames written by the first `calls` public calls.
++    fn prefix(&self, calls: usize) -> usize {
++        self.calls[..calls].iter().sum()
++    }
++
++    fn collect(&mut self, api: Api, written: usize, b: &Buffers) {
++        self.calls.push(written);
++        self.frames.extend(b.out[..written].iter().map(frame_bits));
++        if api != Api::Legacy {
++            self.quality.extend_from_slice(&b.quality[..written]);
++        }
++        if api == Api::Sharpness {
++            self.s.extend(b.s[..written].iter().map(|v| v.to_bits()));
++        }
++    }
++
++    fn count(&self, bits_set: u32, bits_clear: u32) -> usize {
++        self.quality
++            .iter()
++            .filter(|q| q.quality_bits & bits_set != 0 && q.quality_bits & bits_clear == 0)
++            .count()
++    }
++}
++
++/// The three caller buffers of one call.
++struct Buffers {
++    out: Vec<StreamFrame>,
++    quality: Vec<FrameQualityV1>,
++    s: Vec<f64>,
++}
++
++fn sentinel_frame() -> StreamFrame {
++    StreamFrame {
++        t_frame_index: u64::MAX,
++        n: SENTINEL,
++        n_phon: SENTINEL,
++        flags: FrameFlags::default(),
++        _reserved: 0xdead_beef,
++    }
++}
++
++fn sentinel_quality() -> FrameQualityV1 {
++    FrameQualityV1 {
++        version: 0xdead_beef,
++        quality_bits: u32::MAX,
++        t_frame_index: u64::MAX,
++        session_id: u64::MAX,
++        recovery_generation: u64::MAX,
++        first_affected_internal: u64::MAX,
++        through_internal: u64::MAX,
++        stage_mask: u32::MAX,
++        reason_mask: u32::MAX,
++    }
++}
++
++impl Buffers {
++    /// Buffers of these lengths, filled with sentinels.
++    fn new((out, quality, s): (usize, usize, usize)) -> Self {
++        Self {
++            out: vec![sentinel_frame(); out],
++            quality: vec![sentinel_quality(); quality],
++            s: vec![SENTINEL; s],
++        }
++    }
++
++    fn untouched(&self) -> bool {
++        self.out
++            .iter()
++            .all(|f| frame_bits(f) == frame_bits(&sentinel_frame()))
++            && self.quality.iter().all(|q| *q == sentinel_quality())
++            && self.s.iter().all(|v| v.to_bits() == SENTINEL.to_bits())
++    }
++
++    fn push(&mut self, stream: &mut ZwtvStream, chunk: &[f64], api: Api) -> usize {
++        match api {
++            Api::Legacy => stream.push(black_box(chunk), &mut self.out),
++            Api::Quality => stream
++                .push_with_quality(black_box(chunk), &mut self.out, &mut self.quality)
++                .unwrap(),
++            Api::Sharpness => stream
++                .push_with_sharpness_din(
++                    black_box(chunk),
++                    &mut self.out,
++                    &mut self.quality,
++                    &mut self.s,
++                )
++                .unwrap(),
++        }
++    }
++
++    fn flush(&mut self, stream: &mut ZwtvStream, api: Api) -> usize {
++        match api {
++            Api::Legacy => stream.flush(&mut self.out),
++            Api::Quality => stream
++                .flush_with_quality(&mut self.out, &mut self.quality)
++                .unwrap(),
++            Api::Sharpness => stream
++                .flush_with_sharpness_din(&mut self.out, &mut self.quality, &mut self.s)
++                .unwrap(),
++        }
++    }
++}
++
++/// Push `signal` in `chunk`-sample chunks through `api` into `run`.
++fn push_all(stream: &mut ZwtvStream, signal: &[f64], chunk: usize, api: Api, run: &mut Run) {
++    let cap = ZwtvStream::max_frames_for_chunk(chunk);
++    let mut buffers = Buffers::new((cap, cap, cap));
++    for part in signal.chunks(chunk) {
++        let written = buffers.push(stream, part, api);
++        run.collect(api, written, &buffers);
++    }
++}
++
++/// Flush through `api` into `run` and take the diagnostic snapshot.
++fn flush_into(stream: &mut ZwtvStream, api: Api, run: &mut Run) {
++    let mut buffers = Buffers::new((2, 2, 2));
++    let written = buffers.flush(stream, api);
++    run.collect(api, written, &buffers);
++    run.diag = Some(stream.diagnostics());
++}
++
++fn run_api(stream: &mut ZwtvStream, signal: &[f64], chunk: usize, api: Api) -> Run {
++    let mut run = Run::default();
++    push_all(stream, signal, chunk, api, &mut run);
++    flush_into(stream, api, &mut run);
++    run
++}
++
++/// A new stream created and run with `env` as the thread's environment (as
++/// `env_tests::run_stream_in`), and the path counters of the run. The
++/// sharpness log is reset after creation.
++fn run_in(
++    env: FpEnv,
++    avx2: bool,
++    signal: &[f64],
++    chunk: usize,
++    api: Api,
++) -> (Run, StreamTolCounts) {
++    env.set();
++    let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++    test_stream_hooks::reset();
++    test_stream_hooks::reset_sharpness();
++    env.set();
++    let run = run_api(&mut stream, signal, chunk, api);
++    let counts = test_stream_hooks::snapshot();
++    FpEnv::DEFAULT.set();
++    (run, counts)
++}
++
++/// As `run_in`, with `events` installed as the hook schedule.
++fn run_scheduled(
++    env: FpEnv,
++    avx2: bool,
++    signal: &[f64],
++    events: &[StreamHookEvent],
++    api: Api,
++) -> Run {
++    stream_hooks::install_schedule(events.to_vec());
++    let (run, _) = run_in(env, avx2, signal, 480, api);
++    stream_hooks::clear_schedule();
++    run
++}
++
++/// Frames, quality records, sharpness and frames per call, bit for bit.
++fn assert_same_output(a: &Run, b: &Run, label: &str) {
++    assert_eq!(a.calls, b.calls, "{label}: frames per call");
++    assert_eq!(a.frames, b.frames, "{label}: frames");
++    assert_eq!(a.quality, b.quality, "{label}: quality records");
++    assert_eq!(a.s, b.s, "{label}: sharpness bits");
++}
++
++/// The loudness side of a sharpness run against a `push_with_quality` run:
++/// frames, quality records, frames per call and the diagnostic snapshot.
++fn assert_same_loudness(sharp: &Run, quality: &Run, label: &str) {
++    assert_eq!(sharp.calls, quality.calls, "{label}: frames per call");
++    assert_eq!(sharp.frames, quality.frames, "{label}: frames");
++    assert_eq!(sharp.quality, quality.quality, "{label}: quality records");
++    assert_eq!(sharp.diag, quality.diag, "{label}: diagnostic snapshot");
++}
++
++/// One value per frame; a fault-fallback frame or `n < 0.1` gives +0.0
++/// (bits 0); any other frame a finite positive value.
++fn assert_sharpness_rules(run: &Run, label: &str) {
++    assert_eq!(run.s.len(), run.frames.len(), "{label}");
++    for (i, &bits) in run.s.iter().enumerate() {
++        let (n, s) = (run.n(i), f64::from_bits(bits));
++        let fallback = run.quality[i].quality_bits & diagnostics::FAULT_FALLBACK != 0;
++        if fallback || n < 0.1 {
++            assert_eq!(
++                bits, 0,
++                "{label} frame {i}: n = {n:e}, fallback = {fallback}, S = {s:e}"
++            );
++        } else {
++            assert!(
++                s.is_finite() && s > 0.0,
++                "{label} frame {i}: n = {n:e}, S = {s:e}"
++            );
++        }
++    }
++    assert!(
++        run.s.iter().any(|&bits| f64::from_bits(bits) > 0.0),
++        "{label}: no positive sharpness at all"
++    );
++}
++
++// ---------------------------------------------------------------- T6
++
++/// T6: the qualified environment (speculative path) and its checked twin
++/// (every call on the checked path) write the same frames, quality records
++/// and sharpness, bit for bit.
++#[test]
++fn t6_qualified_and_checked_environments_write_the_same_bits() {
++    let _restore = FpEnv::guard();
++    let signal = tone();
++    for &avx2 in fast_path_backends() {
++        let label = format!("avx2={avx2}");
++        let (fast, fast_counts) = run_in(FpEnv::DEFAULT, avx2, &signal, 480, Api::Sharpness);
++        let (checked, checked_counts) = run_in(
++            FpEnv::DEFAULT.checked_twin(),
++            avx2,
++            &signal,
++            480,
++            Api::Sharpness,
++        );
++        assert!(fast_counts.spec_blocks > 0, "{label}: {fast_counts:?}");
++        assert_eq!(fast_counts.env_fallbacks, 0, "{label}: {fast_counts:?}");
++        assert_eq!(checked_counts.spec_blocks, 0, "{label}: {checked_counts:?}");
++        assert!(
++            checked_counts.env_fallbacks > 0,
++            "{label}: {checked_counts:?}"
++        );
++        assert_sharpness_rules(&fast, &label);
++        assert_same_output(&fast, &checked, &label);
++    }
++}
++
++/// T6: an `f64::MAX` sample fails its speculative block, which replays on
++/// the checked path. DEFAULT only (under the checked twin it would raise
++/// the unmasked overflow exception on x86_64), so the reference is the
++/// `push_with_quality` stream in the same environment; the sharpness the
++/// checked `emit` writes is compared bit for bit in
++/// `t6_qualified_and_checked_environments_write_the_same_bits`.
++#[test]
++fn t6_cold_replay_keeps_loudness_and_the_sharpness_rules() {
++    let _restore = FpEnv::guard();
++    let clean = tone();
++    let mut bad = clean.clone();
++    bad[BAD_AT] = f64::MAX;
++    for &avx2 in fast_path_backends() {
++        let label = format!("cold replay, avx2={avx2}");
++        let (sharp, counts) = run_in(FpEnv::DEFAULT, avx2, &bad, 480, Api::Sharpness);
++        let (quality, _) = run_in(FpEnv::DEFAULT, avx2, &bad, 480, Api::Quality);
++        let (reference, _) = run_in(FpEnv::DEFAULT, avx2, &clean, 480, Api::Sharpness);
++        assert_eq!(counts.cold_replays, 1, "{label}: {counts:?}");
++        assert_eq!(counts.env_fallbacks, 0, "{label}: {counts:?}");
++        assert_same_loudness(&sharp, &quality, &label);
++        let before = sharp.prefix(BAD_AT / 480);
++        assert!(before > 0, "{label}");
++        assert_eq!(
++            sharp.s[..before],
++            reference.s[..before],
++            "{label}: frames before the replayed block"
++        );
++        assert!(
++            sharp.count(diagnostics::FAULT_FALLBACK, 0) > 0,
++            "{label}: no fault-fallback frame"
++        );
++        assert_sharpness_rules(&sharp, &label);
++    }
++}
++
++/// T6: a `NaN` sample does not replay: the fast path zeroes it and sets
++/// `NONFINITE_INPUT`. The result equals the checked twin's, bit for bit
++/// (the zeroed computation does not overflow).
++#[test]
++fn t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin() {
++    let _restore = FpEnv::guard();
++    let mut signal = tone();
++    signal[BAD_AT] = f64::NAN;
++    for &avx2 in fast_path_backends() {
++        let label = format!("NaN sample, avx2={avx2}");
++        let (fast, fast_counts) = run_in(FpEnv::DEFAULT, avx2, &signal, 480, Api::Sharpness);
++        let (checked, checked_counts) = run_in(
++            FpEnv::DEFAULT.checked_twin(),
++            avx2,
++            &signal,
++            480,
++            Api::Sharpness,
++        );
++        assert_eq!(fast_counts.cold_replays, 0, "{label}: {fast_counts:?}");
++        assert!(fast_counts.spec_blocks > 0, "{label}: {fast_counts:?}");
++        assert!(
++            checked_counts.env_fallbacks > 0,
++            "{label}: {checked_counts:?}"
++        );
++        assert!(
++            fast.frames
++                .iter()
++                .any(|f| f.3 & FrameFlags::NONFINITE_INPUT.bits() != 0),
++            "{label}: NONFINITE_INPUT not raised"
++        );
++        assert_sharpness_rules(&fast, &label);
++        assert_same_output(&fast, &checked, &label);
++    }
++}
++
++/// `call` must return `Err(want)` and leave the three buffers (filled with
++/// sentinels, lengths `sizes`), the timeline, the flush state and the
++/// diagnostics as they were.
++fn assert_rejected(
++    stream: &mut ZwtvStream,
++    sizes: (usize, usize, usize),
++    want: StreamUsageError,
++    label: &str,
++    call: impl FnOnce(&mut ZwtvStream, &mut Buffers) -> Result<usize, StreamUsageError>,
++) {
++    let mut buffers = Buffers::new(sizes);
++    let consumed = stream.consumed_samples;
++    let flushed = stream.flushed;
++    let diag = stream.diagnostics();
++    assert_eq!(call(stream, &mut buffers), Err(want), "{label}");
++    assert!(buffers.untouched(), "{label}: a buffer was written");
++    assert_eq!(stream.consumed_samples, consumed, "{label}: timeline");
++    assert_eq!(stream.flushed, flushed, "{label}: flush state");
++    assert_eq!(stream.diagnostics(), diag, "{label}: diagnostics");
++}
++
++/// `push_with_sharpness_din(chunk)` in `env`; the thread is back in DEFAULT
++/// afterwards.
++fn push_in(
++    env: FpEnv,
++    chunk: &[f64],
++) -> impl FnOnce(&mut ZwtvStream, &mut Buffers) -> Result<usize, StreamUsageError> + '_ {
++    move |stream, b| {
++        env.set();
++        let result = stream.push_with_sharpness_din(chunk, &mut b.out, &mut b.quality, &mut b.s);
++        FpEnv::DEFAULT.set();
++        result
++    }
++}
++
++/// `flush_with_sharpness_din` in `env`; the thread is back in DEFAULT
++/// afterwards.
++fn flush_in(
++    env: FpEnv,
++) -> impl FnOnce(&mut ZwtvStream, &mut Buffers) -> Result<usize, StreamUsageError> {
++    move |stream, b| {
++        env.set();
++        let result = stream.flush_with_sharpness_din(&mut b.out, &mut b.quality, &mut b.s);
++        FpEnv::DEFAULT.set();
++        result
++    }
++}
++
++/// T6: the usage checks of `push_with_sharpness_din`, each with a case that
++/// breaks two of them to show which comes first, and nothing changes on
++/// error. After each rejection the same stream runs the whole signal as a
++/// new stream does.
++#[test]
++fn t6_push_checks_run_first_in_order_and_change_nothing() {
++    use StreamUsageError::{
++        AfterFlush, OutputCapacity, QualityCapacity, TimelineExhausted, UnsupportedRoundingMode,
++    };
++    let _restore = FpEnv::guard();
++    let signal = tone();
++    let chunk = &signal[..480];
++    let need = ZwtvStream::max_frames_for_chunk(chunk.len());
++    let rn = FpEnv::DEFAULT;
++    let down = FpEnv::DEFAULT.rounding(Rounding::Down);
++    for &avx2 in fast_path_backends() {
++        rn.set();
++        let new_stream = || ZwtvStream::with_backend(FieldType::Free, avx2);
++        let fresh = run_api(&mut new_stream(), &signal, 480, Api::Sharpness);
++        let cases = [
++            (
++                "out, quality and sharpness short: out first",
++                (need - 1, need - 1, need - 1),
++                rn,
++                OutputCapacity,
++            ),
++            (
++                "quality and sharpness short: quality first",
++                (need, need - 1, need - 1),
++                rn,
++                QualityCapacity,
++            ),
++            (
++                "sharpness short and rounding down at the call: sharpness first",
++                (need, need, need - 1),
++                down,
++                OutputCapacity,
++            ),
++            (
++                "rounding down at the call",
++                (need, need, need),
++                down,
++                UnsupportedRoundingMode { creation: false },
++            ),
++        ];
++        for (name, sizes, env, want) in cases {
++            let label = format!("{name}, avx2={avx2}");
++            let mut stream = new_stream();
++            assert_rejected(&mut stream, sizes, want, &label, push_in(env, chunk));
++            let after = run_api(&mut stream, &signal, 480, Api::Sharpness);
++            assert_eq!(after, fresh, "{label}: the stream afterwards");
++        }
++
++        // An empty chunk needs capacity 2 for every buffer, and with it
++        // returns Ok(0) without writing.
++        let label = format!("empty chunk, avx2={avx2}");
++        let mut stream = new_stream();
++        assert_rejected(
++            &mut stream,
++            (2, 2, 1),
++            OutputCapacity,
++            &label,
++            push_in(rn, &[]),
++        );
++        let mut buffers = Buffers::new((2, 2, 2));
++        assert_eq!(
++            push_in(rn, &[])(&mut stream, &mut buffers),
++            Ok(0),
++            "{label}"
++        );
++        assert!(buffers.untouched(), "{label}");
++        assert_eq!(run_api(&mut stream, &signal, 480, Api::Sharpness), fresh);
++
++        // The timeline comes before the capacities.
++        let label = format!("timeline exhausted and out short, avx2={avx2}");
++        let mut stream = new_stream();
++        stream.consumed_samples = u64::MAX;
++        assert_rejected(
++            &mut stream,
++            (need - 1, 0, 0),
++            TimelineExhausted,
++            &label,
++            push_in(rn, chunk),
++        );
++        stream.consumed_samples = 0;
++        assert_eq!(run_api(&mut stream, &signal, 480, Api::Sharpness), fresh);
++
++        // After flush comes before the timeline and the capacities. A reset
++        // starts a new session, so the quality records then differ from a
++        // new stream's in the session; frames and sharpness do not.
++        let label = format!("after flush, timeline exhausted, all short, avx2={avx2}");
++        let mut stream = new_stream();
++        assert_eq!(
++            flush_in(rn)(&mut stream, &mut Buffers::new((2, 2, 2))),
++            Ok(0)
++        );
++        stream.consumed_samples = u64::MAX;
++        assert_rejected(
++            &mut stream,
++            (0, 0, 0),
++            AfterFlush,
++            &label,
++            push_in(rn, chunk),
++        );
++        stream.consumed_samples = 0;
++        assert_rejected(
++            &mut stream,
++            (0, 0, 0),
++            AfterFlush,
++            &label,
++            push_in(rn, chunk),
++        );
++        stream.reset();
++        let after = run_api(&mut stream, &signal, 480, Api::Sharpness);
++        assert_eq!(
++            (&after.frames, &after.s),
++            (&fresh.frames, &fresh.s),
++            "{label}"
++        );
++
++        // A stream created in a directed rounding mode: the creation
++        // environment comes after the capacities and before the call's.
++        // It never qualifies afterwards, so there is no follow-up run.
++        down.set();
++        let mut stream = new_stream();
++        rn.set();
++        let label = format!("rounding down at creation, avx2={avx2}");
++        let creation = UnsupportedRoundingMode { creation: true };
++        assert_rejected(
++            &mut stream,
++            (need, need, need),
++            creation,
++            &label,
++            push_in(rn, chunk),
++        );
++        assert_rejected(
++            &mut stream,
++            (need, need, need),
++            creation,
++            &label,
++            push_in(down, chunk),
++        );
++        assert_rejected(
++            &mut stream,
++            (need, need, need - 1),
++            OutputCapacity,
++            &label,
++            push_in(rn, chunk),
++        );
++    }
++}
++
++/// T6: the usage checks of `flush_with_sharpness_din`, in order, and
++/// nothing changes on error; after each rejection the same stream flushes
++/// as a new stream does. After a flush the checks still apply, and passing
++/// them returns Ok(0) without writing.
++#[test]
++fn t6_flush_checks_run_first_in_order_and_change_nothing() {
++    use StreamUsageError::{
++        OutputCapacity, QualityCapacity, TimelineExhausted, UnsupportedRoundingMode,
++    };
++    let _restore = FpEnv::guard();
++    let signal = &tone()[..4_800];
++    let rn = FpEnv::DEFAULT;
++    let down = FpEnv::DEFAULT.rounding(Rounding::Down);
++    for &avx2 in fast_path_backends() {
++        rn.set();
++        let pushed = || {
++            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++            let mut run = Run::default();
++            push_all(&mut stream, signal, 480, Api::Sharpness, &mut run);
++            (stream, run)
++        };
++        let fresh = {
++            let (mut stream, mut run) = pushed();
++            flush_into(&mut stream, Api::Sharpness, &mut run);
++            run
++        };
++        let cases = [
++            ("all three empty: out first", (0, 0, 0), rn, OutputCapacity),
++            (
++                "quality and sharpness empty: quality first",
++                (1, 0, 0),
++                rn,
++                QualityCapacity,
++            ),
++            (
++                "sharpness empty and rounding down: sharpness first",
++                (1, 1, 0),
++                down,
++                OutputCapacity,
++            ),
++            (
++                "rounding down at the call",
++                (1, 1, 1),
++                down,
++                UnsupportedRoundingMode { creation: false },
++            ),
++        ];
++        for (name, sizes, env, want) in cases {
++            let label = format!("flush: {name}, avx2={avx2}");
++            let (mut stream, mut run) = pushed();
++            assert_rejected(&mut stream, sizes, want, &label, flush_in(env));
++            flush_into(&mut stream, Api::Sharpness, &mut run);
++            assert_eq!(run, fresh, "{label}: the flush afterwards");
++        }
++
++        // The timeline comes before the capacities.
++        let label = format!("flush: timeline exhausted and all empty, avx2={avx2}");
++        let (mut stream, mut run) = pushed();
++        let emitted = *stream.emitter.emitted_internal_mut();
++        *stream.emitter.emitted_internal_mut() = u64::MAX;
++        assert_rejected(
++            &mut stream,
++            (0, 0, 0),
++            TimelineExhausted,
++            &label,
++            flush_in(rn),
++        );
++        *stream.emitter.emitted_internal_mut() = emitted;
++        flush_into(&mut stream, Api::Sharpness, &mut run);
++        assert_eq!(run, fresh, "{label}: the flush afterwards");
++
++        // After a flush: the checks still apply, then Ok(0) without writing.
++        let label = format!("second flush, avx2={avx2}");
++        assert_rejected(&mut stream, (1, 1, 0), OutputCapacity, &label, flush_in(rn));
++        let mut buffers = Buffers::new((1, 1, 1));
++        assert_eq!(flush_in(rn)(&mut stream, &mut buffers), Ok(0), "{label}");
++        assert!(buffers.untouched(), "{label}");
++        assert_eq!(stream.diagnostics(), fresh.diag.unwrap(), "{label}");
++    }
++}
++
++// ---------------------------------------------------------------- T7
++
++/// A fault scenario of T7: the signal, the hook schedule, a signal that
++/// equals it up to the first fault, and the first public call the fault
++/// can affect.
++struct Scenario {
++    name: String,
++    signal: Vec<f64>,
++    events: Vec<StreamHookEvent>,
++    clean: Vec<f64>,
++    first_faulty_call: usize,
++    tail_fault: bool,
++}
++
++/// 1 kHz, 60 dB, 0.3 s.
++fn long_tone() -> Vec<f64> {
++    sine(1_000.0, 60.0, 14_400)
++}
++
++/// One write of `value` to `stage` (2 held core, 3 NL, 5 TW) at sample 100
++/// of the fourth public call.
++fn injection(stage: u32, value: f64) -> Scenario {
++    let (band, field) = match stage {
++        2 => (5, 0),
++        3 => (3, 0),
++        _ => (0, 0),
++    };
++    Scenario {
++        name: format!("stage {stage} = {value:e}"),
++        signal: long_tone(),
++        events: vec![StreamHookEvent {
++            public_call_id: 3,
++            sample: 100,
++            stage,
++            band,
++            field,
++            raw_u64: value.to_bits(),
++        }],
++        clean: long_tone(),
++        first_faulty_call: 3,
++        tail_fault: false,
++    }
++}
++
++/// The scenarios a run in `env` may take: every one in DEFAULT; in the
++/// checked twin (x86_64: overflow unmasked) only non-finite injections.
++fn scenarios(checked_twin: bool) -> Vec<Scenario> {
++    let mut list = Vec::new();
++    let values: &[f64] = if checked_twin {
++        &[f64::NAN, f64::INFINITY, f64::NEG_INFINITY]
++    } else {
++        &[f64::NAN, f64::INFINITY, -1.0, f64::MAX]
++    };
++    for stage in [2, 3, 5] {
++        for &value in values {
++            list.push(injection(stage, value));
++        }
++    }
++    if checked_twin {
++        return list;
++    }
++    // A filter fault without hooks: `[0.0, f64::MAX]` after 0.1 s.
++    let mut filter = long_tone();
++    filter[4_800] = 0.0;
++    filter[4_801] = f64::MAX;
++    list.push(Scenario {
++        name: "filter fault [0.0, f64::MAX]".into(),
++        signal: filter,
++        events: Vec::new(),
++        clean: long_tone(),
++        first_faulty_call: 10,
++        tail_fault: false,
++    });
++    // A fault the flush delivers: the last call is `[0.0, f64::MAX]`. An
++    // earlier fault at sample 2_001 gives recovering frames before it.
++    let mut tail = long_tone();
++    tail[2_001] = f64::MAX;
++    tail.extend([0.0, f64::MAX]);
++    let mut clean = long_tone();
++    clean.extend([0.0, 0.0]);
++    list.push(Scenario {
++        name: "tail fault delivered by flush".into(),
++        signal: tail,
++        events: Vec::new(),
++        clean,
++        first_faulty_call: 4,
++        tail_fault: true,
++    });
++    list
++}
++
++/// T7: under the same signal and hook schedule, `push_with_sharpness_din`
++/// writes the frames, quality records and diagnostics of `push_with_quality`;
++/// fault-fallback frames have S = +0.0, recovering frames follow the rules,
++/// and frames before the fault have the sharpness of a run without it.
++#[test]
++fn t7_sharpness_calls_leave_loudness_unchanged_through_faults() {
++    let _restore = FpEnv::guard();
++    for &avx2 in fast_path_backends() {
++        for (env, twin) in [
++            (FpEnv::DEFAULT, false),
++            (FpEnv::DEFAULT.checked_twin(), true),
++        ] {
++            for scenario in scenarios(twin) {
++                let label = format!("{}, avx2={avx2}, checked twin={twin}", scenario.name);
++                let sharp = run_scheduled(
++                    env,
++                    avx2,
++                    &scenario.signal,
++                    &scenario.events,
++                    Api::Sharpness,
++                );
++                let quality =
++                    run_scheduled(env, avx2, &scenario.signal, &scenario.events, Api::Quality);
++                let (clean, _) = run_in(env, avx2, &scenario.clean, 480, Api::Sharpness);
++                assert_same_loudness(&sharp, &quality, &label);
++                assert!(
++                    sharp.count(diagnostics::FAULT_FALLBACK, 0) > 0,
++                    "{label}: no fault-fallback frame"
++                );
++                assert!(
++                    sharp.count(diagnostics::RECOVERING, diagnostics::FAULT_FALLBACK) > 0,
++                    "{label}: no recovering frame without fault fallback"
++                );
++                assert_sharpness_rules(&sharp, &label);
++                let before = sharp.prefix(scenario.first_faulty_call);
++                assert!(before > 0, "{label}");
++                assert_eq!(
++                    sharp.s[..before],
++                    clean.s[..before],
++                    "{label}: frames before the fault"
++                );
++                if scenario.tail_fault {
++                    assert_eq!(sharp.calls.last(), Some(&1), "{label}: flush frame");
++                    let last = sharp.quality.last().unwrap();
++                    assert_ne!(
++                        last.quality_bits & diagnostics::FAULT_FALLBACK,
++                        0,
++                        "{label}"
++                    );
++                    assert_eq!(sharp.s.last(), Some(&0), "{label}");
++                }
++            }
++        }
++    }
++}
++
++// ---------------------------------------------------------------- T7b
++
++/// T7b: `push`, `flush`, `push_with_quality` and `flush_with_quality` never
++/// compute the 240 values; the sharpness calls compute them exactly once
++/// per written frame, on the speculative and on the checked path.
++#[test]
++fn t7b_only_sharpness_calls_compute_specific_loudness() {
++    let _restore = FpEnv::guard();
++    let signal = tone();
++    for &avx2 in fast_path_backends() {
++        let mut path_counts = Vec::new();
++        for env in [FpEnv::DEFAULT, FpEnv::DEFAULT.checked_twin()] {
++            let label = format!("avx2={avx2}, env {env:#x}");
++            for api in [Api::Legacy, Api::Quality] {
++                let (run, _) = run_in(env, avx2, &signal, 480, api);
++                assert!(!run.frames.is_empty(), "{label} {api:?}");
++                assert_eq!(test_stream_hooks::spec_calcs(), 0, "{label} {api:?}");
++            }
++            let (run, counts) = run_in(env, avx2, &signal, 480, Api::Sharpness);
++            assert_eq!(
++                test_stream_hooks::spec_calcs(),
++                run.frames.len(),
++                "{label}: one computation per written frame"
++            );
++            path_counts.push(counts);
++        }
++        let (fast, checked) = (path_counts[0], path_counts[1]);
++        assert!(fast.spec_blocks > 0 && fast.env_fallbacks == 0, "{fast:?}");
++        assert!(
++            checked.spec_blocks == 0 && checked.env_fallbacks > 0,
++            "{checked:?}"
++        );
++    }
++}
++
++// ---------------------------------------------------------------- T9
++
++/// The smallest `n_visible / total` and the largest `k = Σ 0.1·N'ᵢ / total`
++/// seen, over records with `total > 0` and `n_visible >= 0.1`.
++struct BoundStats {
++    max_k: f64,
++    min_ratio: f64,
++    points: usize,
++}
++
++/// The two premises of the bound `S <= 5290 k`, for every record with
++/// `n_visible >= 0.1`.
++fn check_records(records: &[SharpnessRecord], label: &str, stats: &mut BoundStats) {
++    for r in records.iter().filter(|r| r.n_visible >= 0.1) {
++        if r.total == 0.0 {
++            assert_eq!(r.tenth_sum, 0.0, "{label}: {r:?}");
++            assert_eq!(r.s, 0.0, "{label}: {r:?}");
++            continue;
++        }
++        assert!(r.total > 0.0, "{label}: {r:?}");
++        assert!(r.n_visible >= 0.00278 * r.total, "{label}: {r:?}");
++        let k = r.tenth_sum / r.total;
++        assert!(r.s <= 5290.0 * k, "{label}: k = {k:e}, {r:?}");
++        stats.max_k = stats.max_k.max(k);
++        stats.min_ratio = stats.min_ratio.min(r.n_visible / r.total);
++        stats.points += 1;
++    }
++}
++
++fn assert_finite_nonnegative(run: &Run, label: &str) {
++    assert_eq!(run.s.len(), run.frames.len(), "{label}");
++    for (i, &bits) in run.s.iter().enumerate() {
++        let s = f64::from_bits(bits);
++        assert!(s.is_finite() && s >= 0.0, "{label} frame {i}: S = {s:e}");
++    }
++}
++
++/// T9: extreme inputs give finite, non-negative sharpness, and every
++/// written frame with its 240 values computed meets the two premises of the
++/// overflow bound. Also with in-domain core values of `CORE_MAX` and its
++/// half written to the held core (stage 2) and the NL state (stage 3).
++/// DEFAULT only.
++#[test]
++fn t9_extreme_inputs_and_the_premises_of_the_overflow_bound() {
++    let _restore = FpEnv::guard();
++    let impulses = (0..24_000)
++        .map(|i| if i % 4_800 == 0 { 1_000.0 } else { 0.0 })
++        .collect();
++    let mut signals = vec![
++        ("sine 1 kHz 140 dB", sine(1_000.0, 140.0, 24_000)),
++        ("white noise 130 dB", white_noise(130.0, 24_000)),
++        ("sine 8 kHz 120 dB", sine(8_000.0, 120.0, 24_000)),
++        ("impulses of 1000 Pa every 4800 samples", impulses),
++    ];
++    signals.extend(t6_signals());
++    let mut stats = BoundStats {
++        max_k: 0.0,
++        min_ratio: f64::INFINITY,
++        points: 0,
++    };
++    for &avx2 in fast_path_backends() {
++        for (name, signal) in &signals {
++            let label = format!("{name}, avx2={avx2}");
++            let (run, _) = run_in(FpEnv::DEFAULT, avx2, signal, 480, Api::Sharpness);
++            assert_finite_nonnegative(&run, &label);
++            check_records(
++                &test_stream_hooks::take_sharpness_records(),
++                &label,
++                &mut stats,
++            );
++        }
++        for stage in [2, 3] {
++            for band in [0, 10, 20] {
++                for value in [CORE_MAX, CORE_MAX / 2.0] {
++                    let label = format!("stage {stage} band {band} = {value:e}, avx2={avx2}");
++                    let event = StreamHookEvent {
++                        public_call_id: 3,
++                        sample: 100,
++                        stage,
++                        band,
++                        field: 0,
++                        raw_u64: value.to_bits(),
++                    };
++                    let run =
++                        run_scheduled(FpEnv::DEFAULT, avx2, &tone(), &[event], Api::Sharpness);
++                    assert_finite_nonnegative(&run, &label);
++                    assert_eq!(run.count(diagnostics::FAULT_FALLBACK, 0), 0, "{label}");
++                    let records = test_stream_hooks::take_sharpness_records();
++                    assert!(
++                        records
++                            .iter()
++                            .any(|r| r.n_visible >= 0.1 && r.total >= value * 1e-3),
++                        "{label}: no valid frame with the injected magnitude"
++                    );
++                    check_records(&records, &label, &mut stats);
++                }
++            }
++        }
++    }
++    assert!(stats.points > 0);
++    eprintln!(
++        "stream sharpness T9: max k = {:e}, min n_visible / total = {:e} ({} points)",
++        stats.max_k, stats.min_ratio, stats.points
++    );
++}
++
++/// The T9 recorder pairs each computed frame with the next sharpness write
++/// and ignores a write without one.
++#[test]
++fn t9_recorder_pairs_each_computed_frame_with_its_write() {
++    test_stream_hooks::reset_sharpness();
++    test_stream_hooks::record_sharpness_write(1.0, &[1.0; 240], 2.0);
++    test_stream_hooks::record_spec_calc(3.0);
++    test_stream_hooks::record_sharpness_write(0.5, &[0.25; 240], 4.0);
++    test_stream_hooks::record_sharpness_write(0.5, &[0.25; 240], 5.0);
++    assert_eq!(test_stream_hooks::spec_calcs(), 1);
++    let tenth_sum = (0..240).fold(0.0, |sum, _| sum + 0.1 * 0.25);
++    assert_eq!(
++        test_stream_hooks::take_sharpness_records(),
++        vec![SharpnessRecord {
++            total: 3.0,
++            tenth_sum,
++            n_visible: 0.5,
++            s: 4.0,
++        }]
++    );
++    assert!(test_stream_hooks::take_sharpness_records().is_empty());
++}
+diff --git a/soneflow/src/zwtv/stream/sink.rs b/soneflow/src/zwtv/stream/sink.rs
+index 7ff0e5a..f55364c 100644
+--- a/soneflow/src/zwtv/stream/sink.rs
++++ b/soneflow/src/zwtv/stream/sink.rs
+@@ -6,17 +6,27 @@ use super::frame::StreamFrame;
+ pub(super) struct FrameSink<'a> {
+     pub(super) out: &'a mut [StreamFrame],
+     pub(super) quality: Option<&'a mut [FrameQualityV1]>,
++    /// One sharpness value per frame (`*_with_sharpness_din` only).
++    pub(super) sharpness: Option<&'a mut [f64]>,
+     pub(super) written: usize,
+ }
+ 
++/// The unwritten tails of the three buffers.
++pub(super) type SinkRest<'s> = (
++    &'s mut [StreamFrame],
++    Option<&'s mut [FrameQualityV1]>,
++    Option<&'s mut [f64]>,
++);
++
+ impl FrameSink<'_> {
+-    /// The unwritten tails of both buffers.
++    /// The unwritten tails of the three buffers.
+     #[inline(always)]
+-    pub(super) fn rest(&mut self) -> (&mut [StreamFrame], Option<&mut [FrameQualityV1]>) {
++    pub(super) fn rest(&mut self) -> SinkRest<'_> {
+         let written = self.written;
+         (
+             &mut self.out[written..],
+             self.quality.as_deref_mut().map(|q| &mut q[written..]),
++            self.sharpness.as_deref_mut().map(|s| &mut s[written..]),
+         )
+     }
+ }
+diff --git a/soneflow/src/zwtv/stream/test_stream_hooks.rs b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+index 78787d1..a544b90 100644
+--- a/soneflow/src/zwtv/stream/test_stream_hooks.rs
++++ b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+@@ -128,3 +128,80 @@ pub(super) fn record_d0_calculate() {
+ pub(super) fn record_checked_calculate() {
+     D0_COUNTS.with(|c| c.borrow_mut().checked_calculate += 1);
+ }
++
++/// One output frame written with its sharpness (WP3 T9): the unweighted
++/// total of the same internal frame, `Σ 0.1·N'ᵢ` of its 240 values summed in
++/// order, the `n` written to the frame, and the sharpness written.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub(super) struct SharpnessRecord {
++    pub total: f64,
++    pub tenth_sum: f64,
++    pub n_visible: f64,
++    pub s: f64,
++}
++
++/// The stream's `calc_slopes_into` calls (WP3 T7b) and sharpness records
++/// (T9). Kept apart from `StreamTolCounts` and `StreamD0Counts`, which
++/// existing tests compare as whole structs.
++struct SharpnessLog {
++    spec_calcs: usize,
++    pending_total: Option<f64>,
++    records: Vec<SharpnessRecord>,
++}
++
++thread_local! {
++    static SHARPNESS_LOG: RefCell<SharpnessLog> = const { RefCell::new(SharpnessLog {
++        spec_calcs: 0,
++        pending_total: None,
++        records: Vec::new(),
++    }) };
++}
++
++pub(super) fn reset_sharpness() {
++    SHARPNESS_LOG.with(|l| {
++        let mut log = l.borrow_mut();
++        log.spec_calcs = 0;
++        log.pending_total = None;
++        log.records.clear();
++    });
++}
++
++/// How many times the stream called `calc_slopes_into` since the last reset.
++pub(super) fn spec_calcs() -> usize {
++    SHARPNESS_LOG.with(|l| l.borrow().spec_calcs)
++}
++
++/// The sharpness records since the last call, oldest first.
++pub(super) fn take_sharpness_records() -> Vec<SharpnessRecord> {
++    SHARPNESS_LOG.with(|l| std::mem::take(&mut l.borrow_mut().records))
++}
++
++/// The stream computed the 240 values of an internal frame, with total
++/// `total`; the next sharpness write of the same emission pairs with it.
++#[inline]
++pub(super) fn record_spec_calc(total: f64) {
++    SHARPNESS_LOG.with(|l| {
++        let mut log = l.borrow_mut();
++        log.spec_calcs += 1;
++        log.pending_total = Some(total);
++    });
++}
++
++/// The stream wrote sharpness `s` for an output frame with `n_visible`; a
++/// record is kept only when this frame's 240 values were computed (a total
++/// is pending), so a tainted or failed frame adds none.
++#[inline]
++pub(super) fn record_sharpness_write(n_visible: f64, spec: &[f64; 240], s: f64) {
++    SHARPNESS_LOG.with(|l| {
++        let mut log = l.borrow_mut();
++        if let Some(total) = log.pending_total.take() {
++            let tenth_sum = spec.iter().fold(0.0, |sum, &v| sum + 0.1 * v);
++            log.records.push(SharpnessRecord {
++                total,
++                tenth_sum,
++                n_visible,
++                s,
++            });
++        }
++    });
++}

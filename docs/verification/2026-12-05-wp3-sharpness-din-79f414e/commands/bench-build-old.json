@@ -1,0 +1,48 @@
+{
+  "name": "bench-build-old",
+  "command": [
+    "cargo",
+    "bench",
+    "--manifest-path",
+    "<WORK_DIR>\\perf-old\\soneflow\\Cargo.toml",
+    "--bench",
+    "loudness",
+    "--no-run",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "<WORK_DIR>\\perf-old\\soneflow",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-perf-old",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "start": "2026-12-05T10:06:47.543511+08:00",
+  "end": "2026-12-05T10:10:14.827204+08:00",
+  "exit_code": 0,
+  "tail": [
+    "   Compiling anes v0.1.6",
+    "   Compiling hound v3.5.1",
+    "   Compiling criterion-plot v0.5.0",
+    "   Compiling rayon v1.12.0",
+    "   Compiling regex v1.12.4",
+    "   Compiling zerocopy-derive v0.8.52",
+    "   Compiling serde_derive v1.0.228",
+    "   Compiling thiserror-impl v1.0.69",
+    "   Compiling soneflow v0.3.0 (<WORK_DIR>\\perf-old\\soneflow)",
+    "   Compiling tinytemplate v1.2.1",
+    "   Compiling half v2.7.1",
+    "   Compiling ciborium-ll v0.2.2",
+    "   Compiling ciborium v0.2.2",
+    "   Compiling criterion v0.5.1",
+    "    Finished `bench` profile [optimized] target(s) in 3m 27s",
+    "  Executable benches\\loudness.rs (<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-6ae027b02d72f5b1.exe)"
+  ]
+}

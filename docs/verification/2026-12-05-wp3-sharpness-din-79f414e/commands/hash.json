@@ -1,0 +1,47 @@
+{
+  "name": "hash",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--test",
+    "hash_gate",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:31:47.775218+08:00",
+  "end": "2026-12-05T09:35:33.491789+08:00",
+  "exit_code": 0,
+  "tail": [
+    "    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 32s",
+    "     Running tests\\hash_gate.rs (<WORK_DIR>\\target-check\\debug\\deps\\hash_gate-f39bc62c422d7ff8.exe)",
+    "",
+    "running 1 test",
+    "scalar: n=0xa5c169e50eb05414 spec=0x63a0952e4d8f6bea time=0xf076bcb342595537",
+    "scalar mosqito_tail: n=0x3b2600d6861db12e spec=0x63fb11bfc7004645 time=0xf076bcb342595537",
+    "avx2: n=0x0ea36644a71c49e0 spec=0x316e5578a19148d7 time=0xf076bcb342595537",
+    "avx2 mosqito_tail: n=0xb6ce4544b62cd31e spec=0x8cc468510ee4babf time=0xf076bcb342595537",
+    "sharpness scalar: st=0x4304f899364ff4cf tv=0xcda358167dac76d7 tv_tail=0x5a431d6858b6489d",
+    "sharpness avx2: st=0x4304f899364ff4cf tv=0x1f0a9c4e042a7bc7 tv_tail=0xf385060bc18bc897",
+    "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+    "sharpness hash gate: asserted [\"scalar\", \"avx2\"]",
+    "test zwtv_backend_hashes_match_frozen_snapshot ... ok",
+    "",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s",
+    ""
+  ]
+}

@@ -1,0 +1,229 @@
+soneflow/src/zwtv/stream/emitter.rs:424:     /// DIN 45692 sharpness of the output frame just written with `n_visible`
+soneflow/src/zwtv/stream/emitter.rs:425:     /// (its `StreamFrame.n`). Below 0.1 sone, which covers tainted, failed
+soneflow/src/zwtv/stream/emitter.rs:426:     /// and fault-fallback frames (`n_visible = 0`), the core returns 0
+soneflow/src/zwtv/stream/emitter.rs:427:     /// without reading `self.spec`; otherwise this frame computed `self.spec`
+soneflow/src/zwtv/stream/emitter.rs:428:     /// in this emission.
+soneflow/src/zwtv/stream/emitter.rs:429:     #[inline]
+soneflow/src/zwtv/stream/emitter.rs:430:     fn frame_sharpness(&self, n_visible: f64) -> f64 {
+soneflow/src/zwtv/stream/emitter.rs:431:         // `None` (a quotient that is not finite) is unreachable by inference,
+soneflow/src/zwtv/stream/emitter.rs:432:         // so it writes 0.0 without touching diagnostics or quality records:
+soneflow/src/zwtv/stream/emitter.rs:433:         // the last step of the temporal weighting is `y_fast = bf.0 * total
+soneflow/src/zwtv/stream/emitter.rs:434:         // + bf.1 * y_fast` with non-negative state, so `n >= 0.47 * bf.0 *
+soneflow/src/zwtv/stream/emitter.rs:435:         // total ~= 0.00278 * total` (`bf.0 = 1 - exp(-1/168)`,
+soneflow/src/zwtv/stream/emitter.rs:436:         // `zwtv/temporal_weighting.rs`, `advance`), and the numerator is at
+soneflow/src/zwtv/stream/emitter.rs:437:         // most `max(w_i) * Σ N'_i`. If `Σ 0.1 * N'_i <= k * total`, then
+soneflow/src/zwtv/stream/emitter.rs:438:         // `S <= 5290 * k` whatever the magnitude (WP3 T9 checks both
+soneflow/src/zwtv/stream/emitter.rs:439:         // premises).
+soneflow/src/zwtv/stream/emitter.rs:440:         let s = sharpness_din(n_visible, &self.spec).unwrap_or(0.0);
+soneflow/src/zwtv/stream/emitter.rs:441:         #[cfg(test)]
+soneflow/src/zwtv/stream/emitter.rs:442:         super::test_stream_hooks::record_sharpness_write(n_visible, &self.spec, s);
+soneflow/src/zwtv/stream/emitter.rs:443:         s
+soneflow/src/zwtv/stream/emitter.rs:444:     }
+soneflow/src/zwtv/stream/emitter.rs:445: 
+soneflow/src/zwtv/stream/emitter.rs:446:     #[inline]
+soneflow/src/zwtv/stream/emitter.rs:447:     fn calculate_d0(&mut self, held: &[f64; 21], next: &[f64; 21], with_spec: bool) -> f64 {
+soneflow/src/zwtv/stream/emitter.rs:448:         #[cfg(test)]
+soneflow/src/zwtv/stream/emitter.rs:449:         super::test_stream_hooks::record_d0_calculate();
+soneflow/src/zwtv/stream/emitter.rs:450:         let nl = self.nl.advance(held, next);
+soneflow/src/zwtv/stream/emitter.rs:451:         let total = self.slopes(&nl, with_spec);
+soneflow/src/zwtv/stream/emitter.rs:452:         self.tw.advance(total)
+soneflow/src/zwtv/stream/emitter.rs:453:     }
+soneflow/src/zwtv/stream/emitter.rs:454: 
+soneflow/src/zwtv/stream/emitter.rs:455:     #[allow(clippy::too_many_arguments)]
+soneflow/src/zwtv/stream/mod.rs:234:         chunk: &[f64],
+soneflow/src/zwtv/stream/mod.rs:235:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/mod.rs:236:         quality: &mut [FrameQualityV1],
+soneflow/src/zwtv/stream/mod.rs:237:     ) -> Result<usize, StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:238:         #[cfg(test)]
+soneflow/src/zwtv/stream/mod.rs:239:         stream_hooks::begin_public_call();
+soneflow/src/zwtv/stream/mod.rs:240:         if self.flushed {
+soneflow/src/zwtv/stream/mod.rs:241:             return Err(StreamUsageError::AfterFlush);
+soneflow/src/zwtv/stream/mod.rs:242:         }
+soneflow/src/zwtv/stream/mod.rs:243:         self.check_timeline(chunk.len())?;
+soneflow/src/zwtv/stream/mod.rs:244:         let required = Self::max_frames_for_chunk(chunk.len());
+soneflow/src/zwtv/stream/mod.rs:245:         if out.len() < required {
+soneflow/src/zwtv/stream/mod.rs:246:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:247:         }
+soneflow/src/zwtv/stream/mod.rs:248:         if quality.len() < required {
+soneflow/src/zwtv/stream/mod.rs:249:             return Err(StreamUsageError::QualityCapacity);
+soneflow/src/zwtv/stream/mod.rs:250:         }
+soneflow/src/zwtv/stream/mod.rs:251:         self.check_environment()?;
+soneflow/src/zwtv/stream/mod.rs:252:         Ok(self.push_impl(chunk, out, Some(quality), push_hooks(chunk.len())))
+soneflow/src/zwtv/stream/mod.rs:253:     }
+soneflow/src/zwtv/stream/mod.rs:254: 
+soneflow/src/zwtv/stream/mod.rs:255:     /// Process `chunk` as [`push_with_quality`](Self::push_with_quality)
+soneflow/src/zwtv/stream/mod.rs:256:     /// does, and also write the DIN 45692 sharpness of every written frame,
+soneflow/src/zwtv/stream/mod.rs:257:     /// in acum, to `sharpness`.
+soneflow/src/zwtv/stream/mod.rs:258:     ///
+soneflow/src/zwtv/stream/mod.rs:259:     /// Returns the number of frames written; `out[i]`, `quality[i]` and
+soneflow/src/zwtv/stream/mod.rs:260:     /// `sharpness[i]` for `i < written` belong to the same frame. The frames
+soneflow/src/zwtv/stream/mod.rs:261:     /// and quality records are bit for bit those `push_with_quality` writes
+soneflow/src/zwtv/stream/mod.rs:262:     /// in the same stream state, and the diagnostic state changes the same
+soneflow/src/zwtv/stream/mod.rs:263:     /// way.
+soneflow/src/zwtv/stream/mod.rs:264:     ///
+soneflow/src/zwtv/stream/mod.rs:265:     /// Each written frame gets one value `S = (Σ w_i · N'_i) / N`: the 240
+soneflow/src/zwtv/stream/mod.rs:266:     /// specific-loudness values of the same internal frame, weighted as in
+soneflow/src/zwtv/stream/mod.rs:267:     /// [`LoudnessTimeVarying::sharpness_din`](crate::LoudnessTimeVarying::sharpness_din),
+soneflow/src/zwtv/stream/mod.rs:268:     /// over that frame's `n`. `S = 0.0` when `n < 0.1` sone. A frame whose
+soneflow/src/zwtv/stream/mod.rs:269:     /// quality record carries the fault-fallback bit (bit 1) has the
+soneflow/src/zwtv/stream/mod.rs:270:     /// placeholder `n = 0` and therefore `S = 0.0` too: read the quality
+soneflow/src/zwtv/stream/mod.rs:271:     /// record, not the value. The values peak at onsets; this is a property
+soneflow/src/zwtv/stream/mod.rs:272:     /// of the model, not an error: the specific loudness in the numerator is
+soneflow/src/zwtv/stream/mod.rs:273:     /// not weighted over time, while `n` in the denominator is.
+soneflow/src/zwtv/stream/mod.rs:274:     ///
+soneflow/src/zwtv/stream/mod.rs:275:     /// A stream created with [`new`](Self::new) (zero initial state) gives,
+soneflow/src/zwtv/stream/mod.rs:276:     /// for any chunking, the values of
+soneflow/src/zwtv/stream/mod.rs:277:     /// [`sharpness_din_tv`](crate::sharpness_din_tv) on the whole signal, bit
+soneflow/src/zwtv/stream/mod.rs:278:     /// for bit, through the tail that
+soneflow/src/zwtv/stream/mod.rs:279:     /// [`flush_with_sharpness_din`](Self::flush_with_sharpness_din) writes.
+soneflow/src/zwtv/stream/mod.rs:280:     /// Calls may be mixed: frames written by `push` or `push_with_quality`
+soneflow/src/zwtv/stream/mod.rs:281:     /// carry no sharpness, and the values this method writes are those it
+soneflow/src/zwtv/stream/mod.rs:338:     /// ```
+soneflow/src/zwtv/stream/mod.rs:339:     pub fn push_with_sharpness_din(
+soneflow/src/zwtv/stream/mod.rs:340:         &mut self,
+soneflow/src/zwtv/stream/mod.rs:341:         chunk: &[f64],
+soneflow/src/zwtv/stream/mod.rs:342:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/mod.rs:343:         quality: &mut [FrameQualityV1],
+soneflow/src/zwtv/stream/mod.rs:344:         sharpness: &mut [f64],
+soneflow/src/zwtv/stream/mod.rs:345:     ) -> Result<usize, StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:346:         #[cfg(test)]
+soneflow/src/zwtv/stream/mod.rs:347:         stream_hooks::begin_public_call();
+soneflow/src/zwtv/stream/mod.rs:348:         if self.flushed {
+soneflow/src/zwtv/stream/mod.rs:349:             return Err(StreamUsageError::AfterFlush);
+soneflow/src/zwtv/stream/mod.rs:350:         }
+soneflow/src/zwtv/stream/mod.rs:351:         self.check_timeline(chunk.len())?;
+soneflow/src/zwtv/stream/mod.rs:352:         let required = Self::max_frames_for_chunk(chunk.len());
+soneflow/src/zwtv/stream/mod.rs:353:         if out.len() < required {
+soneflow/src/zwtv/stream/mod.rs:354:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:355:         }
+soneflow/src/zwtv/stream/mod.rs:356:         if quality.len() < required {
+soneflow/src/zwtv/stream/mod.rs:357:             return Err(StreamUsageError::QualityCapacity);
+soneflow/src/zwtv/stream/mod.rs:358:         }
+soneflow/src/zwtv/stream/mod.rs:359:         if sharpness.len() < required {
+soneflow/src/zwtv/stream/mod.rs:360:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:361:         }
+soneflow/src/zwtv/stream/mod.rs:362:         self.check_environment()?;
+soneflow/src/zwtv/stream/mod.rs:363:         let sink = FrameSink {
+soneflow/src/zwtv/stream/mod.rs:364:             out,
+soneflow/src/zwtv/stream/mod.rs:365:             quality: Some(quality),
+soneflow/src/zwtv/stream/mod.rs:366:             sharpness: Some(sharpness),
+soneflow/src/zwtv/stream/mod.rs:367:             written: 0,
+soneflow/src/zwtv/stream/mod.rs:368:         };
+soneflow/src/zwtv/stream/mod.rs:369:         Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
+soneflow/src/zwtv/stream/mod.rs:370:     }
+soneflow/src/zwtv/stream/mod.rs:371: 
+soneflow/src/zwtv/stream/mod.rs:372:     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:373:         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;
+soneflow/src/zwtv/stream/mod.rs:374:         self.consumed_samples
+soneflow/src/zwtv/stream/mod.rs:375:             .checked_add(samples)
+soneflow/src/zwtv/stream/mod.rs:376:             .ok_or(StreamUsageError::TimelineExhausted)?;
+soneflow/src/zwtv/stream/mod.rs:538:     pub fn flush_with_sharpness_din(
+soneflow/src/zwtv/stream/mod.rs:539:         &mut self,
+soneflow/src/zwtv/stream/mod.rs:540:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/mod.rs:541:         quality: &mut [FrameQualityV1],
+soneflow/src/zwtv/stream/mod.rs:542:         sharpness: &mut [f64],
+soneflow/src/zwtv/stream/mod.rs:543:     ) -> Result<usize, StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:544:         #[cfg(test)]
+soneflow/src/zwtv/stream/mod.rs:545:         stream_hooks::begin_public_call();
+soneflow/src/zwtv/stream/mod.rs:546:         self.check_timeline(0)?;
+soneflow/src/zwtv/stream/mod.rs:547:         if out.is_empty() {
+soneflow/src/zwtv/stream/mod.rs:548:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:549:         }
+soneflow/src/zwtv/stream/mod.rs:550:         if quality.is_empty() {
+soneflow/src/zwtv/stream/mod.rs:551:             return Err(StreamUsageError::QualityCapacity);
+soneflow/src/zwtv/stream/mod.rs:552:         }
+soneflow/src/zwtv/stream/mod.rs:553:         if sharpness.is_empty() {
+soneflow/src/zwtv/stream/mod.rs:554:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:555:         }
+soneflow/src/zwtv/stream/mod.rs:556:         self.check_environment()?;
+soneflow/src/zwtv/stream/mod.rs:557:         Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
+soneflow/src/zwtv/stream/mod.rs:558:     }
+soneflow/src/zwtv/stream/mod.rs:559: 
+soneflow/src/zwtv/stream/mod.rs:560:     fn flush_impl(
+soneflow/src/zwtv/stream/mod.rs:561:         &mut self,
+soneflow/src/zwtv/stream/mod.rs:562:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/mod.rs:563:         quality: Option<&mut [FrameQualityV1]>,
+soneflow/src/zwtv/stream/mod.rs:564:         sharpness: Option<&mut [f64]>,
+soneflow/src/zwtv/stream/mod.rs:565:     ) -> usize {
+soneflow/src/zwtv/stream/mod.rs:566:         let _guard = DenormalGuard::new();
+soneflow/src/zwtv/stream/mod.rs:567:         #[cfg(test)]
+soneflow/src/zwtv/stream/mod.rs:568:         stream_hooks::assert_no_hooks_for_active_call();
+soneflow/src/zwtv/stream/mod.rs:569:         if self.flushed {
+soneflow/src/zwtv/stream/mod.rs:570:             return 0;
+soneflow/src/zwtv/stream/mod.rs:571:         }
+soneflow/src/zwtv/stream/mod.rs:572:         self.flushed = true;
+soneflow/src/zwtv/stream/mod.rs:573:         let mut transaction = false;
+soneflow/src/zwtv/stream/mod.rs:574:         if let Err((band, reason)) = self.tol.validate_numeric() {
+soneflow/src/zwtv/stream/mod.rs:575:             self.filter_fault(band, reason, &mut transaction);
+soneflow/src/zwtv/stream/mod.rs:576:         }
+soneflow/src/zwtv/stream/mod.rs:577:         let written = self.emitter.finish(
+soneflow/src/zwtv/stream/mod.rs:578:             self.consumed_samples,
+soneflow/src/zwtv/stream/mod.rs:579:             &mut transaction,
+soneflow/src/zwtv/stream/mod.rs:580:             out,
+soneflow/src/zwtv/stream/mod.rs:581:             quality,
+.github/workflows/ci.yml:1: name: CI
+.github/workflows/ci.yml:2: 
+.github/workflows/ci.yml:3: on:
+.github/workflows/ci.yml:4:   push:
+.github/workflows/ci.yml:5:     branches: [main]
+.github/workflows/ci.yml:6:   pull_request:
+.github/workflows/ci.yml:7:   # Manual run on any branch: gh workflow run ci.yml --ref <branch>
+.github/workflows/ci.yml:8:   workflow_dispatch:
+.github/workflows/ci.yml:9: 
+.github/workflows/ci.yml:10: jobs:
+.github/workflows/ci.yml:11:   test:
+.github/workflows/ci.yml:12:     strategy:
+.github/workflows/ci.yml:13:       fail-fast: false
+.github/workflows/ci.yml:14:       matrix:
+.github/workflows/ci.yml:15:         # ubuntu-24.04-arm and macos-15 are aarch64: the scalar backend only.
+.github/workflows/ci.yml:16:         os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
+.github/workflows/ci.yml:17:     runs-on: ${{ matrix.os }}
+.github/workflows/ci.yml:18:     env:
+.github/workflows/ci.yml:19:       # Windows UCRT libm dispatches by CPU and varies by OS build, and macOS
+.github/workflows/ci.yml:20:       # libm differs from glibc as well, so frozen hash constants only hold on
+.github/workflows/ci.yml:21:       # the machine that recorded them: assert on linux (glibc stable across
+.github/workflows/ci.yml:22:       # runners, x86_64 and aarch64), dump-only on windows and macos CI.
+.github/workflows/ci.yml:23:       HASH_GATE_DUMP_ONLY: ${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}
+.github/workflows/ci.yml:24:     defaults:
+.github/workflows/ci.yml:25:       run:
+.github/workflows/ci.yml:26:         working-directory: soneflow
+.github/workflows/ci.yml:27:     steps:
+.github/workflows/ci.yml:28:       - uses: actions/checkout@v6
+.github/workflows/ci.yml:29:       # AVX2 must not be skipped silently on the x86_64 runners; the aarch64
+.github/workflows/ci.yml:30:       # runners have no AVX2 backend, so the variable stays unset there.
+
+CI SELECTED
+contracts
+13964 2026-12-05T05:18:13.9008792Z contract_tests: matched 159/159 references
+tools
+5827 2026-12-05T05:14:53.7800836Z Ran 234 tests in 5.893s
+5918 2026-12-05T05:15:11.5832374Z Ran 10 tests in 0.012s
+arch
+13418 2026-12-05T05:17:10.4537137Z hash gate: asserted ["scalar", "scalar mosqito_tail", "avx2", "avx2 mosqito_tail"]
+13419 2026-12-05T05:17:10.4537542Z sharpness hash gate: asserted ["scalar", "avx2"]
+13630 2026-12-05T05:17:20.7070033Z cycles: PASS
+13631 2026-12-05T05:17:20.7070225Z layers: PASS
+13632 2026-12-05T05:17:20.7070409Z unruled: PASS
+13633 2026-12-05T05:17:20.7070604Z unsupported: PASS
+13634 2026-12-05T05:17:20.7070797Z crap: PASS
+13635 2026-12-05T05:17:20.7070977Z size: PASS
+13636 2026-12-05T05:17:20.7071154Z forbid: PASS
+semver
+4955 2026-12-05T05:14:47.7543707Z ^[[1m^[[32m     Checked^[[0m [   0.143s] 229 checks: 229 pass, 31 skip
+test (ubuntu-latest)
+4147 2026-12-05T05:15:43.6394177Z hash gate: asserted ["scalar", "scalar mosqito_tail", "avx2", "avx2 mosqito_tail"]
+4152 2026-12-05T05:15:43.6405870Z sharpness hash gate: asserted ["scalar", "avx2"]
+test (ubuntu-24.04-arm)
+1779 2026-12-05T05:15:24.1398419Z hash gate: asserted ["scalar", "scalar mosqito_tail"]
+1781 2026-12-05T05:15:24.1399292Z sharpness hash gate: asserted ["scalar"]
+coverage-aarch64
+867 2026-12-05T05:15:48.4338172Z hash gate: asserted ["scalar", "scalar mosqito_tail"]
+869 2026-12-05T05:15:48.4339251Z sharpness hash gate: asserted ["scalar"]
+py (macos-15)
+9621 2026-12-05T05:15:03.9492220Z ============================== 84 passed in 1.42s ==============================
+py (windows-latest)
+10883 2026-12-05T05:15:55.6917810Z ============================= 84 passed in 1.05s ==============================
+py (ubuntu-24.04-arm)
+11594 2026-12-05T05:15:12.0451485Z ============================== 84 passed in 1.52s ==============================
+py (ubuntu-latest)
+12307 2026-12-05T05:15:07.3965754Z ============================== 84 passed in 0.89s ==============================

@@ -1,0 +1,33 @@
+{
+  "name": "rustdoc-True",
+  "command": [
+    "cargo",
+    "doc",
+    "--offline",
+    "--locked",
+    "--no-deps",
+    "--features",
+    "internals"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": "-D warnings",
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T10:06:44.695782+08:00",
+  "end": "2026-12-05T10:06:45.707899+08:00",
+  "exit_code": 0,
+  "tail": [
+    " Documenting soneflow v0.3.0 (<WORK_DIR>\\repo\\soneflow)",
+    "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.96s",
+    "   Generated <WORK_DIR>\\target-check\\doc\\soneflow\\index.html"
+  ]
+}

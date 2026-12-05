@@ -1,0 +1,12 @@
+{
+  "name": "finalize-first",
+  "command": [
+    "venv-py/Scripts/python.exe",
+    "tmp/r2/finalize.py"
+  ],
+  "exit_code": 1,
+  "tail": [
+    "The first strict scan found one identifying cwd in commands/delivery-redact.json, which had been written after the modifying pass."
+  ],
+  "resolution": "Verifier bookkeeping only: cwd is now recorded with the WORK_DIR placeholder before scanning. Original first-pass outputs retained; no source or acceptance criterion changed."
+}

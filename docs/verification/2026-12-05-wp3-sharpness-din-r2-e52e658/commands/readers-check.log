@@ -1,0 +1,286 @@
+soneflow-py/pyproject.toml
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "soneflow"
+description = "ISO 532-1:2017 Zwicker loudness (Rust soneflow crate bindings)"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+dynamic = ["version"]
+
+[tool.maturin]
+module-name = "soneflow"
+
+soneflow/Cargo.toml
+[package]
+name = "soneflow"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.88"
+description = "ISO 532-1:2017 Zwicker loudness (stationary + time-varying); AVX2 on x86-64, scalar on aarch64"
+license = "Apache-2.0"
+
+[features]
+# Internal modules for tests, benches and research code, exported as
+# `soneflow::internals`. Not covered by semver: any release may change them.
+internals = []
+
+[dependencies]
+thiserror = "1"
+rayon = "1.12"
+
+[dev-dependencies]
+criterion = "0.5"
+hound = "3.5"
+
+[[bench]]
+name = "loudness"
+harness = false
+
+[[bench]]
+name = "core"
+harness = false
+required-features = ["internals"]
+
+# Integration tests that reach internal stages through `soneflow::internals`.
+# Without the feature, `cargo test --test <name>` stops with an error naming
+# it, but a bare `cargo test` skips these silently: CI lists every test.
+[[test]]
+name = "core_characterization"
+required-features = ["internals"]
+
+[[test]]
+name = "determinism"
+required-features = ["internals"]
+
+[[test]]
+name = "golden_core"
+required-features = ["internals"]
+
+[[test]]
+name = "golden_dsp"
+required-features = ["internals"]
+
+[[test]]
+name = "golden_zwst"
+required-features = ["internals"]
+
+[[test]]
+name = "golden_zwtv"
+required-features = ["internals"]
+
+[[test]]
+name = "low_freq_correction"
+required-features = ["internals"]
+
+[[test]]
+name = "main_loudness_rounding"
+required-features = ["internals"]
+
+[[test]]
+name = "simd_parity"
+required-features = ["internals"]
+
+[[test]]
+name = "stream_contract"
+required-features = ["internals"]
+
+[[test]]
+name = "stream_golden"
+required-features = ["internals"]
+
+[[test]]
+name = "stream_scalar"
+required-features = ["internals"]
+
+[[test]]
+name = "zup_eps"
+required-features = ["internals"]
+
+soneflow-ffi/Cargo.toml
+[package]
+name = "soneflow-ffi"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.88"
+description = "C ABI v1 for the soneflow crate"
+license = "Apache-2.0"
+
+[lib]
+name = "soneflow_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+soneflow = { path = "../soneflow" }
+rayon = { version = "1.12", optional = true }
+
+[features]
+test-panic = ["dep:rayon"]
+
+soneflow-py/Cargo.toml
+[package]
+name = "soneflow-py"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Python bindings for the soneflow crate (ISO 532-1:2017 Zwicker loudness)"
+license = "Apache-2.0"
+
+[lib]
+name = "soneflow"
+crate-type = ["cdylib"]
+
+[dependencies]
+soneflow_core = { package = "soneflow", path = "../soneflow" }
+pyo3 = { version = "0.30", features = ["abi3-py39", "extension-module"] }
+numpy = "0.30"
+
+.github/workflows/ci.yml:48:         run: >
+.github/workflows/ci.yml:49:           python ../tools/list_tests.py rust --out ../test-lists/lib.jsonl
+.github/workflows/ci.yml:50:           --platform ${{ matrix.os }} --step lib -- --lib
+.github/workflows/ci.yml:51:       - run: cargo test --doc
+.github/workflows/ci.yml:52:       - run: cargo test --doc --features internals
+.github/workflows/ci.yml:53:       - name: rustdoc without warnings
+.github/workflows/ci.yml:54:         run: |
+.github/workflows/ci.yml:55:           cargo doc --no-deps
+.github/workflows/ci.yml:56:           cargo doc --no-deps --features internals
+.github/workflows/ci.yml:268:           python-version: "3.11"
+.github/workflows/ci.yml:269:       - name: install locked coefficient generator dependencies
+.github/workflows/ci.yml:270:         run: python -m pip install -c tools/requirements.lock numpy scipy
+.github/workflows/ci.yml:271:       - run: python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py
+.github/workflows/ci.yml:272:       - run: python tools/gen_tables.py --check
+.github/workflows/ci.yml:273:       - run: python tools/gen_sharpness_weights.py --check
+.github/workflows/ci.yml:274:       # Committed reports and evidence carry no workstation paths (AGENTS.md).
+.github/workflows/ci.yml:275:       # Binary files are listed as skipped and need the manual check the
+.github/workflows/ci.yml:276:       # rules ask for; they do not fail this step.
+.github/workflows/ci.yml:277:       - run: python tools/redact_paths.py --check --strict docs
+.github/workflows/ci.yml:278:       - run: python tools/doc_pairs.py --check
+.github/workflows/ci.yml:279:       - run: python -m unittest -v tools/test_list_tests.py
+.github/workflows/ci.yml:280: 
+.github/workflows/ci.yml:281:   ffi:
+.github/workflows/ci.yml:282:     strategy:
+.github/workflows/ci.yml:411:         with:
+.github/workflows/ci.yml:412:           pattern: test-list-*
+.github/workflows/ci.yml:413:           path: test-lists
+.github/workflows/ci.yml:414:       - run: python tools/contract_tests.py --lists test-lists
+tools/doc_pairs.py:3: 
+tools/doc_pairs.py:4: Policy: docs/DOCUMENTATION-LANGUAGE-POLICY.md section 2 and 8.
+tools/doc_pairs.py:5: 
+tools/doc_pairs.py:6:     python tools/doc_pairs.py --check   # exit 1 on any error, prints "ok" otherwise
+tools/doc_pairs.py:7:     python tools/doc_pairs.py --list    # table of every docs/*.md with pair status
+tools/doc_pairs.py:8: 
+tools/doc_pairs.py:9: A paired document is `NAME.md` (English) plus `NAME.zh-TW.md` (Chinese). Both must
+tools/doc_pairs.py:10: start with a pair line right after the H1 title:
+tools/doc_pairs.py:11: 
+tools/doc_pairs.py:28: # Verification deliveries and other files that are never paired (policy §3).
+tools/doc_pairs.py:29: EXEMPT: set[str] = set()
+tools/doc_pairs.py:30: 
+tools/doc_pairs.py:31: # Allowed to be unpaired for now; listed in docs/README.md with a priority.
+tools/doc_pairs.py:32: BACKLOG: set[str] = set()
+tools/doc_pairs.py:33: 
+tools/doc_pairs.py:34: PAIR_RE = re.compile(
+tools/doc_pairs.py:35:     r"^> 對照／Pair: \[[^\]]+\]\(([^)]+)\) · (?:source|來源)[:：]\s*(en|zh) · (?:synced|同步) (\d{4}-\d{2}-\d{2})\s*$"
+tools/doc_pairs.py:36: )
+tools/doc_pairs.py:37: 
+tools/doc_pairs.py:38: 
+tools/doc_pairs.py:39: def pair_line(path: Path):
+tools/doc_pairs.py:40:     """Return (target, source, date) from the first 5 lines, or None."""
+tools/doc_pairs.py:41:     try:
+tools/doc_pairs.py:42:         head = path.read_text(encoding="utf-8").splitlines()[:5]
+tools/doc_pairs.py:43:     except UnicodeDecodeError:
+tools/doc_pairs.py:44:         return None
+tools/doc_pairs.py:45:     for line in head:
+tools/doc_pairs.py:46:         m = PAIR_RE.match(line.strip())
+tools/doc_pairs.py:47:         if m:
+tools/doc_pairs.py:48:             return m.group(1), m.group(2), m.group(3)
+tools/doc_pairs.py:49:     return None
+tools/doc_pairs.py:50: 
+tools/doc_pairs.py:57:         print(__doc__)
+tools/doc_pairs.py:58:         return 2
+tools/doc_pairs.py:59: 
+tools/doc_pairs.py:60:     files = sorted(p.name for p in DOCS.glob("*.md"))
+tools/doc_pairs.py:61:     errors: list[str] = []
+tools/doc_pairs.py:62:     warnings: list[str] = []
+tools/doc_pairs.py:63:     rows: list[tuple[str, str, str]] = []
+tools/doc_pairs.py:64: 
+soneflow/src/zwtv/stream/mod.rs:338:     /// ```
+soneflow/src/zwtv/stream/mod.rs:339:     pub fn push_with_sharpness_din(
+soneflow/src/zwtv/stream/mod.rs:340:         &mut self,
+soneflow/src/zwtv/stream/mod.rs:341:         chunk: &[f64],
+soneflow/src/zwtv/stream/mod.rs:342:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/mod.rs:343:         quality: &mut [FrameQualityV1],
+soneflow/src/zwtv/stream/mod.rs:344:         sharpness: &mut [f64],
+soneflow/src/zwtv/stream/mod.rs:345:     ) -> Result<usize, StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:346:         #[cfg(test)]
+soneflow/src/zwtv/stream/mod.rs:347:         stream_hooks::begin_public_call();
+soneflow/src/zwtv/stream/mod.rs:348:         if self.flushed {
+soneflow/src/zwtv/stream/mod.rs:349:             return Err(StreamUsageError::AfterFlush);
+soneflow/src/zwtv/stream/mod.rs:350:         }
+soneflow/src/zwtv/stream/mod.rs:351:         self.check_timeline(chunk.len())?;
+soneflow/src/zwtv/stream/mod.rs:352:         let required = Self::max_frames_for_chunk(chunk.len());
+soneflow/src/zwtv/stream/mod.rs:353:         if out.len() < required {
+soneflow/src/zwtv/stream/mod.rs:354:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:355:         }
+soneflow/src/zwtv/stream/mod.rs:356:         if quality.len() < required {
+soneflow/src/zwtv/stream/mod.rs:357:             return Err(StreamUsageError::QualityCapacity);
+soneflow/src/zwtv/stream/mod.rs:358:         }
+soneflow/src/zwtv/stream/mod.rs:359:         if sharpness.len() < required {
+soneflow/src/zwtv/stream/mod.rs:360:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:361:         }
+soneflow/src/zwtv/stream/mod.rs:362:         self.check_environment()?;
+soneflow/src/zwtv/stream/mod.rs:363:         let sink = FrameSink {
+soneflow/src/zwtv/stream/mod.rs:364:             out,
+soneflow/src/zwtv/stream/mod.rs:365:             quality: Some(quality),
+soneflow/src/zwtv/stream/mod.rs:366:             sharpness: Some(sharpness),
+soneflow/src/zwtv/stream/mod.rs:367:             written: 0,
+soneflow/src/zwtv/stream/mod.rs:368:         };
+soneflow/src/zwtv/stream/mod.rs:369:         Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
+soneflow/src/zwtv/stream/mod.rs:370:     }
+soneflow/src/zwtv/stream/mod.rs:371: 
+soneflow/src/zwtv/stream/mod.rs:372:     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:373:         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;
+soneflow/src/zwtv/stream/mod.rs:374:         self.consumed_samples
+soneflow/src/zwtv/stream/mod.rs:375:             .checked_add(samples)
+soneflow/src/zwtv/stream/mod.rs:538:     pub fn flush_with_sharpness_din(
+soneflow/src/zwtv/stream/mod.rs:539:         &mut self,
+soneflow/src/zwtv/stream/mod.rs:540:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/mod.rs:541:         quality: &mut [FrameQualityV1],
+soneflow/src/zwtv/stream/mod.rs:542:         sharpness: &mut [f64],
+soneflow/src/zwtv/stream/mod.rs:543:     ) -> Result<usize, StreamUsageError> {
+soneflow/src/zwtv/stream/mod.rs:544:         #[cfg(test)]
+soneflow/src/zwtv/stream/mod.rs:545:         stream_hooks::begin_public_call();
+soneflow/src/zwtv/stream/mod.rs:546:         self.check_timeline(0)?;
+soneflow/src/zwtv/stream/mod.rs:547:         if out.is_empty() {
+soneflow/src/zwtv/stream/mod.rs:548:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:549:         }
+soneflow/src/zwtv/stream/mod.rs:550:         if quality.is_empty() {
+soneflow/src/zwtv/stream/mod.rs:551:             return Err(StreamUsageError::QualityCapacity);
+soneflow/src/zwtv/stream/mod.rs:552:         }
+soneflow/src/zwtv/stream/mod.rs:553:         if sharpness.is_empty() {
+soneflow/src/zwtv/stream/mod.rs:554:             return Err(StreamUsageError::OutputCapacity);
+soneflow/src/zwtv/stream/mod.rs:555:         }
+soneflow/src/zwtv/stream/mod.rs:556:         self.check_environment()?;
+soneflow/src/zwtv/stream/mod.rs:557:         Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
+soneflow/src/zwtv/stream/mod.rs:558:     }
+soneflow/src/zwtv/stream/mod.rs:559: 
+soneflow/src/zwtv/stream/mod.rs:560:     fn flush_impl(
+soneflow/src/zwtv/stream/mod.rs:561:         &mut self,
+soneflow/src/zwtv/stream/mod.rs:562:         out: &mut [StreamFrame],
+soneflow/src/zwtv/stream/mod.rs:563:         quality: Option<&mut [FrameQualityV1]>,
+soneflow/src/zwtv/stream/mod.rs:564:         sharpness: Option<&mut [f64]>,
+soneflow/src/zwtv/stream/mod.rs:565:     ) -> usize {
+soneflow/src/zwtv/stream/mod.rs:566:         let _guard = DenormalGuard::new();
+soneflow/src/zwtv/stream/mod.rs:567:         #[cfg(test)]
+soneflow/src/zwtv/stream/mod.rs:568:         stream_hooks::assert_no_hooks_for_active_call();
+soneflow/src/zwtv/stream/mod.rs:569:         if self.flushed {
+soneflow/src/zwtv/stream/mod.rs:570:             return 0;
+soneflow/src/zwtv/stream/mod.rs:571:         }
+soneflow/src/zwtv/stream/mod.rs:572:         self.flushed = true;
+soneflow/src/zwtv/stream/mod.rs:573:         let mut transaction = false;
+soneflow/src/zwtv/stream/mod.rs:574:         if let Err((band, reason)) = self.tol.validate_numeric() {
+soneflow/src/zwtv/stream/mod.rs:575:             self.filter_fault(band, reason, &mut transaction);
+soneflow/src/zwtv/stream/mod.rs:576:         }
+soneflow/src/zwtv/stream/mod.rs:577:         let written = self.emitter.finish(
+soneflow/src/zwtv/stream/mod.rs:578:             self.consumed_samples,

@@ -1,0 +1,27 @@
+{
+  "name": "protected-unchanged",
+  "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "79f414e",
+    "e52e658",
+    "--",
+    "soneflow",
+    "soneflow-ffi",
+    "soneflow-py",
+    "tools",
+    ".github",
+    "Cargo.toml",
+    "Cargo.lock",
+    "README.md",
+    "README.zh-TW.md",
+    "docs/ROADMAP.md",
+    "docs/ROADMAP.zh-TW.md"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "start": "2026-12-05T15:01:10.957240+08:00",
+  "end": "2026-12-05T15:01:10.983244+08:00",
+  "exit_code": 0,
+  "tail": []
+}

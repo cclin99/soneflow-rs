@@ -1,0 +1,11 @@
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:30: ## 3. Categories
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:31: 
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:32: | category | examples | rule |
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:33: |---|---|---|
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:34: | **Paired (required)** | `README`, `RELEASE-CHECKLIST`, SOPs (`GOLDEN-REGEN-SOP`), `ROADMAP`, design and contract documents, this policy | both files exist before the change is committed; `tools/doc_pairs.py --check` passes |
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:35: | **Verification deliveries** | `docs/verification/<date>-<topic>-<commit>/` | the reviewer's original text is evidence and is never rewritten or translated in place; the reviewer delivers `report.md` (Chinese) and `report.en.md` (English) in the same folder |
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:36: | **Ecosystem-convention files** | `CHANGELOG.md`, `CITATION.cff`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, code comments, commit messages, the C header | English (code comments may be in either language) |
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:37: 
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:38: ## 4. English writing principles
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:39: 
+docs/DOCUMENTATION-LANGUAGE-POLICY.md:40: 1. Lead with the conclusion, then the evidence, then the open questions. One idea per sentence.

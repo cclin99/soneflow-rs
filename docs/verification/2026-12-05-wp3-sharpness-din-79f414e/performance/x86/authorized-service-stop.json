@@ -1,0 +1,32 @@
+[
+    {
+        "time":  "2026-12-05T11:19:55.1527745+08:00",
+        "pid":  28924,
+        "authorization":  "User explicitly authorized stopping these two previously identified Vite services only.",
+        "expected_parent":  8260,
+        "expected_command":  "\"node\"   \"<OTHER_SERVICE_A>\\node_modules\\.bin\\\\..\\vite\\bin\\vite.js\" --port 4402 --strictPort --host 127.0.0.1",
+        "observed":  {
+                         "parent":  8260,
+                         "command":  "\"node\"   \"<OTHER_SERVICE_A>\\node_modules\\.bin\\\\..\\vite\\bin\\vite.js\" --port 4402 --strictPort --host 127.0.0.1",
+                         "name":  "node.exe",
+                         "created":  "2026-12-04T18:27:46.5717400+08:00"
+                     },
+        "action":  "Stop-Process -InputObject confirmed process (no tree)",
+        "result":  "stopped"
+    },
+    {
+        "time":  "2026-12-05T11:19:55.5435255+08:00",
+        "pid":  6844,
+        "authorization":  "User explicitly authorized stopping these two previously identified Vite services only.",
+        "expected_parent":  41452,
+        "expected_command":  "\"node\"   \"<OTHER_SERVICE_B>\\node_modules\\.bin\\\\..\\vite\\bin\\vite.js\" --port 5173",
+        "observed":  {
+                         "parent":  41452,
+                         "command":  "\"node\"   \"<OTHER_SERVICE_B>\\node_modules\\.bin\\\\..\\vite\\bin\\vite.js\" --port 5173",
+                         "name":  "node.exe",
+                         "created":  "2026-12-04T22:36:39.3751990+08:00"
+                     },
+        "action":  "Stop-Process -InputObject confirmed process (no tree)",
+        "result":  "stopped"
+    }
+]

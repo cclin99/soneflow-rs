@@ -1,0 +1,32 @@
+{
+  "47457599698": {
+    "csv_rows": 120,
+    "csv_mismatches": [],
+    "orders": [
+      "new-old",
+      "old-new"
+    ],
+    "summary_markdown_mismatches": [],
+    "runlog_metadata": [
+      "bench (macos-15)\tenvironment\t2026-12-05T00:53:31.1801180Z old: 9c0a43b63a7ff17a088010cd8872dea207ec6949",
+      "bench (macos-15)\tenvironment\t2026-12-05T00:53:31.1802020Z new: 79f414e43084f429e5e583e90081b706feaf6ee3",
+      "bench (macos-15)\tenvironment\t2026-12-05T00:53:31.1802610Z rounds: 30",
+      "bench (macos-15)\tenvironment\t2026-12-05T00:53:31.1803190Z filter: stream_push_10s_480chunk/scalar|zwtv_10s_t1/scalar"
+    ]
+  },
+  "47457603297": {
+    "csv_rows": 120,
+    "csv_mismatches": [],
+    "orders": [
+      "new-old",
+      "old-new"
+    ],
+    "summary_markdown_mismatches": [],
+    "runlog_metadata": [
+      "bench (ubuntu-24.04-arm)\tenvironment\t2026-12-05T00:53:33.0516820Z old: 9c0a43b63a7ff17a088010cd8872dea207ec6949",
+      "bench (ubuntu-24.04-arm)\tenvironment\t2026-12-05T00:53:33.0517708Z new: 79f414e43084f429e5e583e90081b706feaf6ee3",
+      "bench (ubuntu-24.04-arm)\tenvironment\t2026-12-05T00:53:33.0518501Z rounds: 30",
+      "bench (ubuntu-24.04-arm)\tenvironment\t2026-12-05T00:53:33.0519253Z filter: stream_push_10s_480chunk/scalar|zwtv_10s_t1/scalar"
+    ]
+  }
+}

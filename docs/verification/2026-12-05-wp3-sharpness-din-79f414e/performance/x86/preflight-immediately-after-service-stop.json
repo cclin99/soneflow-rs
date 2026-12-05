@@ -1,0 +1,672 @@
+﻿{
+    "start":  "2026-12-05T11:20:06.6850184+08:00",
+    "end":  "2026-12-05T11:20:11.2152359+08:00",
+    "sample_seconds":  4.5302175,
+    "cpu":  {
+                "Name":  "AMD Ryzen 5 3600 6-Core Processor              ",
+                "NumberOfCores":  6,
+                "NumberOfLogicalProcessors":  12,
+                "MaxClockSpeed":  3600
+            },
+    "top20_current":  [
+                          {
+                              "Id":  22132,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  2649.671875,
+                              "CPU_seconds_delta":  4.203125,
+                              "Percent_one_core":  92.779761678109267
+                          },
+                          {
+                              "Id":  34896,
+                              "Name":  "powershell",
+                              "CPU_seconds_total":  4.0625,
+                              "CPU_seconds_delta":  2.921875,
+                              "Percent_one_core":  64.497455144261835
+                          },
+                          {
+                              "Id":  2484,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  3063.015625,
+                              "CPU_seconds_delta":  1.25,
+                              "Percent_one_core":  27.592494179363353
+                          },
+                          {
+                              "Id":  40328,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  870.203125,
+                              "CPU_seconds_delta":  1.03125,
+                              "Percent_one_core":  22.763807697974766
+                          },
+                          {
+                              "Id":  20336,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  7001.734375,
+                              "CPU_seconds_delta":  0.703125,
+                              "Percent_one_core":  15.520777975891885
+                          },
+                          {
+                              "Id":  13496,
+                              "Name":  "Code",
+                              "CPU_seconds_total":  4527.5,
+                              "CPU_seconds_delta":  0.6875,
+                              "Percent_one_core":  15.175871798649844
+                          },
+                          {
+                              "Id":  31120,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  743.390625,
+                              "CPU_seconds_delta":  0.578125,
+                              "Percent_one_core":  12.76152855795555
+                          },
+                          {
+                              "Id":  25624,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  561.03125,
+                              "CPU_seconds_delta":  0.265625,
+                              "Percent_one_core":  5.8634050131147122
+                          },
+                          {
+                              "Id":  32440,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  183.40625,
+                              "CPU_seconds_delta":  0.234375,
+                              "Percent_one_core":  5.1735926586306284
+                          },
+                          {
+                              "Id":  29352,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  98.359375,
+                              "CPU_seconds_delta":  0.1875,
+                              "Percent_one_core":  4.1388741269045033
+                          },
+                          {
+                              "Id":  26960,
+                              "Name":  "audiodg",
+                              "CPU_seconds_total":  77.640625,
+                              "CPU_seconds_delta":  0.125,
+                              "Percent_one_core":  2.7592494179363354
+                          },
+                          {
+                              "Id":  31544,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  630.5,
+                              "CPU_seconds_delta":  0.109375,
+                              "Percent_one_core":  2.4143432406942935
+                          },
+                          {
+                              "Id":  38856,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  24.203125,
+                              "CPU_seconds_delta":  0.0625,
+                              "Percent_one_core":  1.3796247089681677
+                          },
+                          {
+                              "Id":  26776,
+                              "Name":  "Code",
+                              "CPU_seconds_total":  3530.234375,
+                              "CPU_seconds_delta":  0.0625,
+                              "Percent_one_core":  1.3796247089681677
+                          },
+                          {
+                              "Id":  4476,
+                              "Name":  "Code",
+                              "CPU_seconds_total":  2963,
+                              "CPU_seconds_delta":  0.046875,
+                              "Percent_one_core":  1.0347185317261258
+                          },
+                          {
+                              "Id":  25628,
+                              "Name":  "claude",
+                              "CPU_seconds_total":  518.734375,
+                              "CPU_seconds_delta":  0.046875,
+                              "Percent_one_core":  1.0347185317261258
+                          },
+                          {
+                              "Id":  17356,
+                              "Name":  "com.docker.backend",
+                              "CPU_seconds_total":  1622.59375,
+                              "CPU_seconds_delta":  0.046875,
+                              "Percent_one_core":  1.0347185317261258
+                          },
+                          {
+                              "Id":  15428,
+                              "Name":  "chrome",
+                              "CPU_seconds_total":  24.109375,
+                              "CPU_seconds_delta":  0.046875,
+                              "Percent_one_core":  1.0347185317261258
+                          },
+                          {
+                              "Id":  11360,
+                              "Name":  "claude",
+                              "CPU_seconds_total":  597.859375,
+                              "CPU_seconds_delta":  0.03125,
+                              "Percent_one_core":  0.68981235448408385
+                          },
+                          {
+                              "Id":  15592,
+                              "Name":  "claude",
+                              "CPU_seconds_total":  788.8125,
+                              "CPU_seconds_delta":  0.03125,
+                              "Percent_one_core":  0.68981235448408385
+                          }
+                      ],
+    "top20_cumulative":  [
+                             {
+                                 "Id":  11872,
+                                 "ProcessName":  "Code",
+                                 "CPU":  7757.875
+                             },
+                             {
+                                 "Id":  20336,
+                                 "ProcessName":  "chrome",
+                                 "CPU":  7002.265625
+                             },
+                             {
+                                 "Id":  13496,
+                                 "ProcessName":  "Code",
+                                 "CPU":  4527.5
+                             },
+                             {
+                                 "Id":  38080,
+                                 "ProcessName":  "Antigravity IDE",
+                                 "CPU":  3711.984375
+                             },
+                             {
+                                 "Id":  26776,
+                                 "ProcessName":  "Code",
+                                 "CPU":  3530.25
+                             },
+                             {
+                                 "Id":  2484,
+                                 "ProcessName":  "chrome",
+                                 "CPU":  3063.15625
+                             },
+                             {
+                                 "Id":  4476,
+                                 "ProcessName":  "Code",
+                                 "CPU":  2963.0625
+                             },
+                             {
+                                 "Id":  22132,
+                                 "ProcessName":  "chrome",
+                                 "CPU":  2649.765625
+                             },
+                             {
+                                 "Id":  22276,
+                                 "ProcessName":  "Antigravity IDE",
+                                 "CPU":  2632.578125
+                             },
+                             {
+                                 "Id":  23764,
+                                 "ProcessName":  "Code",
+                                 "CPU":  2282.546875
+                             },
+                             {
+                                 "Id":  27272,
+                                 "ProcessName":  "Code",
+                                 "CPU":  1705.03125
+                             },
+                             {
+                                 "Id":  17356,
+                                 "ProcessName":  "com.docker.backend",
+                                 "CPU":  1622.59375
+                             },
+                             {
+                                 "Id":  16320,
+                                 "ProcessName":  "LINE",
+                                 "CPU":  1408.4375
+                             },
+                             {
+                                 "Id":  10396,
+                                 "ProcessName":  "claude",
+                                 "CPU":  1084.3125
+                             },
+                             {
+                                 "Id":  17268,
+                                 "ProcessName":  "Notion",
+                                 "CPU":  1075.140625
+                             },
+                             {
+                                 "Id":  10200,
+                                 "ProcessName":  "explorer",
+                                 "CPU":  1023.984375
+                             },
+                             {
+                                 "Id":  40328,
+                                 "ProcessName":  "chrome",
+                                 "CPU":  871.875
+                             },
+                             {
+                                 "Id":  15592,
+                                 "ProcessName":  "claude",
+                                 "CPU":  788.8125
+                             },
+                             {
+                                 "Id":  31120,
+                                 "ProcessName":  "chrome",
+                                 "CPU":  743.8125
+                             },
+                             {
+                                 "Id":  31544,
+                                 "ProcessName":  "chrome",
+                                 "CPU":  630.53125
+                             }
+                         ],
+    "build_processes":  [
+
+                        ],
+    "possible_agent_helpers":  [
+                                   {
+                                       "Id":  1064,
+                                       "ProcessName":  "claude",
+                                       "CPU":  19.09375
+                                   },
+                                   {
+                                       "Id":  2584,
+                                       "ProcessName":  "claude",
+                                       "CPU":  7.25
+                                   },
+                                   {
+                                       "Id":  5104,
+                                       "ProcessName":  "claude",
+                                       "CPU":  74.015625
+                                   },
+                                   {
+                                       "Id":  10396,
+                                       "ProcessName":  "claude",
+                                       "CPU":  1084.3125
+                                   },
+                                   {
+                                       "Id":  11360,
+                                       "ProcessName":  "claude",
+                                       "CPU":  597.859375
+                                   },
+                                   {
+                                       "Id":  14312,
+                                       "ProcessName":  "claude",
+                                       "CPU":  270.421875
+                                   },
+                                   {
+                                       "Id":  15592,
+                                       "ProcessName":  "claude",
+                                       "CPU":  788.8125
+                                   },
+                                   {
+                                       "Id":  20156,
+                                       "ProcessName":  "claude",
+                                       "CPU":  8.875
+                                   },
+                                   {
+                                       "Id":  20268,
+                                       "ProcessName":  "claude",
+                                       "CPU":  431.0625
+                                   },
+                                   {
+                                       "Id":  21124,
+                                       "ProcessName":  "claude",
+                                       "CPU":  3.75
+                                   },
+                                   {
+                                       "Id":  25628,
+                                       "ProcessName":  "claude",
+                                       "CPU":  518.75
+                                   },
+                                   {
+                                       "Id":  26088,
+                                       "ProcessName":  "claude",
+                                       "CPU":  0.125
+                                   },
+                                   {
+                                       "Id":  33280,
+                                       "ProcessName":  "claude",
+                                       "CPU":  45.03125
+                                   },
+                                   {
+                                       "Id":  36768,
+                                       "ProcessName":  "claude",
+                                       "CPU":  0.03125
+                                   },
+                                   {
+                                       "Id":  38124,
+                                       "ProcessName":  "claude",
+                                       "CPU":  232.546875
+                                   },
+                                   {
+                                       "Id":  7224,
+                                       "ProcessName":  "codex",
+                                       "CPU":  138.921875
+                                   },
+                                   {
+                                       "Id":  14932,
+                                       "ProcessName":  "codex",
+                                       "CPU":  38.296875
+                                   },
+                                   {
+                                       "Id":  28220,
+                                       "ProcessName":  "codex",
+                                       "CPU":  140.828125
+                                   },
+                                   {
+                                       "Id":  33300,
+                                       "ProcessName":  "codex",
+                                       "CPU":  4.609375
+                                   },
+                                   {
+                                       "Id":  28108,
+                                       "ProcessName":  "codex-code-mode-host",
+                                       "CPU":  2.21875
+                                   },
+                                   {
+                                       "Id":  30968,
+                                       "ProcessName":  "codex-code-mode-host",
+                                       "CPU":  1.15625
+                                   },
+                                   {
+                                       "Id":  19420,
+                                       "ProcessName":  "codex-computer-use-swift",
+                                       "CPU":  10.484375
+                                   },
+                                   {
+                                       "Id":  23384,
+                                       "ProcessName":  "codex-windows-sandbox-service",
+                                       "CPU":  null
+                                   },
+                                   {
+                                       "Id":  1340,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.640625
+                                   },
+                                   {
+                                       "Id":  2220,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.640625
+                                   },
+                                   {
+                                       "Id":  2572,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.609375
+                                   },
+                                   {
+                                       "Id":  4596,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.5625
+                                   },
+                                   {
+                                       "Id":  7528,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.484375
+                                   },
+                                   {
+                                       "Id":  8220,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.5
+                                   },
+                                   {
+                                       "Id":  11528,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.84375
+                                   },
+                                   {
+                                       "Id":  12092,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.0625
+                                   },
+                                   {
+                                       "Id":  12936,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.1875
+                                   },
+                                   {
+                                       "Id":  15272,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.828125
+                                   },
+                                   {
+                                       "Id":  17208,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.265625
+                                   },
+                                   {
+                                       "Id":  19216,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.3125
+                                   },
+                                   {
+                                       "Id":  20632,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.359375
+                                   },
+                                   {
+                                       "Id":  20656,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.078125
+                                   },
+                                   {
+                                       "Id":  20856,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.078125
+                                   },
+                                   {
+                                       "Id":  20996,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.03125
+                                   },
+                                   {
+                                       "Id":  21332,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.125
+                                   },
+                                   {
+                                       "Id":  21372,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.828125
+                                   },
+                                   {
+                                       "Id":  21616,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.5
+                                   },
+                                   {
+                                       "Id":  23644,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.984375
+                                   },
+                                   {
+                                       "Id":  23836,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.609375
+                                   },
+                                   {
+                                       "Id":  24048,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.5625
+                                   },
+                                   {
+                                       "Id":  25052,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.046875
+                                   },
+                                   {
+                                       "Id":  25496,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.53125
+                                   },
+                                   {
+                                       "Id":  25852,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.546875
+                                   },
+                                   {
+                                       "Id":  27856,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.15625
+                                   },
+                                   {
+                                       "Id":  28392,
+                                       "ProcessName":  "node",
+                                       "CPU":  83.8125
+                                   },
+                                   {
+                                       "Id":  28400,
+                                       "ProcessName":  "node",
+                                       "CPU":  9.015625
+                                   },
+                                   {
+                                       "Id":  28492,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.9375
+                                   },
+                                   {
+                                       "Id":  28844,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.109375
+                                   },
+                                   {
+                                       "Id":  29820,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.640625
+                                   },
+                                   {
+                                       "Id":  30048,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.484375
+                                   },
+                                   {
+                                       "Id":  30384,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.921875
+                                   },
+                                   {
+                                       "Id":  30808,
+                                       "ProcessName":  "node",
+                                       "CPU":  2.125
+                                   },
+                                   {
+                                       "Id":  31260,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.65625
+                                   },
+                                   {
+                                       "Id":  31348,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.28125
+                                   },
+                                   {
+                                       "Id":  31656,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.78125
+                                   },
+                                   {
+                                       "Id":  31748,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.046875
+                                   },
+                                   {
+                                       "Id":  32240,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.75
+                                   },
+                                   {
+                                       "Id":  33240,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.578125
+                                   },
+                                   {
+                                       "Id":  33304,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.328125
+                                   },
+                                   {
+                                       "Id":  34392,
+                                       "ProcessName":  "node",
+                                       "CPU":  68.359375
+                                   },
+                                   {
+                                       "Id":  36424,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.90625
+                                   },
+                                   {
+                                       "Id":  36672,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.203125
+                                   },
+                                   {
+                                       "Id":  37008,
+                                       "ProcessName":  "node",
+                                       "CPU":  2
+                                   },
+                                   {
+                                       "Id":  37312,
+                                       "ProcessName":  "node",
+                                       "CPU":  1.234375
+                                   },
+                                   {
+                                       "Id":  41400,
+                                       "ProcessName":  "node",
+                                       "CPU":  53.875
+                                   },
+                                   {
+                                       "Id":  41592,
+                                       "ProcessName":  "node",
+                                       "CPU":  0.875
+                                   },
+                                   {
+                                       "Id":  1252,
+                                       "ProcessName":  "node_repl",
+                                       "CPU":  0.15625
+                                   },
+                                   {
+                                       "Id":  15040,
+                                       "ProcessName":  "node_repl",
+                                       "CPU":  0.078125
+                                   },
+                                   {
+                                       "Id":  27156,
+                                       "ProcessName":  "node_repl",
+                                       "CPU":  0.25
+                                   },
+                                   {
+                                       "Id":  33444,
+                                       "ProcessName":  "node_repl",
+                                       "CPU":  0.109375
+                                   },
+                                   {
+                                       "Id":  19316,
+                                       "ProcessName":  "python",
+                                       "CPU":  1.28125
+                                   },
+                                   {
+                                       "Id":  29764,
+                                       "ProcessName":  "python",
+                                       "CPU":  0.015625
+                                   },
+                                   {
+                                       "Id":  31588,
+                                       "ProcessName":  "python",
+                                       "CPU":  0
+                                   },
+                                   {
+                                       "Id":  33264,
+                                       "ProcessName":  "python",
+                                       "CPU":  0.96875
+                                   },
+                                   {
+                                       "Id":  41484,
+                                       "ProcessName":  "python",
+                                       "CPU":  0.09375
+                                   }
+                               ],
+    "inherited_environment":  {
+                                  "CARGO_PROFILE_BENCH_CODEGEN_UNITS":  null,
+                                  "CARGO_ENCODED_RUSTFLAGS":  null,
+                                  "RAYON_NUM_THREADS":  null,
+                                  "CARGO_PROFILE_BENCH_LTO":  null,
+                                  "RUSTFLAGS":  null,
+                                  "CARGO_PROFILE_RELEASE_CODEGEN_UNITS":  null,
+                                  "RUSTC_WRAPPER":  null,
+                                  "RUSTUP_TOOLCHAIN":  null,
+                                  "CARGO_BUILD_TARGET":  null
+                              },
+    "note":  "Parent agent explicitly stopped local work; process names alone do not prove whether unrelated user/editor helpers are active. Only two identity-verified Vite processes were stopped under explicit user authorization; see authorized-service-stop.json."
+}

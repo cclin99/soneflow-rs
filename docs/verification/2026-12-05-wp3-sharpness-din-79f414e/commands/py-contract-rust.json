@@ -1,0 +1,43 @@
+{
+  "name": "py-contract-rust",
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--test",
+    "py_contract_dump",
+    "--",
+    "--ignored",
+    "--nocapture"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T10:13:03.753925+08:00",
+  "end": "2026-12-05T10:13:04.734154+08:00",
+  "exit_code": 0,
+  "tail": [
+    "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s",
+    "     Running tests\\py_contract_dump.rs (<WORK_DIR>\\target-check\\debug\\deps\\py_contract_dump-d664dda741fd0267.exe)",
+    "",
+    "running 1 test",
+    "py-contract: n=0x14ea93cd3db8ee1e time=0xf076bcb342595537 frames=500",
+    "py-contract mosqito_tail: n=0x6b9dfe6cb1b8dc0a time=0xf076bcb342595537",
+    "py-contract sharpness: st=0x53172cb2126f1a2a tv=0xd0585e0a285103ce tv_tail=0x33e0cf164b92acb9",
+    "test dump_py_bitwise_contract_hashes ... ok",
+    "",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.38s",
+    ""
+  ]
+}

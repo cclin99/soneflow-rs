@@ -1,0 +1,32 @@
+soneflow/src/core/sharpness.rs:18: /// Overflow: for a time-varying result the quotient is bounded through the
+soneflow/src/core/sharpness.rs:19: /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=
+soneflow/src/core/sharpness.rs:20: /// 0.00278 * N_inst`, where `N_inst` is the unweighted total loudness of the
+soneflow/src/core/sharpness.rs:21: /// same frame and `bf.0 = 1 - exp(-1/168) ~= 0.005935` (the 3.5 ms low-pass
+soneflow/src/core/sharpness.rs:22: /// in `zwtv/temporal_weighting.rs`, `advance`), so the quotient stays within
+soneflow/src/core/sharpness.rs:23: /// a factor of about 1 / 0.00278 of the unweighted sharpness and does not
+soneflow/src/core/sharpness.rs:24: /// overflow for any value the batch loudness can produce. `None` is still
+soneflow/src/core/sharpness.rs:25: /// returned, not hidden, if it ever does.
+soneflow/src/core/sharpness.rs:26: pub(crate) fn sharpness_din(n: f64, n_specific: &[f64; 240]) -> Option<f64> {
+soneflow/src/core/sharpness.rs:27:     if n < 0.1 {
+soneflow/src/core/sharpness.rs:28:         return Some(0.0);
+soneflow/src/core/sharpness.rs:29:     }
+soneflow/src/core/sharpness.rs:30:     let mut sum = 0.0;
+soneflow/src/core/sharpness.rs:31:     for (w, v) in SHARPNESS_DIN_W.iter().zip(n_specific) {
+soneflow/src/core/sharpness.rs:32:         sum += w * v;
+soneflow/src/core/sharpness.rs:33:     }
+soneflow/src/core/sharpness.rs:34:     let quotient = sum / n;
+soneflow/src/core/sharpness.rs:35:     quotient.is_finite().then_some(quotient)
+soneflow/src/core/sharpness.rs:36: }
+soneflow/src/core/sharpness.rs:37: 
+soneflow/src/core/sharpness.rs:38: #[cfg(test)]
+soneflow/src/core/sharpness.rs:39: mod tests {
+soneflow/src/core/sharpness.rs:40:     use super::sharpness_din;
+soneflow/src/core/sharpness.rs:41:     use crate::core::bark_axis::bark_axis;
+soneflow/src/core/sharpness.rs:42:     use crate::tables_sharpness::SHARPNESS_DIN_W;
+soneflow/src/core/sharpness.rs:43: 
+soneflow/src/core/sharpness.rs:44:     /// T1: at and below 15.8 Bark `g = 1`, so the weight is
+soneflow/src/core/sharpness.rs:45:     /// `((0.11 * 0.1) * 1.0) * z`: no `exp`, the same bits on every platform.
+soneflow/src/core/sharpness.rs:46:     #[test]
+soneflow/src/core/sharpness.rs:47:     fn t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise() {
+soneflow/src/core/sharpness.rs:48:         let z = bark_axis();
+soneflow/src/core/sharpness.rs:49:         for (i, (&w, &zi)) in SHARPNESS_DIN_W.iter().zip(&z).enumerate().take(158) {

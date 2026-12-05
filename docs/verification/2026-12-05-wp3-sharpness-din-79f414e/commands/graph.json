@@ -1,0 +1,42 @@
+{
+  "name": "graph",
+  "command": [
+    "<WORK_DIR>\\venv-mosq\\Scripts\\python.exe",
+    "tools/module_graph.py",
+    "soneflow/src"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:58:41.976670+08:00",
+  "end": "2026-12-05T09:58:43.799944+08:00",
+  "exit_code": 0,
+  "tail": [
+    "  crate::zwtv::stream::denormal -> crate::numeric_guard",
+    "  crate::zwtv::stream::diagnostics -> crate::zwtv::stream::diagnostics::coverage",
+    "  crate::zwtv::stream::emitter -> crate::core::calc_slopes, crate::core::main_loudness, crate::core::sharpness, crate::numeric_guard, crate::sone2phon, crate::types, crate::zwtv::grid, crate::zwtv::stream::diagnostics, crate::zwtv::stream::frame, crate::zwtv::stream::nl_stage, crate::zwtv::temporal_weighting",
+    "  crate::zwtv::stream::fast -> crate::numeric_guard, crate::zwtv::stream, crate::zwtv::stream::checked, crate::zwtv::stream::emitter, crate::zwtv::stream::push_hooks, crate::zwtv::stream::sink, crate::zwtv::stream::tol_stage",
+    "  crate::zwtv::stream::nl_stage -> crate::numeric_guard, crate::zwtv::nonlinear_decay",
+    "  crate::zwtv::stream::push_hooks -> crate::zwtv::stream::emitter, crate::zwtv::stream::tol_stage",
+    "  crate::zwtv::stream::reference -> crate::core::calc_slopes, crate::core::main_loudness, crate::simd, crate::types, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::stream::denormal, crate::zwtv::stream::nl_stage, crate::zwtv::temporal_weighting, crate::zwtv::third_octave_levels",
+    "  crate::zwtv::stream::sink -> crate::zwtv::stream::diagnostics, crate::zwtv::stream::frame",
+    "  crate::zwtv::stream::tol_stage -> crate::numeric_guard, crate::zwtv::grid, crate::zwtv::third_octave_levels",
+    "  crate::zwtv::temporal_weighting -> crate::numeric_guard, crate::zwtv::grid",
+    "  crate::zwtv::third_octave_levels -> crate::simd, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::avx2, crate::zwtv::third_octave_levels::coeffs, crate::zwtv::third_octave_levels::scalar",
+    "  crate::zwtv::third_octave_levels::avx2 -> crate::numeric_guard, crate::tables, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::coeffs",
+    "  crate::zwtv::third_octave_levels::coeffs -> crate::dsp::sos, crate::tables, crate::zwtv::grid",
+    "  crate::zwtv::third_octave_levels::scalar -> crate::dsp::sos, crate::numeric_guard, crate::tables, crate::zwtv::grid, crate::zwtv::par, crate::zwtv::third_octave_levels::coeffs",
+    "",
+    "cycles (strongly connected components > 1): 0"
+  ]
+}

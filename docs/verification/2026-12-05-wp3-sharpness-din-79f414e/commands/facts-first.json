@@ -1,0 +1,12 @@
+{
+  "command": [
+    "<WORK_DIR>\\venv-py\\Scripts\\python.exe",
+    "tmp/facts.py"
+  ],
+  "cwd": "<WORK_DIR>",
+  "exit_code": 1,
+  "tail": [
+    "AttributeError: NoneType object has no attribute group"
+  ],
+  "reason": "Verifier assumed a level-two README heading; Agreement is level three. Corrected verifier search only, no product modification. Tool transcript retains full traceback."
+}

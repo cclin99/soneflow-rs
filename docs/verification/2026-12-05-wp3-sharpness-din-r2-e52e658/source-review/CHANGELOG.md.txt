@@ -1,0 +1,34 @@
+CHANGELOG.md:9: ## Unreleased
+CHANGELOG.md:10: 
+CHANGELOG.md:11: ### Added
+CHANGELOG.md:12: 
+CHANGELOG.md:13: - DIN 45692 sharpness, in acum: a DIN 45692 sharpness implementation
+CHANGELOG.md:14:   consistent with MoSQITo 1.2.1, computed from the ISO 532-1 specific
+CHANGELOG.md:15:   loudness with the DIN 45692 weights at 0.1, 0.2, ..., 24 Bark.
+CHANGELOG.md:16:   - Rust batch: `sharpness_din_st` and `sharpness_din_tv` (nonlinear decay
+CHANGELOG.md:17:     from zero state) and `.sharpness_din()` on `LoudnessStationary` and
+CHANGELOG.md:18:     `LoudnessTimeVarying`. Computing sharpness from a loudness result
+CHANGELOG.md:19:     reports invalid input as the new error type `SharpnessInputError`.
+CHANGELOG.md:20:   - Rust stream: `ZwtvStream::push_with_sharpness_din` and
+CHANGELOG.md:21:     `ZwtvStream::flush_with_sharpness_din` write one sharpness value per
+CHANGELOG.md:22:     frame, next to the frames and quality records of `push_with_quality`.
+CHANGELOG.md:23:     From the first frame through the flush tail the values are bit for
+CHANGELOG.md:24:     bit those of batch time-varying sharpness on the same signal.
+CHANGELOG.md:25:   - C ABI: `snf_sharpness_din_st`, `snf_sharpness_din_tv`,
+CHANGELOG.md:26:     `snf_stream_push_with_sharpness_din_v1` and
+CHANGELOG.md:27:     `snf_stream_flush_with_sharpness_din_v1`.
+CHANGELOG.md:28:   - Python: `sharpness_din_st`, `sharpness_din_tv` (with `nl_init`),
+CHANGELOG.md:29:     `sharpness_din_from_loudness`, and the stream methods
+CHANGELOG.md:30:     `push_with_sharpness_din` and `flush_with_sharpness_din`.
+CHANGELOG.md:31:   - A point whose total loudness is below 0.1 sone has sharpness 0, in the
+CHANGELOG.md:32:     stationary and the time-varying case, so the output is always finite.
+CHANGELOG.md:33:     MoSQITo's stationary sharpness instead follows the formula below
+CHANGELOG.md:34:     0.1 sone and is `NaN` at 0 sone.
+CHANGELOG.md:35:   - Time-varying sharpness peaks at onsets: the specific loudness in the
+CHANGELOG.md:36:     numerator is not weighted over time, while the total loudness in the
+CHANGELOG.md:37:     denominator is. This is a property of the model, as in MoSQITo.
+CHANGELOG.md:38:   - On targets other than x86-64 and aarch64 the two sharpness stream
+CHANGELOG.md:39:     methods return `UnsupportedEnvironment`, as `push_with_quality` does.
+CHANGELOG.md:40: - `tools/compare_sharpness_mosqito.py` compares sharpness with MoSQITo
+CHANGELOG.md:41:   1.2.1 locally, on generated signals, and writes a JSON report with a
+CHANGELOG.md:42:   PASS, FAIL or STOP verdict.

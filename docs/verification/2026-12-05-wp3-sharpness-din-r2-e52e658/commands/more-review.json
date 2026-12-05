@@ -1,0 +1,29 @@
+{
+  "name": "more-review",
+  "command": [
+    "<WORK_DIR>\\venv-py\\Scripts\\python.exe",
+    "<WORK_DIR>\\tmp\\r2\\more_review.py"
+  ],
+  "cwd": "<WORK_DIR>",
+  "start": "2026-12-05T15:03:04.002212+08:00",
+  "end": "2026-12-05T15:03:04.344504+08:00",
+  "exit_code": 0,
+  "tail": [
+    "4147 2026-12-05T05:15:43.6394177Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+    "4152 2026-12-05T05:15:43.6405870Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]",
+    "test (ubuntu-24.04-arm)",
+    "1779 2026-12-05T05:15:24.1398419Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]",
+    "1781 2026-12-05T05:15:24.1399292Z sharpness hash gate: asserted [\"scalar\"]",
+    "coverage-aarch64",
+    "867 2026-12-05T05:15:48.4338172Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]",
+    "869 2026-12-05T05:15:48.4339251Z sharpness hash gate: asserted [\"scalar\"]",
+    "py (macos-15)",
+    "9621 2026-12-05T05:15:03.9492220Z ============================== 84 passed in 1.42s ==============================",
+    "py (windows-latest)",
+    "10883 2026-12-05T05:15:55.6917810Z ============================= 84 passed in 1.05s ==============================",
+    "py (ubuntu-24.04-arm)",
+    "11594 2026-12-05T05:15:12.0451485Z ============================== 84 passed in 1.52s ==============================",
+    "py (ubuntu-latest)",
+    "12307 2026-12-05T05:15:07.3965754Z ============================== 84 passed in 0.89s =============================="
+  ]
+}

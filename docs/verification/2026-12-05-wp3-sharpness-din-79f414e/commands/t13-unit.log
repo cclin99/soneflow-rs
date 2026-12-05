@@ -1,0 +1,27 @@
+test_a_non_finite_result_on_a_valid_point_is_a_violation (tools.test_compare_sharpness_mosqito.EndToEnd.test_a_non_finite_result_on_a_valid_point_is_a_violation) ... ok
+test_classification_mismatch_is_counted_alone_and_is_neither_valid_nor_passed (tools.test_compare_sharpness_mosqito.EndToEnd.test_classification_mismatch_is_counted_alone_and_is_neither_valid_nor_passed) ... ok
+test_exactly_on_the_bound_passes_and_one_ulp_more_is_a_violation (tools.test_compare_sharpness_mosqito.EndToEnd.test_exactly_on_the_bound_passes_and_one_ulp_more_is_a_violation) ... ok
+test_maxima_report_their_index_with_the_offset_and_their_reference (tools.test_compare_sharpness_mosqito.EndToEnd.test_maxima_report_their_index_with_the_offset_and_their_reference) ... ok
+test_no_valid_points_gives_no_maxima (tools.test_compare_sharpness_mosqito.EndToEnd.test_no_valid_points_gives_no_maxima) ... ok
+test_result_is_json_ready (tools.test_compare_sharpness_mosqito.EndToEnd.test_result_is_json_ready) ... ok
+test_zero_reference_points_stay_out_of_the_relative_difference (tools.test_compare_sharpness_mosqito.EndToEnd.test_zero_reference_points_stay_out_of_the_relative_difference) ... ok
+test_a_non_finite_result_fails (tools.test_compare_sharpness_mosqito.Formula.test_a_non_finite_result_fails) ... ok
+test_points_below_the_floor_are_not_compared (tools.test_compare_sharpness_mosqito.Formula.test_points_below_the_floor_are_not_compared) ... ok
+test_relative_limit_is_1e_12 (tools.test_compare_sharpness_mosqito.Formula.test_relative_limit_is_1e_12) ... ok
+test_result_is_json_ready (tools.test_compare_sharpness_mosqito.Formula.test_result_is_json_ready) ... ok
+test_zero_reference_with_a_non_zero_result_fails (tools.test_compare_sharpness_mosqito.Formula.test_zero_reference_with_a_non_zero_result_fails) ... ok
+test_zero_reference_with_either_signed_zero_passes (tools.test_compare_sharpness_mosqito.Formula.test_zero_reference_with_either_signed_zero_passes) ... ok
+test_a_category_missing_from_the_input_cannot_be_decided (tools.test_compare_sharpness_mosqito.Verdict.test_a_category_missing_from_the_input_cannot_be_decided) ... ok
+test_a_category_without_valid_points_cannot_be_decided (tools.test_compare_sharpness_mosqito.Verdict.test_a_category_without_valid_points_cannot_be_decided) ... ok
+test_a_formula_failure_fails (tools.test_compare_sharpness_mosqito.Verdict.test_a_formula_failure_fails) ... ok
+test_everything_within_bounds_passes (tools.test_compare_sharpness_mosqito.Verdict.test_everything_within_bounds_passes) ... ok
+test_one_violation_fails (tools.test_compare_sharpness_mosqito.Verdict.test_one_violation_fails) ... ok
+test_only_classification_mismatches_besides_in_bound_points_still_pass (tools.test_compare_sharpness_mosqito.Verdict.test_only_classification_mismatches_besides_in_bound_points_still_pass) ... ok
+test_result_is_json_ready (tools.test_compare_sharpness_mosqito.Verdict.test_result_is_json_ready) ... ok
+test_main_stops_with_exit_2_and_still_writes_the_json (tools.test_compare_sharpness_mosqito.WithoutMosqito.test_main_stops_with_exit_2_and_still_writes_the_json) ... ok
+test_module_imports_without_mosqito_or_soneflow (tools.test_compare_sharpness_mosqito.WithoutMosqito.test_module_imports_without_mosqito_or_soneflow) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.579s
+
+OK

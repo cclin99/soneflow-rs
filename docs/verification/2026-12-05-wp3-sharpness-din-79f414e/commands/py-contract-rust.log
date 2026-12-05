@@ -1,0 +1,11 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests\py_contract_dump.rs (<WORK_DIR>\target-check\debug\deps\py_contract_dump-d664dda741fd0267.exe)
+
+running 1 test
+py-contract: n=0x14ea93cd3db8ee1e time=0xf076bcb342595537 frames=500
+py-contract mosqito_tail: n=0x6b9dfe6cb1b8dc0a time=0xf076bcb342595537
+py-contract sharpness: st=0x53172cb2126f1a2a tv=0xd0585e0a285103ce tv_tail=0x33e0cf164b92acb9
+test dump_py_bitwise_contract_hashes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.38s
+

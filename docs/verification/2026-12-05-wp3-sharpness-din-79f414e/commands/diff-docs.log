@@ -1,0 +1,464 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index b9d5021..dd0fa74 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -8,6 +8,41 @@ happened in a private repository and is not published.
+ 
+ ## Unreleased
+ 
++### Added
++
++- DIN 45692 sharpness, in acum: a DIN 45692 sharpness implementation
++  consistent with MoSQITo 1.2.1, computed from the ISO 532-1 specific
++  loudness with the DIN 45692 weights at 0.1, 0.2, ..., 24 Bark.
++  - Rust batch: `sharpness_din_st` and `sharpness_din_tv` (nonlinear decay
++    from zero state) and `.sharpness_din()` on `LoudnessStationary` and
++    `LoudnessTimeVarying`. Computing sharpness from a loudness result
++    reports invalid input as the new error type `SharpnessInputError`.
++  - Rust stream: `ZwtvStream::push_with_sharpness_din` and
++    `ZwtvStream::flush_with_sharpness_din` write one sharpness value per
++    frame, next to the frames and quality records of `push_with_quality`.
++    From the first frame through the flush tail the values are bit for
++    bit those of batch time-varying sharpness on the same signal.
++  - C ABI: `snf_sharpness_din_st`, `snf_sharpness_din_tv`,
++    `snf_stream_push_with_sharpness_din_v1` and
++    `snf_stream_flush_with_sharpness_din_v1`.
++  - Python: `sharpness_din_st`, `sharpness_din_tv` (with `nl_init`),
++    `sharpness_din_from_loudness`, and the stream methods
++    `push_with_sharpness_din` and `flush_with_sharpness_din`.
++  - A point whose total loudness is below 0.1 sone has sharpness 0, in the
++    stationary and the time-varying case, so the output is always finite.
++    MoSQITo's stationary sharpness instead follows the formula below
++    0.1 sone and is `NaN` at 0 sone.
++  - Time-varying sharpness peaks at onsets: the specific loudness in the
++    numerator is not weighted over time, while the total loudness in the
++    denominator is. This is a property of the model, as in MoSQITo.
++- `tools/compare_sharpness_mosqito.py` compares sharpness with MoSQITo
++  1.2.1 locally, on generated signals, and writes a JSON report with a
++  PASS, FAIL or STOP verdict.
++- Two stream benchmarks in `soneflow/benches/loudness.rs`,
++  `stream_push_quality_10s_480chunk` and
++  `stream_push_sharpness_10s_480chunk`, measure the cost of sharpness over
++  `push_with_quality`.
++
+ ### Changed
+ 
+ - On aarch64 (Linux, and macOS on Apple Silicon), batch calls and the
+diff --git a/README.md b/README.md
+index ababf23..d20a9e0 100644
+--- a/README.md
++++ b/README.md
+@@ -19,6 +19,7 @@ The engine was developed through human-directed AI collaboration, test-first ite
+ - ISO 532-1 time-varying loudness (`loudness_zwtv`)
+ - Total loudness in **sone** and specific loudness in **sone/Bark**
+ - Sone-to-phon conversion
++- DIN 45692 sharpness in **acum**, stationary, time-varying and streaming: a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1
+ - A stateful 48 kHz streaming path with a 2 ms output grid
+ - Automatic AVX2+FMA dispatch on supported x86-64 CPUs, with a scalar fallback
+ - Rust, C ABI, and Python interfaces
+@@ -37,7 +38,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
+ - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
+ - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
+ - On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) they take the same scalar fast path as x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. aarch64 has no NEON kernel yet; the measured results below are x86-64 only. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
+-- Only ISO 532-1 loudness is implemented. Sharpness, roughness, tonality, and other standards are outside this implementation.
++- ISO 532-1 loudness and DIN 45692 sharpness are implemented. Roughness, tonality, and other standards are outside this implementation.
+ 
+ ## Architecture
+ 
+@@ -140,6 +141,21 @@ fn analyze(pressure_pa: &[f64]) -> Result<(), soneflow::SoneflowError> {
+ }
+ ```
+ 
++Sharpness (DIN 45692, acum):
++
++```rust
++use soneflow::{sharpness_din_st, sharpness_din_tv, FieldType};
++
++fn main() -> Result<(), soneflow::SoneflowError> {
++    // Replace this with calibrated 48 kHz pressure samples in Pa.
++    let pressure_pa = vec![0.0_f64; 48_000];
++    let s = sharpness_din_st(&pressure_pa, 48_000.0, FieldType::Free)?;
++    let s_over_time = sharpness_din_tv(&pressure_pa, 48_000.0, FieldType::Free)?;
++    println!("{s:.3} acum; {} frames on a 2 ms grid", s_over_time.len());
++    Ok(())
++}
++```
++
+ ### Python
+ 
+ Build the local extension with Maturin:
+@@ -170,6 +186,23 @@ n, n_phon, frame_index, flags = stream.push(pressure_pa[:480])
+ tail = stream.flush()
+ ```
+ 
++Sharpness (DIN 45692, acum):
++
++```python
++s = soneflow.sharpness_din_st(pressure_pa, 48_000.0, "free")  # float
++s_t, time_s = soneflow.sharpness_din_tv(pressure_pa, 48_000.0, "free")
++
++# From a loudness result: the same bits as sharpness_din_st above.
++n, n_specific, bark = soneflow.loudness_zwst(pressure_pa, 48_000.0, "free")
++assert soneflow.sharpness_din_from_loudness(n, n_specific) == s
++
++stream = soneflow.ZwtvStream("free")
++n, n_phon, frame_index, flags, quality, s_frames = stream.push_with_sharpness_din(
++    pressure_pa[:480]
++)
++tail = stream.flush_with_sharpness_din()
++```
++
+ The Python input contract is contiguous `float64`. Batch functions (`loudness_zwst`, `loudness_zwtv`) reject a NaN or infinite sample with `ValueError` (core error `NonFiniteInput`, C ABI code `SNF_ERR_NONFINITE_INPUT` = 4) and write nothing; the stream zeroes the sample and reports it through the `NONFINITE_INPUT` flag because it must never fail on the audio thread. The two semantics are deliberately different.
+ 
+ ### This library's C ABI
+@@ -185,6 +218,8 @@ The stable v1 declarations and buffer contracts are in [`soneflow-ffi/include/so
+ - `snf_loudness_zwst`
+ - `snf_loudness_zwtv`
+ - `snf_stream_new` / `snf_stream_push` / `snf_stream_flush` / `snf_stream_free`
++- `snf_sharpness_din_st` / `snf_sharpness_din_tv`
++- `snf_stream_push_with_sharpness_din_v1` / `snf_stream_flush_with_sharpness_din_v1`
+ 
+ Callers own all batch output buffers. A stream handle is single-threaded and must not be called concurrently.
+ 
+@@ -196,6 +231,27 @@ cargo run -p soneflow --example cli -- path\to\mono-48k.wav --calib 0.632455532
+ 
+ `--calib` is a linear multiplier from normalized WAV samples to pascals. It is **not** a dB value. The example downmixes multichannel WAV input to mono and currently computes stationary, free-field loudness.
+ 
++## Sharpness (DIN 45692)
++
++soneflow computes sharpness from its ISO 532-1 specific loudness with the DIN 45692 weighting: a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1.
++
++- **Unit and weights.** Sharpness is in acum. The weighting is that of DIN 45692 (raised above 15.8 Bark). The 240 weights, one per specific-loudness value at 0.1, 0.2, …, 24 Bark, are a compile-time constant table generated and checked by `tools/gen_sharpness_weights.py`, so they are the same bits on every platform.
++- **Low loudness.** A point whose total loudness `N` is below 0.1 sone has `S = 0`, in the stationary and the time-varying case alike. MoSQITo differs here: its stationary sharpness follows the formula for `0 < N < 0.1` and gives `NaN` for `N = 0`. soneflow always gives 0, and its output is always finite.
++- **Onset peaks.** In the time-varying case the denominator is the temporally weighted total loudness `n`, while the specific loudness in the numerator is not weighted over time (as in MoSQITo). In the first frames after a sound starts, `S` therefore peaks well above its steady value. This is a property of the model, not an error.
++- **No `skip`.** MoSQITo's `skip` argument is not provided. To drop the start, slice the returned arrays.
++- **Batch.**
++  - Rust: `sharpness_din_st` and `sharpness_din_tv` (nonlinear decay from zero state, `NlInit::Zero`), and `.sharpness_din()` on a `LoudnessStationary` or `LoudnessTimeVarying` result. For `NlInit::MosqitoTail` use `ZwtvProcessor::new().process_with(…)?.sharpness_din()`.
++  - C: `snf_sharpness_din_st`, `snf_sharpness_din_tv`.
++  - Python: `sharpness_din_st`, `sharpness_din_tv` (with `nl_init`), `sharpness_din_from_loudness`.
++  - Errors: computing sharpness from a loudness result reports invalid input (wrong shape, a negative or non-finite value, a result that is not finite) as `SharpnessInputError` (Python `ValueError`). From a signal, the errors are those of the loudness functions.
++- **Stream.**
++  - Rust: `push_with_sharpness_din` and `flush_with_sharpness_din`; C: `snf_stream_push_with_sharpness_din_v1` and `snf_stream_flush_with_sharpness_din_v1`; Python: the methods of the same names, which return six arrays.
++  - Each frame written gets one `S`. The frames and quality records written are the same as those of `push_with_quality`.
++  - From the first frame to the tail written by `flush`, the values are bit for bit those of batch time-varying sharpness (`NlInit::Zero`) on the same signal.
++  - A frame with the fault-fallback quality bit (`FAULT_FALLBACK`; C `SNF_QUALITY_FAULT_FALLBACK`, Python `QUALITY_FAULT_FALLBACK`) has `S = 0`, as its `n` is 0; read the quality record to tell it apart from a quiet frame.
++  - Calls may be mixed with the other push methods. Calls that do not ask for sharpness compute nothing extra.
++- **Platforms.** On targets other than x86-64 and aarch64, streaming sharpness returns `UnsupportedEnvironment`, as `push_with_quality` does.
++
+ ## Integration guide
+ 
+ | Consumer | Recommended interface | Notes |
+diff --git a/README.zh-TW.md b/README.zh-TW.md
+index b59d182..5e3af53 100644
+--- a/README.zh-TW.md
++++ b/README.zh-TW.md
+@@ -19,6 +19,7 @@
+ - ISO 532-1 時變響度（`loudness_zwtv`）
+ - 總響度 **sone** 與比響度 **sone/Bark**
+ - sone 轉 phon
++- DIN 45692 尖銳度（單位 **acum**），穩態、時變與串流：與 MoSQITo 1.2.1 一致的 DIN 45692 尖銳度實作
+ - 48 kHz、有狀態、2 ms 輸出網格的串流處理
+ - 支援的 x86-64 CPU 自動使用 AVX2+FMA，否則回退 scalar
+ - Rust、C ABI 與 Python 介面
+@@ -37,7 +38,7 @@
+ - Batch ZWTV 使用 Rayon 增加吞吐量；batch benchmark 不能直接當作 audio callback deadline 證據。
+ - 本 repo 尚未提供完成的 VST／DAW plugin 或可觀測面板。
+ - aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。浮點環境合格時（也就是預設的環境：捨入到最近、沒有開啟浮點陷阱、沒有設 default-NaN 或其他替代處理模式；flush-to-zero 開或關都可以），走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑都不影響輸出。aarch64 還沒有 NEON kernel；下方的實測結果只有 x86-64。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
+-- 目前僅實作 ISO 532-1 響度；sharpness、roughness、tonality 及其他標準尚未納入。
++- 已實作 ISO 532-1 響度與 DIN 45692 尖銳度；roughness、tonality 及其他標準不在範圍內。
+ 
+ ## 架構圖
+ 
+@@ -140,6 +141,21 @@ fn analyze(pressure_pa: &[f64]) -> Result<(), soneflow::SoneflowError> {
+ }
+ ```
+ 
++尖銳度（DIN 45692，acum）：
++
++```rust
++use soneflow::{sharpness_din_st, sharpness_din_tv, FieldType};
++
++fn main() -> Result<(), soneflow::SoneflowError> {
++    // 請換成已校準、48 kHz、單位 Pa 的聲壓 samples。
++    let pressure_pa = vec![0.0_f64; 48_000];
++    let s = sharpness_din_st(&pressure_pa, 48_000.0, FieldType::Free)?;
++    let s_over_time = sharpness_din_tv(&pressure_pa, 48_000.0, FieldType::Free)?;
++    println!("{s:.3} acum；2 ms 網格上共有 {} frames", s_over_time.len());
++    Ok(())
++}
++```
++
+ ### Python
+ 
+ 使用 Maturin 建立本機 extension：
+@@ -170,6 +186,23 @@ n, n_phon, frame_index, flags = stream.push(pressure_pa[:480])
+ tail = stream.flush()
+ ```
+ 
++尖銳度（DIN 45692，acum）：
++
++```python
++s = soneflow.sharpness_din_st(pressure_pa, 48_000.0, "free")  # float
++s_t, time_s = soneflow.sharpness_din_tv(pressure_pa, 48_000.0, "free")
++
++# 由響度結果算：與上面 sharpness_din_st 的結果逐位元相同。
++n, n_specific, bark = soneflow.loudness_zwst(pressure_pa, 48_000.0, "free")
++assert soneflow.sharpness_din_from_loudness(n, n_specific) == s
++
++stream = soneflow.ZwtvStream("free")
++n, n_phon, frame_index, flags, quality, s_frames = stream.push_with_sharpness_din(
++    pressure_pa[:480]
++)
++tail = stream.flush_with_sharpness_din()
++```
++
+ Python 輸入契約為 contiguous `float64`。批次函式（`loudness_zwst`、`loudness_zwtv`）遇到 NaN 或無限大 sample 會拒絕並丟出 `ValueError`（核心錯誤 `NonFiniteInput`，C ABI 錯誤碼 `SNF_ERR_NONFINITE_INPUT` = 4），不寫任何輸出；串流則將該 sample 歸零並以 `NONFINITE_INPUT` flag 回報，因為音訊執行緒上不能失敗。兩種語意是刻意分開設計的。
+ 
+ ### 本函式庫的 C ABI
+@@ -185,6 +218,8 @@ cargo build -p soneflow-ffi --release
+ - `snf_loudness_zwst`
+ - `snf_loudness_zwtv`
+ - `snf_stream_new` / `snf_stream_push` / `snf_stream_flush` / `snf_stream_free`
++- `snf_sharpness_din_st` / `snf_sharpness_din_tv`
++- `snf_stream_push_with_sharpness_din_v1` / `snf_stream_flush_with_sharpness_din_v1`
+ 
+ Batch 輸出 buffers 全部由 caller 配置；stream handle 是單執行緒物件，不可被多執行緒同時呼叫。
+ 
+@@ -196,6 +231,27 @@ cargo run -p soneflow --example cli -- path\to\mono-48k.wav --calib 0.632455532
+ 
+ `--calib` 是「正規化 WAV sample 轉換成 Pa」的線性倍率，**不是 dB 數值**。範例會把多聲道 WAV downmix 成 mono，目前只計算自由場穩態響度。
+ 
++## 尖銳度（DIN 45692）
++
++soneflow 由自己的 ISO 532-1 比響度，以 DIN 45692 的加權算出尖銳度：與 MoSQITo 1.2.1 一致的 DIN 45692 尖銳度實作。
++
++- **單位與權重。** 尖銳度的單位是 acum。加權是 DIN 45692 的加權（15.8 Bark 以上提高）。240 個權重對應 0.1、0.2、…、24 Bark 的每一個比響度值，是編譯期的常數表，由 `tools/gen_sharpness_weights.py` 產生並檢查，所以在每個平台上位元都相同。
++- **響度很低時。** 總響度 `N` 低於 0.1 sone 的點，`S = 0`，穩態與時變相同。這裡與 MoSQITo 不同：MoSQITo 的穩態在 `0 < N < 0.1` 時照公式給值，`N = 0` 時回 `NaN`。soneflow 一律給 0，輸出一定是有限值。
++- **起音的尖峰。** 時變的分母是經過時間加權的總響度 `n`，分子用的比響度沒有時間加權（與 MoSQITo 相同）。所以聲音剛開始的幾個 frame，`S` 會出現遠高於穩態值的尖峰。這是模型的性質，不是錯誤。
++- **沒有 `skip`。** 沒有 MoSQITo 的 `skip` 參數。要裁掉開頭，對回傳的陣列取切片。
++- **批次。**
++  - Rust：`sharpness_din_st` 與 `sharpness_din_tv`（非線性衰減從零狀態開始，`NlInit::Zero`），以及 `LoudnessStationary`、`LoudnessTimeVarying` 結果上的 `.sharpness_din()`。要 `NlInit::MosqitoTail` 時用 `ZwtvProcessor::new().process_with(…)?.sharpness_din()`。
++  - C：`snf_sharpness_din_st`、`snf_sharpness_din_tv`。
++  - Python：`sharpness_din_st`、`sharpness_din_tv`（可指定 `nl_init`）、`sharpness_din_from_loudness`。
++  - 錯誤：由響度結果算尖銳度時，輸入不合法（形狀不對、負值或非有限值、結果不是有限值）回報為 `SharpnessInputError`（Python 是 `ValueError`）。由訊號算時，錯誤與響度函式相同。
++- **串流。**
++  - Rust：`push_with_sharpness_din` 與 `flush_with_sharpness_din`；C：`snf_stream_push_with_sharpness_din_v1` 與 `snf_stream_flush_with_sharpness_din_v1`；Python：同名的方法，回傳六個陣列。
++  - 每寫出一個 frame 就寫一個 `S`。寫出的 frame 與品質紀錄和 `push_with_quality` 相同。
++  - 從第一個 frame 到 `flush` 寫出的尾端，數值與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同。
++  - 品質紀錄帶有故障備援位元（`FAULT_FALLBACK`；C 是 `SNF_QUALITY_FAULT_FALLBACK`，Python 是 `QUALITY_FAULT_FALLBACK`）的 frame，`S = 0`，與它的 `n` 為 0 相同；要靠品質紀錄才能和安靜的 frame 區分。
++  - 可以與其他 push 方法混用。不要求尖銳度的呼叫不會多算任何東西。
++- **平台。** 在 x86-64 與 aarch64 以外的目標上，串流尖銳度回傳 `UnsupportedEnvironment`，與 `push_with_quality` 相同。
++
+ ## 對接工具
+ 
+ | 使用情境 | 建議介面 | 注意事項 |
+diff --git a/docs/BEHAVIOUR-CONTRACTS.md b/docs/BEHAVIOUR-CONTRACTS.md
+index 708d0de..cf75ca4 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.md
++++ b/docs/BEHAVIOUR-CONTRACTS.md
+@@ -1,9 +1,9 @@
+ # Behaviour contracts
+-> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-11-30
++> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-12-05
+ 
+ Each row below is one promise this library makes, with the tests that would fail if the promise were broken. Tests are written as `path::name` (path from the repository root). `python tools/contract_tests.py` checks that every listed test exists and that both language versions list the same tests; CI runs it.
+ 
+-All tests listed here run without external data and run in CI, except where §8 says otherwise. A promise with no test yet is listed in §7, not in a table.
++All tests listed here run without external data and run in CI, except where §9 says otherwise. A promise with no test yet is listed in §8, not in a table.
+ 
+ ## 1. Input
+ 
+@@ -68,11 +68,29 @@ All tests listed here run without external data and run in CI, except where §8
+ | The checked C stream calls validate versions and buffers before changing state. | `soneflow-ffi/tests/quality_v1.rs::checked_buffers_versions_and_lifecycle_are_atomic`, `soneflow-ffi/tests/quality_v1.rs::null_precedes_version_and_zeroes_only_written`, `soneflow-ffi/tests/quality_v1.rs::environment_errors_preserve_payloads_and_creation_is_sticky` |
+ | Python maps each error to a fixed exception type, and rejects a wrong dtype or shape without touching the stream's diagnostics. | `soneflow-py/tests/test_smoke.py::test_error_mapping`, `soneflow-py/tests/test_smoke.py::test_strict_input_contract`, `soneflow-py/tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics` |
+ 
+-## 7. Promises without a test
++## 7. Sharpness (DIN 45692)
++
++| promise | tests |
++|---|---|
++| Sharpness is in acum, with the DIN 45692 weights at the 240 Bark positions 0.1, 0.2, …, 24 Bark held as a generated compile-time table, the same bits on every platform: up to 15.8 Bark each weight is the linear weight bit for bit, above it the weights follow the exponential raise, and 82 points lie above 15.8 Bark. | `soneflow/src/core/sharpness.rs::t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise`, `soneflow/src/core/sharpness.rs::t1_weights_above_15_8_bark_match_runtime_exp`, `soneflow/src/core/sharpness.rs::t1_exactly_82_bark_points_lie_above_15_8` |
++| `S = (Σ w_i · N'_i) / N` over the 240 specific-loudness values; each time-varying frame gives the bits of the stationary formula on its column. | `soneflow/src/sharpness/tests.rs::t2_below_15_8_bark_matches_closed_form`, `soneflow/src/sharpness/tests.rs::t2_single_point_equals_weight_times_value_over_n_bitwise`, `soneflow/src/sharpness/tests.rs::t2_uniform_specific_loudness_matches_independent_exp`, `soneflow/src/sharpness/tests.rs::t2_time_varying_frames_match_stationary_columns_bitwise` |
++| A point whose total loudness is below 0.1 sone has `S = +0.0`, in the stationary and the time-varying case and whatever the specific loudness; from 0.1 sone up, `S` follows the formula. | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`, `soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`, `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |
++| Sharpness from a loudness result checks the whole input before computing and returns the first error as `SharpnessInputError` (Python `ValueError`; a wrong type is `TypeError`): `Shape`, then frame by frame `NonFinite` or `Negative` for `n` and then for the specific loudness in Bark order (`-0.0` is not negative), then `Overflow` when the quotient is not finite. No partial result is returned. | `soneflow/src/sharpness/tests.rs::t4_stationary_with_239_values_is_shape`, `soneflow/src/sharpness/tests.rs::t4_time_varying_length_mismatch_is_shape`, `soneflow/src/sharpness/tests.rs::t4_zero_frames_with_nonempty_specific_is_shape`, `soneflow/src/sharpness/tests.rs::t4_zero_frames_with_empty_specific_is_empty`, `soneflow/src/sharpness/tests.rs::t4_non_finite_values_are_reported_with_their_position`, `soneflow/src/sharpness/tests.rs::t4_negative_values_are_reported_with_their_position`, `soneflow/src/sharpness/tests.rs::t4_negative_zero_is_not_an_error`, `soneflow/src/sharpness/tests.rs::t4_negative_infinity_is_non_finite_not_negative`, `soneflow/src/sharpness/tests.rs::t4_later_non_finite_precedes_earlier_overflow`, `soneflow/src/sharpness/tests.rs::t4_total_is_checked_before_specific_loudness`, `soneflow/src/sharpness/tests.rs::t4_two_bad_points_report_the_smaller_bark`, `soneflow/src/sharpness/tests.rs::t4_overflow_at_0_1_with_1e306_everywhere`, `soneflow/src/core/sharpness.rs::t4_core_ordinary_frame_returns_some`, `soneflow/src/core/sharpness.rs::t4_core_overflow_returns_none`, `soneflow/src/core/sharpness.rs::t4_core_nan_total_returns_none`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_type_errors`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_shape_errors`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_value_errors` |
++| `sharpness_din_st` and `sharpness_din_tv` give the bits of `loudness_zwst` / `loudness_zwtv` followed by `.sharpness_din()`, on the scalar and the AVX2 backend; in Python, also with `nl_init="mosqito_tail"`. | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
++| From the first frame through the tail written by `flush_with_sharpness_din`, the stream's sharpness is bit for bit the batch time-varying sharpness (`NlInit::Zero`) of the same signal, for any chunking, after `reset`, mixed with the other push methods, on the fast and the checked path. | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
++| The sharpness stream calls write the frames, quality records and diagnostics that `push_with_quality` writes, also through numeric faults; a fault-fallback frame has `S = +0.0`, as its `n` is 0. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`, `soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`, `soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
++| Stream calls that do not ask for sharpness never compute the specific loudness; the sharpness calls compute it once per written frame. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
++| The sharpness stream calls allocate nothing after construction and never start Rayon. | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`, `soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
++| `push_with_sharpness_din` and `flush_with_sharpness_din` check their arguments and the environment in a fixed order before changing any state; a rejected call changes nothing, also through the C ABI. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_push_checks_run_first_in_order_and_change_nothing`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_flush_checks_run_first_in_order_and_change_nothing`, `soneflow-ffi/tests/sharpness.rs::stream_push_errors_are_atomic`, `soneflow-ffi/tests/sharpness.rs::stream_flush_errors_are_atomic` |
++| Stream sharpness stays finite and non-negative for extreme inputs. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
++| The C ABI gives the Rust sharpness bit for bit, batch and stream, and returns the Rust error codes without writing output on an error. | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`, `soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`, `soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`, `soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |
++
++## 8. Promises without a test
+ 
+ - The Python binding releases the GIL during batch work. This is visible in `soneflow-py/src/lib.rs` (`detach`) but no test checks it.
+ - The C header `soneflow-ffi/include/soneflow.h` matches the Rust declarations. CI regenerates it with cbindgen and fails on a difference; that is a CI step, not a named test.
++- Sharpness agrees with MoSQITo 1.2.1. This is measured locally with `tools/compare_sharpness_mosqito.py`, which needs MoSQITo; it is not a CI test.
+ 
+-## 8. Tests that need local data
++## 9. Tests that need local data
+ 
+ Agreement with MoSQITo 1.2.1 (`soneflow/tests/golden_*.rs`, `soneflow-py/tests/test_parity_mosqito.py`) and with the ISO 532-1 Annex B test signals (`soneflow/tests/annexb.rs`, `soneflow/tests/stream_golden.rs`) is checked by tests that read `data/`, which is not in the repository. They run locally; see `README.md`, "Verification scope".
+diff --git a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+index 1e77025..bffb0b8 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
++++ b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+@@ -1,9 +1,9 @@
+ # 行為契約
+-> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-11-30
++> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-12-05
+ 
+ 下表每一列是本函式庫的一項承諾，以及承諾被打破時會失敗的測試。測試寫成 `路徑::名稱`（路徑從 repo 根目錄算起）。`python tools/contract_tests.py` 檢查表上每個測試都存在、中英兩版列的測試相同；CI 會跑這支腳本。
+ 
+-除了 §8 另有說明的以外，這裡列的測試都不需要外部資料，也都在 CI 裡跑。還沒有測試守住的承諾列在 §7，不放進表格。
++除了 §9 另有說明的以外，這裡列的測試都不需要外部資料，也都在 CI 裡跑。還沒有測試守住的承諾列在 §8，不放進表格。
+ 
+ ## 1. 輸入
+ 
+@@ -68,11 +68,29 @@
+ | 有檢查的 C 串流呼叫在改變狀態前先檢查版本和緩衝區。 | `soneflow-ffi/tests/quality_v1.rs::checked_buffers_versions_and_lifecycle_are_atomic`、`soneflow-ffi/tests/quality_v1.rs::null_precedes_version_and_zeroes_only_written`、`soneflow-ffi/tests/quality_v1.rs::environment_errors_preserve_payloads_and_creation_is_sticky` |
+ | Python 把每種錯誤對應到固定的例外型別；dtype 或 shape 不對時拒絕，不動串流的診斷。 | `soneflow-py/tests/test_smoke.py::test_error_mapping`、`soneflow-py/tests/test_smoke.py::test_strict_input_contract`、`soneflow-py/tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics` |
+ 
+-## 7. 還沒有測試的承諾
++## 7. 尖銳度（DIN 45692）
++
++| 承諾 | 測試 |
++|---|---|
++| 尖銳度的單位是 acum。0.1、0.2、…、24 Bark 這 240 個位置的 DIN 45692 權重是產生出來的編譯期常數表，各平台位元相同：15.8 Bark 以下每個權重逐位元等於線性權重，以上照指數提高，15.8 Bark 以上恰有 82 個點。 | `soneflow/src/core/sharpness.rs::t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise`、`soneflow/src/core/sharpness.rs::t1_weights_above_15_8_bark_match_runtime_exp`、`soneflow/src/core/sharpness.rs::t1_exactly_82_bark_points_lie_above_15_8` |
++| `S = (Σ w_i · N'_i) / N`，對 240 個比響度值求和；時變的每個 frame 與穩態公式套在該欄上的結果逐位元相同。 | `soneflow/src/sharpness/tests.rs::t2_below_15_8_bark_matches_closed_form`、`soneflow/src/sharpness/tests.rs::t2_single_point_equals_weight_times_value_over_n_bitwise`、`soneflow/src/sharpness/tests.rs::t2_uniform_specific_loudness_matches_independent_exp`、`soneflow/src/sharpness/tests.rs::t2_time_varying_frames_match_stationary_columns_bitwise` |
++| 總響度低於 0.1 sone 的點 `S = +0.0`，穩態與時變相同，與比響度多大無關；0.1 sone 起照公式。 | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`、`soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`、`soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |
++| 由響度結果算尖銳度時，先檢查整個輸入再計算，回傳第一個錯誤 `SharpnessInputError`（Python 是 `ValueError`；型別錯是 `TypeError`）：先 `Shape`，再逐 frame 檢查 `n` 的 `NonFinite` 或 `Negative`，然後依 Bark 順序檢查比響度（`-0.0` 不算負值），最後商不是有限值時為 `Overflow`。不回傳部分結果。 | `soneflow/src/sharpness/tests.rs::t4_stationary_with_239_values_is_shape`、`soneflow/src/sharpness/tests.rs::t4_time_varying_length_mismatch_is_shape`、`soneflow/src/sharpness/tests.rs::t4_zero_frames_with_nonempty_specific_is_shape`、`soneflow/src/sharpness/tests.rs::t4_zero_frames_with_empty_specific_is_empty`、`soneflow/src/sharpness/tests.rs::t4_non_finite_values_are_reported_with_their_position`、`soneflow/src/sharpness/tests.rs::t4_negative_values_are_reported_with_their_position`、`soneflow/src/sharpness/tests.rs::t4_negative_zero_is_not_an_error`、`soneflow/src/sharpness/tests.rs::t4_negative_infinity_is_non_finite_not_negative`、`soneflow/src/sharpness/tests.rs::t4_later_non_finite_precedes_earlier_overflow`、`soneflow/src/sharpness/tests.rs::t4_total_is_checked_before_specific_loudness`、`soneflow/src/sharpness/tests.rs::t4_two_bad_points_report_the_smaller_bark`、`soneflow/src/sharpness/tests.rs::t4_overflow_at_0_1_with_1e306_everywhere`、`soneflow/src/core/sharpness.rs::t4_core_ordinary_frame_returns_some`、`soneflow/src/core/sharpness.rs::t4_core_overflow_returns_none`、`soneflow/src/core/sharpness.rs::t4_core_nan_total_returns_none`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_type_errors`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_shape_errors`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_value_errors` |
++| `sharpness_din_st`、`sharpness_din_tv` 與 `loudness_zwst`／`loudness_zwtv` 接 `.sharpness_din()` 的結果逐位元相同，scalar 與 AVX2 後端都是；Python 在 `nl_init="mosqito_tail"` 時也一樣。 | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
++| 從第一個 frame 到 `flush_with_sharpness_din` 寫出的尾端，串流的尖銳度與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同；任何切塊方式、`reset` 之後、與其他 push 方法混用、快路徑與檢查路徑都是。 | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
++| 尖銳度的串流呼叫寫出的 frame、品質紀錄與診斷，與 `push_with_quality` 相同，數值故障期間也一樣；故障備援的 frame `S = +0.0`，與它的 `n` 為 0 相同。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`、`soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`、`soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
++| 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 計算一次。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
++| 尖銳度的串流呼叫在建立之後不配置記憶體，也不啟動 Rayon。 | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`、`soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
++| `push_with_sharpness_din`、`flush_with_sharpness_din` 在改變任何狀態之前，依固定順序檢查引數與環境；被拒絕的呼叫什麼都不改變，經由 C ABI 也一樣。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_push_checks_run_first_in_order_and_change_nothing`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_flush_checks_run_first_in_order_and_change_nothing`、`soneflow-ffi/tests/sharpness.rs::stream_push_errors_are_atomic`、`soneflow-ffi/tests/sharpness.rs::stream_flush_errors_are_atomic` |
++| 極端輸入下，串流的尖銳度仍是有限、非負的值。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
++| C ABI 的尖銳度與 Rust 逐位元相同，批次與串流都是；出錯時回傳 Rust 的錯誤碼，不寫輸出。 | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`、`soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`、`soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`、`soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |
++
++## 8. 還沒有測試的承諾
+ 
+ - Python binding 在批次計算期間釋放 GIL。這可以在 `soneflow-py/src/lib.rs`（`detach`）看到，但沒有測試檢查。
+ - C 標頭 `soneflow-ffi/include/soneflow.h` 與 Rust 宣告一致。CI 用 cbindgen 重新產生並在有差異時失敗；那是 CI 步驟，不是具名的測試。
++- 尖銳度與 MoSQITo 1.2.1 一致。這由 `tools/compare_sharpness_mosqito.py` 在本機量（需要 MoSQITo），不是 CI 測試。
+ 
+-## 8. 需要本機資料的測試
++## 9. 需要本機資料的測試
+ 
+ 與 MoSQITo 1.2.1 的一致性（`soneflow/tests/golden_*.rs`、`soneflow-py/tests/test_parity_mosqito.py`），以及與 ISO 532-1 Annex B 測試訊號的一致性（`soneflow/tests/annexb.rs`、`soneflow/tests/stream_golden.rs`），由讀取 `data/` 的測試檢查；`data/` 不在 repo 裡。這些測試在本機跑，見 `README.zh-TW.md` 的「驗證範圍」。
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index 635f327..8bb4c78 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -1,7 +1,7 @@
+ # soneflow project roadmap
+-> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-03
++> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-05
+ 
+-Current state (0.3.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30.
++Current state (0.3.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. Sharpness (DIN 45692, batch and streaming, Rust/C/Python) is complete on the main line and is planned for release in 0.4.0.
+ 
+ The items below are follow-on directions (recorded 2026-07-03; scope and order revised 2026-11-28). **None of them is in scope for 0.3.0.** They are listed here because they constrain the current implementation; stating the constraints now avoids rework later.
+ 
+@@ -12,7 +12,7 @@ soneflow holds the metrics of the Zwicker model only: loudness and sharpness. Ot
+ ```text
+ This project: soneflow (Zwicker model)
+   loudness (ISO 532-1:2017) -> N(t) sone, N'(z) sone/Bark, loudness level in phon
+-    `-- sharpness (DIN 45692, acum)   computed from the specific loudness N'; next main line
++    `-- sharpness (DIN 45692, acum)   computed from the specific loudness N'; batch and streaming done, planned for 0.4.0
+ 
+ Separate project (not started): Sottek hearing model (ECMA-418-2)
+   loudness, tonality, roughness, fluctuation strength
+@@ -29,7 +29,7 @@ Add-ons: physical and broadcast meters (what the signal is)
+ - Other models (for example Moore-Glasberg loudness, ISO 532-2) would also be separate projects. Documentation names each standard with its full reference, for example "ISO 532-1:2017".
+ - Add-on meters live outside the core crates (for example a `soneflow-meters` crate or the panel). LUFS and true peak can reuse the existing `ebur128` crate instead of a new implementation.
+ - `dsp/` (sosfilt, filtfilt, SIMD filter bank kernel) is independent of any one standard; it is an internal module, not a shared public interface.
+-- Sharpness can consume `n_specific` from `LoudnessStationary` / `LoudnessTimeVarying` directly; the output already contains the full 240-point specific loudness. The stream outputs total loudness only today (`StreamFrame` carries no specific loudness), so streaming sharpness needs an added output; both batch and streaming are to be supported.
++- Batch sharpness is computed directly from `n_specific` (the full 240-point specific loudness) of `LoudnessStationary` / `LoudnessTimeVarying` (`.sharpness_din()`). The stream's `StreamFrame` still carries total loudness only; sharpness comes as a separate output of `push_with_sharpness_din` / `flush_with_sharpness_din`, one value per frame. Both batch and streaming are supported.
+ 
+ ## 2. 64-track VST plug-in (real-time loudness metering)
+ 
+@@ -101,7 +101,7 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ 
+ ## Suggested execution order
+ 
+-1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI
+-2. Next main line: sharpness (DIN 45692, batch and streaming), NEON kernel for aarch64
++1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI; sharpness (DIN 45692, batch and streaming, Rust/C/Python) done, not yet released, planned for 0.4.0
++2. Next main line: NEON kernel for aarch64
+ 3. Separate project: Sottek hearing model (ECMA-418-2), including roughness and fluctuation strength
+ 4. Separate project: VST plug-in and panel
+diff --git a/docs/ROADMAP.zh-TW.md b/docs/ROADMAP.zh-TW.md
+index 9d18361..dd5b313 100644
+--- a/docs/ROADMAP.zh-TW.md
++++ b/docs/ROADMAP.zh-TW.md
+@@ -1,7 +1,7 @@
+ # soneflow 專案 Roadmap
+-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-03
++> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-05
+ 
+-目前狀態（0.3.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。
++目前狀態（0.3.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。尖銳度（DIN 45692，批次與串流，Rust／C／Python）已在主線完成，預定隨 0.4.0 發布。
+ 
+ 以下為後續方向（2026-07-03 記錄，2026-11-28 修訂範圍與順序）。**均不在 0.3.0 的範圍內**，但列出對現行實作的架構影響，避免之後重工。
+ 
+@@ -12,7 +12,7 @@ soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模
+ ```text
+ 本專案：soneflow（Zwicker 模型）
+   響度（ISO 532-1:2017）-> N(t) sone、N'(z) sone/Bark、響度位準 phon
+-    `-- 尖銳度（DIN 45692，acum）   由比響度 N' 算出；下一個主線項目
++    `-- 尖銳度（DIN 45692，acum）   由比響度 N' 算出；批次與串流已完成，預定 0.4.0 發布
+ 
+ 獨立專案（尚未開始）：Sottek 聽覺模型（ECMA-418-2）
+   響度、調性、粗糙度、波動度
+@@ -29,7 +29,7 @@ soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模
+ - 其他模型（例如 Moore-Glasberg 響度，ISO 532-2）若要做，同樣另開獨立專案。文件中引用標準時寫完整編號，例如「ISO 532-1:2017」。
+ - 附加量表放在核心 crate 之外（例如 `soneflow-meters` crate 或面板）。LUFS 與 true peak 可直接沿用現成的 `ebur128` crate，不另行實作。
+ - `dsp/`（sosfilt、filtfilt、SIMD filter bank kernel）不綁任何單一標準；它是內部模組，不是對外的共用介面。
+-- 尖銳度可以直接吃 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`；輸出已含完整 240 點比響度。串流目前只輸出總響度（`StreamFrame` 不帶比響度），所以串流的尖銳度要另外加輸出；批次與串流都要支援。
++- 批次的尖銳度直接由 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`（完整 240 點比響度）算出（`.sharpness_din()`）。串流的 `StreamFrame` 仍只帶總響度，尖銳度由 `push_with_sharpness_din`／`flush_with_sharpness_din` 另外輸出，每個 frame 一個值；批次與串流都已支援。
+ 
+ ## 2. 64 軌 VST 插件（即時響度量測）
+ 
+@@ -101,7 +101,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ 
+ ## 執行順序建議
+ 
+-1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI
+-2. 下一個主線：尖銳度（DIN 45692，批次與串流）、aarch64 的 NEON kernel
++1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI；尖銳度（DIN 45692，批次與串流，Rust／C／Python）已完成，尚未發版，預定 0.4.0
++2. 下一個主線：aarch64 的 NEON kernel
+ 3. 獨立專案：Sottek 聽覺模型（ECMA-418-2），含粗糙度與波動度
+ 4. 獨立專案：VST 插件與面板
+diff --git a/soneflow/README.md b/soneflow/README.md
+index 7b649c4..1f3281d 100644
+--- a/soneflow/README.md
++++ b/soneflow/README.md
+@@ -6,6 +6,7 @@ Rust implementation of ISO 532-1:2017 Zwicker loudness for calibrated pressure s
+ 
+ - Stationary loudness: `loudness_zwst`
+ - Time-varying loudness: `loudness_zwtv`
++- DIN 45692 sharpness in acum (a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1): `sharpness_din_st`, `sharpness_din_tv` and `.sharpness_din()` on a loudness result; in the stream, `ZwtvStream::push_with_sharpness_din` and `ZwtvStream::flush_with_sharpness_din`
+ - Input sample rate: 48 kHz only
+ - Output units: total loudness in sone and specific loudness in sone/Bark
+ - SIMD: AVX2+FMA dispatch for the time-varying filter bank and nonlinear decay kernels when supported by the host CPU
+@@ -36,6 +37,17 @@ println!("{} time samples", loudness.n.len());
+ # }
+ ```
+ 
++```rust
++use soneflow::{sharpness_din_st, FieldType};
++
++# fn main() -> Result<(), soneflow::SoneflowError> {
++let signal = vec![0.0; 48_000];
++let s = sharpness_din_st(&signal, 48_000.0, FieldType::Free)?;
++println!("S = {s:.3} acum");
++# Ok(())
++# }
++```
++
+ ## CLI Example
+ 
+ ```powershell

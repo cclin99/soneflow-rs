@@ -1,0 +1,43 @@
+{
+  "name": "performance-preflight-after-stop",
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "$ErrorActionPreference = 'Stop'\n$taskRoot = '<WORK_DIR>'\n$outPath = Join-Path $taskRoot 'tmp\\evidence\\performance\\x86'\nNew-Item -ItemType Directory -Path $outPath -Force | Out-Null\n$start = Get-Date\n$first = @{}\nGet-Process | ForEach-Object { if ($null -ne $_.CPU) { $first[$_.Id] = $_.CPU } }\nStart-Sleep -Seconds 1\n$end = Get-Date\n$elapsed = ($end - $start).TotalSeconds\n$procs = @(Get-Process)\n$sample = @($procs | ForEach-Object { if ($first.ContainsKey($_.Id) -and $null -ne $_.CPU) { [PSCustomObject]@{Id=$_.Id;Name=$_.ProcessName;CPU_seconds_total=$_.CPU;CPU_seconds_delta=($_.CPU-$first[$_.Id]);Percent_one_core=100*($_.CPU-$first[$_.Id])/$elapsed} } } | Sort-Object CPU_seconds_delta -Descending | Select-Object -First 20)\n$cumulative = @($procs | Sort-Object CPU -Descending | Select-Object -First 20 Id,ProcessName,CPU)\n$builds = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(cargo|rustc|rustdoc|link|cl|msbuild|ninja|cmake|loudness.*)\\.exe$' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine)\n$agents = @($procs | Where-Object { $_.ProcessName -match 'codex|claude|python|node' } | Select-Object Id,ProcessName,CPU)\n$cpu = Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed\n$vars = @{}\nforeach ($key in @('RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTC_WRAPPER','RUSTUP_TOOLCHAIN','CARGO_BUILD_TARGET','CARGO_PROFILE_RELEASE_CODEGEN_UNITS','CARGO_PROFILE_BENCH_CODEGEN_UNITS','CARGO_PROFILE_BENCH_LTO','RAYON_NUM_THREADS')) { $vars[$key]=[Environment]::GetEnvironmentVariable($key) }\n[PSCustomObject]@{start=$start.ToString('o');end=$end.ToString('o');sample_seconds=$elapsed;cpu=$cpu;top20_current=$sample;top20_cumulative=$cumulative;build_processes=$builds;possible_agent_helpers=$agents;inherited_environment=$vars;note='Parent agent explicitly stopped local work; process names alone do not prove whether unrelated user/editor helpers are active. Only two identity-verified Vite processes were stopped under explicit user authorization; see authorized-service-stop.json.'} | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath (Join-Path $outPath 'preflight.json') -Encoding utf8\nWrite-Output ('Preflight build/bench processes: '+$builds.Count)\n$sample | Format-Table -AutoSize\n"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T11:20:06.355528+08:00",
+  "end": "2026-12-05T11:20:16.053349+08:00",
+  "exit_code": 0,
+  "tail": [
+    "31120 chrome                    743.390625          0.578125  12.7615285579556",
+    "25624 chrome                     561.03125          0.265625  5.86340501311471",
+    "32440 chrome                     183.40625          0.234375  5.17359265863063",
+    "29352 chrome                     98.359375            0.1875   4.1388741269045",
+    "26960 audiodg                    77.640625             0.125  2.75924941793634",
+    "31544 chrome                         630.5          0.109375  2.41434324069429",
+    "38856 chrome                     24.203125            0.0625  1.37962470896817",
+    "26776 Code                     3530.234375            0.0625  1.37962470896817",
+    " 4476 Code                            2963          0.046875  1.03471853172613",
+    "25628 claude                    518.734375          0.046875  1.03471853172613",
+    "17356 com.docker.backend        1622.59375          0.046875  1.03471853172613",
+    "15428 chrome                     24.109375          0.046875  1.03471853172613",
+    "11360 claude                    597.859375           0.03125 0.689812354484084",
+    "15592 claude                      788.8125           0.03125 0.689812354484084",
+    "",
+    ""
+  ]
+}

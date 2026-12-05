@@ -1,0 +1,42 @@
+{
+  "name": "fnmetrics",
+  "command": [
+    "<WORK_DIR>\\venv-mosq\\Scripts\\python.exe",
+    "tools/fnmetrics.py",
+    "--check"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:58:43.800941+08:00",
+  "end": "2026-12-05T09:58:46.455835+08:00",
+  "exit_code": 0,
+  "tail": [
+    "     12  soneflow-ffi/src/lib.rs:334 <anonymous>  (cc 12, ploc 42, sloc 45)",
+    "     12  soneflow-ffi/src/lib.rs:725 <anonymous>  (cc 12, ploc 38, sloc 41)",
+    "",
+    "== product, highest ploc",
+    "     75  soneflow/src/zwtv/stream/fast.rs:60 push_block  (cc 7, ploc 75, sloc 88)",
+    "     71  soneflow/src/zwtv/batch_checked/nonlinear.rs:136 nonlinear_with_backend  (cc 10, ploc 71, sloc 73)",
+    "     66  soneflow/src/zwtv/stream/emitter.rs:536 emit  (cc 12, ploc 66, sloc 69)",
+    "     62  soneflow/src/zwtv/stream/checked.rs:80 push_checked_range_on_kernel  (cc 9, ploc 62, sloc 62)",
+    "     59  soneflow-ffi/src/lib.rs:456 snf_stream_push_with_sharpness_din_v1  (cc 14, ploc 59, sloc 62)",
+    "     58  soneflow/src/zwtv/batch_checked/levels.rs:300 levels_with_backend  (cc 11, ploc 58, sloc 59)",
+    "     55  soneflow-ffi/src/lib.rs:322 snf_stream_push_with_quality_v1  (cc 13, ploc 55, sloc 58)",
+    "     54  soneflow/src/zwtv/stream/emitter.rs:192 on_levels  (cc 10, ploc 54, sloc 54)",
+    "     53  soneflow/src/zwtv/stream/emitter.rs:456 emit_d0  (cc 9, ploc 53, sloc 53)",
+    "     49  soneflow-ffi/src/lib.rs:715 snf_loudness_zwtv  (cc 13, ploc 49, sloc 52)",
+    "",
+    "over limits (cc > 15 or ploc > 80): 0"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-05T11:20:52.765376+08:00",
+  "result": "measurement not started",
+  "reason": "Other unauthorized active Chrome load remained in preflight; no additional process termination authorized.",
+  "chrome_one_core_percent": {
+    "22132": 92.78,
+    "2484": 27.59,
+    "40328": 22.76
+  },
+  "other_vite_pids": [
+    34392,
+    28400
+  ],
+  "other_vite_load": "not in sampled CPU top 20",
+  "stopped_pids": [
+    28924,
+    6844
+  ],
+  "action": "Parent notified; wait for environment resolution."
+}

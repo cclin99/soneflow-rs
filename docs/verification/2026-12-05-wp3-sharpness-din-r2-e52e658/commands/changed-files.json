@@ -1,0 +1,21 @@
+{
+  "name": "changed-files",
+  "command": [
+    "git",
+    "diff",
+    "--name-status",
+    "79f414e",
+    "e52e658",
+    "--",
+    "."
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "start": "2026-12-05T15:01:10.871097+08:00",
+  "end": "2026-12-05T15:01:10.897631+08:00",
+  "exit_code": 0,
+  "tail": [
+    "M\tCHANGELOG.md",
+    "M\tdocs/BEHAVIOUR-CONTRACTS.md",
+    "M\tdocs/BEHAVIOUR-CONTRACTS.zh-TW.md"
+  ]
+}

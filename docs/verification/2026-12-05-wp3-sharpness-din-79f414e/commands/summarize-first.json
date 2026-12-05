@@ -1,0 +1,1 @@
+{"name": "summarize-first", "exit_code": 1, "command": ["<WORK_DIR>\\venv-py\\Scripts\\python.exe", "tmp/summarize.py"], "tail": ["AssertionError: CI name parser omitted the existing should-panic annotation for core::calc_slopes::tests::analytic::wrong_slice. Parser-only correction includes that annotation; no test rerun or product modification."]}

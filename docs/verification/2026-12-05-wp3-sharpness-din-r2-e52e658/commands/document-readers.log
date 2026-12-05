@@ -1,0 +1,3 @@
+.github/pull_request_template.md:26:- [ ] User-visible changes are recorded in `CHANGELOG.md`
+tools/contract_tests.py:25:DEFAULT_DOC = REPO / 'docs/BEHAVIOUR-CONTRACTS.md'
+tools/contract_tests.py:120:    doc = args.doc or args.root / 'docs/BEHAVIOUR-CONTRACTS.md'

@@ -1,0 +1,66 @@
+{
+  "7": [
+    "sharpness_from_signal_equals_sharpness_from_loudness_bitwise"
+  ],
+  "8": [
+    "stream_sharpness_equals_batch_sharpness_bitwise",
+    "zwtv::stream::sharpness_tests::t6_cold_replay_keeps_loudness_and_the_sharpness_rules",
+    "zwtv::stream::sharpness_tests::t6_flush_checks_run_first_in_order_and_change_nothing",
+    "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+    "zwtv::stream::sharpness_tests::t6_push_checks_run_first_in_order_and_change_nothing",
+    "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits"
+  ],
+  "9": [
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults"
+  ],
+  "10": [
+    "zwtv::stream::sharpness_tests::t7b_only_sharpness_calls_compute_specific_loudness"
+  ],
+  "11": [
+    "batch_errors_match_rust_codes_without_output_writes",
+    "batch_matches_rust_bitwise_on_synthetic_signals",
+    "stream_flush_errors_are_atomic",
+    "stream_matches_batch_tv_bitwise",
+    "stream_matches_rust_on_signed_synthetic_chunks",
+    "stream_push_errors_are_atomic"
+  ],
+  "12": [
+    "tests/test_sharpness.py::test_cross_language_sharpness_hashes",
+    "tests/test_sharpness.py::test_empty_frames_give_an_empty_array",
+    "tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness",
+    "tests/test_sharpness.py::test_float32_chunk_is_type_error_and_keeps_diagnostics",
+    "tests/test_sharpness.py::test_flush_with_sharpness_rejects_every_push",
+    "tests/test_sharpness.py::test_from_loudness_shape_errors[3 frames with (240, 4)]",
+    "tests/test_sharpness.py::test_from_loudness_shape_errors[n 0-d ndarray]",
+    "tests/test_sharpness.py::test_from_loudness_shape_errors[n_specific (239,)]",
+    "tests/test_sharpness.py::test_from_loudness_shape_errors[scalar n with (240, 3)]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[float32 before shape]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[n None]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[n float32 array]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[n str]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific Fortran order]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific float32]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific list]",
+    "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific strided]",
+    "tests/test_sharpness.py::test_from_loudness_value_errors",
+    "tests/test_sharpness.py::test_interleaved_push_and_push_with_sharpness",
+    "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush]",
+    "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush_with_quality]",
+    "tests/test_sharpness.py::test_repeated_flush_with_sharpness_returns_six_empty_arrays",
+    "tests/test_sharpness.py::test_reset_restores_a_fresh_stream_bitwise",
+    "tests/test_sharpness.py::test_scalar_n_accepts_python_and_numpy_numbers",
+    "tests/test_sharpness.py::test_signal_errors[st]",
+    "tests/test_sharpness.py::test_signal_errors[tv]",
+    "tests/test_sharpness.py::test_st_matches_from_loudness_bitwise",
+    "tests/test_sharpness.py::test_st_numeric_fault_is_runtime_error",
+    "tests/test_sharpness.py::test_st_returns_float",
+    "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[480]",
+    "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[97]",
+    "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[random]",
+    "tests/test_sharpness.py::test_stream_methods_return_six_arrays_like_push_with_quality",
+    "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[mosqito_tail]",
+    "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[zero]",
+    "tests/test_sharpness.py::test_tv_rejects_unknown_nl_init",
+    "tests/test_sharpness.py::test_tv_returns_two_float64_arrays_on_the_loudness_time_axis"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "finalize-second",
+  "command": [
+    "venv-py/Scripts/python.exe",
+    "tmp/r2/finalize.py"
+  ],
+  "exit_code": 1,
+  "tail": [
+    "The diff-review guard compared a freshly regenerated redaction-command record against its older timestamp and output. Both second-pass redact and strict had exited 0."
+  ],
+  "resolution": "Classify the two regenerated command records separately from path-only text transformations; retain both generations and outputs. No source or criterion changed."
+}

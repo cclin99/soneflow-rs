@@ -1,0 +1,7 @@
+# Delivery redaction
+
+The modifying pass and --check --strict both exited 0. No skipped or warning file was reported. Every delivered format was additionally decoded as UTF-8 (BOM allowed); no non-UTF-8, NUL/binary, wheel, archive or build artifact is delivered. See source-review/delivery-format-review.json and commands/delivery-redaction.json. Generic installed Windows/Program Files paths are non-identifying; user/workspace prefixes were removed.
+
+The 360 estimates.json files were verified byte-identical to their original measurement files before and after redaction. Original source/archive/wheel/input SHA-256 values keep their original meanings. MANIFEST.sha256 is generated only after these text changes and covers every file except itself. SUMMARY.md is outside the delivery manifest and has its own SHA-256. The private ISO material checker remains user-only.
+
+The official tool does not recognize arbitrary unrelated project roots. Three observed Vite-service root prefixes were additionally replaced by OTHER_SERVICE_A/B/C placeholders in four files; command suffixes and the recorded successful identity checks were preserved. All changed files were verified against exactly the official transformation plus these substitutions. Generic hosted-CI toolcache/runner paths and installed Windows/Program Files paths were reviewed as non-identifying. See source-review/redaction-diff-review.json. The delivery-finalize command contains an intermediate manifest hash; the final MANIFEST.sha256 and seal check are authoritative.

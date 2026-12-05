@@ -1,0 +1,35 @@
+{
+  "name": "documents-diff",
+  "command": [
+    "git",
+    "diff",
+    "79f414e",
+    "e52e658",
+    "--",
+    "docs/BEHAVIOUR-CONTRACTS.md",
+    "docs/BEHAVIOUR-CONTRACTS.zh-TW.md",
+    "CHANGELOG.md"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "start": "2026-12-05T15:01:10.927631+08:00",
+  "end": "2026-12-05T15:01:10.956244+08:00",
+  "exit_code": 0,
+  "tail": [
+    " | C ABI \u7684\u5c16\u92b3\u5ea6\u8207 Rust \u9010\u4f4d\u5143\u76f8\u540c\uff0c\u6279\u6b21\u8207\u4e32\u6d41\u90fd\u662f\uff1b\u51fa\u932f\u6642\u56de\u50b3 Rust \u7684\u932f\u8aa4\u78bc\uff0c\u4e0d\u5beb\u8f38\u51fa\u3002 | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`\u3001`soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`\u3001`soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`\u3001`soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |",
+    " ",
+    "+\u6a21\u578b\u7684\u5169\u500b\u6027\u8cea\uff0c\u5beb\u5728\u9019\u88e1\u4ee5\u514d\u88ab\u7576\u6210\u932f\u8aa4\uff1a",
+    "+",
+    "+- \u4f4e\u65bc 0.1 sone \u6642\uff0csoneflow \u8207 MoSQITo 1.2.1 \u7684\u7a69\u614b\u5c16\u92b3\u5ea6\u4e0d\u540c\uff1aMoSQITo \u5728 `0 < N < 0.1` \u6642\u7167\u516c\u5f0f\u7d66\u503c\uff0c`N = 0` \u6642\u662f `NaN`\uff1bsoneflow \u5728\u9019\u88e1\u7d66 `S = +0.0`\uff0c\u6240\u4ee5\u8f38\u51fa\u4e00\u5b9a\u662f\u6709\u9650\u503c\u3002",
+    "+- \u6642\u8b8a\u5c16\u92b3\u5ea6\u5728\u8d77\u97f3\u8655\u6709\u5c16\u5cf0\u3002\u5206\u6bcd\u662f\u7d93\u904e\u6642\u9593\u52a0\u6b0a\u7684\u7e3d\u97ff\u5ea6 `n`\uff0c\u5206\u5b50\u7528\u7684\u6bd4\u97ff\u5ea6\u6c92\u6709\u6642\u9593\u52a0\u6b0a\uff08\u8207 MoSQITo \u76f8\u540c\uff09\uff0c\u6240\u4ee5\u8072\u97f3\u525b\u958b\u59cb\u7684\u5e7e\u500b frame\uff0c`S` \u6703\u9060\u9ad8\u65bc\u7a69\u614b\u503c\u3002",
+    "+",
+    " ## 8. \u9084\u6c92\u6709\u6e2c\u8a66\u7684\u627f\u8afe",
+    " ",
+    " - Python binding \u5728\u6279\u6b21\u8a08\u7b97\u671f\u9593\u91cb\u653e GIL\u3002\u9019\u53ef\u4ee5\u5728 `soneflow-py/src/lib.rs`\uff08`detach`\uff09\u770b\u5230\uff0c\u4f46\u6c92\u6709\u6e2c\u8a66\u6aa2\u67e5\u3002",
+    " - C \u6a19\u982d `soneflow-ffi/include/soneflow.h` \u8207 Rust \u5ba3\u544a\u4e00\u81f4\u3002CI \u7528 cbindgen \u91cd\u65b0\u7522\u751f\u4e26\u5728\u6709\u5dee\u7570\u6642\u5931\u6557\uff1b\u90a3\u662f CI \u6b65\u9a5f\uff0c\u4e0d\u662f\u5177\u540d\u7684\u6e2c\u8a66\u3002",
+    " - \u5c16\u92b3\u5ea6\u8207 MoSQITo 1.2.1 \u4e00\u81f4\u3002\u9019\u7531 `tools/compare_sharpness_mosqito.py` \u5728\u672c\u6a5f\u91cf\uff08\u9700\u8981 MoSQITo\uff09\uff0c\u4e0d\u662f CI \u6e2c\u8a66\u3002",
+    "+- \u5728 x86-64 \u8207 aarch64 \u4ee5\u5916\u7684\u76ee\u6a19\u4e0a\uff0c`push_with_sharpness_din` \u8207 `flush_with_sharpness_din` \u56de\u50b3 `UnsupportedEnvironment`\uff0c\u8207 `push_with_quality` \u76f8\u540c\u3002CI \u53ea\u5efa\u7f6e\u8207\u6e2c\u8a66 x86-64 \u548c aarch64\uff0c\u6240\u4ee5\u6c92\u6709\u6e2c\u8a66\u5728\u9019\u985e\u76ee\u6a19\u4e0a\u57f7\u884c\u3002",
+    " ",
+    " ## 9. \u9700\u8981\u672c\u6a5f\u8cc7\u6599\u7684\u6e2c\u8a66",
+    " "
+  ]
+}

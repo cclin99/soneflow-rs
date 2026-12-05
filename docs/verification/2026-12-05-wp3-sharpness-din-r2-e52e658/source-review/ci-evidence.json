@@ -1,0 +1,474 @@
+{
+  "coverage-aarch64": [
+    {
+      "line": 107,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.0595304Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 109,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.7881651Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 113,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.7944856Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 125,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.9315057Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 867,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:48.4338172Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+    },
+    {
+      "line": 869,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:48.4339251Z sharpness hash gate: asserted [\"scalar\"]"
+    }
+  ],
+  "test (ubuntu-24.04-arm)": [
+    {
+      "line": 1122,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.7083967Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 1124,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.3673715Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 1128,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.3738532Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 1140,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.5109062Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 1779,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:24.1398419Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\"]"
+    },
+    {
+      "line": 1781,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:24.1399292Z sharpness hash gate: asserted [\"scalar\"]"
+    }
+  ],
+  "test (macos-15)": [
+    {
+      "line": 2294,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.5588530Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 2296,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.4952350Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 2300,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.5072300Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 2312,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.7912660Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    }
+  ],
+  "test (ubuntu-latest)": [
+    {
+      "line": 3446,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.1229420Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 3448,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.6568031Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 3452,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.6644260Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 3464,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.8730477Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 4147,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:43.6394177Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+    },
+    {
+      "line": 4152,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:43.6405870Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+    }
+  ],
+  "semver": [
+    {
+      "line": 4955,
+      "text": "2026-12-05T05:14:47.7543707Z ^[[1m^[[32m     Checked^[[0m [   0.143s] 229 checks: 229 pass, 31 skip"
+    },
+    {
+      "line": 4956,
+      "text": "2026-12-05T05:14:47.7545092Z ^[[1m^[[32m     Summary^[[0m no semver update required"
+    }
+  ],
+  "tools": [
+    {
+      "line": 5094,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.0519462Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 5096,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.5429937Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 5100,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.5496136Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 5112,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.7538289Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 5827,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:53.7800836Z Ran 234 tests in 5.893s"
+    },
+    {
+      "line": 5918,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:11.5832374Z Ran 10 tests in 0.012s"
+    }
+  ],
+  "ffi (ubuntu-latest)": [
+    {
+      "line": 6067,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.2415349Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 6069,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.8962192Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 6073,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.9026328Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 6085,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.0721498Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    }
+  ],
+  "ffi (windows-latest)": [
+    {
+      "line": 6700,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:41.1508592Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 6702,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:42.7691391Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 6706,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:42.8470494Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 6718,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:43.6655473Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    }
+  ],
+  "test (windows-latest)": [
+    {
+      "line": 7364,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.8312923Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 7366,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:40.8650823Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 7370,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:40.9545345Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 7382,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:41.8200037Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    }
+  ],
+  "ffi (ubuntu-24.04-arm)": [
+    {
+      "line": 8568,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:54.3459235Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 8570,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:55.2930905Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 8574,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:55.2998861Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 8586,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:55.4531778Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    }
+  ],
+  "py (macos-15)": [
+    {
+      "line": 9133,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.9176070Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 9135,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.6174440Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 9139,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.6302630Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 9151,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:38.9047020Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 9621,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:03.9492220Z ============================== 84 passed in 1.42s =============================="
+    }
+  ],
+  "ffi (macos-15)": [
+    {
+      "line": 9843,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:40.3745520Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 9845,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:41.1324570Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 9849,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:41.1572740Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 9861,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:41.6486440Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    }
+  ],
+  "py (windows-latest)": [
+    {
+      "line": 10397,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:41.1586093Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 10399,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:43.2536025Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 10403,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:43.3292669Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 10415,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:44.1684347Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 10883,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:55.6917810Z ============================= 84 passed in 1.05s =============================="
+    }
+  ],
+  "py (ubuntu-24.04-arm)": [
+    {
+      "line": 11105,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.2345964Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 11107,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.8559343Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 11111,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.8622896Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 11123,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:39.9987830Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 11594,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:12.0451485Z ============================== 84 passed in 1.52s =============================="
+    }
+  ],
+  "py (ubuntu-latest)": [
+    {
+      "line": 11818,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:36.6857138Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 11820,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.2477492Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 11824,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.2543785Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 11836,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:14:37.4228667Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 12307,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:15:07.3965754Z ============================== 84 passed in 0.89s =============================="
+    }
+  ],
+  "arch": [
+    {
+      "line": 12534,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:16:06.7443075Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 12536,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:16:07.3134177Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 12540,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:16:07.3194861Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 12552,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:16:07.4727888Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 13418,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:10.4537137Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+    },
+    {
+      "line": 13419,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:10.4537542Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+    },
+    {
+      "line": 13630,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:20.7070033Z cycles: PASS"
+    },
+    {
+      "line": 13631,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:20.7070225Z layers: PASS"
+    },
+    {
+      "line": 13632,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:20.7070409Z unruled: PASS"
+    },
+    {
+      "line": 13633,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:20.7070604Z unsupported: PASS"
+    },
+    {
+      "line": 13634,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:20.7070797Z crap: PASS"
+    },
+    {
+      "line": 13635,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:20.7070977Z size: PASS"
+    },
+    {
+      "line": 13636,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:17:20.7071154Z forbid: PASS"
+    }
+  ],
+  "contracts": [
+    {
+      "line": 13815,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:18:11.3483243Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e52e65872d7ee93dcbfa50942d52ad2bd3291ed1:refs/remotes/origin/feat/sharpness-din"
+    },
+    {
+      "line": 13817,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:18:11.8811868Z  * [new ref]         e52e65872d7ee93dcbfa50942d52ad2bd3291ed1 -> origin/feat/sharpness-din"
+    },
+    {
+      "line": 13821,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:18:11.8885142Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 13833,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:18:12.0937113Z e52e65872d7ee93dcbfa50942d52ad2bd3291ed1"
+    },
+    {
+      "line": 13964,
+      "step": "UNKNOWN STEP",
+      "text": "2026-12-05T05:18:13.9008792Z contract_tests: matched 159/159 references"
+    }
+  ]
+}

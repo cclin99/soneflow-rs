@@ -1,0 +1,28 @@
+[
+  {
+    "name": "final-redact",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "delivery/2026-12-05-wp3-sharpness-din-r2-e52e658"
+    ],
+    "exit_code": 0,
+    "tail": [
+      "0 file(s) changed"
+    ]
+  },
+  {
+    "name": "final-strict",
+    "command": [
+      "venv-py/Scripts/python.exe",
+      "repo/tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "delivery/2026-12-05-wp3-sharpness-din-r2-e52e658"
+    ],
+    "exit_code": 0,
+    "tail": [
+      "clean"
+    ]
+  }
+]

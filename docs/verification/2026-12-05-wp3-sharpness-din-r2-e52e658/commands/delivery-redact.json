@@ -1,0 +1,17 @@
+{
+  "name": "delivery-redact",
+  "command": [
+    "venv-py/Scripts/python.exe",
+    "repo/tools/redact_paths.py",
+    "delivery/2026-12-05-wp3-sharpness-din-r2-e52e658"
+  ],
+  "cwd": "<WORK_DIR>",
+  "start": "2026-12-05T15:12:30.378465+08:00",
+  "end": "2026-12-05T15:12:30.635239+08:00",
+  "exit_code": 0,
+  "tail": [
+    "delivery\\2026-12-05-wp3-sharpness-din-r2-e52e658\\commands\\reports-build.json: 4 replaced",
+    "delivery\\2026-12-05-wp3-sharpness-din-r2-e52e658\\commands\\reports-build.log: 1 replaced",
+    "2 file(s) changed"
+  ]
+}

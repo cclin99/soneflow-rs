@@ -1,0 +1,23 @@
+{
+  "changed_files": [
+    "commands/reports-build.json",
+    "commands/reports-build.log"
+  ],
+  "exact_official_transform": true,
+  "unexplained_diff_count": 0,
+  "formats": {
+    "(none)": 1,
+    ".md": 4,
+    ".json": 42,
+    ".log": 31,
+    ".py": 6,
+    ".txt": 11
+  },
+  "non_utf8": 0,
+  "binary_or_nul": 0,
+  "skipped": 0,
+  "warnings": 0,
+  "json_valid": 42,
+  "python_syntax_valid": 6,
+  "notes": "Reviewed all changed-file differences against the exact official transformation. No input copy, binary, archive or unknown format. New command cwd records are redacted by the final pass before manifest. Generic hosted-runner/installed-tool paths are non-identifying."
+}

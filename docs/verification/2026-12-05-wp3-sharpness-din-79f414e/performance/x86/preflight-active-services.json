@@ -1,0 +1,23 @@
+{
+  "time": "2026-12-05T10:18:58.985360+08:00",
+  "decision": "Do not start measurement while prerequisite idle condition is unresolved; parent notified.",
+  "processes": [
+    {
+      "pid": 28924,
+      "parent": 8260,
+      "role": "unrelated Vite development server",
+      "port": 4402,
+      "sampled_percent_one_core": 126.14323307441543
+    },
+    {
+      "pid": 6844,
+      "parent": 41452,
+      "role": "unrelated Vite development server",
+      "port": 5173,
+      "sampled_percent_one_core": 111.51793068897597
+    }
+  ],
+  "query": "Get-CimInstance Win32_Process -Filter ProcessId=28924 OR ProcessId=6844; select PID,parent,name,command line",
+  "exit_code": 0,
+  "boundary": "Only process metadata queried; no other-project files read, no processes terminated. Project paths deliberately excluded."
+}

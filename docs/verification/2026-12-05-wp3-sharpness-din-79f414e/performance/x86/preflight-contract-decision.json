@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-05T11:21:42.177666+08:00",
+  "decision": "Proceed under unchanged preregistered criteria. No additional browser CPU gate.",
+  "basis": "BRIEF 3.4.5 explicitly requires reporting inability to guarantee user inactivity. Prereg requires no other builds or agents and no other verifier work during measurement. Parent confirms other agent work stopped.",
+  "correction": "Previous post-stop wait due to Chrome load was overly strict; retained as a verifier decision correction.",
+  "limitations": "Browser/background user activity recorded, machine not guaranteed idle. No unrelated process terminated."
+}

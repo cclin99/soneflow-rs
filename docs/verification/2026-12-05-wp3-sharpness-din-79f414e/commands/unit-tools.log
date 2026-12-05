@@ -1,0 +1,365 @@
+test_cc_limit_applies_only_inside_its_scope (tools.test_arch_check.ArchitectureGateBehavior.test_cc_limit_applies_only_inside_its_scope)
+Given CC 9 in core and CC 20 (CRAP 20) in app, then only the core function is reported. ... ok
+test_clean_layered_crate_passes (tools.test_arch_check.ArchitectureGateBehavior.test_clean_layered_crate_passes)
+Given core uses only tables and app uses core, when checked, then no violation. ... ok
+test_cli_returns_one_on_a_violation_and_writes_json (tools.test_arch_check.ArchitectureGateBehavior.test_cli_returns_one_on_a_violation_and_writes_json)
+Given a layer violation, when run from the command line, then exit code 1 and a JSON report. ... ok
+test_file_over_the_code_line_limit_is_reported (tools.test_arch_check.ArchitectureGateBehavior.test_file_over_the_code_line_limit_is_reported)
+Given 201 code lines in core, then the size limit reports the file. ... ok
+test_file_size_counts_only_non_test_code (tools.test_arch_check.ArchitectureGateBehavior.test_file_size_counts_only_non_test_code)
+Given 250 comment/blank lines, a test module and 10 code lines, then the size limit holds. ... ok
+test_forbidden_pattern_is_reported_with_its_line (tools.test_arch_check.ArchitectureGateBehavior.test_forbidden_pattern_is_reported_with_its_line)
+Given #[allow(clippy::too_many_arguments)] in core, then file and line are reported. ... ok
+test_global_crap_limit_applies_everywhere (tools.test_arch_check.ArchitectureGateBehavior.test_global_crap_limit_applies_everywhere)
+Given a function outside every scope with CRAP 31, then the global limit reports it. ... ok
+test_lower_layer_using_upper_layer_is_a_violation (tools.test_arch_check.ArchitectureGateBehavior.test_lower_layer_using_upper_layer_is_a_violation)
+Given core uses crate::app, then the edge core::a -> app is a layer violation. ... ok
+test_module_without_rule_is_a_violation_when_rules_are_required (tools.test_arch_check.ArchitectureGateBehavior.test_module_without_rule_is_a_violation_when_rules_are_required)
+Given a new top-level module without a layer rule, then it is reported. ... ok
+test_other_workspace_crate_exceeding_crap_limit_fails (tools.test_arch_check.ArchitectureGateBehavior.test_other_workspace_crate_exceeding_crap_limit_fails) ... ok
+test_other_workspace_crate_is_counted_without_primary_scope_limits (tools.test_arch_check.ArchitectureGateBehavior.test_other_workspace_crate_is_counted_without_primary_scope_limits) ... ok
+test_parent_child_mutual_use_is_a_cycle (tools.test_arch_check.ArchitectureGateBehavior.test_parent_child_mutual_use_is_a_cycle)
+Given parent uses a child item and the child uses super::K, then a cycle is reported. ... ok
+test_repository_rules_give_every_core_module_its_own_rule (tools.test_arch_check.ArchitectureGateBehavior.test_repository_rules_give_every_core_module_its_own_rule)
+R7a criterion 4': require_exact_rules covers core, and every core module has a rule of its own. ... ok
+test_repository_rules_hold_for_layers_cycles_size_and_patterns (tools.test_arch_check.ArchitectureGateBehavior.test_repository_rules_hold_for_layers_cycles_size_and_patterns)
+Given this repository and tools/arch_rules.toml, then layers, cycles, size and patterns hold. ... ok
+test_test_module_file_does_not_count_toward_size (tools.test_arch_check.ArchitectureGateBehavior.test_test_module_file_does_not_count_toward_size)
+Given a 201-line file brought in by `#[cfg(test)] mod tests;`, then the size limit holds. ... ok
+test_unattributed_metric_is_reported_as_violation (tools.test_arch_check.ArchitectureGateBehavior.test_unattributed_metric_is_reported_as_violation) ... ok
+test_b13_literal_test_module_does_not_reduce_size (tools.test_arch_check.CompletenessDefects.test_b13_literal_test_module_does_not_reduce_size) ... ok
+test_cargo_crap_ten_example_cap_reconciles_from_null_entries (tools.test_arch_check.CompletenessDefects.test_cargo_crap_ten_example_cap_reconciles_from_null_entries) ... ok
+test_function_level_cfg_test_excluded_from_crap (tools.test_arch_check.CompletenessDefects.test_function_level_cfg_test_excluded_from_crap) ... ok
+test_inconsistent_diagnostics_counts_rejected (tools.test_arch_check.CompletenessDefects.test_inconsistent_diagnostics_counts_rejected) ... ok
+test_missing_crap_max_is_error_even_without_metrics (tools.test_arch_check.CompletenessDefects.test_missing_crap_max_is_error_even_without_metrics) ... ok
+test_missing_diagnostics_rejected (tools.test_arch_check.CompletenessDefects.test_missing_diagnostics_rejected) ... ok
+test_missing_scope_cc_max_is_error_even_without_metrics (tools.test_arch_check.CompletenessDefects.test_missing_scope_cc_max_is_error_even_without_metrics) ... ok
+test_null_product_coverage_rejected (tools.test_arch_check.CompletenessDefects.test_null_product_coverage_rejected) ... ok
+test_product_beyond_ten_example_cap_is_named (tools.test_arch_check.CompletenessDefects.test_product_beyond_ten_example_cap_is_named) ... ok
+test_truncated_unmatched_list_rejected (tools.test_arch_check.CompletenessDefects.test_truncated_unmatched_list_rejected) ... ok
+test_unmatched_constants_need_rca_zero_functions (tools.test_arch_check.CompletenessDefects.test_unmatched_constants_need_rca_zero_functions) ... ok
+test_unmatched_function_file_without_entries_rejected (tools.test_arch_check.CompletenessDefects.test_unmatched_function_file_without_entries_rejected) ... ok
+test_unmatched_product_file_rejected (tools.test_arch_check.CompletenessDefects.test_unmatched_product_file_rejected) ... ok
+test_unmatched_test_file_does_not_need_rca (tools.test_arch_check.CompletenessDefects.test_unmatched_test_file_does_not_need_rca) ... ok
+test_functions_in_test_module_files_are_not_gated (tools.test_arch_check.CrapTestModuleFiles.test_functions_in_test_module_files_are_not_gated)
+Given CRAP 42 in core/tests/helper.rs and 56 in core/x86_tests.rs, then crap passes. ... ok
+test_product_file_beside_test_modules_is_still_gated (tools.test_arch_check.CrapTestModuleFiles.test_product_file_beside_test_modules_is_still_gated)
+Given CRAP 56 in the product file core/a.rs, then crap reports it. ... ok
+test_a_crap_scope_without_functions_is_a_violation (tools.test_arch_check.GateHardening.test_a_crap_scope_without_functions_is_a_violation)
+I2: metrics with functions outside core only, then scope core is reported as empty. ... ok
+test_a_stricter_submodule_rule_takes_precedence (tools.test_arch_check.GateHardening.test_a_stricter_submodule_rule_takes_precedence)
+core allows tables and types, core::a only tables; core::a using types is a violation. ... ok
+test_bare_cli_uses_the_repository_defaults (tools.test_arch_check.GateHardening.test_bare_cli_uses_the_repository_defaults)
+I5: with no --src / --rules the gate checks soneflow/src against tools/arch_rules.toml. ... ok
+test_exact_rules_require_a_rule_for_every_module_in_the_subtree (tools.test_arch_check.GateHardening.test_exact_rules_require_a_rule_for_every_module_in_the_subtree)
+require_exact_rules: core::b relies on core's rule, so it is reported; core::a is not. ... ok
+test_forbidden_lint_in_expect_and_cfg_attr_but_not_in_a_string (tools.test_arch_check.GateHardening.test_forbidden_lint_in_expect_and_cfg_attr_but_not_in_a_string)
+I3: expect(...) and cfg_attr(..., allow(...)) are reported once each; a string literal is not. ... ok
+test_inline_test_module_is_not_a_dependency_and_nested_inline_modules_are_layered (tools.test_arch_check.GateHardening.test_inline_test_module_is_not_a_dependency_and_nested_inline_modules_are_layered)
+I4: crate::core::inner -> crate::zwtv is reported; the cfg(test) module's use is not. ... ok
+test_literals_comments_and_lifetimes_do_not_confuse_the_scan (tools.test_arch_check.GateHardening.test_literals_comments_and_lifetimes_do_not_confuse_the_scan)
+I3: raw strings, block comments, char literals and lifetimes neither hide nor fake a hit. ... ok
+test_missing_metrics_fail_unless_explicitly_skipped (tools.test_arch_check.GateHardening.test_missing_metrics_fail_unless_explicitly_skipped)
+I2: without --crap the CLI prints crap: SKIPPED and exits 1; with --skip-crap it exits 0. ... ok
+test_path_attribute_and_missing_module_file_are_unsupported (tools.test_arch_check.GateHardening.test_path_attribute_and_missing_module_file_are_unsupported)
+I4: #[path] and a `mod x;` without a file are each reported, exit code 1. ... ok
+test_path_form_mul_add_is_forbidden (tools.test_arch_check.GateHardening.test_path_form_mul_add_is_forbidden)
+I3: f64::mul_add(x, 2.0, 1.0) in core is a forbidden call. ... ok
+test_use_with_an_alias_resolves_to_the_aliased_module (tools.test_arch_check.GateHardening.test_use_with_an_alias_resolves_to_the_aliased_module)
+`use crate::zwtv as z;` and `use crate::{zwtv::X as Y}` are edges to crate::zwtv. ... ok
+test_all_sixteen_controls_meet_their_expectation (tools.test_arch_check.ReviewControls.test_all_sixteen_controls_meet_their_expectation)
+Given the review's 16 control fixtures, then each is accepted or rejected as expected, for its own cause. ... ok
+test_cfg_all_test_module_is_test_code (tools.test_arch_check.TestOnlyCode.test_cfg_all_test_module_is_test_code)
+Given core declares `#[cfg(all(test, target_arch = ...))] mod t;` that uses app, then no layer violation. ... ok
+test_cfg_any_test_module_is_product_code (tools.test_arch_check.TestOnlyCode.test_cfg_any_test_module_is_product_code)
+Given `#[cfg(any(test, feature = "x"))] mod t;` uses app, then the layer violation is reported. ... ok
+test_not_test_gated_statement_still_counts (tools.test_arch_check.TestOnlyCode.test_not_test_gated_statement_still_counts)
+Given the child uses the parent through a `#[cfg(not(test))]` statement, then the cycle is reported. ... ok
+test_test_gated_items_statements_and_parameters_are_not_dependencies (tools.test_arch_check.TestOnlyCode.test_test_gated_items_statements_and_parameters_are_not_dependencies)
+Given a child reaches the parent's cfg(test) hooks only through a test-gated ... ok
+test_binary_and_non_utf8_files_are_left_alone_and_reported (tools.test_redact_paths.DirectoryModeBehavior.test_binary_and_non_utf8_files_are_left_alone_and_reported)
+Given a binary and a non-UTF-8 file, when redacting, then neither changes and both are listed as skipped. ... ok
+test_build_and_vcs_directories_are_still_skipped (tools.test_redact_paths.DirectoryModeBehavior.test_build_and_vcs_directories_are_still_skipped)
+Given target/ and .git/ inside the folder, when redacting, then files there are not touched. ... ok
+test_check_is_not_clean_while_files_are_skipped (tools.test_redact_paths.DirectoryModeBehavior.test_check_is_not_clean_while_files_are_skipped)
+Given only a skipped file, when --check runs, then it does not print a bare 'clean'. ... ok
+test_check_sees_paths_in_files_with_unlisted_suffixes (tools.test_redact_paths.DirectoryModeBehavior.test_check_sees_paths_in_files_with_unlisted_suffixes)
+Given a path left in lcov.info, when --check runs on the directory, then it is reported, not 'clean'. ... ok
+test_clean_directory_prints_clean (tools.test_redact_paths.DirectoryModeBehavior.test_clean_directory_prints_clean)
+Given only redacted text, when --check runs, then it prints 'clean' and exits 0. ... ok
+test_file_mode_is_unchanged (tools.test_redact_paths.DirectoryModeBehavior.test_file_mode_is_unchanged)
+Given a single file named on the command line, when redacting, then it is processed as before. ... ok
+test_second_pass_changes_nothing (tools.test_redact_paths.DirectoryModeBehavior.test_second_pass_changes_nothing)
+Given a redacted folder, when the tool runs again, then no file changes. ... ok
+test_strict_fails_on_skipped_files (tools.test_redact_paths.DirectoryModeBehavior.test_strict_fails_on_skipped_files)
+Given a skipped file, when --strict is set, then the exit code is 2 (redaction and --check alike). ... ok
+test_text_files_with_any_suffix_are_redacted (tools.test_redact_paths.DirectoryModeBehavior.test_text_files_with_any_suffix_are_redacted)
+Given text files whose suffixes were never listed, when a directory is redacted, then each one is. ... ok
+test_text_with_nul_bytes_is_still_text (tools.test_redact_paths.DirectoryModeBehavior.test_text_with_nul_bytes_is_still_text)
+Given a log cut off mid-write (NUL bytes, valid UTF-8), when redacting, then it is processed as text. ... ok
+test_remaining_paths_take_priority_over_skips (tools.test_redact_paths.EncodingAndSkippedCoverage.test_remaining_paths_take_priority_over_skips) ... ok
+test_skipped_directories_are_reported_and_strict_fails (tools.test_redact_paths.EncodingAndSkippedCoverage.test_skipped_directories_are_reported_and_strict_fails) ... ok
+test_skipped_directory_as_input_is_reported (tools.test_redact_paths.EncodingAndSkippedCoverage.test_skipped_directory_as_input_is_reported) ... ok
+test_sparse_nul_utf8_keeps_encoding (tools.test_redact_paths.EncodingAndSkippedCoverage.test_sparse_nul_utf8_keeps_encoding) ... ok
+test_undecodable_files_are_skipped (tools.test_redact_paths.EncodingAndSkippedCoverage.test_undecodable_files_are_skipped) ... ok
+test_utf16_be_with_bom (tools.test_redact_paths.EncodingAndSkippedCoverage.test_utf16_be_with_bom) ... ok
+test_utf16_be_without_bom (tools.test_redact_paths.EncodingAndSkippedCoverage.test_utf16_be_without_bom) ... ok
+test_utf16_le_with_bom (tools.test_redact_paths.EncodingAndSkippedCoverage.test_utf16_le_with_bom) ... ok
+test_utf16_le_without_bom (tools.test_redact_paths.EncodingAndSkippedCoverage.test_utf16_le_without_bom) ... ok
+test_utf8_bom_is_preserved (tools.test_redact_paths.EncodingAndSkippedCoverage.test_utf8_bom_is_preserved) ... ok
+test_both_escape_shapes_are_preserved (tools.test_redact_paths.EscapeShapeCoverage.test_both_escape_shapes_are_preserved) ... ok
+test_brief_json_and_plain_escapes_are_unchanged (tools.test_redact_paths.EscapeShapeCoverage.test_brief_json_and_plain_escapes_are_unchanged) ... ok
+test_check_accepts_brief_escapes (tools.test_redact_paths.EscapeShapeCoverage.test_check_accepts_brief_escapes) ... ok
+test_escape_exception_does_not_exempt_other_paths_on_same_line (tools.test_redact_paths.EscapeShapeCoverage.test_escape_exception_does_not_exempt_other_paths_on_same_line) ... ok
+test_escape_host_requires_full_match_and_exact_case (tools.test_redact_paths.EscapeShapeCoverage.test_escape_host_requires_full_match_and_exact_case) ... ok
+test_one_sided_escape_and_ordinary_unc_still_redact (tools.test_redact_paths.EscapeShapeCoverage.test_one_sided_escape_and_ordinary_unc_still_redact) ... ok
+test_device_prefix_is_not_unc (tools.test_redact_paths.ExtendedRuleCoverage.test_device_prefix_is_not_unc) ... ok
+test_drive_letter_requires_word_boundary (tools.test_redact_paths.ExtendedRuleCoverage.test_drive_letter_requires_word_boundary) ... ok
+test_driveless_windows_home (tools.test_redact_paths.ExtendedRuleCoverage.test_driveless_windows_home) ... ok
+test_encoded_file_url (tools.test_redact_paths.ExtendedRuleCoverage.test_encoded_file_url) ... ok
+test_hyphen_encoded_home (tools.test_redact_paths.ExtendedRuleCoverage.test_hyphen_encoded_home) ... ok
+test_posix_homes (tools.test_redact_paths.ExtendedRuleCoverage.test_posix_homes) ... ok
+test_quadruple_backslash_separators (tools.test_redact_paths.ExtendedRuleCoverage.test_quadruple_backslash_separators) ... ok
+test_runner_is_exempt (tools.test_redact_paths.ExtendedRuleCoverage.test_runner_is_exempt) ... ok
+test_spaced_name_in_prose (tools.test_redact_paths.ExtendedRuleCoverage.test_spaced_name_in_prose) ... ok
+test_spaced_name_keeps_specific_placeholders (tools.test_redact_paths.ExtendedRuleCoverage.test_spaced_name_keeps_specific_placeholders) ... ok
+test_spaced_name_with_separator (tools.test_redact_paths.ExtendedRuleCoverage.test_spaced_name_with_separator) ... ok
+test_unc_share (tools.test_redact_paths.ExtendedRuleCoverage.test_unc_share) ... ok
+test_urls_and_regex_escapes_are_preserved (tools.test_redact_paths.ExtendedRuleCoverage.test_urls_and_regex_escapes_are_preserved) ... ok
+test_all_existing_redacted_inputs_are_idempotent (tools.test_redact_paths.PlaceholderBoundaryCoverage.test_all_existing_redacted_inputs_are_idempotent) ... ok
+test_check_accepts_placeholder_suffixes (tools.test_redact_paths.PlaceholderBoundaryCoverage.test_check_accepts_placeholder_suffixes) ... ok
+test_long_escaped_path_is_idempotent (tools.test_redact_paths.PlaceholderBoundaryCoverage.test_long_escaped_path_is_idempotent) ... ok
+test_path_components_do_not_start_rooted_paths (tools.test_redact_paths.PlaceholderBoundaryCoverage.test_path_components_do_not_start_rooted_paths) ... ok
+test_placeholder_does_not_exempt_other_paths_on_same_line (tools.test_redact_paths.PlaceholderBoundaryCoverage.test_placeholder_does_not_exempt_other_paths_on_same_line) ... ok
+test_placeholder_suffixes_are_unchanged (tools.test_redact_paths.PlaceholderBoundaryCoverage.test_placeholder_suffixes_are_unchanged) ... ok
+test_real_unc_prefixes_still_redact (tools.test_redact_paths.PlaceholderBoundaryCoverage.test_real_unc_prefixes_still_redact) ... ok
+test_current_working_copy_name_is_redacted (tools.test_redact_paths.RuleCoverage.test_current_working_copy_name_is_redacted)
+Given the iso532-1 working copy in every separator spelling, when redacted, then it becomes <REPO>. ... ok
+test_lowercase_user_profile_is_redacted (tools.test_redact_paths.RuleCoverage.test_lowercase_user_profile_is_redacted)
+Given a profile path printed in lower case, when redacted, then it becomes <USER_HOME>. ... ok
+test_relative_paths_and_hosts_are_left_alone (tools.test_redact_paths.RuleCoverage.test_relative_paths_and_hosts_are_left_alone)
+Given crate-relative paths, diff prefixes and host names, when redacted, then nothing changes. ... ok
+test_renamed_working_copies_are_redacted (tools.test_redact_paths.RuleCoverage.test_renamed_working_copies_are_redacted)
+Given a clone named after the old or the new GitHub repo, when redacted, then it becomes <REPO>. ... ok
+test_sibling_work_directories_are_redacted (tools.test_redact_paths.RuleCoverage.test_sibling_work_directories_are_redacted)
+Given a drive-root directory whose name only starts with a repository name, then it becomes <WORK_DIR>. ... ok
+test_urls_and_bare_names_are_left_alone (tools.test_redact_paths.RuleCoverage.test_urls_and_bare_names_are_left_alone)
+Given repository names in URLs and prose, when redacted, then nothing changes. ... ok
+test_working_copy_subdirectories_keep_their_names (tools.test_redact_paths.RuleCoverage.test_working_copy_subdirectories_keep_their_names)
+Given crate directories inside the working copy, when redacted, then only the working copy prefix changes. ... ok
+test_wsl_drive_mounts_are_redacted (tools.test_redact_paths.RuleCoverage.test_wsl_drive_mounts_are_redacted)
+Given WSL spellings (/mnt/<drive>/...), when redacted, then they get the placeholders of /<drive>/... ... ok
+test_both_release_checklists_use_strict (tools.test_redact_paths.StrictConfigurationCoverage.test_both_release_checklists_use_strict) ... ok
+test_ci_uses_strict (tools.test_redact_paths.StrictConfigurationCoverage.test_ci_uses_strict) ... ok
+test_csv_path_after_url (tools.test_redact_paths.UrlPathRegressionCoverage.test_csv_path_after_url) ... ok
+test_drive_path_inside_https_url (tools.test_redact_paths.UrlPathRegressionCoverage.test_drive_path_inside_https_url) ... ok
+test_drive_path_inside_localhost_url (tools.test_redact_paths.UrlPathRegressionCoverage.test_drive_path_inside_localhost_url) ... ok
+test_legacy_redaction_corpus_keeps_identifiers_removed (tools.test_redact_paths.UrlPathRegressionCoverage.test_legacy_redaction_corpus_keeps_identifiers_removed) ... ok
+test_path_after_markdown_link (tools.test_redact_paths.UrlPathRegressionCoverage.test_path_after_markdown_link) ... ok
+test_semicolon_path_after_url (tools.test_redact_paths.UrlPathRegressionCoverage.test_semicolon_path_after_url) ... ok
+test_boot_python_is_checked_before_venv_creation (tools.test_env_guards.EnvironmentGuardBehavior.test_boot_python_is_checked_before_venv_creation)
+Given PY_BOOT, when setup starts, then 3.11 is checked before venv creation. ... ok
+test_tarball_sha_has_one_source_in_lock_header (tools.test_env_guards.EnvironmentGuardBehavior.test_tarball_sha_has_one_source_in_lock_header)
+Given a pinned tarball, when setup verifies it, then SHA comes from the lock. ... ok
+test_testkit_guard_survives_python_optimization (tools.test_env_guards.EnvironmentGuardBehavior.test_testkit_guard_survives_python_optimization)
+Given python -O, when testkit loads, then its port guard is not an assert. ... ok
+test_extra_public_item_fails (tools.test_public_api.CheckTests.test_extra_public_item_fails) ... public_api: 1 added, 0 removed vs api.txt
+ok
+test_matching_list_passes (tools.test_public_api.CheckTests.test_matching_list_passes) ... ok
+test_missing_public_item_fails (tools.test_public_api.CheckTests.test_missing_public_item_fails) ... public_api: 0 added, 1 removed vs api.txt
+ok
+test_write_then_check_round_trips (tools.test_public_api.CheckTests.test_write_then_check_round_trips) ... ok
+test_items_members_and_traits (tools.test_public_api.CollectTests.test_items_members_and_traits) ... ok
+test_trait_methods_and_blanket_impls_are_not_listed (tools.test_public_api.CollectTests.test_trait_methods_and_blanket_impls_are_not_listed) ... ok
+test_unknown_section_is_an_error (tools.test_public_api.CollectTests.test_unknown_section_is_an_error) ... ok
+test_a_document_without_references_fails (tools.test_contract_tests.CollectedContracts.test_a_document_without_references_fails)
+Given a table with no test references, then the check fails instead of passing empty. ... contract_tests: no `path::name` references in C.md
+ok
+test_a_helper_that_is_not_a_test_fails (tools.test_contract_tests.CollectedContracts.test_a_helper_that_is_not_a_test_fails)
+Given a listed Rust fn without #[test] or a Python def without test_, then the check fails. ... contract_tests: 2 problem(s)
+ok
+test_a_missing_file_fails (tools.test_contract_tests.CollectedContracts.test_a_missing_file_fails)
+Given a reference to a file that does not exist, then the check fails. ... contract_tests: 1 problem(s)
+ok
+test_a_missing_test_name_fails (tools.test_contract_tests.CollectedContracts.test_a_missing_test_name_fails)
+Given a listed name with no test function, then the check fails and names it. ... contract_tests: 1 problem(s)
+ok
+test_ambiguous_within_platform_step (tools.test_contract_tests.CollectedContracts.test_ambiguous_within_platform_step) ... contract_tests: 1 problem(s)
+ok
+test_any_parametrized_case_skipped_fails (tools.test_contract_tests.CollectedContracts.test_any_parametrized_case_skipped_fails) ... contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+ok
+test_duplicate_rust_identity_is_not_ambiguous (tools.test_contract_tests.CollectedContracts.test_duplicate_rust_identity_is_not_ambiguous) ... ok
+test_ignored_on_any_platform_fails (tools.test_contract_tests.CollectedContracts.test_ignored_on_any_platform_fails) ... contract_tests: 1 problem(s)
+ok
+test_language_versions_must_list_the_same_tests (tools.test_contract_tests.CollectedContracts.test_language_versions_must_list_the_same_tests)
+Given an English table with a test the Chinese table lacks, then the check fails. ... contract_tests: 1 problem(s)
+ok
+test_library_nested_modules_and_mod_rs (tools.test_contract_tests.CollectedContracts.test_library_nested_modules_and_mod_rs) ... ok
+test_listed_tests_that_exist_pass (tools.test_contract_tests.CollectedContracts.test_listed_tests_that_exist_pass)
+Given Rust (with an extra attribute) and Python tests that exist, then the check passes. ... ok
+test_lists_are_required (tools.test_contract_tests.CollectedContracts.test_lists_are_required) ... usage: python.exe -m unittest [-h] [--root ROOT] [--doc DOC] --lists LISTS
+python.exe -m unittest: error: the following arguments are required: --lists
+ok
+test_malformed_reference_is_rejected (tools.test_contract_tests.CollectedContracts.test_malformed_reference_is_rejected) ... ok
+test_module_function_and_class_method_are_ambiguous (tools.test_contract_tests.CollectedContracts.test_module_function_and_class_method_are_ambiguous) ... contract_tests: 1 problem(s)
+ok
+test_multiple_platforms_and_steps_are_valid (tools.test_contract_tests.CollectedContracts.test_multiple_platforms_and_steps_are_valid) ... ok
+test_parametrized_cases_are_one_test (tools.test_contract_tests.CollectedContracts.test_parametrized_cases_are_one_test) ... ok
+test_python_docstring (tools.test_contract_tests.CollectedContracts.test_python_docstring) ... contract_tests: 1 problem(s)
+ok
+test_python_false (tools.test_contract_tests.CollectedContracts.test_python_false) ... contract_tests: 1 problem(s)
+ok
+test_python_nested (tools.test_contract_tests.CollectedContracts.test_python_nested) ... contract_tests: 1 problem(s)
+ok
+test_python_skip (tools.test_contract_tests.CollectedContracts.test_python_skip) ... contract_tests: 1 problem(s)
+ok
+test_rust_cfg (tools.test_contract_tests.CollectedContracts.test_rust_cfg) ... contract_tests: 1 problem(s)
+ok
+test_rust_comment (tools.test_contract_tests.CollectedContracts.test_rust_comment) ... contract_tests: 1 problem(s)
+ok
+test_rust_doc_comment (tools.test_contract_tests.CollectedContracts.test_rust_doc_comment) ... ok
+test_rust_ignore (tools.test_contract_tests.CollectedContracts.test_rust_ignore) ... contract_tests: 1 problem(s)
+ok
+test_rust_pub_crate (tools.test_contract_tests.CollectedContracts.test_rust_pub_crate) ... ok
+test_rust_string (tools.test_contract_tests.CollectedContracts.test_rust_string) ... contract_tests: 1 problem(s)
+ok
+test_same_method_in_two_classes_is_ambiguous (tools.test_contract_tests.CollectedContracts.test_same_method_in_two_classes_is_ambiguous) ... contract_tests: 1 problem(s)
+ok
+test_wrong_source_or_module_does_not_match (tools.test_contract_tests.CollectedContracts.test_wrong_source_or_module_does_not_match) ... contract_tests: 2 problem(s)
+ok
+test_a_document_without_references_fails (tools.test_contract_tests.ContractTestsBehavior.test_a_document_without_references_fails)
+Given a table with no test references, then the check fails instead of passing empty. ... contract_tests: no `path::name` references in C.md
+ok
+test_a_helper_that_is_not_a_test_fails (tools.test_contract_tests.ContractTestsBehavior.test_a_helper_that_is_not_a_test_fails)
+Given a listed Rust fn without #[test] or a Python def without test_, then the check fails. ... contract_tests: 2 problem(s)
+ok
+test_a_missing_file_fails (tools.test_contract_tests.ContractTestsBehavior.test_a_missing_file_fails)
+Given a reference to a file that does not exist, then the check fails. ... contract_tests: 1 problem(s)
+ok
+test_a_missing_test_name_fails (tools.test_contract_tests.ContractTestsBehavior.test_a_missing_test_name_fails)
+Given a listed name with no test function, then the check fails and names it. ... contract_tests: 1 problem(s)
+ok
+test_language_versions_must_list_the_same_tests (tools.test_contract_tests.ContractTestsBehavior.test_language_versions_must_list_the_same_tests)
+Given an English table with a test the Chinese table lacks, then the check fails. ... contract_tests: 1 problem(s)
+ok
+test_listed_tests_that_exist_pass (tools.test_contract_tests.ContractTestsBehavior.test_listed_tests_that_exist_pass)
+Given Rust (with an extra attribute) and Python tests that exist, then the check passes. ... ok
+test_b17_nonzero_analyzer_reports_crate_and_exit (tools.test_fnmetrics.AnalyzerCompleteness.test_b17_nonzero_analyzer_reports_crate_and_exit) ... ok
+test_b17_one_missing_json_fails_and_names_file (tools.test_fnmetrics.AnalyzerCompleteness.test_b17_one_missing_json_fails_and_names_file) ... ok
+test_b17_unexpected_json_fails_and_names_file (tools.test_fnmetrics.AnalyzerCompleteness.test_b17_unexpected_json_fails_and_names_file) ... ok
+test_b17_zero_exit_with_parse_error_is_failure (tools.test_fnmetrics.AnalyzerCompleteness.test_b17_zero_exit_with_parse_error_is_failure) ... ok
+test_functions_at_the_limits_pass (tools.test_fnmetrics.AnalyzerCompleteness.test_functions_at_the_limits_pass)
+Given a product function at exactly CC 15 and 80 ploc, when --check runs, then it exits 0. ... ok
+test_no_analyser_output_is_an_error (tools.test_fnmetrics.AnalyzerCompleteness.test_no_analyser_output_is_an_error)
+Given the analyser writes nothing, when --check runs, then it exits 2 instead of passing. ... ok
+test_product_function_over_cc_fails_the_check (tools.test_fnmetrics.AnalyzerCompleteness.test_product_function_over_cc_fails_the_check)
+Given a product function with CC 16, when --check runs, then it exits 1 and names the function. ... ok
+test_product_function_over_ploc_fails_the_check (tools.test_fnmetrics.AnalyzerCompleteness.test_product_function_over_ploc_fails_the_check)
+Given a product function with 81 ploc, when --check runs, then it exits 1. ... ok
+test_test_functions_do_not_count (tools.test_fnmetrics.AnalyzerCompleteness.test_test_functions_do_not_count)
+Given an oversized function inside #[cfg(test)] mod tests, when --check runs, then it exits 0. ... ok
+test_without_check_an_excess_is_reported_but_exit_is_zero (tools.test_fnmetrics.AnalyzerCompleteness.test_without_check_an_excess_is_reported_but_exit_is_zero)
+Given a product function over the limits, when run without --check, then it is listed and exits 0. ... ok
+test_functions_at_the_limits_pass (tools.test_fnmetrics.CheckGate.test_functions_at_the_limits_pass)
+Given a product function at exactly CC 15 and 80 ploc, when --check runs, then it exits 0. ... ok
+test_no_analyser_output_is_an_error (tools.test_fnmetrics.CheckGate.test_no_analyser_output_is_an_error)
+Given the analyser writes nothing, when --check runs, then it exits 2 instead of passing. ... ok
+test_product_function_over_cc_fails_the_check (tools.test_fnmetrics.CheckGate.test_product_function_over_cc_fails_the_check)
+Given a product function with CC 16, when --check runs, then it exits 1 and names the function. ... ok
+test_product_function_over_ploc_fails_the_check (tools.test_fnmetrics.CheckGate.test_product_function_over_ploc_fails_the_check)
+Given a product function with 81 ploc, when --check runs, then it exits 1. ... ok
+test_test_functions_do_not_count (tools.test_fnmetrics.CheckGate.test_test_functions_do_not_count)
+Given an oversized function inside #[cfg(test)] mod tests, when --check runs, then it exits 0. ... ok
+test_without_check_an_excess_is_reported_but_exit_is_zero (tools.test_fnmetrics.CheckGate.test_without_check_an_excess_is_reported_but_exit_is_zero)
+Given a product function over the limits, when run without --check, then it is listed and exits 0. ... ok
+test_b1_multiline_attribute_between_cfg_and_module (tools.test_fnmetrics.ClassifierDefects.test_b1_multiline_attribute_between_cfg_and_module) ... ok
+test_b2_test_impl_methods (tools.test_fnmetrics.ClassifierDefects.test_b2_test_impl_methods) ... ok
+test_b3_closure_inside_test_function (tools.test_fnmetrics.ClassifierDefects.test_b3_closure_inside_test_function) ... ok
+test_b4_literal_braces_cannot_swallow_product (tools.test_fnmetrics.ClassifierDefects.test_b4_literal_braces_cannot_swallow_product) ... ok
+test_b5_doc_test_attribute_is_product (tools.test_fnmetrics.ClassifierDefects.test_b5_doc_test_attribute_is_product) ... ok
+test_b5_test_named_paths_are_product (tools.test_fnmetrics.ClassifierDefects.test_b5_test_named_paths_are_product) ... ok
+test_b5_test_utils_is_product (tools.test_fnmetrics.ClassifierDefects.test_b5_test_utils_is_product) ... ok
+test_declared_test_modules_include_descendants (tools.test_fnmetrics.ClassifierDefects.test_declared_test_modules_include_descendants) ... ok
+test_mixed_product_test_line_is_not_exempt (tools.test_fnmetrics.ClassifierDefects.test_mixed_product_test_line_is_not_exempt) ... ok
+test_test_attribute_and_nested_external_modules (tools.test_fnmetrics.ClassifierDefects.test_test_attribute_and_nested_external_modules) ... ok
+test_b7_generic_return_body_is_not_a_dependency (tools.test_module_graph.TestItemBoundaries.test_b7_generic_return_body_is_not_a_dependency) ... ok
+test_b7_nested_generics_and_following_product (tools.test_module_graph.TestItemBoundaries.test_b7_nested_generics_and_following_product) ... ok
+test_comparison_statement_does_not_swallow_following_product (tools.test_module_graph.TestItemBoundaries.test_comparison_statement_does_not_swallow_following_product) ... ok
+test_a_few_ulps_pass (tools.test_gen_tables.NumericTolerance.test_a_few_ulps_pass) ... ok
+test_check_missing_target_fails_without_creating_it (tools.test_gen_tables.NumericTolerance.test_check_missing_target_fails_without_creating_it) ... ok
+test_check_normalizes_crlf_and_never_writes (tools.test_gen_tables.NumericTolerance.test_check_normalizes_crlf_and_never_writes) ... ok
+test_check_reports_extra_line_and_missing_final_newline (tools.test_gen_tables.NumericTolerance.test_check_reports_extra_line_and_missing_final_newline) ... ok
+test_check_reports_first_differing_line (tools.test_gen_tables.NumericTolerance.test_check_reports_first_differing_line) ... ok
+test_decimation_integer_change_fails (tools.test_gen_tables.NumericTolerance.test_decimation_integer_change_fails) ... ok
+test_generator_parameter_change_fails (tools.test_gen_tables.NumericTolerance.test_generator_parameter_change_fails) ... ok
+test_identical_numbers_report_statistics (tools.test_gen_tables.NumericTolerance.test_identical_numbers_report_statistics) ... ok
+test_integer_coefficients_must_be_exact (tools.test_gen_tables.NumericTolerance.test_integer_coefficients_must_be_exact) ... ok
+test_relative_drift_fails (tools.test_gen_tables.NumericTolerance.test_relative_drift_fails) ... ok
+test_write_mode_emits_lf_even_on_windows (tools.test_gen_tables.NumericTolerance.test_write_mode_emits_lf_even_on_windows) ... ok
+test_check_missing_target_fails_without_creating_it (tools.test_gen_tables.TableDriftCheck.test_check_missing_target_fails_without_creating_it) ... ok
+test_check_normalizes_crlf_and_never_writes (tools.test_gen_tables.TableDriftCheck.test_check_normalizes_crlf_and_never_writes) ... ok
+test_check_reports_extra_line_and_missing_final_newline (tools.test_gen_tables.TableDriftCheck.test_check_reports_extra_line_and_missing_final_newline) ... ok
+test_check_reports_first_differing_line (tools.test_gen_tables.TableDriftCheck.test_check_reports_first_differing_line) ... ok
+test_write_mode_emits_lf_even_on_windows (tools.test_gen_tables.TableDriftCheck.test_write_mode_emits_lf_even_on_windows) ... ok
+test_check_never_writes (tools.test_gen_sharpness_weights.DriftCheck.test_check_never_writes) ... ok
+test_check_normalizes_crlf (tools.test_gen_sharpness_weights.DriftCheck.test_check_normalizes_crlf) ... ok
+test_comment_that_does_not_match_its_bits_is_drift (tools.test_gen_sharpness_weights.DriftCheck.test_comment_that_does_not_match_its_bits_is_drift) ... ok
+test_missing_or_extra_value_is_drift (tools.test_gen_sharpness_weights.DriftCheck.test_missing_or_extra_value_is_drift) ... ok
+test_missing_target_fails_without_creating_it (tools.test_gen_sharpness_weights.DriftCheck.test_missing_target_fails_without_creating_it) ... ok
+test_one_ulp_difference_agrees (tools.test_gen_sharpness_weights.DriftCheck.test_one_ulp_difference_agrees) ... ok
+test_structural_difference_is_drift_at_its_line (tools.test_gen_sharpness_weights.DriftCheck.test_structural_difference_is_drift_at_its_line) ... ok
+test_value_beyond_tolerance_is_drift_at_its_line (tools.test_gen_sharpness_weights.DriftCheck.test_value_beyond_tolerance_is_drift_at_its_line) ... ok
+test_write_mode_emits_lf (tools.test_gen_sharpness_weights.DriftCheck.test_write_mode_emits_lf) ... ok
+test_exactly_82_points_above_15_8_bark_from_158 (tools.test_gen_sharpness_weights.WeightFacts.test_exactly_82_points_above_15_8_bark_from_158) ... ok
+test_generated_table_round_trips_its_bits (tools.test_gen_sharpness_weights.WeightFacts.test_generated_table_round_trips_its_bits) ... ok
+test_maximum_and_sum (tools.test_gen_sharpness_weights.WeightFacts.test_maximum_and_sum) ... ok
+test_weights_up_to_15_8_bark_have_no_exp (tools.test_gen_sharpness_weights.WeightFacts.test_weights_up_to_15_8_bark_have_no_exp) ... ok
+test_a_non_finite_result_on_a_valid_point_is_a_violation (tools.test_compare_sharpness_mosqito.EndToEnd.test_a_non_finite_result_on_a_valid_point_is_a_violation) ... ok
+test_classification_mismatch_is_counted_alone_and_is_neither_valid_nor_passed (tools.test_compare_sharpness_mosqito.EndToEnd.test_classification_mismatch_is_counted_alone_and_is_neither_valid_nor_passed) ... ok
+test_exactly_on_the_bound_passes_and_one_ulp_more_is_a_violation (tools.test_compare_sharpness_mosqito.EndToEnd.test_exactly_on_the_bound_passes_and_one_ulp_more_is_a_violation) ... ok
+test_maxima_report_their_index_with_the_offset_and_their_reference (tools.test_compare_sharpness_mosqito.EndToEnd.test_maxima_report_their_index_with_the_offset_and_their_reference) ... ok
+test_no_valid_points_gives_no_maxima (tools.test_compare_sharpness_mosqito.EndToEnd.test_no_valid_points_gives_no_maxima) ... ok
+test_result_is_json_ready (tools.test_compare_sharpness_mosqito.EndToEnd.test_result_is_json_ready) ... ok
+test_zero_reference_points_stay_out_of_the_relative_difference (tools.test_compare_sharpness_mosqito.EndToEnd.test_zero_reference_points_stay_out_of_the_relative_difference) ... ok
+test_a_non_finite_result_fails (tools.test_compare_sharpness_mosqito.Formula.test_a_non_finite_result_fails) ... ok
+test_points_below_the_floor_are_not_compared (tools.test_compare_sharpness_mosqito.Formula.test_points_below_the_floor_are_not_compared) ... ok
+test_relative_limit_is_1e_12 (tools.test_compare_sharpness_mosqito.Formula.test_relative_limit_is_1e_12) ... ok
+test_result_is_json_ready (tools.test_compare_sharpness_mosqito.Formula.test_result_is_json_ready) ... ok
+test_zero_reference_with_a_non_zero_result_fails (tools.test_compare_sharpness_mosqito.Formula.test_zero_reference_with_a_non_zero_result_fails) ... ok
+test_zero_reference_with_either_signed_zero_passes (tools.test_compare_sharpness_mosqito.Formula.test_zero_reference_with_either_signed_zero_passes) ... ok
+test_a_category_missing_from_the_input_cannot_be_decided (tools.test_compare_sharpness_mosqito.Verdict.test_a_category_missing_from_the_input_cannot_be_decided) ... ok
+test_a_category_without_valid_points_cannot_be_decided (tools.test_compare_sharpness_mosqito.Verdict.test_a_category_without_valid_points_cannot_be_decided) ... ok
+test_a_formula_failure_fails (tools.test_compare_sharpness_mosqito.Verdict.test_a_formula_failure_fails) ... ok
+test_everything_within_bounds_passes (tools.test_compare_sharpness_mosqito.Verdict.test_everything_within_bounds_passes) ... ok
+test_one_violation_fails (tools.test_compare_sharpness_mosqito.Verdict.test_one_violation_fails) ... ok
+test_only_classification_mismatches_besides_in_bound_points_still_pass (tools.test_compare_sharpness_mosqito.Verdict.test_only_classification_mismatches_besides_in_bound_points_still_pass) ... ok
+test_result_is_json_ready (tools.test_compare_sharpness_mosqito.Verdict.test_result_is_json_ready) ... ok
+test_main_stops_with_exit_2_and_still_writes_the_json (tools.test_compare_sharpness_mosqito.WithoutMosqito.test_main_stops_with_exit_2_and_still_writes_the_json) ... ok
+test_module_imports_without_mosqito_or_soneflow (tools.test_compare_sharpness_mosqito.WithoutMosqito.test_module_imports_without_mosqito_or_soneflow) ... ok
+test_annexb_validator_is_never_launched (tools.test_list_tests.InventoryTests.test_annexb_validator_is_never_launched) ... ok
+test_empty_and_unrecognized_junit_fail (tools.test_list_tests.InventoryTests.test_empty_and_unrecognized_junit_fail) ... ok
+test_identical_cargo_arguments_and_ignored_subset (tools.test_list_tests.InventoryTests.test_identical_cargo_arguments_and_ignored_subset) ... ok
+test_ignored_must_be_collected (tools.test_list_tests.InventoryTests.test_ignored_must_be_collected) ... ok
+test_invalid_listing_fails (tools.test_list_tests.InventoryTests.test_invalid_listing_fails) ... ok
+test_inventory_case_schema_accepts_strings_or_absence (tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence) ... ok
+test_inventory_schema_and_empty_directory_fail_closed (tools.test_list_tests.InventoryTests.test_inventory_schema_and_empty_directory_fail_closed) ... ok
+test_junit_pass_skip_and_xfail (tools.test_list_tests.InventoryTests.test_junit_pass_skip_and_xfail) ... ok
+test_junit_preserves_class_identity_and_parameter_case (tools.test_list_tests.InventoryTests.test_junit_preserves_class_identity_and_parameter_case) ... ok
+test_missing_artifacts_fail (tools.test_list_tests.InventoryTests.test_missing_artifacts_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 244 tests in 11.727s
+
+OK
+list <WORK_DIR>\tmp\tmppqybje4y\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmppqybje4y\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmppqybje4y\list.jsonl: 1 tests
+list_tests: 3 tests -> <WORK_DIR>\tmp\tmpl2m5lxul\nested\list.jsonl
+list <WORK_DIR>\tmp\tmpl2m5lxul\nested\list.jsonl: 3 tests
+list_tests: 6 tests -> <WORK_DIR>\tmp\tmpbii8naf2\lists\test.jsonl
+list <WORK_DIR>\tmp\tmpbii8naf2\lists\test.jsonl: 6 tests

@@ -1,0 +1,18 @@
+{
+  "name": "delivery-strict-first",
+  "command": [
+    "venv-py/Scripts/python.exe",
+    "repo/tools/redact_paths.py",
+    "--check",
+    "--strict",
+    "delivery/2026-12-05-wp3-sharpness-din-r2-e52e658"
+  ],
+  "cwd": "<WORK_DIR>",
+  "start": "2026-12-05T15:10:20.876676+08:00",
+  "end": "2026-12-05T15:10:21.152063+08:00",
+  "exit_code": 1,
+  "tail": [
+    "delivery\\2026-12-05-wp3-sharpness-din-r2-e52e658\\commands\\delivery-redact.json: 1 identifying path(s) remain",
+    "1 identifying path(s) remain"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "sealed-source-head",
+  "command": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "start": "2026-12-05T12:56:40.518716+08:00",
+  "end": "2026-12-05T12:56:40.541715+08:00",
+  "exit_code": 0,
+  "tail": [
+    "79f414e43084f429e5e583e90081b706feaf6ee3"
+  ]
+}

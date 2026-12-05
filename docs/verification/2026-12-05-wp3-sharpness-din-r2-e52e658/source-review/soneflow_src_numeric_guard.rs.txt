@@ -1,0 +1,64 @@
+soneflow/src/numeric_guard.rs:118: 
+soneflow/src/numeric_guard.rs:119: #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+soneflow/src/numeric_guard.rs:120: pub(crate) enum RoundingEnvironment {
+soneflow/src/numeric_guard.rs:121:     KnownRn,
+soneflow/src/numeric_guard.rs:122:     NonRn,
+soneflow/src/numeric_guard.rs:123:     Unknown,
+soneflow/src/numeric_guard.rs:124: }
+soneflow/src/numeric_guard.rs:125: 
+soneflow/src/numeric_guard.rs:126: pub(crate) fn read_rounding_environment() -> RoundingEnvironment {
+soneflow/src/numeric_guard.rs:127:     match rounding_bits() {
+soneflow/src/numeric_guard.rs:128:         Some(0) => RoundingEnvironment::KnownRn,
+soneflow/src/numeric_guard.rs:129:         Some(_) => RoundingEnvironment::NonRn,
+soneflow/src/numeric_guard.rs:130:         None => RoundingEnvironment::Unknown,
+soneflow/src/numeric_guard.rs:131:     }
+soneflow/src/numeric_guard.rs:132: }
+soneflow/src/numeric_guard.rs:133: 
+soneflow/src/numeric_guard.rs:134: /// Single-read MXCSR capture for one x86_64 execution unit (see the module
+soneflow/src/numeric_guard.rs:135: /// docs); the AVX2 batch kernels and the x86_64 tests use it. Always `Some`.
+soneflow/src/numeric_guard.rs:136: #[cfg(target_arch = "x86_64")]
+soneflow/src/numeric_guard.rs:137: #[inline(always)]
+soneflow/src/numeric_guard.rs:138: pub(crate) fn read_unit_mxcsr() -> Option<u32> {
+soneflow/src/numeric_guard.rs:139:     Some(read_mxcsr())
+soneflow/src/numeric_guard.rs:140: }
+soneflow/src/numeric_guard.rs:295: 
+soneflow/src/numeric_guard.rs:296: /// Branchless D2 non-finiteness accumulator word: bit 63 is set iff `value` is NaN or ±Inf.
+soneflow/src/numeric_guard.rs:297: /// Uses integer operations only (zero FP comparisons, zero MXCSR flag effects).
+soneflow/src/numeric_guard.rs:298: #[inline(always)]
+soneflow/src/numeric_guard.rs:299: pub(crate) fn nonfinite_mask_bit(value: f64) -> u64 {
+soneflow/src/numeric_guard.rs:300:     (value.to_bits() & 0x7fff_ffff_ffff_ffff).wrapping_add(0x0010_0000_0000_0000)
+soneflow/src/numeric_guard.rs:301: }
+soneflow/src/numeric_guard.rs:302: 
+soneflow/src/numeric_guard.rs:303: fn rounding_bits() -> Option<u32> {
+soneflow/src/numeric_guard.rs:304:     #[cfg(target_arch = "x86_64")]
+soneflow/src/numeric_guard.rs:305:     {
+soneflow/src/numeric_guard.rs:306:         Some(read_mxcsr() & 0x6000)
+soneflow/src/numeric_guard.rs:307:     }
+soneflow/src/numeric_guard.rs:308:     // FPCR RMode, bits 22-23; 0 is round-to-nearest.
+soneflow/src/numeric_guard.rs:309:     #[cfg(target_arch = "aarch64")]
+soneflow/src/numeric_guard.rs:310:     {
+soneflow/src/numeric_guard.rs:311:         Some(((read_fpcr() >> 22) & 3) as u32)
+soneflow/src/numeric_guard.rs:312:     }
+soneflow/src/numeric_guard.rs:313:     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+soneflow/src/numeric_guard.rs:314:     {
+soneflow/src/numeric_guard.rs:315:         None
+soneflow/src/numeric_guard.rs:316:     }
+soneflow/src/numeric_guard.rs:317: }
+soneflow/src/numeric_guard.rs:318: 
+soneflow/src/numeric_guard.rs:319: /// The aarch64 floating-point control register (rounding mode, FZ, traps).
+soneflow/src/numeric_guard.rs:320: #[cfg(target_arch = "aarch64")]
+soneflow/src/numeric_guard.rs:321: #[inline(always)]
+soneflow/src/numeric_guard.rs:322: pub(crate) fn read_fpcr() -> u64 {
+soneflow/src/numeric_guard.rs:323:     let value: u64;
+soneflow/src/numeric_guard.rs:324:     // SAFETY: reading FPCR is permitted at EL0 and has no side effects.
+soneflow/src/numeric_guard.rs:325:     unsafe {
+soneflow/src/numeric_guard.rs:326:         std::arch::asm!("mrs {v}, fpcr", v = out(reg) value,
+soneflow/src/numeric_guard.rs:327:             options(nomem, nostack, preserves_flags));
+soneflow/src/numeric_guard.rs:328:     }
+soneflow/src/numeric_guard.rs:329:     value
+soneflow/src/numeric_guard.rs:330: }
+soneflow/src/numeric_guard.rs:331: 
+soneflow/src/numeric_guard.rs:332: /// Write FPCR. Callers write back a value read on this thread, or that value
+soneflow/src/numeric_guard.rs:333: /// with FZ set.
+soneflow/src/numeric_guard.rs:334: #[cfg(target_arch = "aarch64")]
+soneflow/src/numeric_guard.rs:335: #[inline(always)]

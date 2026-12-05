@@ -1,0 +1,71 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index dd0fa74..bd4a70a 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -35,6 +35,8 @@ happened in a private repository and is not published.
+   - Time-varying sharpness peaks at onsets: the specific loudness in the
+     numerator is not weighted over time, while the total loudness in the
+     denominator is. This is a property of the model, as in MoSQITo.
++  - On targets other than x86-64 and aarch64 the two sharpness stream
++    methods return `UnsupportedEnvironment`, as `push_with_quality` does.
+ - `tools/compare_sharpness_mosqito.py` compares sharpness with MoSQITo
+   1.2.1 locally, on generated signals, and writes a JSON report with a
+   PASS, FAIL or STOP verdict.
+diff --git a/docs/BEHAVIOUR-CONTRACTS.md b/docs/BEHAVIOUR-CONTRACTS.md
+index cf75ca4..4081ad1 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.md
++++ b/docs/BEHAVIOUR-CONTRACTS.md
+@@ -79,17 +79,23 @@ All tests listed here run without external data and run in CI, except where §9
+ | `sharpness_din_st` and `sharpness_din_tv` give the bits of `loudness_zwst` / `loudness_zwtv` followed by `.sharpness_din()`, on the scalar and the AVX2 backend; in Python, also with `nl_init="mosqito_tail"`. | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
+ | From the first frame through the tail written by `flush_with_sharpness_din`, the stream's sharpness is bit for bit the batch time-varying sharpness (`NlInit::Zero`) of the same signal, for any chunking, after `reset`, mixed with the other push methods, on the fast and the checked path. | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
+ | The sharpness stream calls write the frames, quality records and diagnostics that `push_with_quality` writes, also through numeric faults; a fault-fallback frame has `S = +0.0`, as its `n` is 0. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`, `soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`, `soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
+-| Stream calls that do not ask for sharpness never compute the specific loudness; the sharpness calls compute it once per written frame. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
++| Stream calls that do not ask for sharpness never compute the specific loudness; the sharpness calls compute it at most once per written frame: once for each frame whose loudness is computed, and not for a frame written from tainted values (its `n` and `S` are 0). | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
+ | The sharpness stream calls allocate nothing after construction and never start Rayon. | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`, `soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
+ | `push_with_sharpness_din` and `flush_with_sharpness_din` check their arguments and the environment in a fixed order before changing any state; a rejected call changes nothing, also through the C ABI. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_push_checks_run_first_in_order_and_change_nothing`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_flush_checks_run_first_in_order_and_change_nothing`, `soneflow-ffi/tests/sharpness.rs::stream_push_errors_are_atomic`, `soneflow-ffi/tests/sharpness.rs::stream_flush_errors_are_atomic` |
+ | Stream sharpness stays finite and non-negative for extreme inputs. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
+ | The C ABI gives the Rust sharpness bit for bit, batch and stream, and returns the Rust error codes without writing output on an error. | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`, `soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`, `soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`, `soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |
+ 
++Two properties of the model, stated so that they are not read as faults:
++
++- Below 0.1 sone soneflow differs from MoSQITo 1.2.1's stationary sharpness, which follows the formula for `0 < N < 0.1` and is `NaN` at `N = 0`; soneflow gives `S = +0.0` there, so its output is always finite.
++- Time-varying sharpness peaks at onsets. The denominator is the temporally weighted total loudness `n`, while the specific loudness in the numerator is not weighted over time (as in MoSQITo), so in the first frames after a sound starts `S` lies well above its steady value.
++
+ ## 8. Promises without a test
+ 
+ - The Python binding releases the GIL during batch work. This is visible in `soneflow-py/src/lib.rs` (`detach`) but no test checks it.
+ - The C header `soneflow-ffi/include/soneflow.h` matches the Rust declarations. CI regenerates it with cbindgen and fails on a difference; that is a CI step, not a named test.
+ - Sharpness agrees with MoSQITo 1.2.1. This is measured locally with `tools/compare_sharpness_mosqito.py`, which needs MoSQITo; it is not a CI test.
++- On targets other than x86-64 and aarch64, `push_with_sharpness_din` and `flush_with_sharpness_din` return `UnsupportedEnvironment`, as `push_with_quality` does. CI builds and tests only x86-64 and aarch64, so no test runs on such a target.
+ 
+ ## 9. Tests that need local data
+ 
+diff --git a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+index bffb0b8..bb75650 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
++++ b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+@@ -79,17 +79,23 @@
+ | `sharpness_din_st`、`sharpness_din_tv` 與 `loudness_zwst`／`loudness_zwtv` 接 `.sharpness_din()` 的結果逐位元相同，scalar 與 AVX2 後端都是；Python 在 `nl_init="mosqito_tail"` 時也一樣。 | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
+ | 從第一個 frame 到 `flush_with_sharpness_din` 寫出的尾端，串流的尖銳度與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同；任何切塊方式、`reset` 之後、與其他 push 方法混用、快路徑與檢查路徑都是。 | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
+ | 尖銳度的串流呼叫寫出的 frame、品質紀錄與診斷，與 `push_with_quality` 相同，數值故障期間也一樣；故障備援的 frame `S = +0.0`，與它的 `n` 為 0 相同。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`、`soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`、`soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
+-| 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 計算一次。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
++| 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 最多計算一次：響度有計算的 frame 各算一次，由受污染數值寫出的 frame 不算（它的 `n` 與 `S` 都是 0）。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
+ | 尖銳度的串流呼叫在建立之後不配置記憶體，也不啟動 Rayon。 | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`、`soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
+ | `push_with_sharpness_din`、`flush_with_sharpness_din` 在改變任何狀態之前，依固定順序檢查引數與環境；被拒絕的呼叫什麼都不改變，經由 C ABI 也一樣。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_push_checks_run_first_in_order_and_change_nothing`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_flush_checks_run_first_in_order_and_change_nothing`、`soneflow-ffi/tests/sharpness.rs::stream_push_errors_are_atomic`、`soneflow-ffi/tests/sharpness.rs::stream_flush_errors_are_atomic` |
+ | 極端輸入下，串流的尖銳度仍是有限、非負的值。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
+ | C ABI 的尖銳度與 Rust 逐位元相同，批次與串流都是；出錯時回傳 Rust 的錯誤碼，不寫輸出。 | `soneflow-ffi/tests/sharpness.rs::batch_matches_rust_bitwise_on_synthetic_signals`、`soneflow-ffi/tests/sharpness.rs::batch_errors_match_rust_codes_without_output_writes`、`soneflow-ffi/tests/sharpness.rs::stream_matches_rust_on_signed_synthetic_chunks`、`soneflow-ffi/tests/sharpness.rs::stream_matches_batch_tv_bitwise` |
+ 
++模型的兩個性質，寫在這裡以免被當成錯誤：
++
++- 低於 0.1 sone 時，soneflow 與 MoSQITo 1.2.1 的穩態尖銳度不同：MoSQITo 在 `0 < N < 0.1` 時照公式給值，`N = 0` 時是 `NaN`；soneflow 在這裡給 `S = +0.0`，所以輸出一定是有限值。
++- 時變尖銳度在起音處有尖峰。分母是經過時間加權的總響度 `n`，分子用的比響度沒有時間加權（與 MoSQITo 相同），所以聲音剛開始的幾個 frame，`S` 會遠高於穩態值。
++
+ ## 8. 還沒有測試的承諾
+ 
+ - Python binding 在批次計算期間釋放 GIL。這可以在 `soneflow-py/src/lib.rs`（`detach`）看到，但沒有測試檢查。
+ - C 標頭 `soneflow-ffi/include/soneflow.h` 與 Rust 宣告一致。CI 用 cbindgen 重新產生並在有差異時失敗；那是 CI 步驟，不是具名的測試。
+ - 尖銳度與 MoSQITo 1.2.1 一致。這由 `tools/compare_sharpness_mosqito.py` 在本機量（需要 MoSQITo），不是 CI 測試。
++- 在 x86-64 與 aarch64 以外的目標上，`push_with_sharpness_din` 與 `flush_with_sharpness_din` 回傳 `UnsupportedEnvironment`，與 `push_with_quality` 相同。CI 只建置與測試 x86-64 和 aarch64，所以沒有測試在這類目標上執行。
+ 
+ ## 9. 需要本機資料的測試
+ 

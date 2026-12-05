@@ -1,0 +1,1237 @@
+{
+  "47457599698": {
+    "artifact": "bench-ab-macos-15-47457599698",
+    "environment_fields": [
+      "runner label: macos-15",
+      "old: 9c0a43b63a7ff17a088010cd8872dea207ec6949",
+      "new: 79f414e43084f429e5e583e90081b706feaf6ee3",
+      "rounds: 30",
+      "filter: stream_push_10s_480chunk/scalar|zwtv_10s_t1/scalar",
+      "RAYON_NUM_THREADS: 1",
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "host: aarch64-apple-darwin",
+      "Apple M1 (Virtual)"
+    ],
+    "benches": {
+      "stream_push_10s_480chunk/scalar": {
+        "old": {
+          "n": 30,
+          "mean_ns": 171510890.9503241,
+          "sd_ns": 14010667.419801718,
+          "median_ns": 167696014.9263889,
+          "min_ns": 159720797.9,
+          "max_ns": 231692849.6666667
+        },
+        "new": {
+          "n": 30,
+          "mean_ns": 171031652.8782143,
+          "sd_ns": 12687064.384864042,
+          "median_ns": 167136166.82142857,
+          "min_ns": 158567676.75,
+          "max_ns": 217344109.25
+        },
+        "paired": {
+          "n": 30,
+          "dbar_ns": -479238.07210978767,
+          "sd_ns": 10882837.987750325,
+          "se_ns": 1986925.285188328,
+          "t": 1.699,
+          "upper_ns": 2896547.9874251815,
+          "differences_ns": [
+            27922834.96666667,
+            9261303.199999988,
+            -47595678.06666669,
+            -2505553.6111111045,
+            4115646.1666666865,
+            6925040.983333349,
+            -3056621.9375,
+            1113358.7559524179,
+            2619596.174603194,
+            4497885.829365075,
+            -3386655.856150776,
+            -132810.2738095224,
+            -5400829.340277791,
+            1800646.0416666865,
+            2404391.5928571224,
+            -1275582.993055582,
+            -778604.4416666627,
+            -1028923.9416666627,
+            945513.587500006,
+            4519294.8611111045,
+            -862152.9196428657,
+            1645536.1666666865,
+            -4850804.441666663,
+            -2542083.4642857313,
+            -4213091.016666651,
+            -2310170.7380952537,
+            -4816872.835515887,
+            -4294743.771428585,
+            5123714.052380949,
+            1779275.1071428657
+          ]
+        },
+        "verdict": "REPORT_ONLY"
+      },
+      "zwtv_10s_t1/scalar/480000": {
+        "old": {
+          "n": 30,
+          "mean_ns": 194568091.21294972,
+          "sd_ns": 12593852.928557359,
+          "median_ns": 190141209.65,
+          "min_ns": 181145411.0277778,
+          "max_ns": 231750923.6666667
+        },
+        "new": {
+          "n": 30,
+          "mean_ns": 195028416.2656746,
+          "sd_ns": 12970886.118297303,
+          "median_ns": 190290312.59027776,
+          "min_ns": 181305471.4375,
+          "max_ns": 240500562.5
+        },
+        "paired": {
+          "n": 30,
+          "dbar_ns": 460325.0527248661,
+          "sd_ns": 8050649.658598441,
+          "se_ns": 1469840.8068618767,
+          "t": 1.699,
+          "upper_ns": 2957584.5835831948,
+          "differences_ns": [
+            6825729.166666657,
+            14953443.98333335,
+            -1036906.5916666687,
+            -30723187.09523812,
+            -4000784.99999997,
+            -1824922.5714285672,
+            1892898.4017857313,
+            17716006.067857146,
+            5773351.387500018,
+            12478113.035714269,
+            73050.5625,
+            -5268022.658333302,
+            1182109.0708333254,
+            -4434978.2986111045,
+            -1325081.7666666508,
+            2073301.6904761791,
+            -889599.5523809791,
+            3283216.1111111045,
+            -1057879.7553571463,
+            766049.2638888955,
+            -347215.05555558205,
+            -5229172.487500012,
+            -1687749.6865079403,
+            -2946368.430555582,
+            3288852.878571421,
+            -762490.1944444478,
+            -915159.6111111045,
+            160060.40972220898,
+            805441.6904761791,
+            4987646.616666675
+          ]
+        },
+        "verdict": "REPORT_ONLY"
+      }
+    },
+    "supplied_summary_differences": [],
+    "raw_files": [
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-01\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "45e4e5eb8905210f71300a1b8d2d8494067a6e6e14f13703acf568b3a787c5c5"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-01\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "c19dea1a6cfffe8829d54aad2efd47f685db6d193afe6014430f4a361ae71a5a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-01\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "1c65f49f3673032ec8b13dcdc2405c304224cdc331aa3c0e3b88181976f3d966"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-01\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "950ac485fefd3aad61f19f33b19f5cb1d8194c05db8c1fc401e34e3a4fffcfaf"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-02\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "0dd8aaabf62a3eeb238c086aac711f8a27483e415d2521fb7753045ab92b2ef6"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-02\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "6a3a2aeeafb25993f3088776f229905e1d976f9a5f7ef7d958fcda7140bdb119"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-02\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "fd60d5987103b063babcc34ae1f4857cbccf210b0a280b9a1bc7ba38d5db8120"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-02\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0a08cdfc717696b12aa262fd818780d581ee0328fb072d498bb86c3947e8ce64"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-03\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "1b3959ca489c18848577de80a774db69b1e2569e69716487e07690cf26c63532"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-03\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "60c0927aaed0fd97e95a447635c8ec78f73499caab54fcf9ee656a19d290c059"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-03\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "2ca6dcc7ce43c8f7021cef037b11e2de11fa0ac28e526cd2ffb06808bb33530a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-03\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "1721d47a04639f680971136dc7d01964c17eee8816af971312f89c77244e1bcb"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-04\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "c91e15171e8f7f5d7ed01c7340908160e6673654c5ba3567acc3ce3bc7553af9"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-04\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "ff67900437952e31adc41d93fac86c185033c8e767785d4f7773df81983a4557"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-04\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "e250d03f0724fbf4c3b5ae6ad2778be2e555f62d21958922da6d3c83fd723b4c"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-04\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "eeb32919cf9ffd7ddf7094ff142cee6b6e1afa809d20665c099cd3dccc362692"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-05\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "5a0221cca43ee319b8f1581718d413ba2d46e6ee781a40ec53e4cb4ab6dca1b9"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-05\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "2afbec43adfcbc0bff0cdc65bfb44e5cb6d2ec1f18fa558a2bc799a1b0b9f854"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-05\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "f382254627d9119806dfc3d3ab6f8e008e9b89c32dd5526c1fedd90bf642ee6f"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-05\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "848f941df9526de918ae09443899a0483ed9532df5c90f20d8710a032933edd0"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-06\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "86282fa58d82a38b4905cdb95e21c8f20bfafd0311950d6b056d574d14c18519"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-06\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "8b63a9172d74a191a6fc730570259f63d7d316c8daec5f23469a8c6fe7583f11"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-06\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "5cf414226e09c45c5030e4a945dde323246fac5b8a5f69230646f651ce6e0deb"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-06\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "bd4251dcd08b149afd95b6268615bf9c40dddd281ffc361dc3a26c47a75b17e3"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-07\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "5eda4b252c8005c5cf95141ecd41b7698ee24e87284011af28c8e3b4123a430d"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-07\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "01164292e51709b62797eb12841349447629e6ca204507209e99db4a9e44e2d0"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-07\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "a099e2031ce069fb23ac63d59e7568f1c1667823761d66deda05f31deea82b3d"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-07\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "7b29095a7e417635b6caff8efd22987401157c114781976d3ac861e88ffe44ef"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-08\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "cea6337f0d815087cbc57917c637028333d7c5d6e10feede8f36a21603d963f1"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-08\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "a67166b22a98834213c55ca61d3ed38c86e11f285ef8e777458c55fca5fd7f7d"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-08\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d973008f13e5c46c081f612758904030cc2a004b109e22f1f53cb6e2fcdaa6d6"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-08\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "7bea7f0d9c76def824c1acc55a7e287653528804b780ac479ecc77b9758257a2"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-09\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "ad3bd8d608f88bedfcdbd694a943259375fd9564ded71f3ef9a38cd995ec8e1b"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-09\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "f310a23c0eb8530f49ba670744f01fba3126443c119eb664891235806ec8ef23"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-09\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "cdbe6fcaea16f73fe64a32cd5d8572458c1a099592a822262a23f62949590eb3"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-09\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "d18df9a02397b25e6eb0536c2af9a6deb419d8ffb33aa9cc63a34fc1ab2647bb"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-10\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "fdaf854623dfb192972681032a4eba2696d11b766eeb984924d14a246a4c650a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-10\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "72b096817d359842c332be05cc23fcbdbab6c88e3988739f8d3746000b3f8a5c"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-10\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "ee4e8f8fe0e5186c029ce9729ddddc1a4e5405fa401fa87bc24050a4cb4668f9"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-10\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "dc0e89bcc411250e8791f5cd90b942393b6ae1b6cbce5ab3ab3a14360d78f717"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-11\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "344285c77550f690a0968286c394a1f0112f6827bbc69799be79d7a525c632c7"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-11\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "a3e3fae97fe046c36dcb7f5b087bf99df5b19035c52dbda624fc5d14aecba229"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-11\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "bd3bfeffb7a87e16042c8ff63d2c8a11c6ad04155c365878c1f8682cadfcc9aa"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-11\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "6127792cbf36156720291bb947a3c17ad94d7a0a588dfbed20a1b646b18a3b91"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-12\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "74222f554c7ed53bbb6fb2a0ab6dbeb3d374c1d4686c6a9207aa11165ac451ca"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-12\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "9874a373c28b942b9c6165e6fd41ebc4a25e9affbf79b37be6d071464deb4bc1"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-12\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "cbe3010447a457046500eb5182fe0bc3aacc1fa108b0eaf53f2e9760ddd5237d"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-12\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "903d50e976c65bd049372d04686e3bc0d7b04b01d7679a66ecc51275341c71c3"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-13\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "38ae046fdaeeac7231c538fa81aa5048de32d633909b15369d2ce2a8008e2ac2"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-13\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "b872d6e86dc476b2f54ac29fdc36d6a06569dc6614f4c9899da2da1c06e53ec4"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-13\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "f50274ed6b3f646bd9c3dce288343d8cd5c19b06914c2175d91d2ce1398f08ec"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-13\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "3544dcd08bf7d14734f82191a337b7128cef34d49d60f6e76a23b8a04b51c394"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-14\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "57b90939de6b9eb1158ff3fca3e7891fab6a3f3381b65372776bfe6b0ab9b2d9"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-14\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "5db75d3c5506c1d5fd8bc24cdd71756e2f9280d1a6c8ae7aaa4530d759357452"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-14\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d59e50e48158aaaa400d835eafc8aa18fccc8b744fda6a1185e8f4c79e9b8615"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-14\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "3315c15b352945265bbd5b8acc220ec7c54da80825dace81a9f0d9908c73d2ff"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-15\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d57eb945d6d404200d219c40a5cf4f6afe22cb4e8b51ad1f26a82f4bba9d34e1"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-15\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "d49868e87e968fddadc26478840bfbcf37894c04232bc2822cc174f1e92104e7"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-15\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "ee14cef7520756212f6938b98c4d3fe00416594a87c5c42f7097921e464bb508"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-15\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "7e35003dce1fcfe6d3a9453c8ed24921affe520a330676f0c78f9987070291b9"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-16\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "cf18451ad1a7a1e5defa8d3cecc912465d51215959c34111942ef7b6b35acd8b"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-16\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "fabd1c11a4bf0d67d33f5e5a328cad6914e655c3d9ce9813a59e7d4f8021ae9d"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-16\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "a2affa2d118cd14850e8f54fb02987e1d46a500a7e99b879272e24409b9c9fc8"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-16\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0ed465bb6112a6cff14c82e0f5968ebcdab35533704aa7d133c3da48ef000e5e"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-17\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "f5c02e56eafd3b595d2430073febc0cc9625c68b5121a68674bc555b519a1f09"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-17\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "e7741197bacad00903423e03cbe7812f5231babad9b826232158e31b8662b0d0"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-17\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "aec8da58b702d718dcfdd2d1a4c1d418739ad259de79f0f14fcc05ed36850dc5"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-17\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "26f8b2e0502d93a1afa74aeb8c3cfdd56d5bbd3223280f7829ef9720a128670b"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-18\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "552ce11ea0d6c4cc87812b702991f8e31da81997e8959738cd8a68a784809c92"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-18\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "941dc7da282a62d8d38dc6960e4f45a770dde4a93a58da5c0b8619127715f2e3"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-18\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "c3044d0ffc7982ad6857223031980b2673f0023e79ae29db50be1a58f806a9af"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-18\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0438ed94a399ae11ff27d76b193b8adfe97e0d6e44b898ed4448c78d1764a938"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-19\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "613855f4efe37718c10b1c4d3542536c253548a0358eb17bd916c23541b253c7"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-19\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "178106d891f152cacd70b4fc90da746f1fccd53217d67df59557a7bd8727032b"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-19\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "be350ef0c0e451cf8d66a2222c3c9f61342ddcc62b6ee9fb99beb5867b2f256c"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-19\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "b0c787c0b58e966c4c2cc3bd143c038dd9b4db87f7a9c4178b863781603b4c6f"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-20\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "40772f58edf085a96915575779baf64353d7098b4ebf235744c50302306faaed"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-20\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "8d93009f2b3ad42818260440ed551ce2cb2a246e17d559fcf42da503f7118e6b"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-20\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "6df2e93f4f50a0a3ebc80f7d07e3da88a81b10b35824b0c5470ec34eebd5337c"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-20\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "e494f0b54abbfbb2671248407f5f51b76782cf497157d8ccc904ae43c5e7e955"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-21\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "5283b47e53be9cc1cb054e0ef32781025a9f06b6f9061794fd6f3f7dc100e3f7"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-21\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "843e1937af48ce83d259b3772450d59ab12675258975abbdab41ffe499afb1c6"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-21\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "0d01bc0e7b7e1de681e3878a7f0b237fc260f6283583ab4a45ef810d02a47d2f"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-21\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "d20439b1716c29f8dfc1d5f6c778fddcc89d86ae73e138e4ed6023d1ca39bc62"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-22\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d915bd2a4531f4c8b0ac5f795db81986c47198d5377204f311bce6521e5f2a68"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-22\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "2e3f50579a40fc753d3556d271ed4796339a45c91c45c981cba42ba66baa178b"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-22\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "90d317477d6fa81b158034af5eeb60247779820bf5018f480d2fb7860af0b795"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-22\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "d816f4c7cc45799608f6ab0264d605a4b9dbefabb8439892be5733cc33c81b6f"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-23\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "48c0f796e93f6a13bf7bd41d7a20aaf8aa0d4f5e865c5f61402be19f65ec9c1a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-23\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "a35668f9c677834a9f45ba00242a049721ce026db464ce3a2d80885d04f889b0"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-23\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "2a2023d3643cb6e13e354cbc26b9389a169da0f1ac53d76be1cd5a7efb27d3a9"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-23\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "c45f385095ea2d72454a864d2e35272a06ce0bf0cbccb6fc15930936c25b3643"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-24\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "05a09c4d47ebeaf2300f7907cb02540ea92ee85b749b9af21eb05db7975fdc5a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-24\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "582df63c4a040db17232e2257eaf0cc516062454fb10e165b988dcaa67db7e90"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-24\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "5cd708e58d9e8db840283d50129c3e39103aa4491263a4efd670998b8a2b28cf"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-24\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "66251ce91738820e7b6035a6e29460d9aaa5d57c7e09335f5883caa437f1e91b"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-25\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "be377674b5d18cc4135b2ce5d1d594254e3910f984e8ad7c56ce9ad226139a52"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-25\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "1f57ed2887a61b85b03ffd3217a69d8aba6266ec8347b826188c8cdba752a766"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-25\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "a2017d503b0844b63e8b99c61e7a36e7ee3a01c99de0e1d30bef0edd3fe96bb4"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-25\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "1d546c81a54916193db985ebd12753d0ddf6a1c39f3d7dc2373187c26be9ed23"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-26\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "8b903c15c401d63ea0d60ea827b89ccb752091e3f96a5c4f829257035d166f5a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-26\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "79865f4c723f3693311bc99656909493bbd88dd87abfe014250c4dcecee48649"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-26\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d11f16328524e01cddb1ded2d8176aa134b4a903890fc3c307c40679b45cf84a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-26\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "40561e6c0bcb91757b5f14028dc7601f98330a3dbecabf3d3de541b1c004918c"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-27\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "4f36bf07f42150dbd651721f1c13a4dbecd2cd8af6c9972f315cb275f5371a61"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-27\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "be3cfe8c3f6c414d2caab0e44b444df138ca05dd7802fcb0156be047f1374b0f"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-27\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d26b7a70dc9c1cc8a63e529f469a5a48b57a036bea71340d8d3550a58642f319"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-27\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "47d4bc728c475576ba616328689e15f58e6c99b5ef372d85d79d3f6aa5a361d5"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-28\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "a7008919863c1747a76570fdd8b260ccf6630e2265b668d550930a045632a666"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-28\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "1069bc8cf2d4c53cf8955136ef565f9342909cf3361b4e82ba25b33d5c58cb0a"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-28\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "c2d287abf734181f52c5427174cb7a35fa22ad3992053b2f6ed48306de534a28"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-28\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "7a0a39bd172cc348f34491aa34946c23516a6b04ee7fa593c9ed42ce2b1f1fce"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-29\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "dadd937f309f8565ac4e9c473278e7e4b5c3d5b464ba483812010a5f279adf3c"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-29\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "86e06e2bf71dd9d7a4064cadee8f60eacd3ba0292a3244fce373ebb17445bac6"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-29\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "b7c15fe3b2e27ce5364b3c46fda7462aee53d3d16a7032d2b49b1632086eede9"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-29\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "ebcaa70f98da0300cd9326e8eb12cbc426f158607ea7178a195045081dc113b2"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-30\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "63b16d98ae7483235a7f8b5a0547e2cf42efd99f22229c3cab61b56128163ada"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-30\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "f985da4b2192b81325c37ae64ff884f54c50201157aa012b6bf3988b412ac9d0"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-30\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "4232c820b291c53bc517b7ff45fc72f76360e8ba3315d2a44f46fdead29864bc"
+      },
+      {
+        "path": "run-47457599698\\bench-ab-macos-15-47457599698\\round-30\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "e8117b51ca974b5d3cee5e709f6d3b6317e0fb5bffef09b49022fc0882c1a82b"
+      }
+    ]
+  },
+  "47457603297": {
+    "artifact": "bench-ab-ubuntu-24.04-arm-47457603297",
+    "environment_fields": [
+      "runner label: ubuntu-24.04-arm",
+      "old: 9c0a43b63a7ff17a088010cd8872dea207ec6949",
+      "new: 79f414e43084f429e5e583e90081b706feaf6ee3",
+      "rounds: 30",
+      "filter: stream_push_10s_480chunk/scalar|zwtv_10s_t1/scalar",
+      "RAYON_NUM_THREADS: 1",
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "host: aarch64-unknown-linux-gnu",
+      "CPU(s):                                  4",
+      "Model name:                              Neoverse-N2"
+    ],
+    "benches": {
+      "stream_push_10s_480chunk/scalar": {
+        "old": {
+          "n": 30,
+          "mean_ns": 205711232.19584656,
+          "sd_ns": 110896.4970481134,
+          "median_ns": 205678660.95,
+          "min_ns": 205568689.3142857,
+          "max_ns": 205993755.95
+        },
+        "new": {
+          "n": 30,
+          "mean_ns": 205751559.9188492,
+          "sd_ns": 67912.22963101155,
+          "median_ns": 205740915.89880952,
+          "min_ns": 205655775.4166667,
+          "max_ns": 206039193.3642857
+        },
+        "paired": {
+          "n": 30,
+          "dbar_ns": 40327.72300265034,
+          "sd_ns": 115645.35940226805,
+          "se_ns": 21113.857338471455,
+          "t": 1.699,
+          "upper_ns": 76200.16662071334,
+          "differences_ns": [
+            74501.58750000596,
+            151758.09166669846,
+            133017.4494047463,
+            154697.16666668653,
+            26365.1875,
+            42792.36111110449,
+            8110.041666686535,
+            80790.05357146263,
+            32233.65972223878,
+            111643.15535718203,
+            15338.183333307505,
+            -233927.54166662693,
+            174205.22222220898,
+            64404.863095223904,
+            149470.1301587522,
+            86277.81904762983,
+            -25051.979166686535,
+            -121046.1482142806,
+            64740.79166662693,
+            82514.67499998212,
+            239087.01428571343,
+            54696.20178574324,
+            -274700.4499999881,
+            -56124.28095239401,
+            62208.479166686535,
+            -110283.47321426868,
+            129960.5666666627,
+            79460.27619045973,
+            106855.71428573132,
+            -94163.12777778506
+          ]
+        },
+        "verdict": "REPORT_ONLY"
+      },
+      "zwtv_10s_t1/scalar/480000": {
+        "old": {
+          "n": 30,
+          "mean_ns": 203620986.00330687,
+          "sd_ns": 317628.09922871605,
+          "median_ns": 203706438.60119048,
+          "min_ns": 202993027.25,
+          "max_ns": 204025685.21666667
+        },
+        "new": {
+          "n": 30,
+          "mean_ns": 203695038.59714946,
+          "sd_ns": 267382.97888210893,
+          "median_ns": 203731222.75694445,
+          "min_ns": 203018757.3125,
+          "max_ns": 204145706.8888889
+        },
+        "paired": {
+          "n": 30,
+          "dbar_ns": 74052.59384259382,
+          "sd_ns": 236129.7506743088,
+          "se_ns": 43111.19698079654,
+          "t": 1.699,
+          "upper_ns": 147298.51751296717,
+          "differences_ns": [
+            385431.01944443583,
+            228391.15000000596,
+            547441.7380952537,
+            93400.98333334923,
+            -137457.8125,
+            -10456.949999988079,
+            -6629.7750000059605,
+            78798.86904761195,
+            122103.34523808956,
+            108922.63412699103,
+            36401.473214268684,
+            -145090.36071428657,
+            -293641.71666666865,
+            129098.875,
+            -41657.10714286566,
+            -23655.041666686535,
+            161812.03333336115,
+            133846.8888888955,
+            350304.7845238149,
+            337258.5,
+            297289.7638888955,
+            493394.5714285672,
+            -174873.32242062688,
+            -341319.2222222388,
+            75367.26686507463,
+            -296488.9874999821,
+            279087.16666668653,
+            -372726.9861111045,
+            76975.98412698507,
+            130248.04999998212
+          ]
+        },
+        "verdict": "REPORT_ONLY"
+      }
+    },
+    "supplied_summary_differences": [],
+    "raw_files": [
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-01\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "13459c88e10bfcd80b246d7e8042f35a9658220f92a4b96feb539f2bb570911b"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-01\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "9dfde5b6746643091016ac6963c361047b76d4a8812749d15b70fc65337f1feb"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-01\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "fcc56fd618c36a2903f967b6b4279df9815cfbd6c065d0640bf12da4f7b0cddb"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-01\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "dcd02d5f869bf4806cd11705f0f5daa3821f55ffd6d31621a2ac72de14d8c31e"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-02\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "05556329c55b7e014edf57003e03e303cb4d5898b3cc1144a447238157fece1c"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-02\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "b7ca9474f395fa33a7caec07395a8671655d9bcf03c46f8cda87f45245e6eaba"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-02\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "e3b6b16382eec1cdfd32eee16dc9f0550e48c2be3064023dac704b15c29f1206"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-02\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "64c5fc6939556d7b50db8801e472aa235a25d7d63b5f1619aafa40c1f67b544c"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-03\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "986962614a88e63e9feddef85bd1e06a25dce996ee1c567d08264e7b23d7cd73"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-03\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "d93bdc0ca83db22148eaa329bb4e2b4acc34cb480481446736524944db6d2e5c"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-03\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "22c677d926edf46ba6438e4fb56dbf9e4fbc30478b0e16027752c2dfbaeb6836"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-03\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "aaf5aa100bcc2da07370b0236374aac94af54c57f2d2d25214f6fa8b87f66cc8"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-04\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "8d3c2ad1e72c6799a22fa2df493d980e9c7480730c211f44086441e97f545c82"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-04\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "6497ce17beca618486bc18f5d97a9ceeab665acf048bbd670dd3c14f4cd8f10a"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-04\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "85b5ed4cc7909e03a3b54b85b52f65510690bd48cb893f651677fdcaf8c63eb3"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-04\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "c777af1cd5d58b140fd9e5a3c99354d9ca6ce8ae8dd847693b3f6f1f60e9f1e5"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-05\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "c7ad2decf0e0c465705ebb6f5a4ff341d03dc784aa843e999ba5c136b56a3284"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-05\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "54a6636ba63ba3d094330a53478b8f90e19c27b4766b4daaf3a241cb12941b2d"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-05\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "873df852a8fb7addadd065c8a5ceff329148d626615b7f791dca56c1d615b8e2"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-05\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "820753f85a3b9179c1c6c1794afb93344c3d09e11b9a494593689e082b6bc2af"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-06\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "dc597eb5db04f564ce635917d5abe02fb9edab76cea0599bf742daa33deb6b59"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-06\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "e16d4318c83b56dfc5b4d6048fb1bfa34a80af90a1e8a8f5ad8ed925a4f7ccca"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-06\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "07c9fd4ca7386be2e2bdbb03c59b1ab0f25378f40eac4f0b2bb41636aec703ff"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-06\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "9ac55374bced2eb9e3d1b4af69cd0eed66d9e24a03b50084644dd01c7b6cd7c3"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-07\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "07a328dd9dba655242db27d302d7b4d47211175a8ce864d46e935bf3b6613d37"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-07\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "076b817c172f7f2d4d02cfdbaa539a660037daa95ae4aaeea148d566ef34b892"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-07\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "55afbd568a75877b1cd9c9ce528ff7b3cdcd0ae6ff6afcd2a73526ddc6b769db"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-07\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "86f1c3b5d8dae3af3359417f68a2d9d68612212aac82fb69a6e6414630e50917"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-08\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "b2c0e1e2e886d0f29c499a00622c65a847b343138f8d3ab894f4e7dcad7b993e"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-08\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "6c140b8b28d55b9fb8d5abde557277b42d5e65628dbb013d8acee99254b01d61"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-08\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "819140bd0040f6a9f78d9a54fcc6a2f85d1df5df1824fc5aa5674dd71d6909f8"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-08\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "29847687d9e6fc9cfea913b82504fc966bb6e09da32139a3b71e547ceb49f1a5"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-09\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "84935116c234bc6c655f0b2afbab8314eb4942f3d1d788ec62c2a88c413afe6e"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-09\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "e111bd22f3487e0449e2b8c935d24ef2636146063d3ec577ad512a0b56b2d97e"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-09\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "b9aa501e9efbf2902a2e20bfbba2c93c6dd73fd7e7f445b325ae992806e87f23"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-09\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "cfa6316d9a8886181b0aeab6c89dadd9f3e4e8e3be8b853a33ad8fe3936e0bf0"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-10\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "169b3ef8881b19171dac32172c6d18d1b2321dd19050bbaf71154fbf31de3c8f"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-10\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "3b16c91077fefd7361b12b3a66d5adb14abf2bccd91b033f197f9032425b0d94"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-10\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "04b9e27a767334a5940bdacd3ebc2329e997a56a23875b352430f3cf018deee9"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-10\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "705f7d8c7ebc342eb0d7824ab2540c984ca3a117a1f01a097b80a0ce4a0f911b"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-11\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d490a2b5a8e98984ee5141a153f37b8edc58c7f5c886fd86c1b857428964f9f4"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-11\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "023eab1268a0d24425229782d4744cc0fcc6fca8cf9de00ef3438f4280d3a74b"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-11\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "b775d3d555cca0a91096c08ee90e321d6c7eed81baa5b72ae48705adf560063d"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-11\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "7e9503fa482ea4e67ad37110983412d1cdb538f79f00d22e69c1d34d136426d8"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-12\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "bf56aa125796af2ddf96c2044e4a0fe8def3000f513a23b262dba05711a64eba"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-12\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "38eba149d1fd92593bcf0ae619a7cad53b900bb96ac4abb00a86e1c1746b7755"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-12\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "4a05da57c1fa7d4aaf8c55f8ad8009c32c8d1c10ee13094763a2cebfab1f4f83"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-12\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "28545d67ba27fb496c7e6608b111ff26f1bcc4d391101d81fa74864cde79cfaf"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-13\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "c89a1caa2e940d4e7cf6d93f6bf80cc2941aee47e53db29c520c7762b9d2d854"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-13\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0aa78295f8f4873f41cca9740de7f852086951a90d0d4f0b9da2757073eae207"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-13\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "9aff58296373888b40d11237e6c4da30c185dfb927b39ae4c917fa96a13bf66c"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-13\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "c705a3a6c0604f75678b46dc33f50af8287a5b96d48e5d8182df2e0e6c3dfe66"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-14\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "ee3f9e529b369942c7e714c664e4ac9db95f3cf4bf2ed9c8a73670be5f369bbf"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-14\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "5c135c66f28f4a464632243a8bace0e48b5c853ccb02df72c146c57a382cf71b"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-14\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "cc38e40bfa567e0b13868947be8e9aff85458b0af7133848bf89fd74e9ca2950"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-14\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0e52d827b3313bfaddbf970ae17a393959dd1a5cba0f4bfec63203a80b006007"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-15\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "3918b910b9987c2158fffd470e596738e09fd6c0c7648b0afae76a9d701b08f0"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-15\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "491ac3c0896f641bd0eb79a454eddaeb419a55c371a6b5272e4710bbb25aa300"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-15\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "f371bb1112246a491452284c1a223297c7ace644d9456a359f68d22f10015340"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-15\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "9f19e668a611cc536adfdaa13bce5ddfa32ed702d0bf72e063c4fada3fa9d672"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-16\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "345a405c7c1e330651a32f71346617a89238c18141608330300798491aa806c6"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-16\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "56e7c3ee8888d451f1df5aeb130dad127be8ba87f93c0ac7cb110ab455fa18fc"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-16\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "c563794e63f508da1cecf001558f6d02345a736cc0e271a0d27c53de4840ee2e"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-16\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "dad3209949e327153293e64e1f2d6c661b84cf1ce43e66ad29438222d99135b3"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-17\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "7acf573b0e1ab94829c5b8e014592805e504a5c2647d9ec259fe91971400898e"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-17\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "7b51d53c30a312bb4aa62a27a3155d0651613cccd47529ad9552ad4b1f65fa88"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-17\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "8a62e7af5a51cce9c02f70f7c62685340900964ba292782e379e57b424d4288a"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-17\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "ab97d99d57b545e665961efea083a9e86a30963a9b54612c12ea429d9789ed40"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-18\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "b15795f2137d22902a5fd31d8a31e7aa02230be650c3bc76182924bae260ab05"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-18\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "7b09c1a0f6589f11a845edfd69c4e47498d58ea682ab1a82f57b39ac9c7a55e2"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-18\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "a39ca8483dee6f98090d0bfe8144e38556978c9434e215764fe99b5bb0fff6a8"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-18\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "a342984c576663dbbf496ed9175ee5537259cb257d07bee08b368821b486cc20"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-19\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d37427d88c0393cb158d736fd78c86284f91be67ea3a633f2447f9e7d5a34f64"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-19\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "f2295ca2af65dcebd9b2f197074dd556cfb577ed1560a0c6ece074317117ba0b"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-19\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "0274bd554f64c0f7f98960b24119216026f6f5bae9a73f03a4d07fb194d3d64d"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-19\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "5e3ba8586b86bb00acdc7e347ac10f1f4152efb953c31e69db120272ed2cd776"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-20\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "26c1b19d9e716b197e36746b98388a683dba169caaf712585ce5af6d43ea8deb"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-20\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "c614ed412464911ef551f65806e1585febdc5e7fce170c9a9e60ed4d8035ea06"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-20\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "3b808ca5b047db5c21a8b61b57444dca4fc0854b357f76e2dcfc3abfb4d596a4"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-20\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0ed843d69acfbb43bf8da998d64d51320058340daaedfe0c332f56e2bcc7cd02"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-21\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "208fa7bc809e251482366166e2095b8c2cf1af650ce4bb4cb7bedd0643146eb6"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-21\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "80f08bc2e968c415fd28901c2036b8dc5dab5f78383e6959a403436b0d14153a"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-21\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "b6dd2bd2ac5d51da07634757258935e7cc807eba15f054892b96d0c23aa51595"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-21\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "a6065f74400734d6221d25adbdfe6da3b5e2729909b57d6bbac39f5853a654ea"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-22\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "b88ab8e7a49748cf12d1f5be22dfc028e8f37d0c7ae8b7f2e65a5c8baa33b4e2"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-22\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "9415659286677d4a168aefc40753f7e03fe3f399f4880d8cda1b85f9789d074e"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-22\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "03c21d4c46534607ee3537ab72c77a9489000f528eb5ed4c3669fefde9a450dd"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-22\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0040c1cd733fae1088c74546034ba46ce70621cb1e2487ab7b6ec7f106f8e99c"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-23\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "66904f9e37538c722091627921e5356569dd2941e8da87478942d3a8133cbb6f"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-23\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "c224931f449b115f05f599e8e3beecda21a075a9c8da0e6ddb1bd2d864f80363"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-23\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "6d7a5b75ff1b73bd4659199b83744a3544d014396f595d82581587b07d892b48"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-23\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "8bb5282fec78d8c48935ee79989d46c6759bcc93dd09c9d77284a74e6c550c13"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-24\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "78c3c033065c28d60e837f241450e1271d5af3422c14a1928200cf99eff03aca"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-24\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "a18a4831334d66edcd0882a56658783e41c341e1d086ff436a357ae7a80b398a"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-24\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "2967bf081a6cb36db86efb987af66093d7017ff42eec1c52a9fc0b4d76f96b85"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-24\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "bde2e1089ab55b0dce6da2140aa226d0244d414c3daa4c3f2a0da29ecaced226"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-25\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "fd99aad1ccb2e419a280496bcff29c56e1e89fc60f0dcdb2468d165966d8d6a6"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-25\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "8997f3221346f9b053ac409bf9959c8149a5c179e115964d05a49b53908fe7ba"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-25\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "e5c905cd2fae52edfb1bd5e849d9ce7f11ecbcb9e786c50f05bd47f618861513"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-25\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "f4ab843592496ebb04d0639b59bbfadeb62093a8b289f5780ab3ded583a86f35"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-26\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "661c7f043f40406657ca81c695aff553da2e9db8d7f145b4ca1e0421ecdb31fc"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-26\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "ab769563808c02d3778de73a28d91fcac12a85ec9ccef0f1b4072b1b5f03deb7"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-26\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "eced27db665d8f709776886c00a76e02d41c6681732fd3a919b27dc7c908ba7a"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-26\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "b2c06604debb980791774c3b5e5d79b90adb512b97ba22faf21c03062d8b7044"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-27\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "a5190a2b83f13840ba1967ea1a3361e5e6458ec8feed29082fea1a0180ea108c"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-27\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "27a313254034d46d3d2c9ca5ca665fc826752ae3d26b23366f6209692d252647"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-27\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "19683fb30366b1e4a652d10796d0c96685f5660d6cbc59c7441dbee4f0e4e9e1"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-27\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "078dd616f59414e5509ca424ee89447be04bde4de51649645d73c22993ab2562"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-28\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "2732e9c70b1b017b57a71ecda989af836cc9b0adddff2be68ce06a637a57c3b1"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-28\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "46db3927351dff080b7f3d7102b262c581af4b60a13a3bdf0c3eff4756468885"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-28\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "3dc9669f4d12dd8baeaa50f004dc62d1f91e62eb1031b7580fcbb045c7e3be60"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-28\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "0063341db370ba7995d0d968806f989ce9cd6250d72fc2491098d1ed03e13a71"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-29\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "464132aa3a47fb49f25ccae3c62c4d8988c97bae6c0af93361c4e9bb574edd9c"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-29\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "939f83584b5d69e35dcdb67e3deed882ca0bd7a767868dc8ce27ed0ae4679193"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-29\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "fb206c50aebe23b709ecab17b7e1e71cbee79bd508547d03d9e2a28b034cc04d"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-29\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "70b002de19115205438ad4f2a8b727dfa742f744b86db8f45dd121f57fd6c500"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-30\\old\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "8b5783e3065b2db2d7b888fc7cff22fb126505712cef6f818d61e3933b704b0f"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-30\\old\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "c680ecef4e981ce0e78729b2648c718d60194092332aeef7e058b886b03d3a03"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-30\\new\\stream_push_10s_480chunk\\scalar\\new\\estimates.json",
+        "sha256": "d6ee225297afd456f762539f8a7a1a11b6e613809cfad438a58d9de8cbb948d5"
+      },
+      {
+        "path": "run-47457603297\\bench-ab-ubuntu-24.04-arm-47457603297\\round-30\\new\\zwtv_10s_t1\\scalar\\480000\\new\\estimates.json",
+        "sha256": "97b730a1183a6b7b79af76e253a40563bf64f8c4f626e0c867d03fdc9a81203e"
+      }
+    ]
+  }
+}

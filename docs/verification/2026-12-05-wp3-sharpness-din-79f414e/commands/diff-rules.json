@@ -1,0 +1,45 @@
+{
+  "name": "diff-rules",
+  "command": [
+    "git",
+    "diff",
+    "9c0a43b",
+    "79f414e",
+    "--",
+    "tools/arch_rules.toml"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:33:23.229621+08:00",
+  "end": "2026-12-05T09:33:23.260621+08:00",
+  "exit_code": 0,
+  "tail": [
+    "+allow = [\"tables_sharpness\"]",
+    "+",
+    " # lib.rs items: the API-boundary doctests (no code) and the `internals`",
+    " # feature, which only re-exports internal modules for tests and benches.",
+    " [[layer]]",
+    "@@ -117,6 +125,10 @@ allow = [\"core\", \"dsp\", \"tables\", \"tables_noct\", \"error\", \"types\", \"batch_guard\"",
+    " module = \"zwtv\"",
+    " allow = [\"core\", \"dsp\", \"simd\", \"sone2phon\", \"tables\", \"error\", \"types\", \"batch_guard\", \"numeric_guard\"]",
+    " ",
+    "+[[layer]]",
+    "+module = \"sharpness\"",
+    "+allow = [\"core\", \"zwst\", \"zwtv\", \"types\", \"error\"]",
+    "+",
+    " [crap]",
+    " max = 30.0              # cargo-crap default threshold, whole crate",
+    " "
+  ]
+}

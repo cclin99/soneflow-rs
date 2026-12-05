@@ -1,0 +1,57 @@
+<WORK_DIR>\venv-mosq\Lib\site-packages\mosqito\sq_metrics\sharpness\sharpness_din\sharpness_din_from_loudness.py:140: RuntimeWarning: invalid value encountered in divide
+  S = 0.11 * sum(N_specific * g * z * 0.1, axis=0) / N
+{
+  "versions": {
+    "mosqito": "1.2.1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "soneflow": "0.3.0"
+  },
+  "signals": {
+    "pulse_1k_70": {
+      "independent": {
+        "total_points": 400,
+        "valid_points": 111,
+        "classification_mismatch": 0,
+        "max_abs_diff": 0.005808081624216754,
+        "max_rel_diff": 0.0006817898956110787,
+        "violations": 0,
+        "max_abs_index": 251,
+        "max_rel_index": 329
+      },
+      "tool_matches_exactly": true,
+      "below_floor_formula_check": {
+        "points": 389,
+        "both_positive_zero_bits": true
+      }
+    },
+    "sine_1k_60": {
+      "independent": {
+        "total_points": 1,
+        "valid_points": 1,
+        "classification_mismatch": 0,
+        "max_abs_diff": 2.7076109439194695e-05,
+        "max_rel_diff": 2.6891275854726794e-05,
+        "violations": 0,
+        "max_abs_index": 0,
+        "max_rel_index": 0
+      },
+      "tool_matches_exactly": true,
+      "below_floor_formula_check": null
+    }
+  },
+  "positive_zero_checks": [
+    {
+      "n": 0.0,
+      "s_bits": 0
+    },
+    {
+      "n": -0.0,
+      "s_bits": 0
+    },
+    {
+      "n": 0.09999999999999999,
+      "s_bits": 0
+    }
+  ]
+}

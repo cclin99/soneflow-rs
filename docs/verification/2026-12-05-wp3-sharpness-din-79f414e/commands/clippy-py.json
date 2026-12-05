@@ -1,0 +1,47 @@
+{
+  "name": "clippy-py",
+  "command": [
+    "cargo",
+    "clippy",
+    "--offline",
+    "--locked",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow-py",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-lint",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T10:04:44.758062+08:00",
+  "end": "2026-12-05T10:06:40.526716+08:00",
+  "exit_code": 0,
+  "tail": [
+    "   Compiling heck v0.5.0",
+    "   Compiling num-traits v0.2.19",
+    "   Compiling matrixmultiply v0.3.10",
+    "    Checking rawpointer v0.2.1",
+    "   Compiling syn v3.0.10",
+    "    Checking rustc-hash v2.1.3",
+    "   Compiling pyo3-build-config v0.30.1",
+    "    Checking num-complex v0.4.6",
+    "    Checking num-integer v0.1.46",
+    "   Compiling pyo3-ffi v0.30.1",
+    "   Compiling pyo3 v0.30.1",
+    "   Compiling numpy v0.30.0",
+    "    Checking ndarray v0.16.1",
+    "   Compiling pyo3-macros v0.30.1",
+    "    Checking soneflow-py v0.3.0 (<WORK_DIR>\\repo\\soneflow-py)",
+    "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 55s"
+  ]
+}

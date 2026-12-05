@@ -1,0 +1,18 @@
+{
+  "original_evidence_files_compared": 65,
+  "exact_official_redaction_matches": 64,
+  "intentional_report_changes": [
+    {
+      "file": "source-review/review.md",
+      "reason": "Reviewed C1 failure-stage clarification added after source review; documented in both reports."
+    }
+  ],
+  "initial_modifying_pass_changed_files": 26,
+  "unexplained_changes": 0,
+  "first_strict_exit": 1,
+  "reason": "New cwd in the modifying-pass command record",
+  "final_strict_exit": 0,
+  "second_finalize_guard_exit": 1,
+  "second_guard_reason": "Regenerated command timestamp/output compared to previous record; classified separately; both generations retained",
+  "product_or_contract_changes": false
+}

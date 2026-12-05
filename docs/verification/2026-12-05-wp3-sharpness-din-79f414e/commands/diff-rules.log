@@ -1,0 +1,37 @@
+diff --git a/tools/arch_rules.toml b/tools/arch_rules.toml
+index d4db429..3dd2bd7 100644
+--- a/tools/arch_rules.toml
++++ b/tools/arch_rules.toml
+@@ -29,6 +29,10 @@ allow = []
+ module = "sone2phon"
+ allow = []
+ 
++[[layer]]
++module = "tables_sharpness"
++allow = []
++
+ # Third-octave filter coefficients are stored as dsp::sos sections.
+ [[layer]]
+ module = "tables_noct"
+@@ -98,6 +102,10 @@ allow = ["tables"]
+ module = "core::main_loudness::core_band"
+ allow = ["core::main_loudness::c_constants", "tables", "types"]
+ 
++[[layer]]
++module = "core::sharpness"
++allow = ["tables_sharpness"]
++
+ # lib.rs items: the API-boundary doctests (no code) and the `internals`
+ # feature, which only re-exports internal modules for tests and benches.
+ [[layer]]
+@@ -117,6 +125,10 @@ allow = ["core", "dsp", "tables", "tables_noct", "error", "types", "batch_guard"
+ module = "zwtv"
+ allow = ["core", "dsp", "simd", "sone2phon", "tables", "error", "types", "batch_guard", "numeric_guard"]
+ 
++[[layer]]
++module = "sharpness"
++allow = ["core", "zwst", "zwtv", "types", "error"]
++
+ [crap]
+ max = 30.0              # cargo-crap default threshold, whole crate
+ 

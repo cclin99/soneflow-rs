@@ -1,0 +1,46 @@
+{
+  "name": "lib-internals",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--lib",
+    "--features",
+    "internals"
+  ],
+  "cwd": "<WORK_DIR>\\repo\\soneflow",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:36:30.271382+08:00",
+  "end": "2026-12-05T09:37:28.491138+08:00",
+  "exit_code": 0,
+  "tail": [
+    "test zwtv::third_octave_levels::avx2::checked_tests::normal_vector_updates_keep_all_lane_bits ... ok",
+    "test zwtv::third_octave_levels::scalar::checked_tests::checked_filter_preserves_normal_bits_and_reports_overflow ... ok",
+    "test zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok",
+    "test zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab ... ok",
+    "test zwtv::third_octave_levels::scalar::checked_tests::persistent_delays_and_smoothers_checked_before_update ... ok",
+    "test zwtv::stream::tests::reset_matches_a_new_stream_on_every_backend ... ok",
+    "test zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence ... ok",
+    "test zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore ... ok",
+    "test zwtv::stream::sharpness_tests::t7b_only_sharpness_calls_compute_specific_loudness ... ok",
+    "test zwtv::stream::sharpness_tests::t9_extreme_inputs_and_the_premises_of_the_overflow_bound ... ok",
+    "test zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack ... ok",
+    "test zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis ... ok",
+    "test zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults ... ok",
+    "",
+    "test result: ok. 186 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.29s",
+    ""
+  ]
+}

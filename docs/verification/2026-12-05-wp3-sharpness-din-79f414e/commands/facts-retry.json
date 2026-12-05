@@ -1,0 +1,28 @@
+{
+  "name": "facts-retry",
+  "command": [
+    "<WORK_DIR>\\venv-py\\Scripts\\python.exe",
+    "<WORK_DIR>\\tmp\\facts.py"
+  ],
+  "cwd": "<WORK_DIR>",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:39:55.156270+08:00",
+  "end": "2026-12-05T09:39:56.020112+08:00",
+  "exit_code": 0,
+  "tail": [
+    "{\"count\": 240, \"above_15_8\": 82, \"max_weight\": 1.4643534508538172, \"sum_weight\": 55.79105687945899, \"first_above\": 158, \"linear_bit_mismatches\": 0, \"max_exp_relative_difference\": 0.0}",
+    "{'README.md Measured results (0.3.0)': True, 'README.md Agreement with MoSQITo 1.2.1': True, 'CHANGELOG released sections unchanged': True}",
+    "frozen provenance and assertion preservation passed"
+  ]
+}

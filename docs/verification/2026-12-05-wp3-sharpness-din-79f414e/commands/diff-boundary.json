@@ -1,0 +1,45 @@
+{
+  "name": "diff-boundary",
+  "command": [
+    "git",
+    "diff",
+    "c73f023",
+    "82ac0a7",
+    "--",
+    "tools/test_compare_sharpness_mosqito.py"
+  ],
+  "cwd": "<WORK_DIR>\\repo",
+  "environment": {
+    "TEMP": "<WORK_DIR>\\tmp",
+    "TMP": "<WORK_DIR>\\tmp",
+    "CARGO_TARGET_DIR": "<WORK_DIR>\\target-check",
+    "CARGO_NET_OFFLINE": "true",
+    "REQUIRE_AVX2": "1",
+    "HASH_GATE_DUMP_ONLY": null,
+    "VIRTUAL_ENV": null,
+    "RUSTDOCFLAGS": null,
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": null,
+    "RAYON_NUM_THREADS": null
+  },
+  "start": "2026-12-05T09:33:23.261621+08:00",
+  "end": "2026-12-05T09:33:23.294621+08:00",
+  "exit_code": 0,
+  "tail": [
+    " ",
+    " ",
+    "@@ -57,12 +58,11 @@ class EndToEnd(unittest.TestCase):",
+    " ",
+    "     def test_exactly_on_the_bound_passes_and_one_ulp_more_is_a_violation(self):",
+    "         for sign in (1, -1):",
+    "-            ref, test = exact_boundary_pair(sign)",
+    "+            ref, test, beyond = exact_boundary_pair(sign)",
+    "             on_bound = e2e([test], [ref])",
+    "             self.assertEqual(on_bound[\"valid_points\"], 1)",
+    "             self.assertEqual(on_bound[\"violations\"], 0, (sign, ref, test))",
+    "             self.assertEqual(on_bound[\"max_abs_diff\"], bound(ref))",
+    "-            beyond = np.nextafter(test, sign * np.inf)",
+    "             self.assertGreater(abs(beyond - ref), bound(ref))",
+    "             self.assertEqual(e2e([beyond], [ref])[\"violations\"], 1, (sign, ref, beyond))",
+    " "
+  ]
+}
