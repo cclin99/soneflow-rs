@@ -6,7 +6,7 @@ All notable changes to this project will be documented here. The project follows
 This repository restarts the version series at 0.1.0. Earlier development
 happened in a private repository and is not published.
 
-## 0.4.0 - 2026-12-05
+## 0.4.0 - 2026-12-06
 
 DIN 45692 sharpness, in Rust (batch and stream), through the C ABI and in
 Python. On aarch64 (Linux, and macOS on Apple Silicon), batch calls and the
