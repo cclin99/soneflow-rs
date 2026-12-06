@@ -38,18 +38,31 @@ run it. A step counts when it holds a test command (`cargo test --test`,
 `python .../list_tests.py rust`); such a command must start with its program.
 In the checked jobs (test, coverage-aarch64, arch, tools, py):
 
-- the workflow's top-level keys, each job's keys and each counted step's keys
-  are unquoted plain keys from TOP_KEYS, JOB_KEYS and STEP_KEYS (so no `if:`,
-  `continue-on-error:`, `shell:` or `env:` on a counted step, and no quoted,
-  escaped, flow-style or merge keys); a job's `env:` names come from JOB_ENV
-  and its default shell, if set, is bash;
+- the workflow's top-level keys and each counted step's keys are unquoted
+  plain keys from TOP_KEYS and STEP_KEYS (so no `if:`, `continue-on-error:`,
+  `shell:` or `env:` on a counted step, and no quoted, escaped, flow-style or
+  merge keys);
+- each job key takes one fixed form (JOB_VALUES, JOB_BLOCKS): `runs-on:` and
+  `needs:` a value on the key's line, `needs:` only checked jobs (a skipped
+  job it needs would skip it); `env:`, `defaults:` and `strategy:` stand alone
+  on their line (no flow `{...}`, anchor or alias) over a block whose every
+  line is a listed form: env names from JOB_ENV, defaults only `run:` with
+  `working-directory:` and `shell: bash`, strategy only `fail-fast:` and a
+  `matrix:` of `os: [...]` (no include or exclude);
 - every line of a counted step is a plain `cargo` or Python command, or sets
   a variable to a Python interpreter (VP=..., or the one-line `if [ -x ... ];
   then VP=...; else VP=...; fi` of the py job); a variable used as the
   interpreter must be set that way earlier in the step. No shell operators
-  (`;`, `&&`, `||`, `|`, `&`, `<`, `>`, parentheses), `#` comments, `$(...)`
-  or backticks; a folded (`>`) block is one paragraph with even indentation,
-  and a plain value does not continue on the next line;
+  (`;`, `&&`, `||`, `|`, `&`, `<`, `>`, parentheses), `$(...)` or backticks,
+  and no `#` after a command; a whole comment line in a literal (`|`) block
+  is skipped, as the shell skips it. A folded (`>`) block is one paragraph
+  with even indentation (a `#` line in it would join the command), and a
+  plain value does not continue on the next line;
+- a counted `cargo test` takes only `--test <name>` and `--features
+  internals`; a counted `cargo llvm-cov` also `--no-report`, `--release`,
+  `--lib` and `-p soneflow` (CARGO_ARGS). After `--` only `--nocapture`, or
+  `--skip csv_` for annexb_validator (HARNESS_ARGS): no `--no-run`, name
+  filters, `--skip`, `--exact` or the like;
 - `python -m unittest` takes only `-v` and tools/test_*.py; `-m pytest` only
   `-v`, `-rP`, `--junitxml=...` and tests/test_*.py.
 
@@ -104,10 +117,39 @@ ASSIGN_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)=(.*)")
 IF_ASSIGN_RE = re.compile(r"if \[ -x (\S+) \]; then ([A-Za-z_]\w*)=(\S+); else ([A-Za-z_]\w*)=(\S+); fi")
 KEY_RE = re.compile(r"([a-z][a-z0-9-]*):(?:\s|$)")
 TOP_KEYS = {"name", "on", "jobs"}
-JOB_KEYS = {"runs-on", "needs", "strategy", "env", "defaults", "steps"}
-JOB_ENV = {"HASH_GATE_DUMP_ONLY", "REQUIRE_AVX2"}
+CHECKED_JOBS = ("test", "coverage-aarch64", "arch", "tools", "py")
+JOB_ENV = ("HASH_GATE_DUMP_ONLY", "REQUIRE_AVX2")
+# The keys of a checked job. A key in JOB_VALUES has its value on its own line,
+# in the one form given. A key in JOB_BLOCKS is alone on its line (no flow
+# `{...}`, anchor or alias) and its value is the block below it: each line of
+# the block, by depth below the key (two spaces a level), matches one of the
+# forms listed for that depth. `steps:` is read by split_steps.
+JOB_VALUES = {
+    "runs-on": re.compile(r"runs-on: (?:[\w.-]+|\$\{\{ matrix\.os \}\})"),
+    "needs": re.compile(r"needs: (?:([\w-]+)|\[([\w-]+(?:, [\w-]+)*)\])"),
+}
+JOB_BLOCKS = {
+    "env": {1: [re.compile(rf"(?:{'|'.join(JOB_ENV)}): [^\s{{\[&*!|>].*")]},
+    "defaults": {1: [re.compile(r"run:")],
+                 2: [re.compile(r"working-directory: [\w./-]+"), re.compile(r"shell: bash")]},
+    "strategy": {1: [re.compile(r"fail-fast: (?:true|false)"), re.compile(r"matrix:")],
+                 2: [re.compile(r"os: \[[\w.-]+(?:, [\w.-]+)*\]")]},
+    "steps": {},
+}
+JOB_KEYS = set(JOB_VALUES) | set(JOB_BLOCKS)
 STEP_KEYS = {"name", "id", "run", "working-directory"}
-SHELLS = {"bash"}
+# The arguments a counted cargo command may take besides `--test <name>`
+# (flag -> None, or the values it may take), and what may follow `--`: any
+# other argument could keep a listed test from running (`--no-run`, a name
+# filter, `--skip`, `--exact`, ...).
+CARGO_ARGS = {
+    "test": {"--features": {"internals"}},
+    "llvm-cov": {"--no-report": None, "--release": None, "--lib": None,
+                 "-p": {"soneflow"}, "--features": {"internals"}},
+}
+TEST_NAME_RE = re.compile(r"[a-z0-9_]+")
+HARNESS_ARGS = {("annexb_validator",): [["--skip", "csv_"]]}  # tests -> the only forms allowed
+HARNESS_DEFAULT = [[], ["--nocapture"]]
 OPERATOR_CHARS = "();<>|&"
 UNITTEST_FILE_RE = re.compile(r"tools/test_[A-Za-z0-9_]+\.py")
 PYTEST_FILE_RE = re.compile(r"tests/test_[A-Za-z0-9_]+\.py")
@@ -389,31 +431,70 @@ def require_job(jobs: dict[str, list[str]], name: str) -> list[list[str]]:
         raise CiParseError(f"job `{name}` not found")
     lines = jobs[name]
     level = first_level_keys(lines)
-    for line in level:
-        m = KEY_RE.match(line.strip())
-        if not m or m.group(1) not in JOB_KEYS:
-            raise CiParseError(f"job `{name}` has the key line {line.strip()!r}; "
-                               f"only plain keys {sorted(JOB_KEYS)} are read")
-    for key_line in level:
-        key = key_line.strip().split(":", 1)[0]
-        if key not in ("env", "defaults"):
+    base = indent(level[0]) if level else 0
+    for at, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or indent(line) != base:
             continue
-        at = lines.index(key_line)
-        for line in lines[at + 1 :]:
-            if line.strip() and not line.strip().startswith("#") and indent(line) <= indent(key_line):
-                break
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            if key == "env" and indent(line) > indent(key_line):
-                env = re.match(r"([A-Za-z_][A-Za-z0-9_]*):(?:\s|$)", stripped)
-                if not env or env.group(1) not in JOB_ENV:
-                    raise CiParseError(f"job `{name}`: env line {stripped!r}; only {sorted(JOB_ENV)} are read")
-            if key == "defaults" and stripped.startswith("shell"):
-                shell = re.fullmatch(r"shell:\s*(\S+)", stripped)
-                if not shell or shell.group(1) not in SHELLS:
-                    raise CiParseError(f"job `{name}`: default {stripped!r}; only shell {sorted(SHELLS)} is read")
+        m = KEY_RE.match(stripped)
+        key = m.group(1) if m else None
+        if key in JOB_VALUES:
+            value = JOB_VALUES[key].fullmatch(stripped)
+            if not value:
+                raise CiParseError(f"job `{name}`: {stripped!r} is not the form read ({JOB_VALUES[key].pattern})")
+            if key == "needs":
+                needed = (value.group(1) or value.group(2)).split(", ")
+                if any(job not in CHECKED_JOBS for job in needed):
+                    raise CiParseError(f"job `{name}`: {stripped!r}; a checked job needs only checked jobs "
+                                       f"{list(CHECKED_JOBS)} (a skipped job it needs would skip it)")
+        elif key in JOB_BLOCKS and stripped == f"{key}:":
+            require_block(name, key, lines, at)
+        else:
+            raise CiParseError(f"job `{name}` has the key line {stripped!r}; only the plain forms of "
+                               f"{sorted(JOB_KEYS)} are read")
     return split_steps(name, lines)
+
+
+def require_block(job: str, key: str, lines: list[str], at: int) -> None:
+    """Every line of the block below a JOB_BLOCKS key is a form listed for its depth."""
+    rules = JOB_BLOCKS[key]
+    if not rules:
+        return
+    base = indent(lines[at])
+    for line in lines[at + 1 :]:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if indent(line) <= base:
+            break
+        depth, odd = divmod(indent(line) - base, 2)
+        if odd or not any(form.fullmatch(stripped) for form in rules.get(depth, ())):
+            raise CiParseError(f"job `{job}`: the `{key}:` line {stripped!r} is not one of the forms read")
+
+
+def require_cargo_args(job: str, cmd: Command, sub: str) -> None:
+    """A counted cargo command takes only `--test <name>`, CARGO_ARGS and,
+    after `--`, the HARNESS_ARGS of its tests."""
+    where = f"job `{job}`: {' '.join(cmd.tokens)!r}"
+    args = cmd.cargo_args[2:]
+    allowed = CARGO_ARGS[sub]
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        value = args[i + 1] if i + 1 < len(args) else None
+        if arg == "--test" and value is not None and TEST_NAME_RE.fullmatch(value):
+            i += 2
+        elif arg in allowed and allowed[arg] is None:
+            i += 1
+        elif arg in allowed and value in allowed[arg]:
+            i += 2
+        else:
+            raise CiParseError(f"{where}: `{arg}` is not an argument read for `cargo {sub}` with tests "
+                               f"(`--test <name>` and {sorted(allowed)})")
+    forms = HARNESS_ARGS.get(tuple(test_names(cmd.cargo_args)), HARNESS_DEFAULT)
+    if cmd.harness_args not in forms:
+        raise CiParseError(f"{where}: after `--` only {' or '.join(repr(' '.join(f)) for f in forms)} "
+                           "is read for these tests")
 
 
 def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
@@ -425,6 +506,7 @@ def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
                 if not names or "--ignored" in cmd.harness_args:
                     continue  # --lib, --doc, --example; or a rerun of ignored tests only
                 require_plain_step("test", step)
+                require_cargo_args("test", cmd, "test")
                 internals = has_internals(cmd.cargo_args)
                 lists.feature_uses.append(("test job: cargo test " + " ".join(cmd.cargo_args[2:]), internals, names))
                 if internals:
@@ -468,6 +550,7 @@ def parse_coverage(job: str, steps: list[list[str]], lists: Lists) -> None:
         raise CiParseError(f"job `{job}`: expected one step with `cargo llvm-cov ... --test`, found {len(found)}")
     merged = []
     for cmd in found[0]:
+        require_cargo_args(job, cmd, "llvm-cov")
         names = test_names(cmd.cargo_args)
         merged += names
         lists.feature_uses.append((f"{job}: cargo llvm-cov", has_internals(cmd.cargo_args), names))

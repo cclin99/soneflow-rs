@@ -334,6 +334,13 @@ PYTEST_TAIL = "--junitxml=../test-lists/pytest.xml\n"
 PIP_LINE = '          "$VP" -m pip install'
 PYTEST_LINE = '          "$VP" -m pytest'
 TOOLS_HEAD = "  tools:\n    runs-on: ubuntu-latest\n"
+TEST_MATRIX = "    strategy:\n      matrix:\n        os: [ubuntu-latest]\n"
+HASH_RUN = "      - run: cargo test --test hash_gate -- --nocapture\n"
+ANNEX_RUN = "      - run: cargo test --test annexb_validator -- --skip csv_\n"
+COV_HASH = ("# hash_gate on its own with --nocapture.\n          cargo llvm-cov --no-report --release -p soneflow "
+            "--features internals \\\n            --test hash_gate -- --nocapture\n")
+COV_GAMMA = "            --test gamma\n          # hash_gate"
+ARCH_NEEDS = "    needs: coverage-aarch64\n"
 NEW_TOOL = ["tools/test_three.py"]
 NEW_PY = ["soneflow-py/tests/test_new.py"]
 
@@ -380,6 +387,27 @@ BYPASS_CASES = [
     ("if_around_pytest", [(PYTEST_LINE, "          if false; then\n" + PYTEST_LINE),
                           (PYTEST_TAIL, PYTEST_TAIL + "          fi\n")], [], {2}),
     ("interpreter_variable_reassigned", [(PIP_LINE, "          VP=echo\n" + PIP_LINE)], [], {2}),
+    # Fourth round: a job key's value written on its own line, and cargo
+    # arguments that keep a counted test from running.
+    ("defaults_flow_shell", [(TOOLS_HEAD, TOOLS_HEAD + '    defaults: {run: {shell: "echo {0}"}}\n')], [], {2}),
+    ("defaults_run_flow_shell", [(TOOLS_HEAD, TOOLS_HEAD + '    defaults:\n      run: {shell: "echo {0}"}\n')],
+     [], {2}),
+    ("job_env_flow", [(TOOLS_HEAD, TOOLS_HEAD + '    env: {PYTHONOPTIMIZE: "1"}\n')], [], {2}),
+    ("strategy_flow", [(TEST_MATRIX, "    strategy: {matrix: {os: [ubuntu-latest]}}\n")], [], {2}),
+    ("matrix_exclude", [(TEST_MATRIX, TEST_MATRIX + "        exclude:\n          - os: ubuntu-latest\n")], [], {2}),
+    ("needs_unchecked_job", [(TOOLS_HEAD, TOOLS_HEAD + "    needs: semver\n")], [], {2}),
+    ("cargo_no_run", [(HASH_RUN, HASH_RUN.replace("--test", "--no-run --test"))], [], {2}),
+    ("harness_name_filter", [(HASH_RUN, HASH_RUN[:-1] + " no_such_test\n")], [], {2}),
+    ("harness_skip_everything", [(HASH_RUN, HASH_RUN.replace("--nocapture", "--skip _"))], [], {2}),
+    ("harness_exact", [(HASH_RUN, HASH_RUN[:-1] + " --exact zz\n")], [], {2}),
+    ("annexb_extra_skip", [(ANNEX_RUN, ANNEX_RUN[:-1] + " --skip _\n")], [], {2}),
+    ("llvm_cov_no_run", [(COV_HASH, COV_HASH.replace("--test hash_gate", "--no-run --test hash_gate"))], [], {2}),
+    ("llvm_cov_harness_filter", [(COV_GAMMA, COV_GAMMA.replace("--test gamma", "--test gamma -- zz"))], [], {2}),
+]
+
+# A plain form the gate must keep accepting.
+ACCEPTED_CASES = [
+    ("needs_flow_list_of_checked_job", [(ARCH_NEEDS, "    needs: [coverage-aarch64]\n")]),
 ]
 
 
@@ -398,6 +426,11 @@ for _name, _mutations, _files, _codes in BYPASS_CASES:
     _test = _bypass_case(_mutations, _files, _codes)
     _test.__doc__ = f"Given the `{_name}` form, then the check rejects it instead of passing."
     setattr(CiTestListGate, f"test_bypass_{_name}", _test)
+
+for _name, _mutations in ACCEPTED_CASES:
+    _test = _bypass_case(_mutations, [], {0})
+    _test.__doc__ = f"Given the `{_name}` form, then the check still accepts it."
+    setattr(CiTestListGate, f"test_accepts_{_name}", _test)
 
 
 if __name__ == "__main__":

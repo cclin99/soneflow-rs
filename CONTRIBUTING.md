@@ -73,9 +73,10 @@ option. A `soneflow/tests/*.rs` or `soneflow-py/tests/test_*.py` file that
 cannot run in CI (for example because it reads `data/`) goes into the
 script's local-only list instead, with its reason. A test counts as listed
 only in a plain command that runs it: the script reads only the plain forms
-`ci.yml` uses (no shell operators, comments, conditions or extra keys on a
-step that runs tests) and fails on anything else; its docstring lists the
-rules.
+`ci.yml` uses (in a step that runs tests: no shell operators, comments after
+a command, conditions, extra keys or arguments it does not know; in its job:
+one fixed form for each key) and fails on anything else; its docstring lists
+the rules.
 
 When numerical behavior could change, also run the bitwise hash dump and compare
 all four recorded lines exactly:
