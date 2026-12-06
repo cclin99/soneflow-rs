@@ -144,9 +144,10 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-llvm-cov@0.9.0
+      - name: clean coverage workspace
+        run: cargo llvm-cov clean --workspace
       - name: coverage of the data-free tests
         run: |
-          cargo llvm-cov clean --workspace
           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
             --test api_errors --test core_characterization --test determinism \
             --test fp_environment --test l4_batch_fault --test low_freq_correction \
@@ -160,6 +161,8 @@ jobs:
             --test hash_gate -- --nocapture
           cargo llvm-cov --no-report --release -p soneflow --features internals \
             --test annexb_validator -- --skip csv_
+      - name: FFI coverage and lcov report
+        run: |
           cargo llvm-cov --no-report --release -p soneflow-ffi
           cargo llvm-cov report --release --lcov --output-path lcov.info
       - uses: actions/upload-artifact@v6
@@ -198,9 +201,10 @@ jobs:
       # Per-function limits on product code only (CC <= 15, ploc <= 80).
       # Both this gate and CRAP use the shared lexical test-code classifier.
       - run: python tools/fnmetrics.py --check
+      - name: clean coverage workspace
+        run: cargo llvm-cov clean --workspace
       - name: coverage of the data-free tests
         run: |
-          cargo llvm-cov clean --workspace
           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
             --test api_errors --test core_characterization --test determinism \
             --test fp_environment --test l4_batch_fault --test low_freq_correction \
@@ -214,6 +218,8 @@ jobs:
             --test hash_gate -- --nocapture
           cargo llvm-cov --no-report --release -p soneflow --features internals \
             --test annexb_validator -- --skip csv_
+      - name: FFI coverage and lcov report
+        run: |
           cargo llvm-cov --no-report --release -p soneflow-ffi
           cargo llvm-cov report --release --lcov --output-path lcov.info
       - uses: actions/download-artifact@v7
@@ -407,11 +413,14 @@ jobs:
       - run: pip install maturin && maturin build --release --out dist
       # -rP prints what the passed tests wrote: the N-hash checks say there
       # whether they asserted a frozen value or only dumped.
-      - name: install wheel into clean venv, run smoke suite
+      - name: install wheel into clean venv
         run: |
           python -m venv sv
           if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
           "$VP" -m pip install --quiet dist/*.whl pytest
+      - name: run smoke suite
+        run: |
+          if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
           "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py tests/test_sharpness.py -v -rP --junitxml=../test-lists/pytest.xml
       - name: collect executed Python tests
         run: >

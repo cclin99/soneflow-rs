@@ -71,9 +71,10 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v6
+      - name: clean coverage workspace
+        run: cargo llvm-cov clean --workspace
       - name: coverage of the data-free tests
         run: |
-          cargo llvm-cov clean --workspace
           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \\
             --test alpha --test beta \\
             --test gamma
@@ -82,6 +83,8 @@ jobs:
             --test hash_gate -- --nocapture
           cargo llvm-cov --no-report --release -p soneflow --features internals \\
             --test annexb_validator -- --skip csv_
+      - name: FFI coverage and lcov report
+        run: |
           cargo llvm-cov --no-report --release -p soneflow-ffi
           cargo llvm-cov report --release --lcov --output-path lcov.info
 
@@ -91,15 +94,19 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: python tools/fnmetrics.py --check
+      - name: clean coverage workspace
+        run: cargo llvm-cov clean --workspace
       - name: coverage of the data-free tests
         run: |
-          cargo llvm-cov clean --workspace
           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \\
             --test alpha --test beta --test gamma
           cargo llvm-cov --no-report --release -p soneflow --features internals \\
             --test hash_gate -- --nocapture
           cargo llvm-cov --no-report --release -p soneflow --features internals \\
             --test annexb_validator -- --skip csv_
+      - name: FFI coverage and lcov report
+        run: |
+          cargo llvm-cov --no-report --release -p soneflow-ffi
           cargo llvm-cov report --release --lcov --output-path lcov.info
 
   tools:
@@ -118,12 +125,22 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v6
-      - name: install wheel into clean venv, run smoke suite
+      - name: install wheel into clean venv
         run: |
           python -m venv sv
           if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
           "$VP" -m pip install --quiet dist/*.whl pytest
+      - name: run smoke suite
+        run: |
+          if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
           "$VP" -m pytest tests/test_smoke.py tests/test_stream.py -v -rP --junitxml=../test-lists/pytest.xml
+
+  contracts:
+    runs-on: ubuntu-latest
+    needs: [test, py]
+    steps:
+      - uses: actions/checkout@v6
+      - run: python tools/contract_tests.py --lists test-lists
 """
 
 LOCAL_RUST = ["annexb", "golden_core", "golden_dsp", "golden_zwst", "golden_zwtv", "stream_golden"]
@@ -298,8 +315,8 @@ class CiTestListGate(unittest.TestCase):
 
     def test_pytest_step_allowed_to_fail_is_rejected(self):
         """Given the pytest step with `continue-on-error`, then the check rejects it."""
-        self.mutate("      - name: install wheel into clean venv, run smoke suite\n",
-                    "      - name: install wheel into clean venv, run smoke suite\n"
+        self.mutate("      - name: run smoke suite\n",
+                    "      - name: run smoke suite\n"
                     "        continue-on-error: true\n")
         self.assert_parse_error("continue-on-error:", "py")
 
@@ -331,16 +348,23 @@ class CiTestListGate(unittest.TestCase):
 # unlisted file. Each row: (name, [(old, new), ...], files to add, exit codes).
 UNITTEST_TWO = "      - run: python -m unittest -v tools/test_two.py\n"
 PYTEST_TAIL = "--junitxml=../test-lists/pytest.xml\n"
-PIP_LINE = '          "$VP" -m pip install'
+PYTEST_STEP = "      - name: run smoke suite\n"
 PYTEST_LINE = '          "$VP" -m pytest'
+PY_IF_LINE = "          if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi\n"
 TOOLS_HEAD = "  tools:\n    runs-on: ubuntu-latest\n"
 TEST_MATRIX = "    strategy:\n      matrix:\n        os: [ubuntu-latest]\n"
 HASH_RUN = "      - run: cargo test --test hash_gate -- --nocapture\n"
 ANNEX_RUN = "      - run: cargo test --test annexb_validator -- --skip csv_\n"
+COLLECT_INT = ("      - name: collect integration tests\n"
+               "        run: >\n"
+               "          python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl\n")
 COV_HASH = ("# hash_gate on its own with --nocapture.\n          cargo llvm-cov --no-report --release -p soneflow "
             "--features internals \\\n            --test hash_gate -- --nocapture\n")
 COV_GAMMA = "            --test gamma\n          # hash_gate"
+COV_FIRST = ("          cargo llvm-cov --no-report --release -p soneflow --features internals --lib \\\n"
+             "            --test alpha --test beta \\\n")
 ARCH_NEEDS = "    needs: coverage-aarch64\n"
+CONTRACTS_TAIL = "      - run: python tools/contract_tests.py --lists test-lists\n"
 NEW_TOOL = ["tools/test_three.py"]
 NEW_PY = ["soneflow-py/tests/test_new.py"]
 
@@ -375,18 +399,16 @@ BYPASS_CASES = [
     ("unknown_key_on_step", [(UNITTEST_TWO, "      - timeout-minutes: 5\n        run: python -m unittest -v tools/test_two.py\n")],
      [], {2}),
     # The same class: a shell or environment that changes what the run does.
-    ("shell_override_on_step", [("      - name: install wheel into clean venv, run smoke suite\n",
-                                 "      - name: install wheel into clean venv, run smoke suite\n        shell: echo {0}\n")],
-     [], {2}),
+    ("shell_override_on_step", [(PYTEST_STEP, PYTEST_STEP + "        shell: echo {0}\n")], [], {2}),
     ("default_shell_not_bash", [("        shell: bash\n", "        shell: echo {0}\n")], [], {2}),
     ("top_level_env", [("\njobs:\n", "\nenv:\n  PATH: /tmp\n\njobs:\n")], [], {2}),
     # The same class: other lines of the step keep the test command from running.
-    ("exit_before_pytest", [(PIP_LINE, "          exit 0\n" + PIP_LINE)], [], {2}),
+    ("exit_before_pytest", [(PYTEST_LINE, "          exit 0\n" + PYTEST_LINE)], [], {2}),
     ("heredoc_around_pytest", [(PYTEST_LINE, "          cat <<EOF\n" + PYTEST_LINE),
                                (PYTEST_TAIL, PYTEST_TAIL + "          EOF\n")], [], {2}),
     ("if_around_pytest", [(PYTEST_LINE, "          if false; then\n" + PYTEST_LINE),
                           (PYTEST_TAIL, PYTEST_TAIL + "          fi\n")], [], {2}),
-    ("interpreter_variable_reassigned", [(PIP_LINE, "          VP=echo\n" + PIP_LINE)], [], {2}),
+    ("interpreter_variable_reassigned", [(PYTEST_LINE, "          VP=echo\n" + PYTEST_LINE)], [], {2}),
     # Fourth round: a job key's value written on its own line, and cargo
     # arguments that keep a counted test from running.
     ("defaults_flow_shell", [(TOOLS_HEAD, TOOLS_HEAD + '    defaults: {run: {shell: "echo {0}"}}\n')], [], {2}),
@@ -403,11 +425,97 @@ BYPASS_CASES = [
     ("annexb_extra_skip", [(ANNEX_RUN, ANNEX_RUN[:-1] + " --skip _\n")], [], {2}),
     ("llvm_cov_no_run", [(COV_HASH, COV_HASH.replace("--test hash_gate", "--no-run --test hash_gate"))], [], {2}),
     ("llvm_cov_harness_filter", [(COV_GAMMA, COV_GAMMA.replace("--test gamma", "--test gamma -- zz"))], [], {2}),
+    # Fifth round (R4-U1): non-counted commands mixed into a counted step must
+    # all be rejected — counted steps hold only their own counted commands.
+    ("r4u1_python_c_before_unittest",
+     [(UNITTEST_TWO,
+       "      - run: |\n"
+       "          python -c \"open('tools/test_two.py', 'w').close()\"\n"
+       "          python -m unittest -v tools/test_two.py\n")], [], {2}),
+    ("r4u1_cargo_runner_before_unittest",
+     [(UNITTEST_TWO,
+       "      - run: |\n"
+       "          cargo test --lib -p soneflow --config 'target.x86_64-unknown-linux-gnu.runner=[\"python\",\"-c\",\"pass\"]'\n"
+       "          python -m unittest -v tools/test_two.py\n")], [], {2}),
+    ("r4u1_python_c_before_cargo_test",
+     [(HASH_RUN,
+       "      - run: |\n"
+       "          python -c \"open('tests/hash_gate.rs', 'w').close()\"\n"
+       "          cargo test --test hash_gate -- --nocapture\n")], [], {2}),
+    ("r4u1_cargo_lib_in_cargo_test_step",
+     [(HASH_RUN,
+       "      - run: |\n"
+       "          cargo test --lib\n"
+       "          cargo test --test hash_gate -- --nocapture\n")], [], {2}),
+    ("r4u1_python_c_before_collect",
+     [(COLLECT_INT,
+       "      - name: collect integration tests\n"
+       "        run: |\n"
+       "          python -c \"pass\"\n"
+       "          python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl "
+       "--platform ${{ matrix.os }} --step integration -- --test alpha --test gamma\n"),
+      ("          --platform ${{ matrix.os }} --step integration -- --test alpha --test gamma\n", "")], [], {2}),
+    ("r4u1_llvm_cov_clean_in_coverage_step",
+     [(COV_FIRST, "          cargo llvm-cov clean --workspace\n" + COV_FIRST)], [], {2}),
+    ("r4u1_llvm_cov_ffi_in_coverage_step",
+     [(COV_FIRST, "          cargo llvm-cov --no-report --release -p soneflow-ffi\n" + COV_FIRST)], [], {2}),
+    ("r4u1_pip_install_in_pytest_step",
+     [(PYTEST_LINE, '          "$VP" -m pip install --quiet dist/*.whl pytest\n' + PYTEST_LINE)], [], {2}),
+    ("r4u1_venv_in_pytest_step",
+     [(PYTEST_LINE, "          python -m venv sv\n" + PYTEST_LINE)], [], {2}),
+    ("r4u1_python_c_in_pytest_step",
+     [(PYTEST_LINE, '          "$VP" -c "open(\'tests/test_smoke.py\', \'w\').close()"\n' + PYTEST_LINE)], [], {2}),
+    ("if_assign_cmd_sub_in_cond",
+     [(PYTEST_STEP + "        run: |\n" + PY_IF_LINE,
+       PYTEST_STEP + "        run: |\n"
+       "          if [ -x $(python) ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi\n")], [], {2}),
+    ("if_assign_in_tools_step",
+     [(UNITTEST_TWO,
+       "      - run: |\n"
+       "          if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi\n"
+       "          python -m unittest -v tools/test_two.py\n")], [], {2}),
+    ("if_assign_after_pytest",
+     [(PYTEST_TAIL, PYTEST_TAIL + PY_IF_LINE)], [], {2}),
+    # Structural YAML-override and argument-hardening cases (same threat scope).
+    ("duplicate_top_level_jobs",
+     [(CONTRACTS_TAIL, CONTRACTS_TAIL + "\njobs:\n  noop:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n")],
+     [], {2}),
+    ("quoted_duplicate_job_after_unchecked",
+     [(CONTRACTS_TAIL, CONTRACTS_TAIL + '  "tools":\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n')],
+     [], {2}),
+    ("duplicate_steps_in_job",
+     [(UNITTEST_TWO, UNITTEST_TWO + "    steps:\n      - run: echo ok\n")], [], {2}),
+    ("duplicate_run_in_step",
+     [(UNITTEST_TWO, UNITTEST_TWO + "        run: echo ok\n")], [], {2}),
+    ("duplicate_defaults_in_job",
+     [("        shell: bash\n",
+       "        shell: bash\n    defaults:\n      run:\n        shell: bash\n")], [], {2}),
+    ("duplicate_shell_in_defaults",
+     [("        shell: bash\n", "        shell: bash\n        shell: bash\n")], [], {2}),
+    ("working_directory_on_counted_step",
+     [(UNITTEST_TWO, "      - working-directory: /tmp\n        run: python -m unittest -v tools/test_two.py\n")],
+     [], {2}),
+    ("working_directory_on_tools_job",
+     [(TOOLS_HEAD, TOOLS_HEAD + "    defaults:\n      run:\n        working-directory: soneflow\n")], [], {2}),
+    ("collect_extra_flag",
+     [("--step integration --", "--step integration --bogus --")], [], {2}),
+    ("pytest_junitxml_shell_var",
+     [("--junitxml=../test-lists/pytest.xml", "--junitxml=$OUT")], [], {2}),
+    ("tab_indentation_in_ci",
+     [(TOOLS_HEAD, "  tools:\n\truns-on: ubuntu-latest\n")], [], {2}),
+    ("bare_dash_step_item",
+     [(UNITTEST_TWO, "      -\n        if: false\n        run: python -m unittest -v tools/test_two.py\n")], [], {2}),
 ]
 
-# A plain form the gate must keep accepting.
+# Plain forms the gate must keep accepting.
 ACCEPTED_CASES = [
     ("needs_flow_list_of_checked_job", [(ARCH_NEEDS, "    needs: [coverage-aarch64]\n")]),
+    ("two_unittest_commands_in_one_step",
+     [(UNITTEST_TWO, ""),
+      ("      - run: python -m unittest -v tools/test_one.py tools/test_ci_test_lists.py\n",
+       "      - run: |\n"
+       "          python -m unittest -v tools/test_one.py tools/test_ci_test_lists.py\n"
+       "          python -m unittest -v tools/test_two.py\n")]),
 ]
 
 
