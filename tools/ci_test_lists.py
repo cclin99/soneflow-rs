@@ -61,8 +61,9 @@ tools, py):
   `cargo llvm-cov clean` or `report`) are permitted in a counted step. The
   only non-test line allowed is the `py` job's single leading POSIX
   interpreter-choice line (`if [ -x <p1> ]; then <V>=<p1>; else <V>=<p2>; fi`
-  with the `-x` path equal to `<p1>`, both paths matching PY_PATH_RE, and the
-  same variable used by `-m pytest`), which executes no external program;
+  with the `-x` path equal to `<p1>` and both paths matching PY_PATH_RE),
+  which executes no external program; `-m pytest` then runs from a path
+  matching PY_PATH_RE or from the variable set on that line;
 - no shell operators (`;`, `&&`, `||`, `|`, `&`, `<`, `>`, parentheses),
   `$(...)` or backticks, and no `#` after a command; a whole comment line in
   a literal (`|`) block (outside a `\` continuation) is skipped, as the shell
