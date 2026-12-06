@@ -323,5 +323,82 @@ class CiTestListGate(unittest.TestCase):
         self.assertEqual(code, 0, out.getvalue())
 
 
+# Forms that could count a test as run although CI would not run it (second
+# acceptance round: B2 shell boundaries, B3 YAML keys; plus the same class
+# found before the third round). The gate accepts only the plain forms ci.yml
+# uses, so each of these must be rejected: exit 2, or exit 1 where the form
+# simply hides the command from the parser and the rule then reports the
+# unlisted file. Each row: (name, [(old, new), ...], files to add, exit codes).
+UNITTEST_TWO = "      - run: python -m unittest -v tools/test_two.py\n"
+PYTEST_TAIL = "--junitxml=../test-lists/pytest.xml\n"
+PIP_LINE = '          "$VP" -m pip install'
+PYTEST_LINE = '          "$VP" -m pytest'
+TOOLS_HEAD = "  tools:\n    runs-on: ubuntu-latest\n"
+NEW_TOOL = ["tools/test_three.py"]
+NEW_PY = ["soneflow-py/tests/test_new.py"]
+
+BYPASS_CASES = [
+    # B2: shell control operators after a valid prefix.
+    ("semicolon_after_unittest", [(UNITTEST_TWO, UNITTEST_TWO[:-1] + " ; echo tools/test_three.py\n")], NEW_TOOL, {2}),
+    ("and_after_pytest", [(PYTEST_TAIL, PYTEST_TAIL[:-1] + " && echo tests/test_new.py\n")], NEW_PY, {2}),
+    ("or_after_cargo_test", [("          --test gamma\n      - name: collect integration",
+                              "          --test gamma || true\n      - name: collect integration")], [], {2}),
+    ("pipe_after_unittest", [(UNITTEST_TWO, UNITTEST_TWO[:-1] + " | tee log\n")], [], {2}),
+    ("command_substitution", [(UNITTEST_TWO, UNITTEST_TWO[:-1] + " $(echo tools/test_three.py)\n")], NEW_TOOL, {2}),
+    ("backtick_substitution", [(UNITTEST_TWO, UNITTEST_TWO[:-1] + " `echo tools/test_three.py`\n")], NEW_TOOL, {2}),
+    # Rules added for the third round: comments, folded blocks, arguments.
+    ("trailing_comment", [(UNITTEST_TWO, UNITTEST_TWO[:-1] + " # tools/test_three.py\n")], NEW_TOOL, {2}),
+    ("folded_block_blank_line", [(UNITTEST_TWO, "      - run: >\n          python -m unittest -v tools/test_two.py\n\n"
+                                  "          echo tools/test_three.py\n")], NEW_TOOL, {2}),
+    ("folded_block_more_indented", [(UNITTEST_TWO, "      - run: >\n          python -m unittest -v tools/test_two.py\n"
+                                     "            tools/test_three.py\n")], NEW_TOOL, {2}),
+    ("plain_scalar_continuation", [(UNITTEST_TWO, UNITTEST_TWO + "          tools/test_three.py\n")], NEW_TOOL, {2}),
+    ("unknown_unittest_argument", [(UNITTEST_TWO, UNITTEST_TWO[:-1] + " $FILES\n")], [], {2}),
+    ("unknown_pytest_option", [("-v -rP", "-v -k smoke -rP")], [], {2}),
+    # B3: key forms of a step or job that the gate must not misread.
+    ("quoted_if_on_step", [(UNITTEST_TWO, UNITTEST_TWO + "      - 'if': false\n"
+                            "        run: python -m unittest tools/test_three.py\n")], NEW_TOOL, {2}),
+    ("double_quoted_continue_on_error_on_job", [(TOOLS_HEAD, '  tools:\n    "continue-on-error": true\n'
+                                                 "    runs-on: ubuntu-latest\n")], [], {2}),
+    ("space_before_colon_if_on_job", [(TOOLS_HEAD, "  tools:\n    if : false\n    runs-on: ubuntu-latest\n")], [], {2}),
+    ("escaped_if_on_job", [(TOOLS_HEAD, '  tools:\n    "\\u0069f": false\n    runs-on: ubuntu-latest\n')], [], {2}),
+    ("flow_mapping_step", [(UNITTEST_TWO, UNITTEST_TWO + "      - {if: false, run: python -m unittest tools/test_three.py}\n")],
+     NEW_TOOL, {1, 2}),
+    ("merge_key_on_job", [(TOOLS_HEAD, "  tools:\n    <<: *defaults\n    runs-on: ubuntu-latest\n")], [], {2}),
+    ("unknown_key_on_step", [(UNITTEST_TWO, "      - timeout-minutes: 5\n        run: python -m unittest -v tools/test_two.py\n")],
+     [], {2}),
+    # The same class: a shell or environment that changes what the run does.
+    ("shell_override_on_step", [("      - name: install wheel into clean venv, run smoke suite\n",
+                                 "      - name: install wheel into clean venv, run smoke suite\n        shell: echo {0}\n")],
+     [], {2}),
+    ("default_shell_not_bash", [("        shell: bash\n", "        shell: echo {0}\n")], [], {2}),
+    ("top_level_env", [("\njobs:\n", "\nenv:\n  PATH: /tmp\n\njobs:\n")], [], {2}),
+    # The same class: other lines of the step keep the test command from running.
+    ("exit_before_pytest", [(PIP_LINE, "          exit 0\n" + PIP_LINE)], [], {2}),
+    ("heredoc_around_pytest", [(PYTEST_LINE, "          cat <<EOF\n" + PYTEST_LINE),
+                               (PYTEST_TAIL, PYTEST_TAIL + "          EOF\n")], [], {2}),
+    ("if_around_pytest", [(PYTEST_LINE, "          if false; then\n" + PYTEST_LINE),
+                          (PYTEST_TAIL, PYTEST_TAIL + "          fi\n")], [], {2}),
+    ("interpreter_variable_reassigned", [(PIP_LINE, "          VP=echo\n" + PIP_LINE)], [], {2}),
+]
+
+
+def _bypass_case(mutations, files, codes):
+    def case(self):
+        for old, new in mutations:
+            self.mutate(old, new)
+        for rel in files:
+            self.touch(rel)
+        code, text = self.run_check()
+        self.assertIn(code, codes, text)
+    return case
+
+
+for _name, _mutations, _files, _codes in BYPASS_CASES:
+    _test = _bypass_case(_mutations, _files, _codes)
+    _test.__doc__ = f"Given the `{_name}` form, then the check rejects it instead of passing."
+    setattr(CiTestListGate, f"test_bypass_{_name}", _test)
+
+
 if __name__ == "__main__":
     unittest.main()

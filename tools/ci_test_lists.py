@@ -29,13 +29,38 @@ R6  Every tools/test_*.py is in the merged `python -m unittest` commands of
 R7  Every soneflow-py/tests/test_*.py is in the `py` job's pytest command or
     in LOCAL_ONLY_PY (which must exist and not be in the pytest command).
 
-A list that names one file twice also fails. A command counts as run only
-when it starts with the program that runs it (`cargo test`, `cargo llvm-cov`,
-`python -m unittest`, `"$VP" -m pytest`, `python .../list_tests.py rust`) and
-neither its step nor its job has `if:` or `continue-on-error:`; a command that
-only mentions one of these (for example behind `echo`) or a conditional one is
-a parse error (exit 2), never a pass. ci.yml is read as text with the
-standard library only: the `tools` job has no YAML parser installed.
+A list that names one file twice also fails.
+
+Only the plain forms ci.yml uses are read; anything else is a parse error
+(exit 2), never a pass, so that a test cannot count as run when CI would not
+run it. A step counts when it holds a test command (`cargo test --test`,
+`cargo llvm-cov --test`, `python -m unittest`, `"$VP" -m pytest`,
+`python .../list_tests.py rust`); such a command must start with its program.
+In the checked jobs (test, coverage-aarch64, arch, tools, py):
+
+- the workflow's top-level keys, each job's keys and each counted step's keys
+  are unquoted plain keys from TOP_KEYS, JOB_KEYS and STEP_KEYS (so no `if:`,
+  `continue-on-error:`, `shell:` or `env:` on a counted step, and no quoted,
+  escaped, flow-style or merge keys); a job's `env:` names come from JOB_ENV
+  and its default shell, if set, is bash;
+- every line of a counted step is a plain `cargo` or Python command, or sets
+  a variable to a Python interpreter (VP=..., or the one-line `if [ -x ... ];
+  then VP=...; else VP=...; fi` of the py job); a variable used as the
+  interpreter must be set that way earlier in the step. No shell operators
+  (`;`, `&&`, `||`, `|`, `&`, `<`, `>`, parentheses), `#` comments, `$(...)`
+  or backticks; a folded (`>`) block is one paragraph with even indentation,
+  and a plain value does not continue on the next line;
+- `python -m unittest` takes only `-v` and tools/test_*.py; `-m pytest` only
+  `-v`, `-rP`, `--junitxml=...` and tests/test_*.py.
+
+Known limit: steps that run no test command are not read, so one of them
+could still change the environment (for example PATH through $GITHUB_PATH)
+for a later counted step. The gate catches lists that miss a test file and
+commands written so that a listed test does not run; it does not defend
+against a deliberately altered environment.
+
+ci.yml is read as text with the standard library only: the `tools` job has no
+YAML parser installed.
 """
 from __future__ import annotations
 
@@ -69,11 +94,27 @@ LOCAL_ONLY_PY: dict[str, str] = {
 
 COLLECTED_STEPS = ("integration", "internals", "hash-gate")
 JOB_RE = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
-# The program token of a Python command: python, python3, python3.11, a path
-# to one, or a shell variable holding one ("$VP" in the py job).
-PYTHON_RE = re.compile(r"(?:.*[/\\])?python(?:3(?:\.\d+)?)?(?:\.exe)?|\$\{?[A-Za-z_][A-Za-z0-9_]*\}?")
-# Keys that make a step or job conditional or let it fail without failing CI.
-GUARD_KEYS = ("if:", "continue-on-error:")
+# A Python interpreter named literally: python, python3, python3.11, a path to
+# one, with or without .exe.
+PY_PATH_RE = re.compile(r"(?:[\w.-]+/)*python(?:3(?:\.\d+)?)?(?:\.exe)?")
+# A shell variable used as the program ("$VP" in the py job).
+VAR_RE = re.compile(r"\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?")
+ASSIGN_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)=(.*)")
+# The py job's one-line choice of the venv interpreter.
+IF_ASSIGN_RE = re.compile(r"if \[ -x (\S+) \]; then ([A-Za-z_]\w*)=(\S+); else ([A-Za-z_]\w*)=(\S+); fi")
+KEY_RE = re.compile(r"([a-z][a-z0-9-]*):(?:\s|$)")
+TOP_KEYS = {"name", "on", "jobs"}
+JOB_KEYS = {"runs-on", "needs", "strategy", "env", "defaults", "steps"}
+JOB_ENV = {"HASH_GATE_DUMP_ONLY", "REQUIRE_AVX2"}
+STEP_KEYS = {"name", "id", "run", "working-directory"}
+SHELLS = {"bash"}
+OPERATOR_CHARS = "();<>|&"
+UNITTEST_FILE_RE = re.compile(r"tools/test_[A-Za-z0-9_]+\.py")
+PYTEST_FILE_RE = re.compile(r"tests/test_[A-Za-z0-9_]+\.py")
+MODULE_RULES = {  # module -> (positional pattern, exact flags, flag prefixes)
+    "unittest": (UNITTEST_FILE_RE, {"-v"}, ()),
+    "pytest": (PYTEST_FILE_RE, {"-v", "-rP"}, ("--junitxml=",)),
+}
 BLOCK_INDICATORS = {">", ">-", ">+", "|", "|-", "|+"}
 
 
@@ -84,6 +125,8 @@ class CiParseError(ValueError):
 @dataclass
 class Command:
     tokens: list[str]
+    text: str = ""
+    irregular: str = ""  # why its YAML form is not a plain one, if it is not
 
     @property
     def cargo_args(self) -> list[str]:
@@ -103,6 +146,15 @@ class Lists:
     unittest: list[str] = field(default_factory=list)
     pytest: list[str] = field(default_factory=list)
     feature_uses: list[tuple[str, bool, list[str]]] = field(default_factory=list)  # (where, internals?, tests)
+
+
+def check_top_level(text: str) -> None:
+    for line in text.splitlines():
+        if not line.strip() or line.startswith((" ", "#")):
+            continue
+        m = KEY_RE.match(line)
+        if not m or m.group(1) not in TOP_KEYS:
+            raise CiParseError(f"top-level line {line!r}: only plain keys {sorted(TOP_KEYS)} are read")
 
 
 def split_jobs(text: str) -> dict[str, list[str]]:
@@ -155,9 +207,9 @@ def split_steps(job: str, lines: list[str]) -> list[list[str]]:
     return steps
 
 
-def command(text: str) -> Command:
+def command(text: str, irregular: str = "") -> Command:
     try:
-        return Command(shlex.split(text))
+        return Command(shlex.split(text), text, irregular)
     except ValueError as exc:
         raise CiParseError(f"cannot split shell command {text!r}: {exc}") from None
 
@@ -171,16 +223,25 @@ def step_commands(step: list[str]) -> list[Command]:
             break
     else:
         return []
-    if value not in BLOCK_INDICATORS:
-        return [command(value)] if value else []
-    body = []
+    raw = []
     for line in step[i + 1 :]:
         if line.strip() and indent(line) <= key_indent:
             break
-        body.append(line.strip())
+        raw.append(line)
+    while raw and not raw[-1].strip():
+        raw.pop()
+    if value not in BLOCK_INDICATORS:
+        irregular = "the value continues on the next line" if raw else ""
+        return [command(value, irregular)] if value else []
+    body = [line.strip() for line in raw]
     if value.startswith(">"):
+        irregular = ""
+        if any(not part for part in body):
+            irregular = "the folded block has a blank line, which keeps a line break"
+        elif len({indent(line) for line in raw}) > 1:
+            irregular = "the folded block is unevenly indented, which keeps a line break"
         joined = " ".join(part for part in body if part)
-        return [command(joined)] if joined else []
+        return [command(joined, irregular)] if joined else []
     commands: list[Command] = []
     pending = ""
     for part in body:
@@ -231,8 +292,13 @@ def module_args(cmd: Command, module: str) -> list[str] | None:
     t = cmd.tokens
     if not any(t[i] == "-m" and t[i + 1] == module for i in range(len(t) - 1)):
         return None
-    if len(t) >= 3 and PYTHON_RE.fullmatch(t[0]) and t[1:3] == ["-m", module]:
-        return [a for a in t[3:] if not a.startswith("-")]
+    if len(t) >= 3 and is_python(t[0]) and t[1:3] == ["-m", module]:
+        pattern, flags, prefixes = MODULE_RULES[module]
+        for arg in t[3:]:
+            if not (pattern.fullmatch(arg) or arg in flags or arg.startswith(prefixes)):
+                raise CiParseError(f"{' '.join(t)!r}: `{arg}` is not a test file ({pattern.pattern}) "
+                                   f"or a known option of `-m {module}`")
+        return [a for a in t[3:] if pattern.fullmatch(a)]
     raise CiParseError(f"cannot tell whether {' '.join(t)!r} runs `{module}`: "
                        f"write it as `python -m {module} ...` at the start of its own line")
 
@@ -243,38 +309,111 @@ def is_collect(cmd: Command) -> bool:
     t = cmd.tokens
     if not any(Path(a).name == "list_tests.py" for a in t):
         return False
-    if len(t) >= 3 and PYTHON_RE.fullmatch(t[0]) and Path(t[1]).name == "list_tests.py":
+    if len(t) >= 3 and is_python(t[0]) and Path(t[1]).name == "list_tests.py":
         return t[2] == "rust"
     raise CiParseError(f"cannot tell whether {' '.join(t)!r} runs list_tests.py: "
                        "write it as `python .../list_tests.py ...` at the start of its own line")
 
 
-def guards(lines: list[str]) -> list[str]:
-    """The GUARD_KEYS set on the first key level of a step or job body."""
+def is_python(token: str) -> bool:
+    return bool(PY_PATH_RE.fullmatch(token) or VAR_RE.fullmatch(token))
+
+
+def shell_problem(cmd: Command) -> str:
+    """Why a logical line is not one plain command, or "" if it is."""
+    if cmd.irregular:
+        return cmd.irregular
+    if "`" in cmd.text or "$(" in cmd.text:
+        return "command substitution"
+    lexer = shlex.shlex(cmd.text, posix=True, punctuation_chars=OPERATOR_CHARS)
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    try:
+        tokens = list(lexer)
+    except ValueError as exc:
+        return f"cannot split it: {exc}"
+    for token in tokens:
+        if token and all(c in OPERATOR_CHARS for c in token):
+            return f"shell operator `{token}`"
+        if token.startswith("#"):
+            return "a `#` comment"
+    return ""
+
+
+def step_name(step: list[str]) -> str:
+    return step[0].strip()
+
+
+def first_level_keys(lines: list[str]) -> list[str]:
+    """The non-comment lines on the first key level of a step or job body."""
     keys = [line for line in lines if line.strip() and not line.strip().startswith("#")]
-    if not keys:
-        return []
-    level = indent(keys[0])
-    return [line.strip().split(":", 1)[0] + ":" for line in keys
-            if indent(line) == level and line.strip().startswith(GUARD_KEYS)]
+    return [line for line in keys if indent(line) == indent(keys[0])] if keys else []
 
 
-def require_unconditional(job: str, step: list[str]) -> None:
-    """A step whose commands count as run must always run and fail CI on failure."""
-    found = guards(step)
-    if found:
-        raise CiParseError(f"job `{job}`: a step whose tests count as run has {', '.join(found)} "
-                           f"({step[0].strip()!r}); such a step may not run or may fail silently")
+def require_plain_step(job: str, step: list[str]) -> None:
+    """A counted step: plain keys, and only plain cargo or Python commands."""
+    for line in first_level_keys(step):
+        m = KEY_RE.match(line.strip())
+        if not m or m.group(1) not in STEP_KEYS:
+            raise CiParseError(f"job `{job}`: a step that runs tests has the key line {line.strip()!r}; "
+                               f"only plain keys {sorted(STEP_KEYS)} are read (step {step_name(step)!r})")
+    interpreters: set[str] = set()
+    for cmd in step_commands(step):
+        where = f"job `{job}`, step {step_name(step)!r}: {cmd.text!r}"
+        m = IF_ASSIGN_RE.fullmatch(cmd.text.strip())
+        if m and not cmd.irregular:
+            _, var1, path1, var2, path2 = m.groups()
+            if var1 != var2 or not (PY_PATH_RE.fullmatch(path1) and PY_PATH_RE.fullmatch(path2)):
+                raise CiParseError(f"{where}: may only set one variable to a Python interpreter")
+            interpreters.add(var1)
+            continue
+        problem = shell_problem(cmd)
+        if problem:
+            raise CiParseError(f"{where}: a step that runs tests holds only plain commands ({problem})")
+        first = cmd.tokens[0]
+        m = ASSIGN_RE.fullmatch(first)
+        if m and len(cmd.tokens) == 1:
+            if not PY_PATH_RE.fullmatch(m.group(2)):
+                raise CiParseError(f"{where}: may only set a variable to a Python interpreter")
+            interpreters.add(m.group(1))
+            continue
+        var = VAR_RE.fullmatch(first)
+        if first == "cargo" or PY_PATH_RE.fullmatch(first) or (var and var.group(1) in interpreters):
+            continue
+        raise CiParseError(f"{where}: a step that runs tests runs only cargo and Python commands "
+                           f"(`{first}` is neither, or is a variable not set to an interpreter earlier in the step)")
 
 
 def require_job(jobs: dict[str, list[str]], name: str) -> list[list[str]]:
     if name not in jobs:
         raise CiParseError(f"job `{name}` not found")
-    found = guards(jobs[name])
-    if found:
-        raise CiParseError(f"job `{name}` has {', '.join(found)}; its tests count as run, "
-                           "so it must always run and fail CI on failure")
-    return split_steps(name, jobs[name])
+    lines = jobs[name]
+    level = first_level_keys(lines)
+    for line in level:
+        m = KEY_RE.match(line.strip())
+        if not m or m.group(1) not in JOB_KEYS:
+            raise CiParseError(f"job `{name}` has the key line {line.strip()!r}; "
+                               f"only plain keys {sorted(JOB_KEYS)} are read")
+    for key_line in level:
+        key = key_line.strip().split(":", 1)[0]
+        if key not in ("env", "defaults"):
+            continue
+        at = lines.index(key_line)
+        for line in lines[at + 1 :]:
+            if line.strip() and not line.strip().startswith("#") and indent(line) <= indent(key_line):
+                break
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            if key == "env" and indent(line) > indent(key_line):
+                env = re.match(r"([A-Za-z_][A-Za-z0-9_]*):(?:\s|$)", stripped)
+                if not env or env.group(1) not in JOB_ENV:
+                    raise CiParseError(f"job `{name}`: env line {stripped!r}; only {sorted(JOB_ENV)} are read")
+            if key == "defaults" and stripped.startswith("shell"):
+                shell = re.fullmatch(r"shell:\s*(\S+)", stripped)
+                if not shell or shell.group(1) not in SHELLS:
+                    raise CiParseError(f"job `{name}`: default {stripped!r}; only shell {sorted(SHELLS)} is read")
+    return split_steps(name, lines)
 
 
 def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
@@ -285,7 +424,7 @@ def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
                 names = test_names(cmd.cargo_args)
                 if not names or "--ignored" in cmd.harness_args:
                     continue  # --lib, --doc, --example; or a rerun of ignored tests only
-                require_unconditional("test", step)
+                require_plain_step("test", step)
                 internals = has_internals(cmd.cargo_args)
                 lists.feature_uses.append(("test job: cargo test " + " ".join(cmd.cargo_args[2:]), internals, names))
                 if internals:
@@ -300,7 +439,7 @@ def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
                     raise CiParseError(f"test job: more than one `{kind}` cargo test step")
                 runs[kind] = names
             elif is_collect(cmd):
-                require_unconditional("test", step)
+                require_plain_step("test", step)
                 t = cmd.tokens
                 if "--step" not in t or t.index("--step") + 1 >= len(t):
                     raise CiParseError("test job: a list_tests.py rust step has no --step")
@@ -323,7 +462,7 @@ def parse_coverage(job: str, steps: list[list[str]], lists: Lists) -> None:
     for step in steps:
         cmds = [c for c in step_commands(step) if is_cargo(c, "llvm-cov") and test_names(c.cargo_args)]
         if cmds:
-            require_unconditional(job, step)
+            require_plain_step(job, step)
             found.append(cmds)
     if len(found) != 1:
         raise CiParseError(f"job `{job}`: expected one step with `cargo llvm-cov ... --test`, found {len(found)}")
@@ -336,6 +475,7 @@ def parse_coverage(job: str, steps: list[list[str]], lists: Lists) -> None:
 
 
 def parse_ci(text: str) -> Lists:
+    check_top_level(text)
     jobs = split_jobs(text)
     lists = Lists()
     parse_test_job(require_job(jobs, "test"), lists)
@@ -345,7 +485,7 @@ def parse_ci(text: str) -> Lists:
         for cmd in step_commands(step):
             args = module_args(cmd, "unittest")
             if args is not None:
-                require_unconditional("tools", step)
+                require_plain_step("tools", step)
                 lists.unittest += args
     if not lists.unittest:
         raise CiParseError("job `tools`: no `python -m unittest` command found")
@@ -354,7 +494,7 @@ def parse_ci(text: str) -> Lists:
         for cmd in step_commands(step):
             args = module_args(cmd, "pytest")
             if args is not None:
-                require_unconditional("py", step)
+                require_plain_step("py", step)
                 pytest.append(args)
     if len(pytest) != 1:
         raise CiParseError(f"job `py`: expected one `-m pytest` command, found {len(pytest)}")
