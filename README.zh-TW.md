@@ -2,6 +2,13 @@
 
 **即時串流心理聲學引擎**
 
+[![Release](https://img.shields.io/github/v/release/cclin99/soneflow-rs?color=blue)](https://github.com/cclin99/soneflow-rs/releases/latest)
+[![License](https://img.shields.io/github/license/cclin99/soneflow-rs)](LICENSE)
+[![Rust 1.88+](https://img.shields.io/badge/Rust-1.88%2B-CE422B?logo=rust&logoColor=white)](soneflow/)
+[![C ABI](https://img.shields.io/badge/C-ABI-555555?logo=c&logoColor=white)](soneflow-ffi/)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](soneflow-py/)
+[![Listed in LISQM](https://img.shields.io/badge/listed_in-LISQM-25c59b?labelColor=0f7d60)](https://zhenxianli.github.io/LISQM/projects/soneflow.html)
+
 繁體中文 | [English](README.md)
 
 這是一個以 AI 協作開發的 ISO 532-1:2017 Zwicker 響度 Rust 引擎，希望在 dBFS、LUFS 與 dB SPL 之外，增加一個描述聽感響度的可觀測面向。
@@ -362,6 +369,11 @@ ISO 532-1 Annex B 的測試訊號與參考值隨標準授權，不在本 repo �
 - [ISO 532-1:2017 catalogue entry](https://www.iso.org/standard/63077.html)
 
 研究或衍生驗證工作若使用 MoSQITo，請依其官方文件與 repository citation metadata 正確引用。本專案與 MoSQITo 無隸屬關係，也未獲其背書。
+
+也感謝 Zhenxian Li 維護的 **LISQM**（List of Implementations of Sound Quality Metrics）收錄 soneflow。LISQM 依標準版本整理開源心理聲學與音質指標的實作，並列出各實作公開的驗證，方便使用者比較。本專案與 LISQM 無隸屬關係。
+
+- [LISQM 上的 soneflow](https://zhenxianli.github.io/LISQM/projects/soneflow.html)
+- [LISQM repository](https://github.com/ZhenxianLi/LISQM)
 
 ## 敬邀協作與專家審查
 

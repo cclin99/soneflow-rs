@@ -2,6 +2,13 @@
 
 **Real-time streaming psychoacoustic engine**
 
+[![Release](https://img.shields.io/github/v/release/cclin99/soneflow-rs?color=blue)](https://github.com/cclin99/soneflow-rs/releases/latest)
+[![License](https://img.shields.io/github/license/cclin99/soneflow-rs)](LICENSE)
+[![Rust 1.88+](https://img.shields.io/badge/Rust-1.88%2B-CE422B?logo=rust&logoColor=white)](soneflow/)
+[![C ABI](https://img.shields.io/badge/C-ABI-555555?logo=c&logoColor=white)](soneflow-ffi/)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](soneflow-py/)
+[![Listed in LISQM](https://img.shields.io/badge/listed_in-LISQM-25c59b?labelColor=0f7d60)](https://zhenxianli.github.io/LISQM/projects/soneflow.html)
+
 [繁體中文](README.zh-TW.md) | English
 
 An AI-assisted Rust engine for ISO 532-1:2017 Zwicker loudness, built to add a perceptual-loudness view alongside dBFS, LUFS, and dB SPL monitoring.
@@ -362,6 +369,11 @@ This project gratefully acknowledges **MoSQITo**, its maintainers, contributors,
 - [ISO 532-1:2017 catalogue entry](https://www.iso.org/standard/63077.html)
 
 Please cite MoSQITo in research or derived validation work according to its documentation and repository citation metadata. soneflow is not affiliated with or endorsed by the MoSQITo project.
+
+Thanks also to **LISQM** (List of Implementations of Sound Quality Metrics), maintained by Zhenxian Li, for listing soneflow in its catalogue of open-source psychoacoustic and sound quality implementations. LISQM tracks each implementation by standard edition and by the validation it reports, which helps users compare implementations. soneflow is not affiliated with LISQM.
+
+- [soneflow on LISQM](https://zhenxianli.github.io/LISQM/projects/soneflow.html)
+- [LISQM repository](https://github.com/ZhenxianLi/LISQM)
 
 ## Contributing and expert review
 

@@ -6,6 +6,14 @@ All notable changes to this project will be documented here. The project follows
 This repository restarts the version series at 0.1.0. Earlier development
 happened in a private repository and is not published.
 
+## Unreleased
+
+### Documentation
+
+- The READMEs show badges for the latest release, the licence, the supported
+  languages (Rust 1.88+, C ABI, Python 3.9+) and the LISQM listing, and thank
+  LISQM for listing soneflow.
+
 ## 0.4.0 - 2026-12-06
 
 DIN 45692 sharpness, in Rust (batch and stream), through the C ABI and in
