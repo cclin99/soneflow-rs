@@ -20,8 +20,10 @@ happened in a private repository and is not published.
   version, 1.88, on Linux x86-64 and Linux aarch64: all targets, and
   `soneflow` with `internals`.
 - CI checks the hand-written test lists (`tools/ci_test_lists.py`): a new
-  test file must be listed in CI or added to the script's local-only list
-  with its reason, and the lists of the jobs must agree.
+  test file must be listed in a CI command that runs it, and the lists of
+  the jobs must agree. Rust and Python binding tests that cannot run in CI
+  go into the script's local-only list with their reason; tools tests have
+  no local-only option.
 - CI checks dependency licences against an allow list of permissive
   licences (`cargo deny`).
 - CI downloads artifacts with `actions/download-artifact` v7, which runs on
