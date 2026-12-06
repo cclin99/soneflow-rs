@@ -1,8 +1,19 @@
-# CI checks advisories, bans and sources; license policy is handled separately.
+# CI checks advisories, bans, licenses and sources.
 [advisories]
 
 [bans]
 multiple-versions = "warn"
+
+[licenses]
+# Permissive licenses only (no GPL family). Applies to every crate in the
+# dependency graph, dev-dependencies included.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "Unicode-3.0",
+]
 
 [sources]
 unknown-registry = "deny"
