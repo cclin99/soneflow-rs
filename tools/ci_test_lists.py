@@ -29,7 +29,12 @@ R6  Every tools/test_*.py is in the merged `python -m unittest` commands of
 R7  Every soneflow-py/tests/test_*.py is in the `py` job's pytest command or
     in LOCAL_ONLY_PY (which must exist and not be in the pytest command).
 
-A list that names one file twice also fails. ci.yml is read as text with the
+A list that names one file twice also fails. A command counts as run only
+when it starts with the program that runs it (`cargo test`, `cargo llvm-cov`,
+`python -m unittest`, `"$VP" -m pytest`, `python .../list_tests.py rust`) and
+neither its step nor its job has `if:` or `continue-on-error:`; a command that
+only mentions one of these (for example behind `echo`) or a conditional one is
+a parse error (exit 2), never a pass. ci.yml is read as text with the
 standard library only: the `tools` job has no YAML parser installed.
 """
 from __future__ import annotations
@@ -64,6 +69,11 @@ LOCAL_ONLY_PY: dict[str, str] = {
 
 COLLECTED_STEPS = ("integration", "internals", "hash-gate")
 JOB_RE = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
+# The program token of a Python command: python, python3, python3.11, a path
+# to one, or a shell variable holding one ("$VP" in the py job).
+PYTHON_RE = re.compile(r"(?:.*[/\\])?python(?:3(?:\.\d+)?)?(?:\.exe)?|\$\{?[A-Za-z_][A-Za-z0-9_]*\}?")
+# Keys that make a step or job conditional or let it fail without failing CI.
+GUARD_KEYS = ("if:", "continue-on-error:")
 BLOCK_INDICATORS = {">", ">-", ">+", "|", "|-", "|+"}
 
 
@@ -215,17 +225,55 @@ def is_cargo(cmd: Command, sub: str) -> bool:
 
 
 def module_args(cmd: Command, module: str) -> list[str] | None:
-    """Positional arguments after `-m <module>`, or None if not that module."""
+    """Positional arguments of `<python> -m <module> ...`; None if the command
+    does not mention `-m <module>`. A command that mentions it anywhere else
+    (behind `echo`, after `&&`, ...) cannot be told to run it: parse error."""
     t = cmd.tokens
-    for i in range(len(t) - 1):
-        if t[i] == "-m" and t[i + 1] == module:
-            return [a for a in t[i + 2 :] if not a.startswith("-")]
-    return None
+    if not any(t[i] == "-m" and t[i + 1] == module for i in range(len(t) - 1)):
+        return None
+    if len(t) >= 3 and PYTHON_RE.fullmatch(t[0]) and t[1:3] == ["-m", module]:
+        return [a for a in t[3:] if not a.startswith("-")]
+    raise CiParseError(f"cannot tell whether {' '.join(t)!r} runs `{module}`: "
+                       f"write it as `python -m {module} ...` at the start of its own line")
+
+
+def is_collect(cmd: Command) -> bool:
+    """`<python> .../list_tests.py rust ...`; parse error if list_tests.py is
+    only mentioned."""
+    t = cmd.tokens
+    if not any(Path(a).name == "list_tests.py" for a in t):
+        return False
+    if len(t) >= 3 and PYTHON_RE.fullmatch(t[0]) and Path(t[1]).name == "list_tests.py":
+        return t[2] == "rust"
+    raise CiParseError(f"cannot tell whether {' '.join(t)!r} runs list_tests.py: "
+                       "write it as `python .../list_tests.py ...` at the start of its own line")
+
+
+def guards(lines: list[str]) -> list[str]:
+    """The GUARD_KEYS set on the first key level of a step or job body."""
+    keys = [line for line in lines if line.strip() and not line.strip().startswith("#")]
+    if not keys:
+        return []
+    level = indent(keys[0])
+    return [line.strip().split(":", 1)[0] + ":" for line in keys
+            if indent(line) == level and line.strip().startswith(GUARD_KEYS)]
+
+
+def require_unconditional(job: str, step: list[str]) -> None:
+    """A step whose commands count as run must always run and fail CI on failure."""
+    found = guards(step)
+    if found:
+        raise CiParseError(f"job `{job}`: a step whose tests count as run has {', '.join(found)} "
+                           f"({step[0].strip()!r}); such a step may not run or may fail silently")
 
 
 def require_job(jobs: dict[str, list[str]], name: str) -> list[list[str]]:
     if name not in jobs:
         raise CiParseError(f"job `{name}` not found")
+    found = guards(jobs[name])
+    if found:
+        raise CiParseError(f"job `{name}` has {', '.join(found)}; its tests count as run, "
+                           "so it must always run and fail CI on failure")
     return split_steps(name, jobs[name])
 
 
@@ -237,6 +285,7 @@ def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
                 names = test_names(cmd.cargo_args)
                 if not names or "--ignored" in cmd.harness_args:
                     continue  # --lib, --doc, --example; or a rerun of ignored tests only
+                require_unconditional("test", step)
                 internals = has_internals(cmd.cargo_args)
                 lists.feature_uses.append(("test job: cargo test " + " ".join(cmd.cargo_args[2:]), internals, names))
                 if internals:
@@ -250,7 +299,8 @@ def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
                 if kind in runs:
                     raise CiParseError(f"test job: more than one `{kind}` cargo test step")
                 runs[kind] = names
-            elif "list_tests.py" in " ".join(cmd.tokens) and "rust" in cmd.tokens:
+            elif is_collect(cmd):
+                require_unconditional("test", step)
                 t = cmd.tokens
                 if "--step" not in t or t.index("--step") + 1 >= len(t):
                     raise CiParseError("test job: a list_tests.py rust step has no --step")
@@ -273,6 +323,7 @@ def parse_coverage(job: str, steps: list[list[str]], lists: Lists) -> None:
     for step in steps:
         cmds = [c for c in step_commands(step) if is_cargo(c, "llvm-cov") and test_names(c.cargo_args)]
         if cmds:
+            require_unconditional(job, step)
             found.append(cmds)
     if len(found) != 1:
         raise CiParseError(f"job `{job}`: expected one step with `cargo llvm-cov ... --test`, found {len(found)}")
@@ -294,11 +345,17 @@ def parse_ci(text: str) -> Lists:
         for cmd in step_commands(step):
             args = module_args(cmd, "unittest")
             if args is not None:
+                require_unconditional("tools", step)
                 lists.unittest += args
     if not lists.unittest:
         raise CiParseError("job `tools`: no `python -m unittest` command found")
-    pytest = [args for step in require_job(jobs, "py") for cmd in step_commands(step)
-              if (args := module_args(cmd, "pytest")) is not None]
+    pytest = []
+    for step in require_job(jobs, "py"):
+        for cmd in step_commands(step):
+            args = module_args(cmd, "pytest")
+            if args is not None:
+                require_unconditional("py", step)
+                pytest.append(args)
     if len(pytest) != 1:
         raise CiParseError(f"job `py`: expected one `-m pytest` command, found {len(pytest)}")
     lists.pytest = [Path(a).name for a in pytest[0] if a.endswith(".py")]

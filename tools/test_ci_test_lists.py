@@ -259,6 +259,62 @@ class CiTestListGate(unittest.TestCase):
         self.mutate("tools/test_two.py", "tools/test_two.py tools/test_one.py")
         self.assert_fails("duplicate", "test_one.py")
 
+    # A command counts as run only if it runs: it starts with the interpreter
+    # (`python -m unittest`, `"$VP" -m pytest`, `cargo test`), and neither its
+    # step nor its job is conditional or allowed to fail. Anything that only
+    # mentions such a command is a parse error (exit 2), never a pass.
+
+    def assert_parse_error(self, *needles):
+        code, text = self.run_check()
+        self.assertEqual(code, 2, text)
+        for needle in needles:
+            self.assertIn(needle, text)
+        return text
+
+    def test_echoed_unittest_command_is_rejected(self):
+        """Given a new tools test named only in an `echo ... -m unittest` line, then the check rejects it."""
+        self.touch("tools/test_three.py")
+        self.mutate("      - run: python tools/doc_pairs.py --check\n",
+                    "      - run: python tools/doc_pairs.py --check\n"
+                    "      - run: echo python -m unittest tools/test_three.py\n")
+        self.assert_parse_error("unittest", "echo")
+
+    def test_echoed_pytest_command_is_rejected(self):
+        """Given the pytest command behind `echo`, then the check rejects it."""
+        self.mutate('          "$VP" -m pytest', '          echo "$VP" -m pytest')
+        self.assert_parse_error("pytest", "echo")
+
+    def test_echoed_collect_command_is_rejected(self):
+        """Given a list_tests.py collect command behind `echo`, then the check rejects it."""
+        self.mutate("          python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl",
+                    "          echo python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl")
+        self.assert_parse_error("list_tests.py", "echo")
+
+    def test_conditional_unittest_step_is_rejected(self):
+        """Given a unittest step with an `if:` condition, then the check rejects it."""
+        self.mutate("      - run: python -m unittest -v tools/test_two.py\n",
+                    "      - if: false\n        run: python -m unittest -v tools/test_two.py\n")
+        self.assert_parse_error("if:", "tools")
+
+    def test_pytest_step_allowed_to_fail_is_rejected(self):
+        """Given the pytest step with `continue-on-error`, then the check rejects it."""
+        self.mutate("      - name: install wheel into clean venv, run smoke suite\n",
+                    "      - name: install wheel into clean venv, run smoke suite\n"
+                    "        continue-on-error: true\n")
+        self.assert_parse_error("continue-on-error:", "py")
+
+    def test_conditional_cargo_test_step_is_rejected(self):
+        """Given the integration cargo test step with an `if:` condition, then the check rejects it."""
+        self.mutate("      - run: >\n          cargo test\n          --test alpha",
+                    "      - if: false\n        run: >\n          cargo test\n          --test alpha")
+        self.assert_parse_error("if:", "test")
+
+    def test_conditional_job_is_rejected(self):
+        """Given the tools job with a job-level `if:`, then the check rejects it."""
+        self.mutate("  tools:\n    runs-on: ubuntu-latest\n",
+                    "  tools:\n    if: false\n    runs-on: ubuntu-latest\n")
+        self.assert_parse_error("if:", "tools")
+
     def test_real_ci_yml_passes(self):
         """Given the repository's own ci.yml, when checked, then it passes."""
         out = io.StringIO()
