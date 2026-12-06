@@ -253,6 +253,32 @@ jobs:
           baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)
           cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev "$baseline"
 
+  # Minimum supported Rust version: every crate declares rust-version = "1.88"
+  # and the other jobs build on stable, so this job compiles all targets
+  # (library, tests, examples, benches) of the workspace, and soneflow with
+  # `internals`, on 1.88.0 itself. It checks, it does not run tests. Linux
+  # x86_64 and aarch64 cover both architecture-specific code paths; Windows
+  # is confirmed locally at release time, and the only macOS-specific code
+  # is test code.
+  msrv:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: .
+      # soneflow-py's PyO3 build script needs a Python interpreter.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: cargo check --workspace --all-targets --locked
+      - run: cargo check -p soneflow --all-targets --features internals --locked
+
   # Repository tools and documentation rules.
   tools:
     runs-on: ubuntu-latest
