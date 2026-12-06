@@ -14,6 +14,19 @@ happened in a private repository and is not published.
   languages (Rust 1.88+, C ABI, Python 3.9+) and the LISQM listing, and thank
   LISQM for listing soneflow.
 
+### Tools
+
+- CI checks that the workspace builds with the minimum supported Rust
+  version, 1.88, on Linux x86-64 and Linux aarch64: all targets, and
+  `soneflow` with `internals`.
+- CI checks the hand-written test lists (`tools/ci_test_lists.py`): a new
+  test file must be listed in CI or added to the script's local-only list
+  with its reason, and the lists of the jobs must agree.
+- CI checks dependency licences against an allow list of permissive
+  licences (`cargo deny`).
+- CI downloads artifacts with `actions/download-artifact` v7, which runs on
+  Node.js 24.
+
 ## 0.4.0 - 2026-12-06
 
 DIN 45692 sharpness, in Rust (batch and stream), through the C ABI and in

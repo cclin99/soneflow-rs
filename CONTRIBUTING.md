@@ -66,6 +66,12 @@ regenerating reference fixtures. Verify an existing local fixture set with:
 5. Document user-visible changes under `Unreleased` in
    [CHANGELOG.md](CHANGELOG.md).
 
+A new test file (`soneflow/tests/*.rs`, `tools/test_*.py` or
+`soneflow-py/tests/test_*.py`) must be listed in CI
+(`.github/workflows/ci.yml`), or, if it cannot run there, added to the
+local-only list in `tools/ci_test_lists.py` with its reason; otherwise CI
+fails.
+
 When numerical behavior could change, also run the bitwise hash dump and compare
 all four recorded lines exactly:
 
