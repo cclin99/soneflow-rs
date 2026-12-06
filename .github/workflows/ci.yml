@@ -216,7 +216,7 @@ jobs:
             --test annexb_validator -- --skip csv_
           cargo llvm-cov --no-report --release -p soneflow-ffi
           cargo llvm-cov report --release --lcov --output-path lcov.info
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v7
         with:
           name: lcov-aarch64
           path: lcov-aarch64
@@ -407,7 +407,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v7
         with:
           pattern: test-list-*
           path: test-lists
