@@ -87,8 +87,10 @@ or newer.
   step names 0.4.0.
 - The package descriptions of `soneflow` and of the Python binding
   (`soneflow-py/Cargo.toml` and `pyproject.toml`) and the first sentence of
-  the crate README name DIN 45692 sharpness, and `CITATION.cff` lists
-  `DIN 45692` and `sharpness` among its keywords.
+  the crate README name DIN 45692 sharpness, and `CITATION.cff` names it in
+  its title and lists `DIN 45692` and `sharpness` among its keywords.
+- `THIRD_PARTY_NOTICES.md` names MoSQITo 1.2.1 as the comparison reference
+  for DIN 45692 sharpness too.
 
 ### Tools
 

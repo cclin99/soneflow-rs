@@ -6,7 +6,7 @@ soneflow is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
 This project uses MoSQITo 1.2.1 as a reference implementation for the ISO
 532-1 processing flow, constants, boundary behavior, and locally generated
-comparison fixtures.
+comparison fixtures, and as the comparison reference for DIN 45692 sharpness.
 
 - Project: MoSQITo
 - Upstream: https://github.com/Eomys/MoSQITo
