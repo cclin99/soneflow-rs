@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+"""Check the hand-written test lists in .github/workflows/ci.yml.
+
+CI names its test targets one by one (a bare `cargo test` silently skips a
+test whose required-features are off), so a new test file runs in CI only if
+someone adds it to the lists. This gate fails when a test file is in neither
+a CI list nor the local-only list below, and when the lists disagree.
+
+    python tools/ci_test_lists.py --check   # exit 1 on a violation, 2 if ci.yml cannot be read as expected
+    python tools/ci_test_lists.py           # print the lists it found
+
+Rules:
+
+R1  Every soneflow/tests/*.rs (not the common/ or fixtures/ subdirectories)
+    is in a CI list or in LOCAL_ONLY_RUST, not both.
+R2  A test with required-features = ["internals"] in soneflow/Cargo.toml
+    appears only in `cargo test --features internals` steps (or in coverage
+    commands that pass --features internals); a test without it does not
+    appear in an internals step.
+R3  In the `test` job, the integration, internals and hash-gate run lists
+    equal the lists of their `list_tests.py rust` collect steps. The
+    annexb_validator and `--example cli` steps are not compared.
+R4  The coverage lists of `coverage-aarch64` and `arch` (every
+    `cargo llvm-cov ... --test <name>` in the step, merged) are equal, and
+    equal integration + internals + hash-gate + annexb_validator of `test`.
+R5  Every LOCAL_ONLY_RUST entry exists and is in no CI list.
+R6  Every tools/test_*.py is in the merged `python -m unittest` commands of
+    the `tools` job.
+R7  Every soneflow-py/tests/test_*.py is in the `py` job's pytest command or
+    in LOCAL_ONLY_PY (which must exist and not be in the pytest command).
+
+A list that names one file twice also fails. ci.yml is read as text with the
+standard library only: the `tools` job has no YAML parser installed.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import shlex
+import sys
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CI_YML = Path(".github/workflows/ci.yml")
+
+DATA_REASON = "reads data/ (gitignored; see the comment above the integration tests in ci.yml)"
+
+# soneflow/tests/<name>.rs that CI does not run, with the reason.
+LOCAL_ONLY_RUST: dict[str, str] = {
+    "annexb": DATA_REASON,
+    "golden_core": DATA_REASON,
+    "golden_dsp": DATA_REASON,
+    "golden_zwst": DATA_REASON,
+    "golden_zwtv": DATA_REASON,
+    "stream_golden": DATA_REASON,
+}
+
+# soneflow-py/tests/<name> that CI does not run, with the reason.
+LOCAL_ONLY_PY: dict[str, str] = {
+    "test_parity_mosqito.py": "needs a local MoSQITo install and data/annexb",
+}
+
+COLLECTED_STEPS = ("integration", "internals", "hash-gate")
+JOB_RE = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
+BLOCK_INDICATORS = {">", ">-", ">+", "|", "|-", "|+"}
+
+
+class CiParseError(ValueError):
+    """ci.yml does not have the jobs or steps this gate expects."""
+
+
+@dataclass
+class Command:
+    tokens: list[str]
+
+    @property
+    def cargo_args(self) -> list[str]:
+        """Arguments before the first `--` (cargo's own)."""
+        return self.tokens[: self.tokens.index("--")] if "--" in self.tokens else self.tokens
+
+    @property
+    def harness_args(self) -> list[str]:
+        return self.tokens[self.tokens.index("--") + 1 :] if "--" in self.tokens else []
+
+
+@dataclass
+class Lists:
+    runs: dict[str, list[str]] = field(default_factory=dict)  # test job: integration/internals/hash-gate/annexb_validator
+    collects: dict[str, list[str]] = field(default_factory=dict)
+    coverage: dict[str, list[str]] = field(default_factory=dict)  # job -> merged --test list
+    unittest: list[str] = field(default_factory=list)
+    pytest: list[str] = field(default_factory=list)
+    feature_uses: list[tuple[str, bool, list[str]]] = field(default_factory=list)  # (where, internals?, tests)
+
+
+def split_jobs(text: str) -> dict[str, list[str]]:
+    lines = text.splitlines()
+    try:
+        start = next(i for i, line in enumerate(lines) if line.rstrip() == "jobs:")
+    except StopIteration:
+        raise CiParseError("no top-level `jobs:` key") from None
+    jobs: dict[str, list[str]] = {}
+    current = None
+    for line in lines[start + 1 :]:
+        if line and not line.startswith(" ") and not line.startswith("#"):
+            break  # next top-level key
+        m = JOB_RE.match(line)
+        if m:
+            current = m.group(1)
+            if current in jobs:
+                raise CiParseError(f"job `{current}` is defined twice")
+            jobs[current] = []
+        elif current is not None:
+            jobs[current].append(line)
+    return jobs
+
+
+def indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
+def split_steps(job: str, lines: list[str]) -> list[list[str]]:
+    try:
+        at = next(i for i, line in enumerate(lines) if line.strip() == "steps:")
+    except StopIteration:
+        raise CiParseError(f"job `{job}` has no `steps:`") from None
+    base = indent(lines[at])
+    steps: list[list[str]] = []
+    item = None
+    for line in lines[at + 1 :]:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            if steps:
+                steps[-1].append(line)  # comments never end a block scalar early
+            continue
+        if indent(line) <= base:
+            break
+        if stripped.startswith("- ") and (item is None or indent(line) == item):
+            item = indent(line)
+            steps.append([line[:item] + "  " + line[item + 2 :]])
+        elif steps:
+            steps[-1].append(line)
+    return steps
+
+
+def command(text: str) -> Command:
+    try:
+        return Command(shlex.split(text))
+    except ValueError as exc:
+        raise CiParseError(f"cannot split shell command {text!r}: {exc}") from None
+
+
+def step_commands(step: list[str]) -> list[Command]:
+    """The shell commands of a step's `run:` value, one per logical line."""
+    key_indent = indent(step[0])
+    for i, line in enumerate(step):
+        if indent(line) == key_indent and line.strip().startswith("run:"):
+            value = line.strip()[len("run:") :].strip()
+            break
+    else:
+        return []
+    if value not in BLOCK_INDICATORS:
+        return [command(value)] if value else []
+    body = []
+    for line in step[i + 1 :]:
+        if line.strip() and indent(line) <= key_indent:
+            break
+        body.append(line.strip())
+    if value.startswith(">"):
+        joined = " ".join(part for part in body if part)
+        return [command(joined)] if joined else []
+    commands: list[Command] = []
+    pending = ""
+    for part in body:
+        if not pending and (not part or part.startswith("#")):
+            continue
+        if part.endswith("\\"):
+            pending += part[:-1] + " "
+            continue
+        commands.append(command(pending + part))
+        pending = ""
+    if pending:
+        commands.append(command(pending))
+    return commands
+
+
+def test_names(args: list[str]) -> list[str]:
+    names = []
+    for i, arg in enumerate(args):
+        if arg == "--test" and i + 1 < len(args):
+            names.append(args[i + 1])
+        elif arg.startswith("--test="):
+            names.append(arg[len("--test=") :])
+    return names
+
+
+def has_internals(args: list[str]) -> bool:
+    for i, arg in enumerate(args):
+        if arg == "--all-features":
+            return True
+        value = None
+        if arg in ("--features", "-F") and i + 1 < len(args):
+            value = args[i + 1]
+        elif arg.startswith("--features="):
+            value = arg[len("--features=") :]
+        if value is not None and "internals" in re.split(r"[ ,]+", value):
+            return True
+    return False
+
+
+def is_cargo(cmd: Command, sub: str) -> bool:
+    return cmd.tokens[:2] == ["cargo", sub]
+
+
+def module_args(cmd: Command, module: str) -> list[str] | None:
+    """Positional arguments after `-m <module>`, or None if not that module."""
+    t = cmd.tokens
+    for i in range(len(t) - 1):
+        if t[i] == "-m" and t[i + 1] == module:
+            return [a for a in t[i + 2 :] if not a.startswith("-")]
+    return None
+
+
+def require_job(jobs: dict[str, list[str]], name: str) -> list[list[str]]:
+    if name not in jobs:
+        raise CiParseError(f"job `{name}` not found")
+    return split_steps(name, jobs[name])
+
+
+def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
+    runs: dict[str, list[str]] = {}
+    for step in steps:
+        for cmd in step_commands(step):
+            if is_cargo(cmd, "test"):
+                names = test_names(cmd.cargo_args)
+                if not names or "--ignored" in cmd.harness_args:
+                    continue  # --lib, --doc, --example; or a rerun of ignored tests only
+                internals = has_internals(cmd.cargo_args)
+                lists.feature_uses.append(("test job: cargo test " + " ".join(cmd.cargo_args[2:]), internals, names))
+                if internals:
+                    kind = "internals"
+                elif names == ["hash_gate"]:
+                    kind = "hash-gate"
+                elif names == ["annexb_validator"]:
+                    kind = "annexb_validator"
+                else:
+                    kind = "integration"
+                if kind in runs:
+                    raise CiParseError(f"test job: more than one `{kind}` cargo test step")
+                runs[kind] = names
+            elif "list_tests.py" in " ".join(cmd.tokens) and "rust" in cmd.tokens:
+                t = cmd.tokens
+                if "--step" not in t or t.index("--step") + 1 >= len(t):
+                    raise CiParseError("test job: a list_tests.py rust step has no --step")
+                name = t[t.index("--step") + 1]
+                if name in lists.collects:
+                    raise CiParseError(f"test job: collect step `{name}` appears twice")
+                rest = t[t.index("--") + 1 :] if "--" in t else []
+                lists.collects[name] = test_names(rest[: rest.index("--")] if "--" in rest else rest)
+    for kind in (*COLLECTED_STEPS, "annexb_validator"):
+        if kind not in runs:
+            raise CiParseError(f"test job: no `{kind}` cargo test step found")
+    for name in COLLECTED_STEPS:
+        if name not in lists.collects:
+            raise CiParseError(f"test job: no list_tests.py collect step `--step {name}` found")
+    lists.runs = runs
+
+
+def parse_coverage(job: str, steps: list[list[str]], lists: Lists) -> None:
+    found = []
+    for step in steps:
+        cmds = [c for c in step_commands(step) if is_cargo(c, "llvm-cov") and test_names(c.cargo_args)]
+        if cmds:
+            found.append(cmds)
+    if len(found) != 1:
+        raise CiParseError(f"job `{job}`: expected one step with `cargo llvm-cov ... --test`, found {len(found)}")
+    merged = []
+    for cmd in found[0]:
+        names = test_names(cmd.cargo_args)
+        merged += names
+        lists.feature_uses.append((f"{job}: cargo llvm-cov", has_internals(cmd.cargo_args), names))
+    lists.coverage[job] = merged
+
+
+def parse_ci(text: str) -> Lists:
+    jobs = split_jobs(text)
+    lists = Lists()
+    parse_test_job(require_job(jobs, "test"), lists)
+    for job in ("coverage-aarch64", "arch"):
+        parse_coverage(job, require_job(jobs, job), lists)
+    for step in require_job(jobs, "tools"):
+        for cmd in step_commands(step):
+            args = module_args(cmd, "unittest")
+            if args is not None:
+                lists.unittest += args
+    if not lists.unittest:
+        raise CiParseError("job `tools`: no `python -m unittest` command found")
+    pytest = [args for step in require_job(jobs, "py") for cmd in step_commands(step)
+              if (args := module_args(cmd, "pytest")) is not None]
+    if len(pytest) != 1:
+        raise CiParseError(f"job `py`: expected one `-m pytest` command, found {len(pytest)}")
+    lists.pytest = [Path(a).name for a in pytest[0] if a.endswith(".py")]
+    return lists
+
+
+def required_internals(root: Path) -> set[str]:
+    with open(root / "soneflow" / "Cargo.toml", "rb") as f:
+        manifest = tomllib.load(f)
+    return {t["name"] for t in manifest.get("test", []) if "internals" in t.get("required-features", [])}
+
+
+def duplicates(where: str, items: list[str]) -> list[str]:
+    seen, out = set(), []
+    for item in items:
+        if item in seen and item not in out:
+            out.append(item)
+        seen.add(item)
+    return [f"duplicate: {where} lists `{item}` more than once" for item in out]
+
+
+def check(root: Path, lists: Lists) -> list[str]:
+    errors: list[str] = []
+    for kind, names in lists.runs.items():
+        errors += duplicates(f"test job `{kind}` run", names)
+    for kind, names in lists.collects.items():
+        errors += duplicates(f"test job `{kind}` collect step", names)
+    for job, names in lists.coverage.items():
+        errors += duplicates(f"`{job}` coverage", names)
+    errors += duplicates("tools job unittest", lists.unittest)
+    errors += duplicates("py job pytest", lists.pytest)
+
+    ci = {n for names in lists.runs.values() for n in names}
+    ci |= {n for names in lists.coverage.values() for n in names}
+    test_dir = root / "soneflow" / "tests"
+    files = sorted(p.stem for p in test_dir.glob("*.rs"))
+    for name in files:
+        if name not in ci and name not in LOCAL_ONLY_RUST:
+            errors.append(f"R1: soneflow/tests/{name}.rs is in no CI list and not in LOCAL_ONLY_RUST "
+                          "(tools/ci_test_lists.py); list it in ci.yml or add it there with a reason")
+        elif name in ci and name in LOCAL_ONLY_RUST:
+            errors.append(f"R1: soneflow/tests/{name}.rs is both in a CI list and in LOCAL_ONLY_RUST")
+
+    required = required_internals(root)
+    for where, internals, names in lists.feature_uses:
+        for name in names:
+            if name in required and not internals:
+                errors.append(f"R2: `{name}` has required-features internals but is listed without "
+                              f"--features internals ({where})")
+            if name not in required and internals and where.startswith("test job"):
+                errors.append(f"R2: `{name}` has no required-features internals but is in the internals list ({where})")
+
+    for kind in COLLECTED_STEPS:
+        run, collect = set(lists.runs[kind]), set(lists.collects[kind])
+        if run != collect:
+            errors.append(f"R3: test job `{kind}`: run and collect lists differ; only in run: "
+                          f"{sorted(run - collect)}, only in collect: {sorted(collect - run)}")
+
+    expected = {n for kind in (*COLLECTED_STEPS, "annexb_validator") for n in lists.runs[kind]}
+    for job, names in lists.coverage.items():
+        got = set(names)
+        if got != expected:
+            errors.append(f"R4: `{job}` coverage list differs from the test job; missing: "
+                          f"{sorted(expected - got)}, extra: {sorted(got - expected)}")
+
+    for name in LOCAL_ONLY_RUST:
+        if not (test_dir / f"{name}.rs").is_file():
+            errors.append(f"R5: LOCAL_ONLY_RUST entry `{name}` has no soneflow/tests/{name}.rs")
+        if name in ci:
+            errors.append(f"R5: LOCAL_ONLY_RUST entry `{name}` is in a CI list")
+
+    listed = {Path(a).as_posix() for a in lists.unittest}
+    for path in sorted((root / "tools").glob("test_*.py")):
+        rel = f"tools/{path.name}"
+        if rel not in listed:
+            errors.append(f"R6: {rel} is in no `python -m unittest` command of the tools job")
+
+    py_tests = root / "soneflow-py" / "tests"
+    for path in sorted(py_tests.glob("test_*.py")):
+        if path.name not in lists.pytest and path.name not in LOCAL_ONLY_PY:
+            errors.append(f"R7: soneflow-py/tests/{path.name} is in neither the py job's pytest command "
+                          "nor LOCAL_ONLY_PY (tools/ci_test_lists.py)")
+    for name in LOCAL_ONLY_PY:
+        if not (py_tests / name).is_file():
+            errors.append(f"R7: LOCAL_ONLY_PY entry `{name}` has no soneflow-py/tests/{name}")
+        if name in lists.pytest:
+            errors.append(f"R7: LOCAL_ONLY_PY entry `{name}` is in the pytest command")
+    return errors
+
+
+def summary(lists: Lists) -> list[str]:
+    rows = [f"test/{kind}: {len(names)}" for kind, names in lists.runs.items()]
+    rows += [f"{job} coverage: {len(names)}" for job, names in lists.coverage.items()]
+    rows += [f"local-only rust: {len(LOCAL_ONLY_RUST)}",
+             f"tools unittest: {len(lists.unittest)}",
+             f"py pytest: {len(lists.pytest)}, local-only: {len(LOCAL_ONLY_PY)}"]
+    return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="fail on any violation")
+    parser.add_argument("--root", type=Path, default=ROOT, help="repository root (default: parent of tools/)")
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+    try:
+        lists = parse_ci((root / CI_YML).read_text(encoding="utf-8"))
+    except (OSError, CiParseError) as exc:
+        print(f"ci_test_lists: cannot read {CI_YML.as_posix()} as expected: {exc}")
+        return 2
+    if not args.check:
+        for kind, names in lists.runs.items():
+            print(f"test/{kind}: {' '.join(names)}")
+        for job, names in lists.coverage.items():
+            print(f"{job} coverage: {' '.join(names)}")
+        print(f"tools unittest: {' '.join(lists.unittest)}")
+        print(f"py pytest: {' '.join(lists.pytest)}")
+        return 0
+    errors = check(root, lists)
+    for error in errors:
+        print(error)
+    if errors:
+        print(f"ci_test_lists: {len(errors)} problem(s)")
+        return 1
+    print("ci_test_lists: ok")
+    for row in summary(lists):
+        print("  " + row)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
