@@ -17,6 +17,8 @@
 mod avx2;
 mod coeffs;
 mod scalar;
+#[cfg(all(test, target_arch = "x86_64"))]
+mod simd_kernel_tests;
 
 #[cfg(target_arch = "x86_64")]
 #[cfg(any(test, feature = "internals"))]

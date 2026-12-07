@@ -304,6 +304,23 @@ impl TolGroupState {
         out
     }
 
+    /// One persistent field as four lanes, lane 0 first; field numbers as in
+    /// `inject_raw_bits`.
+    #[cfg(test)]
+    pub(crate) fn field_lanes(&self, field: usize) -> [f64; 4] {
+        let bits = self.numeric_bits();
+        std::array::from_fn(|lane| f64::from_bits(bits[lane * 9 + field]))
+    }
+
+    /// Write one persistent field from four lanes, lane 0 first; field
+    /// numbers as in `inject_raw_bits`.
+    #[cfg(test)]
+    pub(crate) fn set_field_lanes(&mut self, field: usize, values: [f64; 4]) {
+        for (lane, value) in values.into_iter().enumerate() {
+            self.inject_raw_bits(lane, field, value.to_bits());
+        }
+    }
+
     /// # Safety
     /// Caller must ensure AVX2 and FMA are available.
     #[inline]
@@ -376,245 +393,30 @@ pub unsafe fn third_octave_levels_avx2(sig: &[f64], mode: ParMode) -> (Vec<f64>,
     (out, n_time)
 }
 
+/// The four lanes of a vector, lane 0 first.
 #[cfg(test)]
-mod checked_tests {
-    use super::*;
-    use crate::numeric_guard::DomainFault;
-    // Fixed copy of the lane check (`lanes_valid`), for floating-environment regression
-    // comparison only.
-    // Result expectations below are independently decoded from raw bits.
-    #[target_feature(enable = "avx2,fma")]
-    unsafe fn c4_check_lanes_reference(
-        value: __m256d,
-        nonnegative: bool,
-    ) -> Result<(), (usize, DomainFault)> {
-        if unsafe { crate::numeric_guard::lanes_valid(value, nonnegative, f64::MAX) } {
-            return Ok(());
-        }
-        use crate::numeric_guard::classify_nonnegative_bounded;
-        let mut lanes = [0.0; 4];
-        unsafe {
-            std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), value);
-        }
-        for (lane, v) in lanes.into_iter().enumerate() {
-            if !v.is_finite() {
-                return Err((lane, DomainFault::NonFinite));
-            }
-            if nonnegative {
-                classify_nonnegative_bounded(v, f64::MAX).map_err(|e| (lane, e))?;
-            }
-        }
-        Ok(())
-    }
-    #[test]
-    fn c5_cold_boundary_routes_fault_vector() {
-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
-            return;
-        }
-        unsafe {
-            let value = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::INFINITY);
-            assert_eq!(check_lanes(value, false), Err((0, DomainFault::NonFinite)));
-        }
-    }
-    #[test]
-    fn c5_cold_boundary_routes_nonnegative_flag() {
-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
-            return;
-        }
-        unsafe {
-            let value = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, -1.0);
-            assert_eq!(check_lanes(value, true), Err((0, DomainFault::Negative)));
-        }
-    }
-    #[test]
-    fn c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr() {
-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
-            return;
-        }
-        struct Restore(u32);
-        impl Drop for Restore {
-            fn drop(&mut self) {
-                unsafe {
-                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &self.0,options(readonly,nostack,preserves_flags));
-                }
-            }
-        }
-        unsafe {
-            let mut saved = 0u32;
-            std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut saved,options(nostack,preserves_flags));
-            let _restore = Restore(saved);
-            for rounding in [0, 0x2000, 0x4000, 0x6000] {
-                for mode in [0, 0x40, 0x8000, 0x8040] {
-                    for sticky in 0..=0x3f {
-                        let control =
-                            (saved & !(0x6000 | 0x8040 | 0x3f)) | rounding | mode | sticky;
-                        std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
-                        for nonnegative in [false, true] {
-                            for lane in 0..4 {
-                                for raw in [
-                                    0,
-                                    1 << 63,
-                                    1,
-                                    0x000f_ffff_ffff_ffff,
-                                    0x8000_0000_0000_0001,
-                                    0x800f_ffff_ffff_ffff,
-                                    0xbff0_0000_0000_0000,
-                                    0x7fef_ffff_ffff_ffff,
-                                    0xffef_ffff_ffff_ffff,
-                                    0x7ff0_0000_0000_0000,
-                                    0xfff0_0000_0000_0000,
-                                    0x7ff0_0000_0000_0001,
-                                    0xfff0_0000_0000_0001,
-                                    0x7ff8_0000_1234_5678,
-                                    0xfff8_0000_1234_5678,
-                                ] {
-                                    let mut values = [0.0; 4];
-                                    values[lane] = f64::from_bits(raw);
-                                    // A valid subnormal before a later bad lane exercises
-                                    // the old scan's reachable sticky-flag behavior.
-                                    if lane > 0 {
-                                        values[0] = f64::from_bits(1);
-                                    }
-                                    let expected = if (raw >> 52) & 0x7ff == 0x7ff {
-                                        Err((lane, DomainFault::NonFinite))
-                                    } else if nonnegative
-                                        && raw >> 63 != 0
-                                        && raw & 0x7fff_ffff_ffff_ffff != 0
-                                    {
-                                        Err((lane, DomainFault::Negative))
-                                    } else {
-                                        Ok(())
-                                    };
-                                    let vector =
-                                        std::arch::x86_64::_mm256_loadu_pd(values.as_ptr());
-                                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
-                                    let result = check_lanes(vector, nonnegative);
-                                    let mut actual = 0u32;
-                                    std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut actual,options(nostack,preserves_flags));
-                                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
-                                    let reference = c4_check_lanes_reference(vector, nonnegative);
-                                    let mut reference_control = 0u32;
-                                    std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut reference_control,options(nostack,preserves_flags));
-                                    assert_eq!(
-                                        result, expected,
-                                        "wrapper raw={raw:x} lane={lane} nonnegative={nonnegative}"
-                                    );
-                                    assert_eq!(reference, expected);
-                                    assert_eq!(
-                                        actual, reference_control,
-                                        "complete MXCSR differs from the reference lane scan"
-                                    );
-                                    if expected.is_ok() {
-                                        assert_eq!(
-                                            actual, control,
-                                            "fast-success changed complete MXCSR"
-                                        );
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    #[test]
-    fn c4_negative_smoother_is_checked_before_daz_overwrite() {
-        if !crate::simd::use_avx2() {
-            return;
-        }
-        struct Restore(u32);
-        impl Drop for Restore {
-            fn drop(&mut self) {
-                unsafe {
-                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &self.0,options(readonly,nostack,preserves_flags));
-                }
-            }
-        }
-        unsafe {
-            let mut saved = 0u32;
-            std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut saved,options(nostack,preserves_flags));
-            let _restore = Restore(saved);
-            let control = (saved & !0x6000) | 0x8040;
-            std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
-            for group in 0..7 {
-                for lane in 0..4 {
-                    let mut values = [0.0; 4];
-                    values[lane] = f64::from_bits(0x8000_0000_0000_0001);
-                    let mut checked = TolGroupState::new(group);
-                    let mut end_only = TolGroupState::new(group);
-                    checked.sm[2] = std::arch::x86_64::_mm256_loadu_pd(values.as_ptr());
-                    end_only.sm[2] = checked.sm[2];
-                    assert!(
-                        matches!(checked.advance_checked(0.0),Err((l,DomainFault::Negative)) if l==lane)
-                    );
-                    assert_eq!(checked.numeric_reason_mask(), 2);
-                    let mut after = [0.0; 4];
-                    std::arch::x86_64::_mm256_storeu_pd(after.as_mut_ptr(), checked.sm[2]);
-                    assert_eq!(after.map(f64::to_bits), values.map(f64::to_bits));
-                    end_only.advance(0.0);
-                    // Removing entry validation would silently lose this fault.
-                    assert_eq!(end_only.validate_numeric(), Ok(()));
-                }
-            }
-        }
-    }
-    #[test]
-    fn c4_field_first_selection_is_not_lane_precedence() {
-        if !crate::simd::use_avx2() {
-            return;
-        }
-        unsafe {
-            let mut state = TolGroupState::new(0);
-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
-            state.sm[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, -1.0);
-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
-            assert_eq!(state.numeric_reason_mask(), 3);
-            let field_first = check_lanes(state.z0[0], false);
-            // Negative control: field-first incorrectly selects lane 3.
-            assert_eq!(field_first, Err((3, DomainFault::NonFinite)));
-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::NAN);
-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
-            assert_eq!(state.numeric_reason_mask(), 3);
-        }
-    }
-    #[test]
-    fn lowest_lane_wins_across_all_persistent_fields() {
-        if !crate::simd::use_avx2() {
-            return;
-        }
-        unsafe {
-            let mut state = TolGroupState::new(0);
-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
-            state.z1[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::INFINITY);
-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
-            state.reset();
-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
-            state.sm[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, -1.0, 0.0);
-            assert_eq!(state.validate_numeric(), Err((1, DomainFault::Negative)));
-        }
-    }
-    #[test]
-    fn normal_vector_updates_keep_all_lane_bits() {
-        if !crate::simd::use_avx2() {
-            return;
-        }
-        unsafe {
-            for group in 0..7 {
-                let mut old = TolGroupState::new(group);
-                let mut checked = TolGroupState::new(group);
-                for i in 0..200 {
-                    let sample = (i as f64 * 0.13).sin() * 0.2;
-                    let mut a = [0.0_f64; 4];
-                    let mut b = [0.0_f64; 4];
-                    std::arch::x86_64::_mm256_storeu_pd(a.as_mut_ptr(), old.advance(sample));
-                    std::arch::x86_64::_mm256_storeu_pd(
-                        b.as_mut_ptr(),
-                        checked.advance_checked(sample).unwrap(),
-                    );
-                    assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
-                }
-            }
-        }
+pub(super) fn lanes(value: __m256d) -> [f64; 4] {
+    // SAFETY: `__m256d` and `[f64; 4]` are both 32-byte plain containers,
+    // lane 0 first.
+    unsafe { std::mem::transmute(value) }
+}
+
+/// `check_lanes` on four lanes given as an array, lane 0 first.
+///
+/// # Safety
+/// Caller must ensure AVX2 and FMA are available.
+#[cfg(test)]
+#[target_feature(enable = "avx2,fma")]
+pub(super) unsafe fn check_lanes_of(
+    values: [f64; 4],
+    nonnegative: bool,
+) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
+    // SAFETY: the caller guarantees AVX2 and FMA; the load reads the four
+    // initialized lanes of `values`.
+    unsafe {
+        check_lanes(
+            std::arch::x86_64::_mm256_loadu_pd(values.as_ptr()),
+            nonnegative,
+        )
     }
 }

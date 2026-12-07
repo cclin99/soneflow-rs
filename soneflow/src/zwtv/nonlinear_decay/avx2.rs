@@ -404,69 +404,18 @@ unsafe fn nl_loudness_process4(
     }
 }
 
+/// The four lanes of a vector, lane 0 first.
 #[cfg(test)]
-mod checked_tests {
-    use super::*;
-    #[test]
-    fn c4_field_and_lane_ties_preserve_all_reasons() {
-        if !crate::simd::use_avx2() {
-            return;
-        }
-        use crate::numeric_guard::DomainFault;
-        unsafe {
-            let mut state = NlGroupState::zero();
-            state.inject_numeric(0, 3, f64::NAN);
-            state.inject_numeric(1, 0, -1.0);
-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
-            assert_eq!(state.numeric_reason_mask(), 3);
-            state.inject_numeric(0, 0, f64::NAN);
-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
-            assert_eq!(state.numeric_reason_mask(), 3);
-        }
-    }
-    use crate::numeric_guard::DomainFault;
-    #[test]
-    fn lowest_lane_in_either_persistent_field_is_reported() {
-        if !crate::simd::use_avx2() {
-            return;
-        }
-        unsafe {
-            let mut state = NlGroupState::zero();
-            state.inject_numeric(0, 3, f64::NAN);
-            state.inject_numeric(1, 0, -1.0);
-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
-        }
-    }
-    #[test]
-    fn vector_subnormal_interpolation_and_updates_preserve_bits() {
-        if !crate::simd::use_avx2() {
-            return;
-        }
-        unsafe {
-            let constants = NlConsts::new(super::super::nl_coeffs());
-            let mut old = NlGroupState::zero();
-            let mut checked = NlGroupState::zero();
-            for (row, next) in [
-                (f64::from_bits(13), 0.0),
-                (0.0, 0.0),
-                (1.0, 0.0),
-                (0.0, 10.0),
-                (10.0, 1.0),
-            ] {
-                let a = std::arch::x86_64::_mm256_set1_pd(row);
-                let b = std::arch::x86_64::_mm256_set1_pd(next);
-                let mut x = [0.0_f64; 4];
-                let mut y = [0.0_f64; 4];
-                std::arch::x86_64::_mm256_storeu_pd(
-                    x.as_mut_ptr(),
-                    old.advance_frame(a, b, &constants),
-                );
-                std::arch::x86_64::_mm256_storeu_pd(
-                    y.as_mut_ptr(),
-                    checked.advance_frame_checked(a, b, &constants).unwrap(),
-                );
-                assert_eq!(x.map(f64::to_bits), y.map(f64::to_bits));
-            }
-        }
-    }
+pub(super) fn lanes(value: __m256d) -> [f64; 4] {
+    // SAFETY: `__m256d` and `[f64; 4]` are both 32-byte plain containers,
+    // lane 0 first.
+    unsafe { std::mem::transmute(value) }
+}
+
+/// A vector from four lanes, lane 0 first.
+#[cfg(test)]
+pub(super) fn from_lanes(values: [f64; 4]) -> __m256d {
+    // SAFETY: `[f64; 4]` and `__m256d` are both 32-byte plain containers,
+    // lane 0 first.
+    unsafe { std::mem::transmute(values) }
 }

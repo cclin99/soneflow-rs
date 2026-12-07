@@ -362,6 +362,73 @@ pub(crate) fn fast_path_backends() -> &'static [bool] {
     &[false]
 }
 
+/// Whether this CPU can run the SIMD kernels that `--lib` tests call
+/// directly: AVX2 and FMA on x86_64, NEON on aarch64. It asks the hardware,
+/// not the dispatch switch (`crate::simd::use_*`), so a kernel test runs even
+/// while the dispatch to that kernel is still off. When the feature is
+/// missing and `REQUIRE_AVX2` (x86_64) or `REQUIRE_NEON` (aarch64) is set,
+/// the test fails instead of being skipped silently.
+#[cfg(target_arch = "x86_64")]
+pub(crate) fn require_simd_or_skip(ctx: &str) -> bool {
+    #[cfg(target_arch = "x86_64")]
+    let (available, variable, feature) = (
+        std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma"),
+        "REQUIRE_AVX2",
+        "AVX2 and FMA",
+    );
+    #[cfg(target_arch = "aarch64")]
+    let (available, variable, feature) = (
+        std::arch::is_aarch64_feature_detected!("neon"),
+        "REQUIRE_NEON",
+        "NEON",
+    );
+    if available {
+        return true;
+    }
+    assert!(
+        std::env::var_os(variable).is_none(),
+        "{ctx}: {variable} is set but this CPU has no {feature}"
+    );
+    eprintln!("{ctx}: this CPU has no {feature}; skipping");
+    false
+}
+
+/// `numeric_guard::lanes_valid` on four lanes given as an array, lane 0
+/// first, the same way on both SIMD targets.
+///
+/// # Safety
+/// The CPU must have the SIMD kernel's features: AVX2 on x86_64, NEON on
+/// aarch64 (`require_simd_or_skip` returned true).
+#[cfg(target_arch = "x86_64")]
+pub(crate) unsafe fn lanes_valid4(values: [f64; 4], nonnegative: bool, upper: f64) -> bool {
+    #[cfg(target_arch = "x86_64")]
+    {
+        // SAFETY: the caller guarantees AVX2; the load reads the four
+        // initialized lanes of `values`.
+        unsafe {
+            super::lanes_valid(
+                std::arch::x86_64::_mm256_loadu_pd(values.as_ptr()),
+                nonnegative,
+                upper,
+            )
+        }
+    }
+    #[cfg(target_arch = "aarch64")]
+    {
+        use std::arch::aarch64::vld1q_f64;
+        // SAFETY: the caller guarantees NEON; each load reads two initialized
+        // lanes of `values` (0-1, then 2-3).
+        unsafe {
+            super::lanes_valid(
+                vld1q_f64(values.as_ptr()),
+                vld1q_f64(values[2..].as_ptr()),
+                nonnegative,
+                upper,
+            )
+        }
+    }
+}
+
 /// Restores the captured environment when dropped.
 pub(crate) struct EnvGuard(FpEnv);
 
