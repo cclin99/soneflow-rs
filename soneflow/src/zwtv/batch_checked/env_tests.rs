@@ -114,18 +114,18 @@ fn assert_paths(c: &TolDispatchCounts, simd: bool, qualified: bool, label: &str)
     let (q, u) = (usize::from(qualified), usize::from(!qualified));
     if simd {
         assert_eq!(
-            (c.avx2_qualified, c.avx2_unqualified),
+            (c.simd_qualified, c.simd_unqualified),
             (7 * q, 7 * u),
             "levels {label}"
         );
-        assert_eq!(c.avx2_fast_blocks, 7 * q, "levels fast blocks {label}");
+        assert_eq!(c.simd_fast_blocks, 7 * q, "levels fast blocks {label}");
         assert_eq!(
-            (c.nl_avx2_qualified, c.nl_avx2_unqualified),
+            (c.nl_simd_qualified, c.nl_simd_unqualified),
             (5 * q, 5 * u),
             "NL groups {label}"
         );
         assert_eq!(
-            c.nl_avx2_fast_frames,
+            c.nl_simd_fast_frames,
             5 * N_TIME * q,
             "NL fast frames {label}"
         );

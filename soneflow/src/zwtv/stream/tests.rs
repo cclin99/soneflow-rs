@@ -68,6 +68,59 @@ fn product_hooks_match_an_empty_hook_schedule() {
     }
 }
 
+/// A signal with sound and silence for the backend counter tests (E1.5).
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+fn backend_counter_signal() -> Vec<f64> {
+    (0..9_600)
+        .map(|i| (i as f64 * 0.13).sin() * 0.05 * f64::from(i % 2400 < 1200))
+        .collect()
+}
+
+/// E1.5: a stream from the public constructor, which picks the backend from
+/// `crate::simd::use_*`, runs its fast-path blocks on the SIMD backend. No
+/// `--lib` test calls `set_force_scalar`, so the automatic choice here is the
+/// CPU's SIMD backend.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+#[test]
+fn automatic_stream_backend_runs_simd_fast_blocks() {
+    use crate::numeric_guard::test_env::require_simd_or_skip;
+    if !require_simd_or_skip("automatic_stream_backend_runs_simd_fast_blocks") {
+        return;
+    }
+    let _restore = FpEnv::guard();
+    FpEnv::DEFAULT.set();
+    test_stream_hooks::reset();
+    test_stream_hooks::reset_backend();
+    run(
+        &mut ZwtvStream::new(FieldType::Free),
+        &backend_counter_signal(),
+    );
+    assert!(test_stream_hooks::snapshot().spec_blocks > 0);
+    assert!(
+        test_stream_hooks::simd_fast_blocks() > 0,
+        "the automatic stream backend ran no SIMD fast-path block"
+    );
+}
+
+/// E1.5, reverse check: the scalar backend, the one `ZwtvStream::new` picks
+/// when `crate::simd::use_*` is false (`set_force_scalar(true)`, proven by
+/// the `simd_dispatch` and `stream_scalar` integration tests), runs fast-path
+/// blocks but no SIMD block.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+#[test]
+fn scalar_stream_backend_runs_no_simd_fast_block() {
+    let _restore = FpEnv::guard();
+    FpEnv::DEFAULT.set();
+    test_stream_hooks::reset();
+    test_stream_hooks::reset_backend();
+    run(
+        &mut ZwtvStream::with_backend(FieldType::Free, false),
+        &backend_counter_signal(),
+    );
+    assert!(test_stream_hooks::snapshot().spec_blocks > 0);
+    assert_eq!(test_stream_hooks::simd_fast_blocks(), 0);
+}
+
 #[test]
 fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
     assert_eq!(std::mem::size_of::<SpecEmission>(), 240);

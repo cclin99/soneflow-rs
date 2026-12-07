@@ -243,6 +243,8 @@ unsafe fn run_avx2_fast_block(
     entry_ordinal: u64,
     emissions: &mut [SpecEmission; STREAM_MAX_EMISSIONS],
 ) -> FastBlockOutcome {
+    #[cfg(test)]
+    super::test_stream_hooks::record_simd_fast_block();
     for (dst, src) in shadow.iter_mut().zip(kernel.iter()) {
         // SAFETY: this function's own target features are enabled.
         unsafe { dst.sync_numeric_from(src) };

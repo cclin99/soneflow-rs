@@ -164,21 +164,21 @@ impl NlHooks for CtxNlHooks<'_> {
     }
     fn on_unit(&self, qualified: bool) {
         if self.simd {
-            test_counters::record_nl_avx2(qualified);
+            test_counters::record_nl_simd(qualified);
         } else {
             test_counters::record_nl_scalar(qualified);
         }
     }
     fn on_fast_frame(&self) {
         if self.simd {
-            test_counters::record_nl_avx2_fast_frame();
+            test_counters::record_nl_simd_fast_frame();
         } else {
             test_counters::record_nl_scalar_fast_frame();
         }
     }
     fn on_entry_fallback(&self) {
         if self.simd {
-            test_counters::record_nl_avx2_entry_fallback();
+            test_counters::record_nl_simd_entry_fallback();
         } else {
             test_counters::record_nl_scalar_entry_fallback();
         }

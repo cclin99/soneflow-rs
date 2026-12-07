@@ -169,6 +169,87 @@ fn checked_stages_preserve_normal_backend_bits() {
     );
 }
 
+/// Inputs of the backend counter tests (E1.5): a 4800-sample tone for the
+/// filter bank and a 64-frame core for the nonlinear decay.
+fn backend_counter_inputs() -> (Vec<f64>, Vec<f64>, usize) {
+    const N: usize = 64;
+    let signal = (0..4800)
+        .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+        .collect();
+    let core = (0..21 * N)
+        .map(|i| ((i * 37) % 101) as f64 * 0.01)
+        .collect();
+    (signal, core, N)
+}
+
+/// E1.5: the automatic batch entries `levels` and `nonlinear_validated_core`,
+/// which pick the backend from `crate::simd::use_*`, run their units on the
+/// SIMD backend. Sequential, so every unit runs on this thread and is counted
+/// in its sink. No `--lib` test calls `set_force_scalar`, so the automatic
+/// choice here is the CPU's SIMD backend.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+#[test]
+fn automatic_batch_backend_runs_simd_units() {
+    use crate::numeric_guard::test_env::require_simd_or_skip;
+    use std::sync::Arc;
+    if !require_simd_or_skip("automatic_batch_backend_runs_simd_units") {
+        return;
+    }
+    let _restore = FpEnv::guard();
+    FpEnv::DEFAULT.set();
+    let (signal, core, n) = backend_counter_inputs();
+    let sink = Arc::new(test_counters::Sink::default());
+    let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
+    let levels_ok = levels(&signal, ParMode::Sequential).is_ok();
+    let nl_ok = nonlinear_validated_core(&core, n, ParMode::Sequential, NlInit::Zero).is_ok();
+    test_counters::attach_thread(previous);
+    assert!(levels_ok && nl_ok);
+    let c = sink.snapshot();
+    assert!(c.simd_qualified > 0, "levels ran no SIMD unit: {c:?}");
+    assert!(c.nl_simd_qualified > 0, "nonlinear ran no SIMD unit: {c:?}");
+}
+
+/// E1.5, reverse check: the scalar backend, the one the automatic entries
+/// pick when `crate::simd::use_*` is false (`set_force_scalar(true)`, proven
+/// by the `simd_dispatch` and `stream_scalar` integration tests), runs its
+/// units with every SIMD counter at zero.
+#[test]
+fn scalar_batch_backend_runs_no_simd_unit() {
+    use std::sync::Arc;
+    let _restore = FpEnv::guard();
+    FpEnv::DEFAULT.set();
+    let (signal, core, n) = backend_counter_inputs();
+    let sink = Arc::new(test_counters::Sink::default());
+    let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
+    let levels_ok = levels_with_backend(&signal, ParMode::Sequential, false).is_ok();
+    let nl_ok =
+        nonlinear_with_backend(&core, n, ParMode::Sequential, NlInit::Zero, true, false).is_ok();
+    test_counters::attach_thread(previous);
+    assert!(levels_ok && nl_ok);
+    let c = sink.snapshot();
+    assert!(c.scalar_qualified > 0 && c.nl_scalar_qualified > 0, "{c:?}");
+    assert_eq!(
+        (
+            c.simd_qualified,
+            c.simd_unqualified,
+            c.simd_fast_blocks,
+            c.simd_cold_replays
+        ),
+        (0, 0, 0, 0),
+        "{c:?}"
+    );
+    assert_eq!(
+        (
+            c.nl_simd_qualified,
+            c.nl_simd_unqualified,
+            c.nl_simd_fast_frames,
+            c.nl_simd_entry_fallbacks
+        ),
+        (0, 0, 0, 0),
+        "{c:?}"
+    );
+}
+
 #[test]
 fn order1_mxcsr_qualification_predicate_exhaustive() {
     for rc in [0x0000u32, 0x2000, 0x4000, 0x6000] {
@@ -226,8 +307,8 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
             assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.avx2_qualified, expected_units, "wcsr={wcsr:#06x}");
-                assert_eq!(c.avx2_unqualified, 0, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_qualified, expected_units, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_unqualified, 0, "wcsr={wcsr:#06x}");
             } else {
                 assert_eq!(c.scalar_qualified, expected_units, "wcsr={wcsr:#06x}");
                 assert_eq!(c.scalar_unqualified, 0, "wcsr={wcsr:#06x}");
@@ -261,8 +342,8 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
             );
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.avx2_qualified, 0, "wcsr={wcsr:#06x}");
-                assert_eq!(c.avx2_unqualified, expected_units, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_qualified, 0, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
             } else {
                 assert_eq!(c.scalar_qualified, 0, "wcsr={wcsr:#06x}");
                 assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
@@ -303,12 +384,12 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
                 let cu = sink_u.snapshot();
                 let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_simd {
                     (
-                        cq.avx2_qualified,
-                        cq.avx2_unqualified,
-                        cq.avx2_fast_blocks,
-                        cu.avx2_qualified,
-                        cu.avx2_unqualified,
-                        cu.avx2_fast_blocks,
+                        cq.simd_qualified,
+                        cq.simd_unqualified,
+                        cq.simd_fast_blocks,
+                        cu.simd_qualified,
+                        cu.simd_unqualified,
+                        cu.simd_fast_blocks,
                     )
                 } else {
                     (
@@ -429,8 +510,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
             assert!(res.is_ok(), "normal qualified {wcsr:#06x} failed: {res:?}");
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.avx2_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
-                assert_eq!(c.avx2_cold_replays, 0, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_cold_replays, 0, "wcsr={wcsr:#06x}");
             } else {
                 assert_eq!(c.scalar_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
                 assert_eq!(c.scalar_cold_replays, 0, "wcsr={wcsr:#06x}");
@@ -467,8 +548,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
             );
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.avx2_fast_blocks, expected_units, "{tag}");
-                assert!(c.avx2_cold_replays > 0, "{tag} expected cold_replays > 0");
+                assert_eq!(c.simd_fast_blocks, expected_units, "{tag}");
+                assert!(c.simd_cold_replays > 0, "{tag} expected cold_replays > 0");
             } else {
                 assert_eq!(c.scalar_fast_blocks, expected_units, "{tag}");
                 assert!(c.scalar_cold_replays > 0, "{tag} expected cold_replays > 0");
@@ -516,8 +597,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
             );
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.avx2_fast_blocks, expected_units);
-                assert_eq!(c.avx2_cold_replays, expected_units);
+                assert_eq!(c.simd_fast_blocks, expected_units);
+                assert_eq!(c.simd_cold_replays, expected_units);
             } else {
                 assert_eq!(c.scalar_fast_blocks, expected_units);
                 assert_eq!(c.scalar_cold_replays, expected_units);
@@ -546,9 +627,9 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
             assert!(res.is_ok());
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.avx2_unqualified, expected_units, "wcsr={wcsr:#06x}");
-                assert_eq!(c.avx2_fast_blocks, 0, "wcsr={wcsr:#06x}");
-                assert_eq!(c.avx2_cold_replays, 0, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_fast_blocks, 0, "wcsr={wcsr:#06x}");
+                assert_eq!(c.simd_cold_replays, 0, "wcsr={wcsr:#06x}");
             } else {
                 assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
                 assert_eq!(c.scalar_fast_blocks, 0, "wcsr={wcsr:#06x}");
@@ -1039,9 +1120,9 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
             assert!(res.is_ok(), "simd={use_simd} wcsr={wcsr:#06x}: {res:?}");
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.nl_avx2_qualified, 5, "avx2 NL 5 groups");
-                assert_eq!(c.nl_avx2_unqualified, 0);
-                assert_eq!(c.nl_avx2_fast_frames, 5 * n_time);
+                assert_eq!(c.nl_simd_qualified, 5, "avx2 NL 5 groups");
+                assert_eq!(c.nl_simd_unqualified, 0);
+                assert_eq!(c.nl_simd_fast_frames, 5 * n_time);
                 assert_eq!(c.nl_scalar_qualified, 1, "avx2 NL scalar tail band 20");
                 assert_eq!(c.nl_scalar_fast_frames, n_time);
             } else {
@@ -1093,9 +1174,9 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
         assert!(res.is_ok());
         let c = sink.snapshot();
         if use_simd {
-            assert_eq!(c.nl_avx2_qualified, 0);
-            assert_eq!(c.nl_avx2_unqualified, 5);
-            assert_eq!(c.nl_avx2_fast_frames, 0);
+            assert_eq!(c.nl_simd_qualified, 0);
+            assert_eq!(c.nl_simd_unqualified, 5);
+            assert_eq!(c.nl_simd_fast_frames, 0);
             assert_eq!(c.nl_scalar_unqualified, 1);
             assert_eq!(c.nl_scalar_fast_frames, 0);
         } else {

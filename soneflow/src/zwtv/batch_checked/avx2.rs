@@ -51,7 +51,7 @@ unsafe fn levels_cold_replay(
     n: usize,
 ) -> Result<(), (usize, usize, DomainFault)> {
     #[cfg(test)]
-    super::test_counters::record_avx2_cold_replay();
+    super::test_counters::record_simd_cold_replay();
     crate::numeric_guard::restore_mxcsr(entry_mxcsr);
     unsafe { levels_checked(signal, group, out, n) }
 }
@@ -66,7 +66,7 @@ unsafe fn levels_fast(
     n: usize,
 ) -> Result<(), (usize, usize, DomainFault)> {
     #[cfg(test)]
-    super::test_counters::record_avx2_fast_block();
+    super::test_counters::record_simd_fast_block();
     let mut state = unsafe { TolGroupState::new(group) };
     let mut nonfinite_acc = 0u64;
     {
@@ -208,7 +208,7 @@ unsafe fn levels_cold_replay_from_snapshot(
     n: usize,
 ) -> Result<TolGroupState, (usize, usize, DomainFault)> {
     #[cfg(test)]
-    super::test_counters::record_avx2_cold_replay();
+    super::test_counters::record_simd_cold_replay();
     crate::numeric_guard::restore_mxcsr(entry_mxcsr);
     unsafe {
         levels_checked_from_snapshot(
@@ -236,7 +236,7 @@ unsafe fn levels_cold_replay_reconstruct(
     n: usize,
 ) -> Result<TolGroupState, (usize, usize, DomainFault)> {
     #[cfg(test)]
-    super::test_counters::record_avx2_cold_replay();
+    super::test_counters::record_simd_cold_replay();
     crate::numeric_guard::restore_mxcsr(entry_mxcsr);
     let fresh = unsafe { TolGroupState::new(group) };
     unsafe { levels_checked_from_snapshot(fresh, 0, 0, 0, signal_slice, group, out, n) }
@@ -321,7 +321,7 @@ unsafe fn levels_fast_with_hooks(
         }
 
         #[cfg(test)]
-        super::test_counters::record_avx2_fast_block();
+        super::test_counters::record_simd_fast_block();
         let mut nonfinite_acc = 0u64;
         let mut work_phase = phase;
         let mut work_emission = emission_idx;
@@ -397,7 +397,7 @@ pub(super) unsafe fn levels(
     if let Some(entry_mxcsr) = entry_mxcsr.filter(|&m| crate::numeric_guard::is_mxcsr_qualified(m))
     {
         #[cfg(test)]
-        super::test_counters::record_avx2(true);
+        super::test_counters::record_simd(true);
         #[cfg(test)]
         if !group_hooks.is_empty() {
             return unsafe {
@@ -407,7 +407,7 @@ pub(super) unsafe fn levels(
         unsafe { levels_fast(entry_mxcsr, signal, group, out, n) }
     } else {
         #[cfg(test)]
-        super::test_counters::record_avx2(false);
+        super::test_counters::record_simd(false);
         #[cfg(test)]
         if !group_hooks.is_empty() {
             return unsafe {

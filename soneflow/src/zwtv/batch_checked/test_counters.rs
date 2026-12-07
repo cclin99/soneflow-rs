@@ -8,20 +8,20 @@ use std::sync::Arc;
 pub(super) struct TolDispatchCounts {
     pub scalar_qualified: usize,
     pub scalar_unqualified: usize,
-    pub avx2_qualified: usize,
-    pub avx2_unqualified: usize,
+    pub simd_qualified: usize,
+    pub simd_unqualified: usize,
     pub scalar_fast_blocks: usize,
     pub scalar_cold_replays: usize,
-    pub avx2_fast_blocks: usize,
-    pub avx2_cold_replays: usize,
+    pub simd_fast_blocks: usize,
+    pub simd_cold_replays: usize,
     pub nl_scalar_qualified: usize,
     pub nl_scalar_unqualified: usize,
     pub nl_scalar_fast_frames: usize,
     pub nl_scalar_entry_fallbacks: usize,
-    pub nl_avx2_qualified: usize,
-    pub nl_avx2_unqualified: usize,
-    pub nl_avx2_fast_frames: usize,
-    pub nl_avx2_entry_fallbacks: usize,
+    pub nl_simd_qualified: usize,
+    pub nl_simd_unqualified: usize,
+    pub nl_simd_fast_frames: usize,
+    pub nl_simd_entry_fallbacks: usize,
     pub slopes_qualified: usize,
     pub slopes_unqualified: usize,
     pub slopes_unqual_validated: usize,
@@ -35,20 +35,20 @@ pub(super) struct TolDispatchCounts {
 pub(super) struct Sink {
     scalar_qualified: AtomicUsize,
     scalar_unqualified: AtomicUsize,
-    avx2_qualified: AtomicUsize,
-    avx2_unqualified: AtomicUsize,
+    simd_qualified: AtomicUsize,
+    simd_unqualified: AtomicUsize,
     scalar_fast_blocks: AtomicUsize,
     scalar_cold_replays: AtomicUsize,
-    avx2_fast_blocks: AtomicUsize,
-    avx2_cold_replays: AtomicUsize,
+    simd_fast_blocks: AtomicUsize,
+    simd_cold_replays: AtomicUsize,
     nl_scalar_qualified: AtomicUsize,
     nl_scalar_unqualified: AtomicUsize,
     nl_scalar_fast_frames: AtomicUsize,
     nl_scalar_entry_fallbacks: AtomicUsize,
-    nl_avx2_qualified: AtomicUsize,
-    nl_avx2_unqualified: AtomicUsize,
-    nl_avx2_fast_frames: AtomicUsize,
-    nl_avx2_entry_fallbacks: AtomicUsize,
+    nl_simd_qualified: AtomicUsize,
+    nl_simd_unqualified: AtomicUsize,
+    nl_simd_fast_frames: AtomicUsize,
+    nl_simd_entry_fallbacks: AtomicUsize,
     slopes_qualified: AtomicUsize,
     slopes_unqualified: AtomicUsize,
     slopes_unqual_validated: AtomicUsize,
@@ -63,20 +63,20 @@ impl Sink {
         TolDispatchCounts {
             scalar_qualified: self.scalar_qualified.load(Ordering::SeqCst),
             scalar_unqualified: self.scalar_unqualified.load(Ordering::SeqCst),
-            avx2_qualified: self.avx2_qualified.load(Ordering::SeqCst),
-            avx2_unqualified: self.avx2_unqualified.load(Ordering::SeqCst),
+            simd_qualified: self.simd_qualified.load(Ordering::SeqCst),
+            simd_unqualified: self.simd_unqualified.load(Ordering::SeqCst),
             scalar_fast_blocks: self.scalar_fast_blocks.load(Ordering::SeqCst),
             scalar_cold_replays: self.scalar_cold_replays.load(Ordering::SeqCst),
-            avx2_fast_blocks: self.avx2_fast_blocks.load(Ordering::SeqCst),
-            avx2_cold_replays: self.avx2_cold_replays.load(Ordering::SeqCst),
+            simd_fast_blocks: self.simd_fast_blocks.load(Ordering::SeqCst),
+            simd_cold_replays: self.simd_cold_replays.load(Ordering::SeqCst),
             nl_scalar_qualified: self.nl_scalar_qualified.load(Ordering::SeqCst),
             nl_scalar_unqualified: self.nl_scalar_unqualified.load(Ordering::SeqCst),
             nl_scalar_fast_frames: self.nl_scalar_fast_frames.load(Ordering::SeqCst),
             nl_scalar_entry_fallbacks: self.nl_scalar_entry_fallbacks.load(Ordering::SeqCst),
-            nl_avx2_qualified: self.nl_avx2_qualified.load(Ordering::SeqCst),
-            nl_avx2_unqualified: self.nl_avx2_unqualified.load(Ordering::SeqCst),
-            nl_avx2_fast_frames: self.nl_avx2_fast_frames.load(Ordering::SeqCst),
-            nl_avx2_entry_fallbacks: self.nl_avx2_entry_fallbacks.load(Ordering::SeqCst),
+            nl_simd_qualified: self.nl_simd_qualified.load(Ordering::SeqCst),
+            nl_simd_unqualified: self.nl_simd_unqualified.load(Ordering::SeqCst),
+            nl_simd_fast_frames: self.nl_simd_fast_frames.load(Ordering::SeqCst),
+            nl_simd_entry_fallbacks: self.nl_simd_entry_fallbacks.load(Ordering::SeqCst),
             slopes_qualified: self.slopes_qualified.load(Ordering::SeqCst),
             slopes_unqualified: self.slopes_unqualified.load(Ordering::SeqCst),
             slopes_unqual_validated: self.slopes_unqual_validated.load(Ordering::SeqCst),
@@ -129,13 +129,13 @@ pub(super) fn record_scalar_cold_replay() {
 
 #[cfg(target_arch = "x86_64")]
 #[inline]
-pub(super) fn record_avx2(qualified: bool) {
+pub(super) fn record_simd(qualified: bool) {
     ACTIVE_SINK.with(|cell| {
         if let Some(sink) = cell.borrow().as_ref() {
             if qualified {
-                sink.avx2_qualified.fetch_add(1, Ordering::Relaxed);
+                sink.simd_qualified.fetch_add(1, Ordering::Relaxed);
             } else {
-                sink.avx2_unqualified.fetch_add(1, Ordering::Relaxed);
+                sink.simd_unqualified.fetch_add(1, Ordering::Relaxed);
             }
         }
     });
@@ -143,20 +143,20 @@ pub(super) fn record_avx2(qualified: bool) {
 
 #[cfg(target_arch = "x86_64")]
 #[inline]
-pub(super) fn record_avx2_fast_block() {
+pub(super) fn record_simd_fast_block() {
     ACTIVE_SINK.with(|cell| {
         if let Some(sink) = cell.borrow().as_ref() {
-            sink.avx2_fast_blocks.fetch_add(1, Ordering::Relaxed);
+            sink.simd_fast_blocks.fetch_add(1, Ordering::Relaxed);
         }
     });
 }
 
 #[cfg(target_arch = "x86_64")]
 #[inline]
-pub(super) fn record_avx2_cold_replay() {
+pub(super) fn record_simd_cold_replay() {
     ACTIVE_SINK.with(|cell| {
         if let Some(sink) = cell.borrow().as_ref() {
-            sink.avx2_cold_replays.fetch_add(1, Ordering::Relaxed);
+            sink.simd_cold_replays.fetch_add(1, Ordering::Relaxed);
         }
     });
 }
@@ -198,13 +198,13 @@ pub(super) fn record_nl_scalar_entry_fallback() {
 
 #[inline]
 #[allow(dead_code)]
-pub(super) fn record_nl_avx2(qualified: bool) {
+pub(super) fn record_nl_simd(qualified: bool) {
     ACTIVE_SINK.with(|cell| {
         if let Some(sink) = cell.borrow().as_ref() {
             if qualified {
-                sink.nl_avx2_qualified.fetch_add(1, Ordering::Relaxed);
+                sink.nl_simd_qualified.fetch_add(1, Ordering::Relaxed);
             } else {
-                sink.nl_avx2_unqualified.fetch_add(1, Ordering::Relaxed);
+                sink.nl_simd_unqualified.fetch_add(1, Ordering::Relaxed);
             }
         }
     });
@@ -212,20 +212,20 @@ pub(super) fn record_nl_avx2(qualified: bool) {
 
 #[inline]
 #[allow(dead_code)]
-pub(super) fn record_nl_avx2_fast_frame() {
+pub(super) fn record_nl_simd_fast_frame() {
     ACTIVE_SINK.with(|cell| {
         if let Some(sink) = cell.borrow().as_ref() {
-            sink.nl_avx2_fast_frames.fetch_add(1, Ordering::Relaxed);
+            sink.nl_simd_fast_frames.fetch_add(1, Ordering::Relaxed);
         }
     });
 }
 
 #[inline]
 #[allow(dead_code)]
-pub(super) fn record_nl_avx2_entry_fallback() {
+pub(super) fn record_nl_simd_entry_fallback() {
     ACTIVE_SINK.with(|cell| {
         if let Some(sink) = cell.borrow().as_ref() {
-            sink.nl_avx2_entry_fallbacks.fetch_add(1, Ordering::Relaxed);
+            sink.nl_simd_entry_fallbacks.fetch_add(1, Ordering::Relaxed);
         }
     });
 }

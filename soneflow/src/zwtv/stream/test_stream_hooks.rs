@@ -205,3 +205,36 @@ pub(super) fn record_sharpness_write(n_visible: f64, spec: &[f64; 240], s: f64) 
         }
     });
 }
+
+/// How many fast-path blocks the stream ran on a SIMD backend (WP4b E1.5).
+/// Kept apart from `StreamTolCounts` and `StreamD0Counts`, which existing
+/// tests compare as whole structs.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+struct BackendLog {
+    simd_fast_blocks: usize,
+}
+
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+thread_local! {
+    static BACKEND_LOG: RefCell<BackendLog> = const { RefCell::new(BackendLog {
+        simd_fast_blocks: 0,
+    }) };
+}
+
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+pub(super) fn reset_backend() {
+    BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks = 0);
+}
+
+/// SIMD fast-path blocks since the last `reset_backend`.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+pub(super) fn simd_fast_blocks() -> usize {
+    BACKEND_LOG.with(|l| l.borrow().simd_fast_blocks)
+}
+
+/// The stream ran one filter-bank fast-path block on a SIMD backend.
+#[cfg(target_arch = "x86_64")]
+#[inline]
+pub(super) fn record_simd_fast_block() {
+    BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks += 1);
+}

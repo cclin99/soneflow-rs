@@ -368,7 +368,7 @@ pub(crate) fn fast_path_backends() -> &'static [bool] {
 /// while the dispatch to that kernel is still off. When the feature is
 /// missing and `REQUIRE_AVX2` (x86_64) or `REQUIRE_NEON` (aarch64) is set,
 /// the test fails instead of being skipped silently.
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 pub(crate) fn require_simd_or_skip(ctx: &str) -> bool {
     #[cfg(target_arch = "x86_64")]
     let (available, variable, feature) = (
