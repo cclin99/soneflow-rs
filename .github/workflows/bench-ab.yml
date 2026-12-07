@@ -12,6 +12,16 @@ name: bench-ab
 # a long run. Every round writes to its own Criterion directory, so no round
 # overwrites another, and the whole tree is uploaded as an artifact.
 #
+# Two-filter mode (new_filter set): old and new must name the same commit,
+# which is built once; the old side runs `filter` and the new side runs
+# `new_filter`, each of which must select exactly one bench, for example the
+# scalar and the SIMD stream bench of one build. Rounds alternate the order in
+# the same way, and the summary pairs the two benches as "old" and "new".
+#
+#   gh workflow run bench-ab.yml -f old=<sha> -f new=<sha> -f runner=macos-15 \
+#     -f filter=stream_push_10s_480chunk/scalar \
+#     -f new_filter=stream_push_10s_480chunk/neon
+#
 # The summary reports numbers only. What counts as a pass is decided by
 # whoever registered the comparison before the run.
 
@@ -35,6 +45,11 @@ on:
         description: "Criterion filter (regex). /scalar selects the two scalar benches"
         required: true
         default: "/scalar"
+        type: string
+      new_filter:
+        description: "Two-filter mode: Criterion filter for the new side (old and new must be the same commit). Empty: both sides use filter"
+        required: false
+        default: ""
         type: string
       runner:
         description: "Runner"
@@ -62,6 +77,7 @@ jobs:
       NEW_REF: ${{ inputs.new }}
       ROUNDS: ${{ inputs.rounds }}
       FILTER: ${{ inputs.filter }}
+      NEW_FILTER: ${{ inputs.new_filter }}
       RUNNER_LABEL: ${{ inputs.runner }}
       # One thread: the batch group is then named zwtv_10s_t1.
       RAYON_NUM_THREADS: "1"
@@ -88,10 +104,16 @@ jobs:
           [[ "$ROUNDS" =~ ^[1-9][0-9]?$ ]] || { echo "rounds: expected 1-60"; exit 1; }
           [ "$ROUNDS" -le 60 ] || { echo "rounds: expected 1-60"; exit 1; }
           [[ "$FILTER" =~ ^[A-Za-z0-9_/.|-]+$ ]] || { echo "filter: unexpected characters"; exit 1; }
+          if [ -n "$NEW_FILTER" ]; then
+            [[ "$NEW_FILTER" =~ ^[A-Za-z0-9_/.|-]+$ ]] || { echo "new_filter: unexpected characters"; exit 1; }
+          fi
           old_sha=$(git -C src rev-parse --verify --quiet "${OLD_REF}^{commit}") \
             || { echo "old: no such commit on the remote"; exit 1; }
           new_sha=$(git -C src rev-parse --verify --quiet "${NEW_REF}^{commit}") \
             || { echo "new: no such commit on the remote"; exit 1; }
+          if [ -n "$NEW_FILTER" ] && [ "$old_sha" != "$new_sha" ]; then
+            echo "new_filter: old and new must be the same commit"; exit 1
+          fi
           echo "OLD_SHA=$old_sha" >> "$GITHUB_ENV"
           echo "NEW_SHA=$new_sha" >> "$GITHUB_ENV"
 
@@ -136,7 +158,10 @@ jobs:
               sys.stdout.buffer.write(exe.replace("\\", "/").encode("utf-8"))
 
 
-          def cmd_round(home, rnd, order, side, csv_path):
+          def cmd_round(home, rnd, order, side, csv_path, pair=""):
+              """One side of one round. With `pair` (two-filter mode) the side
+              must have exactly one bench, recorded under the bench name `pair`
+              so that the summary pairs the two sides."""
               home = pathlib.Path(home)
               rows = []
               for est in sorted(home.glob("**/new/estimates.json")):
@@ -146,14 +171,18 @@ jobs:
                                data["mean"]["point_estimate"]))
               if not rows:
                   sys.exit("no estimates.json under %s: the filter matched nothing" % home)
+              if pair and len(rows) != 1:
+                  sys.exit("two-filter mode: %s matched %d benches, expected 1: %s"
+                           % (home, len(rows), ", ".join(r[0] for r in rows)))
               fresh = not os.path.exists(csv_path)
               with open(csv_path, "a", newline="", encoding="utf-8") as handle:
                   writer = csv.writer(handle)
                   if fresh:
                       writer.writerow(["round", "order", "side", "bench",
-                                       "median_ns", "mean_ns"])
+                                       "median_ns", "mean_ns", "criterion_bench"])
                   for bench, median, mean in rows:
-                      writer.writerow([rnd, order, side, bench, repr(median), repr(mean)])
+                      writer.writerow([rnd, order, side, pair or bench, repr(median),
+                                       repr(mean), bench])
                       print("round %s %-3s %s: median %.3f ms"
                             % (rnd, side, bench, median / 1e6))
 
@@ -176,12 +205,15 @@ jobs:
           def cmd_summary(csv_path, md_path, json_path):
               table = {}
               orders = {}
+              names = {}
               with open(csv_path, newline="", encoding="utf-8") as handle:
                   for row in csv.DictReader(handle):
                       rnd = int(row["round"])
                       side = table.setdefault(row["bench"], {}).setdefault(row["side"], {})
                       side[rnd] = float(row["median_ns"])
                       orders[rnd] = row["order"]
+                      names.setdefault(row["bench"], {}).setdefault(
+                          row["side"], set()).add(row.get("criterion_bench") or row["bench"])
               out = {"statistic": "per-round Criterion median.point_estimate",
                      "difference": "new - old, paired by round",
                      "sd": "sample standard deviation (n - 1)",
@@ -196,8 +228,16 @@ jobs:
                   new = table[bench].get("new", {})
                   rounds = sorted(set(old) & set(new))
                   entry = {"rounds_paired": len(rounds),
-                           "rounds_old": len(old), "rounds_new": len(new)}
+                           "rounds_old": len(old), "rounds_new": len(new),
+                           "criterion_benches": {
+                               s: sorted(v) for s, v in names[bench].items()}}
                   lines += ["## %s" % bench, ""]
+                  for name in ("old", "new"):
+                      if names[bench].get(name, {bench}) != {bench}:
+                          lines.append("- %s side: %s"
+                                       % (name, ", ".join(sorted(names[bench][name]))))
+                  if lines[-1] != "":
+                      lines.append("")
                   if not rounds:
                       lines += ["no complete round", ""]
                       out["benches"][bench] = entry
@@ -274,6 +314,7 @@ jobs:
             echo "new: $NEW_SHA"
             echo "rounds: $ROUNDS"
             echo "filter: $FILTER"
+            echo "new_filter: ${NEW_FILTER:-(none: both sides use filter)}"
             echo "RAYON_NUM_THREADS: $RAYON_NUM_THREADS"
             echo "--- toolchain"
             rustc -Vv
@@ -300,13 +341,22 @@ jobs:
         run: |
           set -euo pipefail
           git -C src -c core.autocrlf=false archive --format=tar "$OLD_SHA" | tar -x -C ab/old
-          git -C src -c core.autocrlf=false archive --format=tar "$NEW_SHA" | tar -x -C ab/new
-          for side in old new; do
+          if [ -z "$NEW_FILTER" ]; then
+            git -C src -c core.autocrlf=false archive --format=tar "$NEW_SHA" | tar -x -C ab/new
+          fi
+          sides="old new"
+          # Two-filter mode: one commit, built once.
+          if [ -n "$NEW_FILTER" ]; then sides="old"; fi
+          for side in $sides; do
             ( cd "ab/$side" && cargo bench -p soneflow --bench loudness --locked \
                 --no-run --message-format=json > "../$side.build.json" )
             python ab/ab.py exe "ab/$side.build.json" > "ab/$side.exe.txt"
             echo "$side executable: $(cat "ab/$side.exe.txt")"
           done
+          if [ -n "$NEW_FILTER" ]; then
+            cp ab/old.exe.txt ab/new.exe.txt
+            echo "new executable: the old one (two-filter mode)"
+          fi
 
       - name: timed rounds
         env:
@@ -318,14 +368,17 @@ jobs:
           set -euo pipefail
           old_exe=$(cat ab/old.exe.txt)
           new_exe=$(cat ab/new.exe.txt)
+          pair=""
+          if [ -n "$NEW_FILTER" ]; then pair="old=$FILTER new=$NEW_FILTER"; fi
           run_side() {
-            local round="$1" side="$2" order="$3" exe
+            local round="$1" side="$2" order="$3" exe filter="$FILTER"
             local home="ab/out/round-$round/$side"
             if [ "$side" = old ]; then exe="$old_exe"; else exe="$new_exe"; fi
+            if [ "$side" = new ] && [ -n "$NEW_FILTER" ]; then filter="$NEW_FILTER"; fi
             mkdir -p "$home"
-            CRITERION_HOME="$home" "$exe" --bench --noplot "$FILTER" 2>&1 \
+            CRITERION_HOME="$home" "$exe" --bench --noplot "$filter" 2>&1 \
               | tee "$home/criterion.log"
-            python ab/ab.py round "$home" "$round" "$order" "$side" ab/out/rounds.csv
+            python ab/ab.py round "$home" "$round" "$order" "$side" ab/out/rounds.csv "$pair"
           }
           for i in $(seq 1 "$ROUNDS"); do
             round=$(printf '%02d' "$i")
