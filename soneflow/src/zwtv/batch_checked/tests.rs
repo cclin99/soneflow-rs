@@ -22,7 +22,7 @@ const UNVALIDATED: StageCtx = StageCtx {
     qualified: true,
     validated: false,
     #[cfg(target_arch = "x86_64")]
-    avx2: false,
+    simd: false,
 };
 fn bits(x: &[f64]) -> Vec<u64> {
     x.iter().map(|v| v.to_bits()).collect()
@@ -59,7 +59,7 @@ fn product_nl_hooks_match_an_empty_hook_schedule() {
                 qualified: true,
                 validated,
                 #[cfg(target_arch = "x86_64")]
-                avx2: false,
+                simd: false,
             };
             for band in 0..21 {
                 let row = &core[band * N..(band + 1) * N];
@@ -202,8 +202,8 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
 
     let backends = fast_path_backends();
 
-    for &use_avx2 in backends {
-        let expected_units = if use_avx2 { 7 } else { 28 };
+    for &use_simd in backends {
+        let expected_units = if use_simd { 7 } else { 28 };
 
         // 1. Qualified workers: RN(0,0) and RN(1,1), with and without sticky IE=1
         for wcsr in [
@@ -222,10 +222,10 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
                 })
                 .build()
                 .unwrap();
-            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_avx2));
+            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
             assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
             let c = sink.snapshot();
-            if use_avx2 {
+            if use_simd {
                 assert_eq!(c.avx2_qualified, expected_units, "wcsr={wcsr:#06x}");
                 assert_eq!(c.avx2_unqualified, 0, "wcsr={wcsr:#06x}");
             } else {
@@ -254,13 +254,13 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
                 })
                 .build()
                 .unwrap();
-            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_avx2));
+            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
             assert!(
                 res.is_ok(),
                 "unqualified worker {wcsr:#06x} failed: {res:?}"
             );
             let c = sink.snapshot();
-            if use_avx2 {
+            if use_simd {
                 assert_eq!(c.avx2_qualified, 0, "wcsr={wcsr:#06x}");
                 assert_eq!(c.avx2_unqualified, expected_units, "wcsr={wcsr:#06x}");
             } else {
@@ -296,12 +296,12 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
             let mut calls = 0usize;
             let (mut q_ran, mut u_ran) = (0usize, 0usize);
             for _ in 0..64 {
-                let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_avx2));
+                let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
                 assert!(res.is_ok(), "mixed worker pool failed: {res:?}");
                 calls += 1;
                 let cq = sink_q.snapshot();
                 let cu = sink_u.snapshot();
-                let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_avx2 {
+                let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_simd {
                     (
                         cq.avx2_qualified,
                         cq.avx2_unqualified,
@@ -322,24 +322,24 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
                 };
                 assert_eq!(
                     q_unqual, 0,
-                    "qualified worker (0x1f80) must never fall back to R (avx2={use_avx2})"
+                    "qualified worker (0x1f80) must never fall back to R (simd={use_simd})"
                 );
                 assert_eq!(
                     q_fast, q_qual,
-                    "qualified worker (0x1f80) must execute fast path for every unit (avx2={use_avx2})"
+                    "qualified worker (0x1f80) must execute fast path for every unit (simd={use_simd})"
                 );
                 assert_eq!(
                     u_qual, 0,
-                    "unqualified worker (0x9f80) must never take fast path (avx2={use_avx2})"
+                    "unqualified worker (0x9f80) must never take fast path (simd={use_simd})"
                 );
                 assert_eq!(
                     u_fast, 0,
-                    "unqualified worker (0x9f80) must execute R checked loop exclusively (avx2={use_avx2})"
+                    "unqualified worker (0x9f80) must execute R checked loop exclusively (simd={use_simd})"
                 );
                 assert_eq!(
                     q_qual + u_unqual,
                     expected_units * calls,
-                    "total dispatched units mismatch (avx2={use_avx2})"
+                    "total dispatched units mismatch (simd={use_simd})"
                 );
                 q_ran = q_qual;
                 u_ran = u_unqual;
@@ -349,7 +349,7 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
             }
             assert!(
                 q_ran > 0 && u_ran > 0,
-                "both workers must execute units in mixed pool (avx2={use_avx2}, q_ran={q_ran}, u_ran={u_ran}, calls={calls})"
+                "both workers must execute units in mixed pool (simd={use_simd}, q_ran={q_ran}, u_ran={u_ran}, calls={calls})"
             );
         }
     }
@@ -405,8 +405,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
         *x = f64::MIN_POSITIVE;
     }
 
-    for &use_avx2 in backends {
-        let expected_units = if use_avx2 { 7 } else { 28 };
+    for &use_simd in backends {
+        let expected_units = if use_simd { 7 } else { 28 };
 
         // 1. Normal signal under qualified workers: fast_blocks == units, cold_replays == 0
         for wcsr in [
@@ -425,10 +425,10 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
                 })
                 .build()
                 .unwrap();
-            let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_avx2));
+            let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_simd));
             assert!(res.is_ok(), "normal qualified {wcsr:#06x} failed: {res:?}");
             let c = sink.snapshot();
-            if use_avx2 {
+            if use_simd {
                 assert_eq!(c.avx2_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
                 assert_eq!(c.avx2_cold_replays, 0, "wcsr={wcsr:#06x}");
             } else {
@@ -454,7 +454,7 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
                 })
                 .build()
                 .unwrap();
-            let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_avx2));
+            let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_simd));
             assert!(
                 matches!(
                     res,
@@ -466,7 +466,7 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
                 "{tag} expected Filter fault, got {res:?}"
             );
             let c = sink.snapshot();
-            if use_avx2 {
+            if use_simd {
                 assert_eq!(c.avx2_fast_blocks, expected_units, "{tag}");
                 assert!(c.avx2_cold_replays > 0, "{tag} expected cold_replays > 0");
             } else {
@@ -494,7 +494,7 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
                 .unwrap();
             let (res, exit_csr) = pool.install(|| {
                 wcsr.set();
-                let r = levels_with_backend(&sig_minnorm_tail, ParMode::Rayon, use_avx2);
+                let r = levels_with_backend(&sig_minnorm_tail, ParMode::Rayon, use_simd);
                 let after = FpEnv::read();
                 (r, after)
             });
@@ -515,7 +515,7 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
                 "minnorm_tail {wcsr:#06x} leaked UE flag: exit_csr={exit_csr:#06x}"
             );
             let c = sink.snapshot();
-            if use_avx2 {
+            if use_simd {
                 assert_eq!(c.avx2_fast_blocks, expected_units);
                 assert_eq!(c.avx2_cold_replays, expected_units);
             } else {
@@ -542,10 +542,10 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
                 })
                 .build()
                 .unwrap();
-            let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_avx2));
+            let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_simd));
             assert!(res.is_ok());
             let c = sink.snapshot();
-            if use_avx2 {
+            if use_simd {
                 assert_eq!(c.avx2_unqualified, expected_units, "wcsr={wcsr:#06x}");
                 assert_eq!(c.avx2_fast_blocks, 0, "wcsr={wcsr:#06x}");
                 assert_eq!(c.avx2_cold_replays, 0, "wcsr={wcsr:#06x}");
@@ -577,7 +577,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
         raw_u64,
     };
 
-    for &use_avx2 in backends {
+    for &use_simd in backends {
         let pool1 = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
             .start_handler(|_| FpEnv::DEFAULT.set())
@@ -596,7 +596,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                     0,
                     1e155_f64.to_bits(),
                 )]);
-                let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_avx2);
+                let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_simd);
                 batch_hooks::clear_thread_schedule();
                 r
             });
@@ -610,7 +610,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                         ..
                     }) if index == s_pos
                 ),
-                "counterexample s={s_pos} avx2={use_avx2}: got {res:?}"
+                "counterexample s={s_pos} simd={use_simd}: got {res:?}"
             );
         }
 
@@ -620,7 +620,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                 hev(25, 1, 0, 0, 0.5_f64.to_bits()),
                 hev(50, 1, 0, 0, 1e155_f64.to_bits()),
             ]);
-            let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_avx2);
+            let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_simd);
             batch_hooks::clear_thread_schedule();
             r
         });
@@ -634,7 +634,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                     ..
                 })
             ),
-            "multi-hook overwrite avx2={use_avx2}: got {res_m:?}"
+            "multi-hook overwrite simd={use_simd}: got {res_m:?}"
         );
 
         // 3. Due rule c under DAZ (0x9fc0): neg min subnormal in sm[0] MUST be caught at s
@@ -652,7 +652,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                     6,
                     0x8000_0000_0000_0001,
                 )]);
-                let r = levels_with_backend(&calm, ParMode::Rayon, use_avx2);
+                let r = levels_with_backend(&calm, ParMode::Rayon, use_simd);
                 batch_hooks::clear_thread_schedule();
                 r
             });
@@ -666,12 +666,12 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                         band: Some(0),
                     }) if index == s_pos
                 ),
-                "DAZ negsub s={s_pos} avx2={use_avx2}: got {res_daz:?}"
+                "DAZ negsub s={s_pos} simd={use_simd}: got {res_daz:?}"
             );
         }
 
         // 4. IE case 1: scalar R stops at sec 0 with IE=0; cold replay must restore MXCSR!
-        if !use_avx2 {
+        if !use_simd {
             for init_csr in [
                 FpEnv::DEFAULT,
                 FpEnv::DEFAULT.sticky_div_by_zero(),
@@ -722,7 +722,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
             let hook_ctx = batch_hooks::snapshot_stage(3, 8);
             let mut out = vec![0.0; 21 * 8];
             #[cfg(target_arch = "x86_64")]
-            if use_avx2 {
+            if use_simd {
                 for g in 0..5usize {
                     let band = 4 * g;
                     unsafe {
@@ -785,18 +785,18 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                 .filter(|r| r.stage == 3 && r.index == 0)
                 .all(|r| r.due)
                 && log_mosqito.iter().any(|r| r.stage == 3 && r.index == 0),
-            "Rule d: MosqitoTail must set due_nl=true at t=0 (avx2={use_avx2})"
+            "Rule d: MosqitoTail must set due_nl=true at t=0 (simd={use_simd})"
         );
         assert!(
             log_mosqito
                 .iter()
                 .filter(|r| r.stage == 3 && r.index > 0)
                 .all(|r| !r.due),
-            "Rule d: MosqitoTail due_nl must clear after t=0 (avx2={use_avx2})"
+            "Rule d: MosqitoTail due_nl must clear after t=0 (simd={use_simd})"
         );
         assert!(
             log_zero.iter().filter(|r| r.stage == 3).all(|r| !r.due),
-            "NlInit::Zero without hooks must not set due_nl (avx2={use_avx2})"
+            "NlInit::Zero without hooks must not set due_nl (simd={use_simd})"
         );
         assert!(
             log_zero_hooked
@@ -806,7 +806,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                     .iter()
                     .filter(|r| r.stage == 3 && !(r.band == 0 && r.index == 3))
                     .all(|r| !r.due),
-            "Rule c: NL hook at t=3 band=0 must set due_nl ONLY at (band=0, t=3) (avx2={use_avx2})"
+            "Rule c: NL hook at t=3 band=0 must set due_nl ONLY at (band=0, t=3) (simd={use_simd})"
         );
 
         // 6. Due rule c for TW + invalid s = N rejection for TOL, NL, TW + NA stage rejection
@@ -832,7 +832,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
                     batch_hooks::install_thread_schedule(vec![hev(bad_s, stage, 0, 0, 0)]);
                     let _ = match stage {
                         1 | 2 => {
-                            levels_with_backend(&calm, ParMode::Sequential, use_avx2).map(|_| ())
+                            levels_with_backend(&calm, ParMode::Sequential, use_simd).map(|_| ())
                         }
                         3 => nonlinear(&core_ok, 8, ParMode::Sequential, NlInit::Zero).map(|_| ()),
                         5 => temporal(&tw_vals).map(|_| ()),
@@ -856,7 +856,7 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
             .unwrap();
         let res_unq = pool_unq.install(|| {
             batch_hooks::install_thread_schedule(vec![hev(25, 1, 0, 6, 0x8000_0000_0000_0001)]);
-            let r = levels_with_backend(&calm, ParMode::Rayon, use_avx2);
+            let r = levels_with_backend(&calm, ParMode::Rayon, use_simd);
             let w = batch_hooks::executed_writes();
             batch_hooks::clear_thread_schedule();
             (r, w)
@@ -1006,7 +1006,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
         .collect();
 
     // 1. Qualified 1-thread pool: NL, slopes, and TW MUST take D0 fast paths!
-    for &use_avx2 in backends {
+    for &use_simd in backends {
         for wcsr in [FpEnv::DEFAULT, FpEnv::FLUSH] {
             let sink = Arc::new(test_counters::Sink::default());
             let sw = Arc::clone(&sink);
@@ -1026,7 +1026,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                     ParMode::Rayon,
                     NlInit::Zero,
                     true,
-                    use_avx2,
+                    use_simd,
                 )?;
                 let mut loud = Vec::new();
                 let mut spec = Vec::new();
@@ -1036,9 +1036,9 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                 let _ = temporal(&loud)?;
                 Ok(())
             });
-            assert!(res.is_ok(), "avx2={use_avx2} wcsr={wcsr:#06x}: {res:?}");
+            assert!(res.is_ok(), "simd={use_simd} wcsr={wcsr:#06x}: {res:?}");
             let c = sink.snapshot();
-            if use_avx2 {
+            if use_simd {
                 assert_eq!(c.nl_avx2_qualified, 5, "avx2 NL 5 groups");
                 assert_eq!(c.nl_avx2_unqualified, 0);
                 assert_eq!(c.nl_avx2_fast_frames, 5 * n_time);
@@ -1063,7 +1063,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
 
     // 2. Unqualified worker (0x9f80 FTZ=1,DAZ=0):
     //    NL tasks, slopes tasks, and TW MUST fall back to R checked / R validate_slopes_chunks!
-    for &use_avx2 in backends {
+    for &use_simd in backends {
         let sink = Arc::new(test_counters::Sink::default());
         let sw = Arc::clone(&sink);
         let pool = rayon::ThreadPoolBuilder::new()
@@ -1081,7 +1081,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                 ParMode::Rayon,
                 NlInit::Zero,
                 true,
-                use_avx2,
+                use_simd,
             )?;
             let mut loud = Vec::new();
             let mut spec = Vec::new();
@@ -1092,7 +1092,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
         });
         assert!(res.is_ok());
         let c = sink.snapshot();
-        if use_avx2 {
+        if use_simd {
             assert_eq!(c.nl_avx2_qualified, 0);
             assert_eq!(c.nl_avx2_unqualified, 5);
             assert_eq!(c.nl_avx2_fast_frames, 0);
@@ -1112,7 +1112,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
     }
 
     // 3. MosqitoTail 13*eta seed negative entry check under RN(0,0): MUST catch NegativeDomain at frame 0!
-    for &use_avx2 in backends {
+    for &use_simd in backends {
         let pool = rayon::ThreadPoolBuilder::new()
             .num_threads(1)
             .start_handler(|_| FpEnv::DEFAULT.set())
@@ -1127,7 +1127,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                 ParMode::Rayon,
                 NlInit::MosqitoTail,
                 true,
-                use_avx2,
+                use_simd,
             )
         });
         assert!(
@@ -1140,7 +1140,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                     band: Some(0),
                 })
             ),
-            "MosqitoTail 13*eta seed must fail NegativeDomain at frame 0 (avx2={use_avx2}): got {res:?}"
+            "MosqitoTail 13*eta seed must fail NegativeDomain at frame 0 (simd={use_simd}): got {res:?}"
         );
     }
 
@@ -1201,7 +1201,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                 band: None,
             })
         ));
-        for &use_avx2 in backends {
+        for &use_simd in backends {
             let core_nz = vec![f64::from_bits(0x8000_0000_0000_0000); 21 * 4];
             assert!(pool_daz
                 .install(|| nonlinear_with_backend(
@@ -1210,7 +1210,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                     ParMode::Rayon,
                     NlInit::Zero,
                     false,
-                    use_avx2
+                    use_simd
                 ))
                 .is_ok());
             let mut core_ns = vec![0.0f64; 21 * 4];
@@ -1222,7 +1222,7 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
                     ParMode::Rayon,
                     NlInit::Zero,
                     false,
-                    use_avx2
+                    use_simd
                 )),
                 Err(SoneflowError::InternalNumericFault {
                     stage: Stage::Nonlinear,

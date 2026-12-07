@@ -40,12 +40,12 @@ use crate::zwtv::par::ParMode;
 pub(crate) fn third_octave_levels_with_mode_and_backend(
     sig: &[f64],
     mode: ParMode,
-    avx2: bool,
+    simd: bool,
 ) -> (Vec<f64>, usize) {
     #[cfg(not(target_arch = "x86_64"))]
-    let _ = avx2;
+    let _ = simd;
     #[cfg(target_arch = "x86_64")]
-    if avx2 {
+    if simd {
         return unsafe { third_octave_levels_avx2(sig, mode) };
     }
     scalar::third_octave_levels_scalar_impl(sig, mode)

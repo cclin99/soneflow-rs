@@ -14,9 +14,9 @@ use crate::zwtv::third_octave_levels::third_octave_levels_with_mode_and_backend;
 #[doc(hidden)]
 pub fn zwtv_reference_zerostate(signal: &[f64], field: FieldType) -> Vec<f64> {
     let _guard = DenormalGuard::new();
-    let avx2 = crate::simd::use_avx2();
-    let core = core_frames(signal, field, avx2);
-    let mut nl = NlStage::new(avx2);
+    let simd = crate::simd::use_avx2();
+    let core = core_frames(signal, field, simd);
+    let mut nl = NlStage::new(simd);
     let mut tw = TwState::new();
     let mut out = Vec::with_capacity(core.len().div_ceil(OUT_DECIM));
     for (t, frame) in core.iter().enumerate() {
@@ -30,9 +30,9 @@ pub fn zwtv_reference_zerostate(signal: &[f64], field: FieldType) -> Vec<f64> {
 }
 
 /// Time-major core loudness of every 2 kHz frame.
-fn core_frames(signal: &[f64], field: FieldType, avx2: bool) -> Vec<[f64; 21]> {
+fn core_frames(signal: &[f64], field: FieldType, simd: bool) -> Vec<[f64; 21]> {
     let (tol, n_time) =
-        third_octave_levels_with_mode_and_backend(signal, ParMode::Sequential, avx2);
+        third_octave_levels_with_mode_and_backend(signal, ParMode::Sequential, simd);
     (0..n_time)
         .map(|t| {
             let frame = std::array::from_fn(|band| tol[band * n_time + t]);

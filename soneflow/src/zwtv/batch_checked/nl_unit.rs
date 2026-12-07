@@ -124,7 +124,7 @@ pub(super) struct CtxNlHooks<'a> {
     events: Vec<batch_hooks::BatchHookEvent>,
     idx: usize,
     band: usize,
-    avx2: bool,
+    simd: bool,
 }
 
 #[cfg(test)]
@@ -134,14 +134,14 @@ impl<'a> CtxNlHooks<'a> {
         ctx: &'a batch_hooks::StageHookContext,
         band: usize,
         lanes: usize,
-        avx2: bool,
+        simd: bool,
     ) -> Self {
         Self {
             ctx,
             events: ctx.for_range(band, band + lanes),
             idx: 0,
             band,
-            avx2,
+            simd,
         }
     }
 }
@@ -163,21 +163,21 @@ impl NlHooks for CtxNlHooks<'_> {
         self.ctx.record_due(3, self.band, t, *due);
     }
     fn on_unit(&self, qualified: bool) {
-        if self.avx2 {
+        if self.simd {
             test_counters::record_nl_avx2(qualified);
         } else {
             test_counters::record_nl_scalar(qualified);
         }
     }
     fn on_fast_frame(&self) {
-        if self.avx2 {
+        if self.simd {
             test_counters::record_nl_avx2_fast_frame();
         } else {
             test_counters::record_nl_scalar_fast_frame();
         }
     }
     fn on_entry_fallback(&self) {
-        if self.avx2 {
+        if self.simd {
             test_counters::record_nl_avx2_entry_fallback();
         } else {
             test_counters::record_nl_scalar_entry_fallback();
@@ -191,13 +191,13 @@ pub(super) fn nl_hooks(
     ctx: &batch_hooks::StageHookContext,
     band: usize,
     lanes: usize,
-    avx2: bool,
+    simd: bool,
 ) -> CtxNlHooks<'_> {
-    CtxNlHooks::new(ctx, band, lanes, avx2)
+    CtxNlHooks::new(ctx, band, lanes, simd)
 }
 
 #[cfg(not(test))]
 #[inline(always)]
-pub(super) fn nl_hooks(_band: usize, _lanes: usize, _avx2: bool) -> NoNlHooks {
+pub(super) fn nl_hooks(_band: usize, _lanes: usize, _simd: bool) -> NoNlHooks {
     NoNlHooks
 }

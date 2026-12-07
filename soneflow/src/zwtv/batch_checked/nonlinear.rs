@@ -139,7 +139,7 @@ pub(super) fn nonlinear_with_backend(
     mode: ParMode,
     init: NlInit,
     core_validated: bool,
-    use_avx2: bool,
+    use_simd: bool,
 ) -> Result<Vec<f64>, SoneflowError> {
     #[cfg(test)]
     let hook_ctx = batch_hooks::snapshot_stage(3, n);
@@ -152,13 +152,13 @@ pub(super) fn nonlinear_with_backend(
         qualified: unit_qualified(),
         validated: core_validated,
         #[cfg(target_arch = "x86_64")]
-        avx2: use_avx2,
+        simd: use_simd,
     };
     #[cfg(not(target_arch = "x86_64"))]
-    let _ = use_avx2;
+    let _ = use_simd;
     let b = nl_coeffs();
     #[cfg(target_arch = "x86_64")]
-    if ctx.avx2 {
+    if ctx.simd {
         dispatch(&mut out, 4 * n, mode, |g, part| {
             let band = 4 * g;
             let band_core = &core[band * n..(band + 1) * n];

@@ -56,15 +56,15 @@ fn core_with_subnormal_tail() -> Vec<f64> {
 /// The four checked stages on this thread: levels of `signal`; NL of `core`
 /// (validated), then slopes and temporal weighting of its result.
 #[inline(never)]
-fn run_stages(signal: &[f64], core: &[f64], avx2: bool) -> Result<StageBits, SoneflowError> {
-    let (levels, _) = levels_with_backend(black_box(signal), ParMode::Rayon, avx2)?;
+fn run_stages(signal: &[f64], core: &[f64], simd: bool) -> Result<StageBits, SoneflowError> {
+    let (levels, _) = levels_with_backend(black_box(signal), ParMode::Rayon, simd)?;
     let nl = nonlinear_with_backend(
         black_box(core),
         N_TIME,
         ParMode::Rayon,
         NlInit::Zero,
         true,
-        avx2,
+        simd,
     )?;
     let mut loud = Vec::new();
     let mut spec = Vec::new();
@@ -85,7 +85,7 @@ fn run_in_worker(
     env: FpEnv,
     signal: &[f64],
     core: &[f64],
-    avx2: bool,
+    simd: bool,
 ) -> (StageBits, TolDispatchCounts) {
     let sink = Arc::new(test_counters::Sink::default());
     let worker_sink = Arc::clone(&sink);
@@ -99,20 +99,20 @@ fn run_in_worker(
         .unwrap();
     let res = pool.install(|| {
         env.set();
-        let res = run_stages(signal, core, avx2);
+        let res = run_stages(signal, core, simd);
         FpEnv::DEFAULT.set();
         res
     });
-    let out = res.unwrap_or_else(|e| panic!("worker {env:#x} avx2={avx2}: {e:?}"));
+    let out = res.unwrap_or_else(|e| panic!("worker {env:#x} simd={simd}: {e:?}"));
     (out, sink.snapshot())
 }
 
 /// Every unit of the four stages took the qualified path with all its frames
 /// fast (`qualified`), or none did (counts as in `order1`, `order2` and
 /// `order6`).
-fn assert_paths(c: &TolDispatchCounts, avx2: bool, qualified: bool, label: &str) {
+fn assert_paths(c: &TolDispatchCounts, simd: bool, qualified: bool, label: &str) {
     let (q, u) = (usize::from(qualified), usize::from(!qualified));
-    if avx2 {
+    if simd {
         assert_eq!(
             (c.avx2_qualified, c.avx2_unqualified),
             (7 * q, 7 * u),
@@ -183,8 +183,8 @@ fn worker_environment_decides_each_batch_unit() {
     let _restore = FpEnv::guard();
     let signal = burst_then_silence();
     let core = core_with_subnormal_tail();
-    for &avx2 in fast_path_backends() {
-        let (qualified_out, qualified_counts) = run_in_worker(FpEnv::DEFAULT, &signal, &core, avx2);
+    for &simd in fast_path_backends() {
+        let (qualified_out, qualified_counts) = run_in_worker(FpEnv::DEFAULT, &signal, &core, simd);
         let mut unqualified = vec![
             (FpEnv::DEFAULT.rounding(Rounding::Down), false),
             (FpEnv::DEFAULT.rounding(Rounding::Up), false),
@@ -196,18 +196,18 @@ fn worker_environment_decides_each_batch_unit() {
             unqualified.push((trap, true));
         }
         for (env, same_bits) in unqualified {
-            let (out, counts) = run_in_worker(env, &signal, &core, avx2);
-            let label = format!("worker {env:#x}, avx2={avx2}");
-            assert_paths(&counts, avx2, false, &label);
+            let (out, counts) = run_in_worker(env, &signal, &core, simd);
+            let label = format!("worker {env:#x}, simd={simd}");
+            assert_paths(&counts, simd, false, &label);
             if same_bits {
                 assert!(out == qualified_out, "{label}: output bits differ");
             }
         }
         assert_paths(
             &qualified_counts,
-            avx2,
+            simd,
             true,
-            &format!("worker {:#x}, avx2={avx2}", FpEnv::DEFAULT),
+            &format!("worker {:#x}, simd={simd}", FpEnv::DEFAULT),
         );
     }
 }
@@ -221,24 +221,24 @@ fn flushing_worker_takes_every_batch_fast_path_bit_exactly() {
     let _restore = FpEnv::guard();
     let signal = burst_then_silence();
     let core = core_with_subnormal_tail();
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         let twin = FpEnv::FLUSH.checked_twin();
-        let (fast_out, fast_counts) = run_in_worker(FpEnv::FLUSH, &signal, &core, avx2);
-        let (checked_out, checked_counts) = run_in_worker(twin, &signal, &core, avx2);
+        let (fast_out, fast_counts) = run_in_worker(FpEnv::FLUSH, &signal, &core, simd);
+        let (checked_out, checked_counts) = run_in_worker(twin, &signal, &core, simd);
         assert_paths(
             &checked_counts,
-            avx2,
+            simd,
             false,
-            &format!("twin {twin:#x}, avx2={avx2}"),
+            &format!("twin {twin:#x}, simd={simd}"),
         );
         for (stage, (fast, checked)) in fast_out.iter().zip(&checked_out).enumerate() {
-            assert!(fast == checked, "stage {stage} bits differ (avx2={avx2})");
+            assert!(fast == checked, "stage {stage} bits differ (simd={simd})");
         }
         assert_paths(
             &fast_counts,
-            avx2,
+            simd,
             true,
-            &format!("worker {:#x}, avx2={avx2}", FpEnv::FLUSH),
+            &format!("worker {:#x}, simd={simd}", FpEnv::FLUSH),
         );
     }
 }

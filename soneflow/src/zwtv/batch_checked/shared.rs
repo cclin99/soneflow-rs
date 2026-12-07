@@ -14,7 +14,7 @@ pub(super) struct StageCtx {
     pub(super) validated: bool,
     /// Run the AVX2 kernels.
     #[cfg(target_arch = "x86_64")]
-    pub(super) avx2: bool,
+    pub(super) simd: bool,
 }
 
 /// The current unit qualifies for the unchecked path (see `crate::numeric_guard`).

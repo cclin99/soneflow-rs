@@ -98,10 +98,10 @@ impl FrameEmitter {
     pub(super) fn emitted_internal_mut(&mut self) -> &mut u64 {
         &mut self.emitted_internal
     }
-    pub(super) fn new(field: FieldType, avx2: bool, creation_invalid: bool) -> Self {
+    pub(super) fn new(field: FieldType, simd: bool, creation_invalid: bool) -> Self {
         Self {
             field,
-            nl: NlStage::new(avx2),
+            nl: NlStage::new(simd),
             tw: TwState::new(),
             held_core: None,
             emitted_internal: 0,

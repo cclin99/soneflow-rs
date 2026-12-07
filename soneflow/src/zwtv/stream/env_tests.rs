@@ -37,13 +37,13 @@ struct StreamRun {
 /// `push_with_quality` (round-to-nearest only); otherwise the plain `push`,
 /// which computes in a directed rounding mode too.
 #[inline(never)]
-fn run_stream_in(env: FpEnv, avx2: bool, signal: &[f64], quality: bool) -> StreamRun {
+fn run_stream_in(env: FpEnv, simd: bool, signal: &[f64], quality: bool) -> StreamRun {
     let cap = ZwtvStream::max_frames_for_chunk(480);
     let mut out = vec![StreamFrame::default(); cap];
     let mut records = vec![FrameQualityV1::default(); cap];
     let mut frames = Vec::new();
     env.set();
-    let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
     test_stream_hooks::reset();
     env.set();
     for chunk in signal.chunks(480) {
@@ -146,16 +146,16 @@ fn directed_rounding_at_call_or_creation_falls_back() {
     let _restore = FpEnv::guard();
     let signal: Vec<f64> = burst_then_silence()[..2_400].to_vec();
     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         for mode in [Rounding::Down, Rounding::Up, Rounding::TowardZero] {
             let directed = FpEnv::DEFAULT.rounding(mode);
-            let called = run_stream_in(directed, avx2, &signal, false);
+            let called = run_stream_in(directed, simd, &signal, false);
             assert_eq!(called.counts.env_fallbacks, 5, "{mode:?} at the call");
             assert_eq!(called.counts.spec_blocks, 0, "{mode:?} at the call");
             assert_eq!(called.env_after_pushes, directed, "{mode:?} restored");
 
             directed.set();
-            let mut created = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let mut created = ZwtvStream::with_backend(FieldType::Free, simd);
             test_stream_hooks::reset();
             FpEnv::DEFAULT.set();
             for chunk in signal.chunks(480) {
@@ -181,9 +181,9 @@ fn enabled_trap_falls_back() {
     let trap = FpEnv::DEFAULT
         .trap_enabled()
         .expect("this target lets a test enable a trap");
-    for &avx2 in fast_path_backends() {
-        let reference = run_stream_in(FpEnv::DEFAULT, avx2, &signal, false);
-        let run = run_stream_in(trap, avx2, &signal, false);
+    for &simd in fast_path_backends() {
+        let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, false);
+        let run = run_stream_in(trap, simd, &signal, false);
         assert_eq!(run.counts.env_fallbacks, 5, "trap {trap:#x}");
         assert_eq!(run.counts.spec_blocks, 0, "trap {trap:#x}");
         assert_eq!(run.env_after_pushes, trap, "trap {trap:#x} restored");
@@ -220,14 +220,14 @@ fn cold_replay_starts_from_the_block_entry_flags() {
     let mut signal: Vec<f64> = burst_then_silence()[..480].to_vec();
     signal[100] = f64::MAX;
     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         for entry in [
             FpEnv::DEFAULT,
             FpEnv::DEFAULT.sticky_invalid(),
             FpEnv::FLUSH,
         ] {
             FpEnv::DEFAULT.set();
-            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
             test_stream_hooks::reset();
             let _ = test_stream_hooks::take_replay_envs();
             entry.set();
@@ -239,7 +239,7 @@ fn cold_replay_starts_from_the_block_entry_flags() {
                 .map(|env| env.status())
                 .collect();
             let counts = test_stream_hooks::snapshot();
-            let label = format!("entry {entry:#x}, avx2={avx2}");
+            let label = format!("entry {entry:#x}, simd={simd}");
             assert_eq!(after, entry, "push restores the caller ({label})");
             assert_eq!(
                 replay_flags,
@@ -266,17 +266,17 @@ fn cold_replay_in_a_later_block_starts_from_that_block_entry_flags() {
     let mut signal: Vec<f64> = burst_then_silence()[..960].to_vec();
     signal[580] = f64::MAX;
     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(960)];
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         for entry in [
             FpEnv::DEFAULT,
             FpEnv::DEFAULT.sticky_invalid(),
             FpEnv::FLUSH,
         ] {
-            let label = format!("entry {entry:#x}, avx2={avx2}");
+            let label = format!("entry {entry:#x}, simd={simd}");
             assert!(!entry.inexact_flag(), "premise ({label})");
             assert!(!entry.overflow_flag(), "premise ({label})");
             FpEnv::DEFAULT.set();
-            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
             test_stream_hooks::reset();
             let _ = test_stream_hooks::take_replay_envs();
             entry.set();

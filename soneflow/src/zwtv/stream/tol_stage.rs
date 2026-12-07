@@ -291,8 +291,8 @@ impl TolStage {
         self.kernel.validate_numeric()
     }
 
-    pub(super) fn new(avx2: bool) -> Self {
-        let (kernel, shadow) = TolKernel::new_pair(avx2);
+    pub(super) fn new(simd: bool) -> Self {
+        let (kernel, shadow) = TolKernel::new_pair(simd);
         Self {
             kernel,
             shadow,
@@ -338,11 +338,11 @@ impl TolStage {
 }
 
 impl TolKernel {
-    fn new_pair(avx2: bool) -> (Self, Self) {
+    fn new_pair(simd: bool) -> (Self, Self) {
         #[cfg(not(target_arch = "x86_64"))]
-        let _ = avx2;
+        let _ = simd;
         #[cfg(target_arch = "x86_64")]
-        if avx2 {
+        if simd {
             let kernel = Box::new(std::array::from_fn(|group| unsafe {
                 TolGroupState::new(group)
             }));

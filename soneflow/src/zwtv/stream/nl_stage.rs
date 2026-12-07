@@ -130,12 +130,12 @@ impl NlStage {
         Ok(out)
     }
 
-    pub(super) fn new(avx2: bool) -> Self {
+    pub(super) fn new(simd: bool) -> Self {
         let b = nl_coeffs();
         #[cfg(not(target_arch = "x86_64"))]
-        let _ = avx2;
+        let _ = simd;
         #[cfg(target_arch = "x86_64")]
-        if avx2 {
+        if simd {
             return unsafe {
                 Self::Avx2 {
                     groups: Box::new(std::array::from_fn(|_| NlGroupState::zero())),

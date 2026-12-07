@@ -22,15 +22,15 @@ fn reset_matches_a_new_stream_on_every_backend() {
         false,
         cfg!(target_arch = "x86_64") && crate::simd::use_avx2(),
     ];
-    for avx2 in backends {
+    for simd in backends {
         let fresh = run(
-            &mut ZwtvStream::with_backend(FieldType::Free, avx2),
+            &mut ZwtvStream::with_backend(FieldType::Free, simd),
             &signal,
         );
-        let mut reused = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut reused = ZwtvStream::with_backend(FieldType::Free, simd);
         run(&mut reused, &signal[..5_000]);
         reused.reset();
-        assert_eq!(run(&mut reused, &signal), fresh, "avx2={avx2}");
+        assert_eq!(run(&mut reused, &signal), fresh, "simd={simd}");
         assert_eq!(ZwtvStream::latency_samples(), 24);
     }
 }
@@ -46,9 +46,9 @@ fn product_hooks_match_an_empty_hook_schedule() {
         cfg!(target_arch = "x86_64") && crate::simd::use_avx2(),
     ];
     let cap = ZwtvStream::max_frames_for_chunk(480);
-    for avx2 in backends {
-        let mut product = ZwtvStream::with_backend(FieldType::Free, avx2);
-        let mut hooked = ZwtvStream::with_backend(FieldType::Free, avx2);
+    for simd in backends {
+        let mut product = ZwtvStream::with_backend(FieldType::Free, simd);
+        let mut hooked = ZwtvStream::with_backend(FieldType::Free, simd);
         for chunk in signal.chunks(480) {
             let (mut out_a, mut out_b) = (
                 vec![StreamFrame::default(); cap],
@@ -61,9 +61,9 @@ fn product_hooks_match_an_empty_hook_schedule() {
             let k_a = product.push_impl(chunk, &mut out_a, Some(&mut q_a), NoPushHooks);
             let cursor = stream_hooks::HookCursor::for_call(chunk.len());
             let k_b = hooked.push_impl(chunk, &mut out_b, Some(&mut q_b), cursor);
-            assert_eq!(k_a, k_b, "avx2={avx2}");
-            assert_eq!(&out_a[..k_a], &out_b[..k_b], "avx2={avx2}");
-            assert_eq!(&q_a[..k_a], &q_b[..k_b], "avx2={avx2}");
+            assert_eq!(k_a, k_b, "simd={simd}");
+            assert_eq!(&out_a[..k_a], &out_b[..k_b], "simd={simd}");
+            assert_eq!(&q_a[..k_a], &q_b[..k_b], "simd={simd}");
         }
     }
 }
@@ -82,16 +82,16 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
     let mut sig_fault = sig_norm.clone();
     sig_fault[500] = f64::MAX;
 
-    for &avx2 in backends {
+    for &simd in backends {
         FpEnv::DEFAULT.set();
-        let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
         let (k_ptr0, k_align) = s.tol.kernel_ptr_and_align();
         let (s_ptr0, s_align) = s.tol.shadow_ptr_and_align();
-        let expected_align = if avx2 { 32 } else { 8 };
-        assert_eq!(k_align, expected_align, "avx2={avx2}");
-        assert_eq!(s_align, expected_align, "avx2={avx2}");
-        assert_eq!(k_ptr0 % expected_align, 0, "kernel misaligned avx2={avx2}");
-        assert_eq!(s_ptr0 % expected_align, 0, "shadow misaligned avx2={avx2}");
+        let expected_align = if simd { 32 } else { 8 };
+        assert_eq!(k_align, expected_align, "simd={simd}");
+        assert_eq!(s_align, expected_align, "simd={simd}");
+        assert_eq!(k_ptr0 % expected_align, 0, "kernel misaligned simd={simd}");
+        assert_eq!(s_ptr0 % expected_align, 0, "shadow misaligned simd={simd}");
         assert_ne!(k_ptr0, s_ptr0, "kernel and shadow must not alias");
 
         let coeffs0 = s.tol.kernel_coeff_bits();
@@ -106,10 +106,10 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
         let w = s.push_with_quality(&sig_norm, &mut out, &mut qual).unwrap();
         assert!(w > 0);
         let c = test_stream_hooks::snapshot();
-        assert_eq!(c.spec_blocks, 3, "avx2={avx2}");
-        assert_eq!(c.swaps, 3, "avx2={avx2}");
-        assert_eq!(c.cold_replays, 0, "avx2={avx2}");
-        assert_eq!(c.env_fallbacks, 0, "avx2={avx2}");
+        assert_eq!(c.spec_blocks, 3, "simd={simd}");
+        assert_eq!(c.swaps, 3, "simd={simd}");
+        assert_eq!(c.cold_replays, 0, "simd={simd}");
+        assert_eq!(c.env_fallbacks, 0, "simd={simd}");
         // Odd number of swaps (3) swaps the two Box addresses without allocating
         let (k_ptr1, _) = s.tol.kernel_ptr_and_align();
         let (s_ptr1, _) = s.tol.shadow_ptr_and_align();
@@ -133,7 +133,7 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
             .push_with_quality(&sig_fault, &mut out, &mut qual)
             .unwrap();
         let c = test_stream_hooks::snapshot();
-        assert_eq!(c.spec_blocks, 3, "avx2={avx2}");
+        assert_eq!(c.spec_blocks, 3, "simd={simd}");
         assert_eq!(c.swaps, 2, "block 0 and block 2 swap; block 1 cold-replays");
         assert_eq!(c.cold_replays, 1, "block 1 cold-replays");
         // Even number of swaps (2) returns handles to original pointers
@@ -145,7 +145,7 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
 
         // 4. Non-RN creation -> legacy push runs entire call on R fallback (0 spec_blocks)
         FpEnv::DEFAULT.rounding(Rounding::TowardZero).set();
-        let mut s_nonrn = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s_nonrn = ZwtvStream::with_backend(FieldType::Free, simd);
         FpEnv::DEFAULT.set();
         test_stream_hooks::reset();
         let _ = s_nonrn.push(&sig_norm[..480], &mut out);
@@ -156,7 +156,7 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
 
         // 5. Caller non-RN (RZ) or unmasked exception (0x1b80) -> legacy push falls back to R
         FpEnv::DEFAULT.set();
-        let mut s_env = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s_env = ZwtvStream::with_backend(FieldType::Free, simd);
         let bad_envs = [
             Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
             Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
@@ -201,9 +201,9 @@ fn order4_downstream_restart_flush_and_due_ab() {
     core_nf[168] = f64::INFINITY;
     core_nf[169] = f64::NEG_INFINITY;
 
-    let run_chunks = |avx2: bool, field: FieldType, sig: &[f64], chunks: &[usize]| {
+    let run_chunks = |simd: bool, field: FieldType, sig: &[f64], chunks: &[usize]| {
         FpEnv::DEFAULT.set();
-        let mut s = ZwtvStream::with_backend(field, avx2);
+        let mut s = ZwtvStream::with_backend(field, simd);
         let mut frames = Vec::new();
         let mut quals = Vec::new();
         let mut pos = 0;
@@ -239,7 +239,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
         )
     };
 
-    for &avx2 in backends {
+    for &simd in backends {
         // 1. All six downstream Core NonFinite cases (plus guaranteed-finite-suffix
         // first/diffuse/interleaved shapes that stay below TOL overflow through block end so
         // they exercise the speculative downstream restart path directly) must match
@@ -312,42 +312,42 @@ fn order4_downstream_restart_flush_and_due_ab() {
         ];
         for (tag, field, sig, chunks, must_restart_spec) in cases {
             let single_chunks = vec![1usize; sig.len()];
-            let ref1 = run_chunks(avx2, field, sig, &single_chunks);
+            let ref1 = run_chunks(simd, field, sig, &single_chunks);
             test_stream_hooks::reset();
-            let cand = run_chunks(avx2, field, sig, &chunks);
+            let cand = run_chunks(simd, field, sig, &chunks);
             let cnt = test_stream_hooks::snapshot();
             if must_restart_spec {
                 assert!(
                     cnt.downstream_restarts > 0,
-                    "expected speculative downstream_restarts > 0 on {tag} avx2={avx2}, got {cnt:?}"
+                    "expected speculative downstream_restarts > 0 on {tag} simd={simd}, got {cnt:?}"
                 );
             } else {
                 assert!(
                     cnt.downstream_restarts > 0 || cnt.cold_replays > 0,
-                    "expected downstream restart or cold replay on {tag} avx2={avx2}, got {cnt:?}"
+                    "expected downstream restart or cold replay on {tag} simd={simd}, got {cnt:?}"
                 );
             }
-            assert_eq!(cand.0, ref1.0, "frames mismatch on {tag} avx2={avx2}");
-            assert_eq!(cand.1, ref1.1, "quality mismatch on {tag} avx2={avx2}");
-            assert_eq!(cand.2, ref1.2, "diagnostics mismatch on {tag} avx2={avx2}");
-            assert_eq!(cand.3, ref1.3, "residual mismatch on {tag} avx2={avx2}");
+            assert_eq!(cand.0, ref1.0, "frames mismatch on {tag} simd={simd}");
+            assert_eq!(cand.1, ref1.1, "quality mismatch on {tag} simd={simd}");
+            assert_eq!(cand.2, ref1.2, "diagnostics mismatch on {tag} simd={simd}");
+            assert_eq!(cand.3, ref1.3, "residual mismatch on {tag} simd={simd}");
             assert_eq!(
                 cand.4, ref1.4,
-                "tol kernel bits mismatch on {tag} avx2={avx2}"
+                "tol kernel bits mismatch on {tag} simd={simd}"
             );
-            assert_eq!(cand.6, ref1.6, "phase mismatch on {tag} avx2={avx2}");
-            assert_eq!(cand.7, ref1.7, "consumed mismatch on {tag} avx2={avx2}");
+            assert_eq!(cand.6, ref1.6, "phase mismatch on {tag} simd={simd}");
+            assert_eq!(cand.7, ref1.7, "consumed mismatch on {tag} simd={simd}");
             if tag == "pos_last" {
                 // Fault occurred on the very last sample (168): BOTH kernel and shadow must be all-zero
                 assert_eq!(
                     cand.4, [0u64; 252],
-                    "pos_last kernel not zeroed avx2={avx2}"
+                    "pos_last kernel not zeroed simd={simd}"
                 );
                 assert_eq!(
                     cand.5, [0u64; 252],
-                    "pos_last shadow not zeroed avx2={avx2}"
+                    "pos_last shadow not zeroed simd={simd}"
                 );
-                assert_eq!(cand.6, 1, "pos_last phase must be 1 avx2={avx2}");
+                assert_eq!(cand.6, 1, "pos_last phase must be 1 simd={simd}");
             }
             if tag == "last_tail" {
                 // 11 tail samples [169, 180) advance from zeroed TOL -> non-zero kernel at call return
@@ -360,7 +360,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
 
         // 2. Due rules a & b (public call entry + cold replay end)
         FpEnv::DEFAULT.set();
-        let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
         let sig_1000: Vec<f64> = (0..1000)
             .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
             .collect();
@@ -371,7 +371,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
         test_stream_hooks::reset();
         s.push_with_quality(&sig_1000, &mut out, &mut q).unwrap();
         let c = test_stream_hooks::snapshot();
-        assert_eq!(c.spec_blocks, 3, "avx2={avx2}");
+        assert_eq!(c.spec_blocks, 3, "simd={simd}");
         assert_eq!(c.entry_due_passed, 1, "rule a: only block 0 checks due.tol");
         assert_eq!(c.entry_due_replays, 0);
 
@@ -390,7 +390,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
         s.push_with_quality(&sig_mid_fault, &mut out, &mut q)
             .unwrap();
         let c = test_stream_hooks::snapshot();
-        assert_eq!(c.cold_replays, 1, "avx2={avx2}");
+        assert_eq!(c.cold_replays, 1, "simd={simd}");
         assert_eq!(
             c.entry_due_passed, 2,
             "rule a (block 0) + rule b after cold replay (block 2)"
@@ -427,7 +427,7 @@ fn order4_downstream_restart_flush_and_due_ab() {
             FpEnv::DEFAULT.rounding(Rounding::TowardZero),
         ] {
             rm_csr.set();
-            let mut sf = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let mut sf = ZwtvStream::with_backend(FieldType::Free, simd);
             let mut fout = [StreamFrame::default(); 4];
             let mut fq = [FrameQualityV1::default(); 4];
             let _ = sf.push(&sig_1000[..48], &mut fout);
@@ -481,40 +481,40 @@ fn ac2_d1_catches_post_last_emission_tol_fault() {
     let _restore = FpEnv::guard();
     let backends = fast_path_backends();
 
-    for &avx2 in backends {
+    for &simd in backends {
         FpEnv::DEFAULT.set();
         // 1. len=24, overflow at sample 23 (after last emission at sample 0)
-        let mut s1 = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s1 = ZwtvStream::with_backend(FieldType::Free, simd);
         let mut sig1 = vec![0.01f64; 24];
         sig1[23] = f64::MAX;
         let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(504)];
         let mut q = vec![FrameQualityV1::default(); out.len()];
         s1.push_with_quality(&sig1, &mut out, &mut q).unwrap();
         let d1 = s1.diagnostics();
-        assert_eq!(d1.incident_count, 1, "avx2={avx2}");
-        assert_eq!(d1.first_stage, 1, "avx2={avx2}");
-        assert_eq!(d1.first_detection_sample, 23, "avx2={avx2}");
+        assert_eq!(d1.incident_count, 1, "simd={simd}");
+        assert_eq!(d1.first_stage, 1, "simd={simd}");
+        assert_eq!(d1.first_detection_sample, 23, "simd={simd}");
 
         // 2. len=504 (2 blocks [0,480) + [480,504)), overflow at sample 479
-        let mut s2 = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s2 = ZwtvStream::with_backend(FieldType::Free, simd);
         let mut sig2 = vec![0.01f64; 504];
         sig2[479] = f64::MAX;
         s2.push_with_quality(&sig2, &mut out, &mut q).unwrap();
         let d2 = s2.diagnostics();
-        assert_eq!(d2.incident_count, 1, "avx2={avx2}");
-        assert_eq!(d2.first_stage, 1, "avx2={avx2}");
-        assert_eq!(d2.first_detection_sample, 479, "avx2={avx2}");
+        assert_eq!(d2.incident_count, 1, "simd={simd}");
+        assert_eq!(d2.first_stage, 1, "simd={simd}");
+        assert_eq!(d2.first_detection_sample, 479, "simd={simd}");
 
         // 3. No-emission block starting at phase=1: push(1) + push(10 with fault at sample 6)
-        let mut s3 = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s3 = ZwtvStream::with_backend(FieldType::Free, simd);
         let mut sig3 = [0.01f64; 11];
         sig3[6] = f64::MAX;
         s3.push_with_quality(&sig3[..1], &mut out, &mut q).unwrap();
         s3.push_with_quality(&sig3[1..], &mut out, &mut q).unwrap();
         let d3 = s3.diagnostics();
-        assert_eq!(d3.incident_count, 1, "avx2={avx2}");
-        assert_eq!(d3.first_stage, 1, "avx2={avx2}");
-        assert_eq!(d3.first_detection_sample, 6, "avx2={avx2}");
+        assert_eq!(d3.incident_count, 1, "simd={simd}");
+        assert_eq!(d3.first_stage, 1, "simd={simd}");
+        assert_eq!(d3.first_detection_sample, 6, "simd={simd}");
     }
 }
 
@@ -530,7 +530,7 @@ fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
         .map(|i| ((i as f64) * std::f64::consts::TAU * 6300.0 / 48000.0).sin() * 4e149)
         .collect();
 
-    for &avx2 in backends {
+    for &simd in backends {
         for (field, base) in [
             (FieldType::Free, &core_free),
             (FieldType::Diffuse, &core_diff),
@@ -539,14 +539,14 @@ fn ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame() {
             let mut sig = vec![0.01f64; 260];
             sig[..169].copy_from_slice(base);
             sig[250] = f64::NAN;
-            let mut s = ZwtvStream::with_backend(field, avx2);
+            let mut s = ZwtvStream::with_backend(field, simd);
             let cap = ZwtvStream::max_frames_for_chunk(260);
             let mut out = vec![StreamFrame::default(); cap];
             let mut q = vec![FrameQualityV1::default(); cap];
             let w = s.push_with_quality(&sig, &mut out, &mut q).unwrap();
             assert_eq!(
                 w, 3,
-                "expected 3 public frames (0, 1, 2) for {field:?} avx2={avx2}"
+                "expected 3 public frames (0, 1, 2) for {field:?} simd={simd}"
             );
             // Frame 2 is emitted at sample 216, strictly BEFORE the NaN at sample 250!
             assert!(
@@ -570,7 +570,7 @@ fn order5_stream_hooks_and_due_rule_c() {
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
         .collect();
 
-    for &avx2 in backends {
+    for &simd in backends {
         FpEnv::DEFAULT.set();
         let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(240)];
         let mut q = vec![FrameQualityV1::default(); out.len()];
@@ -587,7 +587,7 @@ fn order5_stream_hooks_and_due_rule_c() {
             raw_u64: 0x7ff8_0000_1111_2222,
         }]);
         stream_hooks::begin_due_log();
-        let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
         s.push_with_quality(&calm[..40], &mut out, &mut q).unwrap();
         let dlog = stream_hooks::take_due_log();
         assert_eq!(
@@ -602,13 +602,13 @@ fn order5_stream_hooks_and_due_rule_c() {
                     tw: false,
                 }
             )],
-            "rule c must set ONLY nl due flag (avx2={avx2})"
+            "rule c must set ONLY nl due flag (simd={simd})"
         );
         // No emission in [25, 40) -> NL must NOT have faulted early!
         assert_eq!(
             s.diagnostics().incident_count,
             0,
-            "NL hook must not validate before next emission (avx2={avx2})"
+            "NL hook must not validate before next emission (simd={simd})"
         );
         s.flush_with_quality(&mut out, &mut q).unwrap();
         assert_eq!(s.diagnostics().incident_count, 1);
@@ -625,7 +625,7 @@ fn order5_stream_hooks_and_due_rule_c() {
             raw_u64: 0x8000_0000_0000_0001,
         }]);
         stream_hooks::begin_due_log();
-        let mut s2 = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s2 = ZwtvStream::with_backend(FieldType::Free, simd);
         s2.push_with_quality(&calm[..72], &mut out, &mut q).unwrap();
         assert_eq!(
             stream_hooks::take_due_log(),
@@ -656,7 +656,7 @@ fn order5_stream_hooks_and_due_rule_c() {
             raw_u64: 0.25_f64.to_bits(),
         }]);
         stream_hooks::begin_due_log();
-        let mut s3 = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s3 = ZwtvStream::with_backend(FieldType::Free, simd);
         s3.push_with_quality(&calm[..1], &mut out, &mut q).unwrap();
         s3.push_with_quality(&calm[1..10], &mut out, &mut q)
             .unwrap();
@@ -685,7 +685,7 @@ fn order5_stream_hooks_and_due_rule_c() {
             field: 0,
             raw_u64: 0x7ff8_0000_0000_0001,
         }]);
-        let mut s4 = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s4 = ZwtvStream::with_backend(FieldType::Free, simd);
         let err = s4.push_with_quality(&calm[..24], &mut [], &mut q);
         assert_eq!(err, Err(StreamUsageError::OutputCapacity));
         assert_eq!(
@@ -706,7 +706,7 @@ fn order5_stream_hooks_and_due_rule_c() {
             raw_u64: 0x7ff8_0000_0000_0001,
         }]);
         let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut s5 = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let mut s5 = ZwtvStream::with_backend(FieldType::Free, simd);
             let mut o5 = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(24)];
             let mut q5 = vec![FrameQualityV1::default(); o5.len()];
             let _ = s5.push_with_quality(&calm[..24], &mut o5, &mut q5);
@@ -727,7 +727,7 @@ fn order5_stream_hooks_and_due_rule_c() {
             raw_u64: 0,
         }]);
         let caught_empty = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut s6 = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let mut s6 = ZwtvStream::with_backend(FieldType::Free, simd);
             let mut o6 = vec![StreamFrame::default(); 2];
             let mut q6 = vec![FrameQualityV1::default(); 2];
             let _ = s6.push_with_quality(&[], &mut o6, &mut q6);
@@ -743,8 +743,8 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
         .collect();
     let backends = fast_path_backends();
-    for &avx2 in backends {
-        let mut s = ZwtvStream::with_backend(FieldType::Free, avx2);
+    for &simd in backends {
+        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
         let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
         let mut qual = vec![FrameQualityV1::default(); out.len()];
         test_stream_hooks::reset();
@@ -753,19 +753,19 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
         let c = test_stream_hooks::snapshot_d0();
         assert_eq!(
             c.d0_on_levels, 20,
-            "RED: qualified 480-sample push must execute D0 on_levels for all 20 emissions (avx2={avx2})"
+            "RED: qualified 480-sample push must execute D0 on_levels for all 20 emissions (simd={simd})"
         );
         assert_eq!(
             c.d0_due_checks, 1,
-            "RED: due check must run only once on first emission of push (avx2={avx2})"
+            "RED: due check must run only once on first emission of push (simd={simd})"
         );
         assert_eq!(
             c.d0_calculate, 19,
-            "RED: D0 calculate must run for 19 emissions (first emission holds slot) (avx2={avx2})"
+            "RED: D0 calculate must run for 19 emissions (first emission holds slot) (simd={simd})"
         );
         assert_eq!(
             c.checked_calculate, 0,
-            "RED: qualified push must not use checked calculate (avx2={avx2})"
+            "RED: qualified push must not use checked calculate (simd={simd})"
         );
 
         // Flush MUST stay on R checked path (never D0)!
@@ -782,7 +782,7 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
         );
 
         // No-emission block MUST NOT check downstream stages prematurely!
-        let mut s_noem = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s_noem = ZwtvStream::with_backend(FieldType::Free, simd);
         let mut o_ne = [StreamFrame::default(); 2];
         assert_eq!(s_noem.push(&calm[..1], &mut o_ne), 0); // phase becomes 1, held_core = Some
         s_noem.emitter.inject_numeric(3, 0, 0, f64::NAN);
@@ -804,7 +804,7 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
         let saved_csr = FpEnv::read();
         let mut s_nonrn = {
             saved_csr.rounding(Rounding::TowardZero).set();
-            let stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let stream = ZwtvStream::with_backend(FieldType::Free, simd);
             saved_csr.set();
             stream
         };
@@ -821,7 +821,7 @@ fn order6_stream_d0_dispatch_due_flush_and_levels_dedup() {
         assert_eq!(c_nr_tol.env_fallbacks, 1);
 
         // Unqualified caller (RZ) on RN-created stream legacy push MUST stay on R checked path!
-        let mut s_unq = ZwtvStream::with_backend(FieldType::Free, avx2);
+        let mut s_unq = ZwtvStream::with_backend(FieldType::Free, simd);
         test_stream_hooks::reset();
         saved_csr.rounding(Rounding::TowardZero).set();
         let _ = s_unq.push(&calm, &mut out);

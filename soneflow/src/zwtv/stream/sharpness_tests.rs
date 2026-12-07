@@ -251,13 +251,13 @@ fn run_api(stream: &mut ZwtvStream, signal: &[f64], chunk: usize, api: Api) -> R
 /// sharpness log is reset after creation.
 fn run_in(
     env: FpEnv,
-    avx2: bool,
+    simd: bool,
     signal: &[f64],
     chunk: usize,
     api: Api,
 ) -> (Run, StreamTolCounts) {
     env.set();
-    let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
     test_stream_hooks::reset();
     test_stream_hooks::reset_sharpness();
     env.set();
@@ -270,13 +270,13 @@ fn run_in(
 /// As `run_in`, with `events` installed as the hook schedule.
 fn run_scheduled(
     env: FpEnv,
-    avx2: bool,
+    simd: bool,
     signal: &[f64],
     events: &[StreamHookEvent],
     api: Api,
 ) -> Run {
     stream_hooks::install_schedule(events.to_vec());
-    let (run, _) = run_in(env, avx2, signal, 480, api);
+    let (run, _) = run_in(env, simd, signal, 480, api);
     stream_hooks::clear_schedule();
     run
 }
@@ -332,12 +332,12 @@ fn assert_sharpness_rules(run: &Run, label: &str) {
 fn t6_qualified_and_checked_environments_write_the_same_bits() {
     let _restore = FpEnv::guard();
     let signal = tone();
-    for &avx2 in fast_path_backends() {
-        let label = format!("avx2={avx2}");
-        let (fast, fast_counts) = run_in(FpEnv::DEFAULT, avx2, &signal, 480, Api::Sharpness);
+    for &simd in fast_path_backends() {
+        let label = format!("simd={simd}");
+        let (fast, fast_counts) = run_in(FpEnv::DEFAULT, simd, &signal, 480, Api::Sharpness);
         let (checked, checked_counts) = run_in(
             FpEnv::DEFAULT.checked_twin(),
-            avx2,
+            simd,
             &signal,
             480,
             Api::Sharpness,
@@ -366,11 +366,11 @@ fn t6_cold_replay_keeps_loudness_and_the_sharpness_rules() {
     let clean = tone();
     let mut bad = clean.clone();
     bad[BAD_AT] = f64::MAX;
-    for &avx2 in fast_path_backends() {
-        let label = format!("cold replay, avx2={avx2}");
-        let (sharp, counts) = run_in(FpEnv::DEFAULT, avx2, &bad, 480, Api::Sharpness);
-        let (quality, _) = run_in(FpEnv::DEFAULT, avx2, &bad, 480, Api::Quality);
-        let (reference, _) = run_in(FpEnv::DEFAULT, avx2, &clean, 480, Api::Sharpness);
+    for &simd in fast_path_backends() {
+        let label = format!("cold replay, simd={simd}");
+        let (sharp, counts) = run_in(FpEnv::DEFAULT, simd, &bad, 480, Api::Sharpness);
+        let (quality, _) = run_in(FpEnv::DEFAULT, simd, &bad, 480, Api::Quality);
+        let (reference, _) = run_in(FpEnv::DEFAULT, simd, &clean, 480, Api::Sharpness);
         assert_eq!(counts.cold_replays, 1, "{label}: {counts:?}");
         assert_eq!(counts.env_fallbacks, 0, "{label}: {counts:?}");
         assert_same_loudness(&sharp, &quality, &label);
@@ -397,12 +397,12 @@ fn t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin() {
     let _restore = FpEnv::guard();
     let mut signal = tone();
     signal[BAD_AT] = f64::NAN;
-    for &avx2 in fast_path_backends() {
-        let label = format!("NaN sample, avx2={avx2}");
-        let (fast, fast_counts) = run_in(FpEnv::DEFAULT, avx2, &signal, 480, Api::Sharpness);
+    for &simd in fast_path_backends() {
+        let label = format!("NaN sample, simd={simd}");
+        let (fast, fast_counts) = run_in(FpEnv::DEFAULT, simd, &signal, 480, Api::Sharpness);
         let (checked, checked_counts) = run_in(
             FpEnv::DEFAULT.checked_twin(),
-            avx2,
+            simd,
             &signal,
             480,
             Api::Sharpness,
@@ -487,9 +487,9 @@ fn t6_push_checks_run_first_in_order_and_change_nothing() {
     let need = ZwtvStream::max_frames_for_chunk(chunk.len());
     let rn = FpEnv::DEFAULT;
     let down = FpEnv::DEFAULT.rounding(Rounding::Down);
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         rn.set();
-        let new_stream = || ZwtvStream::with_backend(FieldType::Free, avx2);
+        let new_stream = || ZwtvStream::with_backend(FieldType::Free, simd);
         let fresh = run_api(&mut new_stream(), &signal, 480, Api::Sharpness);
         let cases = [
             (
@@ -518,7 +518,7 @@ fn t6_push_checks_run_first_in_order_and_change_nothing() {
             ),
         ];
         for (name, sizes, env, want) in cases {
-            let label = format!("{name}, avx2={avx2}");
+            let label = format!("{name}, simd={simd}");
             let mut stream = new_stream();
             assert_rejected(&mut stream, sizes, want, &label, push_in(env, chunk));
             let after = run_api(&mut stream, &signal, 480, Api::Sharpness);
@@ -527,7 +527,7 @@ fn t6_push_checks_run_first_in_order_and_change_nothing() {
 
         // An empty chunk needs capacity 2 for every buffer, and with it
         // returns Ok(0) without writing.
-        let label = format!("empty chunk, avx2={avx2}");
+        let label = format!("empty chunk, simd={simd}");
         let mut stream = new_stream();
         assert_rejected(
             &mut stream,
@@ -546,7 +546,7 @@ fn t6_push_checks_run_first_in_order_and_change_nothing() {
         assert_eq!(run_api(&mut stream, &signal, 480, Api::Sharpness), fresh);
 
         // The timeline comes before the capacities.
-        let label = format!("timeline exhausted and out short, avx2={avx2}");
+        let label = format!("timeline exhausted and out short, simd={simd}");
         let mut stream = new_stream();
         stream.consumed_samples = u64::MAX;
         assert_rejected(
@@ -562,7 +562,7 @@ fn t6_push_checks_run_first_in_order_and_change_nothing() {
         // After flush comes before the timeline and the capacities. A reset
         // starts a new session, so the quality records then differ from a
         // new stream's in the session; frames and sharpness do not.
-        let label = format!("after flush, timeline exhausted, all short, avx2={avx2}");
+        let label = format!("after flush, timeline exhausted, all short, simd={simd}");
         let mut stream = new_stream();
         assert_eq!(
             flush_in(rn)(&mut stream, &mut Buffers::new((2, 2, 2))),
@@ -598,7 +598,7 @@ fn t6_push_checks_run_first_in_order_and_change_nothing() {
         down.set();
         let mut stream = new_stream();
         rn.set();
-        let label = format!("rounding down at creation, avx2={avx2}");
+        let label = format!("rounding down at creation, simd={simd}");
         let creation = UnsupportedRoundingMode { creation: true };
         assert_rejected(
             &mut stream,
@@ -637,10 +637,10 @@ fn t6_flush_checks_run_first_in_order_and_change_nothing() {
     let signal = &tone()[..4_800];
     let rn = FpEnv::DEFAULT;
     let down = FpEnv::DEFAULT.rounding(Rounding::Down);
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         rn.set();
         let pushed = || {
-            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
             let mut run = Run::default();
             push_all(&mut stream, signal, 480, Api::Sharpness, &mut run);
             (stream, run)
@@ -672,7 +672,7 @@ fn t6_flush_checks_run_first_in_order_and_change_nothing() {
             ),
         ];
         for (name, sizes, env, want) in cases {
-            let label = format!("flush: {name}, avx2={avx2}");
+            let label = format!("flush: {name}, simd={simd}");
             let (mut stream, mut run) = pushed();
             assert_rejected(&mut stream, sizes, want, &label, flush_in(env));
             flush_into(&mut stream, Api::Sharpness, &mut run);
@@ -680,7 +680,7 @@ fn t6_flush_checks_run_first_in_order_and_change_nothing() {
         }
 
         // The timeline comes before the capacities.
-        let label = format!("flush: timeline exhausted and all empty, avx2={avx2}");
+        let label = format!("flush: timeline exhausted and all empty, simd={simd}");
         let (mut stream, mut run) = pushed();
         let emitted = *stream.emitter.emitted_internal_mut();
         *stream.emitter.emitted_internal_mut() = u64::MAX;
@@ -696,7 +696,7 @@ fn t6_flush_checks_run_first_in_order_and_change_nothing() {
         assert_eq!(run, fresh, "{label}: the flush afterwards");
 
         // After a flush: the checks still apply, then Ok(0) without writing.
-        let label = format!("second flush, avx2={avx2}");
+        let label = format!("second flush, simd={simd}");
         assert_rejected(&mut stream, (1, 1, 0), OutputCapacity, &label, flush_in(rn));
         let mut buffers = Buffers::new((1, 1, 1));
         assert_eq!(flush_in(rn)(&mut stream, &mut buffers), Ok(0), "{label}");
@@ -803,23 +803,23 @@ fn scenarios(checked_twin: bool) -> Vec<Scenario> {
 #[test]
 fn t7_sharpness_calls_leave_loudness_unchanged_through_faults() {
     let _restore = FpEnv::guard();
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         for (env, twin) in [
             (FpEnv::DEFAULT, false),
             (FpEnv::DEFAULT.checked_twin(), true),
         ] {
             for scenario in scenarios(twin) {
-                let label = format!("{}, avx2={avx2}, checked twin={twin}", scenario.name);
+                let label = format!("{}, simd={simd}, checked twin={twin}", scenario.name);
                 let sharp = run_scheduled(
                     env,
-                    avx2,
+                    simd,
                     &scenario.signal,
                     &scenario.events,
                     Api::Sharpness,
                 );
                 let quality =
-                    run_scheduled(env, avx2, &scenario.signal, &scenario.events, Api::Quality);
-                let (clean, _) = run_in(env, avx2, &scenario.clean, 480, Api::Sharpness);
+                    run_scheduled(env, simd, &scenario.signal, &scenario.events, Api::Quality);
+                let (clean, _) = run_in(env, simd, &scenario.clean, 480, Api::Sharpness);
                 assert_same_loudness(&sharp, &quality, &label);
                 assert!(
                     sharp.count(diagnostics::FAULT_FALLBACK, 0) > 0,
@@ -861,16 +861,16 @@ fn t7_sharpness_calls_leave_loudness_unchanged_through_faults() {
 fn t7b_only_sharpness_calls_compute_specific_loudness() {
     let _restore = FpEnv::guard();
     let signal = tone();
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         let mut path_counts = Vec::new();
         for env in [FpEnv::DEFAULT, FpEnv::DEFAULT.checked_twin()] {
-            let label = format!("avx2={avx2}, env {env:#x}");
+            let label = format!("simd={simd}, env {env:#x}");
             for api in [Api::Legacy, Api::Quality] {
-                let (run, _) = run_in(env, avx2, &signal, 480, api);
+                let (run, _) = run_in(env, simd, &signal, 480, api);
                 assert!(!run.frames.is_empty(), "{label} {api:?}");
                 assert_eq!(test_stream_hooks::spec_calcs(), 0, "{label} {api:?}");
             }
-            let (run, counts) = run_in(env, avx2, &signal, 480, Api::Sharpness);
+            let (run, counts) = run_in(env, simd, &signal, 480, Api::Sharpness);
             assert_eq!(
                 test_stream_hooks::spec_calcs(),
                 run.frames.len(),
@@ -947,10 +947,10 @@ fn t9_extreme_inputs_and_the_premises_of_the_overflow_bound() {
         min_ratio: f64::INFINITY,
         points: 0,
     };
-    for &avx2 in fast_path_backends() {
+    for &simd in fast_path_backends() {
         for (name, signal) in &signals {
-            let label = format!("{name}, avx2={avx2}");
-            let (run, _) = run_in(FpEnv::DEFAULT, avx2, signal, 480, Api::Sharpness);
+            let label = format!("{name}, simd={simd}");
+            let (run, _) = run_in(FpEnv::DEFAULT, simd, signal, 480, Api::Sharpness);
             assert_finite_nonnegative(&run, &label);
             check_records(
                 &test_stream_hooks::take_sharpness_records(),
@@ -961,7 +961,7 @@ fn t9_extreme_inputs_and_the_premises_of_the_overflow_bound() {
         for stage in [2, 3] {
             for band in [0, 10, 20] {
                 for value in [CORE_MAX, CORE_MAX / 2.0] {
-                    let label = format!("stage {stage} band {band} = {value:e}, avx2={avx2}");
+                    let label = format!("stage {stage} band {band} = {value:e}, simd={simd}");
                     let event = StreamHookEvent {
                         public_call_id: 3,
                         sample: 100,
@@ -971,7 +971,7 @@ fn t9_extreme_inputs_and_the_premises_of_the_overflow_bound() {
                         raw_u64: value.to_bits(),
                     };
                     let run =
-                        run_scheduled(FpEnv::DEFAULT, avx2, &tone(), &[event], Api::Sharpness);
+                        run_scheduled(FpEnv::DEFAULT, simd, &tone(), &[event], Api::Sharpness);
                     assert_finite_nonnegative(&run, &label);
                     assert_eq!(run.count(diagnostics::FAULT_FALLBACK, 0), 0, "{label}");
                     let records = test_stream_hooks::take_sharpness_records();

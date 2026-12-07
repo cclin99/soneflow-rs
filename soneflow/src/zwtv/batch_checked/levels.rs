@@ -300,16 +300,16 @@ fn levels_scalar_fast_with_hooks(
 pub(super) fn levels_with_backend(
     signal: &[f64],
     mode: ParMode,
-    use_avx2: bool,
+    use_simd: bool,
 ) -> Result<(Vec<f64>, usize), SoneflowError> {
     #[cfg(test)]
     let hook_ctx = batch_hooks::snapshot_stage(1, signal.len());
     let n = signal.len().div_ceil(DEC_FACTOR);
     let mut out = vec![0.0; 28 * n];
     #[cfg(not(target_arch = "x86_64"))]
-    let _ = use_avx2;
+    let _ = use_simd;
     #[cfg(target_arch = "x86_64")]
-    if use_avx2 {
+    if use_simd {
         // SAFETY: caller ensures AVX2 and FMA are available.
         dispatch(&mut out, 4 * n, mode, |g, part| unsafe {
             avx2::levels(

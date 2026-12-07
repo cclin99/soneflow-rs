@@ -2,13 +2,13 @@ use super::*;
 
 #[test]
 fn pending_fault_placeholder_covers_all_sample_phases_and_both_apis() {
-    for avx2 in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_avx2()] {
         for position in 0..96 {
             let mut signal = [0.0; 600];
             signal[position] = f64::MAX;
-            let (frames, quality, _) = trace(&signal, signal.len(), avx2);
-            assert_eq!(trace(&signal, 17, avx2).0, frames);
-            let mut legacy = ZwtvStream::with_backend(FieldType::Free, avx2);
+            let (frames, quality, _) = trace(&signal, signal.len(), simd);
+            assert_eq!(trace(&signal, 17, simd).0, frames);
+            let mut legacy = ZwtvStream::with_backend(FieldType::Free, simd);
             let mut out = [StreamFrame::default(); 10];
             let count = legacy.push(&signal, &mut out);
             let tail = legacy.flush(&mut out[count..]);
@@ -21,7 +21,7 @@ fn pending_fault_placeholder_covers_all_sample_phases_and_both_apis() {
                     assert_eq!(
                         (frame.n.to_bits(), frame.n_phon.to_bits()),
                         (0, 0),
-                        "backend={avx2} position={position} frame={}",
+                        "backend={simd} position={position} frame={}",
                         frame.t_frame_index
                     );
                 } else if record.quality_bits == diagnostics::RECOVERING {
@@ -39,8 +39,8 @@ fn pending_fault_placeholder_covers_all_sample_phases_and_both_apis() {
 
 #[test]
 fn same_transaction_all_observed_reasons_and_stages_are_unioned_once() {
-    for avx2 in [false, crate::simd::use_avx2()] {
-        let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+    for simd in [false, crate::simd::use_avx2()] {
+        let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
         let mut out = [StreamFrame::default(); 4];
         let mut quality = [FrameQualityV1::default(); 4];
         stream
@@ -62,7 +62,7 @@ fn same_transaction_all_observed_reasons_and_stages_are_unioned_once() {
 
 #[test]
 fn poisoned_held_nl_and_dormant_tw_are_visible_on_flush() {
-    for avx2 in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_avx2()] {
         for (stage, band, field) in [
             (2, 0, 0),
             (2, 20, 0),
@@ -75,7 +75,7 @@ fn poisoned_held_nl_and_dormant_tw_are_visible_on_flush() {
             (5, 0, 2),
         ] {
             for value in [f64::NAN, f64::from_bits(0x8000000000000001), f64::MAX] {
-                let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+                let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
                 let mut out = [StreamFrame::default(); 4];
                 let mut quality = [FrameQualityV1::default(); 4];
                 assert_eq!(
@@ -139,9 +139,9 @@ fn clean_recovery_counter_excludes_tainted_successor_and_flush() {
 fn trace(
     signal: &[f64],
     chunk_size: usize,
-    avx2: bool,
+    simd: bool,
 ) -> (Vec<StreamFrame>, Vec<FrameQualityV1>, DiagnosticSnapshotV1) {
-    let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
+    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
     let mut frames = Vec::new();
     let mut records = Vec::new();
     let capacity = ZwtvStream::max_frames_for_chunk(chunk_size);
@@ -162,10 +162,10 @@ fn trace(
 
 #[test]
 fn finite_overflow_has_numeric_quality_without_input_sanitation_flag() {
-    for avx2 in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_avx2()] {
         let mut signal = vec![0.0; 2400];
         signal[23] = f64::MAX;
-        let (frames, quality, summary) = trace(&signal, 7, avx2);
+        let (frames, quality, summary) = trace(&signal, 7, simd);
         assert_eq!(summary.incident_count, 1);
         assert_eq!(summary.first_stage, 1);
         assert_eq!(summary.first_detection_sample, 23);
@@ -190,10 +190,10 @@ fn fault_trace_is_chunk_invariant_and_recovers_without_ack() {
     for index in [0, 23, 24, 95, 96] {
         signal[index] = f64::MAX;
     }
-    for avx2 in [false, crate::simd::use_avx2()] {
-        let expected = trace(&signal, signal.len(), avx2);
+    for simd in [false, crate::simd::use_avx2()] {
+        let expected = trace(&signal, signal.len(), simd);
         for size in [1, 23, 24, 25, 96, 480] {
-            assert_eq!(trace(&signal, size, avx2), expected, "chunk={size}");
+            assert_eq!(trace(&signal, size, simd), expected, "chunk={size}");
         }
         assert!(expected.2.incident_count >= 5);
         assert_eq!(expected.2.status_bits & diagnostics::ACTIVE_RECOVERY, 0);
@@ -205,15 +205,15 @@ fn fault_trace_is_chunk_invariant_and_recovers_without_ack() {
 #[test]
 fn sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery() {
     let clean: Vec<_> = (0..2400).map(|i| (i as f64 * 0.13).sin() * 0.01).collect();
-    for avx2 in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_avx2()] {
         for index in [0, 1, 23, 24, 95, 96, 2399] {
             for invalid in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
                 let mut bad = clean.clone();
                 bad[index] = invalid;
                 let mut zero = clean.clone();
                 zero[index] = 0.0;
-                let (frames, q, summary) = trace(&bad, 17, avx2);
-                let (expected, _, _) = trace(&zero, 17, avx2);
+                let (frames, q, summary) = trace(&bad, 17, simd);
+                let (expected, _, _) = trace(&zero, 17, simd);
                 assert_eq!(summary.incident_count, 0);
                 assert!(q.iter().all(|v| v.quality_bits == 0));
                 for (a, b) in frames.iter().zip(expected) {

@@ -137,14 +137,14 @@ impl ZwtvStream {
         Self::with_backend(field, crate::simd::use_avx2())
     }
 
-    fn with_backend(field: FieldType, avx2: bool) -> Self {
+    fn with_backend(field: FieldType, simd: bool) -> Self {
         let creation_environment = read_rounding_environment();
         crate::core::main_loudness::warm_mp1_table(creation_environment);
         Self {
-            tol: TolStage::new(avx2),
+            tol: TolStage::new(simd),
             emitter: FrameEmitter::new(
                 field,
-                avx2,
+                simd,
                 creation_environment != RoundingEnvironment::KnownRn,
             ),
             flushed: false,
