@@ -1,0 +1,8 @@
+test/hash-gate: hash_gate
+test/integration: api_errors fp_environment l4_batch_fault nl_zero_init output_grid py_contract_dump sharpness simd_dispatch stream_alloc stream_fault_rt stream_no_rayon stream_sharpness
+test/internals: core_characterization determinism low_freq_correction main_loudness_rounding simd_parity stream_contract stream_scalar zup_eps
+test/annexb_validator: annexb_validator
+coverage-aarch64 coverage: api_errors core_characterization determinism fp_environment l4_batch_fault low_freq_correction main_loudness_rounding nl_zero_init output_grid py_contract_dump sharpness simd_dispatch simd_parity stream_alloc stream_contract stream_fault_rt stream_no_rayon stream_scalar stream_sharpness zup_eps hash_gate annexb_validator
+arch coverage: api_errors core_characterization determinism fp_environment l4_batch_fault low_freq_correction main_loudness_rounding nl_zero_init output_grid py_contract_dump sharpness simd_dispatch simd_parity stream_alloc stream_contract stream_fault_rt stream_no_rayon stream_scalar stream_sharpness zup_eps hash_gate annexb_validator
+tools unittest: tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py tools/test_list_tests.py
+py pytest: test_smoke.py test_stream.py test_quality_v1.py test_sharpness.py

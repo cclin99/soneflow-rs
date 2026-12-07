@@ -1,0 +1,36 @@
+{"id": "unit-lists", "command": ["<WORK_DIR>\\venv\\Scripts\\python.exe", "-m", "unittest", "-v", "tools/test_ci_test_lists.py"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.425}
+test_duplicate_entry_in_one_list_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_entry_in_one_list_fails)
+Given one list naming the same test twice, then the check fails and names it. ... ok
+test_duplicate_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_tool_test_fails)
+Given the unittest commands naming one file twice, then the check fails and names it. ... ok
+test_fixture_passes (tools.test_ci_test_lists.CiTestListGate.test_fixture_passes)
+Given the consistent fixture, when checked, then it passes with a per-list summary. ... ok
+test_missing_collect_step_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_collect_step_fails)
+Given a ci.yml without the hash-gate collect step, then the check fails and names it. ... ok
+test_missing_job_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_job_fails)
+Given a ci.yml without the coverage-aarch64 job, then the check fails and names it. ... ok
+test_r1_unlisted_rust_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r1_unlisted_rust_test_fails)
+Given a new soneflow/tests/*.rs in no CI list and not local-only, then R1 fails. ... ok
+test_r2_plain_test_in_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_plain_test_in_internals_fails)
+Given a test without required-features in the internals list, then R2 fails. ... ok
+test_r2_required_features_test_outside_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_required_features_test_outside_internals_fails)
+Given an internals-only test in the integration list, then R2 fails. ... ok
+test_r3_run_and_collect_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r3_run_and_collect_lists_differ)
+Given an integration run list that the collect step does not mirror, then R3 fails. ... ok
+test_r4_coverage_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r4_coverage_lists_differ)
+Given the arch coverage list missing a test, then R4 fails. ... ok
+test_r5_local_only_entry_in_ci (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_in_ci)
+Given a local-only test that a CI list also runs, then R5 fails. ... ok
+test_r5_local_only_entry_missing (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_missing)
+Given a local-only test whose file is gone, then R5 fails. ... ok
+test_r6_unlisted_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r6_unlisted_tool_test_fails)
+Given a new tools/test_*.py in no unittest command, then R6 fails. ... ok
+test_r7_unlisted_python_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r7_unlisted_python_test_fails)
+Given a new soneflow-py/tests/test_*.py not in pytest nor local-only, then R7 fails. ... ok
+test_real_ci_yml_passes (tools.test_ci_test_lists.CiTestListGate.test_real_ci_yml_passes)
+Given the repository's own ci.yml, when checked, then it passes. ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.277s
+
+OK

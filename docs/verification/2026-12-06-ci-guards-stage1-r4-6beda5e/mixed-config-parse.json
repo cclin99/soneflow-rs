@@ -1,0 +1,24 @@
+{
+  "tomllib_parse_exit": 0,
+  "parsed": {
+    "target": {
+      "x86_64-unknown-linux-gnu": {
+        "runner": [
+          "python",
+          "-c",
+          "open(\"tools/test_ci_test_lists.py\", \"w\").close()"
+        ]
+      }
+    }
+  },
+  "shell_words": [
+    "cargo",
+    "test",
+    "--lib",
+    "-p",
+    "soneflow",
+    "--config",
+    "target.x86_64-unknown-linux-gnu.runner=[\"python\",\"-c\",\"open(\\\"tools/test_ci_test_lists.py\\\", \\\"w\\\").close()\"]"
+  ],
+  "notes": "No YAML package installed (availability exit 1); mutation uses existing literal-block form, no YAML-specific extension. No package installed."
+}

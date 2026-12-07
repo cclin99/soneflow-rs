@@ -1,0 +1,15 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -282,6 +282,12 @@
+   # Repository tools and documentation rules.
+   tools:
+     runs-on: ubuntu-latest
++    defaults:
++      run:
++        shell: bash
++    defaults:
++      run:
++        shell: echo {0}
+     steps:
+       - uses: actions/checkout@v6
+       - uses: dtolnay/rust-toolchain@stable

@@ -1,0 +1,8 @@
+{"id": "diff-stat", "command": ["git", "diff", "--stat", "615d65b", "0608a70", "--", ".", ":!docs/verification"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.029}
+ .github/workflows/ci.yml    |  37 +++-
+ CHANGELOG.md                |  13 ++
+ CONTRIBUTING.md             |   6 +
+ deny.toml                   |  13 +-
+ tools/ci_test_lists.py      | 433 ++++++++++++++++++++++++++++++++++++++++++++
+ tools/test_ci_test_lists.py | 271 +++++++++++++++++++++++++++
+ 6 files changed, 768 insertions(+), 5 deletions(-)

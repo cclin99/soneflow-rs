@@ -1,0 +1,1 @@
+Three new cases only, targeting duplicate job defaults, --test value parsing, and uncounted cargo arguments in a counted step. No cargo test/check or mutated CI dispatch was executed. The semantic demonstration invokes only Python on the archived scratch test file; it is restored afterward.

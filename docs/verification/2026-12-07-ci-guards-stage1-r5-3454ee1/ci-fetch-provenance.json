@@ -1,0 +1,32 @@
+[
+  {
+    "command": "gh api repos/cclin99/soneflow-rs/actions/runs/47716350589",
+    "exit_code": 0,
+    "file": "run-47716350589-3454ee1.metadata.json"
+  },
+  {
+    "command": "gh api repos/cclin99/soneflow-rs/actions/runs/47716350589/jobs?per_page=100",
+    "exit_code": 0,
+    "file": "run-47716350589-3454ee1.raw-jobs.json"
+  },
+  {
+    "command": "gh run view 47716350589 --repo cclin99/soneflow-rs --json headSha,headBranch,status,conclusion,event,databaseId,url,jobs",
+    "exit_code": 0,
+    "file": "run-47716350589-3454ee1.jobs.json"
+  },
+  {
+    "command": "gh run view 47716350589 --repo cclin99/soneflow-rs --log",
+    "exit_code": 0,
+    "file": "run-47716350589-3454ee1.log"
+  },
+  {
+    "command": "gh api repos/cclin99/soneflow-rs/check-runs/146293876842/annotations?per_page=100",
+    "exit_code": 0,
+    "file": "annotations-47716350589-arch.json"
+  },
+  {
+    "command": "gh api repos/cclin99/soneflow-rs/check-runs/146294566958/annotations?per_page=100",
+    "exit_code": 0,
+    "file": "annotations-47716350589-contracts.json"
+  }
+]

@@ -1,0 +1,3 @@
+{"id": "control-duplicate", "command": ["<WORK_DIR>\\venv\\Scripts\\python.exe", "tools/ci_test_lists.py", "--check"], "cwd": "<WORK_DIR>\\tmp\\astra-r2-canaries\\control-duplicate", "exit_code": 1, "seconds": 0.122}
+duplicate: test job `integration` collect step lists `api_errors` more than once
+ci_test_lists: 1 problem(s)

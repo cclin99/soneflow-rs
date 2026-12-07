@@ -1,0 +1,81 @@
+1: #!/usr/bin/env python3
+2: """Check the hand-written test lists in .github/workflows/ci.yml.
+3: 
+4: CI names its test targets one by one (a bare `cargo test` silently skips a
+5: test whose required-features are off), so a new test file runs in CI only if
+6: someone adds it to the lists. This gate fails when a test file is in neither
+7: a CI list nor the local-only list below, and when the lists disagree.
+8: 
+9:     python tools/ci_test_lists.py --check   # exit 1 on a violation, 2 if ci.yml cannot be read as expected
+10:     python tools/ci_test_lists.py           # print the lists it found
+11: 
+12: Rules:
+13: 
+14: R1  Every soneflow/tests/*.rs (not the common/ or fixtures/ subdirectories)
+15:     is in a CI list or in LOCAL_ONLY_RUST, not both.
+16: R2  A test with required-features = ["internals"] in soneflow/Cargo.toml
+17:     appears only in `cargo test --features internals` steps (or in coverage
+18:     commands that pass --features internals); a test without it does not
+19:     appear in an internals step.
+20: R3  In the `test` job, the integration, internals and hash-gate run lists
+21:     equal the lists of their `list_tests.py rust` collect steps. The
+22:     annexb_validator and `--example cli` steps are not compared.
+23: R4  The coverage lists of `coverage-aarch64` and `arch` (every
+24:     `cargo llvm-cov ... --test <name>` in the step, merged) are equal, and
+25:     equal integration + internals + hash-gate + annexb_validator of `test`.
+26: R5  Every LOCAL_ONLY_RUST entry exists and is in no CI list.
+27: R6  Every tools/test_*.py is in the merged `python -m unittest` commands of
+28:     the `tools` job.
+29: R7  Every soneflow-py/tests/test_*.py is in the `py` job's pytest command or
+30:     in LOCAL_ONLY_PY (which must exist and not be in the pytest command).
+31: 
+32: A list that names one file twice also fails.
+33: 
+34: Only the plain forms ci.yml uses are read; anything else is a parse error
+35: (exit 2), never a pass, so that a test cannot count as run when CI would not
+36: run it. A step counts when it holds a test command (`cargo test --test`,
+37: `cargo llvm-cov --test`, `python -m unittest`, `"$VP" -m pytest`,
+38: `python .../list_tests.py rust`); such a command must start with its program.
+39: In the checked jobs (test, coverage-aarch64, arch, tools, py):
+40: 
+41: - the workflow's top-level keys and each counted step's keys are unquoted
+42:   plain keys from TOP_KEYS and STEP_KEYS (so no `if:`, `continue-on-error:`,
+43:   `shell:` or `env:` on a counted step, and no quoted, escaped, flow-style or
+44:   merge keys);
+45: - each job key takes one fixed form (JOB_VALUES, JOB_BLOCKS): `runs-on:` and
+46:   `needs:` a value on the key's line, `needs:` only checked jobs (a skipped
+47:   job it needs would skip it); `env:`, `defaults:` and `strategy:` stand alone
+48:   on their line (no flow `{...}`, anchor or alias) over a block whose every
+49:   line is a listed form: env names from JOB_ENV, defaults only `run:` with
+50:   `working-directory:` and `shell: bash`, strategy only `fail-fast:` and a
+51:   `matrix:` of `os: [...]` (no include or exclude);
+52: - every line of a counted step is a plain `cargo` or Python command, or sets
+53:   a variable to a Python interpreter (VP=..., or the one-line `if [ -x ... ];
+54:   then VP=...; else VP=...; fi` of the py job); a variable used as the
+55:   interpreter must be set that way earlier in the step. No shell operators
+56:   (`;`, `&&`, `||`, `|`, `&`, `<`, `>`, parentheses), `$(...)` or backticks,
+57:   and no `#` after a command; a whole comment line in a literal (`|`) block
+58:   is skipped, as the shell skips it. A folded (`>`) block is one paragraph
+59:   with even indentation (a `#` line in it would join the command), and a
+60:   plain value does not continue on the next line;
+61: - a counted `cargo test` takes only `--test <name>` and `--features
+62:   internals`; a counted `cargo llvm-cov` also `--no-report`, `--release`,
+63:   `--lib` and `-p soneflow` (CARGO_ARGS). After `--` only `--nocapture`, or
+64:   `--skip csv_` for annexb_validator (HARNESS_ARGS): no `--no-run`, name
+65:   filters, `--skip`, `--exact` or the like;
+66: - `python -m unittest` takes only `-v` and tools/test_*.py; `-m pytest` only
+67:   `-v`, `-rP`, `--junitxml=...` and tests/test_*.py.
+68: 
+69: Known limit: steps that run no test command are not read, so one of them
+70: could still change the environment (for example PATH through $GITHUB_PATH)
+71: for a later counted step. The gate catches lists that miss a test file and
+72: commands written so that a listed test does not run; it does not defend
+73: against a deliberately altered environment.
+74: 
+75: ci.yml is read as text with the standard library only: the `tools` job has no
+76: YAML parser installed.
+77: """
+78: from __future__ import annotations
+79: 
+80: import argparse
+81: import re

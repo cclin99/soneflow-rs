@@ -1,0 +1,6 @@
+{"id": "msrv188-internals-retry-new-target", "command": ["cargo", "+1.88.0", "check", "-p", "soneflow", "--all-targets", "--features", "internals", "--locked"], "cwd": "<WORK_DIR>\\repo", "exit_code": 101, "seconds": 0.185}
+error: failed to link or copy `<WORK_DIR>\tmp\astra-r2-msrv-retry-target\debug\build\crossbeam-utils-841c873df30c5016\build_script_build-841c873df30c5016.exe` to `<WORK_DIR>\tmp\astra-r2-msrv-retry-target\debug\build\crossbeam-utils-841c873df30c5016\build-script-build.exe`
+
+Caused by:
+  存取被拒。 (os error 5)
+warning: build failed, waiting for other jobs to finish...

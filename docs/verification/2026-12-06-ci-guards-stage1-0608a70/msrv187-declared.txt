@@ -1,0 +1,29 @@
+{"id": "msrv187-declared", "command": ["cargo", "+1.87.0", "check", "--workspace", "--all-targets", "--locked"], "cwd": "<WORK_DIR>\\repo", "exit_code": 101, "seconds": 0.176}
+error: rustc 1.87.0 is not supported by the following packages:
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow@0.4.0 requires rustc 1.88
+  soneflow-ffi@0.4.0 requires rustc 1.88
+  soneflow-ffi@0.4.0 requires rustc 1.88
+  soneflow-ffi@0.4.0 requires rustc 1.88
+  soneflow-ffi@0.4.0 requires rustc 1.88
+  soneflow-ffi@0.4.0 requires rustc 1.88
+  soneflow-py@0.4.0 requires rustc 1.88
+  soneflow-py@0.4.0 requires rustc 1.88
+

@@ -1,0 +1,33 @@
+{
+  "meaning": "Fixed-checkout working-file bytes, including local line endings; not Git blob object IDs.",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "d02f513fa5196d59ea3adc6658add5fb51a284e576ca8401c1a9fbd39aca0d28"
+    },
+    {
+      "path": "tools/ci_test_lists.py",
+      "sha256": "a483035548ce7605980cd0bb43746dd80484c83157332c3066c019a4b29cc52b"
+    },
+    {
+      "path": "tools/test_ci_test_lists.py",
+      "sha256": "19d5066888c1b9e85b91ee49c4a5c07a0a2db7deddc6865acee1ae060896af47"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "58f6e0b6c9f5e38b1d7eaa32eed6a2cf355f1e00a625000ebd0f509079ade9e6"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "d3c8fc02e8d8c0e8db537cccae8e1f5063b6ad00cee66f5dad19210a2c0ea9bf"
+    },
+    {
+      "path": "deny.toml",
+      "sha256": "72e99ac4bfe5e15697da99209e316bc7dfbf18f3c4b17e949235403fec76a14d"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "ce40403297baffd7546675df9b420b9be725f29af343cddf54554b5da4bf96d9"
+    }
+  ]
+}

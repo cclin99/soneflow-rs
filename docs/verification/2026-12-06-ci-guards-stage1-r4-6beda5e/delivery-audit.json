@@ -1,0 +1,42 @@
+{
+  "overall": "FAIL",
+  "meaning": "Independent acceptance not established; not a confirmed functional defect",
+  "confirmed_in_scope_silent_bypasses": 0,
+  "withdrawn_claim": "R4-B1",
+  "unresolved_acceptance_items": [
+    "R4-U1"
+  ],
+  "v1": "PASS regression",
+  "v2": "PARTIAL",
+  "v3": "PASS regression",
+  "v4": "PASS regression",
+  "v5": "PARTIAL",
+  "local_unittest_count": 62,
+  "prior_mutations": 30,
+  "prior_rejected": 30,
+  "new_mutations": 3,
+  "new_rejected": 2,
+  "new_gate_exit_zero": 1,
+  "new_confirmed_silent_bypasses": 0,
+  "third_probe_silent_ci_feasibility_completed": false,
+  "github_workspace_revision_written": false,
+  "github_workspace_revision_executed": false,
+  "ci_jobs_success": 19,
+  "prior_files_unchanged": 303,
+  "tracked_diff_exit": 0,
+  "tracked_index_diff_exit": 0,
+  "redaction_pass_exit": 0,
+  "redaction_check_strict_exit": 0,
+  "skipped": 0,
+  "encoding_failures": [],
+  "manual_identifying_path_hits": [],
+  "manifest_rule": "All files recursively under this round folder except SHA256SUMS.json itself; hashes generated after final redaction. Superseded drafts explicitly included as historical evidence.",
+  "external_done": "delivery/ASTRA-DONE-r4.md",
+  "external_done_sha256": "c5231d6587ac2e9b59022ca600bad07b3978bf630934c0a28ed92ed3bd81c646",
+  "finalization_exit": 0,
+  "limitations": [
+    "Third-probe runtime feasibility not established because repository-root demo does not match Cargo package-root semantics",
+    "Coordinator-reported tool/model cybersecurity-risk flag stopped intended refinement; no further payload developed/executed",
+    "No local Cargo check/test, pytest, ISO/data material processing or mutated CI dispatch"
+  ]
+}

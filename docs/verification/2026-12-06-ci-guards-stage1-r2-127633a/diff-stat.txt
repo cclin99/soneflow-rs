@@ -1,0 +1,6 @@
+{"id": "diff-stat", "command": ["git", "diff", "0608a70", "127633a", "--stat", "--", ".", ":!docs/verification"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.029}
+ CHANGELOG.md                |  6 ++--
+ CONTRIBUTING.md             | 13 +++++---
+ tools/ci_test_lists.py      | 75 +++++++++++++++++++++++++++++++++++++++------
+ tools/test_ci_test_lists.py | 56 +++++++++++++++++++++++++++++++++
+ 4 files changed, 134 insertions(+), 16 deletions(-)

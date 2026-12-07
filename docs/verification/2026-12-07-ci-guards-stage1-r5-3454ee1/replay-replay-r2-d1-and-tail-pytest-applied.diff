@@ -1,0 +1,13 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -421,7 +421,7 @@
+       - name: run smoke suite
+         run: |
+           if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi
+-          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py tests/test_sharpness.py -v -rP --junitxml=../test-lists/pytest.xml
++          "$VP" -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py tests/test_sharpness.py -v -rP --junitxml=../test-lists/pytest.xml && echo tests/test_zz_r2_unexecuted.py
+       - name: collect executed Python tests
+         run: >
+           python ../tools/list_tests.py pytest-junit --out ../test-lists/pytest.jsonl
+
+Added empty file: soneflow-py/tests/test_zz_r2_unexecuted.py

@@ -1,0 +1,2 @@
+{"id": "check-r5-new-standalone-selector-assignment", "command": ["<WORK_DIR>\\venv\\Scripts\\python.exe", "tools/ci_test_lists.py", "--check"], "cwd": "<WORK_DIR>\\tmp\\astra-r5-canaries\\r5-new-standalone-selector-assignment", "exit_code": 2, "seconds": 0.147}
+ci_test_lists: cannot read .github/workflows/ci.yml as expected: job `py`, step 'name: run smoke suite': 'VP=sv/bin/python': a counted pytest step may hold only the interpreter choice and the `-m pytest` command

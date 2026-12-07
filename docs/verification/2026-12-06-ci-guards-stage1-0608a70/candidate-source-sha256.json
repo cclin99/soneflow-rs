@@ -1,0 +1,50 @@
+[
+  {
+    "path": ".github/workflows/ci.yml",
+    "sha256": "bfd0b7e07f36990943a16a7a00b850ddad88ef7cc07fe3ce0f0496a6e8d5c063"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "sha256": "a9e305944a4aaba39f466d2fa77b50764cb52ddea6955d2dd0d739edb0c7e5d6"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "sha256": "eba2e400e1b367782acd120c9621d9964bce8060f05c917bd79757005b731796"
+  },
+  {
+    "path": "deny.toml",
+    "sha256": "72e99ac4bfe5e15697da99209e316bc7dfbf18f3c4b17e949235403fec76a14d"
+  },
+  {
+    "path": "tools/ci_test_lists.py",
+    "sha256": "4116868d6d2011c4718abc89a3c3c2f9a597271a724625b5ac790f07afaec257"
+  },
+  {
+    "path": "tools/test_ci_test_lists.py",
+    "sha256": "0b291f27ab6b38db5b2b83ca47f258344f1d6fd8208c621ff75c3ed10bdb2315"
+  },
+  {
+    "path": "tools/redact_paths.py",
+    "sha256": "a7264691696c6e8785403bf905fed240f4b5748e440f975a283a6799e233f952"
+  },
+  {
+    "path": "Cargo.lock",
+    "sha256": "ce40403297baffd7546675df9b420b9be725f29af343cddf54554b5da4bf96d9"
+  },
+  {
+    "path": "Cargo.toml",
+    "sha256": "3bf11f2dec467fad6508b105ba3811a4d36bdeace44fd73f8783d953688c5847"
+  },
+  {
+    "path": "soneflow/Cargo.toml",
+    "sha256": "7d0628250d747aaaa664fc016178483d35d928c02926ba337430f9331177ff69"
+  },
+  {
+    "path": "soneflow-ffi/Cargo.toml",
+    "sha256": "81d41b6d068d58751a2144a2ab8eec05e5f1e4f4b6e93f52a5393683b5b28954"
+  },
+  {
+    "path": "soneflow-py/Cargo.toml",
+    "sha256": "b5b627c63ae807a908f1ee664c13f33e49f0bc77b783942ccf9836244458c560"
+  }
+]

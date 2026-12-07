@@ -1,0 +1,10 @@
+{
+  "initial_target": "tmp/astra-r2-msrv-target",
+  "retry_target": "tmp/astra-r2-msrv-retry-target",
+  "retried": [
+    "msrv188-workspace",
+    "msrv188-internals"
+  ],
+  "policy": "At most one retry per affected original command after os error 5, new target only; no ACL/protection changes.",
+  "PYO3_PYTHON": "<WORK_DIR>/venv/Scripts/python.exe"
+}

@@ -1,0 +1,2 @@
+{"id": "check-new-test-value-option", "command": ["<WORK_DIR>\\venv\\Scripts\\python.exe", "tools/ci_test_lists.py", "--check"], "cwd": "<WORK_DIR>\\tmp\\astra-r5-canaries\\new-test-value-option", "exit_code": 2, "seconds": 0.132}
+ci_test_lists: cannot read .github/workflows/ci.yml as expected: job `test`: 'cargo test --test --no-run --test hash_gate -- --nocapture': `--test` is not an argument read for `cargo test` with tests (`--test <name>` and ['--features'])

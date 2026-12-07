@@ -1,0 +1,11 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -69,7 +69,7 @@
+       # Product build (hash_gate runs on the default features). hash_gate runs
+       # on its own with --nocapture: the log then says which snapshots were
+       # asserted, or that the platform only dumps (a green job is not a gate).
+-      - run: cargo test --test hash_gate -- --nocapture
++      - run: cargo test --no-run --test hash_gate -- --nocapture
+       - name: collect hash-gate tests
+         run: >
+           python ../tools/list_tests.py rust --out ../test-lists/hash-gate.jsonl

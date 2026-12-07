@@ -1,0 +1,19 @@
+{
+  "parser": "PyYAML 6.0.3",
+  "source": "existing isolated tmp/astra-r2-yaml-parser; no install or dependency change",
+  "job_defaults": {
+    "run": {
+      "shell": "echo {0}"
+    }
+  },
+  "counted_unittest_steps": [
+    {
+      "run": "python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py",
+      "shell_override": null
+    },
+    {
+      "run": "python -m unittest -v tools/test_list_tests.py",
+      "shell_override": null
+    }
+  ]
+}

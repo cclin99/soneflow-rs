@@ -1,0 +1,47 @@
+{
+  "overall": "FAIL",
+  "blockers": [
+    "B1"
+  ],
+  "corrections": [
+    "C1"
+  ],
+  "parking": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "candidate": "0608a70e1ba3449cf3f2a7c0a2e208717f41f020",
+  "redaction_pass_exit": 0,
+  "redaction_check_exit": 0,
+  "redaction_strict_exit": 0,
+  "skipped_files": 0,
+  "redaction_warnings": [],
+  "format_review": {
+    "all_utf8": true,
+    "nul_files": [],
+    "binary_or_zip_or_workbook_files": [],
+    "formats_before_this_audit_and_manifest": {
+      ".json": 7,
+      ".txt": 53,
+      ".diff": 7,
+      ".md": 3
+    },
+    "json_parse": "all JSON files parsed after redaction",
+    "review": "Completed: each delivered text decoded as UTF-8; JSON parsed; no NUL, binary, ZIP or workbook files; ordinary URL candidates resolved as false positives. Reports, command output, canary patches and source/input manifests reviewed in the new-file delivery diff.",
+    "manual_path_scan_result": "All broad-pattern candidates reviewed: ordinary public HTTPS URLs (the broad drive regex also matches the s:/ in https://). No residual workstation paths. Generic /home/runner paths in CI excerpts are deliberately allowed by the project redactor."
+  },
+  "delivery_diff": "New-file unified diff produced and inspected in tmp/astra-delivery.diff; no previous verification content opened. Reports, command logs, canary diffs, CI excerpts and manifests included in review.",
+  "iso_boundary": "No official materials or private checker processed; user-only material checker not run. Delivered compiler excerpt belongs to own project tests, not official code.",
+  "hash_semantics": "Delivery manifest hashes redacted files; original-input and action-response hashes refer to original bytes. Manifest excludes itself.",
+  "warning_review": {
+    "local_cargo_deny": [
+      "duplicate syn versions"
+    ],
+    "supplied_ci_cargo_deny": [
+      "duplicate syn versions",
+      "yanked warning for pin-project-lite 0.2.17 (not reproduced locally)"
+    ],
+    "redactor": []
+  }
+}

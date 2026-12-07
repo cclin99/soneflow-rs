@@ -1,0 +1,60 @@
+[
+  {
+    "command": [
+      "git",
+      "diff",
+      "0608a70",
+      "29ac2ec",
+      "--",
+      ".github"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--stat",
+      "0608a70",
+      "29ac2ec",
+      "--",
+      ".",
+      ":!.github",
+      ":!docs/verification"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "29ac2ec"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "git",
+      "grep",
+      "-n",
+      "download-artifact@",
+      "0608a70",
+      "--",
+      ".github/workflows/ci.yml"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "rustc",
+      "+1.88.0",
+      "-vV"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  }
+]

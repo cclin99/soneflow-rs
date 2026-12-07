@@ -1,0 +1,2167 @@
+{
+  "exit_code": 0,
+  "parser": "independent PyYAML 6.0.3 and shell-line normalization; no target checker imported",
+  "old_commit": "6beda5e",
+  "new_commit": "3454ee1",
+  "identical_command_sequence_jobs": [
+    "test",
+    "coverage-aarch64",
+    "arch",
+    "semver",
+    "msrv",
+    "tools",
+    "ffi",
+    "contracts"
+  ],
+  "changes": {
+    "py": {
+      "removed": [],
+      "added": [
+        {
+          "command": "if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi",
+          "effective_shell": "bash",
+          "effective_workdir": "soneflow-py",
+          "env": {
+            "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+          },
+          "job_continue": null,
+          "job_if": null,
+          "step_continue": null,
+          "step_if": null
+        }
+      ]
+    }
+  },
+  "no_commands_removed": true,
+  "job_level_fields_unchanged": true,
+  "condition_bearing_steps_unchanged": true,
+  "msrv_job_semantically_identical": true,
+  "before": {
+    "test": [
+      {
+        "step_index": 1,
+        "step_name": "require AVX2 on x86_64",
+        "command": "echo REQUIRE_AVX2=1 >> $GITHUB_ENV",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": "runner.arch == 'X64'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo fmt --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo clippy --all-targets -- -D warnings",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "",
+        "command": "cargo clippy --all-targets --features internals -- -D warnings",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "",
+        "command": "cargo test --lib",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "collect lib tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/lib.jsonl --platform ${{ matrix.os }} --step lib -- --lib",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 9,
+        "step_name": "",
+        "command": "cargo test --doc",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 10,
+        "step_name": "",
+        "command": "cargo test --doc --features internals",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 11,
+        "step_name": "rustdoc without warnings",
+        "command": "cargo doc --no-deps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}",
+          "RUSTDOCFLAGS": "-D warnings"
+        }
+      },
+      {
+        "step_index": 11,
+        "step_name": "rustdoc without warnings",
+        "command": "cargo doc --no-deps --features internals",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}",
+          "RUSTDOCFLAGS": "-D warnings"
+        }
+      },
+      {
+        "step_index": 12,
+        "step_name": "",
+        "command": "python ../tools/public_api.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 13,
+        "step_name": "",
+        "command": "cargo test --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 14,
+        "step_name": "collect hash-gate tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/hash-gate.jsonl --platform ${{ matrix.os }} --step hash-gate -- --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 15,
+        "step_name": "",
+        "command": "cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon --test stream_sharpness",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 16,
+        "step_name": "collect integration tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl --platform ${{ matrix.os }} --step integration -- --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon --test stream_sharpness",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 17,
+        "step_name": "",
+        "command": "cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 18,
+        "step_name": "collect internals tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform ${{ matrix.os }} --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 19,
+        "step_name": "",
+        "command": "cargo test --test annexb_validator -- --skip csv_",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 20,
+        "step_name": "",
+        "command": "cargo test --example cli",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 21,
+        "step_name": "print the Python contract hashes (linux)",
+        "command": "cargo test --test py_contract_dump -- --ignored --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": "matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04-arm'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      }
+    ],
+    "coverage-aarch64": [
+      {
+        "step_index": 4,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov clean --workspace",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 4,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --lib --test api_errors --test core_characterization --test determinism --test fp_environment --test l4_batch_fault --test low_freq_correction --test main_loudness_rounding --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity --test stream_alloc --test stream_contract --test stream_fault_rt --test stream_no_rayon --test stream_scalar --test stream_sharpness --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 4,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 4,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test annexb_validator -- --skip csv_",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 4,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow-ffi",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 4,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov report --release --lcov --output-path lcov.info",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      }
+    ],
+    "arch": [
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "python tools/fnmetrics.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov clean --workspace",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --lib --test api_errors --test core_characterization --test determinism --test fp_environment --test l4_batch_fault --test low_freq_correction --test main_loudness_rounding --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity --test stream_alloc --test stream_contract --test stream_fault_rt --test stream_no_rayon --test stream_scalar --test stream_sharpness --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test annexb_validator -- --skip csv_",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow-ffi",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov report --release --lcov --output-path lcov.info",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "CRAP over both architectures",
+        "command": "cat lcov.info lcov-aarch64/lcov.info > lcov-all.info",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "CRAP over both architectures",
+        "command": "cargo crap -p soneflow -p soneflow-ffi --lcov lcov-all.info --format json --output crap.json",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 10,
+        "step_name": "",
+        "command": "python tools/arch_check.py --crap crap.json",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      }
+    ],
+    "semver": [
+      {
+        "step_index": 3,
+        "step_name": "check patch compatibility for soneflow",
+        "command": "baseline=$(git describe --tags --abbrev=0 --match v[0-9]* HEAD^)",
+        "effective_shell": "bash",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 3,
+        "step_name": "check patch compatibility for soneflow",
+        "command": "cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev $baseline",
+        "effective_shell": "bash",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "msrv": [
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo check --workspace --all-targets --locked",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo check -p soneflow --all-targets --features internals --locked",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "tools": [
+      {
+        "step_index": 3,
+        "step_name": "",
+        "command": "cargo deny check advisories bans licenses sources",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 5,
+        "step_name": "install locked coefficient generator dependencies",
+        "command": "python -m pip install -c tools/requirements.lock numpy scipy",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 6,
+        "step_name": "",
+        "command": "python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 7,
+        "step_name": "",
+        "command": "python tools/gen_tables.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 8,
+        "step_name": "",
+        "command": "python tools/gen_sharpness_weights.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 9,
+        "step_name": "",
+        "command": "python tools/redact_paths.py --check --strict docs",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 10,
+        "step_name": "",
+        "command": "python tools/doc_pairs.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "",
+        "command": "python tools/ci_test_lists.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "",
+        "command": "python -m unittest -v tools/test_list_tests.py",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "ffi": [
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo fmt --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo clippy --all-targets --all-features -- -D warnings",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 6,
+        "step_name": "header up-to-date (cbindgen regen + diff)",
+        "command": "cbindgen --config cbindgen.toml --crate soneflow-ffi --output include/soneflow.h",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'ubuntu-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 6,
+        "step_name": "header up-to-date (cbindgen regen + diff)",
+        "command": "git diff --exit-code include/soneflow.h",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'ubuntu-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 7,
+        "step_name": "",
+        "command": "cargo test --features test-panic",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 8,
+        "step_name": "collect FFI tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/ffi.jsonl --platform ${{ matrix.os }} --step ffi -- --features test-panic",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 10,
+        "step_name": "",
+        "command": "cargo build --release",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "gcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "LD_LIBRARY_PATH=../target/release ./smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "gcc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "LD_LIBRARY_PATH=../target/release ./quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "cc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "DYLD_LIBRARY_PATH=../target/release ./smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "cc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "DYLD_LIBRARY_PATH=../target/release ./quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "cl /nologo /W3 /Iinclude testssmoke.c /link /LIBPATH:..targetrelease soneflow_ffi.dll.lib || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "copy ..targetreleasesoneflow_ffi.dll . >NUL || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "smoke.exe || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "cl /nologo /W3 /Iinclude testsquality_v1_smoke.c /link /LIBPATH:..targetrelease soneflow_ffi.dll.lib || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "quality_v1_smoke.exe || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "py": [
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo fmt --check",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo clippy --all-targets -- -D warnings",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "",
+        "command": "pip install maturin && maturin build --release --out dist",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "install wheel into clean venv, run smoke suite",
+        "command": "python -m venv sv",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "install wheel into clean venv, run smoke suite",
+        "command": "if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "install wheel into clean venv, run smoke suite",
+        "command": "$VP -m pip install --quiet dist/*.whl pytest",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "install wheel into clean venv, run smoke suite",
+        "command": "$VP -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py tests/test_sharpness.py -v -rP --junitxml=../test-lists/pytest.xml",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "collect executed Python tests",
+        "command": "python ../tools/list_tests.py pytest-junit --out ../test-lists/pytest.jsonl --platform ${{ matrix.os }} --step pytest ../test-lists/pytest.xml",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      }
+    ],
+    "contracts": [
+      {
+        "step_index": 3,
+        "step_name": "",
+        "command": "python tools/contract_tests.py --lists test-lists",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ]
+  },
+  "after": {
+    "test": [
+      {
+        "step_index": 1,
+        "step_name": "require AVX2 on x86_64",
+        "command": "echo REQUIRE_AVX2=1 >> $GITHUB_ENV",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": "runner.arch == 'X64'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo fmt --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo clippy --all-targets -- -D warnings",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "",
+        "command": "cargo clippy --all-targets --features internals -- -D warnings",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "",
+        "command": "cargo test --lib",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "collect lib tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/lib.jsonl --platform ${{ matrix.os }} --step lib -- --lib",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 9,
+        "step_name": "",
+        "command": "cargo test --doc",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 10,
+        "step_name": "",
+        "command": "cargo test --doc --features internals",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 11,
+        "step_name": "rustdoc without warnings",
+        "command": "cargo doc --no-deps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}",
+          "RUSTDOCFLAGS": "-D warnings"
+        }
+      },
+      {
+        "step_index": 11,
+        "step_name": "rustdoc without warnings",
+        "command": "cargo doc --no-deps --features internals",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}",
+          "RUSTDOCFLAGS": "-D warnings"
+        }
+      },
+      {
+        "step_index": 12,
+        "step_name": "",
+        "command": "python ../tools/public_api.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 13,
+        "step_name": "",
+        "command": "cargo test --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 14,
+        "step_name": "collect hash-gate tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/hash-gate.jsonl --platform ${{ matrix.os }} --step hash-gate -- --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 15,
+        "step_name": "",
+        "command": "cargo test --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon --test stream_sharpness",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 16,
+        "step_name": "collect integration tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl --platform ${{ matrix.os }} --step integration -- --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon --test stream_sharpness",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 17,
+        "step_name": "",
+        "command": "cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 18,
+        "step_name": "collect internals tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform ${{ matrix.os }} --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 19,
+        "step_name": "",
+        "command": "cargo test --test annexb_validator -- --skip csv_",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 20,
+        "step_name": "",
+        "command": "cargo test --example cli",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 21,
+        "step_name": "print the Python contract hashes (linux)",
+        "command": "cargo test --test py_contract_dump -- --ignored --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow",
+        "job_if": null,
+        "step_if": "matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04-arm'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      }
+    ],
+    "coverage-aarch64": [
+      {
+        "step_index": 4,
+        "step_name": "clean coverage workspace",
+        "command": "cargo llvm-cov clean --workspace",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 5,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --lib --test api_errors --test core_characterization --test determinism --test fp_environment --test l4_batch_fault --test low_freq_correction --test main_loudness_rounding --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity --test stream_alloc --test stream_contract --test stream_fault_rt --test stream_no_rayon --test stream_scalar --test stream_sharpness --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 5,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 5,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test annexb_validator -- --skip csv_",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "FFI coverage and lcov report",
+        "command": "cargo llvm-cov --no-report --release -p soneflow-ffi",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "FFI coverage and lcov report",
+        "command": "cargo llvm-cov report --release --lcov --output-path lcov.info",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      }
+    ],
+    "arch": [
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "python tools/fnmetrics.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "clean coverage workspace",
+        "command": "cargo llvm-cov clean --workspace",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --lib --test api_errors --test core_characterization --test determinism --test fp_environment --test l4_batch_fault --test low_freq_correction --test main_loudness_rounding --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity --test stream_alloc --test stream_contract --test stream_fault_rt --test stream_no_rayon --test stream_scalar --test stream_sharpness --test zup_eps",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test hash_gate -- --nocapture",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "coverage of the data-free tests",
+        "command": "cargo llvm-cov --no-report --release -p soneflow --features internals --test annexb_validator -- --skip csv_",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "FFI coverage and lcov report",
+        "command": "cargo llvm-cov --no-report --release -p soneflow-ffi",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "FFI coverage and lcov report",
+        "command": "cargo llvm-cov report --release --lcov --output-path lcov.info",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 10,
+        "step_name": "CRAP over both architectures",
+        "command": "cat lcov.info lcov-aarch64/lcov.info > lcov-all.info",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 10,
+        "step_name": "CRAP over both architectures",
+        "command": "cargo crap -p soneflow -p soneflow-ffi --lcov lcov-all.info --format json --output crap.json",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      },
+      {
+        "step_index": 12,
+        "step_name": "",
+        "command": "python tools/arch_check.py --crap crap.json",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "REQUIRE_AVX2": "1",
+          "HASH_GATE_DUMP_ONLY": "0"
+        }
+      }
+    ],
+    "semver": [
+      {
+        "step_index": 3,
+        "step_name": "check patch compatibility for soneflow",
+        "command": "baseline=$(git describe --tags --abbrev=0 --match v[0-9]* HEAD^)",
+        "effective_shell": "bash",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 3,
+        "step_name": "check patch compatibility for soneflow",
+        "command": "cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev $baseline",
+        "effective_shell": "bash",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "msrv": [
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo check --workspace --all-targets --locked",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo check -p soneflow --all-targets --features internals --locked",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "tools": [
+      {
+        "step_index": 3,
+        "step_name": "",
+        "command": "cargo deny check advisories bans licenses sources",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 5,
+        "step_name": "install locked coefficient generator dependencies",
+        "command": "python -m pip install -c tools/requirements.lock numpy scipy",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 6,
+        "step_name": "",
+        "command": "python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 7,
+        "step_name": "",
+        "command": "python tools/gen_tables.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 8,
+        "step_name": "",
+        "command": "python tools/gen_sharpness_weights.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 9,
+        "step_name": "",
+        "command": "python tools/redact_paths.py --check --strict docs",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 10,
+        "step_name": "",
+        "command": "python tools/doc_pairs.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "",
+        "command": "python tools/ci_test_lists.py --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "",
+        "command": "python -m unittest -v tools/test_list_tests.py",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "ffi": [
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo fmt --check",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo clippy --all-targets --all-features -- -D warnings",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 6,
+        "step_name": "header up-to-date (cbindgen regen + diff)",
+        "command": "cbindgen --config cbindgen.toml --crate soneflow-ffi --output include/soneflow.h",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'ubuntu-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 6,
+        "step_name": "header up-to-date (cbindgen regen + diff)",
+        "command": "git diff --exit-code include/soneflow.h",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'ubuntu-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 7,
+        "step_name": "",
+        "command": "cargo test --features test-panic",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 8,
+        "step_name": "collect FFI tests",
+        "command": "python ../tools/list_tests.py rust --out ../test-lists/ffi.jsonl --platform ${{ matrix.os }} --step ffi -- --features test-panic",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 10,
+        "step_name": "",
+        "command": "cargo build --release",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "gcc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "LD_LIBRARY_PATH=../target/release ./smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "gcc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 11,
+        "step_name": "C smoke (gcc)",
+        "command": "LD_LIBRARY_PATH=../target/release ./quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'Linux'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "cc -Wall -Wextra -Iinclude tests/smoke.c -L../target/release -lsoneflow_ffi -lm -o smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "DYLD_LIBRARY_PATH=../target/release ./smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "cc -Wall -Wextra -Iinclude tests/quality_v1_smoke.c -L../target/release -lsoneflow_ffi -lm -o quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 12,
+        "step_name": "C smoke (cc, macOS)",
+        "command": "DYLD_LIBRARY_PATH=../target/release ./quality_v1_smoke",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "runner.os == 'macOS'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "cl /nologo /W3 /Iinclude testssmoke.c /link /LIBPATH:..targetrelease soneflow_ffi.dll.lib || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "copy ..targetreleasesoneflow_ffi.dll . >NUL || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "smoke.exe || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "cl /nologo /W3 /Iinclude testsquality_v1_smoke.c /link /LIBPATH:..targetrelease soneflow_ffi.dll.lib || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      },
+      {
+        "step_index": 14,
+        "step_name": "C smoke (MSVC)",
+        "command": "quality_v1_smoke.exe || exit /b 1",
+        "effective_shell": "cmd",
+        "effective_workdir": "soneflow-ffi",
+        "job_if": null,
+        "step_if": "matrix.os == 'windows-latest'",
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ],
+    "py": [
+      {
+        "step_index": 4,
+        "step_name": "",
+        "command": "cargo fmt --check",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 5,
+        "step_name": "",
+        "command": "cargo clippy --all-targets -- -D warnings",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 6,
+        "step_name": "",
+        "command": "pip install maturin && maturin build --release --out dist",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "install wheel into clean venv",
+        "command": "python -m venv sv",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "install wheel into clean venv",
+        "command": "if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 7,
+        "step_name": "install wheel into clean venv",
+        "command": "$VP -m pip install --quiet dist/*.whl pytest",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "run smoke suite",
+        "command": "if [ -x sv/bin/python ]; then VP=sv/bin/python; else VP=sv/Scripts/python.exe; fi",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 8,
+        "step_name": "run smoke suite",
+        "command": "$VP -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py tests/test_sharpness.py -v -rP --junitxml=../test-lists/pytest.xml",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      },
+      {
+        "step_index": 9,
+        "step_name": "collect executed Python tests",
+        "command": "python ../tools/list_tests.py pytest-junit --out ../test-lists/pytest.jsonl --platform ${{ matrix.os }} --step pytest ../test-lists/pytest.xml",
+        "effective_shell": "bash",
+        "effective_workdir": "soneflow-py",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {
+          "HASH_GATE_DUMP_ONLY": "${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}"
+        }
+      }
+    ],
+    "contracts": [
+      {
+        "step_index": 3,
+        "step_name": "",
+        "command": "python tools/contract_tests.py --lists test-lists",
+        "effective_shell": "<runner-default>",
+        "effective_workdir": ".",
+        "job_if": null,
+        "step_if": null,
+        "job_continue": null,
+        "step_continue": null,
+        "env": {}
+      }
+    ]
+  },
+  "py_original_command_order_preserved": true,
+  "py_added_selector_command_index": 6
+}

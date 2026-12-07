@@ -1,0 +1,32 @@
+{
+  "exit_code": 0,
+  "parser": "PyYAML 6.0.3",
+  "scope": "Read-only validation of the same three existing mutation workflows; no additional gate probes; installed only in tmp, not product or venv dependencies.",
+  "results": [
+    {
+      "canary": "d2-quoted-step-if",
+      "first_level_job_guards": {},
+      "guarded_steps": [
+        {
+          "if": false,
+          "continue-on-error": null,
+          "run": "python -m unittest tools/test_zz_r2_unexecuted.py"
+        }
+      ]
+    },
+    {
+      "canary": "d2-quoted-job-continue",
+      "first_level_job_guards": {
+        "continue-on-error": true
+      },
+      "guarded_steps": []
+    },
+    {
+      "canary": "d2-spaced-job-if",
+      "first_level_job_guards": {
+        "if": false
+      },
+      "guarded_steps": []
+    }
+  ]
+}

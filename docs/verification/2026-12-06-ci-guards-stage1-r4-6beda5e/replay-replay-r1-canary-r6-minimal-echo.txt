@@ -1,0 +1,1 @@
+ci_test_lists: cannot read .github/workflows/ci.yml as expected: cannot tell whether 'echo python -m unittest tools/test_zz_astra_unexecuted.py' runs `unittest`: write it as `python -m unittest ...` at the start of its own line

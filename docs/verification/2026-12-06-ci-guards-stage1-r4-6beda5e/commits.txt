@@ -1,0 +1,30 @@
+commit 6beda5efd34b3598522e49c3ec9c40a31a058349
+Author:     cclin99 <8085958+cclin99@users.noreply.github.com>
+AuthorDate: Sun Dec 6 23:15:42 2026 +0800
+Commit:     cclin99 <8085958+cclin99@users.noreply.github.com>
+CommitDate: Sun Dec 6 23:15:42 2026 +0800
+
+    tools: fixed forms for job keys and cargo arguments
+    
+    Two inputs of a counted test were still read loosely (independent
+    acceptance, round 3: R3-B1, R3-B2). A job's `defaults:` or `env:` with its
+    value on the key's own line (`defaults: {run: {shell: "echo {0}"}}`) was
+    not checked, so a job could echo its test commands instead of running
+    them; and a counted cargo command took any argument, so `--no-run`, a name
+    filter, `--skip` or `--exact` kept its tests from running.
+    
+    - Each job key takes one fixed form: `runs-on:` and `needs:` on the key's
+      line, `needs:` naming only checked jobs; `env:`, `defaults:` and
+      `strategy:` alone on their line over a block of listed forms (env names,
+      `run:` with `working-directory:` and `shell: bash`, `fail-fast:` and a
+      `matrix:` of `os: [...]`).
+    - A counted `cargo test` takes only `--test <name>` and `--features
+      internals`, a counted `cargo llvm-cov` also `--no-report`, `--release`,
+      `--lib` and `-p soneflow`; after `--` only `--nocapture`, or `--skip csv_`
+      for annexb_validator.
+    - The docstring now says that whole comment lines in a literal block are
+      skipped, as the shell skips them (round 3, C1); CONTRIBUTING follows.
+    
+    13 new rejected forms and one accepted form; 62 cases in all.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

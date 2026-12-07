@@ -1,0 +1,25 @@
+{
+  "overall": "FAIL",
+  "blockers": [
+    "R4-B1"
+  ],
+  "local_unittest_count": 62,
+  "old_mutations": 30,
+  "old_rejected": 30,
+  "new_mutations": 3,
+  "new_rejected": 2,
+  "new_silent_passes": 1,
+  "ci_jobs_success": 19,
+  "prior_files_unchanged": 303,
+  "tracked_diff_exit": 0,
+  "tracked_index_diff_exit": 0,
+  "redaction_pass_exit": 0,
+  "redaction_check_strict_exit": 0,
+  "encoding_failures": [],
+  "manual_identifying_path_hits": [],
+  "skipped": 0,
+  "manifest_rule": "All files under this r4 delivery folder recursively, except SHA256SUMS.json itself. Generated after redaction. External DONE excluded from manifest and hashed separately below.",
+  "done_file": "delivery/ASTRA-DONE-r4.md",
+  "done_sha256": "9ec46ee56ce417fa94679ea6fc22a88f6618b7bd62eadb59b2bc8d725ac6580c",
+  "finalization_exit": 0
+}

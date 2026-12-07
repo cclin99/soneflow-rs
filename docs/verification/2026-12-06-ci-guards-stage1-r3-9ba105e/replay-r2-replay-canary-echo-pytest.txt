@@ -1,0 +1,1 @@
+ci_test_lists: cannot read .github/workflows/ci.yml as expected: cannot tell whether 'echo $VP -m pytest tests/test_smoke.py tests/test_stream.py tests/test_quality_v1.py tests/test_sharpness.py -v -rP --junitxml=../test-lists/pytest.xml' runs `pytest`: write it as `python -m pytest ...` at the start of its own line

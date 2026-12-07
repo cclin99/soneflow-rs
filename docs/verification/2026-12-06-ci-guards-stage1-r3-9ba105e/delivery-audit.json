@@ -1,0 +1,37 @@
+{
+  "verdict": "FAIL",
+  "blocking_findings": [
+    "R3-B1",
+    "R3-B2"
+  ],
+  "corrections": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "parking": [
+    "P1"
+  ],
+  "redaction_pass_exit": 0,
+  "redaction_check_strict_exit": 0,
+  "redaction_skipped": 0,
+  "utf8_all_files": true,
+  "nul_files": 0,
+  "manual_absolute_path_or_sid_scan": [],
+  "manual_supplement_files": [],
+  "formats_before_final_audit": {
+    ".json": 16,
+    ".txt": 89,
+    ".py": 5,
+    ".md": 8,
+    ".diff": 30
+  },
+  "tracked_diff_exit": 0,
+  "tracked_index_diff_exit": 0,
+  "prior_round_files_unchanged": 154,
+  "delivery_review": "Reviewed generated report text, source/diff excerpts, command outputs and mutation manifests. Redaction changes are workstation-path substitutions; raw SID and Git-install paths handled manually. No binary/archive placed in delivery. Original input/source SHA256 values retained; post-redaction delivery hashes calculated last.",
+  "manifest_excludes": [
+    "SHA256SUMS.json"
+  ],
+  "semantic_evidence_limit": "No mutated CI dispatched; YAML parse plus official runner/Cargo semantics. Failed local pager/echo attempts are not passed checks."
+}

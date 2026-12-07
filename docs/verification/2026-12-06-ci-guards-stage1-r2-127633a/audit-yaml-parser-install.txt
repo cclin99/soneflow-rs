@@ -1,0 +1,10 @@
+{"id": "audit-yaml-parser-install", "command": ["<WORK_DIR>\\venv\\Scripts\\python.exe", "-m", "pip", "install", "--no-cache-dir", "--no-compile", "--no-deps", "--target", "<WORK_DIR>\\tmp\\astra-r2-yaml-parser", "PyYAML==6.0.3"], "cwd": "<WORK_DIR>", "exit_code": 0, "seconds": 2.668}
+Collecting PyYAML==6.0.3
+  Downloading pyyaml-6.0.3-cp311-cp311-win_amd64.whl.metadata (2.4 kB)
+Downloading pyyaml-6.0.3-cp311-cp311-win_amd64.whl (158 kB)
+   ---------------------------------------- 158.8/158.8 kB 1.1 MB/s eta 0:00:00
+Installing collected packages: PyYAML
+Successfully installed PyYAML-6.0.3
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: <WORK_DIR>\venv\Scripts\python.exe -m pip install --upgrade pip

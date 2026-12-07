@@ -1,0 +1,294 @@
+{
+  "conclusion": "success",
+  "event": "workflow_dispatch",
+  "headSha": "6beda5efd34b3598522e49c3ec9c40a31a058349",
+  "status": "completed",
+  "jobs": [
+    {
+      "name": "msrv (ubuntu-latest)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343348"
+    },
+    {
+      "name": "test (windows-latest)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343533"
+    },
+    {
+      "name": "ffi (ubuntu-latest)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343543"
+    },
+    {
+      "name": "ffi (windows-latest)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343563"
+    },
+    {
+      "name": "ffi (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343566"
+    },
+    {
+      "name": "py (ubuntu-latest)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343572"
+    },
+    {
+      "name": "coverage-aarch64",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343587"
+    },
+    {
+      "name": "semver",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343609"
+    },
+    {
+      "name": "test (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343653"
+    },
+    {
+      "name": "py (windows-latest)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343671"
+    },
+    {
+      "name": "msrv (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343677"
+    },
+    {
+      "name": "py (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343678"
+    },
+    {
+      "name": "py (macos-15)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343699"
+    },
+    {
+      "name": "test (ubuntu-latest)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343711"
+    },
+    {
+      "name": "test (macos-15)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343733"
+    },
+    {
+      "name": "tools",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343734"
+    },
+    {
+      "name": "ffi (macos-15)",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136343740"
+    },
+    {
+      "name": "arch",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146136885504"
+    },
+    {
+      "name": "contracts",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/47666744080/job/146137456761"
+    }
+  ],
+  "job_count": 19,
+  "non_success_steps": [
+    {
+      "job": "test (windows-latest)",
+      "step": "print the Python contract hashes (linux)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-latest)",
+      "step": "C smoke (cc, macOS)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-latest)",
+      "step": "Run TheMrMilchmann/setup-msvc-dev@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-latest)",
+      "step": "C smoke (MSVC)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (windows-latest)",
+      "step": "Run taiki-e/install-action@v2",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (windows-latest)",
+      "step": "header up-to-date (cbindgen regen + diff)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (windows-latest)",
+      "step": "C smoke (gcc)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (windows-latest)",
+      "step": "C smoke (cc, macOS)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-24.04-arm)",
+      "step": "Run taiki-e/install-action@v2",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-24.04-arm)",
+      "step": "header up-to-date (cbindgen regen + diff)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-24.04-arm)",
+      "step": "C smoke (cc, macOS)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-24.04-arm)",
+      "step": "Run TheMrMilchmann/setup-msvc-dev@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (ubuntu-24.04-arm)",
+      "step": "C smoke (MSVC)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "test (ubuntu-24.04-arm)",
+      "step": "require AVX2 on x86_64",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "test (macos-15)",
+      "step": "require AVX2 on x86_64",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "test (macos-15)",
+      "step": "print the Python contract hashes (linux)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (macos-15)",
+      "step": "Run taiki-e/install-action@v2",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (macos-15)",
+      "step": "header up-to-date (cbindgen regen + diff)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (macos-15)",
+      "step": "C smoke (gcc)",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (macos-15)",
+      "step": "Run TheMrMilchmann/setup-msvc-dev@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "job": "ffi (macos-15)",
+      "step": "C smoke (MSVC)",
+      "conclusion": "skipped"
+    }
+  ],
+  "msrv_steps": [
+    {
+      "job": "msrv (ubuntu-latest)",
+      "steps": [
+        {
+          "completedAt": "2026-12-06T15:24:55Z",
+          "conclusion": "success",
+          "name": "Run dtolnay/rust-toolchain@1.88.0",
+          "number": 3,
+          "startedAt": "2026-12-06T15:24:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T15:24:59Z",
+          "conclusion": "success",
+          "name": "Run cargo check --workspace --all-targets --locked",
+          "number": 6,
+          "startedAt": "2026-12-06T15:24:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T15:25:01Z",
+          "conclusion": "success",
+          "name": "Run cargo check -p soneflow --all-targets --features internals --locked",
+          "number": 7,
+          "startedAt": "2026-12-06T15:24:59Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "job": "msrv (ubuntu-24.04-arm)",
+      "steps": [
+        {
+          "completedAt": "2026-12-06T15:24:55Z",
+          "conclusion": "success",
+          "name": "Run dtolnay/rust-toolchain@1.88.0",
+          "number": 3,
+          "startedAt": "2026-12-06T15:24:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T15:24:59Z",
+          "conclusion": "success",
+          "name": "Run cargo check --workspace --all-targets --locked",
+          "number": 6,
+          "startedAt": "2026-12-06T15:24:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T15:25:00Z",
+          "conclusion": "success",
+          "name": "Run cargo check -p soneflow --all-targets --features internals --locked",
+          "number": 7,
+          "startedAt": "2026-12-06T15:24:59Z",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "non_success_steps_identical_to_r3_in_order": false,
+  "non_success_steps_identical_to_r3_as_set": true,
+  "new_non_success_steps": [],
+  "removed_non_success_steps": []
+}

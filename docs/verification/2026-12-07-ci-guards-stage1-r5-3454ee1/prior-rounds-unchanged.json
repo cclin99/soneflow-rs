@@ -1,0 +1,32 @@
+{
+  "exit_code": 0,
+  "round_count": 4,
+  "payload_files": 490,
+  "manifests": 4,
+  "done_files": 4,
+  "start_equals_end": true,
+  "all_rounds": {
+    "2026-12-06-ci-guards-stage1-0608a70": {
+      "payload_count": 72,
+      "manifest_sha256": "c4219d58a673bd9473831f91008fc1fa9ae03ba86e087efd04e6e347e07f230e"
+    },
+    "2026-12-06-ci-guards-stage1-r2-127633a": {
+      "payload_count": 78,
+      "manifest_sha256": "8e18763182933a9e7f1c641212568d681e09c6e01872d4f969c2fcf29587f728"
+    },
+    "2026-12-06-ci-guards-stage1-r3-9ba105e": {
+      "payload_count": 147,
+      "manifest_sha256": "2141ef123ad5435ee48eb52249173d2a2998a320398a6bc88d7290180fc9cb2d"
+    },
+    "2026-12-06-ci-guards-stage1-r4-6beda5e": {
+      "payload_count": 193,
+      "manifest_sha256": "049d8fb41aa9e22dbc53523ea907bffd83b2b9c9e161db915bf9bf4b36c0a726"
+    }
+  },
+  "done_hashes": {
+    "ASTRA-DONE.md": "b2c85792f7236589b3a138e4cf334ea8aa240033c9938c23848f2dc6352e74e3",
+    "ASTRA-DONE-r2.md": "4c8d2984e558854cd0bd8328ccf1932d02a5d75066c825591805dd6d496d6e22",
+    "ASTRA-DONE-r3.md": "7a4fc2252fd2c2439e06ce98b500b8e2b680045d1df6362f05e0a5b3fda7b93f",
+    "ASTRA-DONE-r4.md": "c5231d6587ac2e9b59022ca600bad07b3978bf630934c0a28ed92ed3bd81c646"
+  }
+}

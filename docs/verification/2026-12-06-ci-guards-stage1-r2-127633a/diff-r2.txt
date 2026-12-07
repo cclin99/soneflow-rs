@@ -1,0 +1,246 @@
+{"id": "diff-r2", "command": ["git", "diff", "0608a70", "127633a", "--", "tools", "CONTRIBUTING.md", "CHANGELOG.md"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.028}
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f68a18c..1fe8d50 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -20,8 +20,10 @@ happened in a private repository and is not published.
+   version, 1.88, on Linux x86-64 and Linux aarch64: all targets, and
+   `soneflow` with `internals`.
+ - CI checks the hand-written test lists (`tools/ci_test_lists.py`): a new
+-  test file must be listed in CI or added to the script's local-only list
+-  with its reason, and the lists of the jobs must agree.
++  test file must be listed in a CI command that runs it, and the lists of
++  the jobs must agree. Rust and Python binding tests that cannot run in CI
++  go into the script's local-only list with their reason; tools tests have
++  no local-only option.
+ - CI checks dependency licences against an allow list of permissive
+   licences (`cargo deny`).
+ - CI downloads artifacts with `actions/download-artifact` v7, which runs on
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 1e41852..b1f609f 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -66,11 +66,14 @@ regenerating reference fixtures. Verify an existing local fixture set with:
+ 5. Document user-visible changes under `Unreleased` in
+    [CHANGELOG.md](CHANGELOG.md).
+ 
+-A new test file (`soneflow/tests/*.rs`, `tools/test_*.py` or
+-`soneflow-py/tests/test_*.py`) must be listed in CI
+-(`.github/workflows/ci.yml`), or, if it cannot run there, added to the
+-local-only list in `tools/ci_test_lists.py` with its reason; otherwise CI
+-fails.
++A new test file must be listed in CI (`.github/workflows/ci.yml`), or CI
++fails (`tools/ci_test_lists.py`). A `tools/test_*.py` file goes into a
++`python -m unittest` command of the `tools` job; it has no local-only
++option. A `soneflow/tests/*.rs` or `soneflow-py/tests/test_*.py` file that
++cannot run in CI (for example because it reads `data/`) goes into the
++script's local-only list instead, with its reason. A test counts as listed
++only in a command that runs it: not behind `echo`, and not in a step or job
++with `if:` or `continue-on-error:`.
+ 
+ When numerical behavior could change, also run the bitwise hash dump and compare
+ all four recorded lines exactly:
+diff --git a/tools/ci_test_lists.py b/tools/ci_test_lists.py
+index c07fb1b..d6aad36 100644
+--- a/tools/ci_test_lists.py
++++ b/tools/ci_test_lists.py
+@@ -29,7 +29,12 @@ R6  Every tools/test_*.py is in the merged `python -m unittest` commands of
+ R7  Every soneflow-py/tests/test_*.py is in the `py` job's pytest command or
+     in LOCAL_ONLY_PY (which must exist and not be in the pytest command).
+ 
+-A list that names one file twice also fails. ci.yml is read as text with the
++A list that names one file twice also fails. A command counts as run only
++when it starts with the program that runs it (`cargo test`, `cargo llvm-cov`,
++`python -m unittest`, `"$VP" -m pytest`, `python .../list_tests.py rust`) and
++neither its step nor its job has `if:` or `continue-on-error:`; a command that
++only mentions one of these (for example behind `echo`) or a conditional one is
++a parse error (exit 2), never a pass. ci.yml is read as text with the
+ standard library only: the `tools` job has no YAML parser installed.
+ """
+ from __future__ import annotations
+@@ -64,6 +69,11 @@ LOCAL_ONLY_PY: dict[str, str] = {
+ 
+ COLLECTED_STEPS = ("integration", "internals", "hash-gate")
+ JOB_RE = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
++# The program token of a Python command: python, python3, python3.11, a path
++# to one, or a shell variable holding one ("$VP" in the py job).
++PYTHON_RE = re.compile(r"(?:.*[/\\])?python(?:3(?:\.\d+)?)?(?:\.exe)?|\$\{?[A-Za-z_][A-Za-z0-9_]*\}?")
++# Keys that make a step or job conditional or let it fail without failing CI.
++GUARD_KEYS = ("if:", "continue-on-error:")
+ BLOCK_INDICATORS = {">", ">-", ">+", "|", "|-", "|+"}
+ 
+ 
+@@ -215,17 +225,55 @@ def is_cargo(cmd: Command, sub: str) -> bool:
+ 
+ 
+ def module_args(cmd: Command, module: str) -> list[str] | None:
+-    """Positional arguments after `-m <module>`, or None if not that module."""
++    """Positional arguments of `<python> -m <module> ...`; None if the command
++    does not mention `-m <module>`. A command that mentions it anywhere else
++    (behind `echo`, after `&&`, ...) cannot be told to run it: parse error."""
+     t = cmd.tokens
+-    for i in range(len(t) - 1):
+-        if t[i] == "-m" and t[i + 1] == module:
+-            return [a for a in t[i + 2 :] if not a.startswith("-")]
+-    return None
++    if not any(t[i] == "-m" and t[i + 1] == module for i in range(len(t) - 1)):
++        return None
++    if len(t) >= 3 and PYTHON_RE.fullmatch(t[0]) and t[1:3] == ["-m", module]:
++        return [a for a in t[3:] if not a.startswith("-")]
++    raise CiParseError(f"cannot tell whether {' '.join(t)!r} runs `{module}`: "
++                       f"write it as `python -m {module} ...` at the start of its own line")
++
++
++def is_collect(cmd: Command) -> bool:
++    """`<python> .../list_tests.py rust ...`; parse error if list_tests.py is
++    only mentioned."""
++    t = cmd.tokens
++    if not any(Path(a).name == "list_tests.py" for a in t):
++        return False
++    if len(t) >= 3 and PYTHON_RE.fullmatch(t[0]) and Path(t[1]).name == "list_tests.py":
++        return t[2] == "rust"
++    raise CiParseError(f"cannot tell whether {' '.join(t)!r} runs list_tests.py: "
++                       "write it as `python .../list_tests.py ...` at the start of its own line")
++
++
++def guards(lines: list[str]) -> list[str]:
++    """The GUARD_KEYS set on the first key level of a step or job body."""
++    keys = [line for line in lines if line.strip() and not line.strip().startswith("#")]
++    if not keys:
++        return []
++    level = indent(keys[0])
++    return [line.strip().split(":", 1)[0] + ":" for line in keys
++            if indent(line) == level and line.strip().startswith(GUARD_KEYS)]
++
++
++def require_unconditional(job: str, step: list[str]) -> None:
++    """A step whose commands count as run must always run and fail CI on failure."""
++    found = guards(step)
++    if found:
++        raise CiParseError(f"job `{job}`: a step whose tests count as run has {', '.join(found)} "
++                           f"({step[0].strip()!r}); such a step may not run or may fail silently")
+ 
+ 
+ def require_job(jobs: dict[str, list[str]], name: str) -> list[list[str]]:
+     if name not in jobs:
+         raise CiParseError(f"job `{name}` not found")
++    found = guards(jobs[name])
++    if found:
++        raise CiParseError(f"job `{name}` has {', '.join(found)}; its tests count as run, "
++                           "so it must always run and fail CI on failure")
+     return split_steps(name, jobs[name])
+ 
+ 
+@@ -237,6 +285,7 @@ def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
+                 names = test_names(cmd.cargo_args)
+                 if not names or "--ignored" in cmd.harness_args:
+                     continue  # --lib, --doc, --example; or a rerun of ignored tests only
++                require_unconditional("test", step)
+                 internals = has_internals(cmd.cargo_args)
+                 lists.feature_uses.append(("test job: cargo test " + " ".join(cmd.cargo_args[2:]), internals, names))
+                 if internals:
+@@ -250,7 +299,8 @@ def parse_test_job(steps: list[list[str]], lists: Lists) -> None:
+                 if kind in runs:
+                     raise CiParseError(f"test job: more than one `{kind}` cargo test step")
+                 runs[kind] = names
+-            elif "list_tests.py" in " ".join(cmd.tokens) and "rust" in cmd.tokens:
++            elif is_collect(cmd):
++                require_unconditional("test", step)
+                 t = cmd.tokens
+                 if "--step" not in t or t.index("--step") + 1 >= len(t):
+                     raise CiParseError("test job: a list_tests.py rust step has no --step")
+@@ -273,6 +323,7 @@ def parse_coverage(job: str, steps: list[list[str]], lists: Lists) -> None:
+     for step in steps:
+         cmds = [c for c in step_commands(step) if is_cargo(c, "llvm-cov") and test_names(c.cargo_args)]
+         if cmds:
++            require_unconditional(job, step)
+             found.append(cmds)
+     if len(found) != 1:
+         raise CiParseError(f"job `{job}`: expected one step with `cargo llvm-cov ... --test`, found {len(found)}")
+@@ -294,11 +345,17 @@ def parse_ci(text: str) -> Lists:
+         for cmd in step_commands(step):
+             args = module_args(cmd, "unittest")
+             if args is not None:
++                require_unconditional("tools", step)
+                 lists.unittest += args
+     if not lists.unittest:
+         raise CiParseError("job `tools`: no `python -m unittest` command found")
+-    pytest = [args for step in require_job(jobs, "py") for cmd in step_commands(step)
+-              if (args := module_args(cmd, "pytest")) is not None]
++    pytest = []
++    for step in require_job(jobs, "py"):
++        for cmd in step_commands(step):
++            args = module_args(cmd, "pytest")
++            if args is not None:
++                require_unconditional("py", step)
++                pytest.append(args)
+     if len(pytest) != 1:
+         raise CiParseError(f"job `py`: expected one `-m pytest` command, found {len(pytest)}")
+     lists.pytest = [Path(a).name for a in pytest[0] if a.endswith(".py")]
+diff --git a/tools/test_ci_test_lists.py b/tools/test_ci_test_lists.py
+index ee43763..d96da18 100644
+--- a/tools/test_ci_test_lists.py
++++ b/tools/test_ci_test_lists.py
+@@ -259,6 +259,62 @@ class CiTestListGate(unittest.TestCase):
+         self.mutate("tools/test_two.py", "tools/test_two.py tools/test_one.py")
+         self.assert_fails("duplicate", "test_one.py")
+ 
++    # A command counts as run only if it runs: it starts with the interpreter
++    # (`python -m unittest`, `"$VP" -m pytest`, `cargo test`), and neither its
++    # step nor its job is conditional or allowed to fail. Anything that only
++    # mentions such a command is a parse error (exit 2), never a pass.
++
++    def assert_parse_error(self, *needles):
++        code, text = self.run_check()
++        self.assertEqual(code, 2, text)
++        for needle in needles:
++            self.assertIn(needle, text)
++        return text
++
++    def test_echoed_unittest_command_is_rejected(self):
++        """Given a new tools test named only in an `echo ... -m unittest` line, then the check rejects it."""
++        self.touch("tools/test_three.py")
++        self.mutate("      - run: python tools/doc_pairs.py --check\n",
++                    "      - run: python tools/doc_pairs.py --check\n"
++                    "      - run: echo python -m unittest tools/test_three.py\n")
++        self.assert_parse_error("unittest", "echo")
++
++    def test_echoed_pytest_command_is_rejected(self):
++        """Given the pytest command behind `echo`, then the check rejects it."""
++        self.mutate('          "$VP" -m pytest', '          echo "$VP" -m pytest')
++        self.assert_parse_error("pytest", "echo")
++
++    def test_echoed_collect_command_is_rejected(self):
++        """Given a list_tests.py collect command behind `echo`, then the check rejects it."""
++        self.mutate("          python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl",
++                    "          echo python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl")
++        self.assert_parse_error("list_tests.py", "echo")
++
++    def test_conditional_unittest_step_is_rejected(self):
++        """Given a unittest step with an `if:` condition, then the check rejects it."""
++        self.mutate("      - run: python -m unittest -v tools/test_two.py\n",
++                    "      - if: false\n        run: python -m unittest -v tools/test_two.py\n")
++        self.assert_parse_error("if:", "tools")
++
++    def test_pytest_step_allowed_to_fail_is_rejected(self):
++        """Given the pytest step with `continue-on-error`, then the check rejects it."""
++        self.mutate("      - name: install wheel into clean venv, run smoke suite\n",
++                    "      - name: install wheel into clean venv, run smoke suite\n"
++                    "        continue-on-error: true\n")
++        self.assert_parse_error("continue-on-error:", "py")
++
++    def test_conditional_cargo_test_step_is_rejected(self):
++        """Given the integration cargo test step with an `if:` condition, then the check rejects it."""
++        self.mutate("      - run: >\n          cargo test\n          --test alpha",
++                    "      - if: false\n        run: >\n          cargo test\n          --test alpha")
++        self.assert_parse_error("if:", "test")
++
++    def test_conditional_job_is_rejected(self):
++        """Given the tools job with a job-level `if:`, then the check rejects it."""
++        self.mutate("  tools:\n    runs-on: ubuntu-latest\n",
++                    "  tools:\n    if: false\n    runs-on: ubuntu-latest\n")
++        self.assert_parse_error("if:", "tools")
++
+     def test_real_ci_yml_passes(self):
+         """Given the repository's own ci.yml, when checked, then it passes."""
+         out = io.StringIO()

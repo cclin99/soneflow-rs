@@ -1,0 +1,16 @@
+{"id": "canary-license", "command": ["cargo", "deny", "check", "licenses"], "cwd": "<WORK_DIR>\\tmp\\astra-canary", "exit_code": 4, "seconds": 0.538}
+error[rejected]: failed to satisfy license requirements
+   ┌─ <USER_HOME>\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\numpy-0.30.0\Cargo.toml:47:12
+   │
+47 │ license = "BSD-2-Clause"
+   │            ━━━━━━━━━━━━
+   │            │
+   │            rejected: license is not explicitly allowed
+   │
+   ├ BSD-2-Clause - BSD 2-Clause "Simplified" License:
+   ├   - OSI approved
+   ├   - FSF Free/Libre
+   ├ numpy v0.30.0
+     └── soneflow-py v0.4.0
+
+licenses FAILED

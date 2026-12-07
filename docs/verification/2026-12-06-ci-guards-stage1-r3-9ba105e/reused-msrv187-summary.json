@@ -1,0 +1,18 @@
+{
+  "databaseId": 47649908798,
+  "headSha": "29ac2ecc8209bef3b18e3a43e1ebbfec92c91919",
+  "conclusion": "failure",
+  "event": "workflow_dispatch",
+  "msrv_jobs": [
+    {
+      "name": "msrv (ubuntu-latest)",
+      "conclusion": "failure",
+      "status": "completed"
+    },
+    {
+      "name": "msrv (ubuntu-24.04-arm)",
+      "conclusion": "failure",
+      "status": "completed"
+    }
+  ]
+}

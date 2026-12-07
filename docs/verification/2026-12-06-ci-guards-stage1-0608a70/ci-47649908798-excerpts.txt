@@ -1,0 +1,709 @@
+2965: tools	Run cargo deny check advisories bans licenses sources	﻿2026-12-06T12:33:47.0212613Z ##[group]Run cargo deny check advisories bans licenses sources
+2966: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:47.0213020Z ^[[36;1mcargo deny check advisories bans licenses sources^[[0m
+2967: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:47.0231737Z shell: /usr/bin/bash -e {0}
+2968: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:47.0232118Z env:
+2969: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:47.0232348Z   CARGO_HOME: /home/runner/.cargo
+2970: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:47.0232604Z   CARGO_INCREMENTAL: 0
+2971: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:47.0232889Z   CARGO_TERM_COLOR: always
+2972: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:47.0233136Z ##[endgroup]
+2973: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9856603Z ^[[0m^[[1m^[[38;5;11mwarning[duplicate]^[[0m^[[1m: found 2 duplicate entries for crate 'syn'^[[0m
+2974: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9858123Z    ^[[0m^[[36m┌─^[[0m /home/runner/work/soneflow-rs/soneflow-rs/Cargo.lock:71:1
+2975: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9858807Z    ^[[0m^[[36m│^[[0m  
+2976: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9859866Z ^[[0m^[[36m71^[[0m ^[[0m^[[36m│^[[0m ^[[0m^[[33m╭^[[0m ^[[0m^[[33msyn 2.0.119 registry+https://github.com/rust-lang/crates.io-index^[[0m
+2977: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9860942Z ^[[0m^[[36m72^[[0m ^[[0m^[[36m│^[[0m ^[[0m^[[33m│^[[0m ^[[0m^[[33msyn 3.0.10 registry+https://github.com/rust-lang/crates.io-index^[[0m
+2978: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9862251Z    ^[[0m^[[36m│^[[0m ^[[0m^[[33m╰^[[0m^[[0m^[[33m────────────────────────────────────────────────────────────────┘ lock entries^[[0m
+2979: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9862979Z    ^[[0m^[[36m│^[[0m  
+2980: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9863459Z    ^[[0m^[[36m├^[[0m syn v2.0.119
+2981: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9864165Z      ├── serde_derive v1.0.228
+2982: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9864644Z      │   ├── criterion v0.5.1
+2983: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9865202Z      │   │   └── (dev) soneflow v0.4.0
+2984: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9865823Z      │   │       ├── soneflow-ffi v0.4.0
+2985: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9866405Z      │   │       └── soneflow-py v0.4.0
+2986: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9866915Z      │   └── serde v1.0.228
+2987: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9867362Z      │       ├── ciborium v0.2.2
+2988: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9868025Z      │       │   └── criterion v0.5.1 (*)
+2989: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9868575Z      │       ├── criterion v0.5.1 (*)
+2990: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9869174Z      │       └── tinytemplate v1.2.1
+2991: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9869682Z      │           └── criterion v0.5.1 (*)
+2992: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9870213Z      ├── thiserror-impl v1.0.69
+2993: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9870724Z      │   └── thiserror v1.0.69
+2994: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9871240Z      │       └── soneflow v0.4.0 (*)
+2995: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9871805Z      ├── wasm-bindgen-macro-support v0.2.126
+2996: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9872368Z      │   └── wasm-bindgen-macro v0.2.126
+2997: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9872896Z      │       └── wasm-bindgen v0.2.126
+2998: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9873441Z      │           ├── js-sys v0.3.103
+2999: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9874233Z      │           │   └── web-sys v0.3.103
+3000: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9874808Z      │           │       └── plotters v0.3.7
+3001: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9875381Z      │           │           └── criterion v0.5.1 (*)
+3002: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9875927Z      │           ├── plotters v0.3.7 (*)
+3003: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9876456Z      │           └── web-sys v0.3.103 (*)
+3004: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9877038Z      └── zerocopy-derive v0.8.52
+3005: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9877518Z          └── zerocopy v0.8.52
+3006: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9878016Z              └── half v2.7.1
+3007: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9878484Z                  └── ciborium-ll v0.2.2
+3008: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9879050Z                      └── ciborium v0.2.2 (*)
+3009: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9879577Z    ^[[0m^[[36m├^[[0m syn v3.0.10
+3010: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9880048Z      ├── pyo3-macros v0.30.1
+3011: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9880588Z      │   └── pyo3 v0.30.1
+3012: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9881058Z      │       ├── numpy v0.30.0
+3013: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9881560Z      │       │   └── soneflow-py v0.4.0
+3014: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9882148Z      │       └── soneflow-py v0.4.0 (*)
+3015: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9883252Z      └── pyo3-macros-backend v0.30.1
+3016: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9884096Z          └── pyo3-macros v0.30.1 (*)
+3017: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:48.9884447Z 
+3018: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1186448Z ^[[0m^[[1m^[[38;5;11mwarning[yanked]^[[0m^[[1m: detected yanked crate (try `cargo update -p pin-project-lite`)^[[0m
+3019: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1187169Z    ^[[0m^[[36m┌─^[[0m /home/runner/work/soneflow-rs/soneflow-rs/Cargo.lock:41:1
+3020: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1187665Z    ^[[0m^[[36m│^[[0m
+3021: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1188307Z ^[[0m^[[36m41^[[0m ^[[0m^[[36m│^[[0m ^[[0m^[[33mpin-project-lite 0.2.17 registry+https://github.com/rust-lang/crates.io-index^[[0m
+3022: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1189611Z    ^[[0m^[[36m│^[[0m ^[[0m^[[33m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━^[[0m ^[[0m^[[33myanked version^[[0m
+3023: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1190134Z    ^[[0m^[[36m│^[[0m
+3024: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1190436Z    ^[[0m^[[36m├^[[0m pin-project-lite v0.2.17
+3025: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1190773Z      └── futures-util v0.3.32
+3026: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1191065Z          └── js-sys v0.3.103
+3027: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1191362Z              └── web-sys v0.3.103
+3028: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1191643Z                  └── plotters v0.3.7
+3029: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1191939Z                      └── criterion v0.5.1
+3030: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1192256Z                          └── (dev) soneflow v0.4.0
+3031: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1192600Z                              ├── soneflow-ffi v0.4.0
+3032: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1192961Z                              └── soneflow-py v0.4.0
+3033: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1193178Z 
+3034: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T12:33:49.1242069Z advisories ^[[32mok^[[0m, bans ^[[32mok^[[0m, licenses ^[[32mok^[[0m, sources ^[[32mok^[[0m
+3076: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	﻿2026-12-06T12:33:58.2541615Z ##[group]Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py
+3077: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:33:58.2543263Z ^[[36;1mpython -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py^[[0m
+3433: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7681725Z test_duplicate_entry_in_one_list_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_entry_in_one_list_fails)
+3435: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7682743Z test_duplicate_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_tool_test_fails)
+3437: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7706138Z test_fixture_passes (tools.test_ci_test_lists.CiTestListGate.test_fixture_passes)
+3439: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7728844Z test_missing_collect_step_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_collect_step_fails)
+3441: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7743540Z test_missing_job_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_job_fails)
+3443: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7758615Z test_r1_unlisted_rust_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r1_unlisted_rust_test_fails)
+3445: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7780839Z test_r2_plain_test_in_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_plain_test_in_internals_fails)
+3447: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7803970Z test_r2_required_features_test_outside_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_required_features_test_outside_internals_fails)
+3449: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7826728Z test_r3_run_and_collect_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r3_run_and_collect_lists_differ)
+3451: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7851135Z test_r4_coverage_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r4_coverage_lists_differ)
+3453: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7873518Z test_r5_local_only_entry_in_ci (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_in_ci)
+3455: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7894084Z test_r5_local_only_entry_missing (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_missing)
+3457: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7916393Z test_r6_unlisted_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r6_unlisted_tool_test_fails)
+3459: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7940018Z test_r7_unlisted_python_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r7_unlisted_python_test_fails)
+3461: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7962840Z test_real_ci_yml_passes (tools.test_ci_test_lists.CiTestListGate.test_real_ci_yml_passes)
+3465: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7997451Z Ran 249 tests in 3.510s
+3467: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T12:34:02.7997665Z OK
+3530: tools	Run python tools/ci_test_lists.py --check	﻿2026-12-06T12:34:18.9021178Z ##[group]Run python tools/ci_test_lists.py --check
+3531: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9021487Z ^[[36;1mpython tools/ci_test_lists.py --check^[[0m
+3532: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9039163Z shell: /usr/bin/bash -e {0}
+3533: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9039374Z env:
+3534: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9039548Z   CARGO_HOME: /home/runner/.cargo
+3535: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9039745Z   CARGO_INCREMENTAL: 0
+3536: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9039921Z   CARGO_TERM_COLOR: always
+3537: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9040159Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+3538: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9040481Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+3539: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9040811Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+3540: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9041099Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+3541: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9041378Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+3542: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9041660Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+3543: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9041900Z ##[endgroup]
+3544: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9427981Z ci_test_lists: ok
+3545: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9428535Z   test/hash-gate: 1
+3546: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9428788Z   test/integration: 12
+3547: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9429035Z   test/internals: 8
+3548: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9429261Z   test/annexb_validator: 1
+3549: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9429515Z   coverage-aarch64 coverage: 22
+3550: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9429759Z   arch coverage: 22
+3551: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9429987Z   local-only rust: 6
+3552: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9430198Z   tools unittest: 12
+3553: tools	Run python tools/ci_test_lists.py --check	2026-12-06T12:34:18.9430412Z   py pytest: 4, local-only: 1
+3746: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	﻿2026-12-06T12:33:19.5274600Z ##[group]Run dtolnay/rust-toolchain@1.87.0
+3747: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5274897Z with:
+3748: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5275135Z ##[endgroup]
+3749: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5335678Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+3750: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5382684Z ##[group]Run if [[ -z $toolchain ]]; then
+3751: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5383062Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+3752: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5383933Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+3753: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5384506Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+3754: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5384795Z ^[[36;1m  exit 1^[[0m
+3755: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5385134Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+3756: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5385518Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+3757: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5385990Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+3758: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5386581Z ^[[36;1m  else^[[0m
+3759: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5386954Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+3760: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5387374Z ^[[36;1m  fi^[[0m
+3761: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5387674Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+3762: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5388152Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+3763: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5388557Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+3764: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5388999Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+3765: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5389411Z ^[[36;1melse^[[0m
+3766: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5389627Z ^[[36;1m  delimiter=EOF^[[0m
+3767: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5389937Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+3768: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5390406Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+3769: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5390767Z ^[[36;1mfi^[[0m
+3770: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5411540Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3771: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5411965Z env:
+3772: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5412180Z   toolchain: 1.87.0
+3773: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5412400Z ##[endgroup]
+3774: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5490533Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=15]
+3775: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5494505Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+3776: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5520266Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+3777: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5520765Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+3778: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5537227Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3779: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5537574Z ##[endgroup]
+3780: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5575120Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=7]
+3781: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5577171Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+3782: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5598707Z ##[group]Run if ! command -v rustup &>/dev/null; then
+3783: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5599101Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+3784: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5599698Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+3785: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5600317Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+3786: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5600588Z ^[[36;1mfi^[[0m
+3787: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5613728Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3788: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5614049Z env:
+3789: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5614348Z   CARGO_HOME: /home/runner/.cargo
+3790: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5614595Z ##[endgroup]
+3791: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5647505Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=6]
+3792: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5649516Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+3793: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5655757Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+3794: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5666904Z ##[start-action display=rustup toolchain install 1.87.0;id=__dtolnay_rust-toolchain.__run_4]
+3795: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5682108Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+3796: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5682722Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+3797: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5683099Z ^[[36;1mflags=()^[[0m
+3798: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5683553Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+3799: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5683966Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+3800: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5684420Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+3801: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5684798Z ^[[36;1mlog=$(mktemp)^[[0m
+3802: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5685063Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+3803: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5685321Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+3804: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5685827Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+3805: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5686294Z ^[[36;1m    break^[[0m
+3806: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5686563Z ^[[36;1m  else^[[0m
+3807: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5686845Z ^[[36;1m    status=$?^[[0m
+3808: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5687058Z ^[[36;1m  fi^[[0m
+3809: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5687367Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+3810: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5687841Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+3811: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5688236Z ^[[36;1m    exit "$status"^[[0m
+3812: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5688542Z ^[[36;1m  fi^[[0m
+3813: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5688880Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+3814: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5689261Z ^[[36;1m  sleep 30^[[0m
+3815: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5689484Z ^[[36;1mdone^[[0m
+3816: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5702822Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3817: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5703144Z env:
+3818: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5703784Z   CARGO_HOME: /home/runner/.cargo
+3819: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5704062Z   toolchain: 1.87.0
+3820: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5704295Z   targets: 
+3821: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5704544Z   components: 
+3822: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5704778Z   RUSTUP_PERMIT_COPY_RENAME: 1
+3823: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:19.5705037Z ##[endgroup]
+3824: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:20.0149074Z info: syncing channel updates for 1.87.0-x86_64-unknown-linux-gnu
+3825: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:20.2320068Z info: latest update on 2025-05-15 for version 1.87.0 (17067e9ac 2025-05-09)
+3826: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:20.2320724Z info: downloading 3 components
+3827: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7460360Z 
+3828: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7519614Z   1.87.0-x86_64-unknown-linux-gnu installed - rustc 1.87.0 (17067e9ac 2025-05-09)
+3829: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7523793Z 
+3830: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7639173Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=7197]
+3831: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7646078Z ##[start-action display=rustup default 1.87.0;id=__dtolnay_rust-toolchain.__run_5]
+3832: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7660829Z ##[group]Run rustup default "$toolchain" --force-non-host
+3833: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7661221Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+3834: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7679334Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3835: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7679710Z env:
+3836: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7679934Z   CARGO_HOME: /home/runner/.cargo
+3837: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7680241Z   toolchain: 1.87.0
+3838: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7680473Z ##[endgroup]
+3839: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7743788Z info: using existing install for 1.87.0-x86_64-unknown-linux-gnu
+3840: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7746962Z info: default toolchain set to 1.87.0-x86_64-unknown-linux-gnu
+3841: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7747230Z 
+3842: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7800034Z   1.87.0-x86_64-unknown-linux-gnu unchanged - rustc 1.87.0 (17067e9ac 2025-05-09)
+3843: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7800549Z 
+3844: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7810266Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=16]
+3845: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7813624Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+3846: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7826782Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+3847: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7827481Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+3848: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7828037Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+3849: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7828526Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+3850: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7842240Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3851: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7842592Z env:
+3852: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7842848Z   CARGO_HOME: /home/runner/.cargo
+3853: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7843103Z   toolchain: 1.87.0
+3854: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.7843505Z ##[endgroup]
+3855: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8075714Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=26]
+3856: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8077863Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+3857: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8091019Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+3858: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8091413Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+3859: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8091732Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+3860: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8091999Z ^[[36;1mfi^[[0m
+3861: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8105731Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3862: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8106093Z env:
+3863: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8106336Z   CARGO_HOME: /home/runner/.cargo
+3864: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8106577Z ##[endgroup]
+3865: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8138034Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=5]
+3866: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8139922Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+3867: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8153028Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+3868: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8153597Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+3869: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8153937Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+3870: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8154236Z ^[[36;1mfi^[[0m
+3871: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8166869Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3872: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8167228Z env:
+3873: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8167517Z   CARGO_HOME: /home/runner/.cargo
+3874: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8167859Z   CARGO_INCREMENTAL: 0
+3875: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8168106Z ##[endgroup]
+3876: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8198644Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=5]
+3877: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8201414Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+3878: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8215924Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+3879: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8216395Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+3880: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8216956Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+3881: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8217590Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+3882: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8218066Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+3883: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8218514Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+3884: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8218970Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+3885: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8219444Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+3886: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8219877Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+3887: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8220206Z ^[[36;1m  fi^[[0m
+3888: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8220422Z ^[[36;1mfi^[[0m
+3889: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8233072Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3890: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8233708Z env:
+3891: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8233957Z   CARGO_HOME: /home/runner/.cargo
+3892: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8234213Z   CARGO_INCREMENTAL: 0
+3893: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8234454Z   CARGO_TERM_COLOR: always
+3894: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8234692Z   toolchain: 1.87.0
+3895: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8234914Z ##[endgroup]
+3896: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8427402Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=22]
+3897: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8430369Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+3898: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8443113Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+3899: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8443918Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+3900: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8444432Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+3901: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8444879Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+3902: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8445213Z ^[[36;1mfi^[[0m
+3903: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8457655Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3904: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8458034Z env:
+3905: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8458265Z   CARGO_HOME: /home/runner/.cargo
+3906: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8458523Z   CARGO_INCREMENTAL: 0
+3907: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8458765Z   CARGO_TERM_COLOR: always
+3908: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8458997Z   toolchain: 1.87.0
+3909: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8459206Z ##[endgroup]
+3910: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8567668Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=13]
+3911: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8571121Z ##[start-action display=rustc +1.87.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+3912: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8582620Z ##[group]Run rustc +"$toolchain" --version --verbose
+3913: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8582955Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+3914: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8595814Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+3915: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8596106Z env:
+3916: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8596369Z   CARGO_HOME: /home/runner/.cargo
+3917: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8596620Z   CARGO_INCREMENTAL: 0
+3918: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8596845Z   CARGO_TERM_COLOR: always
+3919: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8597116Z   toolchain: 1.87.0
+3920: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8597312Z ##[endgroup]
+3921: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8693647Z rustc 1.87.0 (17067e9ac 2025-05-09)
+3922: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8694133Z binary: rustc
+3923: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8694453Z commit-hash: 17067e9ac6d7ecb70e50f92c1944e545188d2359
+3924: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8695003Z commit-date: 2025-05-09
+3925: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8695371Z host: x86_64-unknown-linux-gnu
+3926: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8695693Z release: 1.87.0
+3927: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8695948Z LLVM version: 20.1.1
+3928: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:26.8704534Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=13]
+3999: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	﻿2026-12-06T12:33:30.2235027Z ##[group]Run cargo check --workspace --all-targets --locked
+4000: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2235496Z ^[[36;1mcargo check --workspace --all-targets --locked^[[0m
+4001: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2493058Z shell: /usr/bin/bash -e {0}
+4002: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2493563Z env:
+4003: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2493797Z   CARGO_HOME: /home/runner/.cargo
+4004: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2494113Z   CARGO_INCREMENTAL: 0
+4005: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2494344Z   CARGO_TERM_COLOR: always
+4006: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2494574Z   CACHE_ON_FAILURE: false
+4007: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2494860Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+4008: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2495269Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+4009: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2495666Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4010: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2495997Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4011: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2496362Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4012: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2496698Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+4013: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.2497068Z ##[endgroup]
+4014: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.3172880Z ^[[1m^[[32m    Updating^[[0m crates.io index
+4015: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6154320Z ^[[1m^[[32m Downloading^[[0m crates ...
+4016: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6638984Z ^[[1m^[[32m  Downloaded^[[0m cfg-if v1.0.4
+4017: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6697248Z ^[[1m^[[32m  Downloaded^[[0m crossbeam-epoch v0.9.20
+4018: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6715861Z ^[[1m^[[32m  Downloaded^[[0m matrixmultiply v0.3.10
+4019: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6736917Z ^[[1m^[[32m  Downloaded^[[0m plotters-svg v0.3.7
+4020: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6760457Z ^[[1m^[[32m  Downloaded^[[0m rawpointer v0.2.1
+4021: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6785672Z ^[[1m^[[32m  Downloaded^[[0m crossbeam-deque v0.8.7
+4022: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6815279Z ^[[1m^[[32m  Downloaded^[[0m itoa v1.0.18
+4023: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6827161Z ^[[1m^[[32m  Downloaded^[[0m pyo3-macros v0.30.1
+4024: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6833600Z ^[[1m^[[32m  Downloaded^[[0m ciborium-io v0.2.2
+4025: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6856129Z ^[[1m^[[32m  Downloaded^[[0m is-terminal v0.4.17
+4026: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6861920Z ^[[1m^[[32m  Downloaded^[[0m heck v0.5.0
+4027: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6873187Z ^[[1m^[[32m  Downloaded^[[0m quote v1.0.46
+4028: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6891348Z ^[[1m^[[32m  Downloaded^[[0m target-lexicon v0.13.6
+4029: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6905536Z ^[[1m^[[32m  Downloaded^[[0m zmij v1.0.21
+4030: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6917517Z ^[[1m^[[32m  Downloaded^[[0m num-complex v0.4.6
+4031: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6927343Z ^[[1m^[[32m  Downloaded^[[0m criterion-plot v0.5.0
+4032: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6939603Z ^[[1m^[[32m  Downloaded^[[0m oorandom v11.1.5
+4033: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6950149Z ^[[1m^[[32m  Downloaded^[[0m pyo3-build-config v0.30.1
+4034: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6966317Z ^[[1m^[[32m  Downloaded^[[0m tinytemplate v1.2.1
+4035: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6980253Z ^[[1m^[[32m  Downloaded^[[0m unicode-ident v1.0.24
+4036: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.6998988Z ^[[1m^[[32m  Downloaded^[[0m rayon-core v1.13.0
+4037: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7028430Z ^[[1m^[[32m  Downloaded^[[0m zerocopy-derive v0.8.52
+4038: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7083082Z ^[[1m^[[32m  Downloaded^[[0m serde v1.0.228
+4039: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7119858Z ^[[1m^[[32m  Downloaded^[[0m itertools v0.10.5
+4040: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7172261Z ^[[1m^[[32m  Downloaded^[[0m aho-corasick v1.1.4
+4041: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7225378Z ^[[1m^[[32m  Downloaded^[[0m serde_json v1.0.150
+4042: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7267618Z ^[[1m^[[32m  Downloaded^[[0m rayon v1.12.0
+4043: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7320265Z ^[[1m^[[32m  Downloaded^[[0m clap_builder v4.6.0
+4044: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7362635Z ^[[1m^[[32m  Downloaded^[[0m regex v1.12.4
+4045: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7398794Z ^[[1m^[[32m  Downloaded^[[0m plotters v0.3.7
+4046: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7448413Z ^[[1m^[[32m  Downloaded^[[0m zerocopy v0.8.52
+4047: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7552219Z ^[[1m^[[32m  Downloaded^[[0m ndarray v0.16.1
+4048: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7634382Z ^[[1m^[[32m  Downloaded^[[0m criterion v0.5.1
+4049: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7672347Z ^[[1m^[[32m  Downloaded^[[0m syn v3.0.10
+4050: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7745623Z ^[[1m^[[32m  Downloaded^[[0m pyo3-macros-backend v0.30.1
+4051: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7770386Z ^[[1m^[[32m  Downloaded^[[0m syn v2.0.119
+4052: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7843290Z ^[[1m^[[32m  Downloaded^[[0m regex-syntax v0.8.11
+4053: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7905602Z ^[[1m^[[32m  Downloaded^[[0m memchr v2.8.2
+4054: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7936368Z ^[[1m^[[32m  Downloaded^[[0m pyo3-ffi v0.30.1
+4055: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7974575Z ^[[1m^[[32m  Downloaded^[[0m numpy v0.30.0
+4056: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.7997145Z ^[[1m^[[32m  Downloaded^[[0m half v2.7.1
+4057: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8015940Z ^[[1m^[[32m  Downloaded^[[0m serde_core v1.0.228
+4058: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8033016Z ^[[1m^[[32m  Downloaded^[[0m crossbeam-utils v0.8.22
+4059: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8046430Z ^[[1m^[[32m  Downloaded^[[0m serde_derive v1.0.228
+4060: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8064346Z ^[[1m^[[32m  Downloaded^[[0m once_cell v1.21.4
+4061: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8077417Z ^[[1m^[[32m  Downloaded^[[0m num-traits v0.2.19
+4062: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8093884Z ^[[1m^[[32m  Downloaded^[[0m clap v4.6.1
+4063: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8135123Z ^[[1m^[[32m  Downloaded^[[0m proc-macro2 v1.0.106
+4064: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8153119Z ^[[1m^[[32m  Downloaded^[[0m num-integer v0.1.46
+4065: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8160639Z ^[[1m^[[32m  Downloaded^[[0m hound v3.5.1
+4066: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8176155Z ^[[1m^[[32m  Downloaded^[[0m ciborium v0.2.2
+4067: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8190064Z ^[[1m^[[32m  Downloaded^[[0m regex-automata v0.4.14
+4068: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8302745Z ^[[1m^[[32m  Downloaded^[[0m either v1.16.0
+4069: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8311145Z ^[[1m^[[32m  Downloaded^[[0m anstyle v1.0.14
+4070: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8318186Z ^[[1m^[[32m  Downloaded^[[0m anes v0.1.6
+4071: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8333041Z ^[[1m^[[32m  Downloaded^[[0m walkdir v2.5.0
+4072: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8341220Z ^[[1m^[[32m  Downloaded^[[0m thiserror-impl v1.0.69
+4073: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8349222Z ^[[1m^[[32m  Downloaded^[[0m thiserror v1.0.69
+4074: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8369313Z ^[[1m^[[32m  Downloaded^[[0m ciborium-ll v0.2.2
+4075: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8373989Z ^[[1m^[[32m  Downloaded^[[0m cast v0.3.0
+4076: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8381108Z ^[[1m^[[32m  Downloaded^[[0m libc v0.2.186
+4077: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8594577Z ^[[1m^[[32m  Downloaded^[[0m autocfg v1.5.1
+4078: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8603704Z ^[[1m^[[32m  Downloaded^[[0m same-file v1.0.6
+4079: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8609712Z ^[[1m^[[32m  Downloaded^[[0m rustc-hash v2.1.3
+4080: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8616298Z ^[[1m^[[32m  Downloaded^[[0m plotters-backend v0.3.7
+4081: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8622261Z ^[[1m^[[32m  Downloaded^[[0m clap_lex v1.1.0
+4082: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.8631343Z ^[[1m^[[32m  Downloaded^[[0m pyo3 v0.30.1
+4083: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9102435Z ^[[1m^[[31merror^[[0m^[[1m:^[[0m rustc 1.87.0 is not supported by the following packages:
+4084: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9102982Z   soneflow@0.4.0 requires rustc 1.88
+4085: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9103319Z   soneflow@0.4.0 requires rustc 1.88
+4086: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9104024Z   soneflow@0.4.0 requires rustc 1.88
+4087: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9104431Z   soneflow@0.4.0 requires rustc 1.88
+4088: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9104779Z   soneflow@0.4.0 requires rustc 1.88
+4089: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9105122Z   soneflow@0.4.0 requires rustc 1.88
+4090: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9105458Z   soneflow@0.4.0 requires rustc 1.88
+4091: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9105834Z   soneflow@0.4.0 requires rustc 1.88
+4092: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9106189Z   soneflow@0.4.0 requires rustc 1.88
+4093: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9106528Z   soneflow@0.4.0 requires rustc 1.88
+4094: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9106893Z   soneflow@0.4.0 requires rustc 1.88
+4095: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9107203Z   soneflow@0.4.0 requires rustc 1.88
+4096: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9107583Z   soneflow@0.4.0 requires rustc 1.88
+4097: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9107909Z   soneflow@0.4.0 requires rustc 1.88
+4098: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9108220Z   soneflow@0.4.0 requires rustc 1.88
+4099: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9108538Z   soneflow@0.4.0 requires rustc 1.88
+4100: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9108834Z   soneflow@0.4.0 requires rustc 1.88
+4101: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9109137Z   soneflow@0.4.0 requires rustc 1.88
+4102: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9109425Z   soneflow@0.4.0 requires rustc 1.88
+4103: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9109746Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4104: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9110104Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4105: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9110449Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4106: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9110785Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4107: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9111116Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4108: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9111421Z   soneflow-py@0.4.0 requires rustc 1.88
+4109: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9111768Z   soneflow-py@0.4.0 requires rustc 1.88
+4110: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9111980Z 
+4111: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:30.9139049Z ##[error]Process completed with exit code 101.
+4267: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	﻿2026-12-06T12:33:54.1173627Z ##[group]Run dtolnay/rust-toolchain@1.87.0
+4268: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1174280Z with:
+4269: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1174684Z ##[endgroup]
+4270: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1234870Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+4271: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1281797Z ##[group]Run if [[ -z $toolchain ]]; then
+4272: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1282446Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+4273: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1283403Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+4274: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1284499Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+4275: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1285087Z ^[[36;1m  exit 1^[[0m
+4276: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1285721Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+4277: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1286481Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+4278: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1287439Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+4279: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1288491Z ^[[36;1m  else^[[0m
+4280: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1289231Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+4281: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1290089Z ^[[36;1m  fi^[[0m
+4282: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1290627Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+4283: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1291612Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+4284: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1292542Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+4285: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1293544Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+4286: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1294572Z ^[[36;1melse^[[0m
+4287: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1294944Z ^[[36;1m  delimiter=EOF^[[0m
+4288: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1295529Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+4289: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1296525Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+4290: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1297335Z ^[[36;1mfi^[[0m
+4291: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1315770Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4292: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1316469Z env:
+4293: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1316818Z   toolchain: 1.87.0
+4294: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1317221Z ##[endgroup]
+4295: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1385640Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=14]
+4296: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1390195Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+4297: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1419059Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+4298: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1419933Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+4299: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1433407Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4300: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1434074Z ##[endgroup]
+4301: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1469592Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=7]
+4302: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1472839Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+4303: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1498273Z ##[group]Run if ! command -v rustup &>/dev/null; then
+4304: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1498957Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+4305: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1500309Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+4306: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1501695Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+4307: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1502212Z ^[[36;1mfi^[[0m
+4308: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1515124Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4309: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1515723Z env:
+4310: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1516109Z   CARGO_HOME: /home/runner/.cargo
+4311: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1516556Z ##[endgroup]
+4312: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1549341Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=7]
+4313: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1552698Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+4314: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1560313Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+4315: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1570929Z ##[start-action display=rustup toolchain install 1.87.0;id=__dtolnay_rust-toolchain.__run_4]
+4316: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1590903Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+4317: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1592140Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+4318: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1592983Z ^[[36;1mflags=()^[[0m
+4319: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1593490Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+4320: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1594305Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+4321: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1595236Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+4322: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1596022Z ^[[36;1mlog=$(mktemp)^[[0m
+4323: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1596478Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+4324: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1596974Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+4325: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1597980Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+4326: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1599032Z ^[[36;1m    break^[[0m
+4327: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1599455Z ^[[36;1m  else^[[0m
+4328: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1599880Z ^[[36;1m    status=$?^[[0m
+4329: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1600275Z ^[[36;1m  fi^[[0m
+4330: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1600803Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+4331: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1601784Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+4332: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1602649Z ^[[36;1m    exit "$status"^[[0m
+4333: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1603087Z ^[[36;1m  fi^[[0m
+4334: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1603738Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+4335: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1604540Z ^[[36;1m  sleep 30^[[0m
+4336: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1604941Z ^[[36;1mdone^[[0m
+4337: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1618075Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4338: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1618643Z env:
+4339: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1619041Z   CARGO_HOME: /home/runner/.cargo
+4340: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1619490Z   toolchain: 1.87.0
+4341: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1619854Z   targets: 
+4342: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1620250Z   components: 
+4343: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1620628Z   RUSTUP_PERMIT_COPY_RENAME: 1
+4344: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1621154Z ##[endgroup]
+4345: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.1850730Z info: syncing channel updates for 1.87.0-aarch64-unknown-linux-gnu
+4346: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.3370769Z info: latest update on 2025-05-15 for version 1.87.0 (17067e9ac 2025-05-09)
+4347: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:54.3371624Z info: downloading 3 components
+4348: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7108928Z 
+4349: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7155097Z   1.87.0-aarch64-unknown-linux-gnu installed - rustc 1.87.0 (17067e9ac 2025-05-09)
+4350: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7155558Z 
+4351: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7262300Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=4569]
+4352: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7270378Z ##[start-action display=rustup default 1.87.0;id=__dtolnay_rust-toolchain.__run_5]
+4353: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7288680Z ##[group]Run rustup default "$toolchain" --force-non-host
+4354: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7289102Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+4355: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7306484Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4356: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7306843Z env:
+4357: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7307075Z   CARGO_HOME: /home/runner/.cargo
+4358: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7307339Z   toolchain: 1.87.0
+4359: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7307572Z ##[endgroup]
+4360: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7361878Z info: using existing install for 1.87.0-aarch64-unknown-linux-gnu
+4361: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7366862Z info: default toolchain set to 1.87.0-aarch64-unknown-linux-gnu
+4362: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7367085Z 
+4363: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7408363Z   1.87.0-aarch64-unknown-linux-gnu unchanged - rustc 1.87.0 (17067e9ac 2025-05-09)
+4364: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7408692Z 
+4365: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7418708Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=14]
+4366: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7422237Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+4367: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7438236Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+4368: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7438958Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+4369: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7439521Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+4370: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7439972Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+4371: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7455304Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4372: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7455621Z env:
+4373: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7455835Z   CARGO_HOME: /home/runner/.cargo
+4374: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7456105Z   toolchain: 1.87.0
+4375: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7456336Z ##[endgroup]
+4376: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7636048Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=21]
+4377: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7638323Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+4378: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7654204Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+4379: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7654567Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+4380: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7654860Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+4381: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7655182Z ^[[36;1mfi^[[0m
+4382: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7753027Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4383: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7753426Z env:
+4384: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7753601Z   CARGO_HOME: /home/runner/.cargo
+4385: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7753797Z ##[endgroup]
+4386: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7785940Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=14]
+4387: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7787733Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+4388: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7801523Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+4389: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7801821Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+4390: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7802085Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+4391: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7802310Z ^[[36;1mfi^[[0m
+4392: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7816658Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4393: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7816913Z env:
+4394: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7817080Z   CARGO_HOME: /home/runner/.cargo
+4395: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7817388Z   CARGO_INCREMENTAL: 0
+4396: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7817556Z ##[endgroup]
+4397: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7846873Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=5]
+4398: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7849830Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+4399: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7865009Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+4400: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7865416Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+4401: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7865949Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+4402: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7866555Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+4403: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7867002Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+4404: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7867420Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+4405: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7867810Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+4406: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7868246Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+4407: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7868638Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+4408: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7868903Z ^[[36;1m  fi^[[0m
+4409: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7869050Z ^[[36;1mfi^[[0m
+4410: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7883768Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4411: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7884160Z env:
+4412: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7884320Z   CARGO_HOME: /home/runner/.cargo
+4413: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7884521Z   CARGO_INCREMENTAL: 0
+4414: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7884695Z   CARGO_TERM_COLOR: always
+4415: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7884872Z   toolchain: 1.87.0
+4416: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.7885030Z ##[endgroup]
+4417: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8042996Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=19]
+4418: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8045748Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+4419: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8060331Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+4420: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8060900Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+4421: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8061376Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+4422: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8061741Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+4423: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8061994Z ^[[36;1mfi^[[0m
+4424: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8076272Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4425: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8076523Z env:
+4426: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8076683Z   CARGO_HOME: /home/runner/.cargo
+4427: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8076885Z   CARGO_INCREMENTAL: 0
+4428: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8077062Z   CARGO_TERM_COLOR: always
+4429: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8077245Z   toolchain: 1.87.0
+4430: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8077417Z ##[endgroup]
+4431: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8169151Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=12]
+4432: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8172611Z ##[start-action display=rustc +1.87.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+4433: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8188258Z ##[group]Run rustc +"$toolchain" --version --verbose
+4434: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8188545Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+4435: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8202471Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+4436: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8202723Z env:
+4437: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8202893Z   CARGO_HOME: /home/runner/.cargo
+4438: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8203090Z   CARGO_INCREMENTAL: 0
+4439: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8203267Z   CARGO_TERM_COLOR: always
+4440: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8203447Z   toolchain: 1.87.0
+4441: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8203611Z ##[endgroup]
+4442: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8280327Z rustc 1.87.0 (17067e9ac 2025-05-09)
+4443: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8280615Z binary: rustc
+4444: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8280837Z commit-hash: 17067e9ac6d7ecb70e50f92c1944e545188d2359
+4445: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8281246Z commit-date: 2025-05-09
+4446: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8286423Z host: aarch64-unknown-linux-gnu
+4447: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8286693Z release: 1.87.0
+4448: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8286879Z LLVM version: 20.1.1
+4449: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.87.0	2026-12-06T12:33:58.8292739Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=11]
+4520: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	﻿2026-12-06T12:33:59.6705585Z ##[group]Run cargo check --workspace --all-targets --locked
+4521: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6705897Z ^[[36;1mcargo check --workspace --all-targets --locked^[[0m
+4522: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6783589Z shell: /usr/bin/bash -e {0}
+4523: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6783774Z env:
+4524: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6783947Z   CARGO_HOME: /home/runner/.cargo
+4525: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6784123Z   CARGO_INCREMENTAL: 0
+4526: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6784270Z   CARGO_TERM_COLOR: always
+4527: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6784423Z   CACHE_ON_FAILURE: false
+4528: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6784629Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/arm64
+4529: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6784949Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/arm64/lib/pkgconfig
+4530: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6785250Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+4531: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6785520Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+4532: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6785796Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+4533: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6786064Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/arm64/lib
+4534: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.6786318Z ##[endgroup]
+4535: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.7019719Z ^[[1m^[[32m    Updating^[[0m crates.io index
+4536: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:33:59.9583304Z ^[[1m^[[32m Downloading^[[0m crates ...
+4537: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0529376Z ^[[1m^[[32m  Downloaded^[[0m cast v0.3.0
+4538: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0538215Z ^[[1m^[[32m  Downloaded^[[0m ciborium-io v0.2.2
+4539: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0542401Z ^[[1m^[[32m  Downloaded^[[0m cfg-if v1.0.4
+4540: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0590112Z ^[[1m^[[32m  Downloaded^[[0m ciborium-ll v0.2.2
+4541: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0614364Z ^[[1m^[[32m  Downloaded^[[0m autocfg v1.5.1
+4542: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0623389Z ^[[1m^[[32m  Downloaded^[[0m anstyle v1.0.14
+4543: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0631581Z ^[[1m^[[32m  Downloaded^[[0m anes v0.1.6
+4544: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0647129Z ^[[1m^[[32m  Downloaded^[[0m crossbeam-deque v0.8.7
+4545: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0656294Z ^[[1m^[[32m  Downloaded^[[0m ciborium v0.2.2
+4546: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0691387Z ^[[1m^[[32m  Downloaded^[[0m matrixmultiply v0.3.10
+4547: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0716219Z ^[[1m^[[32m  Downloaded^[[0m thiserror-impl v1.0.69
+4548: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0723669Z ^[[1m^[[32m  Downloaded^[[0m heck v0.5.0
+4549: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0730712Z ^[[1m^[[32m  Downloaded^[[0m tinytemplate v1.2.1
+4550: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0739836Z ^[[1m^[[32m  Downloaded^[[0m once_cell v1.21.4
+4551: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0757743Z ^[[1m^[[32m  Downloaded^[[0m zmij v1.0.21
+4552: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0773041Z ^[[1m^[[32m  Downloaded^[[0m walkdir v2.5.0
+4553: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0784197Z ^[[1m^[[32m  Downloaded^[[0m plotters-svg v0.3.7
+4554: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0788100Z ^[[1m^[[32m  Downloaded^[[0m plotters-backend v0.3.7
+4555: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0794222Z ^[[1m^[[32m  Downloaded^[[0m oorandom v11.1.5
+4556: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0805004Z ^[[1m^[[32m  Downloaded^[[0m quote v1.0.46
+4557: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0824314Z ^[[1m^[[32m  Downloaded^[[0m thiserror v1.0.69
+4558: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0852683Z ^[[1m^[[32m  Downloaded^[[0m unicode-ident v1.0.24
+4559: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0874038Z ^[[1m^[[32m  Downloaded^[[0m proc-macro2 v1.0.106
+4560: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0894986Z ^[[1m^[[32m  Downloaded^[[0m zerocopy-derive v0.8.52
+4561: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0943729Z ^[[1m^[[32m  Downloaded^[[0m pyo3-macros-backend v0.30.1
+4562: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.0966579Z ^[[1m^[[32m  Downloaded^[[0m serde_json v1.0.150
+4563: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1010151Z ^[[1m^[[32m  Downloaded^[[0m memchr v2.8.2
+4564: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1041804Z ^[[1m^[[32m  Downloaded^[[0m regex v1.12.4
+4565: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1076849Z ^[[1m^[[32m  Downloaded^[[0m rayon v1.12.0
+4566: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1129519Z ^[[1m^[[32m  Downloaded^[[0m clap_builder v4.6.0
+4567: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1171303Z ^[[1m^[[32m  Downloaded^[[0m plotters v0.3.7
+4568: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1222561Z ^[[1m^[[32m  Downloaded^[[0m itertools v0.10.5
+4569: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1257601Z ^[[1m^[[32m  Downloaded^[[0m zerocopy v0.8.52
+4570: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1363849Z ^[[1m^[[32m  Downloaded^[[0m syn v2.0.119
+4571: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1436752Z ^[[1m^[[32m  Downloaded^[[0m ndarray v0.16.1
+4572: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1513515Z ^[[1m^[[32m  Downloaded^[[0m serde v1.0.228
+4573: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1537522Z ^[[1m^[[32m  Downloaded^[[0m syn v3.0.10
+4574: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1610635Z ^[[1m^[[32m  Downloaded^[[0m regex-syntax v0.8.11
+4575: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1667109Z ^[[1m^[[32m  Downloaded^[[0m rayon-core v1.13.0
+4576: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1687578Z ^[[1m^[[32m  Downloaded^[[0m pyo3-ffi v0.30.1
+4577: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1725343Z ^[[1m^[[32m  Downloaded^[[0m criterion v0.5.1
+4578: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1762560Z ^[[1m^[[32m  Downloaded^[[0m numpy v0.30.0
+4579: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1785271Z ^[[1m^[[32m  Downloaded^[[0m serde_derive v1.0.228
+4580: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1802509Z ^[[1m^[[32m  Downloaded^[[0m num-traits v0.2.19
+4581: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1817596Z ^[[1m^[[32m  Downloaded^[[0m half v2.7.1
+4582: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1833851Z ^[[1m^[[32m  Downloaded^[[0m crossbeam-utils v0.8.22
+4583: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1848605Z ^[[1m^[[32m  Downloaded^[[0m pyo3-build-config v0.30.1
+4584: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1858069Z ^[[1m^[[32m  Downloaded^[[0m hound v3.5.1
+4585: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1872495Z ^[[1m^[[32m  Downloaded^[[0m clap v4.6.1
+4586: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1916362Z ^[[1m^[[32m  Downloaded^[[0m num-integer v0.1.46
+4587: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1924616Z ^[[1m^[[32m  Downloaded^[[0m either v1.16.0
+4588: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1931984Z ^[[1m^[[32m  Downloaded^[[0m rawpointer v0.2.1
+4589: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.1935940Z ^[[1m^[[32m  Downloaded^[[0m regex-automata v0.4.14
+4590: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2044105Z ^[[1m^[[32m  Downloaded^[[0m crossbeam-epoch v0.9.20
+4591: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2057625Z ^[[1m^[[32m  Downloaded^[[0m clap_lex v1.1.0
+4592: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2063208Z ^[[1m^[[32m  Downloaded^[[0m target-lexicon v0.13.6
+4593: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2090398Z ^[[1m^[[32m  Downloaded^[[0m serde_core v1.0.228
+4594: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2090717Z ^[[1m^[[32m  Downloaded^[[0m same-file v1.0.6
+4595: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2093751Z ^[[1m^[[32m  Downloaded^[[0m rustc-hash v2.1.3
+4596: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2099517Z ^[[1m^[[32m  Downloaded^[[0m pyo3-macros v0.30.1
+4597: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2103678Z ^[[1m^[[32m  Downloaded^[[0m libc v0.2.186
+4598: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2323526Z ^[[1m^[[32m  Downloaded^[[0m num-complex v0.4.6
+4599: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2331867Z ^[[1m^[[32m  Downloaded^[[0m itoa v1.0.18
+4600: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2338517Z ^[[1m^[[32m  Downloaded^[[0m is-terminal v0.4.17
+4601: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2342430Z ^[[1m^[[32m  Downloaded^[[0m criterion-plot v0.5.0
+4602: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2350724Z ^[[1m^[[32m  Downloaded^[[0m aho-corasick v1.1.4
+4603: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2390580Z ^[[1m^[[32m  Downloaded^[[0m pyo3 v0.30.1
+4604: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2835101Z ^[[1m^[[31merror^[[0m^[[1m:^[[0m rustc 1.87.0 is not supported by the following packages:
+4605: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2835446Z   soneflow@0.4.0 requires rustc 1.88
+4606: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2835639Z   soneflow@0.4.0 requires rustc 1.88
+4607: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2835817Z   soneflow@0.4.0 requires rustc 1.88
+4608: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2835988Z   soneflow@0.4.0 requires rustc 1.88
+4609: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2836158Z   soneflow@0.4.0 requires rustc 1.88
+4610: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2836328Z   soneflow@0.4.0 requires rustc 1.88
+4611: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2836498Z   soneflow@0.4.0 requires rustc 1.88
+4612: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2836670Z   soneflow@0.4.0 requires rustc 1.88
+4613: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2836841Z   soneflow@0.4.0 requires rustc 1.88
+4614: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2837012Z   soneflow@0.4.0 requires rustc 1.88
+4615: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2837186Z   soneflow@0.4.0 requires rustc 1.88
+4616: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2837364Z   soneflow@0.4.0 requires rustc 1.88
+4617: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2837534Z   soneflow@0.4.0 requires rustc 1.88
+4618: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2837702Z   soneflow@0.4.0 requires rustc 1.88
+4619: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2837874Z   soneflow@0.4.0 requires rustc 1.88
+4620: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2838076Z   soneflow@0.4.0 requires rustc 1.88
+4621: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2838245Z   soneflow@0.4.0 requires rustc 1.88
+4622: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2838413Z   soneflow@0.4.0 requires rustc 1.88
+4623: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2838583Z   soneflow@0.4.0 requires rustc 1.88
+4624: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2838762Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4625: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2838957Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4626: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2839143Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4627: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2839328Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4628: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2839511Z   soneflow-ffi@0.4.0 requires rustc 1.88
+4629: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2839698Z   soneflow-py@0.4.0 requires rustc 1.88
+4630: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2839882Z   soneflow-py@0.4.0 requires rustc 1.88
+4631: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2840207Z 
+4632: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T12:34:00.2868026Z ##[error]Process completed with exit code 101.
+13747: arch	Set up job	2026-12-06T12:34:44.8558782Z Download action repository 'actions/download-artifact@v7' (SHA:37930b1c2abaa49bbe596cd826c3c89aef350131)
+14786: arch	Run actions/download-artifact@v7	﻿2026-12-06T12:36:00.5615886Z ##[group]Run actions/download-artifact@v7
+15023: contracts	Set up job	2026-12-06T12:37:12.6590113Z Download action repository 'actions/download-artifact@v7' (SHA:37930b1c2abaa49bbe596cd826c3c89aef350131)
+15123: contracts	Run actions/download-artifact@v7	﻿2026-12-06T12:37:14.8835092Z ##[group]Run actions/download-artifact@v7

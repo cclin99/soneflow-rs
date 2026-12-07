@@ -1,0 +1,18 @@
+205: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T15:24:54.8951354Z   1.88.0-x86_64-unknown-linux-gnu installed - rustc 1.88.0 (6b00bc388 2025-06-23)
+219: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T15:24:54.9490448Z   1.88.0-x86_64-unknown-linux-gnu unchanged - rustc 1.88.0 (6b00bc388 2025-06-23)
+298: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T15:24:55.0994912Z rustc 1.88.0 (6b00bc388 2025-06-23)
+381: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	﻿2026-12-06T15:24:57.6877706Z ##[group]Run cargo check --workspace --all-targets --locked
+382: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T15:24:57.6878621Z ^[[36;1mcargo check --workspace --all-targets --locked^[[0m
+400: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T15:24:59.7176271Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.00s
+401: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	﻿2026-12-06T15:24:59.7319629Z ##[group]Run cargo check -p soneflow --all-targets --features internals --locked
+402: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T15:24:59.7320270Z ^[[36;1mcargo check -p soneflow --all-targets --features internals --locked^[[0m
+417: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T15:25:01.4100260Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1.66s
+7823: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T15:24:55.2567681Z   1.88.0-aarch64-unknown-linux-gnu installed - rustc 1.88.0 (6b00bc388 2025-06-23)
+7837: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T15:24:55.2852553Z   1.88.0-aarch64-unknown-linux-gnu unchanged - rustc 1.88.0 (6b00bc388 2025-06-23)
+7916: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T15:24:55.4056274Z rustc 1.88.0 (6b00bc388 2025-06-23)
+7999: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	﻿2026-12-06T15:24:57.9769869Z ##[group]Run cargo check --workspace --all-targets --locked
+8000: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T15:24:57.9770845Z ^[[36;1mcargo check --workspace --all-targets --locked^[[0m
+8018: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T15:24:59.5143634Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1.51s
+8019: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	﻿2026-12-06T15:24:59.5269441Z ##[group]Run cargo check -p soneflow --all-targets --features internals --locked
+8020: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T15:24:59.5270446Z ^[[36;1mcargo check -p soneflow --all-targets --features internals --locked^[[0m
+8035: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T15:25:00.6932062Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1.15s

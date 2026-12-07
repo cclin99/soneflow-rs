@@ -1,0 +1,33 @@
+{"id": "commits", "command": ["git", "log", "--format=fuller", "0608a70..127633a", "--", "tools", "CONTRIBUTING.md", "CHANGELOG.md"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.028}
+commit 127633a56e2144be3fbd30d4eaee931e2f181613
+Author: <IDENTITY_OMITTED>
+AuthorDate: Sun Dec 6 21:37:47 2026 +0800
+Commit: <IDENTITY_OMITTED>
+CommitDate: Sun Dec 6 21:37:47 2026 +0800
+
+    docs: tools tests have no local-only option
+    
+    CONTRIBUTING and the changelog said any new test file could go into the
+    local-only list, but only Rust and Python binding tests have one; tools
+    tests must be in a unittest command (independent acceptance, C1). Also say
+    that a test counts only in a command that runs it.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit 137aeb5c15699b12b42857944ed5564fcaefb8e4
+Author: <IDENTITY_OMITTED>
+AuthorDate: Sun Dec 6 21:37:46 2026 +0800
+Commit: <IDENTITY_OMITTED>
+CommitDate: Sun Dec 6 21:37:46 2026 +0800
+
+    tools: count a test command only when it runs
+    
+    ci_test_lists.py found `-m unittest` and `-m pytest` anywhere in a command,
+    so `echo python -m unittest tools/test_new.py` counted the new file as run
+    (independent acceptance, B1). A unittest, pytest or list_tests.py command
+    now counts only when it starts with the interpreter; one that only mentions
+    it is a parse error. A step or job whose tests count as run may not carry
+    `if:` or `continue-on-error:`, which could skip it or hide its failure.
+    Seven new cases cover echo, conditional and allowed-to-fail commands.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -1,0 +1,1 @@
+ci_test_lists: cannot read .github/workflows/ci.yml as expected: 'python -m unittest -v tools/test_list_tests.py ; echo tools/test_zz_r2_unexecuted.py': `;` is not a test file (tools/test_[A-Za-z0-9_]+\.py) or a known option of `-m unittest`

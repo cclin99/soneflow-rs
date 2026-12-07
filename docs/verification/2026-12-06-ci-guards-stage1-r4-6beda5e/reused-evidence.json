@@ -1,0 +1,9 @@
+{
+  "source_round": "2026-12-06-ci-guards-stage1-r3-9ba105e",
+  "files": {
+    "reused-msrv187-summary.json": "d72b8d919d3abbc25b1794c7130d6e1ca628316abcd6efd9068ebf247b881d4f",
+    "reused-license-canary.txt": "e353ff95038d22b692c959343919c582456379ec68822a876a57a5e1e4c0fdf3",
+    "reused-action-runtime.json": "1378035c259330661a2a0d86c0425ce45bef1b982564d424e5a7f3a8e237e66f"
+  },
+  "meaning": "Historical MSRV 1.87 failure and BSD-2-Clause removal canary reused; not rerun. Current .github, deny.toml, Cargo.lock match first-round 0608a70. Action metadata reused only after current CI resolved same immutable SHA."
+}

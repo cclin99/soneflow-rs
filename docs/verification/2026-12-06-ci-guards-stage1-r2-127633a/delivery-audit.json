@@ -1,0 +1,41 @@
+{
+  "overall": "FAIL",
+  "blockers": [
+    "B2",
+    "B3"
+  ],
+  "closed": [
+    "B1 original three echo cases",
+    "C1 whitelist wording"
+  ],
+  "new_corrections": [],
+  "parking": "P1-P3 retained, not expanded or separately reverified",
+  "candidate": "127633a56e2144be3fbd30d4eaee931e2f181613",
+  "redaction_pass_exit": 0,
+  "redaction_check_exit": 0,
+  "redaction_strict_exit": 0,
+  "skipped_files": 0,
+  "redaction_warnings": [],
+  "manual_review": {
+    "all_utf8": true,
+    "nul_files": [],
+    "binary_zip_workbook_files": [],
+    "formats_before_audit_and_manifest": {
+      ".txt": 48,
+      ".json": 10,
+      ".diff": 14,
+      ".md": 4
+    },
+    "json_parse": "all JSON files parsed after redaction",
+    "workstation_path_scan": "No residual drive/profile paths; generic /home/runner CI paths deliberately preserved. Public URLs and metadata are not workstation paths. Unneeded author/committer identities omitted from commits.txt.",
+    "delivery_diff": "New-file unified diff in tmp/astra-r2-delivery.diff reviewed, including reports, commands, canary patches, CI excerpts and integrity records. No prior delivery was changed."
+  },
+  "warnings_review": {
+    "local_cargo_deny": "syn duplicate warning, all four checks ok",
+    "supplied_ci_cargo_deny": "syn duplicate and pin-project-lite yanked warnings, all four checks ok; no parking expansion",
+    "pip": "upgrade notice only; no upgrade, auxiliary parser only under tmp",
+    "local_msrv": "all four attempts exit 101 with os error 5; compiler waiting-for-other-jobs warning does not indicate success"
+  },
+  "prior_round_preservation": "Start/end inventories and all hashes including ASTRA-DONE.md identical; see prior-round-unchanged.json",
+  "hash_semantics": "Final manifest hashes redacted payload bytes and excludes itself. Input/source/replay/prior-round hashes retain their separately stated original meaning."
+}

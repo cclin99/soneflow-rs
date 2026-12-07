@@ -1,0 +1,1 @@
+Initial replay helper stripped trailing blank context from a unified diff and git apply returned 128: corrupt patch at line 10. The helper was corrected to preserve patch context exactly; the original mutation was not changed. All 24 cases were replayed successfully. Initial Python wrapper exit 1; corrected wrapper exit 0.

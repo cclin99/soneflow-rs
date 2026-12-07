@@ -1,0 +1,116 @@
+13601: arch	Set up job	2026-12-06T14:43:14.2912481Z Download action repository 'actions/download-artifact@v7' (SHA:37930b1c2abaa49bbe596cd826c3c89aef350131)
+14640: arch	Run actions/download-artifact@v7	﻿2026-12-06T14:44:28.8355321Z ##[group]Run actions/download-artifact@v7
+14641: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8355643Z with:
+14642: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8355842Z   name: lcov-aarch64
+14643: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8356069Z   path: lcov-aarch64
+14644: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8356290Z   merge-multiple: false
+14645: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8356532Z   repository: cclin99/soneflow-rs
+14646: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8356805Z   run-id: 47662371535
+14647: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8357013Z env:
+14648: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8357196Z   REQUIRE_AVX2: 1
+14649: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8357401Z   HASH_GATE_DUMP_ONLY: 0
+14650: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8357630Z   CARGO_HOME: /home/runner/.cargo
+14651: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8357877Z   CARGO_INCREMENTAL: 0
+14652: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8358104Z   CARGO_TERM_COLOR: always
+14653: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8358334Z   CACHE_ON_FAILURE: false
+14654: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8359029Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+14655: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8359474Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+14656: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8359920Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+14657: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8360318Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+14658: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8360744Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+14659: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8361154Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+14660: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.8361490Z ##[endgroup]
+14661: arch	Run actions/download-artifact@v7	2026-12-06T14:44:28.9889955Z Downloading single artifact
+14662: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.1405408Z Preparing to download the following artifacts:
+14663: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.1406600Z - lcov-aarch64 (ID: 15993107811, Size: 47305, Expected Digest: sha256:4173c8ea39235f68fa6df6c6ee12b19bbfe90cfeb8954d396239ebfe153b204e)
+14664: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.4280981Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-e746549e-b4f8-51ed-8bc3-62e4451475bb/artifacts/488b0c78ac10e02e86788dfc07ddfaeaf25559cdc71965de572ce2f770812dd9.zip
+14665: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.4283355Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/lcov-aarch64
+14666: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.5580079Z (node:4093) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+14667: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.5581606Z (Use `node --trace-deprecation ...` to show where the warning was created)
+14668: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.5822017Z SHA256 digest of downloaded artifact is 4173c8ea39235f68fa6df6c6ee12b19bbfe90cfeb8954d396239ebfe153b204e
+14669: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.5823330Z Artifact download completed successfully.
+14670: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.5823974Z Total of 1 artifact(s) downloaded
+14671: arch	Run actions/download-artifact@v7	2026-12-06T14:44:29.5827588Z Download artifact has finished successfully
+14877: contracts	Set up job	2026-12-06T14:44:26.2884863Z Download action repository 'actions/download-artifact@v7' (SHA:37930b1c2abaa49bbe596cd826c3c89aef350131)
+14977: contracts	Run actions/download-artifact@v7	﻿2026-12-06T14:44:28.6129465Z ##[group]Run actions/download-artifact@v7
+14978: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6129805Z with:
+14979: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6130005Z   pattern: test-list-*
+14980: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6130235Z   path: test-lists
+14981: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6130444Z   merge-multiple: false
+14982: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6130672Z   repository: cclin99/soneflow-rs
+14983: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6130916Z   run-id: 47662371535
+14984: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6131118Z env:
+14985: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6131362Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+14986: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6131987Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+14987: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6132423Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+14988: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6132808Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+14989: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6133203Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+14990: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6133588Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+14991: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.6133906Z ##[endgroup]
+14992: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8851594Z Found 17 artifact(s)
+14993: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8852734Z Filtering artifacts by pattern 'test-list-*'
+14994: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8888725Z Preparing to download the following artifacts:
+14995: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8890430Z - test-list-test-ubuntu-latest (ID: 15993531261, Size: 7142, Expected Digest: sha256:ebddc16a9fba0d160e60d019ee8a8d950726fead46dfecf8a900daca73ee2a0f)
+14996: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8893155Z - test-list-py-windows-latest (ID: 15993411787, Size: 1351, Expected Digest: sha256:3c14ca5501733e87e71ab8c48a25f715f856ed6b8cb26efd30de0aa90f7d9a77)
+14997: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8895495Z - test-list-py-ubuntu-24.04-arm (ID: 15993367152, Size: 1356, Expected Digest: sha256:ed774721059895f2bb6b13e3a45b6bcad25561042f4d7b235027f680d2d82608)
+14998: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8897741Z - test-list-py-ubuntu-latest (ID: 15993357239, Size: 1349, Expected Digest: sha256:b5280ef74ab8b74c25ed5e254ef9744d6e911dd0af689f141923791771f206c2)
+14999: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8899914Z - test-list-ffi-windows-latest (ID: 15993341228, Size: 803, Expected Digest: sha256:ab458e69a68572d68aa54e5c549712339e425366aee9c3cd99b9d236c74f0523)
+15000: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8903313Z - test-list-py-macos-15 (ID: 15993266396, Size: 1346, Expected Digest: sha256:c08d0a372c08b61be4ffae199340bc8a6492b18c07e9c891ad25653d9ab8078e)
+15001: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8905082Z - test-list-test-macos-15 (ID: 15993212475, Size: 6848, Expected Digest: sha256:268ba2e956fcfcb2a0ec244985a8c4241810eda1f1f27bd32b437579189a0c2f)
+15002: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8906924Z - test-list-ffi-ubuntu-24.04-arm (ID: 15992791915, Size: 815, Expected Digest: sha256:64e615b37c8b49e84db12be1b519d7c0121c5e7774203cd53189145474d33aae)
+15003: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8908720Z - test-list-test-windows-latest (ID: 15992724110, Size: 7149, Expected Digest: sha256:fb51f8e8f31f756f817b0f9bdda0e34f7bee8795e65d395bf2921f02f9ebeb03)
+15004: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8910554Z - test-list-ffi-ubuntu-latest (ID: 15992677937, Size: 795, Expected Digest: sha256:6805aa0a4f9f09b6cdf5764bea64e2db1f1f88a1b98199982960f0753ba1eb0c)
+15005: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8914330Z - test-list-test-ubuntu-24.04-arm (ID: 15992419578, Size: 6912, Expected Digest: sha256:59e27c374dc2d22d9e109cb6d4d7305b1075b615d243b12d54c84465e70204a8)
+15006: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:28.8916250Z - test-list-ffi-macos-15 (ID: 15992024660, Size: 811, Expected Digest: sha256:d6d87381d774dee2d51814fba93c5fd3b554fd38724ef5953b3ddf46b3e536a0)
+15007: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.0945061Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-075767c5-1625-5194-a608-16dd88434fdd/artifacts/7978d7d33b8ec98301379a0a20a37160de4203d199937bc932d7037ece44c192.zip
+15008: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.0947110Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-test-ubuntu-24.04-arm
+15009: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1010253Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-0ab96f16-8f82-5ac1-a9c4-8e3fc88f3d59/artifacts/f683413312413d6691706ef7bee2a778b7286ca63c9b2a3ba841cd92dd58b530.zip
+15010: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1012017Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-py-macos-15
+15011: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1025361Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-cb1aaeb0-3235-558a-bb46-293b27a5403e/artifacts/422653429280a3ced23abb4fff005e757a64d957b15c27e4888e4e6e769ea020.zip
+15012: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1027077Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-ffi-ubuntu-24.04-arm
+15013: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1035359Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-ba53121c-1a36-5025-bf1b-487f58260f57/artifacts/0f51c8468faa62ccba8ba1d1f10b8510ec333bb61381f61781f7da1112dbb7ad.zip
+15014: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1037001Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-ffi-windows-latest
+15015: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1047745Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-21ff1d4f-7969-5aac-aea8-fed375be691a/artifacts/493b80db57c093dc625af0fedffaefb16b8409dc3f91c861d3bf6362c121c964.zip
+15016: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1049819Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-py-ubuntu-latest
+15017: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1063334Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-df3c529e-b0ad-57a3-8ebc-f4f142cf254d/artifacts/d43572b1115f286c834301d9545c3e9fde59f940522f91a21090f7fac2efdf3c.zip
+15018: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1066109Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-py-windows-latest
+15019: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1083363Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-0b8618d6-bcd7-5ad9-a562-aef9f7903100/artifacts/db30bb597b83b468f13401d5cb29960d175256ddcd13d2e4bd76b6bea21c7a7f.zip
+15020: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1086429Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-test-ubuntu-latest
+15021: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1107692Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-ab82f903-f2b5-5498-b21b-da66684f86f9/artifacts/65b2b5f2520cdb6d0f2c069cfd39685d3abbbc94bc3963883242c19089a9018c.zip
+15022: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1109709Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-ffi-macos-15
+15023: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1118166Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-c5ab1ddc-a556-5e69-8aab-3e01ef2b11d6/artifacts/185027b875526ad07384e377bc11405dd7e19e31ac044bc85f5535029a0bf600.zip
+15024: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1120839Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-test-windows-latest
+15025: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1173871Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-ec995d15-f94e-5c2e-84fa-63ceada8c874/artifacts/28e179f90b4d3df5bf387ab8633a606836015616f79270d4a85e26ace183a7c5.zip
+15026: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1175430Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-ffi-ubuntu-latest
+15027: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1232608Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-56171d06-0e01-513a-b174-0e02b39c1229/artifacts/edea83ab9f62dee1593ca635f79c92be589d5d0f3db855b2e9f430b9d7ad729a.zip
+15028: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1234210Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-py-ubuntu-24.04-arm
+15029: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1298427Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/6ec3f36b-944e-4b65-be79-3cc4faa26975/workflow-job-run-204ab8a5-c0bd-55d7-9789-301a64472f62/artifacts/47a514ed92c429a7e75fe2c6b120e7501e5cf912ebd0055d76911ca6bc532d3d.zip
+15030: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1300220Z Starting download of artifact to: /home/runner/work/soneflow-rs/soneflow-rs/test-lists/test-list-test-macos-15
+15031: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1506976Z (node:2443) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+15032: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1508267Z (Use `node --trace-deprecation ...` to show where the warning was created)
+15033: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1892521Z SHA256 digest of downloaded artifact is 59e27c374dc2d22d9e109cb6d4d7305b1075b615d243b12d54c84465e70204a8
+15034: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1893823Z Artifact download completed successfully.
+15035: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1936521Z SHA256 digest of downloaded artifact is 64e615b37c8b49e84db12be1b519d7c0121c5e7774203cd53189145474d33aae
+15036: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1937766Z Artifact download completed successfully.
+15037: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1938968Z SHA256 digest of downloaded artifact is 3c14ca5501733e87e71ab8c48a25f715f856ed6b8cb26efd30de0aa90f7d9a77
+15038: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1940152Z Artifact download completed successfully.
+15039: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1941330Z SHA256 digest of downloaded artifact is c08d0a372c08b61be4ffae199340bc8a6492b18c07e9c891ad25653d9ab8078e
+15040: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1942700Z Artifact download completed successfully.
+15041: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1943867Z SHA256 digest of downloaded artifact is b5280ef74ab8b74c25ed5e254ef9744d6e911dd0af689f141923791771f206c2
+15042: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1945074Z Artifact download completed successfully.
+15043: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1946081Z SHA256 digest of downloaded artifact is ab458e69a68572d68aa54e5c549712339e425366aee9c3cd99b9d236c74f0523
+15044: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1947105Z Artifact download completed successfully.
+15045: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1971247Z SHA256 digest of downloaded artifact is ebddc16a9fba0d160e60d019ee8a8d950726fead46dfecf8a900daca73ee2a0f
+15046: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1972704Z Artifact download completed successfully.
+15047: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1973887Z SHA256 digest of downloaded artifact is fb51f8e8f31f756f817b0f9bdda0e34f7bee8795e65d395bf2921f02f9ebeb03
+15048: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1975064Z Artifact download completed successfully.
+15049: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1976358Z SHA256 digest of downloaded artifact is d6d87381d774dee2d51814fba93c5fd3b554fd38724ef5953b3ddf46b3e536a0
+15050: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1977870Z Artifact download completed successfully.
+15051: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1979990Z SHA256 digest of downloaded artifact is 6805aa0a4f9f09b6cdf5764bea64e2db1f1f88a1b98199982960f0753ba1eb0c
+15052: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.1980626Z Artifact download completed successfully.
+15053: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.2026049Z SHA256 digest of downloaded artifact is ed774721059895f2bb6b13e3a45b6bcad25561042f4d7b235027f680d2d82608
+15054: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.2026938Z Artifact download completed successfully.
+15055: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.2131572Z SHA256 digest of downloaded artifact is 268ba2e956fcfcb2a0ec244985a8c4241810eda1f1f27bd32b437579189a0c2f
+15056: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.2132691Z Artifact download completed successfully.
+15057: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.2133137Z Total of 12 artifact(s) downloaded
+15058: contracts	Run actions/download-artifact@v7	2026-12-06T14:44:29.2137230Z Download artifact has finished successfully

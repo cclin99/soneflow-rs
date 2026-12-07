@@ -1,0 +1,1 @@
+ci_test_lists: cannot read .github/workflows/ci.yml as expected: job `test`: 'cargo test --test --no-run --test hash_gate -- --nocapture': `--test` is not an argument read for `cargo test` with tests (`--test <name>` and ['--features'])

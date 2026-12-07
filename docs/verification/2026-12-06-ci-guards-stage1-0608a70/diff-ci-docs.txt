@@ -1,0 +1,149 @@
+{"id": "diff-ci-docs", "command": ["git", "diff", "615d65b", "0608a70", "--", ".github", "CHANGELOG.md", "CONTRIBUTING.md", "deny.toml"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.03}
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 46ea95d..3a0ab99 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -216,7 +216,7 @@ jobs:
+             --test annexb_validator -- --skip csv_
+           cargo llvm-cov --no-report --release -p soneflow-ffi
+           cargo llvm-cov report --release --lcov --output-path lcov.info
+-      - uses: actions/download-artifact@v6
++      - uses: actions/download-artifact@v7
+         with:
+           name: lcov-aarch64
+           path: lcov-aarch64
+@@ -253,6 +253,32 @@ jobs:
+           baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)
+           cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev "$baseline"
+ 
++  # Minimum supported Rust version: every crate declares rust-version = "1.88"
++  # and the other jobs build on stable, so this job compiles all targets
++  # (library, tests, examples, benches) of the workspace, and soneflow with
++  # `internals`, on 1.88.0 itself. It checks, it does not run tests. Linux
++  # x86_64 and aarch64 cover both architecture-specific code paths; Windows
++  # is confirmed locally at release time, and the only macOS-specific code
++  # is test code.
++  msrv:
++    strategy:
++      fail-fast: false
++      matrix:
++        os: [ubuntu-latest, ubuntu-24.04-arm]
++    runs-on: ${{ matrix.os }}
++    steps:
++      - uses: actions/checkout@v6
++      - uses: dtolnay/rust-toolchain@1.88.0
++      - uses: Swatinem/rust-cache@v2
++        with:
++          workspaces: .
++      # soneflow-py's PyO3 build script needs a Python interpreter.
++      - uses: actions/setup-python@v6
++        with:
++          python-version: "3.11"
++      - run: cargo check --workspace --all-targets --locked
++      - run: cargo check -p soneflow --all-targets --features internals --locked
++
+   # Repository tools and documentation rules.
+   tools:
+     runs-on: ubuntu-latest
+@@ -262,13 +288,13 @@ jobs:
+       - uses: taiki-e/install-action@v2
+         with:
+           tool: cargo-deny@0.20.2
+-      - run: cargo deny check advisories bans sources
++      - run: cargo deny check advisories bans licenses sources
+       - uses: actions/setup-python@v6
+         with:
+           python-version: "3.11"
+       - name: install locked coefficient generator dependencies
+         run: python -m pip install -c tools/requirements.lock numpy scipy
+-      - run: python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py
++      - run: python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py
+       - run: python tools/gen_tables.py --check
+       - run: python tools/gen_sharpness_weights.py --check
+       # Committed reports and evidence carry no workstation paths (AGENTS.md).
+@@ -276,6 +302,9 @@ jobs:
+       # rules ask for; they do not fail this step.
+       - run: python tools/redact_paths.py --check --strict docs
+       - run: python tools/doc_pairs.py --check
++      # Every test file is in a CI list above or in the script's local-only
++      # list, with its reason, and the CI lists agree with each other.
++      - run: python tools/ci_test_lists.py --check
+       - run: python -m unittest -v tools/test_list_tests.py
+ 
+   ffi:
+@@ -407,7 +436,7 @@ jobs:
+       - uses: actions/setup-python@v6
+         with:
+           python-version: "3.11"
+-      - uses: actions/download-artifact@v6
++      - uses: actions/download-artifact@v7
+         with:
+           pattern: test-list-*
+           path: test-lists
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index cb6d86d..f68a18c 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -14,6 +14,19 @@ happened in a private repository and is not published.
+   languages (Rust 1.88+, C ABI, Python 3.9+) and the LISQM listing, and thank
+   LISQM for listing soneflow.
+ 
++### Tools
++
++- CI checks that the workspace builds with the minimum supported Rust
++  version, 1.88, on Linux x86-64 and Linux aarch64: all targets, and
++  `soneflow` with `internals`.
++- CI checks the hand-written test lists (`tools/ci_test_lists.py`): a new
++  test file must be listed in CI or added to the script's local-only list
++  with its reason, and the lists of the jobs must agree.
++- CI checks dependency licences against an allow list of permissive
++  licences (`cargo deny`).
++- CI downloads artifacts with `actions/download-artifact` v7, which runs on
++  Node.js 24.
++
+ ## 0.4.0 - 2026-12-06
+ 
+ DIN 45692 sharpness, in Rust (batch and stream), through the C ABI and in
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 1d8b346..1e41852 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -66,6 +66,12 @@ regenerating reference fixtures. Verify an existing local fixture set with:
+ 5. Document user-visible changes under `Unreleased` in
+    [CHANGELOG.md](CHANGELOG.md).
+ 
++A new test file (`soneflow/tests/*.rs`, `tools/test_*.py` or
++`soneflow-py/tests/test_*.py`) must be listed in CI
++(`.github/workflows/ci.yml`), or, if it cannot run there, added to the
++local-only list in `tools/ci_test_lists.py` with its reason; otherwise CI
++fails.
++
+ When numerical behavior could change, also run the bitwise hash dump and compare
+ all four recorded lines exactly:
+ 
+diff --git a/deny.toml b/deny.toml
+index 30ff7ac..7490e0c 100644
+--- a/deny.toml
++++ b/deny.toml
+@@ -1,9 +1,20 @@
+-# CI checks advisories, bans and sources; license policy is handled separately.
++# CI checks advisories, bans, licenses and sources.
+ [advisories]
+ 
+ [bans]
+ multiple-versions = "warn"
+ 
++[licenses]
++# Permissive licenses only (no GPL family). Applies to every crate in the
++# dependency graph, dev-dependencies included.
++allow = [
++    "MIT",
++    "Apache-2.0",
++    "Apache-2.0 WITH LLVM-exception",
++    "BSD-2-Clause",
++    "Unicode-3.0",
++]
++
+ [sources]
+ unknown-registry = "deny"
+ unknown-git = "deny"

@@ -1,0 +1,14 @@
+{"command": ["git", "diff", "0608a70", "29ac2ec", "--", ".github"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0}
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 3a0ab99..c461127 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -268,7 +268,7 @@ jobs:
+     runs-on: ${{ matrix.os }}
+     steps:
+       - uses: actions/checkout@v6
+-      - uses: dtolnay/rust-toolchain@1.88.0
++      - uses: dtolnay/rust-toolchain@1.87.0
+       - uses: Swatinem/rust-cache@v2
+         with:
+           workspaces: .

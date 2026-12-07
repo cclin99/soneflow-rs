@@ -1,0 +1,1 @@
+ci_test_lists: cannot read .github/workflows/ci.yml as expected: job `tools` has the key line 'defaults: {run: {shell: "echo {0}"}}'; only the plain forms of ['defaults', 'env', 'needs', 'runs-on', 'steps', 'strategy'] are read

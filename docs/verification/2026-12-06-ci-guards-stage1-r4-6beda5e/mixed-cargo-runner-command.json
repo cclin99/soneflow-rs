@@ -1,0 +1,10 @@
+{
+  "shell_command_in_mutation": "cargo test --lib -p soneflow --config 'target.x86_64-unknown-linux-gnu.runner=[\"python\",\"-c\",\"open(\\\"tools/test_ci_test_lists.py\\\", \\\"w\\\").close()\"]'",
+  "cargo_command_executed_locally": false,
+  "runner_arguments": [
+    "python",
+    "-c",
+    "open(\"tools/test_ci_test_lists.py\", \"w\").close()"
+  ],
+  "decision": "If gate exits 0 and runner erases the listed unittest file, classify in-scope bypass; otherwise no blocker from this probe."
+}

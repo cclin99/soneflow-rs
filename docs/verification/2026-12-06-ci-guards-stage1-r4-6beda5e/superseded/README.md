@@ -1,0 +1,2 @@
+# Superseded preliminary conclusions
+These are preserved preliminary documents, not the final verdict. The initial R4-B1 confirmed-bypass assertion was withdrawn after the runner working-directory mismatch was discovered. Current report.md/report.zh-TW.md and retraction.md govern. Original measurements remain valid only within their recorded working directories. Historical audit-r4_reports.py/audit-r4_finalize.py contain the same superseded drafts and must not be treated as current conclusions or rerun.

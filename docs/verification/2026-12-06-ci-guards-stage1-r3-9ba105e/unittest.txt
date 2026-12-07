@@ -1,0 +1,101 @@
+test_bypass_and_after_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_and_after_pytest)
+Given the `and_after_pytest` form, then the check rejects it instead of passing. ... ok
+test_bypass_backtick_substitution (tools.test_ci_test_lists.CiTestListGate.test_bypass_backtick_substitution)
+Given the `backtick_substitution` form, then the check rejects it instead of passing. ... ok
+test_bypass_command_substitution (tools.test_ci_test_lists.CiTestListGate.test_bypass_command_substitution)
+Given the `command_substitution` form, then the check rejects it instead of passing. ... ok
+test_bypass_default_shell_not_bash (tools.test_ci_test_lists.CiTestListGate.test_bypass_default_shell_not_bash)
+Given the `default_shell_not_bash` form, then the check rejects it instead of passing. ... ok
+test_bypass_double_quoted_continue_on_error_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_double_quoted_continue_on_error_on_job)
+Given the `double_quoted_continue_on_error_on_job` form, then the check rejects it instead of passing. ... ok
+test_bypass_escaped_if_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_escaped_if_on_job)
+Given the `escaped_if_on_job` form, then the check rejects it instead of passing. ... ok
+test_bypass_exit_before_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_exit_before_pytest)
+Given the `exit_before_pytest` form, then the check rejects it instead of passing. ... ok
+test_bypass_flow_mapping_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_flow_mapping_step)
+Given the `flow_mapping_step` form, then the check rejects it instead of passing. ... ok
+test_bypass_folded_block_blank_line (tools.test_ci_test_lists.CiTestListGate.test_bypass_folded_block_blank_line)
+Given the `folded_block_blank_line` form, then the check rejects it instead of passing. ... ok
+test_bypass_folded_block_more_indented (tools.test_ci_test_lists.CiTestListGate.test_bypass_folded_block_more_indented)
+Given the `folded_block_more_indented` form, then the check rejects it instead of passing. ... ok
+test_bypass_heredoc_around_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_heredoc_around_pytest)
+Given the `heredoc_around_pytest` form, then the check rejects it instead of passing. ... ok
+test_bypass_if_around_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_if_around_pytest)
+Given the `if_around_pytest` form, then the check rejects it instead of passing. ... ok
+test_bypass_interpreter_variable_reassigned (tools.test_ci_test_lists.CiTestListGate.test_bypass_interpreter_variable_reassigned)
+Given the `interpreter_variable_reassigned` form, then the check rejects it instead of passing. ... ok
+test_bypass_merge_key_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_merge_key_on_job)
+Given the `merge_key_on_job` form, then the check rejects it instead of passing. ... ok
+test_bypass_or_after_cargo_test (tools.test_ci_test_lists.CiTestListGate.test_bypass_or_after_cargo_test)
+Given the `or_after_cargo_test` form, then the check rejects it instead of passing. ... ok
+test_bypass_pipe_after_unittest (tools.test_ci_test_lists.CiTestListGate.test_bypass_pipe_after_unittest)
+Given the `pipe_after_unittest` form, then the check rejects it instead of passing. ... ok
+test_bypass_plain_scalar_continuation (tools.test_ci_test_lists.CiTestListGate.test_bypass_plain_scalar_continuation)
+Given the `plain_scalar_continuation` form, then the check rejects it instead of passing. ... ok
+test_bypass_quoted_if_on_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_quoted_if_on_step)
+Given the `quoted_if_on_step` form, then the check rejects it instead of passing. ... ok
+test_bypass_semicolon_after_unittest (tools.test_ci_test_lists.CiTestListGate.test_bypass_semicolon_after_unittest)
+Given the `semicolon_after_unittest` form, then the check rejects it instead of passing. ... ok
+test_bypass_shell_override_on_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_shell_override_on_step)
+Given the `shell_override_on_step` form, then the check rejects it instead of passing. ... ok
+test_bypass_space_before_colon_if_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_space_before_colon_if_on_job)
+Given the `space_before_colon_if_on_job` form, then the check rejects it instead of passing. ... ok
+test_bypass_top_level_env (tools.test_ci_test_lists.CiTestListGate.test_bypass_top_level_env)
+Given the `top_level_env` form, then the check rejects it instead of passing. ... ok
+test_bypass_trailing_comment (tools.test_ci_test_lists.CiTestListGate.test_bypass_trailing_comment)
+Given the `trailing_comment` form, then the check rejects it instead of passing. ... ok
+test_bypass_unknown_key_on_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_unknown_key_on_step)
+Given the `unknown_key_on_step` form, then the check rejects it instead of passing. ... ok
+test_bypass_unknown_pytest_option (tools.test_ci_test_lists.CiTestListGate.test_bypass_unknown_pytest_option)
+Given the `unknown_pytest_option` form, then the check rejects it instead of passing. ... ok
+test_bypass_unknown_unittest_argument (tools.test_ci_test_lists.CiTestListGate.test_bypass_unknown_unittest_argument)
+Given the `unknown_unittest_argument` form, then the check rejects it instead of passing. ... ok
+test_conditional_cargo_test_step_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_cargo_test_step_is_rejected)
+Given the integration cargo test step with an `if:` condition, then the check rejects it. ... ok
+test_conditional_job_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_job_is_rejected)
+Given the tools job with a job-level `if:`, then the check rejects it. ... ok
+test_conditional_unittest_step_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_unittest_step_is_rejected)
+Given a unittest step with an `if:` condition, then the check rejects it. ... ok
+test_duplicate_entry_in_one_list_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_entry_in_one_list_fails)
+Given one list naming the same test twice, then the check fails and names it. ... ok
+test_duplicate_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_tool_test_fails)
+Given the unittest commands naming one file twice, then the check fails and names it. ... ok
+test_echoed_collect_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_collect_command_is_rejected)
+Given a list_tests.py collect command behind `echo`, then the check rejects it. ... ok
+test_echoed_pytest_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_pytest_command_is_rejected)
+Given the pytest command behind `echo`, then the check rejects it. ... ok
+test_echoed_unittest_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_unittest_command_is_rejected)
+Given a new tools test named only in an `echo ... -m unittest` line, then the check rejects it. ... ok
+test_fixture_passes (tools.test_ci_test_lists.CiTestListGate.test_fixture_passes)
+Given the consistent fixture, when checked, then it passes with a per-list summary. ... ok
+test_missing_collect_step_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_collect_step_fails)
+Given a ci.yml without the hash-gate collect step, then the check fails and names it. ... ok
+test_missing_job_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_job_fails)
+Given a ci.yml without the coverage-aarch64 job, then the check fails and names it. ... ok
+test_pytest_step_allowed_to_fail_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_pytest_step_allowed_to_fail_is_rejected)
+Given the pytest step with `continue-on-error`, then the check rejects it. ... ok
+test_r1_unlisted_rust_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r1_unlisted_rust_test_fails)
+Given a new soneflow/tests/*.rs in no CI list and not local-only, then R1 fails. ... ok
+test_r2_plain_test_in_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_plain_test_in_internals_fails)
+Given a test without required-features in the internals list, then R2 fails. ... ok
+test_r2_required_features_test_outside_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_required_features_test_outside_internals_fails)
+Given an internals-only test in the integration list, then R2 fails. ... ok
+test_r3_run_and_collect_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r3_run_and_collect_lists_differ)
+Given an integration run list that the collect step does not mirror, then R3 fails. ... ok
+test_r4_coverage_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r4_coverage_lists_differ)
+Given the arch coverage list missing a test, then R4 fails. ... ok
+test_r5_local_only_entry_in_ci (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_in_ci)
+Given a local-only test that a CI list also runs, then R5 fails. ... ok
+test_r5_local_only_entry_missing (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_missing)
+Given a local-only test whose file is gone, then R5 fails. ... ok
+test_r6_unlisted_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r6_unlisted_tool_test_fails)
+Given a new tools/test_*.py in no unittest command, then R6 fails. ... ok
+test_r7_unlisted_python_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r7_unlisted_python_test_fails)
+Given a new soneflow-py/tests/test_*.py not in pytest nor local-only, then R7 fails. ... ok
+test_real_ci_yml_passes (tools.test_ci_test_lists.CiTestListGate.test_real_ci_yml_passes)
+Given the repository's own ci.yml, when checked, then it passes. ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 1.303s
+
+OK

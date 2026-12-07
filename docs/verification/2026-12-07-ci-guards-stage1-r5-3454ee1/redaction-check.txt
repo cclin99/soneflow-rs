@@ -1,0 +1,11 @@
+{
+  "command": [
+    "<WORK_DIR>\\venv\\Scripts\\python.exe",
+    "tools/redact_paths.py",
+    "--check",
+    "docs/verification/2026-12-07-ci-guards-stage1-r5-3454ee1"
+  ],
+  "cwd": "<WORK_DIR>/repo",
+  "exit_code": 0,
+  "output": "clean\r\n"
+}

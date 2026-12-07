@@ -1,0 +1,13 @@
+Scope: fixed 9ba105e89f8e68e828a65718fe1d334701daa1f9. Commands execute in repo or tmp snapshot; all mutation changes are in tmp. Only two permitted prior verification folders were read. Their file hashes, plus both prior ASTRA-DONE files, are preserved before/after.
+
+Completed conditions were fixed by BRIEF-r3: MSRV; list gate; licenses; unchanged product and CI; zero-blocker independent acceptance. Decision: any in-scope silent acceptance means FAIL; no repair or expanded threat matrix. Six planned new cases were completed, then probing stopped.
+
+The archive was checked for data/ members before extraction: none. Gate inspection reads test filenames and Cargo.toml, not test bodies or data. No ISO material, prohibited tests, local cargo check/test, pytest, or iso_material_check ran. User-only ISO handoff, in the user's own full repository: `python private/tools/iso_material_check.py --check`.
+
+Supplemental inspection PowerShell calls (all process exit 0): prior mutation metadata and action-runtime; deny configuration; existing YAML-parser location; CI summaries/excerpts and execution-log-r3 claims; targeted source lines. The failing first replay wrapper returned 1 (git apply 128), was fixed only in tmp, and the full replay returned 0. Other orchestration wrappers exited 0. Exact subprocess commands and statuses are in commands.json. The command journal preserves the failed apply event separately.
+
+Warnings: cargo-deny duplicate syn 1/2 warning is permitted by existing multiple-versions=warn, not a new exemption. No Node.js 20 warning in arch/contracts annotations (both arrays empty). The log has unrelated Buffer() DEP0005 deprecation warnings; these do not contradict the narrowly specified Node.js 20 gate. Composite action skipped branches are ordinary installer/toolchain internals, and skipped words in tools test names/descriptions are not skipped unittest cases; both unittest summaries are OK. Earlier parking-lot findings were not re-tested as a new matrix.
+
+B2/B3 previous round root causes are closed for all replayed cases. New roots are incomplete job-value validation (inline defaults skips nested shell validation) and missing cargo execution-option validation. Actual ci.yml is accepted and parsed lists match its explicit test commands: hash 1, integration 12, internals 8, validator 1; each coverage 22; unittest 12; pytest 4, with 6 Rust and 1 Python local-only entries.
+
+Working-directory/strategy values and JOB_ENV values remain broad. Static review identifies insufficient value validation; no additional failure claim is inferred without a reproducer. Inline env case only proves a documented allowlist mismatch, not test non-execution.

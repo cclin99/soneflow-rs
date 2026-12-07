@@ -1,0 +1,11 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -305,7 +305,7 @@
+       # Every test file is in a CI list above or in the script's local-only
+       # list, with its reason, and the CI lists agree with each other.
+       - run: python tools/ci_test_lists.py --check
+-      - run: python -m unittest -v tools/test_list_tests.py
++      - run: env python -m unittest -v tools/test_list_tests.py
+ 
+   ffi:
+     strategy:

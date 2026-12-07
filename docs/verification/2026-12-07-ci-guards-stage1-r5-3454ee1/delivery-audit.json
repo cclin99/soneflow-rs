@@ -1,0 +1,41 @@
+{
+  "overall": "PASS",
+  "blockers": [],
+  "closed": [
+    "R4-U1"
+  ],
+  "corrections": [
+    "C5-1 docstring selector-variable precision; no behavioral blocker"
+  ],
+  "parking": "Existing scope limitations retained; no expanded parking matrix",
+  "candidate": "3454ee1c53f0d7e96b92dd6889b5f801cb67e660",
+  "ci_run_id": 47716350589,
+  "redaction_pass_exit": 0,
+  "redaction_check_exit": 0,
+  "redaction_strict_exit": 0,
+  "skipped_files": 0,
+  "redaction_warnings": [],
+  "manual_review": {
+    "all_utf8": true,
+    "json_parse": "all JSON files parse after redaction",
+    "nul_files": [],
+    "binary_zip_workbook_files": [],
+    "formats_before_audit_and_manifest": {
+      ".json": 15,
+      ".txt": 89,
+      ".diff": 73,
+      ".md": 4
+    },
+    "path_scan": "No remaining drive/profile paths. Public GitHub URLs and generic CI runner/toolcache paths retained; no workstation identity paths.",
+    "diff": "New-file delivery diff inspected, including reports, commands, original/applied mutations, CI excerpts and manifests; no old report was edited."
+  },
+  "warning_review": {
+    "git_apply": "One trailing-whitespace warning for the original multidocument mutation; apply exit 0, checker exit 2. Original bytes retained.",
+    "local_deny": "Existing duplicate syn warning, four checks ok.",
+    "ci_deny": "Existing duplicate syn and pin-project-lite yanked warnings, four checks ok.",
+    "ci_skipped": "21, identical to fourth round; no new exemptions.",
+    "redactor": "No warnings or skipped formats; separate manual scan found one generic Windows CI workspace path, manually redacted before final sealing (manual-path-review.json)."
+  },
+  "prior_preservation": "Four prior rounds: 490 payload files, four manifests and four DONE files match start/end; sealed artifacts will be checked again read-only.",
+  "hash_semantics": "SHA256SUMS hashes final redacted bytes and excludes itself. Original input, old-round and fixed-checkout source hashes keep their distinct labeled meanings."
+}

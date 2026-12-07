@@ -1,0 +1,1 @@
+{"id": "archive", "command": ["git", "archive", "--format=zip", "--output=<WORK_DIR>\\tmp\\astra-r5-canary.zip", "3454ee1", ".github", "tools", "soneflow/Cargo.toml", "soneflow/tests", "soneflow-py/tests"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.142}

@@ -1,0 +1,11 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -206,7 +206,7 @@
+       - name: coverage of the data-free tests
+         run: |
+           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
+-            --test api_errors --test core_characterization --test determinism \
++            --test core_characterization --test determinism \
+             --test fp_environment --test l4_batch_fault --test low_freq_correction \
+             --test main_loudness_rounding --test nl_zero_init --test output_grid \
+             --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity \

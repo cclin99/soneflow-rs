@@ -1,0 +1,11 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -91,7 +91,7 @@
+       - name: collect integration tests
+         run: >
+           python ../tools/list_tests.py rust --out ../test-lists/integration.jsonl
+-          --platform ${{ matrix.os }} --step integration -- --test api_errors --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon --test stream_sharpness
++          --platform ${{ matrix.os }} --step integration -- --test fp_environment --test l4_batch_fault --test nl_zero_init --test output_grid --test py_contract_dump --test sharpness --test simd_dispatch --test stream_alloc --test stream_fault_rt --test stream_no_rayon --test stream_sharpness
+       # Tests of internal stages (required-features = ["internals"]):
+       - run: >
+           cargo test --features internals

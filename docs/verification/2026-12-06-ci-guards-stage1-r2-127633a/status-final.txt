@@ -1,0 +1,10 @@
+{
+  "command": [
+    "git",
+    "status",
+    "--porcelain=v1"
+  ],
+  "cwd": "<WORK_DIR>/repo",
+  "exit_code": 0,
+  "output": "?? docs/verification/2026-12-06-ci-guards-stage1-0608a70/\n?? docs/verification/2026-12-06-ci-guards-stage1-r2-127633a/\n"
+}

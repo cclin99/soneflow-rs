@@ -1,0 +1,14 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "HEAD",
+    "--",
+    ".",
+    ":!docs/verification"
+  ],
+  "cwd": "<WORK_DIR>/repo",
+  "exit_code": 0,
+  "output": ""
+}

@@ -1,0 +1,14 @@
+17: ### Tools
+18: 
+19: - CI checks that the workspace builds with the minimum supported Rust
+20:   version, 1.88, on Linux x86-64 and Linux aarch64: all targets, and
+21:   `soneflow` with `internals`.
+22: - CI checks the hand-written test lists (`tools/ci_test_lists.py`): a new
+23:   test file must be listed in a CI command that runs it, and the lists of
+24:   the jobs must agree. Rust and Python binding tests that cannot run in CI
+25:   go into the script's local-only list with their reason; tools tests have
+26:   no local-only option.
+27: - CI checks dependency licences against an allow list of permissive
+28:   licences (`cargo deny`).
+29: - CI downloads artifacts with `actions/download-artifact` v7, which runs on
+30:   Node.js 24.

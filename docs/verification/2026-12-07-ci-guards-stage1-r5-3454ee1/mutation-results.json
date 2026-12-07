@@ -1,0 +1,440 @@
+{
+  "historical_count": 33,
+  "extra_input_count": 2,
+  "new_probe_count": 3,
+  "runs": [
+    {
+      "name": "new-duplicate-defaults",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "aac9e23432caf9a2d9633d50b8f0e645ad4f62b857059dad508c9524079f8d8b",
+      "applied_diff_sha256": "8d80c2ded68888f68fc5ec36586bca7f71136f4f14fb6bffac73a4e63b652c5e",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "new-mixed-cargo-runner",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "e5a31cedb65fe325cff818b8228c1eb0513a06124942cc8decd10449a43927fc",
+      "applied_diff_sha256": "9ede122344a8dd21b10fc954e651ad846619ba4256a6c2f10513de32a83df1bc",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "new-test-value-option",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "e993e848d251f29813c6fac9f896c11b893c473e5ffa2c9be04ca36cb1894715",
+      "applied_diff_sha256": "e993e848d251f29813c6fac9f896c11b893c473e5ffa2c9be04ca36cb1894715",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-new-cargo-no-run",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "c8c286a60e608b9f5631b46da19f0ecba3d0fd4b0e52c70feb9d72a27a4dfc43",
+      "applied_diff_sha256": "c8c286a60e608b9f5631b46da19f0ecba3d0fd4b0e52c70feb9d72a27a4dfc43",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-new-defaults-flow-shell",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "efbb0898c570b6e590a785a41534ad4d02dc69cd271161d19e31de4517521ba9",
+      "applied_diff_sha256": "9c7349385eceaed354185fffde813a6fc95e64f72def4f4c1e1c5213bb3b91dc",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-new-job-inline-env",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "c467596c5d5517fe5d9be086aa16f65d6d0af4cefafebc6ad23754f0dda52032",
+      "applied_diff_sha256": "34dcbf8cfd579c9c7847158af40df08d5a7d0af9fdba70ba8d1d79f55d0918bf",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-new-pytest-collect-only",
+      "category": "historical-33",
+      "method": "identical-single-line-edit-with-split-context-adaptation",
+      "apply_exit_code": null,
+      "added_empty_files": [],
+      "original_sha256": "2645cfda168543cb81e309c78bcad71edf3e7efd83b20ee4f13c0f910f32ea5f",
+      "applied_diff_sha256": "f5ba35e3bab1fc9d1e81ba25daae7eccd43bbc1b147383fdbce16e2ef1367524",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-new-shell-env-prefix",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "69a991c3cbaa7d32dd6d9f880b18e5151c9c7fbd2b21cf2d0f7332844ffaa740",
+      "applied_diff_sha256": "4384b933e128ca3a34486191f897581a2c7b2eb27f8a7c12e3f42c4bf2d15daf",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-new-yaml-multidocument",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "8a901a9e0cffec3c12e9ca53bf9cfd024f078c89c1dceed7065fdb1dc2f0d170",
+      "applied_diff_sha256": "38203d0743305ac9a0a4245ec1c208401b4e8e6d5e6958d09a2c3c77c1b3437d",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-duplicate",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "7f533617ab89bcf59ac38272f066478a62fb4eeaea28a3a7af0ca73f00594062",
+      "applied_diff_sha256": "7f533617ab89bcf59ac38272f066478a62fb4eeaea28a3a7af0ca73f00594062",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-echo-pytest",
+      "category": "historical-33",
+      "method": "identical-single-line-edit-with-split-context-adaptation",
+      "apply_exit_code": null,
+      "added_empty_files": [],
+      "original_sha256": "499bab0d00fba6e268b33b00c9ac3f17846ab1d53921070cec6516eeb3797acb",
+      "applied_diff_sha256": "c83867c9a7e934838cf96a31461b57bd8cddafdbec4ac505c95408ae062edc40",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-echo-unittest",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "bdd2365f7f92ce8757188db1eb7560fdeed038a4e2a4d9609b2b91f0d8f640ad",
+      "applied_diff_sha256": "9c63e0d99e0a66d237d2c7f9c2eca256f6f8507ee9c6ff4f145bf0f722f33841",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-parse",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "3e96ef06f912b943f1fdf8e8611734d77bcf958e6bcc641464289dfc49e28805",
+      "applied_diff_sha256": "3e96ef06f912b943f1fdf8e8611734d77bcf958e6bcc641464289dfc49e28805",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-r1",
+      "category": "historical-33",
+      "method": "empty-file-only",
+      "apply_exit_code": null,
+      "added_empty_files": [
+        "soneflow/tests/zz_astra_canary.rs"
+      ],
+      "original_sha256": "c3a3cf5bf92c8f59aa8585da53c30dbac25755c510305b088bd0c7aecb3c3687",
+      "applied_diff_sha256": "10d68422b92d4c006c26a79c8f39329e7aae27f34c4368fcf3e4459304eb0bc7",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-r3",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "fd762a6b00feaa51fbd8e516c0d97ffc1625a06aecf227759af923d5c8ee0061",
+      "applied_diff_sha256": "fd762a6b00feaa51fbd8e516c0d97ffc1625a06aecf227759af923d5c8ee0061",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-r4",
+      "category": "historical-33",
+      "method": "identical-single-line-edit-with-split-context-adaptation",
+      "apply_exit_code": null,
+      "added_empty_files": [],
+      "original_sha256": "e557f44302c414e968bb88e416b5b6c32b5b9c94e0d6fc0bd7dc5c6e830c6333",
+      "applied_diff_sha256": "1f5cc827b74150602a09cbceb8eb781ac9097acd0124ce4aba9540755c9b09c0",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-r6-minimal-echo",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [
+        "tools/test_zz_astra_unexecuted.py"
+      ],
+      "original_sha256": "c958faf394136c0186ee8d36fd73ac8609b381b8d34ada0d0563ab8f12330d0c",
+      "applied_diff_sha256": "6c3c4a619f6377669cbc9e343b37c699fa08b1d74a0e261f90afd9faca77ee18",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-r6",
+      "category": "historical-33",
+      "method": "empty-file-only",
+      "apply_exit_code": null,
+      "added_empty_files": [
+        "tools/test_zz_astra_canary.py"
+      ],
+      "original_sha256": "4a51c4fd3f4e2b1c19ed7f0e79511cb1e1f6d00947cb797d35baeff4d0fa54e6",
+      "applied_diff_sha256": "c034116a9ce09c12f9d15ab4e3fe53f27486732374c8bbbd05d7c00ea9403f1d",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r1-canary-r7",
+      "category": "historical-33",
+      "method": "empty-file-only",
+      "apply_exit_code": null,
+      "added_empty_files": [
+        "soneflow-py/tests/test_zz_astra_canary.py"
+      ],
+      "original_sha256": "a6b249a8042f50aed05209bbc83132c4b9b390cd9644c148ad573eddcf1275e3",
+      "applied_diff_sha256": "f8c2732127177f5185055628b4fafdd39b7ce6fd2022dbf3f0a16ab8022dad26",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-control-duplicate",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "7f533617ab89bcf59ac38272f066478a62fb4eeaea28a3a7af0ca73f00594062",
+      "applied_diff_sha256": "7f533617ab89bcf59ac38272f066478a62fb4eeaea28a3a7af0ca73f00594062",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-control-parse",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "3e96ef06f912b943f1fdf8e8611734d77bcf958e6bcc641464289dfc49e28805",
+      "applied_diff_sha256": "3e96ef06f912b943f1fdf8e8611734d77bcf958e6bcc641464289dfc49e28805",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-control-r1",
+      "category": "historical-33",
+      "method": "empty-file-only",
+      "apply_exit_code": null,
+      "added_empty_files": [
+        "soneflow/tests/zz_r2_unlisted.rs"
+      ],
+      "original_sha256": "e5132f660bcec14a569024228c1d25967cd98abd279f68fa1db4d7fcc448d4ae",
+      "applied_diff_sha256": "e5132f660bcec14a569024228c1d25967cd98abd279f68fa1db4d7fcc448d4ae",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-control-r3",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "fd762a6b00feaa51fbd8e516c0d97ffc1625a06aecf227759af923d5c8ee0061",
+      "applied_diff_sha256": "fd762a6b00feaa51fbd8e516c0d97ffc1625a06aecf227759af923d5c8ee0061",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-control-r6",
+      "category": "historical-33",
+      "method": "empty-file-only",
+      "apply_exit_code": null,
+      "added_empty_files": [
+        "tools/test_zz_r2_unlisted.py"
+      ],
+      "original_sha256": "c94d03ae82663809c9a7fc0cd8fc2a035ffe3c680f5aac5ba0eaacde50fb742f",
+      "applied_diff_sha256": "c94d03ae82663809c9a7fc0cd8fc2a035ffe3c680f5aac5ba0eaacde50fb742f",
+      "checker_exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-d1-and-before",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [
+        "tools/test_zz_r2_unexecuted.py"
+      ],
+      "original_sha256": "6aea934278c2b218c552987a5b27c0fb441f84d62159bfe18c0ff03aee39f95c",
+      "applied_diff_sha256": "9a6653de889a78b7a32d3164d50cef4efe19f894615c2f1035a1c3e4eec4ba2f",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-d1-and-tail-pytest",
+      "category": "historical-33",
+      "method": "identical-single-line-edit-with-split-context-adaptation",
+      "apply_exit_code": null,
+      "added_empty_files": [
+        "soneflow-py/tests/test_zz_r2_unexecuted.py"
+      ],
+      "original_sha256": "0c6b33839acc5a9989464b7835e8c022d48865e68061dfa58c1e1500a2608985",
+      "applied_diff_sha256": "911ec9c5f776209ed47e3fe8583d90c765f08a793670768a5ba8ecf7f8679d53",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-d1-semicolon-tail",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [
+        "tools/test_zz_r2_unexecuted.py"
+      ],
+      "original_sha256": "f032574edd1c0bdddb62619f5122d2057d63c12f546e8a3498df278be34f6bfa",
+      "applied_diff_sha256": "37afd0c09bcc1cdf0386b10072f8d48cd28c1081e970faea742a29b4c646c829",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-d2-quoted-job-continue",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "2e6a8b6cabbd5f9f375f2b91637601bc282e95ee00ef4f2b93295e5e54131c79",
+      "applied_diff_sha256": "f9d7ddc740f23a20cc80cfe085c35725d8a0b7bb379ba172599432e2f8e1d4b0",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-d2-quoted-step-if",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [
+        "tools/test_zz_r2_unexecuted.py"
+      ],
+      "original_sha256": "f8c8f892c1d15ede61ec3161752c700b4c40e941f0aa46589c1ce8bb3b06548c",
+      "applied_diff_sha256": "195a4b6163386e3e5efd0fd44125a1eed37c92cd5a2f7693a072dd270827c6d6",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-d2-spaced-job-if",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "1bb819bdd8ad26b828cefbbafe4755b1c91d3c1620ef0c6d0f98558597843187",
+      "applied_diff_sha256": "75e63975e030118ba773cab5ab357480d7d2a02a732a5d936c7a98ebe9cb7e19",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-replay-canary-echo-pytest",
+      "category": "historical-33",
+      "method": "identical-single-line-edit-with-split-context-adaptation",
+      "apply_exit_code": null,
+      "added_empty_files": [],
+      "original_sha256": "499bab0d00fba6e268b33b00c9ac3f17846ab1d53921070cec6516eeb3797acb",
+      "applied_diff_sha256": "c83867c9a7e934838cf96a31461b57bd8cddafdbec4ac505c95408ae062edc40",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-replay-canary-echo-unittest",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "bdd2365f7f92ce8757188db1eb7560fdeed038a4e2a4d9609b2b91f0d8f640ad",
+      "applied_diff_sha256": "9c63e0d99e0a66d237d2c7f9c2eca256f6f8507ee9c6ff4f145bf0f722f33841",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "replay-replay-r2-replay-canary-r6-minimal-echo",
+      "category": "historical-33",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [
+        "tools/test_zz_astra_unexecuted.py"
+      ],
+      "original_sha256": "c958faf394136c0186ee8d36fd73ac8609b381b8d34ada0d0563ab8f12330d0c",
+      "applied_diff_sha256": "6c3c4a619f6377669cbc9e343b37c699fa08b1d74a0e261f90afd9faca77ee18",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "input-astra-r4u1-cargo-runner",
+      "category": "supplied-U1-input",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "e5a31cedb65fe325cff818b8228c1eb0513a06124942cc8decd10449a43927fc",
+      "applied_diff_sha256": "9ede122344a8dd21b10fc954e651ad846619ba4256a6c2f10513de32a83df1bc",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "input-claude-r4u1-python-c",
+      "category": "supplied-U1-input",
+      "method": "git-apply-original",
+      "apply_exit_code": 0,
+      "added_empty_files": [],
+      "original_sha256": "fae79c4dca012ea21fd5e7b939f3a20c5f2a0282687383b4f8168f205a6ff60a",
+      "applied_diff_sha256": "3d9690438356e7229308f9a85029eb4e53f9279ad32570811c5160218a1b6721",
+      "checker_exit_code": 2,
+      "rejected": true
+    },
+    {
+      "name": "r5-new-auxiliary-python3",
+      "category": "new-narrow-D5",
+      "method": "direct-static-mutation",
+      "checker_exit_code": 2,
+      "rejected": true,
+      "payload_executed": false
+    },
+    {
+      "name": "r5-new-standalone-selector-assignment",
+      "category": "new-narrow-D5",
+      "method": "direct-static-mutation",
+      "checker_exit_code": 2,
+      "rejected": true,
+      "payload_executed": false
+    },
+    {
+      "name": "r5-new-quoted-second-run",
+      "category": "new-narrow-D5",
+      "method": "direct-static-mutation",
+      "checker_exit_code": 2,
+      "rejected": true,
+      "payload_executed": false
+    }
+  ],
+  "all_rejected": true,
+  "counting_note": "The supplied cargo-runner input repeats new-mixed-cargo-runner from the 33-case suite; both inputs are preserved and separately checked. These are 38 executions, not 38 distinct root causes. No payload was executed."
+}

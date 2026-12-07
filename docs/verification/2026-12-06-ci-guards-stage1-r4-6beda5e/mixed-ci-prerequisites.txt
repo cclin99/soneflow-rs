@@ -1,0 +1,7 @@
+9934: test (ubuntu-latest)	Run cargo test --lib	﻿2026-12-06T15:24:54.4604488Z ##[group]Run cargo test --lib
+9946: test (ubuntu-latest)	Run cargo test --lib	2026-12-06T15:24:56.8794526Z ^[[1m^[[92m    Finished^[[0m `test` profile [unoptimized + debuginfo] target(s) in 2.40s
+12078: tools	Run dtolnay/rust-toolchain@stable	2026-12-06T15:24:54.1744797Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+12092: tools	Run dtolnay/rust-toolchain@stable	2026-12-06T15:24:54.1960520Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+12171: tools	Run dtolnay/rust-toolchain@stable	2026-12-06T15:24:54.3169814Z rustc 1.100.1 (20ddd0171 2026-11-25)
+12175: tools	Run dtolnay/rust-toolchain@stable	2026-12-06T15:24:54.3171643Z host: x86_64-unknown-linux-gnu
+12325: tools	Run actions/setup-python@v6	2026-12-06T15:24:58.1226568Z Successfully set up CPython (3.11.18)

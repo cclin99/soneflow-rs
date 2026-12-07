@@ -1,0 +1,11 @@
+69: A new test file must be listed in CI (`.github/workflows/ci.yml`), or CI
+70: fails (`tools/ci_test_lists.py`). A `tools/test_*.py` file goes into a
+71: `python -m unittest` command of the `tools` job; it has no local-only
+72: option. A `soneflow/tests/*.rs` or `soneflow-py/tests/test_*.py` file that
+73: cannot run in CI (for example because it reads `data/`) goes into the
+74: script's local-only list instead, with its reason. A test counts as listed
+75: only in a plain command that runs it: the script reads only the plain forms
+76: `ci.yml` uses (no shell operators, comments, conditions or extra keys on a
+77: step that runs tests) and fails on anything else; its docstring lists the
+78: rules.
+79: 

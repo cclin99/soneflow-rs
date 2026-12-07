@@ -1,0 +1,9 @@
+{
+  "first_seal_orchestrator_exit": 1,
+  "reason": "Broad manual path scan intentionally stopped before manifest generation after official redactor returned clean. One public GitHub Windows runner workspace path was outside its configured prefixes.",
+  "file": "ci-excerpts.txt",
+  "occurrences": 1,
+  "action": "Replaced the generic Windows CI workspace root with <CI_WORKSPACE> in this round only; original input log and its original-byte hash are unchanged.",
+  "skipped_formats": [],
+  "first_rounds_untouched": true
+}

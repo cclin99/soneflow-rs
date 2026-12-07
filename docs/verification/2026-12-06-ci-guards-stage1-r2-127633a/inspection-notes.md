@@ -1,0 +1,5 @@
+# Inspection trail
+
+All primary commands have individual exit codes in commands.json and each output. The initial BRIEF-r2 full read, exact tools/document diff plus execution-log-r2 read, current source line-range read, and CI/mutation excerpt inspection each returned shell exit 0. execution-log-r2 was not trusted as results. Only the permitted first-round verification directory was read; its preservation was verified at start/end. Auxiliary YAML parsing validated the same three guard mutations, rather than adding new gate probes. All orchestration invocations completed successfully; child failures remain explicitly recorded. One polling tool dispatch was interrupted before it ran and was repeated as a wait, not as a gate rerun.
+
+The auxiliary parser was installed to tmp with --no-cache-dir, --no-compile and --no-deps; it did not alter venv or product dependencies. pip's update notice was informational and no upgrade was performed. Full logs retain native warnings and compiler failures.

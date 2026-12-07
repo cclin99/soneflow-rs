@@ -1,0 +1,702 @@
+{
+  "exit_code": 0,
+  "run_id": "47716350589",
+  "head_sha": "3454ee1c53f0d7e96b92dd6889b5f801cb67e660",
+  "event": "workflow_dispatch",
+  "status": "completed",
+  "conclusion": "success",
+  "raw_job_total": 19,
+  "jobs": [
+    {
+      "name": "coverage-aarch64",
+      "conclusion": "success"
+    },
+    {
+      "name": "ffi (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "py (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "name": "tools",
+      "conclusion": "success"
+    },
+    {
+      "name": "ffi (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "name": "ffi (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "test (macos-15)",
+      "conclusion": "success"
+    },
+    {
+      "name": "msrv (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "semver",
+      "conclusion": "success"
+    },
+    {
+      "name": "py (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "py (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "test (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "name": "py (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "name": "test (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "msrv (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "name": "ffi (ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "name": "test (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "arch",
+      "conclusion": "success"
+    },
+    {
+      "name": "contracts",
+      "conclusion": "success"
+    }
+  ],
+  "required_split_and_gate_steps": {
+    "coverage-aarch64": {
+      "clean coverage workspace": "success",
+      "coverage of the data-free tests": "success",
+      "FFI coverage and lcov report": "success"
+    },
+    "py (macos-15)": {
+      "install wheel into clean venv": "success",
+      "run smoke suite": "success",
+      "collect executed Python tests": "success"
+    },
+    "msrv (ubuntu-latest)": {
+      "Run cargo check --workspace --all-targets --locked": "success",
+      "Run cargo check -p soneflow --all-targets --features internals --locked": "success"
+    },
+    "py (windows-latest)": {
+      "install wheel into clean venv": "success",
+      "run smoke suite": "success",
+      "collect executed Python tests": "success"
+    },
+    "py (ubuntu-latest)": {
+      "install wheel into clean venv": "success",
+      "run smoke suite": "success",
+      "collect executed Python tests": "success"
+    },
+    "py (ubuntu-24.04-arm)": {
+      "install wheel into clean venv": "success",
+      "run smoke suite": "success",
+      "collect executed Python tests": "success"
+    },
+    "msrv (ubuntu-24.04-arm)": {
+      "Run cargo check --workspace --all-targets --locked": "success",
+      "Run cargo check -p soneflow --all-targets --features internals --locked": "success"
+    },
+    "arch": {
+      "clean coverage workspace": "success",
+      "coverage of the data-free tests": "success",
+      "FFI coverage and lcov report": "success"
+    },
+    "contracts": {
+      "Run python tools/contract_tests.py --lists test-lists": "success"
+    }
+  },
+  "old_skipped": [
+    [
+      "ffi (macos-15)",
+      "C smoke (MSVC)"
+    ],
+    [
+      "ffi (macos-15)",
+      "C smoke (gcc)"
+    ],
+    [
+      "ffi (macos-15)",
+      "Run TheMrMilchmann/setup-msvc-dev@v4"
+    ],
+    [
+      "ffi (macos-15)",
+      "Run taiki-e/install-action@v2"
+    ],
+    [
+      "ffi (macos-15)",
+      "header up-to-date (cbindgen regen + diff)"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "C smoke (MSVC)"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "C smoke (cc, macOS)"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "Run TheMrMilchmann/setup-msvc-dev@v4"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "Run taiki-e/install-action@v2"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "header up-to-date (cbindgen regen + diff)"
+    ],
+    [
+      "ffi (ubuntu-latest)",
+      "C smoke (MSVC)"
+    ],
+    [
+      "ffi (ubuntu-latest)",
+      "C smoke (cc, macOS)"
+    ],
+    [
+      "ffi (ubuntu-latest)",
+      "Run TheMrMilchmann/setup-msvc-dev@v4"
+    ],
+    [
+      "ffi (windows-latest)",
+      "C smoke (cc, macOS)"
+    ],
+    [
+      "ffi (windows-latest)",
+      "C smoke (gcc)"
+    ],
+    [
+      "ffi (windows-latest)",
+      "Run taiki-e/install-action@v2"
+    ],
+    [
+      "ffi (windows-latest)",
+      "header up-to-date (cbindgen regen + diff)"
+    ],
+    [
+      "test (macos-15)",
+      "print the Python contract hashes (linux)"
+    ],
+    [
+      "test (macos-15)",
+      "require AVX2 on x86_64"
+    ],
+    [
+      "test (ubuntu-24.04-arm)",
+      "require AVX2 on x86_64"
+    ],
+    [
+      "test (windows-latest)",
+      "print the Python contract hashes (linux)"
+    ]
+  ],
+  "new_skipped": [
+    [
+      "ffi (macos-15)",
+      "C smoke (MSVC)"
+    ],
+    [
+      "ffi (macos-15)",
+      "C smoke (gcc)"
+    ],
+    [
+      "ffi (macos-15)",
+      "Run TheMrMilchmann/setup-msvc-dev@v4"
+    ],
+    [
+      "ffi (macos-15)",
+      "Run taiki-e/install-action@v2"
+    ],
+    [
+      "ffi (macos-15)",
+      "header up-to-date (cbindgen regen + diff)"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "C smoke (MSVC)"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "C smoke (cc, macOS)"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "Run TheMrMilchmann/setup-msvc-dev@v4"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "Run taiki-e/install-action@v2"
+    ],
+    [
+      "ffi (ubuntu-24.04-arm)",
+      "header up-to-date (cbindgen regen + diff)"
+    ],
+    [
+      "ffi (ubuntu-latest)",
+      "C smoke (MSVC)"
+    ],
+    [
+      "ffi (ubuntu-latest)",
+      "C smoke (cc, macOS)"
+    ],
+    [
+      "ffi (ubuntu-latest)",
+      "Run TheMrMilchmann/setup-msvc-dev@v4"
+    ],
+    [
+      "ffi (windows-latest)",
+      "C smoke (cc, macOS)"
+    ],
+    [
+      "ffi (windows-latest)",
+      "C smoke (gcc)"
+    ],
+    [
+      "ffi (windows-latest)",
+      "Run taiki-e/install-action@v2"
+    ],
+    [
+      "ffi (windows-latest)",
+      "header up-to-date (cbindgen regen + diff)"
+    ],
+    [
+      "test (macos-15)",
+      "print the Python contract hashes (linux)"
+    ],
+    [
+      "test (macos-15)",
+      "require AVX2 on x86_64"
+    ],
+    [
+      "test (ubuntu-24.04-arm)",
+      "require AVX2 on x86_64"
+    ],
+    [
+      "test (windows-latest)",
+      "print the Python contract hashes (linux)"
+    ]
+  ],
+  "skipped_identical": true,
+  "annotations": {
+    "annotations-47716350589-arch.json": [],
+    "annotations-47716350589-contracts.json": []
+  },
+  "findings": {
+    "coverage_summaries": [
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 661,
+        "text": "2026-12-06T23:28:28.7915562Z test result: ok. 173 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.40s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 677,
+        "text": "2026-12-06T23:28:29.6743069Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 703,
+        "text": "2026-12-06T23:28:29.7609341Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 710,
+        "text": "2026-12-06T23:28:37.7973875Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.04s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 720,
+        "text": "2026-12-06T23:28:38.5491980Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 729,
+        "text": "2026-12-06T23:28:38.6004054Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 741,
+        "text": "2026-12-06T23:28:39.3453297Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 748,
+        "text": "2026-12-06T23:28:39.3507962Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 760,
+        "text": "2026-12-06T23:28:44.2715978Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.91s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 773,
+        "text": "2026-12-06T23:28:57.6633694Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.39s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 781,
+        "text": "2026-12-06T23:28:57.6650631Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 788,
+        "text": "2026-12-06T23:28:59.0330381Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 795,
+        "text": "2026-12-06T23:28:59.0345775Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 802,
+        "text": "2026-12-06T23:28:59.0904418Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 809,
+        "text": "2026-12-06T23:28:59.3041247Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 825,
+        "text": "2026-12-06T23:29:02.2289821Z test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.92s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 832,
+        "text": "2026-12-06T23:29:02.4095486Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 839,
+        "text": "2026-12-06T23:29:02.6146494Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 846,
+        "text": "2026-12-06T23:29:02.8241152Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 853,
+        "text": "2026-12-06T23:29:09.5700505Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.74s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 862,
+        "text": "2026-12-06T23:29:09.5782402Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 877,
+        "text": "2026-12-06T23:29:10.9117432Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "coverage of the data-free tests",
+        "line": 905,
+        "text": "2026-12-06T23:29:11.3393128Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "FFI coverage and lcov report",
+        "line": 926,
+        "text": "2026-12-06T23:29:13.3442674Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "FFI coverage and lcov report",
+        "line": 946,
+        "text": "2026-12-06T23:29:13.9933789Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "FFI coverage and lcov report",
+        "line": 958,
+        "text": "2026-12-06T23:29:14.0549303Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+      },
+      {
+        "job": "coverage-aarch64",
+        "step": "FFI coverage and lcov report",
+        "line": 970,
+        "text": "2026-12-06T23:29:18.4368824Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.38s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14557,
+        "text": "2026-12-06T23:30:11.3148102Z test result: ok. 186 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.38s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14573,
+        "text": "2026-12-06T23:30:11.7898388Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14599,
+        "text": "2026-12-06T23:30:11.8380197Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14606,
+        "text": "2026-12-06T23:30:18.2458026Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.41s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14615,
+        "text": "2026-12-06T23:30:18.4842951Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14624,
+        "text": "2026-12-06T23:30:18.5006645Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14636,
+        "text": "2026-12-06T23:30:18.7497920Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14643,
+        "text": "2026-12-06T23:30:18.7526029Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14655,
+        "text": "2026-12-06T23:30:20.0494693Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.30s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14668,
+        "text": "2026-12-06T23:30:22.6263567Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.57s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14676,
+        "text": "2026-12-06T23:30:22.6285815Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14683,
+        "text": "2026-12-06T23:30:24.5846161Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14690,
+        "text": "2026-12-06T23:30:24.5865532Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14698,
+        "text": "2026-12-06T23:30:24.6266440Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14705,
+        "text": "2026-12-06T23:30:24.6605223Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14722,
+        "text": "2026-12-06T23:30:25.6230408Z test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.96s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14729,
+        "text": "2026-12-06T23:30:25.6664031Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14736,
+        "text": "2026-12-06T23:30:25.6953507Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14743,
+        "text": "2026-12-06T23:30:25.7983582Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14750,
+        "text": "2026-12-06T23:30:30.9080018Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.11s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14759,
+        "text": "2026-12-06T23:30:30.9155497Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14777,
+        "text": "2026-12-06T23:30:32.7384878Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s"
+      },
+      {
+        "job": "arch",
+        "step": "coverage of the data-free tests",
+        "line": 14804,
+        "text": "2026-12-06T23:30:33.3468715Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "arch",
+        "step": "FFI coverage and lcov report",
+        "line": 14832,
+        "text": "2026-12-06T23:30:36.1767005Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      },
+      {
+        "job": "arch",
+        "step": "FFI coverage and lcov report",
+        "line": 14852,
+        "text": "2026-12-06T23:30:36.4055807Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s"
+      },
+      {
+        "job": "arch",
+        "step": "FFI coverage and lcov report",
+        "line": 14864,
+        "text": "2026-12-06T23:30:36.4379528Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+      },
+      {
+        "job": "arch",
+        "step": "FFI coverage and lcov report",
+        "line": 14876,
+        "text": "2026-12-06T23:30:38.2842030Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s"
+      }
+    ],
+    "pytest_results": [
+      {
+        "job": "py (macos-15)",
+        "step": "run smoke suite",
+        "line": 2296,
+        "text": "2026-12-06T23:28:40.4909660Z ============================== 84 passed in 2.52s =============================="
+      },
+      {
+        "job": "py (windows-latest)",
+        "step": "run smoke suite",
+        "line": 7546,
+        "text": "2026-12-06T23:29:11.8417828Z ============================= 84 passed in 1.01s =============================="
+      },
+      {
+        "job": "py (ubuntu-latest)",
+        "step": "run smoke suite",
+        "line": 8272,
+        "text": "2026-12-06T23:28:23.7752019Z ============================== 84 passed in 1.16s =============================="
+      },
+      {
+        "job": "py (ubuntu-24.04-arm)",
+        "step": "run smoke suite",
+        "line": 10171,
+        "text": "2026-12-06T23:28:25.0843675Z ============================== 84 passed in 1.50s =============================="
+      }
+    ],
+    "tools_counts": [
+      {
+        "step": "Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py",
+        "line": 3424,
+        "text": "2026-12-06T23:28:17.2357780Z Ran 322 tests in 6.472s"
+      },
+      {
+        "step": "Run python -m unittest -v tools/test_list_tests.py",
+        "line": 3539,
+        "text": "2026-12-06T23:28:41.1390266Z Ran 10 tests in 0.012s"
+      }
+    ],
+    "checker_ok": [
+      3503
+    ],
+    "msrv_finished": [
+      {
+        "job": "msrv (ubuntu-latest)",
+        "step": "Run cargo check --workspace --all-targets --locked",
+        "line": 6447,
+        "text": "2026-12-06T23:28:11.6237889Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.86s"
+      },
+      {
+        "job": "msrv (ubuntu-latest)",
+        "step": "Run cargo check -p soneflow --all-targets --features internals --locked",
+        "line": 6464,
+        "text": "2026-12-06T23:28:13.0471117Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.39s"
+      },
+      {
+        "job": "msrv (ubuntu-24.04-arm)",
+        "step": "Run cargo check --workspace --all-targets --locked",
+        "line": 11915,
+        "text": "2026-12-06T23:28:13.3312387Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.66s"
+      },
+      {
+        "job": "msrv (ubuntu-24.04-arm)",
+        "step": "Run cargo check -p soneflow --all-targets --features internals --locked",
+        "line": 11932,
+        "text": "2026-12-06T23:28:14.7646648Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.40s"
+      }
+    ]
+  }
+}

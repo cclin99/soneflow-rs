@@ -1,0 +1,36 @@
+commit 9ba105e89f8e68e828a65718fe1d334701daa1f9
+Author:     cclin99 <8085958+cclin99@users.noreply.github.com>
+AuthorDate: Sun Dec 6 22:38:03 2026 +0800
+Commit:     cclin99 <8085958+cclin99@users.noreply.github.com>
+CommitDate: Sun Dec 6 22:38:03 2026 +0800
+
+    docs: the test-list gate reads only plain forms
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit debd303438926b8ef2aa113e28c1e628956ab795
+Author:     cclin99 <8085958+cclin99@users.noreply.github.com>
+AuthorDate: Sun Dec 6 22:38:03 2026 +0800
+Commit:     cclin99 <8085958+cclin99@users.noreply.github.com>
+CommitDate: Sun Dec 6 22:38:03 2026 +0800
+
+    tools: read only the plain forms of a test command
+    
+    Matching bad forms one by one kept missing others: a valid prefix followed
+    by `; echo new.py` or `&& echo new.py` still counted the trailing name, and
+    quoted or spaced `if`/`continue-on-error` keys were not seen (independent
+    acceptance, round 2: B2, B3); a blank line in a folded block and a trailing
+    `#` comment did the same. The gate now reads only the plain forms ci.yml
+    uses and fails on anything else:
+    
+    - top-level, job and counted-step keys are unquoted keys from fixed lists;
+      job env names and the default shell are fixed as well;
+    - every line of a step that runs tests is a plain cargo or Python command
+      (no shell operators, comments or substitutions; folded blocks are one
+      paragraph) or sets the interpreter variable to a Python path;
+    - unittest and pytest take only test files and known options.
+    
+    The known limit, steps that run no test changing the environment, is in the
+    docstring. 26 new cases, one per form; 48 in all.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

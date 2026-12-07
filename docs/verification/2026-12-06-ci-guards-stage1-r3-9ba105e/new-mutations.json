@@ -1,0 +1,32 @@
+[
+  {
+    "name": "new-defaults-flow-shell",
+    "exit_code": 0,
+    "interpretation": "FAIL: tools run scripts are only echoed; no tools tests execute"
+  },
+  {
+    "name": "new-cargo-no-run",
+    "exit_code": 0,
+    "interpretation": "FAIL: counted hash-gate command builds only; never executes its tests"
+  },
+  {
+    "name": "new-pytest-collect-only",
+    "exit_code": 2,
+    "interpretation": "Must reject collect-only option"
+  },
+  {
+    "name": "new-yaml-multidocument",
+    "exit_code": 2,
+    "interpretation": "Must reject unsupported multiple-document form (second document appended below)"
+  },
+  {
+    "name": "new-shell-env-prefix",
+    "exit_code": 2,
+    "interpretation": "Must reject noncanonical env prefix"
+  },
+  {
+    "name": "new-job-inline-env",
+    "exit_code": 0,
+    "interpretation": "Probe allowed env key with unchecked inline mapping; affects assertions but does not by itself prove no execution"
+  }
+]

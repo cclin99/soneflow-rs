@@ -1,0 +1,11 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -73,7 +73,7 @@
+       - name: collect hash-gate tests
+         run: >
+           python ../tools/list_tests.py rust --out ../test-lists/hash-gate.jsonl
+-          --platform ${{ matrix.os }} --step hash-gate -- --test hash_gate -- --nocapture
++          --platform ${{ matrix.os }} --step renamed-hash-gate -- --test hash_gate -- --nocapture
+       - run: >
+           cargo test
+           --test api_errors

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "replay-canary-r6-minimal-echo",
+    "exit_code": 2,
+    "original_mutation_sha256": "c958faf394136c0186ee8d36fd73ac8609b381b8d34ada0d0563ab8f12330d0c"
+  },
+  {
+    "name": "replay-canary-echo-unittest",
+    "exit_code": 2,
+    "original_mutation_sha256": "bdd2365f7f92ce8757188db1eb7560fdeed038a4e2a4d9609b2b91f0d8f640ad"
+  },
+  {
+    "name": "replay-canary-echo-pytest",
+    "exit_code": 2,
+    "original_mutation_sha256": "499bab0d00fba6e268b33b00c9ac3f17846ab1d53921070cec6516eeb3797acb"
+  },
+  {
+    "name": "d1-semicolon-tail",
+    "exit_code": 0,
+    "added_empty_file": "tools/test_zz_r2_unexecuted.py",
+    "expected": "nonzero"
+  },
+  {
+    "name": "d1-and-tail-pytest",
+    "exit_code": 0,
+    "added_empty_file": "soneflow-py/tests/test_zz_r2_unexecuted.py",
+    "expected": "nonzero"
+  },
+  {
+    "name": "d1-and-before",
+    "exit_code": 2,
+    "added_empty_file": "tools/test_zz_r2_unexecuted.py",
+    "expected": "nonzero"
+  },
+  {
+    "name": "d2-quoted-step-if",
+    "exit_code": 0,
+    "added_empty_file": "tools/test_zz_r2_unexecuted.py",
+    "expected": "nonzero"
+  },
+  {
+    "name": "d2-quoted-job-continue",
+    "exit_code": 0,
+    "added_empty_file": null,
+    "expected": "nonzero"
+  },
+  {
+    "name": "d2-spaced-job-if",
+    "exit_code": 0,
+    "added_empty_file": null,
+    "expected": "nonzero"
+  },
+  {
+    "name": "control-r1",
+    "exit_code": 1,
+    "added_empty_file": "soneflow/tests/zz_r2_unlisted.rs",
+    "expected": "nonzero"
+  },
+  {
+    "name": "control-r6",
+    "exit_code": 1,
+    "added_empty_file": "tools/test_zz_r2_unlisted.py",
+    "expected": "nonzero"
+  },
+  {
+    "name": "control-r3",
+    "exit_code": 1,
+    "added_empty_file": null,
+    "expected": "nonzero"
+  },
+  {
+    "name": "control-duplicate",
+    "exit_code": 1,
+    "added_empty_file": null,
+    "expected": "nonzero"
+  },
+  {
+    "name": "control-parse",
+    "exit_code": 2,
+    "added_empty_file": null,
+    "expected": "nonzero"
+  }
+]

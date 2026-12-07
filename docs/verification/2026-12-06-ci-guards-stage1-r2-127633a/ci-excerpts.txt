@@ -1,0 +1,206 @@
+1933: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:33.6097471Z   1.88.0-aarch64-unknown-linux-gnu installed - rustc 1.88.0 (6b00bc388 2025-06-23)
+1947: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:33.6428555Z   1.88.0-aarch64-unknown-linux-gnu unchanged - rustc 1.88.0 (6b00bc388 2025-06-23)
+2026: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:33.7832143Z rustc 1.88.0 (6b00bc388 2025-06-23)
+2030: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:33.7834998Z host: aarch64-unknown-linux-gnu
+2031: msrv (ubuntu-24.04-arm)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:33.7835374Z release: 1.88.0
+2109: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	﻿2026-12-06T13:42:37.0081664Z ##[group]Run cargo check --workspace --all-targets --locked
+2110: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0082171Z ^[[36;1mcargo check --workspace --all-targets --locked^[[0m
+2111: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0164093Z shell: /usr/bin/bash -e {0}
+2112: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0164355Z env:
+2113: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0164553Z   CARGO_HOME: /home/runner/.cargo
+2114: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0164783Z   CARGO_INCREMENTAL: 0
+2115: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0164980Z   CARGO_TERM_COLOR: always
+2116: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0165187Z   CACHE_ON_FAILURE: false
+2117: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0165454Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/arm64
+2118: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0165881Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/arm64/lib/pkgconfig
+2119: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0166293Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+2120: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0166653Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+2121: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0167015Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+2122: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0167388Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/arm64/lib
+2123: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0167731Z ##[endgroup]
+2124: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.0796826Z ^[[1m^[[32m    Updating^[[0m crates.io index
+2125: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.3421059Z ^[[1m^[[32m    Checking^[[0m soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)
+2126: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.6568060Z ^[[1m^[[32m    Checking^[[0m soneflow-ffi v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi)
+2127: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:37.6569159Z ^[[1m^[[32m    Checking^[[0m soneflow-py v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-py)
+2128: msrv (ubuntu-24.04-arm)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:38.5000690Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1.47s
+2129: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	﻿2026-12-06T13:42:38.5125494Z ##[group]Run cargo check -p soneflow --all-targets --features internals --locked
+2130: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5126090Z ^[[36;1mcargo check -p soneflow --all-targets --features internals --locked^[[0m
+2131: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5146360Z shell: /usr/bin/bash -e {0}
+2132: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5146591Z env:
+2133: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5146764Z   CARGO_HOME: /home/runner/.cargo
+2134: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5146996Z   CARGO_INCREMENTAL: 0
+2135: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5147197Z   CARGO_TERM_COLOR: always
+2136: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5147402Z   CACHE_ON_FAILURE: false
+2137: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5147670Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/arm64
+2138: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5148075Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/arm64/lib/pkgconfig
+2139: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5148502Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+2140: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5148866Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+2141: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5149229Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/arm64
+2142: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5149601Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/arm64/lib
+2143: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5149953Z ##[endgroup]
+2144: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:38.5700451Z ^[[1m^[[32m    Checking^[[0m soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)
+2145: msrv (ubuntu-24.04-arm)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:39.7213799Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1.19s
+3782: tools	Run cargo deny check advisories bans licenses sources	﻿2026-12-06T13:42:36.9302638Z ##[group]Run cargo deny check advisories bans licenses sources
+3783: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:36.9303028Z ^[[36;1mcargo deny check advisories bans licenses sources^[[0m
+3784: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:36.9321802Z shell: /usr/bin/bash -e {0}
+3785: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:36.9322176Z env:
+3786: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:36.9322398Z   CARGO_HOME: /home/runner/.cargo
+3787: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:36.9322639Z   CARGO_INCREMENTAL: 0
+3788: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:36.9322907Z   CARGO_TERM_COLOR: always
+3789: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:36.9323138Z ##[endgroup]
+3790: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2537885Z ^[[0m^[[1m^[[38;5;11mwarning[duplicate]^[[0m^[[1m: found 2 duplicate entries for crate 'syn'^[[0m
+3791: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2539625Z    ^[[0m^[[36m┌─^[[0m /home/runner/work/soneflow-rs/soneflow-rs/Cargo.lock:71:1
+3792: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2540362Z    ^[[0m^[[36m│^[[0m  
+3793: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2541299Z ^[[0m^[[36m71^[[0m ^[[0m^[[36m│^[[0m ^[[0m^[[33m╭^[[0m ^[[0m^[[33msyn 2.0.119 registry+https://github.com/rust-lang/crates.io-index^[[0m
+3794: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2542321Z ^[[0m^[[36m72^[[0m ^[[0m^[[36m│^[[0m ^[[0m^[[33m│^[[0m ^[[0m^[[33msyn 3.0.10 registry+https://github.com/rust-lang/crates.io-index^[[0m
+3795: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2543591Z    ^[[0m^[[36m│^[[0m ^[[0m^[[33m╰^[[0m^[[0m^[[33m────────────────────────────────────────────────────────────────┘ lock entries^[[0m
+3796: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2544335Z    ^[[0m^[[36m│^[[0m  
+3797: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2544840Z    ^[[0m^[[36m├^[[0m syn v2.0.119
+3798: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2545353Z      ├── serde_derive v1.0.228
+3799: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2546073Z      │   ├── criterion v0.5.1
+3800: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2546682Z      │   │   └── (dev) soneflow v0.4.0
+3801: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2547197Z      │   │       ├── soneflow-ffi v0.4.0
+3802: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2547736Z      │   │       └── soneflow-py v0.4.0
+3803: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2548251Z      │   └── serde v1.0.228
+3804: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2548756Z      │       ├── ciborium v0.2.2
+3805: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2549245Z      │       │   └── criterion v0.5.1 (*)
+3806: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2549751Z      │       ├── criterion v0.5.1 (*)
+3807: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2550246Z      │       └── tinytemplate v1.2.1
+3808: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2550754Z      │           └── criterion v0.5.1 (*)
+3809: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2551253Z      ├── thiserror-impl v1.0.69
+3810: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2551750Z      │   └── thiserror v1.0.69
+3811: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2552236Z      │       └── soneflow v0.4.0 (*)
+3812: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2552759Z      ├── wasm-bindgen-macro-support v0.2.126
+3813: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2553307Z      │   └── wasm-bindgen-macro v0.2.126
+3814: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2553850Z      │       └── wasm-bindgen v0.2.126
+3815: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2554348Z      │           ├── js-sys v0.3.103
+3816: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2554829Z      │           │   └── web-sys v0.3.103
+3817: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2555390Z      │           │       └── plotters v0.3.7
+3818: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2556334Z      │           │           └── criterion v0.5.1 (*)
+3819: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2556904Z      │           ├── plotters v0.3.7 (*)
+3820: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2557414Z      │           └── web-sys v0.3.103 (*)
+3821: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2557936Z      └── zerocopy-derive v0.8.52
+3822: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2558467Z          └── zerocopy v0.8.52
+3823: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2558945Z              └── half v2.7.1
+3824: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2559401Z                  └── ciborium-ll v0.2.2
+3825: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2560015Z                      └── ciborium v0.2.2 (*)
+3826: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2560533Z    ^[[0m^[[36m├^[[0m syn v3.0.10
+3827: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2561046Z      ├── pyo3-macros v0.30.1
+3828: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2561436Z      │   └── pyo3 v0.30.1
+3829: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2561784Z      │       ├── numpy v0.30.0
+3830: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2562310Z      │       │   └── soneflow-py v0.4.0
+3831: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2562777Z      │       └── soneflow-py v0.4.0 (*)
+3832: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2563342Z      └── pyo3-macros-backend v0.30.1
+3833: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2564140Z          └── pyo3-macros v0.30.1 (*)
+3834: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.2564428Z 
+3835: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3810709Z ^[[0m^[[1m^[[38;5;11mwarning[yanked]^[[0m^[[1m: detected yanked crate (try `cargo update -p pin-project-lite`)^[[0m
+3836: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3811564Z    ^[[0m^[[36m┌─^[[0m /home/runner/work/soneflow-rs/soneflow-rs/Cargo.lock:41:1
+3837: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3812097Z    ^[[0m^[[36m│^[[0m
+3838: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3812699Z ^[[0m^[[36m41^[[0m ^[[0m^[[36m│^[[0m ^[[0m^[[33mpin-project-lite 0.2.17 registry+https://github.com/rust-lang/crates.io-index^[[0m
+3839: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3813817Z    ^[[0m^[[36m│^[[0m ^[[0m^[[33m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━^[[0m ^[[0m^[[33myanked version^[[0m
+3840: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3814326Z    ^[[0m^[[36m│^[[0m
+3841: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3814614Z    ^[[0m^[[36m├^[[0m pin-project-lite v0.2.17
+3842: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3814940Z      └── futures-util v0.3.32
+3843: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3815210Z          └── js-sys v0.3.103
+3844: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3815466Z              └── web-sys v0.3.103
+3845: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3815910Z                  └── plotters v0.3.7
+3846: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3816231Z                      └── criterion v0.5.1
+3847: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3816544Z                          └── (dev) soneflow v0.4.0
+3848: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3816856Z                              ├── soneflow-ffi v0.4.0
+3849: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3817153Z                              └── soneflow-py v0.4.0
+3850: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3817354Z 
+3851: tools	Run cargo deny check advisories bans licenses sources	2026-12-06T13:42:40.3867986Z advisories ^[[32mok^[[0m, bans ^[[32mok^[[0m, licenses ^[[32mok^[[0m, sources ^[[32mok^[[0m
+3893: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	﻿2026-12-06T13:42:50.1218673Z ##[group]Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py
+3894: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:50.1220350Z ^[[36;1mpython -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py^[[0m
+4250: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7731773Z test_conditional_cargo_test_step_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_cargo_test_step_is_rejected)
+4252: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7733778Z test_conditional_job_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_job_is_rejected)
+4254: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7753356Z test_conditional_unittest_step_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_unittest_step_is_rejected)
+4256: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7772916Z test_duplicate_entry_in_one_list_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_entry_in_one_list_fails)
+4258: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7797671Z test_duplicate_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_tool_test_fails)
+4260: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7820705Z test_echoed_collect_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_collect_command_is_rejected)
+4262: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7834570Z test_echoed_pytest_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_pytest_command_is_rejected)
+4264: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7856528Z test_echoed_unittest_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_unittest_command_is_rejected)
+4266: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7875493Z test_fixture_passes (tools.test_ci_test_lists.CiTestListGate.test_fixture_passes)
+4268: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7898956Z test_missing_collect_step_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_collect_step_fails)
+4270: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7913060Z test_missing_job_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_job_fails)
+4272: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7928172Z test_pytest_step_allowed_to_fail_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_pytest_step_allowed_to_fail_is_rejected)
+4274: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7949718Z test_r1_unlisted_rust_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r1_unlisted_rust_test_fails)
+4276: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7973549Z test_r2_plain_test_in_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_plain_test_in_internals_fails)
+4278: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.7996536Z test_r2_required_features_test_outside_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_required_features_test_outside_internals_fails)
+4280: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8020294Z test_r3_run_and_collect_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r3_run_and_collect_lists_differ)
+4282: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8041893Z test_r4_coverage_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r4_coverage_lists_differ)
+4284: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8065879Z test_r5_local_only_entry_in_ci (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_in_ci)
+4286: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8089575Z test_r5_local_only_entry_missing (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_missing)
+4288: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8111861Z test_r6_unlisted_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r6_unlisted_tool_test_fails)
+4290: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8134893Z test_r7_unlisted_python_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r7_unlisted_python_test_fails)
+4292: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8156842Z test_real_ci_yml_passes (tools.test_ci_test_lists.CiTestListGate.test_real_ci_yml_passes)
+4296: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8194751Z Ran 256 tests in 3.449s
+4298: tools	Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py	2026-12-06T13:42:54.8194917Z OK
+4361: tools	Run python tools/ci_test_lists.py --check	﻿2026-12-06T13:43:10.8572027Z ##[group]Run python tools/ci_test_lists.py --check
+4362: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8572308Z ^[[36;1mpython tools/ci_test_lists.py --check^[[0m
+4363: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8585620Z shell: /usr/bin/bash -e {0}
+4364: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8585988Z env:
+4365: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8586152Z   CARGO_HOME: /home/runner/.cargo
+4366: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8586336Z   CARGO_INCREMENTAL: 0
+4367: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8586498Z   CARGO_TERM_COLOR: always
+4368: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8586716Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+4369: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8587017Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+4370: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8587314Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4371: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8587584Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4372: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8587898Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4373: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8588181Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+4374: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8588413Z ##[endgroup]
+4375: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8962969Z ci_test_lists: ok
+4376: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8963300Z   test/hash-gate: 1
+4377: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8963488Z   test/integration: 12
+4378: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8963664Z   test/internals: 8
+4379: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8963913Z   test/annexb_validator: 1
+4380: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8964171Z   coverage-aarch64 coverage: 22
+4381: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8964399Z   arch coverage: 22
+4382: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8964606Z   local-only rust: 6
+4383: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8964826Z   tools unittest: 12
+4384: tools	Run python tools/ci_test_lists.py --check	2026-12-06T13:43:10.8965045Z   py pytest: 4, local-only: 1
+4411: tools	Run python -m unittest -v tools/test_list_tests.py	2026-12-06T13:43:11.0520366Z Ran 10 tests in 0.006s
+4413: tools	Run python -m unittest -v tools/test_list_tests.py	2026-12-06T13:43:11.0520711Z OK
+4659: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:36.0133173Z   1.88.0-x86_64-unknown-linux-gnu installed - rustc 1.88.0 (6b00bc388 2025-06-23)
+4673: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:36.0656244Z   1.88.0-x86_64-unknown-linux-gnu unchanged - rustc 1.88.0 (6b00bc388 2025-06-23)
+4752: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:36.2140210Z rustc 1.88.0 (6b00bc388 2025-06-23)
+4756: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:36.2142498Z host: x86_64-unknown-linux-gnu
+4757: msrv (ubuntu-latest)	Run dtolnay/rust-toolchain@1.88.0	2026-12-06T13:42:36.2143044Z release: 1.88.0
+4836: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	﻿2026-12-06T13:42:41.5208279Z ##[group]Run cargo check --workspace --all-targets --locked
+4837: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5208745Z ^[[36;1mcargo check --workspace --all-targets --locked^[[0m
+4838: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5251779Z shell: /usr/bin/bash -e {0}
+4839: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5252053Z env:
+4840: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5252264Z   CARGO_HOME: /home/runner/.cargo
+4841: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5252533Z   CARGO_INCREMENTAL: 0
+4842: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5252762Z   CARGO_TERM_COLOR: always
+4843: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5252996Z   CACHE_ON_FAILURE: false
+4844: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5253298Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+4845: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5253763Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+4846: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5254209Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4847: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5254597Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4848: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5254991Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4849: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5255376Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+4850: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.5255935Z ##[endgroup]
+4851: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.6004709Z ^[[1m^[[32m    Updating^[[0m crates.io index
+4852: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:41.9801918Z ^[[1m^[[32m    Checking^[[0m soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)
+4853: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:42.3777243Z ^[[1m^[[32m    Checking^[[0m soneflow-ffi v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi)
+4854: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:42.6147584Z ^[[1m^[[32m    Checking^[[0m soneflow-py v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-py)
+4855: msrv (ubuntu-latest)	Run cargo check --workspace --all-targets --locked	2026-12-06T13:42:43.5610894Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.01s
+4856: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	﻿2026-12-06T13:42:43.5762654Z ##[group]Run cargo check -p soneflow --all-targets --features internals --locked
+4857: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5763687Z ^[[36;1mcargo check -p soneflow --all-targets --features internals --locked^[[0m
+4858: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5809186Z shell: /usr/bin/bash -e {0}
+4859: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5809600Z env:
+4860: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5809943Z   CARGO_HOME: /home/runner/.cargo
+4861: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5810391Z   CARGO_INCREMENTAL: 0
+4862: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5810775Z   CARGO_TERM_COLOR: always
+4863: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5811172Z   CACHE_ON_FAILURE: false
+4864: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5811674Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+4865: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5812455Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+4866: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5813184Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4867: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5813845Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4868: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5814578Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+4869: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5815291Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+4870: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.5816093Z ##[endgroup]
+4871: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:43.6500751Z ^[[1m^[[32m    Checking^[[0m soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)
+4872: msrv (ubuntu-latest)	Run cargo check -p soneflow --all-targets --features internals --locked	2026-12-06T13:42:45.2471241Z ^[[1m^[[32m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 1.65s

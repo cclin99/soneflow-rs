@@ -1,0 +1,443 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-06T13:42:18Z",
+  "databaseId": 47656528270,
+  "event": "workflow_dispatch",
+  "headBranch": "ci/stage1-guards",
+  "headSha": "127633a56e2144be3fbd30d4eaee931e2f181613",
+  "jobs": [
+    {
+      "name": "coverage-aarch64",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "py (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "msrv (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "completedAt": "2026-12-06T13:42:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-06T13:42:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:27Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-12-06T13:42:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:33Z",
+          "conclusion": "success",
+          "name": "Run dtolnay/rust-toolchain@1.88.0",
+          "number": 3,
+          "startedAt": "2026-12-06T13:42:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:36Z",
+          "conclusion": "success",
+          "name": "Run Swatinem/rust-cache@v2",
+          "number": 4,
+          "startedAt": "2026-12-06T13:42:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:37Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v6",
+          "number": 5,
+          "startedAt": "2026-12-06T13:42:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:38Z",
+          "conclusion": "success",
+          "name": "Run cargo check --workspace --all-targets --locked",
+          "number": 6,
+          "startedAt": "2026-12-06T13:42:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:39Z",
+          "conclusion": "success",
+          "name": "Run cargo check -p soneflow --all-targets --features internals --locked",
+          "number": 7,
+          "startedAt": "2026-12-06T13:42:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:39Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v6",
+          "number": 12,
+          "startedAt": "2026-12-06T13:42:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:39Z",
+          "conclusion": "success",
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "number": 13,
+          "startedAt": "2026-12-06T13:42:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:40Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 14,
+          "startedAt": "2026-12-06T13:42:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:40Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-12-06T13:42:40Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "name": "test (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "tools",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "completedAt": "2026-12-06T13:42:27Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-06T13:42:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:32Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-12-06T13:42:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:36Z",
+          "conclusion": "success",
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "number": 3,
+          "startedAt": "2026-12-06T13:42:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:36Z",
+          "conclusion": "success",
+          "name": "Run taiki-e/install-action@v2",
+          "number": 4,
+          "startedAt": "2026-12-06T13:42:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:40Z",
+          "conclusion": "success",
+          "name": "Run cargo deny check advisories bans licenses sources",
+          "number": 5,
+          "startedAt": "2026-12-06T13:42:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:40Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v6",
+          "number": 6,
+          "startedAt": "2026-12-06T13:42:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:50Z",
+          "conclusion": "success",
+          "name": "install locked coefficient generator dependencies",
+          "number": 7,
+          "startedAt": "2026-12-06T13:42:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:54Z",
+          "conclusion": "success",
+          "name": "Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py",
+          "number": 8,
+          "startedAt": "2026-12-06T13:42:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:55Z",
+          "conclusion": "success",
+          "name": "Run python tools/gen_tables.py --check",
+          "number": 9,
+          "startedAt": "2026-12-06T13:42:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:55Z",
+          "conclusion": "success",
+          "name": "Run python tools/gen_sharpness_weights.py --check",
+          "number": 10,
+          "startedAt": "2026-12-06T13:42:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:43:10Z",
+          "conclusion": "success",
+          "name": "Run python tools/redact_paths.py --check --strict docs",
+          "number": 11,
+          "startedAt": "2026-12-06T13:42:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:43:10Z",
+          "conclusion": "success",
+          "name": "Run python tools/doc_pairs.py --check",
+          "number": 12,
+          "startedAt": "2026-12-06T13:43:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:43:10Z",
+          "conclusion": "success",
+          "name": "Run python tools/ci_test_lists.py --check",
+          "number": 13,
+          "startedAt": "2026-12-06T13:43:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:43:11Z",
+          "conclusion": "success",
+          "name": "Run python -m unittest -v tools/test_list_tests.py",
+          "number": 14,
+          "startedAt": "2026-12-06T13:43:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:43:11Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v6",
+          "number": 27,
+          "startedAt": "2026-12-06T13:43:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:43:11Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 28,
+          "startedAt": "2026-12-06T13:43:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:43:11Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 29,
+          "startedAt": "2026-12-06T13:43:11Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "name": "msrv (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "completedAt": "2026-12-06T13:42:25Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-06T13:42:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:27Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-12-06T13:42:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:36Z",
+          "conclusion": "success",
+          "name": "Run dtolnay/rust-toolchain@1.88.0",
+          "number": 3,
+          "startedAt": "2026-12-06T13:42:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:41Z",
+          "conclusion": "success",
+          "name": "Run Swatinem/rust-cache@v2",
+          "number": 4,
+          "startedAt": "2026-12-06T13:42:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:41Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v6",
+          "number": 5,
+          "startedAt": "2026-12-06T13:42:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:43Z",
+          "conclusion": "success",
+          "name": "Run cargo check --workspace --all-targets --locked",
+          "number": 6,
+          "startedAt": "2026-12-06T13:42:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:45Z",
+          "conclusion": "success",
+          "name": "Run cargo check -p soneflow --all-targets --features internals --locked",
+          "number": 7,
+          "startedAt": "2026-12-06T13:42:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v6",
+          "number": 12,
+          "startedAt": "2026-12-06T13:42:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:45Z",
+          "conclusion": "success",
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "number": 13,
+          "startedAt": "2026-12-06T13:42:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:45Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 14,
+          "startedAt": "2026-12-06T13:42:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-06T13:42:45Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-12-06T13:42:45Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "name": "ffi (macos-15)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "ffi (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "ffi (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "py (macos-15)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "test (macos-15)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "test (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "test (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "semver",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "ffi (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "py (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "py (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "arch",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "name": "contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": []
+    }
+  ],
+  "annotations": {
+    "annotations-47656528270-arch.json": [],
+    "annotations-47656528270-contracts.json": []
+  }
+}

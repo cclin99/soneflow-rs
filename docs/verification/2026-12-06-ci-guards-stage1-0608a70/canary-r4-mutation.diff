@@ -1,0 +1,11 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -202,7 +202,7 @@
+         run: |
+           cargo llvm-cov clean --workspace
+           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
+-            --test api_errors --test core_characterization --test determinism \
++            --test core_characterization --test determinism \
+             --test fp_environment --test l4_batch_fault --test low_freq_correction \
+             --test main_loudness_rounding --test nl_zero_init --test output_grid \
+             --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity \

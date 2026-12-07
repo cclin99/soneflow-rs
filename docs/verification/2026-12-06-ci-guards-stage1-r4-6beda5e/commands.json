@@ -1,0 +1,1113 @@
+[
+  {
+    "name": "head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "status-start",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "index-start",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-start",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "remotes",
+    "argv": [
+      "git",
+      "remote",
+      "-v"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "commits",
+    "argv": [
+      "git",
+      "log",
+      "--format=fuller",
+      "9ba105e..6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "diff-r4",
+    "argv": [
+      "git",
+      "diff",
+      "9ba105e",
+      "6beda5e",
+      "--",
+      "tools",
+      "CONTRIBUTING.md"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "diff-stat",
+    "argv": [
+      "git",
+      "diff",
+      "9ba105e",
+      "6beda5e",
+      "--stat"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "workflow-regression",
+    "argv": [
+      "git",
+      "diff",
+      "0608a70",
+      "6beda5e",
+      "--",
+      ".github",
+      "deny.toml",
+      "Cargo.lock"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "protected-1",
+    "argv": [
+      "git",
+      "diff",
+      "615d65b",
+      "6beda5e",
+      "--",
+      "soneflow/src"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "protected-2",
+    "argv": [
+      "git",
+      "diff",
+      "615d65b",
+      "6beda5e",
+      "--",
+      "soneflow-ffi/src"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "protected-3",
+    "argv": [
+      "git",
+      "diff",
+      "615d65b",
+      "6beda5e",
+      "--",
+      "soneflow-py/src"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "protected-4",
+    "argv": [
+      "git",
+      "diff",
+      "615d65b",
+      "6beda5e",
+      "--",
+      "soneflow/public-api.txt"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "protected-5",
+    "argv": [
+      "git",
+      "diff",
+      "615d65b",
+      "6beda5e",
+      "--",
+      "soneflow-ffi/include/"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "protected-6",
+    "argv": [
+      "git",
+      "diff",
+      "615d65b",
+      "6beda5e",
+      "--",
+      "Cargo.lock"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "unittest",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "-m",
+      "unittest",
+      "-v",
+      "tools/test_ci_test_lists.py"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "check",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "archive",
+    "argv": [
+      "git",
+      "archive",
+      "6beda5e",
+      "-o",
+      "<WORK_DIR>\\tmp\\r4-6beda5e.tar"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-new-cargo-no-run-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-new-cargo-no-run",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-new-defaults-flow-shell-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-new-defaults-flow-shell",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-new-job-inline-env-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-new-job-inline-env",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-new-pytest-collect-only-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-new-pytest-collect-only",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-new-shell-env-prefix-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-new-shell-env-prefix",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-new-yaml-multidocument-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-new-yaml-multidocument",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r1-canary-duplicate-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r1-canary-duplicate",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r1-canary-echo-pytest-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r1-canary-echo-pytest",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r1-canary-echo-unittest-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r1-canary-echo-unittest",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r1-canary-parse-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r1-canary-parse",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r1-canary-r1",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r1-canary-r3-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r1-canary-r3",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r1-canary-r4-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r1-canary-r4",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r1-canary-r6-minimal-echo-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r1-canary-r6-minimal-echo",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r1-canary-r6",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r1-canary-r7",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r2-control-duplicate-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-control-duplicate",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r2-control-parse-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-control-parse",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-control-r1",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r2-control-r3-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-control-r3",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r2-control-r6",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 1
+  },
+  {
+    "name": "replay-replay-r2-d1-and-before-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-d1-and-before",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-d1-and-tail-pytest-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-d1-and-tail-pytest",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-d1-semicolon-tail-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-d1-semicolon-tail",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-d2-quoted-job-continue-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-d2-quoted-job-continue",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-d2-quoted-step-if-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-d2-quoted-step-if",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-d2-spaced-job-if-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-d2-spaced-job-if",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-echo-pytest-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-echo-pytest",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-echo-unittest-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-echo-unittest",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-r6-minimal-echo-apply",
+    "argv": [
+      "git",
+      "apply",
+      "<WORK_DIR>\\tmp\\r4-current.patch"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-r6-minimal-echo",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "deny-version",
+    "argv": [
+      "cargo",
+      "deny",
+      "--version"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "deny",
+    "argv": [
+      "cargo",
+      "deny",
+      "check",
+      "advisories",
+      "bans",
+      "licenses",
+      "sources"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "new-duplicate-defaults",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "new-test-value-option",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 2
+  },
+  {
+    "name": "new-mixed-cargo-runner",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "mixed-runner-python-semantics",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "-c",
+      "open(\"tools/test_ci_test_lists.py\", \"w\").close()"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "mixed-erased-unittest",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "-m",
+      "unittest",
+      "-v",
+      "tools/test_ci_test_lists.py"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "mixed-post-erasure-check",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/ci_test_lists.py",
+      "--check"
+    ],
+    "cwd": "<WORK_DIR>\\tmp\\r4-6beda5e",
+    "exit_code": 0
+  },
+  {
+    "name": "yaml-availability",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "-c",
+      "import yaml; print(yaml.__version__)"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 1
+  },
+  {
+    "name": "status-final",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-diff-final",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-index-final",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-pass",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-check",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 1
+  },
+  {
+    "name": "status-final",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-diff-final",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-index-final",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-pass",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-check",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 1
+  },
+  {
+    "name": "status-final",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-diff-final",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-index-final",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-pass",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-check",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "delivery-diff-review",
+    "argv": [
+      "git",
+      "diff",
+      "--no-index",
+      "--stat",
+      "--",
+      "NUL",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e\\report.md"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 1
+  },
+  {
+    "name": "redaction-final",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-diff-closeout",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "tracked-index-closeout",
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "status-closeout",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-corrected-pass",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-corrected-check",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  },
+  {
+    "name": "redaction-closeout-final",
+    "argv": [
+      "<WORK_DIR>/venv/Scripts/python.exe",
+      "tools/redact_paths.py",
+      "--check",
+      "--strict",
+      "<WORK_DIR>\\repo\\docs\\verification\\2026-12-06-ci-guards-stage1-r4-6beda5e"
+    ],
+    "cwd": "<WORK_DIR>\\repo",
+    "exit_code": 0
+  }
+]

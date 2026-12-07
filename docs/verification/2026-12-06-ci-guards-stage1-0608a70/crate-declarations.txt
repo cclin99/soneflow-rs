@@ -1,0 +1,4 @@
+{"id": "crate-declarations", "command": ["git", "grep", "-n", "rust-version", "--", "soneflow/Cargo.toml", "soneflow-ffi/Cargo.toml", "soneflow-py/Cargo.toml"], "cwd": "<WORK_DIR>\\repo", "exit_code": 0, "seconds": 0.03}
+soneflow-ffi/Cargo.toml:5:rust-version = "1.88"
+soneflow-py/Cargo.toml:5:rust-version = "1.88"
+soneflow/Cargo.toml:5:rust-version = "1.88"

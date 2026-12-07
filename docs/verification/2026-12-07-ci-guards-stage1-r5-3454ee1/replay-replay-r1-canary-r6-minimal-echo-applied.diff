@@ -1,0 +1,12 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -310,6 +310,7 @@
+       - run: python tools/doc_pairs.py --check
+       # Every test file is in a CI list above or in the script's local-only
+       # list, with its reason, and the CI lists agree with each other.
++      - run: echo python -m unittest tools/test_zz_astra_unexecuted.py
+       - run: python tools/ci_test_lists.py --check
+       - run: python -m unittest -v tools/test_list_tests.py
+ 
+
+Added empty file: tools/test_zz_astra_unexecuted.py

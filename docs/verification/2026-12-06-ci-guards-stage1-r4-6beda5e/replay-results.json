@@ -1,0 +1,324 @@
+[
+  {
+    "name": "replay-new-cargo-no-run",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\new-cargo-no-run-mutation.diff",
+    "source_sha256": "c8c286a60e608b9f5631b46da19f0ecba3d0fd4b0e52c70feb9d72a27a4dfc43",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-new-defaults-flow-shell",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\new-defaults-flow-shell-mutation.diff",
+    "source_sha256": "efbb0898c570b6e590a785a41534ad4d02dc69cd271161d19e31de4517521ba9",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-new-job-inline-env",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\new-job-inline-env-mutation.diff",
+    "source_sha256": "c467596c5d5517fe5d9be086aa16f65d6d0af4cefafebc6ad23754f0dda52032",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-new-pytest-collect-only",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\new-pytest-collect-only-mutation.diff",
+    "source_sha256": "2645cfda168543cb81e309c78bcad71edf3e7efd83b20ee4f13c0f910f32ea5f",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-new-shell-env-prefix",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\new-shell-env-prefix-mutation.diff",
+    "source_sha256": "69a991c3cbaa7d32dd6d9f880b18e5151c9c7fbd2b21cf2d0f7332844ffaa740",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-new-yaml-multidocument",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\new-yaml-multidocument-mutation.diff",
+    "source_sha256": "8a901a9e0cffec3c12e9ca53bf9cfd024f078c89c1dceed7065fdb1dc2f0d170",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-duplicate",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-duplicate-mutation.diff",
+    "source_sha256": "7f533617ab89bcf59ac38272f066478a62fb4eeaea28a3a7af0ca73f00594062",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-echo-pytest",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-echo-pytest-mutation.diff",
+    "source_sha256": "499bab0d00fba6e268b33b00c9ac3f17846ab1d53921070cec6516eeb3797acb",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-echo-unittest",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-echo-unittest-mutation.diff",
+    "source_sha256": "bdd2365f7f92ce8757188db1eb7560fdeed038a4e2a4d9609b2b91f0d8f640ad",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-parse",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-parse-mutation.diff",
+    "source_sha256": "3e96ef06f912b943f1fdf8e8611734d77bcf958e6bcc641464289dfc49e28805",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-r1",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-r1-mutation.diff",
+    "source_sha256": "c3a3cf5bf92c8f59aa8585da53c30dbac25755c510305b088bd0c7aecb3c3687",
+    "apply_exit": null,
+    "added_empty_files": [
+      "soneflow/tests/zz_astra_canary.rs"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-r3",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-r3-mutation.diff",
+    "source_sha256": "fd762a6b00feaa51fbd8e516c0d97ffc1625a06aecf227759af923d5c8ee0061",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-r4",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-r4-mutation.diff",
+    "source_sha256": "e557f44302c414e968bb88e416b5b6c32b5b9c94e0d6fc0bd7dc5c6e830c6333",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-r6-minimal-echo",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-r6-minimal-echo-mutation.diff",
+    "source_sha256": "c958faf394136c0186ee8d36fd73ac8609b381b8d34ada0d0563ab8f12330d0c",
+    "apply_exit": 0,
+    "added_empty_files": [
+      "tools/test_zz_astra_unexecuted.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-r6",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-r6-mutation.diff",
+    "source_sha256": "4a51c4fd3f4e2b1c19ed7f0e79511cb1e1f6d00947cb797d35baeff4d0fa54e6",
+    "apply_exit": null,
+    "added_empty_files": [
+      "tools/test_zz_astra_canary.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r1-canary-r7",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r1-canary-r7-mutation.diff",
+    "source_sha256": "a6b249a8042f50aed05209bbc83132c4b9b390cd9644c148ad573eddcf1275e3",
+    "apply_exit": null,
+    "added_empty_files": [
+      "soneflow-py/tests/test_zz_astra_canary.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-control-duplicate",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-control-duplicate-mutation.diff",
+    "source_sha256": "7f533617ab89bcf59ac38272f066478a62fb4eeaea28a3a7af0ca73f00594062",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-control-parse",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-control-parse-mutation.diff",
+    "source_sha256": "3e96ef06f912b943f1fdf8e8611734d77bcf958e6bcc641464289dfc49e28805",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-control-r1",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-control-r1-mutation.diff",
+    "source_sha256": "e5132f660bcec14a569024228c1d25967cd98abd279f68fa1db4d7fcc448d4ae",
+    "apply_exit": null,
+    "added_empty_files": [
+      "soneflow/tests/zz_r2_unlisted.rs"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-control-r3",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-control-r3-mutation.diff",
+    "source_sha256": "fd762a6b00feaa51fbd8e516c0d97ffc1625a06aecf227759af923d5c8ee0061",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-control-r6",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-control-r6-mutation.diff",
+    "source_sha256": "c94d03ae82663809c9a7fc0cd8fc2a035ffe3c680f5aac5ba0eaacde50fb742f",
+    "apply_exit": null,
+    "added_empty_files": [
+      "tools/test_zz_r2_unlisted.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 1,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-d1-and-before",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-d1-and-before-mutation.diff",
+    "source_sha256": "6aea934278c2b218c552987a5b27c0fb441f84d62159bfe18c0ff03aee39f95c",
+    "apply_exit": 0,
+    "added_empty_files": [
+      "tools/test_zz_r2_unexecuted.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-d1-and-tail-pytest",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-d1-and-tail-pytest-mutation.diff",
+    "source_sha256": "0c6b33839acc5a9989464b7835e8c022d48865e68061dfa58c1e1500a2608985",
+    "apply_exit": 0,
+    "added_empty_files": [
+      "soneflow-py/tests/test_zz_r2_unexecuted.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-d1-semicolon-tail",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-d1-semicolon-tail-mutation.diff",
+    "source_sha256": "f032574edd1c0bdddb62619f5122d2057d63c12f546e8a3498df278be34f6bfa",
+    "apply_exit": 0,
+    "added_empty_files": [
+      "tools/test_zz_r2_unexecuted.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-d2-quoted-job-continue",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-d2-quoted-job-continue-mutation.diff",
+    "source_sha256": "2e6a8b6cabbd5f9f375f2b91637601bc282e95ee00ef4f2b93295e5e54131c79",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-d2-quoted-step-if",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-d2-quoted-step-if-mutation.diff",
+    "source_sha256": "f8c8f892c1d15ede61ec3161752c700b4c40e941f0aa46589c1ce8bb3b06548c",
+    "apply_exit": 0,
+    "added_empty_files": [
+      "tools/test_zz_r2_unexecuted.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-d2-spaced-job-if",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-d2-spaced-job-if-mutation.diff",
+    "source_sha256": "1bb819bdd8ad26b828cefbbafe4755b1c91d3c1620ef0c6d0f98558597843187",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-echo-pytest",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-replay-canary-echo-pytest-mutation.diff",
+    "source_sha256": "499bab0d00fba6e268b33b00c9ac3f17846ab1d53921070cec6516eeb3797acb",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-echo-unittest",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-replay-canary-echo-unittest-mutation.diff",
+    "source_sha256": "bdd2365f7f92ce8757188db1eb7560fdeed038a4e2a4d9609b2b91f0d8f640ad",
+    "apply_exit": 0,
+    "added_empty_files": [],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  },
+  {
+    "name": "replay-replay-r2-replay-canary-r6-minimal-echo",
+    "origin": "docs\\verification\\2026-12-06-ci-guards-stage1-r3-9ba105e\\replay-r2-replay-canary-r6-minimal-echo-mutation.diff",
+    "source_sha256": "c958faf394136c0186ee8d36fd73ac8609b381b8d34ada0d0563ab8f12330d0c",
+    "apply_exit": 0,
+    "added_empty_files": [
+      "tools/test_zz_astra_unexecuted.py"
+    ],
+    "method": "git apply plus explicit named empty file creation where metadata requires it",
+    "exit_code": 2,
+    "passed": true
+  }
+]

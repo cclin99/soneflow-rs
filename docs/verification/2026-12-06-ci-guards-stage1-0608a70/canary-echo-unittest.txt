@@ -1,0 +1,11 @@
+{"id": "canary-echo-unittest", "command": ["<WORK_DIR>\\venv\\Scripts\\python.exe", "tools/ci_test_lists.py", "--check"], "cwd": "<WORK_DIR>\\tmp\\astra-canary", "exit_code": 0, "seconds": 0.116}
+ci_test_lists: ok
+  test/hash-gate: 1
+  test/integration: 12
+  test/internals: 8
+  test/annexb_validator: 1
+  coverage-aarch64 coverage: 22
+  arch coverage: 22
+  local-only rust: 6
+  tools unittest: 12
+  py pytest: 4, local-only: 1

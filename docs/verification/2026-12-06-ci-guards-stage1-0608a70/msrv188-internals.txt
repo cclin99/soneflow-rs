@@ -1,0 +1,19 @@
+{"id": "msrv188-internals", "command": ["cargo", "+1.88.0", "check", "-p", "soneflow", "--all-targets", "--features", "internals", "--locked"], "cwd": "<WORK_DIR>\\repo", "exit_code": 101, "seconds": 35.582}
+   Compiling crossbeam-utils v0.8.22
+   Compiling num-traits v0.2.19
+   Compiling quote v1.0.46
+    Checking serde_core v1.0.228
+   Compiling zmij v1.0.21
+    Checking winapi-util v0.1.11
+    Checking plotters-backend v0.3.7
+    Checking itoa v1.0.18
+    Checking regex-syntax v0.8.11
+   Compiling serde_json v1.0.150
+    Checking anstyle v1.0.14
+    Checking clap_lex v1.1.0
+   Compiling syn v2.0.119
+error: failed to link or copy `<WORK_DIR>\tmp\astra-target\debug\build\crossbeam-utils-841c873df30c5016\build_script_build-841c873df30c5016.exe` to `<WORK_DIR>\tmp\astra-target\debug\build\crossbeam-utils-841c873df30c5016\build-script-build.exe`
+
+Caused by:
+  存取被拒。 (os error 5)
+warning: build failed, waiting for other jobs to finish...
