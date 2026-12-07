@@ -411,8 +411,15 @@ fn stream_sharpness_equals_batch_sharpness_bitwise() {
         }
         asserted.push("avx2");
     }
-    #[cfg(not(target_arch = "x86_64"))]
-    eprintln!("stream sharpness T6: no avx2 backend on this architecture");
+    #[cfg(target_arch = "aarch64")]
+    if common::require_neon_or_skip("stream sharpness T6 neon") {
+        for (name, signal) in &signals {
+            check_signal("neon", name, signal);
+        }
+        asserted.push("neon");
+    }
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+    eprintln!("stream sharpness T6: no SIMD backend on this architecture");
 
     eprintln!("stream sharpness T6: asserted {asserted:?}");
 }

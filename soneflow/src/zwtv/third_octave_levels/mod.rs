@@ -16,6 +16,8 @@
 #[cfg(target_arch = "x86_64")]
 mod avx2;
 mod coeffs;
+#[cfg(target_arch = "aarch64")]
+mod neon;
 mod scalar;
 #[cfg(all(test, target_arch = "x86_64"))]
 mod simd_kernel_tests;
@@ -28,6 +30,8 @@ pub(crate) use avx2::TolGroupState;
 pub(crate) use coeffs::intensity_to_db;
 #[cfg(feature = "internals")]
 pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
+#[cfg(all(target_arch = "aarch64", feature = "internals"))]
+pub use neon::third_octave_levels_neon;
 #[cfg(feature = "internals")]
 pub use scalar::third_octave_levels_scalar;
 pub(crate) use scalar::TolBandState;

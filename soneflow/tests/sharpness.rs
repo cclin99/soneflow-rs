@@ -112,6 +112,21 @@ fn avx2_or_skip() -> bool {
     false
 }
 
+/// True when NEON is available; with `REQUIRE_NEON` set and no NEON, fails
+/// (as `hash_gate` does), so the NEON run is never skipped silently in CI.
+#[cfg(target_arch = "aarch64")]
+fn neon_or_skip() -> bool {
+    if simd::neon_available() {
+        return true;
+    }
+    assert!(
+        std::env::var_os("REQUIRE_NEON").is_none(),
+        "sharpness T5: REQUIRE_NEON is set but NEON is unavailable"
+    );
+    eprintln!("sharpness T5: NEON not available; skipping it");
+    false
+}
+
 /// Forces the scalar backend until dropped, then restores `false`.
 struct ForceScalar;
 
@@ -148,6 +163,13 @@ fn sharpness_from_signal_equals_sharpness_from_loudness_bitwise() {
             check_signal("avx2", name, signal);
         }
         asserted.push("avx2");
+    }
+    #[cfg(target_arch = "aarch64")]
+    if neon_or_skip() {
+        for (name, signal) in &signals {
+            check_signal("neon", name, signal);
+        }
+        asserted.push("neon");
     }
     eprintln!("sharpness T5: asserted {asserted:?}");
 }

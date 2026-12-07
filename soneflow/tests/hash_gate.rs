@@ -89,6 +89,15 @@ const EXPECTED_AVX2: (u64, u64, u64) = (0, 0, 0);
 ))]
 const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
 
+// aarch64 NEON (WP4b): not frozen yet, so the NEON values are printed and
+// not asserted (the scalar values above still are). Step E freezes Linux
+// aarch64 from the `neon` and `neon mosqito_tail` lines of a CI dump;
+// macOS stays unfrozen.
+#[cfg(target_arch = "aarch64")]
+const EXPECTED_NEON: (u64, u64, u64) = (0, 0, 0);
+#[cfg(target_arch = "aarch64")]
+const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
+
 // WP3 T10: frozen (fnv1a(sharpness_din_st), fnv1a(sharpness_din_tv),
 // fnv1a(MosqitoTail sharpness_din)) of the same signal, per backend, grouped
 // by platform as above, frozen from the dumps (`sharpness scalar: ...`,
@@ -128,6 +137,11 @@ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
     not(any(target_os = "windows", target_os = "linux"))
 ))]
 const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+
+// aarch64 NEON sharpness (WP4b): not frozen yet; step E freezes Linux
+// aarch64 from the `sharpness neon` line of a CI dump.
+#[cfg(target_arch = "aarch64")]
+const EXPECTED_SHARPNESS_NEON: (u64, u64, u64) = (0, 0, 0);
 
 fn sharpness_hashes(signal: &[f64]) -> (u64, u64, u64) {
     let st = sharpness_din_st(signal, FS, FieldType::Free).unwrap();
@@ -211,6 +225,20 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
         None
     };
 
+    // NEON last: every scalar value is printed before its guard can fail.
+    #[cfg(target_arch = "aarch64")]
+    let neon = if common::require_neon_or_skip("zwtv_backend_hashes neon") {
+        let neon = run_hashes(&signal, NlInit::Zero);
+        let neon_tail = run_hashes(&signal, NlInit::MosqitoTail);
+        print("neon", neon);
+        print("neon mosqito_tail", neon_tail);
+        let sharpness_neon = sharpness_hashes(&signal);
+        print_sharpness("neon", sharpness_neon);
+        Some((neon, neon_tail, sharpness_neon))
+    } else {
+        None
+    };
+
     let dump_only = EXPECTED_SCALAR == (0, 0, 0)
         || std::env::var("HASH_GATE_DUMP_ONLY").is_ok_and(|v| v == "1");
     if dump_only {
@@ -238,6 +266,20 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
         );
         asserted.push("avx2 mosqito_tail");
     }
+    #[cfg(target_arch = "aarch64")]
+    if let Some((neon, neon_tail, _)) = neon {
+        if EXPECTED_NEON == (0, 0, 0) {
+            eprintln!("hash gate: neon not frozen for this environment, printed only");
+        } else {
+            assert_eq!(neon, EXPECTED_NEON, "neon backend hash drifted");
+            asserted.push("neon");
+            assert_eq!(
+                neon_tail, EXPECTED_NEON_MOSQITO_TAIL,
+                "neon backend (mosqito tail) hash drifted"
+            );
+            asserted.push("neon mosqito_tail");
+        }
+    }
     eprintln!("hash gate: asserted {asserted:?}");
 
     // WP3 T10: the sharpness hashes, once frozen for this platform.
@@ -260,6 +302,15 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
     if let Some(h) = sharpness_avx2 {
         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");
         sharpness_asserted.push("avx2");
+    }
+    #[cfg(target_arch = "aarch64")]
+    if let Some((_, _, h)) = neon {
+        if EXPECTED_SHARPNESS_NEON == (0, 0, 0) {
+            eprintln!("sharpness hash gate: neon not frozen for this environment, printed only");
+        } else {
+            assert_eq!(h, EXPECTED_SHARPNESS_NEON, "neon sharpness hash drifted");
+            sharpness_asserted.push("neon");
+        }
     }
     eprintln!("sharpness hash gate: asserted {sharpness_asserted:?}");
 }

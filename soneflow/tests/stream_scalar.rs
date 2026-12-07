@@ -6,6 +6,7 @@ use soneflow::{simd, FieldType};
 fn forced_scalar_stream_matches_scalar_zerostate_reference() {
     simd::set_force_scalar(true);
     assert!(!simd::use_avx2());
+    assert!(!simd::use_neon());
     let signal = common::synth_signal();
     let reference =
         soneflow::internals::zwtv::stream::zwtv_reference_zerostate(&signal, FieldType::Free);

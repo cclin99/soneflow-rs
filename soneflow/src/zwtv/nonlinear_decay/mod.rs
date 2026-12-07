@@ -14,6 +14,8 @@
 
 #[cfg(target_arch = "x86_64")]
 mod avx2;
+#[cfg(target_arch = "aarch64")]
+mod neon;
 mod params;
 mod scalar;
 #[cfg(all(test, target_arch = "x86_64"))]
@@ -24,6 +26,8 @@ mod simd_kernel_tests;
 pub use avx2::nl_loudness_avx2;
 #[cfg(target_arch = "x86_64")]
 pub(crate) use avx2::{NlConsts, NlGroupState};
+#[cfg(all(target_arch = "aarch64", feature = "internals"))]
+pub use neon::nl_loudness_neon;
 pub use params::{nl_coeffs, NlInit};
 pub(crate) use scalar::NlBandState;
 #[cfg(any(test, feature = "internals"))]

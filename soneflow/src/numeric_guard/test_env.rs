@@ -352,11 +352,15 @@ impl std::fmt::LowerHex for FpEnv {
     }
 }
 
-/// The batch and stream backends a fast-path test runs: scalar, plus AVX2
-/// on an x86_64 CPU with AVX2 and FMA.
+/// The batch and stream backends a fast-path test runs: scalar, plus the
+/// SIMD backend on a CPU that has it (x86_64: AVX2 and FMA; aarch64: NEON).
 pub(crate) fn fast_path_backends() -> &'static [bool] {
     #[cfg(target_arch = "x86_64")]
     if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") {
+        return &[false, true];
+    }
+    #[cfg(target_arch = "aarch64")]
+    if std::arch::is_aarch64_feature_detected!("neon") {
         return &[false, true];
     }
     &[false]
@@ -399,7 +403,7 @@ pub(crate) fn require_simd_or_skip(ctx: &str) -> bool {
 /// # Safety
 /// The CPU must have the SIMD kernel's features: AVX2 on x86_64, NEON on
 /// aarch64 (`require_simd_or_skip` returned true).
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 pub(crate) unsafe fn lanes_valid4(values: [f64; 4], nonnegative: bool, upper: f64) -> bool {
     #[cfg(target_arch = "x86_64")]
     {

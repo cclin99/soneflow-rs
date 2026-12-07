@@ -21,6 +21,37 @@ use soneflow::{
 
 const FS: f64 = 48_000.0;
 
+/// `set_force_scalar` is process-global and the tests here run in parallel:
+/// each holds this lock, so the one that forces the scalar backend cannot
+/// change the backend of another.
+static FORCE_SCALAR_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn force_scalar_lock() -> std::sync::MutexGuard<'static, ()> {
+    FORCE_SCALAR_LOCK
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+/// Forces the scalar backend until dropped, then restores `false`, also
+/// while unwinding.
+#[cfg(target_arch = "aarch64")]
+struct ForceScalar;
+
+#[cfg(target_arch = "aarch64")]
+impl ForceScalar {
+    fn on() -> Self {
+        soneflow::simd::set_force_scalar(true);
+        ForceScalar
+    }
+}
+
+#[cfg(target_arch = "aarch64")]
+impl Drop for ForceScalar {
+    fn drop(&mut self) {
+        soneflow::simd::set_force_scalar(false);
+    }
+}
+
 /// Rounding modes by the target's own encoding; 0 is round-to-nearest on
 /// both targets, 1 to 3 are the three directed modes.
 const DIRECTED_MODES: [u64; 3] = [1, 2, 3];
@@ -136,6 +167,7 @@ mod fpenv {
 /// compute in round-to-nearest.
 #[test]
 fn batch_calls_reject_every_directed_rounding_mode() {
+    let _lock = force_scalar_lock();
     let signal = common::synth_signal();
     let expected = SoneflowError::InternalNumericFault {
         stage: NumericFaultStage::Environment,
@@ -173,6 +205,7 @@ fn batch_calls_reject_every_directed_rounding_mode() {
 /// changes nothing, so the same stream then works in round-to-nearest.
 #[test]
 fn quality_stream_calls_name_the_wrong_environment() {
+    let _lock = force_scalar_lock();
     let chunk: Vec<f64> = (0..480).map(|i| 0.02 * (i as f64 * 0.13).sin()).collect();
     let cap = ZwtvStream::max_frames_for_chunk(chunk.len());
     let mut out = vec![StreamFrame::default(); cap];
@@ -225,6 +258,7 @@ fn quality_stream_calls_name_the_wrong_environment() {
 /// compute, whether the stream was created in round-to-nearest or not.
 #[test]
 fn plain_push_and_flush_compute_in_every_rounding_mode() {
+    let _lock = force_scalar_lock();
     let signal: Vec<f64> = (0..9_600)
         .map(|i| 0.02 * (2.0 * std::f64::consts::PI * 1000.0 * i as f64 / FS).sin())
         .collect();
@@ -256,10 +290,27 @@ fn plain_push_and_flush_compute_in_every_rounding_mode() {
 }
 
 /// `push` and `flush` restore FPCR and FPSR bit for bit: with FZ off and on at
-/// entry, and with no cumulative exception flag and all of them set.
+/// entry, and with no cumulative exception flag and all of them set. Both
+/// backends: the scalar one (forced) and NEON.
 #[cfg(target_arch = "aarch64")]
 #[test]
 fn push_and_flush_restore_fpcr_and_fpsr() {
+    let _lock = force_scalar_lock();
+    {
+        let _scalar = ForceScalar::on();
+        assert!(!soneflow::simd::use_neon());
+        check_push_and_flush_restore_fpcr_and_fpsr("scalar");
+    }
+    if common::require_neon_or_skip("push_and_flush_restore_fpcr_and_fpsr neon") {
+        assert!(soneflow::simd::use_neon(), "the stream must run on NEON");
+        check_push_and_flush_restore_fpcr_and_fpsr("neon");
+    }
+}
+
+/// The FPCR and FPSR check of `push_and_flush_restore_fpcr_and_fpsr` on the
+/// backend that `ZwtvStream::new` picks now.
+#[cfg(target_arch = "aarch64")]
+fn check_push_and_flush_restore_fpcr_and_fpsr(backend: &str) {
     use fpenv::{fpcr, fpsr, set_fpcr, set_fpsr, FZ};
     /// IOC, DZC, OFC, UFC, IXC and IDC.
     const ALL_CUMULATIVE_FLAGS: u64 = 0x9f;
@@ -288,14 +339,18 @@ fn push_and_flush_restore_fpcr_and_fpsr() {
             let after_flush = (fpcr(), fpsr());
             set_fpcr(restore.0);
             set_fpsr(restore.1);
-            assert_eq!(before, (control, status), "the entry state was set");
+            assert_eq!(
+                before,
+                (control, status),
+                "the entry state was set ({backend})"
+            );
             assert_eq!(
                 after_push, before,
-                "push must restore FPCR and FPSR (fz={fz:#x}, fpsr={status:#x})"
+                "push must restore FPCR and FPSR ({backend}, fz={fz:#x}, fpsr={status:#x})"
             );
             assert_eq!(
                 after_flush, before,
-                "flush must restore FPCR and FPSR (fz={fz:#x}, fpsr={status:#x})"
+                "flush must restore FPCR and FPSR ({backend}, fz={fz:#x}, fpsr={status:#x})"
             );
         }
     }

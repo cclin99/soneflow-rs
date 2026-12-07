@@ -85,28 +85,36 @@ fn flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly() {
     let _restore = FpEnv::guard();
     let signal = burst_then_silence();
     let checked_env = FpEnv::UNQUALIFIED_FLUSH; // FZ and DN
-    let fast = run_stream_in(FpEnv::FLUSH, false, &signal, true);
-    let checked = run_stream_in(checked_env, false, &signal, true);
-    assert_eq!(checked.counts.spec_blocks, 0, "the reference runs checked");
-    assert_eq!(
-        checked.counts.env_fallbacks, 20,
-        "the reference runs checked"
-    );
-    assert_eq!(
-        fast.env_after_pushes,
-        FpEnv::FLUSH,
-        "FPCR and FPSR restored"
-    );
-    assert_eq!(checked.env_after_pushes, checked_env);
-    assert_eq!(fast.frames, checked.frames, "frames bit for bit");
-    assert_eq!(
-        fast.counts.env_fallbacks, 0,
-        "FZ = 1 qualifies: no environment fallback"
-    );
-    assert_eq!(
-        fast.counts.spec_blocks, 20,
-        "one speculative block per push"
-    );
+    for &simd in fast_path_backends() {
+        let fast = run_stream_in(FpEnv::FLUSH, simd, &signal, true);
+        let checked = run_stream_in(checked_env, simd, &signal, true);
+        assert_eq!(
+            checked.counts.spec_blocks, 0,
+            "the reference runs checked, simd={simd}"
+        );
+        assert_eq!(
+            checked.counts.env_fallbacks, 20,
+            "the reference runs checked, simd={simd}"
+        );
+        assert_eq!(
+            fast.env_after_pushes,
+            FpEnv::FLUSH,
+            "FPCR and FPSR restored, simd={simd}"
+        );
+        assert_eq!(checked.env_after_pushes, checked_env, "simd={simd}");
+        assert_eq!(
+            fast.frames, checked.frames,
+            "frames bit for bit, simd={simd}"
+        );
+        assert_eq!(
+            fast.counts.env_fallbacks, 0,
+            "FZ = 1 qualifies: no environment fallback, simd={simd}"
+        );
+        assert_eq!(
+            fast.counts.spec_blocks, 20,
+            "one speculative block per push, simd={simd}"
+        );
+    }
 }
 
 /// T4: DN = 1 does not qualify: every push falls back to the checked path,
@@ -120,23 +128,34 @@ fn default_nan_caller_falls_back_with_unchanged_bits() {
     let _restore = FpEnv::guard();
     let signal = burst_then_silence();
     let dn = FpEnv::UNQUALIFIED_NO_FLUSH; // DN alone
-    let reference = run_stream_in(FpEnv::DEFAULT, false, &signal, true);
-    let with_dn = run_stream_in(dn, false, &signal, true);
-    assert_eq!(with_dn.counts.env_fallbacks, 20, "DN = 1 falls back");
-    assert_eq!(with_dn.counts.spec_blocks, 0, "DN = 1 never speculates");
-    assert_eq!(with_dn.frames, reference.frames, "frames bit for bit");
-    assert_eq!(
-        with_dn.env_after_pushes, dn,
-        "DN is still 1 after the calls"
-    );
-    assert_eq!(
-        reference.counts.env_fallbacks, 0,
-        "the default environment qualifies: no environment fallback"
-    );
-    assert_eq!(
-        reference.counts.spec_blocks, 20,
-        "one speculative block per push"
-    );
+    for &simd in fast_path_backends() {
+        let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, true);
+        let with_dn = run_stream_in(dn, simd, &signal, true);
+        assert_eq!(
+            with_dn.counts.env_fallbacks, 20,
+            "DN = 1 falls back, simd={simd}"
+        );
+        assert_eq!(
+            with_dn.counts.spec_blocks, 0,
+            "DN = 1 never speculates, simd={simd}"
+        );
+        assert_eq!(
+            with_dn.frames, reference.frames,
+            "frames bit for bit, simd={simd}"
+        );
+        assert_eq!(
+            with_dn.env_after_pushes, dn,
+            "DN is still 1 after the calls, simd={simd}"
+        );
+        assert_eq!(
+            reference.counts.env_fallbacks, 0,
+            "the default environment qualifies: no environment fallback, simd={simd}"
+        );
+        assert_eq!(
+            reference.counts.spec_blocks, 20,
+            "one speculative block per push, simd={simd}"
+        );
+    }
 }
 
 /// T5: a directed rounding mode at the call, or at creation, sends every push

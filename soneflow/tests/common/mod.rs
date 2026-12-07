@@ -145,3 +145,19 @@ pub fn require_avx2_or_skip(ctx: &str) -> bool {
     eprintln!("{ctx}: AVX2 not available; skipping");
     false
 }
+
+/// Returns true when NEON is available. When it is not: fails hard if the
+/// REQUIRE_NEON env var is set (CI anti-silent-skip gate), otherwise logs
+/// and returns false so the caller can skip.
+#[allow(dead_code)]
+pub fn require_neon_or_skip(ctx: &str) -> bool {
+    if soneflow::simd::neon_available() {
+        return true;
+    }
+    assert!(
+        std::env::var_os("REQUIRE_NEON").is_none(),
+        "{ctx}: REQUIRE_NEON is set but NEON is unavailable on this runner"
+    );
+    eprintln!("{ctx}: NEON not available; skipping");
+    false
+}

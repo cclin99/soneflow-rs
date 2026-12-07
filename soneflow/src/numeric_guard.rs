@@ -27,7 +27,7 @@
 //!   only): a hook that writes a stage's state makes that stage due. Rule d
 //!   (batch nonlinear decay): state seeded from the input
 //!   (`NlInit::MosqitoTail`) is due before its first use.
-#[cfg(all(test, target_arch = "x86_64"))]
+#[cfg(all(test, any(target_arch = "x86_64", target_arch = "aarch64")))]
 mod c4_tests;
 #[cfg(test)]
 pub(crate) mod test_env;
@@ -64,6 +64,28 @@ pub(crate) unsafe fn lanes_valid(
         );
     }
     _mm256_testz_si256(invalid, invalid) != 0
+}
+
+/// aarch64 form of [`lanes_valid`]: lanes 0 and 1 in `lo`, lanes 2 and 3 in
+/// `hi`; the same exact all-lane success test with integer operations only.
+///
+/// WP4b step B: a shell that accepts every value and exists in test builds
+/// only, so the aarch64 tests of the predicate compile and fail on their
+/// rejection asserts. Step C replaces the body and drops the `test` limit.
+///
+/// # Safety
+/// The caller must ensure NEON is available.
+#[cfg(all(test, target_arch = "aarch64"))]
+#[inline]
+#[target_feature(enable = "neon")]
+pub(crate) unsafe fn lanes_valid(
+    lo: std::arch::aarch64::float64x2_t,
+    hi: std::arch::aarch64::float64x2_t,
+    nonnegative: bool,
+    upper: f64,
+) -> bool {
+    let _ = (lo, hi, nonnegative, upper);
+    true
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

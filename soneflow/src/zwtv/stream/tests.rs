@@ -18,10 +18,7 @@ fn reset_matches_a_new_stream_on_every_backend() {
     let signal: Vec<f64> = (0..9_600)
         .map(|i| (i as f64 * 0.13).sin() * 0.05 * f64::from(i % 2400 < 1200))
         .collect();
-    let backends = [
-        false,
-        cfg!(target_arch = "x86_64") && crate::simd::use_avx2(),
-    ];
+    let backends = [false, crate::simd::use_avx2() || crate::simd::use_neon()];
     for simd in backends {
         let fresh = run(
             &mut ZwtvStream::with_backend(FieldType::Free, simd),
@@ -41,10 +38,7 @@ fn reset_matches_a_new_stream_on_every_backend() {
 fn product_hooks_match_an_empty_hook_schedule() {
     let mut signal: Vec<f64> = (0..9_600).map(|i| (i as f64 * 0.07).sin() * 0.2).collect();
     signal[3_001] = f64::NAN;
-    let backends = [
-        false,
-        cfg!(target_arch = "x86_64") && crate::simd::use_avx2(),
-    ];
+    let backends = [false, crate::simd::use_avx2() || crate::simd::use_neon()];
     let cap = ZwtvStream::max_frames_for_chunk(480);
     for simd in backends {
         let mut product = ZwtvStream::with_backend(FieldType::Free, simd);
@@ -140,7 +134,14 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
         let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
         let (k_ptr0, k_align) = s.tol.kernel_ptr_and_align();
         let (s_ptr0, s_align) = s.tol.shadow_ptr_and_align();
-        let expected_align = if simd { 32 } else { 8 };
+        // The SIMD state vectors: 32-byte AVX2 vectors on x86_64, 16-byte
+        // NEON vectors on aarch64.
+        let simd_align = if cfg!(target_arch = "aarch64") {
+            16
+        } else {
+            32
+        };
+        let expected_align = if simd { simd_align } else { 8 };
         assert_eq!(k_align, expected_align, "simd={simd}");
         assert_eq!(s_align, expected_align, "simd={simd}");
         assert_eq!(k_ptr0 % expected_align, 0, "kernel misaligned simd={simd}");
