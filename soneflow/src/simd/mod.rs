@@ -1,8 +1,13 @@
-//! Runtime choice between the AVX2+FMA and the scalar backend.
+//! Runtime choice between a SIMD backend and the scalar backend.
 //!
-//! Both backends give the same results within the documented tolerances; the
-//! scalar one is the fallback on CPUs without AVX2 and FMA. Forcing it lets a
-//! caller test or benchmark the fallback on any machine.
+//! The SIMD backends are AVX2+FMA on x86_64 and NEON on aarch64. The NEON
+//! backend is not enabled yet: until it is, [`neon_available`] always returns
+//! `false` and aarch64 runs the scalar backend.
+//!
+//! The AVX2+FMA and scalar backends give the same results within the
+//! documented tolerances; the scalar one is the fallback on CPUs without the
+//! SIMD backend's features. Forcing it lets a caller test or benchmark the
+//! fallback on any machine.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -22,8 +27,20 @@ pub fn avx2_available() -> bool {
     }
 }
 
+/// Whether this CPU supports NEON (detected at run time). Always `false` on
+/// targets other than aarch64. The NEON backend is not enabled yet, so this
+/// currently returns `false` on aarch64 too.
+#[inline]
+pub fn neon_available() -> bool {
+    false
+}
+
 /// Force the scalar backend for the whole process (`true`), or return to
 /// automatic selection (`false`).
+///
+/// The setting covers every SIMD backend: AVX2+FMA on x86_64 and NEON on
+/// aarch64 ([`use_avx2`] and [`use_neon`] both return `false` while it is
+/// set).
 ///
 /// Batch functions read the setting when they start; a `ZwtvStream` reads it
 /// once, in `ZwtvStream::new`, and keeps that backend. Changing it while
@@ -37,4 +54,11 @@ pub fn set_force_scalar(value: bool) {
 #[inline]
 pub fn use_avx2() -> bool {
     avx2_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
+}
+
+/// Whether a computation starting now uses the NEON backend:
+/// [`neon_available`] and not forced scalar by [`set_force_scalar`].
+#[inline]
+pub fn use_neon() -> bool {
+    neon_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
 }

@@ -47,7 +47,7 @@
 /// reach them through `soneflow::internals` (feature `internals`).
 ///
 /// ```
-/// use soneflow::simd::{avx2_available, set_force_scalar, use_avx2};
+/// use soneflow::simd::{avx2_available, neon_available, set_force_scalar, use_avx2, use_neon};
 /// use soneflow::{loudness_zwst, loudness_zwtv, ZwtvStream};
 /// ```
 ///

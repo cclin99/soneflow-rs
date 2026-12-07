@@ -57,8 +57,10 @@ fn soneflow::loudness_zwtv
 fn soneflow::sharpness_din_st
 fn soneflow::sharpness_din_tv
 fn soneflow::simd::avx2_available
+fn soneflow::simd::neon_available
 fn soneflow::simd::set_force_scalar
 fn soneflow::simd::use_avx2
+fn soneflow::simd::use_neon
 fn soneflow::sone2phon
 fn soneflow::zwtv_out_frames
 impl soneflow::DiagnosticSnapshotV1: Clone
