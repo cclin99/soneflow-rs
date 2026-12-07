@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # ubuntu-24.04-arm and macos-15 are aarch64: the scalar backend only.
+        # ubuntu-24.04-arm and macos-15 are aarch64: the NEON backend (WP4b).
         os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
     runs-on: ${{ matrix.os }}
     env:
@@ -26,12 +26,16 @@ jobs:
         working-directory: soneflow
     steps:
       - uses: actions/checkout@v6
-      # AVX2 must not be skipped silently on the x86_64 runners; the aarch64
-      # runners have no AVX2 backend, so the variable stays unset there.
+      # The SIMD backend must not be skipped silently: AVX2 on the x86_64
+      # runners, NEON on the aarch64 runners.
       - name: require AVX2 on x86_64
         if: runner.arch == 'X64'
         shell: bash
         run: echo "REQUIRE_AVX2=1" >> "$GITHUB_ENV"
+      - name: require NEON on aarch64
+        if: runner.arch == 'ARM64'
+        shell: bash
+        run: echo "REQUIRE_NEON=1" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -133,6 +137,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     env:
       HASH_GATE_DUMP_ONLY: "0"
+      REQUIRE_NEON: "1"
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable

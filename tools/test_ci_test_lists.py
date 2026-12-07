@@ -364,6 +364,7 @@ COV_GAMMA = "            --test gamma\n          # hash_gate"
 COV_FIRST = ("          cargo llvm-cov --no-report --release -p soneflow --features internals --lib \\\n"
              "            --test alpha --test beta \\\n")
 ARCH_NEEDS = "    needs: coverage-aarch64\n"
+COV_ARM_HEAD = "  coverage-aarch64:\n    runs-on: ubuntu-24.04-arm\n"
 CONTRACTS_TAIL = "      - run: python tools/contract_tests.py --lists test-lists\n"
 NEW_TOOL = ["tools/test_three.py"]
 NEW_PY = ["soneflow-py/tests/test_new.py"]
@@ -415,6 +416,9 @@ BYPASS_CASES = [
     ("defaults_run_flow_shell", [(TOOLS_HEAD, TOOLS_HEAD + '    defaults:\n      run: {shell: "echo {0}"}\n')],
      [], {2}),
     ("job_env_flow", [(TOOLS_HEAD, TOOLS_HEAD + '    env: {PYTHONOPTIMIZE: "1"}\n')], [], {2}),
+    # WP4b: REQUIRE_NEON joins the job env names; any other name is still rejected.
+    ("job_env_unlisted_name", [(COV_ARM_HEAD, COV_ARM_HEAD + '    env:\n      REQUIRE_NEON: "1"\n'
+                                '      REQUIRE_SVE: "1"\n')], [], {2}),
     ("strategy_flow", [(TEST_MATRIX, "    strategy: {matrix: {os: [ubuntu-latest]}}\n")], [], {2}),
     ("matrix_exclude", [(TEST_MATRIX, TEST_MATRIX + "        exclude:\n          - os: ubuntu-latest\n")], [], {2}),
     ("needs_unchecked_job", [(TOOLS_HEAD, TOOLS_HEAD + "    needs: semver\n")], [], {2}),
@@ -509,6 +513,8 @@ BYPASS_CASES = [
 
 # Plain forms the gate must keep accepting.
 ACCEPTED_CASES = [
+    ("job_env_require_neon", [(COV_ARM_HEAD, COV_ARM_HEAD + '    env:\n      HASH_GATE_DUMP_ONLY: "0"\n'
+                               '      REQUIRE_NEON: "1"\n')]),
     ("needs_flow_list_of_checked_job", [(ARCH_NEEDS, "    needs: [coverage-aarch64]\n")]),
     ("two_unittest_commands_in_one_step",
      [(UNITTEST_TWO, ""),

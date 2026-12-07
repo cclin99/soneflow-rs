@@ -138,7 +138,7 @@ IF_ASSIGN_RE = re.compile(r"if \[ -x (\S+) \]; then ([A-Za-z_]\w*)=(\S+); else (
 KEY_RE = re.compile(r"([a-z][a-z0-9-]*):(?:\s|$)")
 TOP_KEYS = {"name", "on", "jobs"}
 CHECKED_JOBS = ("test", "coverage-aarch64", "arch", "tools", "py")
-JOB_ENV = ("HASH_GATE_DUMP_ONLY", "REQUIRE_AVX2")
+JOB_ENV = ("HASH_GATE_DUMP_ONLY", "REQUIRE_AVX2", "REQUIRE_NEON")
 JOB_WORKDIR = {"test": "soneflow", "py": "soneflow-py"}
 # The keys of a checked job. A key in JOB_VALUES has its value on its own line,
 # in the one form given. A key in JOB_BLOCKS is alone on its line (no flow
