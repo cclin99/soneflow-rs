@@ -325,8 +325,10 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
         eprintln!("sharpness hash gate: dump only, not frozen");
         return;
     }
-    #[cfg(not(target_arch = "aarch64"))]
+    #[cfg(target_arch = "x86_64")]
     let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+    let sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
     #[cfg(target_arch = "x86_64")]
     if let Some(h) = sharpness_avx2 {
         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");

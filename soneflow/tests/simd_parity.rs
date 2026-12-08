@@ -70,6 +70,7 @@ fn bits(x: &[f64]) -> Vec<u64> {
 }
 
 /// The 48,000-sample ±0.01 LCG signal of the filter-bank comparison.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 fn simd_parity_signal() -> Vec<f64> {
     let mut state = 0x12345678u64;
     (0..48_000)
