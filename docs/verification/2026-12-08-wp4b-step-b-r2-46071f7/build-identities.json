@@ -1,0 +1,82 @@
+[
+  {
+    "command": "new-test-0",
+    "source": "repo",
+    "commit": "46071f745e82dc5c697222ffbbf5463d3d8f1980",
+    "target": "tmp\\target-r2-head",
+    "binary": "tmp\\target-r2-head\\debug\\deps\\soneflow-271ecca85583b40c.exe",
+    "size_bytes": 3481600,
+    "sha256": "2d691c80f756a4a8d30a04bee97b96ce35fe279f0fd0ee53f06d33b2ba5a78ea",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  },
+  {
+    "command": "new-test-1",
+    "source": "repo",
+    "commit": "46071f745e82dc5c697222ffbbf5463d3d8f1980",
+    "target": "tmp\\target-r2-head",
+    "binary": "tmp\\target-r2-head\\debug\\deps\\soneflow-bd5a0abb617f0320.exe",
+    "size_bytes": 3481600,
+    "sha256": "e9f969d0edb09b81b936e6e16868b5a37d1d914d84cdfa96267401d598ffabaf",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  },
+  {
+    "command": "hash-base-0",
+    "source": "tmp\\base-r2",
+    "commit": "ba5c85c31dbf341070acbde64316fae86f2734d4",
+    "target": "tmp\\target-r2-base",
+    "binary": "tmp\\target-r2-base\\debug\\deps\\hash_gate-8b797b2950d56488.exe",
+    "size_bytes": 1602560,
+    "sha256": "8c1386daef2ab33f1708c1fb1bdae1aa6c5d9eded4d717f5049688284506fd59",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  },
+  {
+    "command": "hash-base-1",
+    "source": "tmp\\base-r2",
+    "commit": "ba5c85c31dbf341070acbde64316fae86f2734d4",
+    "target": "tmp\\target-r2-base",
+    "binary": "tmp\\target-r2-base\\debug\\deps\\hash_gate-8b797b2950d56488.exe",
+    "size_bytes": 1602560,
+    "sha256": "8c1386daef2ab33f1708c1fb1bdae1aa6c5d9eded4d717f5049688284506fd59",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  },
+  {
+    "command": "hash-head-0",
+    "source": "repo",
+    "commit": "46071f745e82dc5c697222ffbbf5463d3d8f1980",
+    "target": "tmp\\target-r2-head",
+    "binary": "tmp\\target-r2-head\\debug\\deps\\hash_gate-8b797b2950d56488.exe",
+    "size_bytes": 1602560,
+    "sha256": "3bcf570ba41f1d76342ee164c289f26e25d84d26e65e738c3bdc41423a819730",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  },
+  {
+    "command": "hash-head-1",
+    "source": "repo",
+    "commit": "46071f745e82dc5c697222ffbbf5463d3d8f1980",
+    "target": "tmp\\target-r2-head",
+    "binary": "tmp\\target-r2-head\\debug\\deps\\hash_gate-8b797b2950d56488.exe",
+    "size_bytes": 1602560,
+    "sha256": "3bcf570ba41f1d76342ee164c289f26e25d84d26e65e738c3bdc41423a819730",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  },
+  {
+    "command": "mutation-counter-test",
+    "source": "tmp\\mutation-r2-counter",
+    "commit": "46071f745e82dc5c697222ffbbf5463d3d8f1980",
+    "target": "tmp\\target-r2-mutation-counter",
+    "binary": "tmp\\target-r2-mutation-counter\\debug\\deps\\soneflow-271ecca85583b40c.exe",
+    "size_bytes": 3480576,
+    "sha256": "3f262fca973d91564f1f3d7b2e43626cd1e611752715f771a19d99a203068222",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  },
+  {
+    "command": "mutation-backend-test",
+    "source": "tmp\\mutation-r2-backend",
+    "commit": "46071f745e82dc5c697222ffbbf5463d3d8f1980",
+    "target": "tmp\\target-r2-mutation-backend",
+    "binary": "tmp\\target-r2-mutation-backend\\debug\\deps\\soneflow-271ecca85583b40c.exe",
+    "size_bytes": 3481600,
+    "sha256": "2442a0849f96a98d6b93845c50d004d6242914dbbf45eeb810c558c4f60304f9",
+    "meaning": "hash of original compiled local executable; binary not delivered; distinct source/target binding validated from Running line"
+  }
+]

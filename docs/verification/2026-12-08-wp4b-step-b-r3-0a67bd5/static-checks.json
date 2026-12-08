@@ -1,0 +1,77 @@
+{
+  "hash_only_exact_decl_replacement": true,
+  "simd_only_exact_helper_cfg_insertion": true,
+  "aarch64_order": "Linux assertion mode: scalar :277; scalar tail :279-282; sharpness :299 -> :193-196; NEON guard :301 -> :207 -> common/mod.rs:157. macOS dump mode: :269 -> :207 -> common/mod.rs:157 before return. R3 changes after :327 are cfg-false on aarch64; full earlier flow identical to 46071f7. Static conclusion; not ARM execution.",
+  "test_attributes": [
+    {
+      "name": "automatic_dispatch_is_the_detected_simd_backend",
+      "attributes": "#[test]",
+      "line": 194
+    },
+    {
+      "name": "filter_bank_avx2_matches_scalar",
+      "attributes": "#[cfg(target_arch = \"x86_64\")]\n#[test]",
+      "line": 296
+    },
+    {
+      "name": "nl_loudness_avx2_matches_scalar",
+      "attributes": "#[cfg(target_arch = \"x86_64\")]\n#[test]",
+      "line": 313
+    },
+    {
+      "name": "filter_bank_neon_matches_scalar",
+      "attributes": "#[cfg(target_arch = \"aarch64\")]\n#[test]",
+      "line": 345
+    },
+    {
+      "name": "nl_loudness_neon_matches_scalar",
+      "attributes": "#[cfg(target_arch = \"aarch64\")]\n#[test]",
+      "line": 364
+    },
+    {
+      "name": "stream_simd_matches_scalar_end_to_end",
+      "attributes": "#[test]",
+      "line": 390
+    },
+    {
+      "name": "batch_simd_matches_scalar_end_to_end",
+      "attributes": "#[test]",
+      "line": 409
+    },
+    {
+      "name": "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64",
+      "attributes": "#[cfg(any(target_arch = \"x86_64\", target_arch = \"aarch64\"))]\n#[test]",
+      "line": 432
+    }
+  ],
+  "x86_set": [
+    "automatic_dispatch_is_the_detected_simd_backend",
+    "batch_simd_matches_scalar_end_to_end",
+    "filter_bank_avx2_matches_scalar",
+    "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64",
+    "nl_loudness_avx2_matches_scalar",
+    "stream_simd_matches_scalar_end_to_end"
+  ],
+  "aarch64_set": [
+    "automatic_dispatch_is_the_detected_simd_backend",
+    "batch_simd_matches_scalar_end_to_end",
+    "filter_bank_neon_matches_scalar",
+    "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64",
+    "nl_loudness_neon_matches_scalar",
+    "stream_simd_matches_scalar_end_to_end"
+  ],
+  "call_sites": [
+    {
+      "line": 303,
+      "cfg": "x86_64"
+    },
+    {
+      "line": 352,
+      "cfg": "aarch64"
+    },
+    {
+      "line": 447,
+      "cfg": "x86_64 or aarch64"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+worktree <WORK_DIR>/repo
+HEAD 0a67bd5d67324ece4b0626fc702ff0173cc382f5
+branch refs/heads/feat/neon
+
+worktree <WORK_DIR>/tmp/base
+HEAD 65b0eddacd9cde8cc4f1a0ca4b83ba2c80034893
+detached
+
+worktree <WORK_DIR>/tmp/base-r2
+HEAD ba5c85c31dbf341070acbde64316fae86f2734d4
+detached
+
+worktree <WORK_DIR>/tmp/mutation
+HEAD ba5c85c31dbf341070acbde64316fae86f2734d4
+detached
+
+worktree <WORK_DIR>/tmp/mutation-r2-backend
+HEAD 46071f745e82dc5c697222ffbbf5463d3d8f1980
+detached
+
+worktree <WORK_DIR>/tmp/mutation-r2-counter
+HEAD 46071f745e82dc5c697222ffbbf5463d3d8f1980
+detached
+
+worktree <WORK_DIR>/tmp/r3-baseline
+HEAD 65b0eddacd9cde8cc4f1a0ca4b83ba2c80034893
+detached
+
+worktree <WORK_DIR>/tmp/r3-previous
+HEAD 46071f745e82dc5c697222ffbbf5463d3d8f1980
+detached
+

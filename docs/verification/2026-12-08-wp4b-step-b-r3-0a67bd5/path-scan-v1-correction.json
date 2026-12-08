@@ -1,0 +1,17 @@
+{
+  "status": "audit tooling false positives; no product failure",
+  "first_finalize_exit": 1,
+  "candidate_count": 524,
+  "per_file_counts": {
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/logs/riscv-baseline-default.stdout.log": 111,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/logs/riscv-baseline-internals.stdout.log": 125,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/logs/riscv-head-default.stdout.log": 111,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/logs/riscv-head-internals.stdout.log": 125,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/riscv-baseline-default-diagnostics.json": 13,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/riscv-baseline-internals-diagnostics.json": 13,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/riscv-head-default-diagnostics.json": 13,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/riscv-head-internals-diagnostics.json": 13
+  },
+  "cause": "Raw-text regex treated JSON escaped relative/placeholder path separators as UNC and colon-backslash-n in compiler explanation strings as drive paths. Repository redact --check --strict was clean. Corrected scan decodes JSON values recursively and uses root/token boundaries; no compiler diagnostic is filtered or modified.",
+  "raw_candidate_report": "manual-path-review-v1.json"
+}

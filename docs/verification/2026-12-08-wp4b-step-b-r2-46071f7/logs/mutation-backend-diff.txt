@@ -1,0 +1,13 @@
+diff --git a/soneflow/src/zwtv/stream/sharpness_tests.rs b/soneflow/src/zwtv/stream/sharpness_tests.rs
+index 368faf8..88b96c9 100644
+--- a/soneflow/src/zwtv/stream/sharpness_tests.rs
++++ b/soneflow/src/zwtv/stream/sharpness_tests.rs
+@@ -1138,7 +1138,7 @@ fn stream_simd_specific_loudness_matches_scalar_end_to_end() {
+     for (name, signal) in e1_3_signals::end_to_end_signals() {
+         let ctx = format!("stream n_specific {name}");
+         let (scalar, _) = stream_specific_loudness(false, &signal);
+-        let (simd, blocks) = stream_specific_loudness(true, &signal);
++        let (simd, blocks) = stream_specific_loudness(false, &signal);
+         assert!(!scalar.is_empty(), "{ctx}: no scalar record");
+         assert!(!simd.is_empty(), "{ctx}: no SIMD record");
+         assert_eq!(simd.len(), scalar.len(), "{ctx}: record count");

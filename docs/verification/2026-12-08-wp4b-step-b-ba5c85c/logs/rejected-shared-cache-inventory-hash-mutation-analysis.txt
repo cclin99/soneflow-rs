@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<WORK_DIR>\tmp\summarize.py", line 31, in <module>
+    if __name__=='__main__':summaries()
+                            ^^^^^^^^^^^
+  File "<WORK_DIR>\tmp\summarize.py", line 20, in summaries
+    assert not mapped-new,(group,mapped-new)
+           ^^^^^^^^^^^^^^
+AssertionError: ('lib-0', {'zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite', 'zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits', 'zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence', 'zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits', 'zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons', 'zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields', 'zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl', 'zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported', 'zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag', 'zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector', 'zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr'})

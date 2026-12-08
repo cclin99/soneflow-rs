@@ -1,0 +1,597 @@
+[
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 25,
+          "column_start": 20,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 25,
+              "highlight_start": 20,
+              "text": "    let _restore = fpenv::Restore::capture();"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 25,
+          "column_start": 20,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 25,
+              "highlight_start": 20,
+              "text": "    let _restore = fpenv::Restore::capture();"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 25,
+          "column_start": 20,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 25,
+              "highlight_start": 20,
+              "text": "    let _restore = fpenv::Restore::capture();"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 14,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 14,
+              "highlight_start": 9,
+              "text": "        fpenv::set_rounding(mode);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 14,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 14,
+              "highlight_start": 9,
+              "text": "        fpenv::set_rounding(0);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 14,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 14,
+              "highlight_start": 9,
+              "text": "        fpenv::set_rounding(0);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 14,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 14,
+              "highlight_start": 9,
+              "text": "        fpenv::set_rounding(mode);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 14,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 14,
+              "highlight_start": 9,
+              "text": "        fpenv::set_rounding(0);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 14,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 14,
+              "highlight_start": 9,
+              "text": "        fpenv::set_rounding(mode);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 14,
+          "column_start": 9,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 14,
+              "highlight_start": 9,
+              "text": "        fpenv::set_rounding(0);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 18,
+          "column_start": 13,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 18,
+              "highlight_start": 13,
+              "text": "            fpenv::set_rounding(if created_in_mode { mode } else { 0 });"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 18,
+          "column_start": 13,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 18,
+              "highlight_start": 13,
+              "text": "            fpenv::set_rounding(mode);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "cannot find module or crate `fpenv` in this scope",
+      "spans": [
+        {
+          "column_end": 18,
+          "column_start": 13,
+          "expansion": null,
+          "file_name": "soneflow\\tests\\fp_environment.rs",
+          "is_primary": true,
+          "label": "use of unresolved module or unlinked crate `fpenv`",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 18,
+              "highlight_start": 13,
+              "text": "            fpenv::set_rounding(0);"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "E0433",
+        "explanation": "An undeclared crate, module, or type was used.\n\nErroneous code example:\n\n```compile_fail,E0433\nlet map = HashMap::new();\n// error: failed to resolve: use of undeclared type `HashMap`\n```\n\nPlease verify you didn't misspell the type/module's name or that you didn't\nforget to import it:\n\n```\nuse std::collections::HashMap; // HashMap has been imported.\nlet map: HashMap<u32, u32> = HashMap::new(); // So it can be used!\n```\n\nIf you've expected to use a crate name:\n\n```compile_fail\nuse ferris_wheel::BigO;\n// error: failed to resolve: use of undeclared module or unlinked crate\n```\n\nMake sure the crate has been added as a dependency in `Cargo.toml`.\n\nTo use a module from your current crate, add the `crate::` prefix to the path.\n"
+      }
+    }
+  },
+  {
+    "target": "fp_environment",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [],
+      "level": "failure-note",
+      "message": "For more information about this error, try `rustc --explain E0433`.",
+      "spans": [],
+      "code": null
+    }
+  },
+  {
+    "target": "soneflow",
+    "message": {
+      "$message_type": "diagnostic",
+      "children": [
+        {
+          "children": [],
+          "code": null,
+          "level": "note",
+          "message": "`-D dead-code` implied by `-D warnings`",
+          "spans": []
+        },
+        {
+          "children": [],
+          "code": null,
+          "level": "help",
+          "message": "to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`",
+          "spans": []
+        }
+      ],
+      "level": "error",
+      "message": "field `frames` is never read",
+      "spans": [
+        {
+          "column_end": 17,
+          "column_start": 8,
+          "expansion": null,
+          "file_name": "soneflow\\src\\zwtv\\stream\\env_tests.rs",
+          "is_primary": false,
+          "label": "field in this struct",
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 17,
+              "highlight_start": 8,
+              "text": "struct StreamRun {"
+            }
+          ]
+        },
+        {
+          "column_end": 11,
+          "column_start": 5,
+          "expansion": null,
+          "file_name": "soneflow\\src\\zwtv\\stream\\env_tests.rs",
+          "is_primary": true,
+          "label": null,
+          "suggested_replacement": null,
+          "suggestion_applicability": null,
+          "text": [
+            {
+              "highlight_end": 11,
+              "highlight_start": 5,
+              "text": "    frames: Vec<(u64, u64, u64, u32, u32)>,"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "code": "dead_code",
+        "explanation": null
+      }
+    }
+  }
+]

@@ -1,0 +1,19 @@
+   Compiling soneflow v0.4.0 (<WORK_DIR>\tmp\mutation\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.29s
+     Running unittests src\lib.rs (<WORK_DIR>\repo\target\debug\deps\soneflow-271ecca85583b40c.exe)
+
+running 1 test
+
+thread 'zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units' (4532) panicked at soneflow\src\zwtv\batch_checked\tests.rs:208:5:
+levels ran no SIMD unit: TolDispatchCounts { scalar_qualified: 0, scalar_unqualified: 0, simd_qualified: 0, simd_unqualified: 0, scalar_fast_blocks: 0, scalar_cold_replays: 0, simd_fast_blocks: 7, simd_cold_replays: 0, nl_scalar_qualified: 1, nl_scalar_unqualified: 0, nl_scalar_fast_frames: 64, nl_scalar_entry_fallbacks: 0, nl_simd_qualified: 5, nl_simd_unqualified: 0, nl_simd_fast_frames: 320, nl_simd_entry_fallbacks: 0, slopes_qualified: 0, slopes_unqualified: 0, slopes_unqual_validated: 0, tw_qualified: 0, tw_unqualified: 0, tw_fast_frames: 0, tw_entry_fallbacks: 0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units ... FAILED
+
+failures:
+
+failures:
+    zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--lib`

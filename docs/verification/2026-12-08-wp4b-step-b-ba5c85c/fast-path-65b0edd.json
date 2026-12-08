@@ -1,0 +1,122 @@
+[
+  {
+    "path": "soneflow/src/zwtv/batch_checked/env_tests.rs",
+    "line": 186,
+    "test": "worker_environment_decides_each_batch_unit"
+  },
+  {
+    "path": "soneflow/src/zwtv/batch_checked/env_tests.rs",
+    "line": 224,
+    "test": "flushing_worker_takes_every_batch_fast_path_bit_exactly"
+  },
+  {
+    "path": "soneflow/src/zwtv/batch_checked/tests.rs",
+    "line": 203,
+    "test": "order1_batch_tol_dispatch_counters_and_precedence"
+  },
+  {
+    "path": "soneflow/src/zwtv/batch_checked/tests.rs",
+    "line": 389,
+    "test": "order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+  },
+  {
+    "path": "soneflow/src/zwtv/batch_checked/tests.rs",
+    "line": 566,
+    "test": "order5_batch_hooks_snapshots_due_cd_and_ie_case1"
+  },
+  {
+    "path": "soneflow/src/zwtv/batch_checked/tests.rs",
+    "line": 1002,
+    "test": "order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/env_tests.rs",
+    "line": 149,
+    "test": "directed_rounding_at_call_or_creation_falls_back"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/env_tests.rs",
+    "line": 184,
+    "test": "enabled_trap_falls_back"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/env_tests.rs",
+    "line": 223,
+    "test": "cold_replay_starts_from_the_block_entry_flags"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/env_tests.rs",
+    "line": 269,
+    "test": "cold_replay_in_a_later_block_starts_from_that_block_entry_flags"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 335,
+    "test": "t6_qualified_and_checked_environments_write_the_same_bits"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 369,
+    "test": "t6_cold_replay_keeps_loudness_and_the_sharpness_rules"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 400,
+    "test": "t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 490,
+    "test": "t6_push_checks_run_first_in_order_and_change_nothing"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 640,
+    "test": "t6_flush_checks_run_first_in_order_and_change_nothing"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 806,
+    "test": "t7_sharpness_calls_leave_loudness_unchanged_through_faults"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 864,
+    "test": "t7b_only_sharpness_calls_compute_specific_loudness"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 950,
+    "test": "t9_extreme_inputs_and_the_premises_of_the_overflow_bound"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/tests.rs",
+    "line": 77,
+    "test": "order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/tests.rs",
+    "line": 191,
+    "test": "order4_downstream_restart_flush_and_due_ab"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/tests.rs",
+    "line": 482,
+    "test": "ac2_d1_catches_post_last_emission_tol_fault"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/tests.rs",
+    "line": 524,
+    "test": "ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/tests.rs",
+    "line": 568,
+    "test": "order5_stream_hooks_and_due_rule_c"
+  },
+  {
+    "path": "soneflow/src/zwtv/stream/tests.rs",
+    "line": 745,
+    "test": "order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+  }
+]

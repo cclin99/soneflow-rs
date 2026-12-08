@@ -1,0 +1,17 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src\lib.rs (<WORK_DIR>\tmp\target-base\debug\deps\soneflow-271ecca85583b40c.exe)
+
+running 10 tests
+test zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_nonnegative_flag ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_fault_vector ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::lowest_lane_wins_across_all_persistent_fields ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c4_field_first_selection_is_not_lane_precedence ... ok
+test zwtv::nonlinear_decay::avx2::checked_tests::lowest_lane_in_either_persistent_field_is_reported ... ok
+test zwtv::nonlinear_decay::avx2::checked_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok
+test zwtv::nonlinear_decay::avx2::checked_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::normal_vector_updates_keep_all_lane_bits ... ok
+test zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.08s
+

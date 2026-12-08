@@ -1,0 +1,186 @@
+
+FILE soneflow/src/numeric_guard/test_env.rs
+368: 
+369: /// Whether this CPU can run the SIMD kernels that `--lib` tests call
+370: /// directly: AVX2 and FMA on x86_64, NEON on aarch64. It asks the hardware,
+371: /// not the dispatch switch (`crate::simd::use_*`), so a kernel test runs even
+372: /// while the dispatch to that kernel is still off. When the feature is
+373: /// missing and `REQUIRE_AVX2` (x86_64) or `REQUIRE_NEON` (aarch64) is set,
+374: /// the test fails instead of being skipped silently.
+375: #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+376: pub(crate) fn require_simd_or_skip(ctx: &str) -> bool {
+377:     #[cfg(target_arch = "x86_64")]
+378:     let (available, variable, feature) = (
+379:         std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma"),
+380:         "REQUIRE_AVX2",
+381:         "AVX2 and FMA",
+382:     );
+383:     #[cfg(target_arch = "aarch64")]
+384:     let (available, variable, feature) = (
+385:         std::arch::is_aarch64_feature_detected!("neon"),
+386:         "REQUIRE_NEON",
+387:         "NEON",
+388:     );
+389:     if available {
+390:         return true;
+391:     }
+392:     assert!(
+393:         std::env::var_os(variable).is_none(),
+394:         "{ctx}: {variable} is set but this CPU has no {feature}"
+395:     );
+396:     eprintln!("{ctx}: this CPU has no {feature}; skipping");
+397:     false
+398: }
+
+FILE soneflow/src/zwtv/stream/tol_stage.rs
+340: }
+341: 
+342: impl TolKernel {
+343:     fn new_pair(simd: bool) -> (Self, Self) {
+344:         #[cfg(not(target_arch = "x86_64"))]
+345:         let _ = simd;
+346:         #[cfg(target_arch = "x86_64")]
+347:         if simd {
+348:             let kernel = Box::new(std::array::from_fn(|group| unsafe {
+349:                 TolGroupState::new(group)
+350:             }));
+351:             let shadow = Box::new(std::array::from_fn(|group| unsafe {
+352:                 kernel[group].copy_exact()
+353:             }));
+354:             return (Self::Avx2(kernel), Self::Avx2(shadow));
+355:         }
+356:         let kernel = Box::new(std::array::from_fn(TolBandState::new));
+357:         let shadow = Box::new(std::array::from_fn(|band| kernel[band].copy_exact()));
+358:         (Self::Scalar(kernel), Self::Scalar(shadow))
+359:     }
+360: 
+
+FILE soneflow/src/zwtv/stream/sharpness_tests.rs
+193:     }
+194: 
+195:     fn push(&mut self, stream: &mut ZwtvStream, chunk: &[f64], api: Api) -> usize {
+196:         match api {
+197:             Api::Legacy => stream.push(black_box(chunk), &mut self.out),
+198:             Api::Quality => stream
+199:                 .push_with_quality(black_box(chunk), &mut self.out, &mut self.quality)
+200:                 .unwrap(),
+201:             Api::Sharpness => stream
+202:                 .push_with_sharpness_din(
+203:                     black_box(chunk),
+204:                     &mut self.out,
+205:                     &mut self.quality,
+206:                     &mut self.s,
+207:                 )
+208:                 .unwrap(),
+209:         }
+210:     }
+211: 
+212:     fn flush(&mut self, stream: &mut ZwtvStream, api: Api) -> usize {
+213:         match api {
+214:             Api::Legacy => stream.flush(&mut self.out),
+215:             Api::Quality => stream
+216:                 .flush_with_quality(&mut self.out, &mut self.quality)
+217:                 .unwrap(),
+218:             Api::Sharpness => stream
+219:                 .flush_with_sharpness_din(&mut self.out, &mut self.quality, &mut self.s)
+220:                 .unwrap(),
+221:         }
+222:     }
+223: }
+224: 
+225: /// Push `signal` in `chunk`-sample chunks through `api` into `run`.
+226: fn push_all(stream: &mut ZwtvStream, signal: &[f64], chunk: usize, api: Api, run: &mut Run) {
+227:     let cap = ZwtvStream::max_frames_for_chunk(chunk);
+228:     let mut buffers = Buffers::new((cap, cap, cap));
+229:     for part in signal.chunks(chunk) {
+230:         let written = buffers.push(stream, part, api);
+231:         run.collect(api, written, &buffers);
+232:     }
+233: }
+234: 
+235: /// Flush through `api` into `run` and take the diagnostic snapshot.
+236: fn flush_into(stream: &mut ZwtvStream, api: Api, run: &mut Run) {
+237:     let mut buffers = Buffers::new((2, 2, 2));
+238:     let written = buffers.flush(stream, api);
+239:     run.collect(api, written, &buffers);
+240:     run.diag = Some(stream.diagnostics());
+241: }
+242: 
+243: fn run_api(stream: &mut ZwtvStream, signal: &[f64], chunk: usize, api: Api) -> Run {
+244:     let mut run = Run::default();
+245:     push_all(stream, signal, chunk, api, &mut run);
+246:     flush_into(stream, api, &mut run);
+247:     run
+248: }
+249: 
+
+FILE soneflow/tests/common/mod.rs
+21: pub fn run_chunked(
+22:     signal: &[f64],
+23:     chunks: impl Iterator<Item = usize>,
+24: ) -> Vec<soneflow::StreamFrame> {
+25:     let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);
+26:     let mut out = vec![
+27:         soneflow::StreamFrame::default();
+28:         soneflow::ZwtvStream::max_frames_for_chunk(signal.len())
+29:     ];
+30:     let mut got = Vec::new();
+31:     let mut pos = 0;
+32:     for size in chunks.chain(std::iter::repeat(480)) {
+33:         if pos >= signal.len() {
+34:             break;
+35:         }
+36:         let end = (pos + size).min(signal.len());
+37:         let n = stream.push(&signal[pos..end], &mut out);
+38:         got.extend_from_slice(&out[..n]);
+39:         pos = end;
+40:     }
+41:     let n = stream.flush(&mut out);
+42:     got.extend_from_slice(&out[..n]);
+43:     got
+44: }
+
+FILE soneflow/tests/simd_parity.rs
+386: 
+387: /// E1.3: the stream on the SIMD backend against the forced scalar backend,
+388: /// total loudness per frame, at the filter-bank tolerance.
+389: #[test]
+390: fn stream_simd_matches_scalar_end_to_end() {
+391:     if !simd_backend_or_skip("stream_simd_matches_scalar_end_to_end") {
+392:         return;
+393:     }
+394:     for (name, sig) in end_to_end_signals() {
+395:         let (scalar, simd) = scalar_then_simd(|| {
+396:             common::run_chunked(&sig, std::iter::empty())
+397:                 .iter()
+398:                 .map(|frame| frame.n)
+399:                 .collect::<Vec<f64>>()
+400:         });
+401:         assert!(!scalar.is_empty(), "{name}");
+402:         report_and_assert_close(&simd, &scalar, 1e-10, 1e-12, &format!("stream n {name}"));
+403:     }
+404: }
+405: 
+406: /// E1.3: the batch `loudness_zwtv` on the SIMD backend against the forced
+407: /// scalar backend, total and specific loudness, at the filter-bank tolerance.
+408: #[test]
+409: fn batch_simd_matches_scalar_end_to_end() {
+410:     if !simd_backend_or_skip("batch_simd_matches_scalar_end_to_end") {
+411:         return;
+412:     }
+413:     for (name, sig) in end_to_end_signals() {
+414:         let (scalar, simd) =
+415:             scalar_then_simd(|| soneflow::loudness_zwtv(&sig, FS, FieldType::Free).unwrap());
+416:         report_and_assert_close(&simd.n, &scalar.n, 1e-10, 1e-12, &format!("batch n {name}"));
+417:         report_and_assert_close(
+418:             &simd.n_specific,
+419:             &scalar.n_specific,
+420:             1e-10,
+421:             1e-12,
+422:             &format!("batch n_specific {name}"),
+423:         );
+424:     }
+425: }
+426: 
+427: /// E1.1 across architectures: the SIMD filter bank's output hash for the P1
+428: /// signals and the LCG signal. P3 found NEON on Linux aarch64 and AVX2 on

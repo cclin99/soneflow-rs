@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running tests\hash_gate.rs (<WORK_DIR>\tmp\target-r2-base\debug\deps\hash_gate-8b797b2950d56488.exe)
+
+running 1 test
+scalar: n=0xa5c169e50eb05414 spec=0x63a0952e4d8f6bea time=0xf076bcb342595537
+scalar mosqito_tail: n=0x3b2600d6861db12e spec=0x63fb11bfc7004645 time=0xf076bcb342595537
+avx2: n=0x0ea36644a71c49e0 spec=0x316e5578a19148d7 time=0xf076bcb342595537
+avx2 mosqito_tail: n=0xb6ce4544b62cd31e spec=0x8cc468510ee4babf time=0xf076bcb342595537
+sharpness scalar: st=0x4304f899364ff4cf tv=0xcda358167dac76d7 tv_tail=0x5a431d6858b6489d
+sharpness avx2: st=0x4304f899364ff4cf tv=0x1f0a9c4e042a7bc7 tv_tail=0xf385060bc18bc897
+hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)
+test zwtv_backend_hashes_match_frozen_snapshot ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
+

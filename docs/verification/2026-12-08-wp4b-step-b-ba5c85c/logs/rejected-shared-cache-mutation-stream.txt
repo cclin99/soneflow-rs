@@ -1,0 +1,28 @@
+   Compiling soneflow v0.4.0 (<WORK_DIR>\tmp\mutation\soneflow)
+warning: function `record_simd_fast_block` is never used
+   --> soneflow\src\zwtv\stream\test_stream_hooks.rs:238:15
+    |
+238 | pub(super) fn record_simd_fast_block() {
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `soneflow` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.64s
+     Running unittests src\lib.rs (<WORK_DIR>\repo\target\debug\deps\soneflow-271ecca85583b40c.exe)
+
+running 1 test
+
+thread 'zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks' (25724) panicked at soneflow\src\zwtv\stream\tests.rs:93:5:
+the automatic stream backend ran no SIMD fast-path block
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks ... FAILED
+
+failures:
+
+failures:
+    zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `--lib`

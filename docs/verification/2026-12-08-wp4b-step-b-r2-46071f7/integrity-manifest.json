@@ -1,0 +1,493 @@
+{
+  "schema": 1,
+  "path_base": "audit workspace root",
+  "hash_meaning": "final redacted delivery bytes; original input/source/binary hashes retain separate meanings in their own inventories",
+  "excluded_only": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/integrity-manifest.json",
+  "files": [
+    {
+      "path": "delivery/ASTRA-DONE-r2.md",
+      "size_bytes": 2169,
+      "sha256": "df7e16e73f5fe5ab126c054d78b2d8b54eb82e20bb48b390390e219af71a95b5"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/audit-method/r2_build_identity.py",
+      "size_bytes": 1233,
+      "sha256": "487c0b555cbd1546ae626ade3d44ec23dba788c82c820ef7a89e20f2b01b5790"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/audit-method/r2_init.py",
+      "size_bytes": 1011,
+      "sha256": "3c5aab3d37c1c5cb01f9742d1ad8bcb2a59cb78bab679b62ee9fdced3cac3b76"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/audit-method/r2_normalize.py",
+      "size_bytes": 2038,
+      "sha256": "1135da4288b45988c750db7e4e9946a4b71f3ab7c3e1612f2895f211ed69b0e2"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/audit-method/r2_p6base.py",
+      "size_bytes": 1966,
+      "sha256": "16a8425d22caf0f4562a41191b99306c26318fd0751363da25c332b53c9d90b3"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/audit-method/r2_run.py",
+      "size_bytes": 3320,
+      "sha256": "e57514de6fd7ded9cea073b2c342f8c730f5a5f3033679a303c83d2d0e835175"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/audit-method/r2_secondary.py",
+      "size_bytes": 4227,
+      "sha256": "d560e7445893f02098ae46a58c504c97ddb226f784e472b11c28542b7b74cd98"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/audit-method/r2_static.py",
+      "size_bytes": 3713,
+      "sha256": "cd34ed19ee3226ab95b14dcf250358a4efc76cffbdf69c0468d5aa41426f25b2"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/build-identities.json",
+      "size_bytes": 4113,
+      "sha256": "bdcf6d32d6bc530287bd167a209cc0c5115b6bbc542dbbbed03e193e5089fe0a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/commands.jsonl",
+      "size_bytes": 20494,
+      "sha256": "a6f0dc6a2c895c3441e16609f47787cb8b4517a576b098eef7212e9c2050c85d"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/delivery-audit.md",
+      "size_bytes": 1930,
+      "sha256": "46a4493f109ef4cbd2883536bf239da1edf382c1a089e9f6a7e40ed5208fcb05"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/e1-3-metrics.txt",
+      "size_bytes": 1041,
+      "sha256": "e30ef8c8dfd8f2a5ef29402abc136a214048201b9bf34b5b66298bb5431513c3"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/environment-note.txt",
+      "size_bytes": 244,
+      "sha256": "2e96b5f0b89a3089b92bc79b464ef717f71854d8727a0686b6221ece1b28b3b1"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/exit-codes.md",
+      "size_bytes": 3744,
+      "sha256": "23f0281635aa3a83fb26fb360dcd5eee489e3bb9736777201025254dcadd5ff2"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/final-preservation.json",
+      "size_bytes": 15633,
+      "sha256": "432d5f82e8ea312c5b7d105d7bef4948156910cbb8e6ff9c855fb1be797127b9"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-comparison-v1.json",
+      "size_bytes": 587,
+      "sha256": "2a70beddd48b5ae27aa2372f65a33314f5388e9d199eb0cade344c2a8dbf47ed"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-comparison.json",
+      "size_bytes": 977,
+      "sha256": "2913860dc2328d34baf408842b1423287bb2aeaea7b8585450ce7e2bb4b8a1e9"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-0.diff",
+      "size_bytes": 214,
+      "sha256": "dd250de15038ddeb2ce547d2106070152acd8758cbd19c0520786c4e09d13f2a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-1.diff",
+      "size_bytes": 214,
+      "sha256": "dd250de15038ddeb2ce547d2106070152acd8758cbd19c0520786c4e09d13f2a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-v2-0.diff",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-v2-1.diff",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-v2-base-0.txt",
+      "size_bytes": 822,
+      "sha256": "018a8fff5b79b5442f26de154a03e84ece3e3004d77d1afcc02a686a6b5f27b3"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-v2-base-1.txt",
+      "size_bytes": 792,
+      "sha256": "8cccb3d4a08a855cd303ffde43b9af3673a920656c451b50e8d78a3c83957fae"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-v2-head-0.txt",
+      "size_bytes": 822,
+      "sha256": "018a8fff5b79b5442f26de154a03e84ece3e3004d77d1afcc02a686a6b5f27b3"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-normalized-v2-head-1.txt",
+      "size_bytes": 792,
+      "sha256": "8cccb3d4a08a855cd303ffde43b9af3673a920656c451b50e8d78a3c83957fae"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-program-base-0.txt",
+      "size_bytes": 646,
+      "sha256": "2c44495c0f8b83e4af9f3fe9dbabb339a3ce107f7111776227d29ab2db96bd90"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-program-base-1.txt",
+      "size_bytes": 616,
+      "sha256": "5dc257ff57569c6fc8b65ed4cfd28353dab93ebe1d4da30f298c7bb620014e33"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-program-head-0.txt",
+      "size_bytes": 646,
+      "sha256": "2c44495c0f8b83e4af9f3fe9dbabb339a3ce107f7111776227d29ab2db96bd90"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-program-head-1.txt",
+      "size_bytes": 616,
+      "sha256": "5dc257ff57569c6fc8b65ed4cfd28353dab93ebe1d4da30f298c7bb620014e33"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-raw-0.diff",
+      "size_bytes": 3684,
+      "sha256": "c08c3869b4e0412877bbe814a3d8a03abaf4a4b59e8410ab27c3a86f3aaac72d"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/hash-raw-1.diff",
+      "size_bytes": 566,
+      "sha256": "3a4faece82d7190941874c576d952d3bc920672d3dd28a4dd0aeefe6620b539e"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/initial-hashes.json",
+      "size_bytes": 24511,
+      "sha256": "6a07c8b8cbfcedfd482d08334136cf92d006b50c00ba60870938f23864ac31c3"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/arch.txt",
+      "size_bytes": 561,
+      "sha256": "b604cd2c943139fca485d82719805e782fde22e2c5fc3a1f66d144fb4fa94ea5"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/base-worktree.txt",
+      "size_bytes": 2967,
+      "sha256": "68b3a5209b03f0d3c3868d12797c10eb36cf49b444e6dee918868dd00a739d2a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/ci-lists.txt",
+      "size_bytes": 242,
+      "sha256": "d123aeaadda13dcf8d37277a4164aeebddfc4556dfe094db7b8328a198ba27b5"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-apple-darwin-0-all-targets.txt",
+      "size_bytes": 1433,
+      "sha256": "6167cd524641cd121081830a6a5f6ec9e0310adba92bf19b005e0d0f29e8a583"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-apple-darwin-0-lib.txt",
+      "size_bytes": 214,
+      "sha256": "78977b3888c28d5fee1acc5bd430d02d00fdced6e072d735339f1bacdb235612"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-apple-darwin-1-all-targets.txt",
+      "size_bytes": 128,
+      "sha256": "1174ca986c2869e9086d744a93aab841c01f5225a523b4e2950b19a5f28722ad"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-apple-darwin-1-lib.txt",
+      "size_bytes": 128,
+      "sha256": "0044127651c760219b7db2cecdc2f5944f94d8a834a7c8f8da967c3d2d2c9f53"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-unknown-linux-gnu-0-all-targets.txt",
+      "size_bytes": 1691,
+      "sha256": "42b3f113b8d9664f1632c985ab53c84369938a269ea4fad395a2eca3c7810ec5"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-unknown-linux-gnu-0-lib.txt",
+      "size_bytes": 331,
+      "sha256": "822fcac3287823dc3e800c1993a7ea93fdbdaf5fcbbadc99a6715a6e266932c1"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-unknown-linux-gnu-1-all-targets.txt",
+      "size_bytes": 128,
+      "sha256": "024f4efe9c839f3fcfa672da0e6a568e17781314e7d889159458b5f815e64142"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-aarch64-unknown-linux-gnu-1-lib.txt",
+      "size_bytes": 128,
+      "sha256": "dd44e103a1844027318fe1c2fee4b44ae8a94c340a9a7bf51af9ccc04d8524f7"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-host-0-all-targets.txt",
+      "size_bytes": 1763,
+      "sha256": "bdfcf555c4993784f639a5c444aaee6737872cd1caa8f10d4332c9cad9306065"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-host-0-lib.txt",
+      "size_bytes": 276,
+      "sha256": "132605b69dac1a2dbf01987b1b40273ca3af63494f8de3a41003d02667940b07"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-host-1-all-targets.txt",
+      "size_bytes": 128,
+      "sha256": "ed305db5985a00c2031cb2eefa0de9e04ff7760734bbf8b2a7b43ab31a2c9ab7"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/clippy-host-1-lib.txt",
+      "size_bytes": 128,
+      "sha256": "6ed9cbe831e9187105e080d8988af18f1a35e678b81e3ebb72dcc1bebaeefc86"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/commits.txt",
+      "size_bytes": 345,
+      "sha256": "5f0cf90d431b77a3ef174325fa11c7b5f5de72b03a8fa4283b3f30759b3e53a0"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/diff.txt",
+      "size_bytes": 14898,
+      "sha256": "835568595b653e34259cce5de326d5c36477f3de6a28c1eb5b95cc16196da788"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/fmt.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/fnmetrics.txt",
+      "size_bytes": 1941,
+      "sha256": "a9cc68e8b2a5a9239561934057b5b4e3d47bb4f55c98ff4e8937fe424f4cce8f"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/hash-base-0.txt",
+      "size_bytes": 2681,
+      "sha256": "140cd6df4ed21b45495d54741da2be0fa68f8dae96dc22f175629ff884a1510d"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/hash-base-1.txt",
+      "size_bytes": 954,
+      "sha256": "bcf73f208f184a3a852d4fe453504e16bc3c897207e24d8c2df5e51995c61f35"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/hash-head-0.txt",
+      "size_bytes": 2470,
+      "sha256": "f6c8a91af1f9377b36b284514b131182446f5ce2ee6a96f343b1b587325d491d"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/hash-head-1.txt",
+      "size_bytes": 1008,
+      "sha256": "eb508c9485aa8dd3817dc2022bca443c496b07bee4ccc68a36b8bc37c37456b3"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/head.txt",
+      "size_bytes": 41,
+      "sha256": "98e7fe9acc3e62da2100532ad8cd3ee8b512b7b61ec870b640c8a81c36ce521b"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/integration-internals.txt",
+      "size_bytes": 6097,
+      "sha256": "c2d54655cce6ceca562e6ebf2814f985f3b48029834ff47c09ba12f2311b64e0"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/integration-plain.txt",
+      "size_bytes": 5344,
+      "sha256": "d966258b366fd60d3dcd8c0eacc4527d4e5f14e81e25451543dcf73ff5657d4c"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/lib-0.txt",
+      "size_bytes": 17176,
+      "sha256": "bff5e4387d30d8f603d366613324cfddf5ab3a19102179cfbe52e88ddaefaaec"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/lib-1.txt",
+      "size_bytes": 17176,
+      "sha256": "f7bee1830fbeb974dc5061f0a70a7d136e37e4dc34a72153c1557d6c05576b81"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/module-graph.txt",
+      "size_bytes": 7558,
+      "sha256": "e6f2b0b791fbe63c29c1d067df5ea919ca6f920e6843e499e9b439c886f21c4f"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/mutation-backend-diff.txt",
+      "size_bytes": 846,
+      "sha256": "912c17dfd1e4eac20d30bca78303e13aee6f697624519e839c396c22eb90df79"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/mutation-backend-test.txt",
+      "size_bytes": 2760,
+      "sha256": "f6796c4cd2fb2adbe8a175f38f88da4e429a47f425154901c1868cc4b618035c"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/mutation-backend-worktree.txt",
+      "size_bytes": 2890,
+      "sha256": "381657c2cd5346037c9fcff9bb42dc56e3e60220e87332ca4edfa761952d50cd"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/mutation-counter-diff.txt",
+      "size_bytes": 688,
+      "sha256": "b5d1cfed7c98e29adbde8b6ae264804c7c5ef930f932866716757517cbedc5a1"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/mutation-counter-test.txt",
+      "size_bytes": 3116,
+      "sha256": "3c4ea1c809e324f4a4202705f589a65fcc4e678fa21bb4ecdac667f2976a3027"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/mutation-counter-worktree.txt",
+      "size_bytes": 2890,
+      "sha256": "0bd5a93670927b98fbe90504060ce1559010e3d411544d640f816fec4b4cba1e"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/new-test-0.txt",
+      "size_bytes": 624,
+      "sha256": "d009108a41fc1a37b6f6e5e03bc24b6c2637f85c24a1e2f7143758c5ca36b3ba"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/new-test-1.txt",
+      "size_bytes": 624,
+      "sha256": "8a0291859195d77b94b4c785bea573955ffebc1bde3bb2253f3d34b42f6bff38"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/p6-base-projection.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/p6-projection.txt",
+      "size_bytes": 404,
+      "sha256": "ae6924636b65a444bf8d1a1d45141c5b9d980c854564ba512bda76881cfe766b"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/protected.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/public-api.txt",
+      "size_bytes": 28,
+      "sha256": "65c42377c2909fc68399271b50d21a0fe3d60cf935b8a4098df8ecfdd532616a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/receipt-redact-check.txt",
+      "size_bytes": 8,
+      "sha256": "f2cdfd9ca6bb341ce6999d00cedb775811e4c3374e5bfe94e9826d86294302ee"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/receipt-redact-write.txt",
+      "size_bytes": 20,
+      "sha256": "88e07bc9e9149b734f83dd453df99ac1aa998957ef7156923a50bf72d8c49107"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/redact-check.txt",
+      "size_bytes": 8,
+      "sha256": "f2cdfd9ca6bb341ce6999d00cedb775811e4c3374e5bfe94e9826d86294302ee"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/redact-final-check.txt",
+      "size_bytes": 8,
+      "sha256": "f2cdfd9ca6bb341ce6999d00cedb775811e4c3374e5bfe94e9826d86294302ee"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/redact-write.txt",
+      "size_bytes": 3490,
+      "sha256": "53b6f56a99989e3a3e28191526b35b00ebc9467b66a118594041ac38906c3d4c"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/rustc.txt",
+      "size_bytes": 194,
+      "sha256": "341fed434cf52bd9ba5ab2f3507dbd943a2062212028574e529fc3e7e5ecd7a8"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/stat.txt",
+      "size_bytes": 311,
+      "sha256": "3b191cd6e99f9e5f2e3e907961e07506708ea226f2a197ba0250dd1bb04d2336"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/status-final.txt",
+      "size_bytes": 109,
+      "sha256": "48dd0f90b624f8c14c947750a9ff6c94982b8e8de511b3a6bc6449fd7e27352d"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/status-initial.txt",
+      "size_bytes": 109,
+      "sha256": "48dd0f90b624f8c14c947750a9ff6c94982b8e8de511b3a6bc6449fd7e27352d"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/targets.txt",
+      "size_bytes": 96,
+      "sha256": "5742907568bc9db0f16dd73f8d4fcc701502460afd20915d50c3d82229f190be"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/logs/tracked-final.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/manual-path-review.json",
+      "size_bytes": 979,
+      "sha256": "ee50e76991d76befdac55ca15233a3b4639a83eeec0c74a3f43ee082853c48d1"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/p6-base-projection.rs",
+      "size_bytes": 384,
+      "sha256": "5415d99e9a0590a454530d15f806a09120079ce0c68e81acbf6ed0fe9f4dec6a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/p6-projection.rs",
+      "size_bytes": 785,
+      "sha256": "d65fff2dcadbf34b6e65a50dcd1c342b3525ef2f732cb8f88747e7f2d1d3880a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/probe-decisions.md",
+      "size_bytes": 1183,
+      "sha256": "99501a82012e7b0ecbac27580a68edce3b500d6e890f138f5ab9c227367d67ab"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/receipt-correction.md",
+      "size_bytes": 620,
+      "sha256": "e6f217da9122b59ff5d9a9124e1875c9cd546316f76c8598426feaf840d249d6"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/red-list-audit.json",
+      "size_bytes": 674,
+      "sha256": "6743cedf9800150bedd267994206c05b59bd70acd5c0ccb66e29d76d50e45b4a"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/report.md",
+      "size_bytes": 10635,
+      "sha256": "b6b56415ff10495025fdad2ad9bf901868257aa89e05cd9edddcdd316902ffb3"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/report.zh-TW.md",
+      "size_bytes": 10471,
+      "sha256": "7adbc622c86c7dcfe2a1aabb38dd2cb175f625d92473af9e123654a6a0f16cf6"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/source-hashes.json",
+      "size_bytes": 1200,
+      "sha256": "ebea8f59df6c692ec28e217b663a9bf24d5145d25da89412f1a496717068a9c5"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/source-review-excerpts.txt",
+      "size_bytes": 30087,
+      "sha256": "7301968a43066d49512ce50b24ed76da1611ce3b48dfae6aa024ce11985667b9"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/source-review-supplement.txt",
+      "size_bytes": 7585,
+      "sha256": "d33981edfb607e8bc1b0b484aa3c3701f68eadafc622634f8cbd6bc76204c046"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/static-checks.json",
+      "size_bytes": 286,
+      "sha256": "c8c04a778d21442acbcd969f0c74a37186d99c37dcbe44ca697b242f601653e9"
+    },
+    {
+      "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/suite-counts.json",
+      "size_bytes": 446,
+      "sha256": "daae2c532d31c02db1dcb0ddae5f90720788fb9874f4b2ca112c49fd834eb1df"
+    }
+  ]
+}

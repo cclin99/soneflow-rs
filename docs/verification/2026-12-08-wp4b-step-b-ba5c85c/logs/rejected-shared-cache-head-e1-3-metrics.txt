@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests\simd_parity.rs (<WORK_DIR>\repo\target\debug\deps\simd_parity-b85cd2532e77f004.exe)
+
+running 2 tests
+batch n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4
+batch n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2
+stream n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4
+batch n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5
+batch n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3
+test batch_simd_matches_scalar_end_to_end ... ok
+stream n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5
+test stream_simd_matches_scalar_end_to_end ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 2.31s
+

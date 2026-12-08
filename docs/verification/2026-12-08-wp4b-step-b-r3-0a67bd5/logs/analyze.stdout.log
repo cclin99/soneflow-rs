@@ -1,0 +1,24 @@
+{
+  "riscv": {
+    "default": {
+      "equal_multiset": true,
+      "baseline_count": 15,
+      "head_count": 15,
+      "new": [],
+      "removed": []
+    },
+    "internals": {
+      "equal_multiset": true,
+      "baseline_count": 15,
+      "head_count": 15,
+      "new": [],
+      "removed": []
+    }
+  },
+  "static_exact": [
+    true,
+    true
+  ],
+  "asserted_equal": true,
+  "test_lists_equal": true
+}

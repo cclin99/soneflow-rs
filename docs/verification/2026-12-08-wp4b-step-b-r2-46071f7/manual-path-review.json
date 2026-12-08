@@ -1,0 +1,17 @@
+{
+  "raw_pattern_candidates": 345,
+  "candidate_files": {
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/build-identities.json": 8,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/commands.jsonl": 49,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/final-preservation.json": 144,
+    "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/initial-hashes.json": 144
+  },
+  "classification": "All are escaped separators inside relative JSON paths or redacted placeholder-prefixed command paths. Decoded JSON keys and values checked for absolute drive/profile/UNC roots: none. Other text files produced no candidates. Reviewer inspected reports, original diff, both mutation diffs, command records and hash comparison metadata.",
+  "unresolved": [],
+  "utf8_files": 91,
+  "unsupported_formats": [],
+  "binary_or_zip": [],
+  "redaction_write_changed_files": 31,
+  "redaction_skipped_files": 0,
+  "redaction_warnings": 0
+}

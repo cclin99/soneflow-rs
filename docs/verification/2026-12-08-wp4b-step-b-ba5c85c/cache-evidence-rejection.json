@@ -1,0 +1,101 @@
+{
+  "reason": "HEAD listing retained baseline avx2::checked_tests names and 186 tests in shared target. Source hash/diff unchanged. Independent targets required.",
+  "unaffected": "All primary V2/V3 runs finished before any baseline build.",
+  "replacements": [
+    {
+      "rejected_id": "list-base-lib-0",
+      "archived_id": "rejected-shared-cache-list-base-lib-0",
+      "replacement_id": "list-base-lib-0"
+    },
+    {
+      "rejected_id": "list-base-lib-1",
+      "archived_id": "rejected-shared-cache-list-base-lib-1",
+      "replacement_id": "list-base-lib-1"
+    },
+    {
+      "rejected_id": "list-base-plain",
+      "archived_id": "rejected-shared-cache-list-base-plain",
+      "replacement_id": "list-base-plain"
+    },
+    {
+      "rejected_id": "list-base-internals",
+      "archived_id": "rejected-shared-cache-list-base-internals",
+      "replacement_id": "list-base-internals"
+    },
+    {
+      "rejected_id": "list-base-hash",
+      "archived_id": "rejected-shared-cache-list-base-hash",
+      "replacement_id": "list-base-hash"
+    },
+    {
+      "rejected_id": "list-head-lib-0",
+      "archived_id": "rejected-shared-cache-list-head-lib-0",
+      "replacement_id": "list-head-lib-0"
+    },
+    {
+      "rejected_id": "list-head-lib-1",
+      "archived_id": "rejected-shared-cache-list-head-lib-1",
+      "replacement_id": "list-head-lib-1"
+    },
+    {
+      "rejected_id": "list-head-plain",
+      "archived_id": "rejected-shared-cache-list-head-plain",
+      "replacement_id": "list-head-plain"
+    },
+    {
+      "rejected_id": "list-head-internals",
+      "archived_id": "rejected-shared-cache-list-head-internals",
+      "replacement_id": "list-head-internals"
+    },
+    {
+      "rejected_id": "list-head-hash",
+      "archived_id": "rejected-shared-cache-list-head-hash",
+      "replacement_id": "list-head-hash"
+    },
+    {
+      "rejected_id": "base-checked-kernels",
+      "archived_id": "rejected-shared-cache-base-checked-kernels",
+      "replacement_id": "base-checked-kernels"
+    },
+    {
+      "rejected_id": "base-hash-gate",
+      "archived_id": "rejected-shared-cache-base-hash-gate",
+      "replacement_id": "base-hash-gate"
+    },
+    {
+      "rejected_id": "head-e1-3-metrics",
+      "archived_id": "rejected-shared-cache-head-e1-3-metrics",
+      "replacement_id": "head-e1-3-metrics"
+    },
+    {
+      "rejected_id": "mutation-batch-diff",
+      "archived_id": "rejected-shared-cache-mutation-batch-diff",
+      "replacement_id": "mutation-batch-diff"
+    },
+    {
+      "rejected_id": "mutation-batch",
+      "archived_id": "rejected-shared-cache-mutation-batch",
+      "replacement_id": "mutation-batch"
+    },
+    {
+      "rejected_id": "mutation-stream-diff",
+      "archived_id": "rejected-shared-cache-mutation-stream-diff",
+      "replacement_id": "mutation-stream-diff"
+    },
+    {
+      "rejected_id": "mutation-stream",
+      "archived_id": "rejected-shared-cache-mutation-stream",
+      "replacement_id": "mutation-stream"
+    },
+    {
+      "rejected_id": "mutation-restored",
+      "archived_id": "rejected-shared-cache-mutation-restored",
+      "replacement_id": "mutation-restored"
+    },
+    {
+      "rejected_id": "inventory-hash-mutation-analysis",
+      "archived_id": "rejected-shared-cache-inventory-hash-mutation-analysis",
+      "replacement_id": "inventory-hash-mutation-analysis"
+    }
+  ]
+}

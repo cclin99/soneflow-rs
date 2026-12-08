@@ -1,0 +1,24 @@
+{
+  "equal_stdout": true,
+  "previous": [
+    "automatic_dispatch_is_the_detected_simd_backend: test",
+    "batch_simd_matches_scalar_end_to_end: test",
+    "filter_bank_avx2_matches_scalar: test",
+    "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64: test",
+    "nl_loudness_avx2_matches_scalar: test",
+    "stream_simd_matches_scalar_end_to_end: test",
+    "",
+    "6 tests, 0 benchmarks"
+  ],
+  "head": [
+    "automatic_dispatch_is_the_detected_simd_backend: test",
+    "batch_simd_matches_scalar_end_to_end: test",
+    "filter_bank_avx2_matches_scalar: test",
+    "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64: test",
+    "nl_loudness_avx2_matches_scalar: test",
+    "stream_simd_matches_scalar_end_to_end: test",
+    "",
+    "6 tests, 0 benchmarks"
+  ],
+  "aarch64": "Static proof: sole helper cfg added is true on ARM; all test functions and attributes byte-identical; both ARM target/feature clippy compile checks recorded separately."
+}

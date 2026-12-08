@@ -1,0 +1,18 @@
+{
+  "0": {
+    "raw_equal": false,
+    "program_equal": true,
+    "program_lines": 8,
+    "normalized_equal": true,
+    "normalization": "drop Cargo Compiling/Finished/Running and exact Blocking waiting for file lock on build directory metadata; replace harness elapsed duration only; preserve all other lines, order, whitespace and values",
+    "v1_difference": "Only HEAD Cargo build-directory lock-wait line; retained in hash-normalized-0.diff and hash-comparison-v1.json"
+  },
+  "1": {
+    "raw_equal": false,
+    "program_equal": true,
+    "program_lines": 7,
+    "normalized_equal": true,
+    "normalization": "drop Cargo Compiling/Finished/Running and exact Blocking waiting for file lock on build directory metadata; replace harness elapsed duration only; preserve all other lines, order, whitespace and values",
+    "v1_difference": "Only HEAD Cargo build-directory lock-wait line; retained in hash-normalized-1.diff and hash-comparison-v1.json"
+  }
+}

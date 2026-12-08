@@ -1,0 +1,28 @@
+diff --git a/soneflow/tests/hash_gate.rs b/soneflow/tests/hash_gate.rs
+index 5763ac3..c6d0ca1 100644
+--- a/soneflow/tests/hash_gate.rs
++++ b/soneflow/tests/hash_gate.rs
+@@ -325,8 +325,10 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         eprintln!("sharpness hash gate: dump only, not frozen");
+         return;
+     }
+-    #[cfg(not(target_arch = "aarch64"))]
++    #[cfg(target_arch = "x86_64")]
+     let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    let sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+     #[cfg(target_arch = "x86_64")]
+     if let Some(h) = sharpness_avx2 {
+         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");
+diff --git a/soneflow/tests/simd_parity.rs b/soneflow/tests/simd_parity.rs
+index 428af99..2a89f3a 100644
+--- a/soneflow/tests/simd_parity.rs
++++ b/soneflow/tests/simd_parity.rs
+@@ -70,6 +70,7 @@ fn bits(x: &[f64]) -> Vec<u64> {
+ }
+ 
+ /// The 48,000-sample ±0.01 LCG signal of the filter-bank comparison.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+ fn simd_parity_signal() -> Vec<f64> {
+     let mut state = 0x12345678u64;
+     (0..48_000)

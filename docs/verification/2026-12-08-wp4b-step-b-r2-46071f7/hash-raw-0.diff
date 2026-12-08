@@ -1,0 +1,102 @@
+--- base raw
++++ head raw
+@@ -1,59 +1,52 @@
+-   Compiling proc-macro2 v1.0.106
+-   Compiling unicode-ident v1.0.24
+-   Compiling quote v1.0.46
++    Blocking waiting for file lock on build directory
++   Compiling windows-link v0.2.1
++   Compiling either v1.16.0
+    Compiling crossbeam-utils v0.8.22
++   Compiling serde_core v1.0.228
++   Compiling cfg-if v1.0.4
++   Compiling itoa v1.0.18
++   Compiling plotters-backend v0.3.7
++   Compiling zmij v1.0.21
++   Compiling ciborium-io v0.2.2
++   Compiling clap_lex v1.1.0
++   Compiling zerocopy v0.8.52
++   Compiling anstyle v1.0.14
++   Compiling windows-sys v0.61.2
++   Compiling regex-syntax v0.8.11
++   Compiling memchr v2.8.2
++   Compiling itertools v0.10.5
++   Compiling plotters-svg v0.3.7
++   Compiling clap_builder v4.6.0
++   Compiling num-traits v0.2.19
++   Compiling cast v0.3.0
++   Compiling thiserror v1.0.69
++   Compiling once_cell v1.21.4
++   Compiling anes v0.1.6
+    Compiling crossbeam-epoch v0.9.20
+-   Compiling serde_core v1.0.228
++   Compiling oorandom v11.1.5
++   Compiling hound v3.5.1
+    Compiling crossbeam-deque v0.8.7
+-   Compiling zerocopy v0.8.52
+-   Compiling windows-link v0.2.1
+-   Compiling zmij v1.0.21
+-   Compiling autocfg v1.5.1
+-   Compiling either v1.16.0
+-   Compiling windows-sys v0.61.2
+-   Compiling serde v1.0.228
+    Compiling rayon-core v1.13.0
+-   Compiling num-traits v0.2.19
+-   Compiling cfg-if v1.0.4
+-   Compiling serde_json v1.0.157
++   Compiling plotters v0.3.7
+    Compiling winapi-util v0.1.11
+-   Compiling memchr v2.8.2
+-   Compiling plotters-backend v0.3.7
+-   Compiling thiserror v1.0.69
+-   Compiling clap_lex v1.1.0
+-   Compiling itoa v1.0.18
+-   Compiling ciborium-io v0.2.2
+-   Compiling anstyle v1.0.14
+-   Compiling regex-syntax v0.8.11
+-   Compiling plotters-svg v0.3.7
+-   Compiling same-file v1.0.6
+-   Compiling itertools v0.10.5
+-   Compiling clap_builder v4.6.0
+-   Compiling cast v0.3.0
+    Compiling is-terminal v0.4.17
+-   Compiling once_cell v1.21.4
+-   Compiling walkdir v2.5.0
+-   Compiling syn v2.0.119
+-   Compiling oorandom v11.1.5
+-   Compiling anes v0.1.6
+-   Compiling hound v3.5.1
+-   Compiling plotters v0.3.7
+    Compiling regex-automata v0.4.14
+    Compiling rayon v1.12.0
++   Compiling same-file v1.0.6
++   Compiling walkdir v2.5.0
+    Compiling criterion-plot v0.5.0
+    Compiling clap v4.6.1
++   Compiling serde v1.0.228
++   Compiling serde_json v1.0.157
+    Compiling regex v1.12.4
+-   Compiling zerocopy-derive v0.8.52
+-   Compiling serde_derive v1.0.228
+-   Compiling thiserror-impl v1.0.69
+-   Compiling soneflow v0.4.0 (<WORK_DIR>\tmp\base-r2\soneflow)
+    Compiling tinytemplate v1.2.1
++   Compiling soneflow v0.4.0 (<WORK_DIR>\repo\soneflow)
+    Compiling half v2.7.1
+    Compiling ciborium-ll v0.2.2
+    Compiling ciborium v0.2.2
+    Compiling criterion v0.5.1
+-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 15s
+-     Running tests\hash_gate.rs (<WORK_DIR>\tmp\target-r2-base\debug\deps\hash_gate-8b797b2950d56488.exe)
++    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.97s
++     Running tests\hash_gate.rs (<WORK_DIR>\tmp\target-r2-head\debug\deps\hash_gate-8b797b2950d56488.exe)
+ 
+ running 1 test
+ scalar: n=0xa5c169e50eb05414 spec=0x63a0952e4d8f6bea time=0xf076bcb342595537
+@@ -66,5 +59,5 @@
+ sharpness hash gate: asserted ["scalar", "avx2"]
+ test zwtv_backend_hashes_match_frozen_snapshot ... ok
+ 
+-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
++test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+ 

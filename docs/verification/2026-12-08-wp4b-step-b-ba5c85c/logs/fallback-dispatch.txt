@@ -1,0 +1,8 @@
+soneflow/src/zwtv/batch_checked/levels.rs:310:    let _ = use_simd;
+soneflow/src/zwtv/batch_checked/levels.rs:361:    levels_with_backend(signal, mode, crate::simd::use_avx2())
+soneflow/src/zwtv/batch_checked/nonlinear.rs:158:    let _ = use_simd;
+soneflow/src/zwtv/batch_checked/nonlinear.rs:217:    nonlinear_with_backend(core, n, mode, init, false, crate::simd::use_avx2())
+soneflow/src/zwtv/batch_checked/nonlinear.rs:228:    nonlinear_with_backend(core, n, mode, init, true, crate::simd::use_avx2())
+soneflow/src/zwtv/stream/frame.rs:42:pub struct StreamFrame {
+soneflow/src/zwtv/stream/mod.rs:137:        Self::with_backend(field, crate::simd::use_avx2())
+soneflow/src/zwtv/stream/tol_stage.rs:54:pub(super) enum TolKernel {

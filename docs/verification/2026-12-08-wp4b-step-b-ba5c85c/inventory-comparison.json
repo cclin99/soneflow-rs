@@ -1,0 +1,144 @@
+{
+  "lib-0": {
+    "baseline_count": 186,
+    "head_count": 190,
+    "missing": [],
+    "added": [
+      "zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units",
+      "zwtv::batch_checked::tests::scalar_batch_backend_runs_no_simd_unit",
+      "zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks",
+      "zwtv::stream::tests::scalar_stream_backend_runs_no_simd_fast_block"
+    ],
+    "renamed": [
+      {
+        "old": "zwtv::batch_checked::tests::order5_batch_avx2_lane_isolation_tol_and_nl",
+        "new": "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+      },
+      {
+        "old": "zwtv::nonlinear_decay::avx2::checked_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "new": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons"
+      },
+      {
+        "old": "zwtv::nonlinear_decay::avx2::checked_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "new": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported"
+      },
+      {
+        "old": "zwtv::nonlinear_decay::avx2::checked_tests::vector_subnormal_interpolation_and_updates_preserve_bits",
+        "new": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c4_field_first_selection_is_not_lane_precedence",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_fault_vector",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::lowest_lane_wins_across_all_persistent_fields",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::normal_vector_updates_keep_all_lane_bits",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits"
+      }
+    ]
+  },
+  "lib-1": {
+    "baseline_count": 186,
+    "head_count": 190,
+    "missing": [],
+    "added": [
+      "zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units",
+      "zwtv::batch_checked::tests::scalar_batch_backend_runs_no_simd_unit",
+      "zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks",
+      "zwtv::stream::tests::scalar_stream_backend_runs_no_simd_fast_block"
+    ],
+    "renamed": [
+      {
+        "old": "zwtv::batch_checked::tests::order5_batch_avx2_lane_isolation_tol_and_nl",
+        "new": "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+      },
+      {
+        "old": "zwtv::nonlinear_decay::avx2::checked_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "new": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons"
+      },
+      {
+        "old": "zwtv::nonlinear_decay::avx2::checked_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "new": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported"
+      },
+      {
+        "old": "zwtv::nonlinear_decay::avx2::checked_tests::vector_subnormal_interpolation_and_updates_preserve_bits",
+        "new": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c4_field_first_selection_is_not_lane_precedence",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_fault_vector",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::lowest_lane_wins_across_all_persistent_fields",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      },
+      {
+        "old": "zwtv::third_octave_levels::avx2::checked_tests::normal_vector_updates_keep_all_lane_bits",
+        "new": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits"
+      }
+    ]
+  },
+  "plain": {
+    "baseline_count": 37,
+    "head_count": 38,
+    "missing": [],
+    "added": [
+      "simd_dispatch::neon_dispatch_follows_detection_and_force_scalar"
+    ],
+    "renamed": []
+  },
+  "internals": {
+    "baseline_count": 45,
+    "head_count": 49,
+    "missing": [],
+    "added": [
+      "simd_parity::automatic_dispatch_is_the_detected_simd_backend",
+      "simd_parity::batch_simd_matches_scalar_end_to_end",
+      "simd_parity::filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64",
+      "simd_parity::stream_simd_matches_scalar_end_to_end"
+    ],
+    "renamed": []
+  },
+  "hash": {
+    "baseline_count": 1,
+    "head_count": 1,
+    "missing": [],
+    "added": [],
+    "renamed": []
+  }
+}

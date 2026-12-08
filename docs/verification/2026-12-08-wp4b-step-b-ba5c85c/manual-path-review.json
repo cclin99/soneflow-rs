@@ -1,0 +1,545 @@
+{
+  "reviewed_false_positives": [
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 17,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 37,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 60,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 61,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 62,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 63,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 64,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 65,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 66,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 67,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 68,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 69,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 70,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 71,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 72,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 73,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 75,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 77,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 79,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 84,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 85,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 86,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 87,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 88,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 89,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 90,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 91,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 92,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 93,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 94,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 95,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 96,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 98,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 100,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 102,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 107,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 108,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 109,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 110,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 111,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 112,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 113,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 114,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 118,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 119,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 120,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 122,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 123,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "line": 124,
+      "classification": "escaped relative JSON path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\logs\\source-diff.txt",
+      "line": 3208,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\logs\\source-diff.txt",
+      "line": 3212,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\logs\\source-diff.txt",
+      "line": 3215,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\logs\\source-diff.txt",
+      "line": 3221,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 4,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 9,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 14,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 19,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 24,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 29,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 34,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 39,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 44,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 49,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 54,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 59,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 64,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 69,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 74,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 79,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 84,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 89,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 94,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 99,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 104,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 109,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 114,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 119,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 124,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 129,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 134,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 139,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 144,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 149,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 154,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 159,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 164,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 169,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 174,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 179,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 184,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 189,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 194,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 199,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 204,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 209,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 214,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 219,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 224,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 229,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 234,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 239,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\manual-path-review.json",
+      "line": 244,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\redaction-audit.json",
+      "line": 17,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\redaction-audit.json",
+      "line": 22,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\scripts\\bootstrap.py",
+      "line": 2,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\scripts\\redact_delivery.py",
+      "line": 43,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\scripts\\redact_delivery.py",
+      "line": 48,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\scripts\\summarize.py",
+      "line": 32,
+      "classification": "source string newline or regular-expression literal; not an absolute identity path"
+    }
+  ],
+  "unresolved": []
+}

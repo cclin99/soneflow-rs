@@ -1,0 +1,19 @@
+{
+  "method": "Complete compiler-message diagnostic multisets; preserve level, code, message, child diagnostics, primary/secondary spans, column positions, source text, labels and suggestions. Normalize only snapshot absolute prefixes, line numbers, byte offsets implied by line displacement; rendered duplicated text retained separately. No error or warning filtered. Build progress and Cargo summary stderr retained separately.",
+  "features": {
+    "default": {
+      "equal_multiset": true,
+      "baseline_count": 15,
+      "head_count": 15,
+      "new": [],
+      "removed": []
+    },
+    "internals": {
+      "equal_multiset": true,
+      "baseline_count": 15,
+      "head_count": 15,
+      "new": [],
+      "removed": []
+    }
+  }
+}

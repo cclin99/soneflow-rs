@@ -1,0 +1,11 @@
+--- base raw
++++ head raw
+@@ -1,5 +1,6 @@
+-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+-     Running tests\hash_gate.rs (<WORK_DIR>\tmp\target-r2-base\debug\deps\hash_gate-8b797b2950d56488.exe)
++    Blocking waiting for file lock on build directory
++    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.20s
++     Running tests\hash_gate.rs (<WORK_DIR>\tmp\target-r2-head\debug\deps\hash_gate-8b797b2950d56488.exe)
+ 
+ running 1 test
+ scalar: n=0xa5c169e50eb05414 spec=0x63a0952e4d8f6bea time=0xf076bcb342595537

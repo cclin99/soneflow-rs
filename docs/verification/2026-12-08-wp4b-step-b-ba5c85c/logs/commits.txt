@@ -1,0 +1,5 @@
+ba5c85c ci: throwaway workflow for the NEON red list on aarch64
+fa0c316 ci: require NEON on the aarch64 runners and name the NEON contracts
+b877997 test(neon): write the NEON tests first, with compile-only aarch64 shells
+9e84f2a test(zwtv): count SIMD execution in batch and stream, both ways
+2318b3c test(zwtv): run the checked SIMD kernel tests from shared modules

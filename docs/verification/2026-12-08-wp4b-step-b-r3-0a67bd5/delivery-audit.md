@@ -1,0 +1,13 @@
+# Delivery audit
+
+All R3-V1–V3 evidence is complete; PASS is narrow to this brief. Protected inputs and both prior deliveries/receipts have unchanged original size/SHA-256. No tracked file changed. All original source/input hash semantics are distinct from final delivery hashes.
+
+The directory and the new receipt were run through tools/redact_paths.py, then --check --strict. See command ledger and redaction logs for exits, counts, warnings/skips. The new final command ledger contains only relative locations. The final manifest is generated after redaction and manually contains only relative paths and SHA-256 values; it is then included in a final read-only strict scan whose output remains in the session (avoids changing hashed evidence).
+
+Manual inspection covers reports, receipt, command ledger, scope diff, all compiler messages/raw rendered logs, all audit scripts and all JSON inventories. Every new delivered file decodes as UTF-8, no binary/ZIP or unsupported encoding exists, and supplementary Windows drive/UNC/POSIX profile path scanning has no unresolved hit. The machine scan is corroborative, not a claim that the repository redactor detects every possible path. Prior files were only hashed/read, never redacted or rewritten. No official ISO source, excerpt, workbook reference series, binary or archive is in the new delivery; the forbidden ISO checker was not run and remains user-only.
+
+Manifest schema 1 uses paths relative to the acceptance workspace root. Each files entry has path, size_bytes and sha256. Scope is every file under the R3 evidence directory plus delivery/ASTRA-DONE-r3.md; only integrity-manifest.json itself is excluded. The parent agent should independently verify scope and every hash, and recheck original protected inventories. READY-FOR-RECEIPT is not a substitute for that check.
+
+The verification runner, analysis and report generators are retained as redacted audit-method text. Their redacted absolute-root constants are placeholders for reproducibility, not executable workstation paths. No decision probe was needed; all executed product checks were specified by R3. One preflight default-permission process query returned access denied; authorized read-only process tree inspection succeeded. No build process was interrupted or retried.
+
+Supplementary scanner correction: first raw-text scan produced false positives on escaped JSON separators and newline escapes; the complete candidate report is retained, then inspected with JSON decoding and path-root boundaries. This is a delivery-tool retry only; no product check was rerun. See path-scan-v1-correction.json.

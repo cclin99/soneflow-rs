@@ -1,0 +1,3225 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 812f7b5..dfb4dca 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -12,7 +12,7 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        # ubuntu-24.04-arm and macos-15 are aarch64: the scalar backend only.
++        # ubuntu-24.04-arm and macos-15 are aarch64: the NEON backend (WP4b).
+         os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
+     runs-on: ${{ matrix.os }}
+     env:
+@@ -26,12 +26,16 @@ jobs:
+         working-directory: soneflow
+     steps:
+       - uses: actions/checkout@v6
+-      # AVX2 must not be skipped silently on the x86_64 runners; the aarch64
+-      # runners have no AVX2 backend, so the variable stays unset there.
++      # The SIMD backend must not be skipped silently: AVX2 on the x86_64
++      # runners, NEON on the aarch64 runners.
+       - name: require AVX2 on x86_64
+         if: runner.arch == 'X64'
+         shell: bash
+         run: echo "REQUIRE_AVX2=1" >> "$GITHUB_ENV"
++      - name: require NEON on aarch64
++        if: runner.arch == 'ARM64'
++        shell: bash
++        run: echo "REQUIRE_NEON=1" >> "$GITHUB_ENV"
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+           components: rustfmt, clippy
+@@ -133,6 +137,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     env:
+       HASH_GATE_DUMP_ONLY: "0"
++      REQUIRE_NEON: "1"
+     steps:
+       - uses: actions/checkout@v6
+       - uses: dtolnay/rust-toolchain@stable
+diff --git a/.github/workflows/wp4b-neon-red.yml b/.github/workflows/wp4b-neon-red.yml
+new file mode 100644
+index 0000000..d37880e
+--- /dev/null
++++ b/.github/workflows/wp4b-neon-red.yml
+@@ -0,0 +1,112 @@
++# Throwaway (WP4b step B): run the NEON tests on the aarch64 runners and
++# record which of them fail before the NEON kernels exist. Every step
++# continues on error and every cargo test runs with --no-fail-fast, so the
++# log holds the full red list. Delete this file once step D is green (E4.7).
++# No test that reads data/ runs here: the lists are a subset of ci.yml's.
++name: wp4b-neon-red
++
++on:
++  push:
++    branches: [feat/neon]
++
++jobs:
++  neon-red:
++    strategy:
++      fail-fast: false
++      matrix:
++        os: [ubuntu-24.04-arm, macos-15]
++    runs-on: ${{ matrix.os }}
++    env:
++      # As in ci.yml's test job: assert on linux, dump-only on macOS.
++      HASH_GATE_DUMP_ONLY: ${{ matrix.os == 'macos-15' && '1' || '0' }}
++      REQUIRE_NEON: "1"
++    defaults:
++      run:
++        working-directory: soneflow
++    steps:
++      - uses: actions/checkout@v6
++      - uses: dtolnay/rust-toolchain@stable
++        with:
++          components: rustfmt, clippy
++      - uses: Swatinem/rust-cache@v2
++        with:
++          workspaces: .
++
++      - name: lib tests
++        continue-on-error: true
++        run: cargo test --lib --no-fail-fast
++      - name: lib tests (internals)
++        continue-on-error: true
++        run: cargo test --lib --no-fail-fast --features internals
++      - name: integration tests
++        continue-on-error: true
++        run: >
++          cargo test --no-fail-fast
++          --test api_errors
++          --test fp_environment
++          --test l4_batch_fault
++          --test nl_zero_init
++          --test output_grid
++          --test py_contract_dump
++          --test sharpness
++          --test simd_dispatch
++          --test stream_alloc
++          --test stream_fault_rt
++          --test stream_no_rayon
++          --test stream_sharpness
++      - name: internals tests
++        continue-on-error: true
++        run: >
++          cargo test --no-fail-fast --features internals
++          --test core_characterization
++          --test determinism
++          --test low_freq_correction
++          --test main_loudness_rounding
++          --test simd_parity
++          --test stream_contract
++          --test stream_scalar
++          --test zup_eps
++      - name: hash gate
++        continue-on-error: true
++        run: cargo test --test hash_gate --no-fail-fast -- --nocapture
++
++      # Evidence (E1.6): the new aarch64 tests are collected on these runners.
++      - name: list lib tests
++        continue-on-error: true
++        run: cargo test --lib -- --list
++      - name: list lib tests (internals)
++        continue-on-error: true
++        run: cargo test --lib --features internals -- --list
++      - name: list integration tests
++        continue-on-error: true
++        run: >
++          cargo test
++          --test api_errors
++          --test fp_environment
++          --test l4_batch_fault
++          --test nl_zero_init
++          --test output_grid
++          --test py_contract_dump
++          --test sharpness
++          --test simd_dispatch
++          --test stream_alloc
++          --test stream_fault_rt
++          --test stream_no_rayon
++          --test stream_sharpness
++          -- --list
++      - name: list internals tests
++        continue-on-error: true
++        run: >
++          cargo test --features internals
++          --test core_characterization
++          --test determinism
++          --test low_freq_correction
++          --test main_loudness_rounding
++          --test simd_parity
++          --test stream_contract
++          --test stream_scalar
++          --test zup_eps
++          -- --list
++      - name: list hash gate tests
++        continue-on-error: true
++        run: cargo test --test hash_gate -- --list
+diff --git a/docs/BEHAVIOUR-CONTRACTS.md b/docs/BEHAVIOUR-CONTRACTS.md
+index 6c23f56..51321e6 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.md
++++ b/docs/BEHAVIOUR-CONTRACTS.md
+@@ -1,5 +1,5 @@
+ # Behaviour contracts
+-> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-12-05
++> 對照／Pair: [中文版](BEHAVIOUR-CONTRACTS.zh-TW.md) · source: en · synced 2026-12-08
+ 
+ Each row below is one promise this library makes, with the tests that would fail if the promise were broken. Tests are written as `path::name` (path from the repository root). `python tools/contract_tests.py` checks that every listed test exists and that both language versions list the same tests; CI runs it.
+ 
+@@ -43,7 +43,7 @@ All tests listed here run without external data and run in CI, except where §9
+ 
+ | promise | tests |
+ |---|---|
+-| AVX2 and scalar kernels give the same result; `simd::set_force_scalar` overrides the runtime detection; on aarch64 the dispatch is the scalar backend. | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend`, `soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`, `soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`, `soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`, `soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
++| AVX2, NEON and scalar kernels give the same result; `simd::set_force_scalar` overrides the runtime detection; the automatic dispatch is the CPU's SIMD backend: AVX2 on x86_64, NEON on aarch64. | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_detected_simd_backend`, `soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`, `soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`, `soneflow/tests/simd_parity.rs::filter_bank_neon_matches_scalar`, `soneflow/tests/simd_parity.rs::nl_loudness_neon_matches_scalar`, `soneflow/tests/simd_parity.rs::stream_simd_matches_scalar_end_to_end`, `soneflow/tests/simd_parity.rs::batch_simd_matches_scalar_end_to_end`, `soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`, `soneflow/tests/simd_dispatch.rs::neon_dispatch_follows_detection_and_force_scalar`, `soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
+ | Results are bitwise reproducible: repeated runs agree, and frozen hashes of reference outputs hold per platform (operating system and architecture). macOS has no frozen values: there the hash checks print and assert nothing. | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`, `soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`, `soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
+ | Outside round-to-nearest (read from MXCSR on x86-64, from FPCR on aarch64) batch calls return `InternalNumericFault` with reason `UnsupportedRounding`, and the stream calls with quality records return `UnsupportedRoundingMode`, whose `creation` says whether the stream was created or called in that mode; the plain `push` and `flush` still compute. The main loudness stage gives the run-time bits of the caller's rounding mode. | `soneflow/tests/fp_environment.rs::batch_calls_reject_every_directed_rounding_mode`, `soneflow/tests/fp_environment.rs::quality_stream_calls_name_the_wrong_environment`, `soneflow/tests/fp_environment.rs::plain_push_and_flush_compute_in_every_rounding_mode`, `soneflow/tests/main_loudness_rounding.rs::toward_zero_first_then_round_to_nearest_match_run_time_values`, `soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only`, `soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64` |
+ | The low-frequency correction reaches its last row above the seventh threshold, in free and diffuse field. | `soneflow/tests/low_freq_correction.rs::core_band0_118_000001_db_reaches_the_last_dll_row`, `soneflow/tests/low_freq_correction.rs::core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it`, `soneflow/tests/low_freq_correction.rs::core_diffuse_field_uses_the_same_row_selection`, `soneflow/tests/low_freq_correction.rs::stream_25hz_119db_sine_matches_batch_and_is_not_clamped` |
+@@ -76,7 +76,7 @@ All tests listed here run without external data and run in CI, except where §9
+ | `S = (Σ w_i · N'_i) / N` over the 240 specific-loudness values; each time-varying frame gives the bits of the stationary formula on its column. | `soneflow/src/sharpness/tests.rs::t2_below_15_8_bark_matches_closed_form`, `soneflow/src/sharpness/tests.rs::t2_single_point_equals_weight_times_value_over_n_bitwise`, `soneflow/src/sharpness/tests.rs::t2_uniform_specific_loudness_matches_independent_exp`, `soneflow/src/sharpness/tests.rs::t2_time_varying_frames_match_stationary_columns_bitwise` |
+ | A point whose total loudness is below 0.1 sone has `S = +0.0`, in the stationary and the time-varying case and whatever the specific loudness; from 0.1 sone up, `S` follows the formula. | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`, `soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`, `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |
+ | Sharpness from a loudness result checks the whole input before computing and returns the first error as `SharpnessInputError` (Python `ValueError`; a wrong type is `TypeError`): `Shape`, then frame by frame `NonFinite` or `Negative` for `n` and then for the specific loudness in Bark order (`-0.0` is not negative), then `Overflow` when the quotient is not finite. No partial result is returned. | `soneflow/src/sharpness/tests.rs::t4_stationary_with_239_values_is_shape`, `soneflow/src/sharpness/tests.rs::t4_time_varying_length_mismatch_is_shape`, `soneflow/src/sharpness/tests.rs::t4_zero_frames_with_nonempty_specific_is_shape`, `soneflow/src/sharpness/tests.rs::t4_zero_frames_with_empty_specific_is_empty`, `soneflow/src/sharpness/tests.rs::t4_non_finite_values_are_reported_with_their_position`, `soneflow/src/sharpness/tests.rs::t4_negative_values_are_reported_with_their_position`, `soneflow/src/sharpness/tests.rs::t4_negative_zero_is_not_an_error`, `soneflow/src/sharpness/tests.rs::t4_negative_infinity_is_non_finite_not_negative`, `soneflow/src/sharpness/tests.rs::t4_later_non_finite_precedes_earlier_overflow`, `soneflow/src/sharpness/tests.rs::t4_total_is_checked_before_specific_loudness`, `soneflow/src/sharpness/tests.rs::t4_two_bad_points_report_the_smaller_bark`, `soneflow/src/sharpness/tests.rs::t4_overflow_at_0_1_with_1e306_everywhere`, `soneflow/src/core/sharpness.rs::t4_core_ordinary_frame_returns_some`, `soneflow/src/core/sharpness.rs::t4_core_overflow_returns_none`, `soneflow/src/core/sharpness.rs::t4_core_nan_total_returns_none`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_type_errors`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_shape_errors`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_value_errors` |
+-| `sharpness_din_st` and `sharpness_din_tv` give the bits of `loudness_zwst` / `loudness_zwtv` followed by `.sharpness_din()`, on the scalar and the AVX2 backend; in Python, also with `nl_init="mosqito_tail"`. | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
++| `sharpness_din_st` and `sharpness_din_tv` give the bits of `loudness_zwst` / `loudness_zwtv` followed by `.sharpness_din()`, on the scalar, the AVX2 and the NEON backend; in Python, also with `nl_init="mosqito_tail"`. | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
+ | From the first frame through the tail written by `flush_with_sharpness_din`, the stream's sharpness is bit for bit the batch time-varying sharpness (`NlInit::Zero`) of the same signal, for any chunking, after `reset`, mixed with the other push methods, on the fast and the checked path. | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
+ | The sharpness stream calls write the frames, quality records and diagnostics that `push_with_quality` writes, also through numeric faults; a fault-fallback frame has `S = +0.0`, as its `n` is 0. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`, `soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`, `soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
+ | Stream calls that do not ask for sharpness never compute the specific loudness; the sharpness calls compute it at most once per written frame: once for each frame whose loudness is computed, that is, whose calculation reaches the slopes stage and gives a total loudness (a frame whose checked calculation fails before the slopes stage does not compute it), and not for a frame written from tainted values (its `n` and `S` are 0). | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
+diff --git a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+index 471221d..03550e2 100644
+--- a/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
++++ b/docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+@@ -1,5 +1,5 @@
+ # 行為契約
+-> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-12-05
++> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-12-08
+ 
+ 下表每一列是本函式庫的一項承諾，以及承諾被打破時會失敗的測試。測試寫成 `路徑::名稱`（路徑從 repo 根目錄算起）。`python tools/contract_tests.py` 檢查表上每個測試都存在、中英兩版列的測試相同；CI 會跑這支腳本。
+ 
+@@ -43,7 +43,7 @@
+ 
+ | 承諾 | 測試 |
+ |---|---|
+-| AVX2 和純量核心結果相同；`simd::set_force_scalar` 優先於執行期偵測；aarch64 上分派到的就是純量後端。 | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_scalar_backend`、`soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`、`soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`、`soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
++| AVX2、NEON 和純量核心結果相同；`simd::set_force_scalar` 優先於執行期偵測；自動分派到 CPU 的 SIMD 後端：x86_64 上是 AVX2，aarch64 上是 NEON。 | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_detected_simd_backend`、`soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::filter_bank_neon_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_neon_matches_scalar`、`soneflow/tests/simd_parity.rs::stream_simd_matches_scalar_end_to_end`、`soneflow/tests/simd_parity.rs::batch_simd_matches_scalar_end_to_end`、`soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`、`soneflow/tests/simd_dispatch.rs::neon_dispatch_follows_detection_and_force_scalar`、`soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
+ | 結果逐位元可重現：重複執行一致，參考輸出的凍結雜湊依平台（作業系統與架構）成立。macOS 沒有凍結值，雜湊檢查在那裡只印出、不斷言。 | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`、`soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`、`soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
+ | 不是 round-to-nearest 時（x86-64 讀 MXCSR，aarch64 讀 FPCR），批次呼叫回傳 reason 為 `UnsupportedRounding` 的 `InternalNumericFault`，帶品質紀錄的串流呼叫回傳 `UnsupportedRoundingMode`，其 `creation` 指出是建立時還是呼叫時的模式不對；一般的 `push` 與 `flush` 照樣運算。main loudness 階段給出呼叫端捨入模式下即時計算的位元。 | `soneflow/tests/fp_environment.rs::batch_calls_reject_every_directed_rounding_mode`、`soneflow/tests/fp_environment.rs::quality_stream_calls_name_the_wrong_environment`、`soneflow/tests/fp_environment.rs::plain_push_and_flush_compute_in_every_rounding_mode`、`soneflow/tests/main_loudness_rounding.rs::toward_zero_first_then_round_to_nearest_match_run_time_values`、`soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only`、`soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64` |
+ | 低頻修正在第七個門檻以上用到最後一列，自由場和擴散場都一樣。 | `soneflow/tests/low_freq_correction.rs::core_band0_118_000001_db_reaches_the_last_dll_row`、`soneflow/tests/low_freq_correction.rs::core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it`、`soneflow/tests/low_freq_correction.rs::core_diffuse_field_uses_the_same_row_selection`、`soneflow/tests/low_freq_correction.rs::stream_25hz_119db_sine_matches_batch_and_is_not_clamped` |
+@@ -76,7 +76,7 @@
+ | `S = (Σ w_i · N'_i) / N`，對 240 個比響度值求和；時變的每個 frame 與穩態公式套在該欄上的結果逐位元相同。 | `soneflow/src/sharpness/tests.rs::t2_below_15_8_bark_matches_closed_form`、`soneflow/src/sharpness/tests.rs::t2_single_point_equals_weight_times_value_over_n_bitwise`、`soneflow/src/sharpness/tests.rs::t2_uniform_specific_loudness_matches_independent_exp`、`soneflow/src/sharpness/tests.rs::t2_time_varying_frames_match_stationary_columns_bitwise` |
+ | 總響度低於 0.1 sone 的點 `S = +0.0`，穩態與時變相同，與比響度多大無關；0.1 sone 起照公式。 | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`、`soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`、`soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |
+ | 由響度結果算尖銳度時，先檢查整個輸入再計算，回傳第一個錯誤 `SharpnessInputError`（Python 是 `ValueError`；型別錯是 `TypeError`）：先 `Shape`，再逐 frame 檢查 `n` 的 `NonFinite` 或 `Negative`，然後依 Bark 順序檢查比響度（`-0.0` 不算負值），最後商不是有限值時為 `Overflow`。不回傳部分結果。 | `soneflow/src/sharpness/tests.rs::t4_stationary_with_239_values_is_shape`、`soneflow/src/sharpness/tests.rs::t4_time_varying_length_mismatch_is_shape`、`soneflow/src/sharpness/tests.rs::t4_zero_frames_with_nonempty_specific_is_shape`、`soneflow/src/sharpness/tests.rs::t4_zero_frames_with_empty_specific_is_empty`、`soneflow/src/sharpness/tests.rs::t4_non_finite_values_are_reported_with_their_position`、`soneflow/src/sharpness/tests.rs::t4_negative_values_are_reported_with_their_position`、`soneflow/src/sharpness/tests.rs::t4_negative_zero_is_not_an_error`、`soneflow/src/sharpness/tests.rs::t4_negative_infinity_is_non_finite_not_negative`、`soneflow/src/sharpness/tests.rs::t4_later_non_finite_precedes_earlier_overflow`、`soneflow/src/sharpness/tests.rs::t4_total_is_checked_before_specific_loudness`、`soneflow/src/sharpness/tests.rs::t4_two_bad_points_report_the_smaller_bark`、`soneflow/src/sharpness/tests.rs::t4_overflow_at_0_1_with_1e306_everywhere`、`soneflow/src/core/sharpness.rs::t4_core_ordinary_frame_returns_some`、`soneflow/src/core/sharpness.rs::t4_core_overflow_returns_none`、`soneflow/src/core/sharpness.rs::t4_core_nan_total_returns_none`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_type_errors`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_shape_errors`、`soneflow-py/tests/test_sharpness.py::test_from_loudness_value_errors` |
+-| `sharpness_din_st`、`sharpness_din_tv` 與 `loudness_zwst`／`loudness_zwtv` 接 `.sharpness_din()` 的結果逐位元相同，scalar 與 AVX2 後端都是；Python 在 `nl_init="mosqito_tail"` 時也一樣。 | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
++| `sharpness_din_st`、`sharpness_din_tv` 與 `loudness_zwst`／`loudness_zwtv` 接 `.sharpness_din()` 的結果逐位元相同，scalar、AVX2 與 NEON 後端都是；Python 在 `nl_init="mosqito_tail"` 時也一樣。 | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
+ | 從第一個 frame 到 `flush_with_sharpness_din` 寫出的尾端，串流的尖銳度與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同；任何切塊方式、`reset` 之後、與其他 push 方法混用、快路徑與檢查路徑都是。 | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
+ | 尖銳度的串流呼叫寫出的 frame、品質紀錄與診斷，與 `push_with_quality` 相同，數值故障期間也一樣；故障備援的 frame `S = +0.0`，與它的 `n` 為 0 相同。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`、`soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`、`soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
+ | 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 最多計算一次：響度有計算的 frame 各算一次（指計算走到斜率（slopes）階段、得出總響度的 frame；checked 計算在斜率階段之前就失敗的 frame 不計算比響度），由受污染數值寫出的 frame 不算（它的 `n` 與 `S` 都是 0）。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
+diff --git a/soneflow/src/numeric_guard.rs b/soneflow/src/numeric_guard.rs
+index f9a6ae7..8d65eeb 100644
+--- a/soneflow/src/numeric_guard.rs
++++ b/soneflow/src/numeric_guard.rs
+@@ -27,7 +27,7 @@
+ //!   only): a hook that writes a stage's state makes that stage due. Rule d
+ //!   (batch nonlinear decay): state seeded from the input
+ //!   (`NlInit::MosqitoTail`) is due before its first use.
+-#[cfg(all(test, target_arch = "x86_64"))]
++#[cfg(all(test, any(target_arch = "x86_64", target_arch = "aarch64")))]
+ mod c4_tests;
+ #[cfg(test)]
+ pub(crate) mod test_env;
+@@ -66,6 +66,28 @@ pub(crate) unsafe fn lanes_valid(
+     _mm256_testz_si256(invalid, invalid) != 0
+ }
+ 
++/// aarch64 form of [`lanes_valid`]: lanes 0 and 1 in `lo`, lanes 2 and 3 in
++/// `hi`; the same exact all-lane success test with integer operations only.
++///
++/// WP4b step B: a shell that accepts every value and exists in test builds
++/// only, so the aarch64 tests of the predicate compile and fail on their
++/// rejection asserts. Step C replaces the body and drops the `test` limit.
++///
++/// # Safety
++/// The caller must ensure NEON is available.
++#[cfg(all(test, target_arch = "aarch64"))]
++#[inline]
++#[target_feature(enable = "neon")]
++pub(crate) unsafe fn lanes_valid(
++    lo: std::arch::aarch64::float64x2_t,
++    hi: std::arch::aarch64::float64x2_t,
++    nonnegative: bool,
++    upper: f64,
++) -> bool {
++    let _ = (lo, hi, nonnegative, upper);
++    true
++}
++
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub(crate) enum DomainFault {
+     NonFinite,
+diff --git a/soneflow/src/numeric_guard/c4_tests.rs b/soneflow/src/numeric_guard/c4_tests.rs
+index 1430e5d..d80d801 100644
+--- a/soneflow/src/numeric_guard/c4_tests.rs
++++ b/soneflow/src/numeric_guard/c4_tests.rs
+@@ -1,101 +1,127 @@
+-#![expect(
+-    clippy::undocumented_unsafe_blocks,
+-    reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+-)]
+-
++use super::test_env::{lanes_valid4, require_simd_or_skip, FpEnv};
+ use super::*;
+-use std::arch::x86_64::*;
+ 
+-struct Restore(u32);
+-impl Drop for Restore {
+-    fn drop(&mut self) {
+-        set_control(self.0);
++/// `saved` with subnormals flushed and rounding to nearest, the rest kept:
++/// x86_64 sets FTZ and DAZ in MXCSR; aarch64 sets FZ in FPCR.
++fn flushing(saved: FpEnv) -> FpEnv {
++    #[cfg(target_arch = "x86_64")]
++    {
++        FpEnv {
++            mxcsr: (saved.mxcsr & !0x6000) | 0x8040,
++        }
++    }
++    #[cfg(target_arch = "aarch64")]
++    {
++        FpEnv {
++            fpcr: (saved.fpcr & !(3 << 22)) | test_env::FPCR_FZ,
++            fpsr: saved.fpsr,
++        }
+     }
+ }
+-fn set_control(control: u32) {
+-    // SAFETY: only captured MXCSR or documented rounding/FTZ/DAZ/sticky bits.
+-    unsafe {
+-        std::arch::asm!("ldmxcsr [{ptr}]", ptr = in(reg) &control, options(readonly, nostack, preserves_flags));
++
++/// The environments the predicate must leave untouched, built from `saved`
++/// with rounding to nearest: the four flush settings (x86_64: FTZ and DAZ;
++/// aarch64: FZ and DN), each with no exception flag and with all six set.
++fn environments(saved: FpEnv) -> Vec<FpEnv> {
++    let mut out = Vec::with_capacity(8);
++    #[cfg(target_arch = "x86_64")]
++    for mode in [0, 0x40, 0x8000, 0x8040] {
++        for sticky in [0, 0x3f] {
++            out.push(FpEnv {
++                mxcsr: (saved.mxcsr & !(0x6000 | 0x8040 | 0x3f)) | mode | sticky,
++            });
++        }
+     }
++    #[cfg(target_arch = "aarch64")]
++    {
++        use test_env::{FPCR_DN, FPCR_FZ};
++        for mode in [0, FPCR_FZ, FPCR_DN, FPCR_FZ | FPCR_DN] {
++            // FPSR IOC, DZC, OFC, UFC, IXC (bits 0-4) and IDC (bit 7).
++            for sticky in [0, 0x9f] {
++                out.push(FpEnv {
++                    fpcr: (saved.fpcr & !((3 << 22) | FPCR_FZ | FPCR_DN)) | mode,
++                    fpsr: sticky,
++                });
++            }
++        }
++    }
++    out
+ }
+ 
+ #[test]
+ fn c4_negative_subnormal_with_daz_is_rejected_in_each_lane() {
+-    if !is_x86_feature_detected!("avx2") {
++    if !require_simd_or_skip("c4_negative_subnormal_with_daz_is_rejected_in_each_lane") {
+         return;
+     }
+-    let saved = read_mxcsr();
+-    let _restore = Restore(saved);
+-    let control = (saved & !0x6000) | 0x8040;
+-    set_control(control);
++    let _restore = FpEnv::guard();
++    let control = flushing(FpEnv::read());
++    control.set();
+     for lane in 0..4 {
+         let mut values = [0.0; 4];
+         values[lane] = f64::from_bits(0x8000_0000_0000_0001);
+         let before = values.map(f64::to_bits);
+-        let valid = unsafe { lanes_valid(_mm256_loadu_pd(values.as_ptr()), true, CORE_MAX) };
++        // SAFETY: require_simd_or_skip checked the CPU's SIMD features; all
++        // four lanes are initialized.
++        let valid = unsafe { lanes_valid4(values, true, CORE_MAX) };
+         assert!(!valid, "negative subnormal masked by DAZ at lane {lane}");
+         assert_eq!(values.map(f64::to_bits), before);
+-        assert_eq!(read_mxcsr(), control);
++        assert_eq!(FpEnv::read(), control);
+     }
+ }
+ 
+ #[test]
+ fn c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr() {
+-    if !is_x86_feature_detected!("avx2") {
++    if !require_simd_or_skip("c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr") {
+         return;
+     }
+-    let saved = read_mxcsr();
+-    let _restore = Restore(saved);
+-    for mode in [0, 0x40, 0x8000, 0x8040] {
+-        for sticky in [0, 0x3f] {
+-            let control = (saved & !(0x6000 | 0x8040 | 0x3f)) | mode | sticky;
+-            set_control(control);
+-            for upper in [f64::MAX, CORE_MAX, TW_INPUT_MAX, TW_STATE_MAX] {
+-                let edges = [
+-                    0,
+-                    1 << 63,
+-                    1,
+-                    0x000f_ffff_ffff_ffff,
+-                    0x0010_0000_0000_0000,
+-                    0x8000_0000_0000_0001,
+-                    0x800f_ffff_ffff_ffff,
+-                    upper.to_bits() - 1,
+-                    upper.to_bits(),
+-                    upper.to_bits() + 1,
+-                    f64::MAX.to_bits(),
+-                    (-f64::MAX).to_bits(),
+-                    0x7ff0_0000_0000_0000,
+-                    0xfff0_0000_0000_0000,
+-                    0x7ff0_0000_0000_0001,
+-                    0xfff0_0000_0000_0001,
+-                    0x7ff8_0000_1234_5678,
+-                    0xfff8_0000_1234_5678,
+-                ];
+-                for nonnegative in [false, true] {
+-                    for lane in 0..4 {
+-                        for edge in edges {
+-                            let mut values = [0.0; 4];
+-                            values[lane] = f64::from_bits(edge);
+-                            check(values, nonnegative, upper, control);
+-                        }
+-                    }
+-                    let mut rng = 0xdead_beef_1234_5678u64;
+-                    for _ in 0..4096 {
+-                        let values = std::array::from_fn(|_| {
+-                            rng ^= rng << 13;
+-                            rng ^= rng >> 7;
+-                            rng ^= rng << 17;
+-                            f64::from_bits(rng)
+-                        });
++    let _restore = FpEnv::guard();
++    for control in environments(FpEnv::read()) {
++        control.set();
++        for upper in [f64::MAX, CORE_MAX, TW_INPUT_MAX, TW_STATE_MAX] {
++            let edges = [
++                0,
++                1 << 63,
++                1,
++                0x000f_ffff_ffff_ffff,
++                0x0010_0000_0000_0000,
++                0x8000_0000_0000_0001,
++                0x800f_ffff_ffff_ffff,
++                upper.to_bits() - 1,
++                upper.to_bits(),
++                upper.to_bits() + 1,
++                f64::MAX.to_bits(),
++                (-f64::MAX).to_bits(),
++                0x7ff0_0000_0000_0000,
++                0xfff0_0000_0000_0000,
++                0x7ff0_0000_0000_0001,
++                0xfff0_0000_0000_0001,
++                0x7ff8_0000_1234_5678,
++                0xfff8_0000_1234_5678,
++            ];
++            for nonnegative in [false, true] {
++                for lane in 0..4 {
++                    for edge in edges {
++                        let mut values = [0.0; 4];
++                        values[lane] = f64::from_bits(edge);
+                         check(values, nonnegative, upper, control);
+                     }
+                 }
++                let mut rng = 0xdead_beef_1234_5678u64;
++                for _ in 0..4096 {
++                    let values = std::array::from_fn(|_| {
++                        rng ^= rng << 13;
++                        rng ^= rng >> 7;
++                        rng ^= rng << 17;
++                        f64::from_bits(rng)
++                    });
++                    check(values, nonnegative, upper, control);
++                }
+             }
+         }
+     }
+ }
+ 
+-fn check(values: [f64; 4], nonnegative: bool, upper: f64, control: u32) {
++fn check(values: [f64; 4], nonnegative: bool, upper: f64, control: FpEnv) {
+     let expected = values.iter().all(|&v| {
+         if nonnegative {
+             classify_nonnegative_bounded(v, upper).is_ok()
+@@ -103,13 +129,14 @@ fn check(values: [f64; 4], nonnegative: bool, upper: f64, control: u32) {
+             v.to_bits() & 0x7fff_ffff_ffff_ffff < 0x7ff0_0000_0000_0000
+         }
+     });
+-    // SAFETY: test caller detects AVX2; all four f64 lanes are initialized.
+-    let actual = unsafe { lanes_valid(_mm256_loadu_pd(values.as_ptr()), nonnegative, upper) };
++    // SAFETY: the test checked the CPU's SIMD features (require_simd_or_skip);
++    // all four lanes are initialized.
++    let actual = unsafe { lanes_valid4(values, nonnegative, upper) };
+     assert_eq!(actual, expected, "{:x?}", values.map(f64::to_bits));
+     assert_eq!(
+-        read_mxcsr(),
++        FpEnv::read(),
+         control,
+-        "predicate changed MXCSR, including sticky flags"
++        "predicate changed MXCSR (aarch64: FPCR or FPSR), including sticky flags"
+     );
+ }
+ 
+diff --git a/soneflow/src/numeric_guard/test_env.rs b/soneflow/src/numeric_guard/test_env.rs
+index 487d39f..c2b67dc 100644
+--- a/soneflow/src/numeric_guard/test_env.rs
++++ b/soneflow/src/numeric_guard/test_env.rs
+@@ -352,16 +352,87 @@ impl std::fmt::LowerHex for FpEnv {
+     }
+ }
+ 
+-/// The batch and stream backends a fast-path test runs: scalar, plus AVX2
+-/// on an x86_64 CPU with AVX2 and FMA.
++/// The batch and stream backends a fast-path test runs: scalar, plus the
++/// SIMD backend on a CPU that has it (x86_64: AVX2 and FMA; aarch64: NEON).
+ pub(crate) fn fast_path_backends() -> &'static [bool] {
+     #[cfg(target_arch = "x86_64")]
+     if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") {
+         return &[false, true];
+     }
++    #[cfg(target_arch = "aarch64")]
++    if std::arch::is_aarch64_feature_detected!("neon") {
++        return &[false, true];
++    }
+     &[false]
+ }
+ 
++/// Whether this CPU can run the SIMD kernels that `--lib` tests call
++/// directly: AVX2 and FMA on x86_64, NEON on aarch64. It asks the hardware,
++/// not the dispatch switch (`crate::simd::use_*`), so a kernel test runs even
++/// while the dispatch to that kernel is still off. When the feature is
++/// missing and `REQUIRE_AVX2` (x86_64) or `REQUIRE_NEON` (aarch64) is set,
++/// the test fails instead of being skipped silently.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++pub(crate) fn require_simd_or_skip(ctx: &str) -> bool {
++    #[cfg(target_arch = "x86_64")]
++    let (available, variable, feature) = (
++        std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma"),
++        "REQUIRE_AVX2",
++        "AVX2 and FMA",
++    );
++    #[cfg(target_arch = "aarch64")]
++    let (available, variable, feature) = (
++        std::arch::is_aarch64_feature_detected!("neon"),
++        "REQUIRE_NEON",
++        "NEON",
++    );
++    if available {
++        return true;
++    }
++    assert!(
++        std::env::var_os(variable).is_none(),
++        "{ctx}: {variable} is set but this CPU has no {feature}"
++    );
++    eprintln!("{ctx}: this CPU has no {feature}; skipping");
++    false
++}
++
++/// `numeric_guard::lanes_valid` on four lanes given as an array, lane 0
++/// first, the same way on both SIMD targets.
++///
++/// # Safety
++/// The CPU must have the SIMD kernel's features: AVX2 on x86_64, NEON on
++/// aarch64 (`require_simd_or_skip` returned true).
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++pub(crate) unsafe fn lanes_valid4(values: [f64; 4], nonnegative: bool, upper: f64) -> bool {
++    #[cfg(target_arch = "x86_64")]
++    {
++        // SAFETY: the caller guarantees AVX2; the load reads the four
++        // initialized lanes of `values`.
++        unsafe {
++            super::lanes_valid(
++                std::arch::x86_64::_mm256_loadu_pd(values.as_ptr()),
++                nonnegative,
++                upper,
++            )
++        }
++    }
++    #[cfg(target_arch = "aarch64")]
++    {
++        use std::arch::aarch64::vld1q_f64;
++        // SAFETY: the caller guarantees NEON; each load reads two initialized
++        // lanes of `values` (0-1, then 2-3).
++        unsafe {
++            super::lanes_valid(
++                vld1q_f64(values.as_ptr()),
++                vld1q_f64(values[2..].as_ptr()),
++                nonnegative,
++                upper,
++            )
++        }
++    }
++}
++
+ /// Restores the captured environment when dropped.
+ pub(crate) struct EnvGuard(FpEnv);
+ 
+diff --git a/soneflow/src/zwtv/batch_checked/avx2.rs b/soneflow/src/zwtv/batch_checked/avx2.rs
+index 6ed44d8..20093ea 100644
+--- a/soneflow/src/zwtv/batch_checked/avx2.rs
++++ b/soneflow/src/zwtv/batch_checked/avx2.rs
+@@ -51,7 +51,7 @@ unsafe fn levels_cold_replay(
+     n: usize,
+ ) -> Result<(), (usize, usize, DomainFault)> {
+     #[cfg(test)]
+-    super::test_counters::record_avx2_cold_replay();
++    super::test_counters::record_simd_cold_replay();
+     crate::numeric_guard::restore_mxcsr(entry_mxcsr);
+     unsafe { levels_checked(signal, group, out, n) }
+ }
+@@ -66,7 +66,7 @@ unsafe fn levels_fast(
+     n: usize,
+ ) -> Result<(), (usize, usize, DomainFault)> {
+     #[cfg(test)]
+-    super::test_counters::record_avx2_fast_block();
++    super::test_counters::record_simd_fast_block();
+     let mut state = unsafe { TolGroupState::new(group) };
+     let mut nonfinite_acc = 0u64;
+     {
+@@ -208,7 +208,7 @@ unsafe fn levels_cold_replay_from_snapshot(
+     n: usize,
+ ) -> Result<TolGroupState, (usize, usize, DomainFault)> {
+     #[cfg(test)]
+-    super::test_counters::record_avx2_cold_replay();
++    super::test_counters::record_simd_cold_replay();
+     crate::numeric_guard::restore_mxcsr(entry_mxcsr);
+     unsafe {
+         levels_checked_from_snapshot(
+@@ -236,7 +236,7 @@ unsafe fn levels_cold_replay_reconstruct(
+     n: usize,
+ ) -> Result<TolGroupState, (usize, usize, DomainFault)> {
+     #[cfg(test)]
+-    super::test_counters::record_avx2_cold_replay();
++    super::test_counters::record_simd_cold_replay();
+     crate::numeric_guard::restore_mxcsr(entry_mxcsr);
+     let fresh = unsafe { TolGroupState::new(group) };
+     unsafe { levels_checked_from_snapshot(fresh, 0, 0, 0, signal_slice, group, out, n) }
+@@ -321,7 +321,7 @@ unsafe fn levels_fast_with_hooks(
+         }
+ 
+         #[cfg(test)]
+-        super::test_counters::record_avx2_fast_block();
++        super::test_counters::record_simd_fast_block();
+         let mut nonfinite_acc = 0u64;
+         let mut work_phase = phase;
+         let mut work_emission = emission_idx;
+@@ -397,7 +397,7 @@ pub(super) unsafe fn levels(
+     if let Some(entry_mxcsr) = entry_mxcsr.filter(|&m| crate::numeric_guard::is_mxcsr_qualified(m))
+     {
+         #[cfg(test)]
+-        super::test_counters::record_avx2(true);
++        super::test_counters::record_simd(true);
+         #[cfg(test)]
+         if !group_hooks.is_empty() {
+             return unsafe {
+@@ -407,7 +407,7 @@ pub(super) unsafe fn levels(
+         unsafe { levels_fast(entry_mxcsr, signal, group, out, n) }
+     } else {
+         #[cfg(test)]
+-        super::test_counters::record_avx2(false);
++        super::test_counters::record_simd(false);
+         #[cfg(test)]
+         if !group_hooks.is_empty() {
+             return unsafe {
+diff --git a/soneflow/src/zwtv/batch_checked/env_tests.rs b/soneflow/src/zwtv/batch_checked/env_tests.rs
+index 936523b..bec2e18 100644
+--- a/soneflow/src/zwtv/batch_checked/env_tests.rs
++++ b/soneflow/src/zwtv/batch_checked/env_tests.rs
+@@ -114,18 +114,18 @@ fn assert_paths(c: &TolDispatchCounts, simd: bool, qualified: bool, label: &str)
+     let (q, u) = (usize::from(qualified), usize::from(!qualified));
+     if simd {
+         assert_eq!(
+-            (c.avx2_qualified, c.avx2_unqualified),
++            (c.simd_qualified, c.simd_unqualified),
+             (7 * q, 7 * u),
+             "levels {label}"
+         );
+-        assert_eq!(c.avx2_fast_blocks, 7 * q, "levels fast blocks {label}");
++        assert_eq!(c.simd_fast_blocks, 7 * q, "levels fast blocks {label}");
+         assert_eq!(
+-            (c.nl_avx2_qualified, c.nl_avx2_unqualified),
++            (c.nl_simd_qualified, c.nl_simd_unqualified),
+             (5 * q, 5 * u),
+             "NL groups {label}"
+         );
+         assert_eq!(
+-            c.nl_avx2_fast_frames,
++            c.nl_simd_fast_frames,
+             5 * N_TIME * q,
+             "NL fast frames {label}"
+         );
+diff --git a/soneflow/src/zwtv/batch_checked/nl_unit.rs b/soneflow/src/zwtv/batch_checked/nl_unit.rs
+index c469137..7a40924 100644
+--- a/soneflow/src/zwtv/batch_checked/nl_unit.rs
++++ b/soneflow/src/zwtv/batch_checked/nl_unit.rs
+@@ -164,21 +164,21 @@ impl NlHooks for CtxNlHooks<'_> {
+     }
+     fn on_unit(&self, qualified: bool) {
+         if self.simd {
+-            test_counters::record_nl_avx2(qualified);
++            test_counters::record_nl_simd(qualified);
+         } else {
+             test_counters::record_nl_scalar(qualified);
+         }
+     }
+     fn on_fast_frame(&self) {
+         if self.simd {
+-            test_counters::record_nl_avx2_fast_frame();
++            test_counters::record_nl_simd_fast_frame();
+         } else {
+             test_counters::record_nl_scalar_fast_frame();
+         }
+     }
+     fn on_entry_fallback(&self) {
+         if self.simd {
+-            test_counters::record_nl_avx2_entry_fallback();
++            test_counters::record_nl_simd_entry_fallback();
+         } else {
+             test_counters::record_nl_scalar_entry_fallback();
+         }
+diff --git a/soneflow/src/zwtv/batch_checked/test_counters.rs b/soneflow/src/zwtv/batch_checked/test_counters.rs
+index 32869cf..e76676d 100644
+--- a/soneflow/src/zwtv/batch_checked/test_counters.rs
++++ b/soneflow/src/zwtv/batch_checked/test_counters.rs
+@@ -8,20 +8,20 @@ use std::sync::Arc;
+ pub(super) struct TolDispatchCounts {
+     pub scalar_qualified: usize,
+     pub scalar_unqualified: usize,
+-    pub avx2_qualified: usize,
+-    pub avx2_unqualified: usize,
++    pub simd_qualified: usize,
++    pub simd_unqualified: usize,
+     pub scalar_fast_blocks: usize,
+     pub scalar_cold_replays: usize,
+-    pub avx2_fast_blocks: usize,
+-    pub avx2_cold_replays: usize,
++    pub simd_fast_blocks: usize,
++    pub simd_cold_replays: usize,
+     pub nl_scalar_qualified: usize,
+     pub nl_scalar_unqualified: usize,
+     pub nl_scalar_fast_frames: usize,
+     pub nl_scalar_entry_fallbacks: usize,
+-    pub nl_avx2_qualified: usize,
+-    pub nl_avx2_unqualified: usize,
+-    pub nl_avx2_fast_frames: usize,
+-    pub nl_avx2_entry_fallbacks: usize,
++    pub nl_simd_qualified: usize,
++    pub nl_simd_unqualified: usize,
++    pub nl_simd_fast_frames: usize,
++    pub nl_simd_entry_fallbacks: usize,
+     pub slopes_qualified: usize,
+     pub slopes_unqualified: usize,
+     pub slopes_unqual_validated: usize,
+@@ -35,20 +35,20 @@ pub(super) struct TolDispatchCounts {
+ pub(super) struct Sink {
+     scalar_qualified: AtomicUsize,
+     scalar_unqualified: AtomicUsize,
+-    avx2_qualified: AtomicUsize,
+-    avx2_unqualified: AtomicUsize,
++    simd_qualified: AtomicUsize,
++    simd_unqualified: AtomicUsize,
+     scalar_fast_blocks: AtomicUsize,
+     scalar_cold_replays: AtomicUsize,
+-    avx2_fast_blocks: AtomicUsize,
+-    avx2_cold_replays: AtomicUsize,
++    simd_fast_blocks: AtomicUsize,
++    simd_cold_replays: AtomicUsize,
+     nl_scalar_qualified: AtomicUsize,
+     nl_scalar_unqualified: AtomicUsize,
+     nl_scalar_fast_frames: AtomicUsize,
+     nl_scalar_entry_fallbacks: AtomicUsize,
+-    nl_avx2_qualified: AtomicUsize,
+-    nl_avx2_unqualified: AtomicUsize,
+-    nl_avx2_fast_frames: AtomicUsize,
+-    nl_avx2_entry_fallbacks: AtomicUsize,
++    nl_simd_qualified: AtomicUsize,
++    nl_simd_unqualified: AtomicUsize,
++    nl_simd_fast_frames: AtomicUsize,
++    nl_simd_entry_fallbacks: AtomicUsize,
+     slopes_qualified: AtomicUsize,
+     slopes_unqualified: AtomicUsize,
+     slopes_unqual_validated: AtomicUsize,
+@@ -63,20 +63,20 @@ impl Sink {
+         TolDispatchCounts {
+             scalar_qualified: self.scalar_qualified.load(Ordering::SeqCst),
+             scalar_unqualified: self.scalar_unqualified.load(Ordering::SeqCst),
+-            avx2_qualified: self.avx2_qualified.load(Ordering::SeqCst),
+-            avx2_unqualified: self.avx2_unqualified.load(Ordering::SeqCst),
++            simd_qualified: self.simd_qualified.load(Ordering::SeqCst),
++            simd_unqualified: self.simd_unqualified.load(Ordering::SeqCst),
+             scalar_fast_blocks: self.scalar_fast_blocks.load(Ordering::SeqCst),
+             scalar_cold_replays: self.scalar_cold_replays.load(Ordering::SeqCst),
+-            avx2_fast_blocks: self.avx2_fast_blocks.load(Ordering::SeqCst),
+-            avx2_cold_replays: self.avx2_cold_replays.load(Ordering::SeqCst),
++            simd_fast_blocks: self.simd_fast_blocks.load(Ordering::SeqCst),
++            simd_cold_replays: self.simd_cold_replays.load(Ordering::SeqCst),
+             nl_scalar_qualified: self.nl_scalar_qualified.load(Ordering::SeqCst),
+             nl_scalar_unqualified: self.nl_scalar_unqualified.load(Ordering::SeqCst),
+             nl_scalar_fast_frames: self.nl_scalar_fast_frames.load(Ordering::SeqCst),
+             nl_scalar_entry_fallbacks: self.nl_scalar_entry_fallbacks.load(Ordering::SeqCst),
+-            nl_avx2_qualified: self.nl_avx2_qualified.load(Ordering::SeqCst),
+-            nl_avx2_unqualified: self.nl_avx2_unqualified.load(Ordering::SeqCst),
+-            nl_avx2_fast_frames: self.nl_avx2_fast_frames.load(Ordering::SeqCst),
+-            nl_avx2_entry_fallbacks: self.nl_avx2_entry_fallbacks.load(Ordering::SeqCst),
++            nl_simd_qualified: self.nl_simd_qualified.load(Ordering::SeqCst),
++            nl_simd_unqualified: self.nl_simd_unqualified.load(Ordering::SeqCst),
++            nl_simd_fast_frames: self.nl_simd_fast_frames.load(Ordering::SeqCst),
++            nl_simd_entry_fallbacks: self.nl_simd_entry_fallbacks.load(Ordering::SeqCst),
+             slopes_qualified: self.slopes_qualified.load(Ordering::SeqCst),
+             slopes_unqualified: self.slopes_unqualified.load(Ordering::SeqCst),
+             slopes_unqual_validated: self.slopes_unqual_validated.load(Ordering::SeqCst),
+@@ -129,13 +129,13 @@ pub(super) fn record_scalar_cold_replay() {
+ 
+ #[cfg(target_arch = "x86_64")]
+ #[inline]
+-pub(super) fn record_avx2(qualified: bool) {
++pub(super) fn record_simd(qualified: bool) {
+     ACTIVE_SINK.with(|cell| {
+         if let Some(sink) = cell.borrow().as_ref() {
+             if qualified {
+-                sink.avx2_qualified.fetch_add(1, Ordering::Relaxed);
++                sink.simd_qualified.fetch_add(1, Ordering::Relaxed);
+             } else {
+-                sink.avx2_unqualified.fetch_add(1, Ordering::Relaxed);
++                sink.simd_unqualified.fetch_add(1, Ordering::Relaxed);
+             }
+         }
+     });
+@@ -143,20 +143,20 @@ pub(super) fn record_avx2(qualified: bool) {
+ 
+ #[cfg(target_arch = "x86_64")]
+ #[inline]
+-pub(super) fn record_avx2_fast_block() {
++pub(super) fn record_simd_fast_block() {
+     ACTIVE_SINK.with(|cell| {
+         if let Some(sink) = cell.borrow().as_ref() {
+-            sink.avx2_fast_blocks.fetch_add(1, Ordering::Relaxed);
++            sink.simd_fast_blocks.fetch_add(1, Ordering::Relaxed);
+         }
+     });
+ }
+ 
+ #[cfg(target_arch = "x86_64")]
+ #[inline]
+-pub(super) fn record_avx2_cold_replay() {
++pub(super) fn record_simd_cold_replay() {
+     ACTIVE_SINK.with(|cell| {
+         if let Some(sink) = cell.borrow().as_ref() {
+-            sink.avx2_cold_replays.fetch_add(1, Ordering::Relaxed);
++            sink.simd_cold_replays.fetch_add(1, Ordering::Relaxed);
+         }
+     });
+ }
+@@ -198,13 +198,13 @@ pub(super) fn record_nl_scalar_entry_fallback() {
+ 
+ #[inline]
+ #[allow(dead_code)]
+-pub(super) fn record_nl_avx2(qualified: bool) {
++pub(super) fn record_nl_simd(qualified: bool) {
+     ACTIVE_SINK.with(|cell| {
+         if let Some(sink) = cell.borrow().as_ref() {
+             if qualified {
+-                sink.nl_avx2_qualified.fetch_add(1, Ordering::Relaxed);
++                sink.nl_simd_qualified.fetch_add(1, Ordering::Relaxed);
+             } else {
+-                sink.nl_avx2_unqualified.fetch_add(1, Ordering::Relaxed);
++                sink.nl_simd_unqualified.fetch_add(1, Ordering::Relaxed);
+             }
+         }
+     });
+@@ -212,20 +212,20 @@ pub(super) fn record_nl_avx2(qualified: bool) {
+ 
+ #[inline]
+ #[allow(dead_code)]
+-pub(super) fn record_nl_avx2_fast_frame() {
++pub(super) fn record_nl_simd_fast_frame() {
+     ACTIVE_SINK.with(|cell| {
+         if let Some(sink) = cell.borrow().as_ref() {
+-            sink.nl_avx2_fast_frames.fetch_add(1, Ordering::Relaxed);
++            sink.nl_simd_fast_frames.fetch_add(1, Ordering::Relaxed);
+         }
+     });
+ }
+ 
+ #[inline]
+ #[allow(dead_code)]
+-pub(super) fn record_nl_avx2_entry_fallback() {
++pub(super) fn record_nl_simd_entry_fallback() {
+     ACTIVE_SINK.with(|cell| {
+         if let Some(sink) = cell.borrow().as_ref() {
+-            sink.nl_avx2_entry_fallbacks.fetch_add(1, Ordering::Relaxed);
++            sink.nl_simd_entry_fallbacks.fetch_add(1, Ordering::Relaxed);
+         }
+     });
+ }
+diff --git a/soneflow/src/zwtv/batch_checked/tests.rs b/soneflow/src/zwtv/batch_checked/tests.rs
+index 18f4731..57f98d8 100644
+--- a/soneflow/src/zwtv/batch_checked/tests.rs
++++ b/soneflow/src/zwtv/batch_checked/tests.rs
+@@ -169,6 +169,87 @@ fn checked_stages_preserve_normal_backend_bits() {
+     );
+ }
+ 
++/// Inputs of the backend counter tests (E1.5): a 4800-sample tone for the
++/// filter bank and a 64-frame core for the nonlinear decay.
++fn backend_counter_inputs() -> (Vec<f64>, Vec<f64>, usize) {
++    const N: usize = 64;
++    let signal = (0..4800)
++        .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
++        .collect();
++    let core = (0..21 * N)
++        .map(|i| ((i * 37) % 101) as f64 * 0.01)
++        .collect();
++    (signal, core, N)
++}
++
++/// E1.5: the automatic batch entries `levels` and `nonlinear_validated_core`,
++/// which pick the backend from `crate::simd::use_*`, run their units on the
++/// SIMD backend. Sequential, so every unit runs on this thread and is counted
++/// in its sink. No `--lib` test calls `set_force_scalar`, so the automatic
++/// choice here is the CPU's SIMD backend.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[test]
++fn automatic_batch_backend_runs_simd_units() {
++    use crate::numeric_guard::test_env::require_simd_or_skip;
++    use std::sync::Arc;
++    if !require_simd_or_skip("automatic_batch_backend_runs_simd_units") {
++        return;
++    }
++    let _restore = FpEnv::guard();
++    FpEnv::DEFAULT.set();
++    let (signal, core, n) = backend_counter_inputs();
++    let sink = Arc::new(test_counters::Sink::default());
++    let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
++    let levels_ok = levels(&signal, ParMode::Sequential).is_ok();
++    let nl_ok = nonlinear_validated_core(&core, n, ParMode::Sequential, NlInit::Zero).is_ok();
++    test_counters::attach_thread(previous);
++    assert!(levels_ok && nl_ok);
++    let c = sink.snapshot();
++    assert!(c.simd_qualified > 0, "levels ran no SIMD unit: {c:?}");
++    assert!(c.nl_simd_qualified > 0, "nonlinear ran no SIMD unit: {c:?}");
++}
++
++/// E1.5, reverse check: the scalar backend, the one the automatic entries
++/// pick when `crate::simd::use_*` is false (`set_force_scalar(true)`, proven
++/// by the `simd_dispatch` and `stream_scalar` integration tests), runs its
++/// units with every SIMD counter at zero.
++#[test]
++fn scalar_batch_backend_runs_no_simd_unit() {
++    use std::sync::Arc;
++    let _restore = FpEnv::guard();
++    FpEnv::DEFAULT.set();
++    let (signal, core, n) = backend_counter_inputs();
++    let sink = Arc::new(test_counters::Sink::default());
++    let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
++    let levels_ok = levels_with_backend(&signal, ParMode::Sequential, false).is_ok();
++    let nl_ok =
++        nonlinear_with_backend(&core, n, ParMode::Sequential, NlInit::Zero, true, false).is_ok();
++    test_counters::attach_thread(previous);
++    assert!(levels_ok && nl_ok);
++    let c = sink.snapshot();
++    assert!(c.scalar_qualified > 0 && c.nl_scalar_qualified > 0, "{c:?}");
++    assert_eq!(
++        (
++            c.simd_qualified,
++            c.simd_unqualified,
++            c.simd_fast_blocks,
++            c.simd_cold_replays
++        ),
++        (0, 0, 0, 0),
++        "{c:?}"
++    );
++    assert_eq!(
++        (
++            c.nl_simd_qualified,
++            c.nl_simd_unqualified,
++            c.nl_simd_fast_frames,
++            c.nl_simd_entry_fallbacks
++        ),
++        (0, 0, 0, 0),
++        "{c:?}"
++    );
++}
++
+ #[test]
+ fn order1_mxcsr_qualification_predicate_exhaustive() {
+     for rc in [0x0000u32, 0x2000, 0x4000, 0x6000] {
+@@ -226,8 +307,8 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+             assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
+             let c = sink.snapshot();
+             if use_simd {
+-                assert_eq!(c.avx2_qualified, expected_units, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.avx2_unqualified, 0, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_qualified, expected_units, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_unqualified, 0, "wcsr={wcsr:#06x}");
+             } else {
+                 assert_eq!(c.scalar_qualified, expected_units, "wcsr={wcsr:#06x}");
+                 assert_eq!(c.scalar_unqualified, 0, "wcsr={wcsr:#06x}");
+@@ -261,8 +342,8 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+             );
+             let c = sink.snapshot();
+             if use_simd {
+-                assert_eq!(c.avx2_qualified, 0, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.avx2_unqualified, expected_units, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_qualified, 0, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
+             } else {
+                 assert_eq!(c.scalar_qualified, 0, "wcsr={wcsr:#06x}");
+                 assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
+@@ -303,12 +384,12 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+                 let cu = sink_u.snapshot();
+                 let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_simd {
+                     (
+-                        cq.avx2_qualified,
+-                        cq.avx2_unqualified,
+-                        cq.avx2_fast_blocks,
+-                        cu.avx2_qualified,
+-                        cu.avx2_unqualified,
+-                        cu.avx2_fast_blocks,
++                        cq.simd_qualified,
++                        cq.simd_unqualified,
++                        cq.simd_fast_blocks,
++                        cu.simd_qualified,
++                        cu.simd_unqualified,
++                        cu.simd_fast_blocks,
+                     )
+                 } else {
+                     (
+@@ -429,8 +510,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+             assert!(res.is_ok(), "normal qualified {wcsr:#06x} failed: {res:?}");
+             let c = sink.snapshot();
+             if use_simd {
+-                assert_eq!(c.avx2_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.avx2_cold_replays, 0, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_cold_replays, 0, "wcsr={wcsr:#06x}");
+             } else {
+                 assert_eq!(c.scalar_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
+                 assert_eq!(c.scalar_cold_replays, 0, "wcsr={wcsr:#06x}");
+@@ -467,8 +548,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+             );
+             let c = sink.snapshot();
+             if use_simd {
+-                assert_eq!(c.avx2_fast_blocks, expected_units, "{tag}");
+-                assert!(c.avx2_cold_replays > 0, "{tag} expected cold_replays > 0");
++                assert_eq!(c.simd_fast_blocks, expected_units, "{tag}");
++                assert!(c.simd_cold_replays > 0, "{tag} expected cold_replays > 0");
+             } else {
+                 assert_eq!(c.scalar_fast_blocks, expected_units, "{tag}");
+                 assert!(c.scalar_cold_replays > 0, "{tag} expected cold_replays > 0");
+@@ -516,8 +597,8 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+             );
+             let c = sink.snapshot();
+             if use_simd {
+-                assert_eq!(c.avx2_fast_blocks, expected_units);
+-                assert_eq!(c.avx2_cold_replays, expected_units);
++                assert_eq!(c.simd_fast_blocks, expected_units);
++                assert_eq!(c.simd_cold_replays, expected_units);
+             } else {
+                 assert_eq!(c.scalar_fast_blocks, expected_units);
+                 assert_eq!(c.scalar_cold_replays, expected_units);
+@@ -546,9 +627,9 @@ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+             assert!(res.is_ok());
+             let c = sink.snapshot();
+             if use_simd {
+-                assert_eq!(c.avx2_unqualified, expected_units, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.avx2_fast_blocks, 0, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.avx2_cold_replays, 0, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_fast_blocks, 0, "wcsr={wcsr:#06x}");
++                assert_eq!(c.simd_cold_replays, 0, "wcsr={wcsr:#06x}");
+             } else {
+                 assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
+                 assert_eq!(c.scalar_fast_blocks, 0, "wcsr={wcsr:#06x}");
+@@ -874,12 +955,18 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
++/// E1.8: the SIMD backend keeps its four lanes apart. Section 2 goes through
++/// `nonlinear_with_backend` (as section 1 goes through `levels_with_backend`),
++/// so it runs whichever SIMD backend the target has. Both sections count the
++/// SIMD units they ran, so a scalar fallback cannot pass for the wrong reason.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+ #[test]
+-fn order5_batch_avx2_lane_isolation_tol_and_nl() {
++fn order5_batch_simd_lane_isolation_tol_and_nl() {
++    use crate::numeric_guard::test_env::require_simd_or_skip;
+     use batch_hooks::BatchHookEvent;
++    use std::sync::Arc;
+ 
+-    if !(std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma")) {
++    if !require_simd_or_skip("order5_batch_simd_lane_isolation_tol_and_nl") {
+         return;
+     }
+     let _restore = FpEnv::guard();
+@@ -901,11 +988,19 @@ fn order5_batch_avx2_lane_isolation_tol_and_nl() {
+         raw_u64,
+     };
+ 
+-    // 1. TOL AVX2 lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
++    // 1. TOL SIMD lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
+     //    that band's output; the 3 sibling lanes MUST remain bit-exact identical to unhooked.
++    let sink = Arc::new(test_counters::Sink::default());
+     let (base_tol, n_tol) = pool1
+-        .install(|| levels_with_backend(&calm, ParMode::Sequential, true))
++        .install(|| {
++            let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
++            let r = levels_with_backend(&calm, ParMode::Sequential, true);
++            test_counters::attach_thread(previous);
++            r
++        })
+         .unwrap();
++    let c = sink.snapshot();
++    assert!(c.simd_qualified > 0, "TOL ran no SIMD unit: {c:?}");
+     for target_lane in 0..4usize {
+         let (hooked_tol, n_h) = pool1
+             .install(|| {
+@@ -930,49 +1025,47 @@ fn order5_batch_avx2_lane_isolation_tol_and_nl() {
+             if lane == target_lane {
+                 assert_ne!(
+                     h_slice, b_slice,
+-                    "TOL AVX2 hook on lane {target_lane} must affect target lane"
++                    "TOL SIMD hook on lane {target_lane} must affect target lane"
+                 );
+             } else {
+                 assert_eq!(
+                     h_slice, b_slice,
+-                    "TOL AVX2 hook on lane {target_lane} clobbered sibling lane {lane}"
++                    "TOL SIMD hook on lane {target_lane} clobbered sibling lane {lane}"
+                 );
+             }
+         }
+     }
+ 
+-    // 2. NL AVX2 lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
++    // 2. NL SIMD lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
+     //    that band's output; the 3 sibling lanes MUST remain bit-exact identical to unhooked.
++    //    Core not validated: the per-frame checks run, as with `UNVALIDATED`.
+     let n_nl = 16usize;
+     let core_ok: Vec<f64> = (0..21 * n_nl)
+         .map(|i| 0.25 + ((i % 13) as f64) * 0.05)
+         .collect();
+-    let b_coeffs = nl_coeffs();
+-    let run_nl_g0 = |hooks: Vec<BatchHookEvent>| -> Vec<f64> {
++    let run_nl_g0 = |hooks: Vec<BatchHookEvent>| -> (Vec<f64>, test_counters::TolDispatchCounts) {
+         pool1.install(|| {
++            let sink = Arc::new(test_counters::Sink::default());
++            let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
+             batch_hooks::install_thread_schedule(hooks);
+-            let hook_ctx = batch_hooks::snapshot_stage(3, n_nl);
+-            let mut out = vec![0.0; 4 * n_nl];
+-            unsafe {
+-                avx2::nonlinear(
+-                    &core_ok,
+-                    &mut out,
+-                    n_nl,
+-                    0,
+-                    b_coeffs,
+-                    NlInit::Zero,
+-                    UNVALIDATED,
+-                    CtxNlHooks::new(&hook_ctx, 0, 4, true),
+-                )
+-                .unwrap();
+-            }
++            let out = nonlinear_with_backend(
++                &core_ok,
++                n_nl,
++                ParMode::Sequential,
++                NlInit::Zero,
++                false,
++                true,
++            )
++            .unwrap();
+             batch_hooks::clear_thread_schedule();
+-            out
++            test_counters::attach_thread(previous);
++            (out[..4 * n_nl].to_vec(), sink.snapshot())
+         })
+     };
+-    let base_nl = run_nl_g0(Vec::new());
++    let (base_nl, c) = run_nl_g0(Vec::new());
++    assert!(c.nl_simd_qualified > 0, "NL ran no SIMD unit: {c:?}");
+     for target_lane in 0..4usize {
+-        let hooked_nl = run_nl_g0(vec![
++        let (hooked_nl, _) = run_nl_g0(vec![
+             hev(3, 3, target_lane, 0, 5.0_f64.to_bits()),
+             hev(3, 3, target_lane, 1, 2.0_f64.to_bits()),
+         ]);
+@@ -982,12 +1075,12 @@ fn order5_batch_avx2_lane_isolation_tol_and_nl() {
+             if lane == target_lane {
+                 assert_ne!(
+                     h_slice, b_slice,
+-                    "NL AVX2 hook on lane {target_lane} must affect target lane"
++                    "NL SIMD hook on lane {target_lane} must affect target lane"
+                 );
+             } else {
+                 assert_eq!(
+                     h_slice, b_slice,
+-                    "NL AVX2 hook on lane {target_lane} clobbered sibling lane {lane}"
++                    "NL SIMD hook on lane {target_lane} clobbered sibling lane {lane}"
+                 );
+             }
+         }
+@@ -1039,9 +1132,9 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
+             assert!(res.is_ok(), "simd={use_simd} wcsr={wcsr:#06x}: {res:?}");
+             let c = sink.snapshot();
+             if use_simd {
+-                assert_eq!(c.nl_avx2_qualified, 5, "avx2 NL 5 groups");
+-                assert_eq!(c.nl_avx2_unqualified, 0);
+-                assert_eq!(c.nl_avx2_fast_frames, 5 * n_time);
++                assert_eq!(c.nl_simd_qualified, 5, "avx2 NL 5 groups");
++                assert_eq!(c.nl_simd_unqualified, 0);
++                assert_eq!(c.nl_simd_fast_frames, 5 * n_time);
+                 assert_eq!(c.nl_scalar_qualified, 1, "avx2 NL scalar tail band 20");
+                 assert_eq!(c.nl_scalar_fast_frames, n_time);
+             } else {
+@@ -1093,9 +1186,9 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
+         assert!(res.is_ok());
+         let c = sink.snapshot();
+         if use_simd {
+-            assert_eq!(c.nl_avx2_qualified, 0);
+-            assert_eq!(c.nl_avx2_unqualified, 5);
+-            assert_eq!(c.nl_avx2_fast_frames, 0);
++            assert_eq!(c.nl_simd_qualified, 0);
++            assert_eq!(c.nl_simd_unqualified, 5);
++            assert_eq!(c.nl_simd_fast_frames, 0);
+             assert_eq!(c.nl_scalar_unqualified, 1);
+             assert_eq!(c.nl_scalar_fast_frames, 0);
+         } else {
+diff --git a/soneflow/src/zwtv/nonlinear_decay/avx2.rs b/soneflow/src/zwtv/nonlinear_decay/avx2.rs
+index 9869302..d28d136 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/avx2.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/avx2.rs
+@@ -404,69 +404,18 @@ unsafe fn nl_loudness_process4(
+     }
+ }
+ 
++/// The four lanes of a vector, lane 0 first.
+ #[cfg(test)]
+-mod checked_tests {
+-    use super::*;
+-    #[test]
+-    fn c4_field_and_lane_ties_preserve_all_reasons() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        use crate::numeric_guard::DomainFault;
+-        unsafe {
+-            let mut state = NlGroupState::zero();
+-            state.inject_numeric(0, 3, f64::NAN);
+-            state.inject_numeric(1, 0, -1.0);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-            state.inject_numeric(0, 0, f64::NAN);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-        }
+-    }
+-    use crate::numeric_guard::DomainFault;
+-    #[test]
+-    fn lowest_lane_in_either_persistent_field_is_reported() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            let mut state = NlGroupState::zero();
+-            state.inject_numeric(0, 3, f64::NAN);
+-            state.inject_numeric(1, 0, -1.0);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
+-        }
+-    }
+-    #[test]
+-    fn vector_subnormal_interpolation_and_updates_preserve_bits() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            let constants = NlConsts::new(super::super::nl_coeffs());
+-            let mut old = NlGroupState::zero();
+-            let mut checked = NlGroupState::zero();
+-            for (row, next) in [
+-                (f64::from_bits(13), 0.0),
+-                (0.0, 0.0),
+-                (1.0, 0.0),
+-                (0.0, 10.0),
+-                (10.0, 1.0),
+-            ] {
+-                let a = std::arch::x86_64::_mm256_set1_pd(row);
+-                let b = std::arch::x86_64::_mm256_set1_pd(next);
+-                let mut x = [0.0_f64; 4];
+-                let mut y = [0.0_f64; 4];
+-                std::arch::x86_64::_mm256_storeu_pd(
+-                    x.as_mut_ptr(),
+-                    old.advance_frame(a, b, &constants),
+-                );
+-                std::arch::x86_64::_mm256_storeu_pd(
+-                    y.as_mut_ptr(),
+-                    checked.advance_frame_checked(a, b, &constants).unwrap(),
+-                );
+-                assert_eq!(x.map(f64::to_bits), y.map(f64::to_bits));
+-            }
+-        }
+-    }
++pub(super) fn lanes(value: __m256d) -> [f64; 4] {
++    // SAFETY: `__m256d` and `[f64; 4]` are both 32-byte plain containers,
++    // lane 0 first.
++    unsafe { std::mem::transmute(value) }
++}
++
++/// A vector from four lanes, lane 0 first.
++#[cfg(test)]
++pub(super) fn from_lanes(values: [f64; 4]) -> __m256d {
++    // SAFETY: `[f64; 4]` and `__m256d` are both 32-byte plain containers,
++    // lane 0 first.
++    unsafe { std::mem::transmute(values) }
+ }
+diff --git a/soneflow/src/zwtv/nonlinear_decay/mod.rs b/soneflow/src/zwtv/nonlinear_decay/mod.rs
+index 93fa8a4..c40bee8 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/mod.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/mod.rs
+@@ -14,14 +14,20 @@
+ 
+ #[cfg(target_arch = "x86_64")]
+ mod avx2;
++#[cfg(target_arch = "aarch64")]
++mod neon;
+ mod params;
+ mod scalar;
++#[cfg(all(test, target_arch = "x86_64"))]
++mod simd_kernel_tests;
+ 
+ #[cfg(target_arch = "x86_64")]
+ #[cfg(any(test, feature = "internals"))]
+ pub use avx2::nl_loudness_avx2;
+ #[cfg(target_arch = "x86_64")]
+ pub(crate) use avx2::{NlConsts, NlGroupState};
++#[cfg(all(target_arch = "aarch64", feature = "internals"))]
++pub use neon::nl_loudness_neon;
+ pub use params::{nl_coeffs, NlInit};
+ pub(crate) use scalar::NlBandState;
+ #[cfg(any(test, feature = "internals"))]
+diff --git a/soneflow/src/zwtv/nonlinear_decay/neon.rs b/soneflow/src/zwtv/nonlinear_decay/neon.rs
+new file mode 100644
+index 0000000..01fa456
+--- /dev/null
++++ b/soneflow/src/zwtv/nonlinear_decay/neon.rs
+@@ -0,0 +1,27 @@
++//! NEON nonlinear-decay kernel (aarch64).
++//!
++//! WP4b step B: only a shell that forwards to the scalar kernel, so the
++//! aarch64 tests of the NEON kernel compile and run (and fail where they
++//! need NEON). No dispatch reaches this module; step C adds the NEON state
++//! types here.
++
++#[cfg(feature = "internals")]
++use super::params::NlInit;
++#[cfg(feature = "internals")]
++use crate::zwtv::par::ParMode;
++
++/// NEON nonlinear temporal decay, with the contract of `nl_loudness_avx2`.
++///
++/// Step B shell: forwards to the scalar kernel.
++///
++/// # Safety
++/// Caller must ensure NEON is available.
++#[cfg(feature = "internals")]
++pub unsafe fn nl_loudness_neon(
++    core: &[f64],
++    n_time: usize,
++    mode: ParMode,
++    init: NlInit,
++) -> Vec<f64> {
++    super::scalar::nl_loudness_scalar_impl(core, n_time, mode, init)
++}
+diff --git a/soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs b/soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs
+new file mode 100644
+index 0000000..e20da28
+--- /dev/null
++++ b/soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs
+@@ -0,0 +1,71 @@
++//! Unit contract of the checked SIMD nonlinear-decay kernel (`NlGroupState`),
++//! written once for every SIMD backend. The tests reach the kernel through
++//! the name `simd_kernel` and build or read its vectors only as `[f64; 4]`
++//! arrays, lane 0 first.
++//!
++//! Compiled on x86_64 only for now, against the AVX2 kernel; the aarch64 NEON
++//! kernel joins through the same name.
++
++use super::avx2 as simd_kernel;
++use super::params::nl_coeffs;
++use crate::numeric_guard::test_env::require_simd_or_skip;
++use crate::numeric_guard::DomainFault;
++use simd_kernel::{from_lanes, lanes, NlConsts, NlGroupState};
++
++#[test]
++fn c4_field_and_lane_ties_preserve_all_reasons() {
++    if !require_simd_or_skip("c4_field_and_lane_ties_preserve_all_reasons") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = NlGroupState::zero();
++        state.inject_numeric(0, 3, f64::NAN);
++        state.inject_numeric(1, 0, -1.0);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++        state.inject_numeric(0, 0, f64::NAN);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++    }
++}
++
++#[test]
++fn lowest_lane_in_either_persistent_field_is_reported() {
++    if !require_simd_or_skip("lowest_lane_in_either_persistent_field_is_reported") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = NlGroupState::zero();
++        state.inject_numeric(0, 3, f64::NAN);
++        state.inject_numeric(1, 0, -1.0);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
++    }
++}
++
++#[test]
++fn vector_subnormal_interpolation_and_updates_preserve_bits() {
++    if !require_simd_or_skip("vector_subnormal_interpolation_and_updates_preserve_bits") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let constants = NlConsts::new(nl_coeffs());
++        let mut old = NlGroupState::zero();
++        let mut checked = NlGroupState::zero();
++        for (row, next) in [
++            (f64::from_bits(13), 0.0),
++            (0.0, 0.0),
++            (1.0, 0.0),
++            (0.0, 10.0),
++            (10.0, 1.0),
++        ] {
++            let a = from_lanes([row; 4]);
++            let b = from_lanes([next; 4]);
++            let x = lanes(old.advance_frame(a, b, &constants));
++            let y = lanes(checked.advance_frame_checked(a, b, &constants).unwrap());
++            assert_eq!(x.map(f64::to_bits), y.map(f64::to_bits));
++        }
++    }
++}
+diff --git a/soneflow/src/zwtv/stream/env_tests.rs b/soneflow/src/zwtv/stream/env_tests.rs
+index 69c5cda..ef172fc 100644
+--- a/soneflow/src/zwtv/stream/env_tests.rs
++++ b/soneflow/src/zwtv/stream/env_tests.rs
+@@ -85,28 +85,36 @@ fn flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly() {
+     let _restore = FpEnv::guard();
+     let signal = burst_then_silence();
+     let checked_env = FpEnv::UNQUALIFIED_FLUSH; // FZ and DN
+-    let fast = run_stream_in(FpEnv::FLUSH, false, &signal, true);
+-    let checked = run_stream_in(checked_env, false, &signal, true);
+-    assert_eq!(checked.counts.spec_blocks, 0, "the reference runs checked");
+-    assert_eq!(
+-        checked.counts.env_fallbacks, 20,
+-        "the reference runs checked"
+-    );
+-    assert_eq!(
+-        fast.env_after_pushes,
+-        FpEnv::FLUSH,
+-        "FPCR and FPSR restored"
+-    );
+-    assert_eq!(checked.env_after_pushes, checked_env);
+-    assert_eq!(fast.frames, checked.frames, "frames bit for bit");
+-    assert_eq!(
+-        fast.counts.env_fallbacks, 0,
+-        "FZ = 1 qualifies: no environment fallback"
+-    );
+-    assert_eq!(
+-        fast.counts.spec_blocks, 20,
+-        "one speculative block per push"
+-    );
++    for &simd in fast_path_backends() {
++        let fast = run_stream_in(FpEnv::FLUSH, simd, &signal, true);
++        let checked = run_stream_in(checked_env, simd, &signal, true);
++        assert_eq!(
++            checked.counts.spec_blocks, 0,
++            "the reference runs checked, simd={simd}"
++        );
++        assert_eq!(
++            checked.counts.env_fallbacks, 20,
++            "the reference runs checked, simd={simd}"
++        );
++        assert_eq!(
++            fast.env_after_pushes,
++            FpEnv::FLUSH,
++            "FPCR and FPSR restored, simd={simd}"
++        );
++        assert_eq!(checked.env_after_pushes, checked_env, "simd={simd}");
++        assert_eq!(
++            fast.frames, checked.frames,
++            "frames bit for bit, simd={simd}"
++        );
++        assert_eq!(
++            fast.counts.env_fallbacks, 0,
++            "FZ = 1 qualifies: no environment fallback, simd={simd}"
++        );
++        assert_eq!(
++            fast.counts.spec_blocks, 20,
++            "one speculative block per push, simd={simd}"
++        );
++    }
+ }
+ 
+ /// T4: DN = 1 does not qualify: every push falls back to the checked path,
+@@ -120,23 +128,34 @@ fn default_nan_caller_falls_back_with_unchanged_bits() {
+     let _restore = FpEnv::guard();
+     let signal = burst_then_silence();
+     let dn = FpEnv::UNQUALIFIED_NO_FLUSH; // DN alone
+-    let reference = run_stream_in(FpEnv::DEFAULT, false, &signal, true);
+-    let with_dn = run_stream_in(dn, false, &signal, true);
+-    assert_eq!(with_dn.counts.env_fallbacks, 20, "DN = 1 falls back");
+-    assert_eq!(with_dn.counts.spec_blocks, 0, "DN = 1 never speculates");
+-    assert_eq!(with_dn.frames, reference.frames, "frames bit for bit");
+-    assert_eq!(
+-        with_dn.env_after_pushes, dn,
+-        "DN is still 1 after the calls"
+-    );
+-    assert_eq!(
+-        reference.counts.env_fallbacks, 0,
+-        "the default environment qualifies: no environment fallback"
+-    );
+-    assert_eq!(
+-        reference.counts.spec_blocks, 20,
+-        "one speculative block per push"
+-    );
++    for &simd in fast_path_backends() {
++        let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, true);
++        let with_dn = run_stream_in(dn, simd, &signal, true);
++        assert_eq!(
++            with_dn.counts.env_fallbacks, 20,
++            "DN = 1 falls back, simd={simd}"
++        );
++        assert_eq!(
++            with_dn.counts.spec_blocks, 0,
++            "DN = 1 never speculates, simd={simd}"
++        );
++        assert_eq!(
++            with_dn.frames, reference.frames,
++            "frames bit for bit, simd={simd}"
++        );
++        assert_eq!(
++            with_dn.env_after_pushes, dn,
++            "DN is still 1 after the calls, simd={simd}"
++        );
++        assert_eq!(
++            reference.counts.env_fallbacks, 0,
++            "the default environment qualifies: no environment fallback, simd={simd}"
++        );
++        assert_eq!(
++            reference.counts.spec_blocks, 20,
++            "one speculative block per push, simd={simd}"
++        );
++    }
+ }
+ 
+ /// T5: a directed rounding mode at the call, or at creation, sends every push
+diff --git a/soneflow/src/zwtv/stream/test_stream_hooks.rs b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+index a544b90..88af80c 100644
+--- a/soneflow/src/zwtv/stream/test_stream_hooks.rs
++++ b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+@@ -205,3 +205,36 @@ pub(super) fn record_sharpness_write(n_visible: f64, spec: &[f64; 240], s: f64)
+         }
+     });
+ }
++
++/// How many fast-path blocks the stream ran on a SIMD backend (WP4b E1.5).
++/// Kept apart from `StreamTolCounts` and `StreamD0Counts`, which existing
++/// tests compare as whole structs.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++struct BackendLog {
++    simd_fast_blocks: usize,
++}
++
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++thread_local! {
++    static BACKEND_LOG: RefCell<BackendLog> = const { RefCell::new(BackendLog {
++        simd_fast_blocks: 0,
++    }) };
++}
++
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++pub(super) fn reset_backend() {
++    BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks = 0);
++}
++
++/// SIMD fast-path blocks since the last `reset_backend`.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++pub(super) fn simd_fast_blocks() -> usize {
++    BACKEND_LOG.with(|l| l.borrow().simd_fast_blocks)
++}
++
++/// The stream ran one filter-bank fast-path block on a SIMD backend.
++#[cfg(target_arch = "x86_64")]
++#[inline]
++pub(super) fn record_simd_fast_block() {
++    BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks += 1);
++}
+diff --git a/soneflow/src/zwtv/stream/tests.rs b/soneflow/src/zwtv/stream/tests.rs
+index 52537f6..50f3923 100644
+--- a/soneflow/src/zwtv/stream/tests.rs
++++ b/soneflow/src/zwtv/stream/tests.rs
+@@ -18,10 +18,7 @@ fn reset_matches_a_new_stream_on_every_backend() {
+     let signal: Vec<f64> = (0..9_600)
+         .map(|i| (i as f64 * 0.13).sin() * 0.05 * f64::from(i % 2400 < 1200))
+         .collect();
+-    let backends = [
+-        false,
+-        cfg!(target_arch = "x86_64") && crate::simd::use_avx2(),
+-    ];
++    let backends = [false, crate::simd::use_avx2() || crate::simd::use_neon()];
+     for simd in backends {
+         let fresh = run(
+             &mut ZwtvStream::with_backend(FieldType::Free, simd),
+@@ -41,10 +38,7 @@ fn reset_matches_a_new_stream_on_every_backend() {
+ fn product_hooks_match_an_empty_hook_schedule() {
+     let mut signal: Vec<f64> = (0..9_600).map(|i| (i as f64 * 0.07).sin() * 0.2).collect();
+     signal[3_001] = f64::NAN;
+-    let backends = [
+-        false,
+-        cfg!(target_arch = "x86_64") && crate::simd::use_avx2(),
+-    ];
++    let backends = [false, crate::simd::use_avx2() || crate::simd::use_neon()];
+     let cap = ZwtvStream::max_frames_for_chunk(480);
+     for simd in backends {
+         let mut product = ZwtvStream::with_backend(FieldType::Free, simd);
+@@ -68,6 +62,59 @@ fn product_hooks_match_an_empty_hook_schedule() {
+     }
+ }
+ 
++/// A signal with sound and silence for the backend counter tests (E1.5).
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++fn backend_counter_signal() -> Vec<f64> {
++    (0..9_600)
++        .map(|i| (i as f64 * 0.13).sin() * 0.05 * f64::from(i % 2400 < 1200))
++        .collect()
++}
++
++/// E1.5: a stream from the public constructor, which picks the backend from
++/// `crate::simd::use_*`, runs its fast-path blocks on the SIMD backend. No
++/// `--lib` test calls `set_force_scalar`, so the automatic choice here is the
++/// CPU's SIMD backend.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[test]
++fn automatic_stream_backend_runs_simd_fast_blocks() {
++    use crate::numeric_guard::test_env::require_simd_or_skip;
++    if !require_simd_or_skip("automatic_stream_backend_runs_simd_fast_blocks") {
++        return;
++    }
++    let _restore = FpEnv::guard();
++    FpEnv::DEFAULT.set();
++    test_stream_hooks::reset();
++    test_stream_hooks::reset_backend();
++    run(
++        &mut ZwtvStream::new(FieldType::Free),
++        &backend_counter_signal(),
++    );
++    assert!(test_stream_hooks::snapshot().spec_blocks > 0);
++    assert!(
++        test_stream_hooks::simd_fast_blocks() > 0,
++        "the automatic stream backend ran no SIMD fast-path block"
++    );
++}
++
++/// E1.5, reverse check: the scalar backend, the one `ZwtvStream::new` picks
++/// when `crate::simd::use_*` is false (`set_force_scalar(true)`, proven by
++/// the `simd_dispatch` and `stream_scalar` integration tests), runs fast-path
++/// blocks but no SIMD block.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[test]
++fn scalar_stream_backend_runs_no_simd_fast_block() {
++    let _restore = FpEnv::guard();
++    FpEnv::DEFAULT.set();
++    test_stream_hooks::reset();
++    test_stream_hooks::reset_backend();
++    run(
++        &mut ZwtvStream::with_backend(FieldType::Free, false),
++        &backend_counter_signal(),
++    );
++    assert!(test_stream_hooks::snapshot().spec_blocks > 0);
++    assert_eq!(test_stream_hooks::simd_fast_blocks(), 0);
++}
++
+ #[test]
+ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
+     assert_eq!(std::mem::size_of::<SpecEmission>(), 240);
+@@ -87,7 +134,14 @@ fn order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch() {
+         let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+         let (k_ptr0, k_align) = s.tol.kernel_ptr_and_align();
+         let (s_ptr0, s_align) = s.tol.shadow_ptr_and_align();
+-        let expected_align = if simd { 32 } else { 8 };
++        // The SIMD state vectors: 32-byte AVX2 vectors on x86_64, 16-byte
++        // NEON vectors on aarch64.
++        let simd_align = if cfg!(target_arch = "aarch64") {
++            16
++        } else {
++            32
++        };
++        let expected_align = if simd { simd_align } else { 8 };
+         assert_eq!(k_align, expected_align, "simd={simd}");
+         assert_eq!(s_align, expected_align, "simd={simd}");
+         assert_eq!(k_ptr0 % expected_align, 0, "kernel misaligned simd={simd}");
+diff --git a/soneflow/src/zwtv/stream/tol_stage.rs b/soneflow/src/zwtv/stream/tol_stage.rs
+index 4498786..cfe1c20 100644
+--- a/soneflow/src/zwtv/stream/tol_stage.rs
++++ b/soneflow/src/zwtv/stream/tol_stage.rs
+@@ -243,6 +243,8 @@ unsafe fn run_avx2_fast_block(
+     entry_ordinal: u64,
+     emissions: &mut [SpecEmission; STREAM_MAX_EMISSIONS],
+ ) -> FastBlockOutcome {
++    #[cfg(test)]
++    super::test_stream_hooks::record_simd_fast_block();
+     for (dst, src) in shadow.iter_mut().zip(kernel.iter()) {
+         // SAFETY: this function's own target features are enabled.
+         unsafe { dst.sync_numeric_from(src) };
+diff --git a/soneflow/src/zwtv/third_octave_levels/avx2.rs b/soneflow/src/zwtv/third_octave_levels/avx2.rs
+index 36675a5..149c19b 100644
+--- a/soneflow/src/zwtv/third_octave_levels/avx2.rs
++++ b/soneflow/src/zwtv/third_octave_levels/avx2.rs
+@@ -304,6 +304,23 @@ impl TolGroupState {
+         out
+     }
+ 
++    /// One persistent field as four lanes, lane 0 first; field numbers as in
++    /// `inject_raw_bits`.
++    #[cfg(test)]
++    pub(crate) fn field_lanes(&self, field: usize) -> [f64; 4] {
++        let bits = self.numeric_bits();
++        std::array::from_fn(|lane| f64::from_bits(bits[lane * 9 + field]))
++    }
++
++    /// Write one persistent field from four lanes, lane 0 first; field
++    /// numbers as in `inject_raw_bits`.
++    #[cfg(test)]
++    pub(crate) fn set_field_lanes(&mut self, field: usize, values: [f64; 4]) {
++        for (lane, value) in values.into_iter().enumerate() {
++            self.inject_raw_bits(lane, field, value.to_bits());
++        }
++    }
++
+     /// # Safety
+     /// Caller must ensure AVX2 and FMA are available.
+     #[inline]
+@@ -376,245 +393,30 @@ pub unsafe fn third_octave_levels_avx2(sig: &[f64], mode: ParMode) -> (Vec<f64>,
+     (out, n_time)
+ }
+ 
++/// The four lanes of a vector, lane 0 first.
+ #[cfg(test)]
+-mod checked_tests {
+-    use super::*;
+-    use crate::numeric_guard::DomainFault;
+-    // Fixed copy of the lane check (`lanes_valid`), for floating-environment regression
+-    // comparison only.
+-    // Result expectations below are independently decoded from raw bits.
+-    #[target_feature(enable = "avx2,fma")]
+-    unsafe fn c4_check_lanes_reference(
+-        value: __m256d,
+-        nonnegative: bool,
+-    ) -> Result<(), (usize, DomainFault)> {
+-        if unsafe { crate::numeric_guard::lanes_valid(value, nonnegative, f64::MAX) } {
+-            return Ok(());
+-        }
+-        use crate::numeric_guard::classify_nonnegative_bounded;
+-        let mut lanes = [0.0; 4];
+-        unsafe {
+-            std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), value);
+-        }
+-        for (lane, v) in lanes.into_iter().enumerate() {
+-            if !v.is_finite() {
+-                return Err((lane, DomainFault::NonFinite));
+-            }
+-            if nonnegative {
+-                classify_nonnegative_bounded(v, f64::MAX).map_err(|e| (lane, e))?;
+-            }
+-        }
+-        Ok(())
+-    }
+-    #[test]
+-    fn c5_cold_boundary_routes_fault_vector() {
+-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
+-            return;
+-        }
+-        unsafe {
+-            let value = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::INFINITY);
+-            assert_eq!(check_lanes(value, false), Err((0, DomainFault::NonFinite)));
+-        }
+-    }
+-    #[test]
+-    fn c5_cold_boundary_routes_nonnegative_flag() {
+-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
+-            return;
+-        }
+-        unsafe {
+-            let value = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, -1.0);
+-            assert_eq!(check_lanes(value, true), Err((0, DomainFault::Negative)));
+-        }
+-    }
+-    #[test]
+-    fn c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr() {
+-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
+-            return;
+-        }
+-        struct Restore(u32);
+-        impl Drop for Restore {
+-            fn drop(&mut self) {
+-                unsafe {
+-                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &self.0,options(readonly,nostack,preserves_flags));
+-                }
+-            }
+-        }
+-        unsafe {
+-            let mut saved = 0u32;
+-            std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut saved,options(nostack,preserves_flags));
+-            let _restore = Restore(saved);
+-            for rounding in [0, 0x2000, 0x4000, 0x6000] {
+-                for mode in [0, 0x40, 0x8000, 0x8040] {
+-                    for sticky in 0..=0x3f {
+-                        let control =
+-                            (saved & !(0x6000 | 0x8040 | 0x3f)) | rounding | mode | sticky;
+-                        std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
+-                        for nonnegative in [false, true] {
+-                            for lane in 0..4 {
+-                                for raw in [
+-                                    0,
+-                                    1 << 63,
+-                                    1,
+-                                    0x000f_ffff_ffff_ffff,
+-                                    0x8000_0000_0000_0001,
+-                                    0x800f_ffff_ffff_ffff,
+-                                    0xbff0_0000_0000_0000,
+-                                    0x7fef_ffff_ffff_ffff,
+-                                    0xffef_ffff_ffff_ffff,
+-                                    0x7ff0_0000_0000_0000,
+-                                    0xfff0_0000_0000_0000,
+-                                    0x7ff0_0000_0000_0001,
+-                                    0xfff0_0000_0000_0001,
+-                                    0x7ff8_0000_1234_5678,
+-                                    0xfff8_0000_1234_5678,
+-                                ] {
+-                                    let mut values = [0.0; 4];
+-                                    values[lane] = f64::from_bits(raw);
+-                                    // A valid subnormal before a later bad lane exercises
+-                                    // the old scan's reachable sticky-flag behavior.
+-                                    if lane > 0 {
+-                                        values[0] = f64::from_bits(1);
+-                                    }
+-                                    let expected = if (raw >> 52) & 0x7ff == 0x7ff {
+-                                        Err((lane, DomainFault::NonFinite))
+-                                    } else if nonnegative
+-                                        && raw >> 63 != 0
+-                                        && raw & 0x7fff_ffff_ffff_ffff != 0
+-                                    {
+-                                        Err((lane, DomainFault::Negative))
+-                                    } else {
+-                                        Ok(())
+-                                    };
+-                                    let vector =
+-                                        std::arch::x86_64::_mm256_loadu_pd(values.as_ptr());
+-                                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
+-                                    let result = check_lanes(vector, nonnegative);
+-                                    let mut actual = 0u32;
+-                                    std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut actual,options(nostack,preserves_flags));
+-                                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
+-                                    let reference = c4_check_lanes_reference(vector, nonnegative);
+-                                    let mut reference_control = 0u32;
+-                                    std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut reference_control,options(nostack,preserves_flags));
+-                                    assert_eq!(
+-                                        result, expected,
+-                                        "wrapper raw={raw:x} lane={lane} nonnegative={nonnegative}"
+-                                    );
+-                                    assert_eq!(reference, expected);
+-                                    assert_eq!(
+-                                        actual, reference_control,
+-                                        "complete MXCSR differs from the reference lane scan"
+-                                    );
+-                                    if expected.is_ok() {
+-                                        assert_eq!(
+-                                            actual, control,
+-                                            "fast-success changed complete MXCSR"
+-                                        );
+-                                    }
+-                                }
+-                            }
+-                        }
+-                    }
+-                }
+-            }
+-        }
+-    }
+-    #[test]
+-    fn c4_negative_smoother_is_checked_before_daz_overwrite() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        struct Restore(u32);
+-        impl Drop for Restore {
+-            fn drop(&mut self) {
+-                unsafe {
+-                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &self.0,options(readonly,nostack,preserves_flags));
+-                }
+-            }
+-        }
+-        unsafe {
+-            let mut saved = 0u32;
+-            std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut saved,options(nostack,preserves_flags));
+-            let _restore = Restore(saved);
+-            let control = (saved & !0x6000) | 0x8040;
+-            std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
+-            for group in 0..7 {
+-                for lane in 0..4 {
+-                    let mut values = [0.0; 4];
+-                    values[lane] = f64::from_bits(0x8000_0000_0000_0001);
+-                    let mut checked = TolGroupState::new(group);
+-                    let mut end_only = TolGroupState::new(group);
+-                    checked.sm[2] = std::arch::x86_64::_mm256_loadu_pd(values.as_ptr());
+-                    end_only.sm[2] = checked.sm[2];
+-                    assert!(
+-                        matches!(checked.advance_checked(0.0),Err((l,DomainFault::Negative)) if l==lane)
+-                    );
+-                    assert_eq!(checked.numeric_reason_mask(), 2);
+-                    let mut after = [0.0; 4];
+-                    std::arch::x86_64::_mm256_storeu_pd(after.as_mut_ptr(), checked.sm[2]);
+-                    assert_eq!(after.map(f64::to_bits), values.map(f64::to_bits));
+-                    end_only.advance(0.0);
+-                    // Removing entry validation would silently lose this fault.
+-                    assert_eq!(end_only.validate_numeric(), Ok(()));
+-                }
+-            }
+-        }
+-    }
+-    #[test]
+-    fn c4_field_first_selection_is_not_lane_precedence() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            let mut state = TolGroupState::new(0);
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
+-            state.sm[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, -1.0);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-            let field_first = check_lanes(state.z0[0], false);
+-            // Negative control: field-first incorrectly selects lane 3.
+-            assert_eq!(field_first, Err((3, DomainFault::NonFinite)));
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::NAN);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-        }
+-    }
+-    #[test]
+-    fn lowest_lane_wins_across_all_persistent_fields() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            let mut state = TolGroupState::new(0);
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
+-            state.z1[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::INFINITY);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
+-            state.reset();
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
+-            state.sm[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, -1.0, 0.0);
+-            assert_eq!(state.validate_numeric(), Err((1, DomainFault::Negative)));
+-        }
+-    }
+-    #[test]
+-    fn normal_vector_updates_keep_all_lane_bits() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            for group in 0..7 {
+-                let mut old = TolGroupState::new(group);
+-                let mut checked = TolGroupState::new(group);
+-                for i in 0..200 {
+-                    let sample = (i as f64 * 0.13).sin() * 0.2;
+-                    let mut a = [0.0_f64; 4];
+-                    let mut b = [0.0_f64; 4];
+-                    std::arch::x86_64::_mm256_storeu_pd(a.as_mut_ptr(), old.advance(sample));
+-                    std::arch::x86_64::_mm256_storeu_pd(
+-                        b.as_mut_ptr(),
+-                        checked.advance_checked(sample).unwrap(),
+-                    );
+-                    assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
+-                }
+-            }
+-        }
++pub(super) fn lanes(value: __m256d) -> [f64; 4] {
++    // SAFETY: `__m256d` and `[f64; 4]` are both 32-byte plain containers,
++    // lane 0 first.
++    unsafe { std::mem::transmute(value) }
++}
++
++/// `check_lanes` on four lanes given as an array, lane 0 first.
++///
++/// # Safety
++/// Caller must ensure AVX2 and FMA are available.
++#[cfg(test)]
++#[target_feature(enable = "avx2,fma")]
++pub(super) unsafe fn check_lanes_of(
++    values: [f64; 4],
++    nonnegative: bool,
++) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
++    // SAFETY: the caller guarantees AVX2 and FMA; the load reads the four
++    // initialized lanes of `values`.
++    unsafe {
++        check_lanes(
++            std::arch::x86_64::_mm256_loadu_pd(values.as_ptr()),
++            nonnegative,
++        )
+     }
+ }
+diff --git a/soneflow/src/zwtv/third_octave_levels/mod.rs b/soneflow/src/zwtv/third_octave_levels/mod.rs
+index e7118fc..21cf536 100644
+--- a/soneflow/src/zwtv/third_octave_levels/mod.rs
++++ b/soneflow/src/zwtv/third_octave_levels/mod.rs
+@@ -16,7 +16,11 @@
+ #[cfg(target_arch = "x86_64")]
+ mod avx2;
+ mod coeffs;
++#[cfg(target_arch = "aarch64")]
++mod neon;
+ mod scalar;
++#[cfg(all(test, target_arch = "x86_64"))]
++mod simd_kernel_tests;
+ 
+ #[cfg(target_arch = "x86_64")]
+ #[cfg(any(test, feature = "internals"))]
+@@ -26,6 +30,8 @@ pub(crate) use avx2::TolGroupState;
+ pub(crate) use coeffs::intensity_to_db;
+ #[cfg(feature = "internals")]
+ pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
++#[cfg(all(target_arch = "aarch64", feature = "internals"))]
++pub use neon::third_octave_levels_neon;
+ #[cfg(feature = "internals")]
+ pub use scalar::third_octave_levels_scalar;
+ pub(crate) use scalar::TolBandState;
+diff --git a/soneflow/src/zwtv/third_octave_levels/neon.rs b/soneflow/src/zwtv/third_octave_levels/neon.rs
+new file mode 100644
+index 0000000..a254aee
+--- /dev/null
++++ b/soneflow/src/zwtv/third_octave_levels/neon.rs
+@@ -0,0 +1,20 @@
++//! NEON filter-bank kernel (aarch64).
++//!
++//! WP4b step B: only a shell that forwards to the scalar kernel, so the
++//! aarch64 tests of the NEON kernel compile and run (and fail where they
++//! need NEON). No dispatch reaches this module; step C adds the NEON state
++//! types here.
++
++#[cfg(feature = "internals")]
++use crate::zwtv::par::ParMode;
++
++/// NEON filter bank, with the contract of `third_octave_levels_avx2`.
++///
++/// Step B shell: forwards to the scalar kernel.
++///
++/// # Safety
++/// Caller must ensure NEON is available.
++#[cfg(feature = "internals")]
++pub unsafe fn third_octave_levels_neon(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
++    super::scalar::third_octave_levels_scalar_impl(sig, mode)
++}
+diff --git a/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs b/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs
+new file mode 100644
+index 0000000..3c3c550
+--- /dev/null
++++ b/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs
+@@ -0,0 +1,266 @@
++//! Unit contract of the checked SIMD filter-bank kernel (`TolGroupState` and
++//! its lane check), written once for every SIMD backend. The tests reach the
++//! kernel through the name `simd_kernel` and read or write its vectors only as
++//! `[f64; 4]` arrays, lane 0 first, and the floating-point environment only
++//! through `FpEnv`.
++//!
++//! Compiled on x86_64 only for now, against the AVX2 kernel; the aarch64 NEON
++//! kernel joins through the same name.
++
++use super::avx2 as simd_kernel;
++use crate::numeric_guard::test_env::{lanes_valid4, require_simd_or_skip, FpEnv};
++use crate::numeric_guard::{classify_nonnegative_bounded, DomainFault};
++use simd_kernel::{check_lanes_of, lanes, TolGroupState};
++
++/// Field numbers of `TolGroupState::inject_raw_bits`: `z0[s]` is `2 * s`,
++/// `z1[s]` is `2 * s + 1`, `sm[s]` is `6 + s`.
++const Z0_0: usize = 0;
++const Z1_2: usize = 5;
++const SM_2: usize = 8;
++
++/// Fixed copy of the lane check (`lanes_valid`, then a lane scan), for the
++/// floating-environment regression comparison only. The result expectations
++/// of the tests are decoded independently from raw bits.
++///
++/// # Safety
++/// The CPU must have the SIMD kernel's features.
++#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
++#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
++unsafe fn check_lanes_reference(
++    values: [f64; 4],
++    nonnegative: bool,
++) -> Result<(), (usize, DomainFault)> {
++    // SAFETY: the caller guarantees the kernel's CPU features.
++    if unsafe { lanes_valid4(values, nonnegative, f64::MAX) } {
++        return Ok(());
++    }
++    for (lane, v) in values.into_iter().enumerate() {
++        if !v.is_finite() {
++            return Err((lane, DomainFault::NonFinite));
++        }
++        if nonnegative {
++            classify_nonnegative_bounded(v, f64::MAX).map_err(|e| (lane, e))?;
++        }
++    }
++    Ok(())
++}
++
++/// Every environment the cold-boundary test runs in, built from `saved`: the
++/// four rounding modes, the four flush settings and all 64 combinations of
++/// the six cumulative exception flags. x86_64: MXCSR rounding control, FTZ
++/// and DAZ, and flags bits 0-5. aarch64: FPCR RMode, FZ and DN, and the FPSR
++/// flags IOC, DZC, OFC, UFC, IXC and IDC.
++fn environments(saved: FpEnv) -> Vec<FpEnv> {
++    let mut out = Vec::with_capacity(4 * 4 * 64);
++    for rounding in 0..4u32 {
++        for flush in 0..4u32 {
++            for sticky in 0..=0x3fu32 {
++                #[cfg(target_arch = "x86_64")]
++                {
++                    let rounding = rounding << 13;
++                    let mode = [0, 0x40, 0x8000, 0x8040][flush as usize];
++                    out.push(FpEnv {
++                        mxcsr: (saved.mxcsr & !(0x6000 | 0x8040 | 0x3f)) | rounding | mode | sticky,
++                    });
++                }
++                #[cfg(target_arch = "aarch64")]
++                {
++                    use crate::numeric_guard::test_env::{FPCR_DN, FPCR_FZ};
++                    let mode = [0, FPCR_FZ, FPCR_DN, FPCR_FZ | FPCR_DN][flush as usize];
++                    let sticky = u64::from(sticky);
++                    out.push(FpEnv {
++                        fpcr: (saved.fpcr & !((3 << 22) | FPCR_FZ | FPCR_DN))
++                            | (u64::from(rounding) << 22)
++                            | mode,
++                        // Bits 0-4 are IOC, DZC, OFC, UFC, IXC; bit 7 is IDC.
++                        fpsr: (sticky & 0x1f) | ((sticky & 0x20) << 2),
++                    });
++                }
++            }
++        }
++    }
++    out
++}
++
++#[test]
++fn c5_cold_boundary_routes_fault_vector() {
++    if !require_simd_or_skip("c5_cold_boundary_routes_fault_vector") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    let result = unsafe { check_lanes_of([f64::INFINITY, 0.0, 0.0, 0.0], false) };
++    assert_eq!(result, Err((0, DomainFault::NonFinite)));
++}
++
++#[test]
++fn c5_cold_boundary_routes_nonnegative_flag() {
++    if !require_simd_or_skip("c5_cold_boundary_routes_nonnegative_flag") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    let result = unsafe { check_lanes_of([-1.0, 0.0, 0.0, 0.0], true) };
++    assert_eq!(result, Err((0, DomainFault::Negative)));
++}
++
++const COLD_BOUNDARY_RAWS: [u64; 15] = [
++    0,
++    1 << 63,
++    1,
++    0x000f_ffff_ffff_ffff,
++    0x8000_0000_0000_0001,
++    0x800f_ffff_ffff_ffff,
++    0xbff0_0000_0000_0000,
++    0x7fef_ffff_ffff_ffff,
++    0xffef_ffff_ffff_ffff,
++    0x7ff0_0000_0000_0000,
++    0xfff0_0000_0000_0000,
++    0x7ff0_0000_0000_0001,
++    0xfff0_0000_0000_0001,
++    0x7ff8_0000_1234_5678,
++    0xfff8_0000_1234_5678,
++];
++
++#[test]
++fn c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr() {
++    if !require_simd_or_skip("c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr") {
++        return;
++    }
++    let saved = FpEnv::read();
++    let _restore = FpEnv::guard();
++    for control in environments(saved) {
++        control.set();
++        for nonnegative in [false, true] {
++            for lane in 0..4 {
++                for raw in COLD_BOUNDARY_RAWS {
++                    let mut values = [0.0; 4];
++                    values[lane] = f64::from_bits(raw);
++                    // A valid subnormal before a later bad lane exercises
++                    // the old scan's reachable sticky-flag behavior.
++                    if lane > 0 {
++                        values[0] = f64::from_bits(1);
++                    }
++                    let expected = if (raw >> 52) & 0x7ff == 0x7ff {
++                        Err((lane, DomainFault::NonFinite))
++                    } else if nonnegative && raw >> 63 != 0 && raw & 0x7fff_ffff_ffff_ffff != 0 {
++                        Err((lane, DomainFault::Negative))
++                    } else {
++                        Ok(())
++                    };
++                    control.set();
++                    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++                    let result = unsafe { check_lanes_of(values, nonnegative) };
++                    let actual = FpEnv::read();
++                    control.set();
++                    // SAFETY: as above.
++                    let reference = unsafe { check_lanes_reference(values, nonnegative) };
++                    let reference_control = FpEnv::read();
++                    assert_eq!(
++                        result, expected,
++                        "wrapper raw={raw:x} lane={lane} nonnegative={nonnegative}"
++                    );
++                    assert_eq!(reference, expected);
++                    assert_eq!(
++                        actual, reference_control,
++                        "complete MXCSR (aarch64: FPCR and FPSR) differs from the reference lane scan"
++                    );
++                    if expected.is_ok() {
++                        assert_eq!(
++                            actual, control,
++                            "fast-success changed complete MXCSR (aarch64: FPCR and FPSR)"
++                        );
++                    }
++                }
++            }
++        }
++    }
++}
++
++#[test]
++fn c4_negative_smoother_is_checked_before_daz_overwrite() {
++    if !require_simd_or_skip("c4_negative_smoother_is_checked_before_daz_overwrite") {
++        return;
++    }
++    let _restore = FpEnv::guard();
++    FpEnv::FLUSH.set();
++    for group in 0..7 {
++        for lane in 0..4 {
++            let mut values = [0.0; 4];
++            values[lane] = f64::from_bits(0x8000_0000_0000_0001);
++            // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++            unsafe {
++                let mut checked = TolGroupState::new(group);
++                let mut end_only = TolGroupState::new(group);
++                checked.set_field_lanes(SM_2, values);
++                end_only.set_field_lanes(SM_2, values);
++                assert!(
++                    matches!(checked.advance_checked(0.0), Err((l, DomainFault::Negative)) if l == lane)
++                );
++                assert_eq!(checked.numeric_reason_mask(), 2);
++                let after = checked.field_lanes(SM_2);
++                assert_eq!(after.map(f64::to_bits), values.map(f64::to_bits));
++                end_only.advance(0.0);
++                // Removing entry validation would silently lose this fault.
++                assert_eq!(end_only.validate_numeric(), Ok(()));
++            }
++        }
++    }
++}
++
++#[test]
++fn c4_field_first_selection_is_not_lane_precedence() {
++    if !require_simd_or_skip("c4_field_first_selection_is_not_lane_precedence") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = TolGroupState::new(0);
++        state.set_field_lanes(Z0_0, [0.0, 0.0, 0.0, f64::NAN]);
++        state.set_field_lanes(SM_2, [-1.0, 0.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++        let field_first = check_lanes_of(state.field_lanes(Z0_0), false);
++        // Negative control: field-first incorrectly selects lane 3.
++        assert_eq!(field_first, Err((3, DomainFault::NonFinite)));
++        state.set_field_lanes(Z0_0, [f64::NAN, 0.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++    }
++}
++
++#[test]
++fn lowest_lane_wins_across_all_persistent_fields() {
++    if !require_simd_or_skip("lowest_lane_wins_across_all_persistent_fields") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = TolGroupState::new(0);
++        state.set_field_lanes(Z0_0, [0.0, 0.0, 0.0, f64::NAN]);
++        state.set_field_lanes(Z1_2, [f64::INFINITY, 0.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
++        state.reset();
++        state.set_field_lanes(Z0_0, [0.0, 0.0, 0.0, f64::NAN]);
++        state.set_field_lanes(SM_2, [0.0, -1.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((1, DomainFault::Negative)));
++    }
++}
++
++#[test]
++fn normal_vector_updates_keep_all_lane_bits() {
++    if !require_simd_or_skip("normal_vector_updates_keep_all_lane_bits") {
++        return;
++    }
++    for group in 0..7 {
++        // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++        unsafe {
++            let mut old = TolGroupState::new(group);
++            let mut checked = TolGroupState::new(group);
++            for i in 0..200 {
++                let sample = (i as f64 * 0.13).sin() * 0.2;
++                let a = lanes(old.advance(sample));
++                let b = lanes(checked.advance_checked(sample).unwrap());
++                assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
++            }
++        }
++    }
++}
+diff --git a/soneflow/tests/common/mod.rs b/soneflow/tests/common/mod.rs
+index 2ba9282..1b469c1 100644
+--- a/soneflow/tests/common/mod.rs
++++ b/soneflow/tests/common/mod.rs
+@@ -145,3 +145,19 @@ pub fn require_avx2_or_skip(ctx: &str) -> bool {
+     eprintln!("{ctx}: AVX2 not available; skipping");
+     false
+ }
++
++/// Returns true when NEON is available. When it is not: fails hard if the
++/// REQUIRE_NEON env var is set (CI anti-silent-skip gate), otherwise logs
++/// and returns false so the caller can skip.
++#[allow(dead_code)]
++pub fn require_neon_or_skip(ctx: &str) -> bool {
++    if soneflow::simd::neon_available() {
++        return true;
++    }
++    assert!(
++        std::env::var_os("REQUIRE_NEON").is_none(),
++        "{ctx}: REQUIRE_NEON is set but NEON is unavailable on this runner"
++    );
++    eprintln!("{ctx}: NEON not available; skipping");
++    false
++}
+diff --git a/soneflow/tests/fp_environment.rs b/soneflow/tests/fp_environment.rs
+index 5b0baf6..11d38ad 100644
+--- a/soneflow/tests/fp_environment.rs
++++ b/soneflow/tests/fp_environment.rs
+@@ -21,6 +21,37 @@ use soneflow::{
+ 
+ const FS: f64 = 48_000.0;
+ 
++/// `set_force_scalar` is process-global and the tests here run in parallel:
++/// each holds this lock, so the one that forces the scalar backend cannot
++/// change the backend of another.
++static FORCE_SCALAR_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
++
++fn force_scalar_lock() -> std::sync::MutexGuard<'static, ()> {
++    FORCE_SCALAR_LOCK
++        .lock()
++        .unwrap_or_else(|poisoned| poisoned.into_inner())
++}
++
++/// Forces the scalar backend until dropped, then restores `false`, also
++/// while unwinding.
++#[cfg(target_arch = "aarch64")]
++struct ForceScalar;
++
++#[cfg(target_arch = "aarch64")]
++impl ForceScalar {
++    fn on() -> Self {
++        soneflow::simd::set_force_scalar(true);
++        ForceScalar
++    }
++}
++
++#[cfg(target_arch = "aarch64")]
++impl Drop for ForceScalar {
++    fn drop(&mut self) {
++        soneflow::simd::set_force_scalar(false);
++    }
++}
++
+ /// Rounding modes by the target's own encoding; 0 is round-to-nearest on
+ /// both targets, 1 to 3 are the three directed modes.
+ const DIRECTED_MODES: [u64; 3] = [1, 2, 3];
+@@ -136,6 +167,7 @@ mod fpenv {
+ /// compute in round-to-nearest.
+ #[test]
+ fn batch_calls_reject_every_directed_rounding_mode() {
++    let _lock = force_scalar_lock();
+     let signal = common::synth_signal();
+     let expected = SoneflowError::InternalNumericFault {
+         stage: NumericFaultStage::Environment,
+@@ -173,6 +205,7 @@ fn batch_calls_reject_every_directed_rounding_mode() {
+ /// changes nothing, so the same stream then works in round-to-nearest.
+ #[test]
+ fn quality_stream_calls_name_the_wrong_environment() {
++    let _lock = force_scalar_lock();
+     let chunk: Vec<f64> = (0..480).map(|i| 0.02 * (i as f64 * 0.13).sin()).collect();
+     let cap = ZwtvStream::max_frames_for_chunk(chunk.len());
+     let mut out = vec![StreamFrame::default(); cap];
+@@ -225,6 +258,7 @@ fn quality_stream_calls_name_the_wrong_environment() {
+ /// compute, whether the stream was created in round-to-nearest or not.
+ #[test]
+ fn plain_push_and_flush_compute_in_every_rounding_mode() {
++    let _lock = force_scalar_lock();
+     let signal: Vec<f64> = (0..9_600)
+         .map(|i| 0.02 * (2.0 * std::f64::consts::PI * 1000.0 * i as f64 / FS).sin())
+         .collect();
+@@ -256,10 +290,27 @@ fn plain_push_and_flush_compute_in_every_rounding_mode() {
+ }
+ 
+ /// `push` and `flush` restore FPCR and FPSR bit for bit: with FZ off and on at
+-/// entry, and with no cumulative exception flag and all of them set.
++/// entry, and with no cumulative exception flag and all of them set. Both
++/// backends: the scalar one (forced) and NEON.
+ #[cfg(target_arch = "aarch64")]
+ #[test]
+ fn push_and_flush_restore_fpcr_and_fpsr() {
++    let _lock = force_scalar_lock();
++    {
++        let _scalar = ForceScalar::on();
++        assert!(!soneflow::simd::use_neon());
++        check_push_and_flush_restore_fpcr_and_fpsr("scalar");
++    }
++    if common::require_neon_or_skip("push_and_flush_restore_fpcr_and_fpsr neon") {
++        assert!(soneflow::simd::use_neon(), "the stream must run on NEON");
++        check_push_and_flush_restore_fpcr_and_fpsr("neon");
++    }
++}
++
++/// The FPCR and FPSR check of `push_and_flush_restore_fpcr_and_fpsr` on the
++/// backend that `ZwtvStream::new` picks now.
++#[cfg(target_arch = "aarch64")]
++fn check_push_and_flush_restore_fpcr_and_fpsr(backend: &str) {
+     use fpenv::{fpcr, fpsr, set_fpcr, set_fpsr, FZ};
+     /// IOC, DZC, OFC, UFC, IXC and IDC.
+     const ALL_CUMULATIVE_FLAGS: u64 = 0x9f;
+@@ -288,14 +339,18 @@ fn push_and_flush_restore_fpcr_and_fpsr() {
+             let after_flush = (fpcr(), fpsr());
+             set_fpcr(restore.0);
+             set_fpsr(restore.1);
+-            assert_eq!(before, (control, status), "the entry state was set");
++            assert_eq!(
++                before,
++                (control, status),
++                "the entry state was set ({backend})"
++            );
+             assert_eq!(
+                 after_push, before,
+-                "push must restore FPCR and FPSR (fz={fz:#x}, fpsr={status:#x})"
++                "push must restore FPCR and FPSR ({backend}, fz={fz:#x}, fpsr={status:#x})"
+             );
+             assert_eq!(
+                 after_flush, before,
+-                "flush must restore FPCR and FPSR (fz={fz:#x}, fpsr={status:#x})"
++                "flush must restore FPCR and FPSR ({backend}, fz={fz:#x}, fpsr={status:#x})"
+             );
+         }
+     }
+diff --git a/soneflow/tests/hash_gate.rs b/soneflow/tests/hash_gate.rs
+index 0d1cde4..8445b32 100644
+--- a/soneflow/tests/hash_gate.rs
++++ b/soneflow/tests/hash_gate.rs
+@@ -89,6 +89,15 @@ const EXPECTED_AVX2: (u64, u64, u64) = (0, 0, 0);
+ ))]
+ const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
+ 
++// aarch64 NEON (WP4b): not frozen yet, so the NEON values are printed and
++// not asserted (the scalar values above still are). Step E freezes Linux
++// aarch64 from the `neon` and `neon mosqito_tail` lines of a CI dump;
++// macOS stays unfrozen.
++#[cfg(target_arch = "aarch64")]
++const EXPECTED_NEON: (u64, u64, u64) = (0, 0, 0);
++#[cfg(target_arch = "aarch64")]
++const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
++
+ // WP3 T10: frozen (fnv1a(sharpness_din_st), fnv1a(sharpness_din_tv),
+ // fnv1a(MosqitoTail sharpness_din)) of the same signal, per backend, grouped
+ // by platform as above, frozen from the dumps (`sharpness scalar: ...`,
+@@ -129,6 +138,11 @@ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+ ))]
+ const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+ 
++// aarch64 NEON sharpness (WP4b): not frozen yet; step E freezes Linux
++// aarch64 from the `sharpness neon` line of a CI dump.
++#[cfg(target_arch = "aarch64")]
++const EXPECTED_SHARPNESS_NEON: (u64, u64, u64) = (0, 0, 0);
++
+ fn sharpness_hashes(signal: &[f64]) -> (u64, u64, u64) {
+     let st = sharpness_din_st(signal, FS, FieldType::Free).unwrap();
+     let tv = sharpness_din_tv(signal, FS, FieldType::Free).unwrap();
+@@ -211,6 +225,20 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         None
+     };
+ 
++    // NEON last: every scalar value is printed before its guard can fail.
++    #[cfg(target_arch = "aarch64")]
++    let neon = if common::require_neon_or_skip("zwtv_backend_hashes neon") {
++        let neon = run_hashes(&signal, NlInit::Zero);
++        let neon_tail = run_hashes(&signal, NlInit::MosqitoTail);
++        print("neon", neon);
++        print("neon mosqito_tail", neon_tail);
++        let sharpness_neon = sharpness_hashes(&signal);
++        print_sharpness("neon", sharpness_neon);
++        Some((neon, neon_tail, sharpness_neon))
++    } else {
++        None
++    };
++
+     let dump_only = EXPECTED_SCALAR == (0, 0, 0)
+         || std::env::var("HASH_GATE_DUMP_ONLY").is_ok_and(|v| v == "1");
+     if dump_only {
+@@ -238,6 +266,20 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         );
+         asserted.push("avx2 mosqito_tail");
+     }
++    #[cfg(target_arch = "aarch64")]
++    if let Some((neon, neon_tail, _)) = neon {
++        if EXPECTED_NEON == (0, 0, 0) {
++            eprintln!("hash gate: neon not frozen for this environment, printed only");
++        } else {
++            assert_eq!(neon, EXPECTED_NEON, "neon backend hash drifted");
++            asserted.push("neon");
++            assert_eq!(
++                neon_tail, EXPECTED_NEON_MOSQITO_TAIL,
++                "neon backend (mosqito tail) hash drifted"
++            );
++            asserted.push("neon mosqito_tail");
++        }
++    }
+     eprintln!("hash gate: asserted {asserted:?}");
+ 
+     // WP3 T10: the sharpness hashes, once frozen for this platform.
+@@ -261,5 +303,14 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");
+         sharpness_asserted.push("avx2");
+     }
++    #[cfg(target_arch = "aarch64")]
++    if let Some((_, _, h)) = neon {
++        if EXPECTED_SHARPNESS_NEON == (0, 0, 0) {
++            eprintln!("sharpness hash gate: neon not frozen for this environment, printed only");
++        } else {
++            assert_eq!(h, EXPECTED_SHARPNESS_NEON, "neon sharpness hash drifted");
++            sharpness_asserted.push("neon");
++        }
++    }
+     eprintln!("sharpness hash gate: asserted {sharpness_asserted:?}");
+ }
+diff --git a/soneflow/tests/sharpness.rs b/soneflow/tests/sharpness.rs
+index eaa03d2..c0cf32a 100644
+--- a/soneflow/tests/sharpness.rs
++++ b/soneflow/tests/sharpness.rs
+@@ -112,6 +112,21 @@ fn avx2_or_skip() -> bool {
+     false
+ }
+ 
++/// True when NEON is available; with `REQUIRE_NEON` set and no NEON, fails
++/// (as `hash_gate` does), so the NEON run is never skipped silently in CI.
++#[cfg(target_arch = "aarch64")]
++fn neon_or_skip() -> bool {
++    if simd::neon_available() {
++        return true;
++    }
++    assert!(
++        std::env::var_os("REQUIRE_NEON").is_none(),
++        "sharpness T5: REQUIRE_NEON is set but NEON is unavailable"
++    );
++    eprintln!("sharpness T5: NEON not available; skipping it");
++    false
++}
++
+ /// Forces the scalar backend until dropped, then restores `false`.
+ struct ForceScalar;
+ 
+@@ -149,5 +164,12 @@ fn sharpness_from_signal_equals_sharpness_from_loudness_bitwise() {
+         }
+         asserted.push("avx2");
+     }
++    #[cfg(target_arch = "aarch64")]
++    if neon_or_skip() {
++        for (name, signal) in &signals {
++            check_signal("neon", name, signal);
++        }
++        asserted.push("neon");
++    }
+     eprintln!("sharpness T5: asserted {asserted:?}");
+ }
+diff --git a/soneflow/tests/simd_dispatch.rs b/soneflow/tests/simd_dispatch.rs
+index cf822fd..23c689e 100644
+--- a/soneflow/tests/simd_dispatch.rs
++++ b/soneflow/tests/simd_dispatch.rs
+@@ -1,12 +1,67 @@
+-use soneflow::simd::{avx2_available, set_force_scalar, use_avx2};
++use soneflow::simd::{avx2_available, neon_available, set_force_scalar, use_avx2, use_neon};
++use std::sync::{Mutex, MutexGuard};
++
++/// `set_force_scalar` is process-global and the tests here run in parallel:
++/// each holds this lock while it reads or switches the dispatch.
++static FORCE_SCALAR_LOCK: Mutex<()> = Mutex::new(());
++
++fn lock() -> MutexGuard<'static, ()> {
++    FORCE_SCALAR_LOCK
++        .lock()
++        .unwrap_or_else(|poisoned| poisoned.into_inner())
++}
++
++/// Forces the scalar backend until dropped, then restores `false`, also
++/// while unwinding.
++struct ForceScalar;
++
++impl ForceScalar {
++    fn on() -> Self {
++        set_force_scalar(true);
++        ForceScalar
++    }
++}
++
++impl Drop for ForceScalar {
++    fn drop(&mut self) {
++        set_force_scalar(false);
++    }
++}
+ 
+ #[test]
+ fn force_scalar_overrides_runtime_detection() {
++    let _lock = lock();
+     let _ = avx2_available();
+ 
+-    set_force_scalar(true);
+-    assert!(!use_avx2());
++    {
++        let _scalar = ForceScalar::on();
++        assert!(!use_avx2());
++    }
+ 
+-    set_force_scalar(false);
+     assert_eq!(use_avx2(), avx2_available());
+ }
++
++/// The NEON dispatch: on an aarch64 CPU with NEON, `neon_available()` and
++/// `use_neon()` are true; `set_force_scalar(true)` turns `use_neon()` off;
++/// elsewhere both are always false.
++#[test]
++fn neon_dispatch_follows_detection_and_force_scalar() {
++    let _lock = lock();
++    #[cfg(target_arch = "aarch64")]
++    if std::arch::is_aarch64_feature_detected!("neon") {
++        assert!(neon_available(), "the CPU has NEON: neon_available()");
++        assert!(use_neon(), "the CPU has NEON: use_neon()");
++    }
++    #[cfg(not(target_arch = "aarch64"))]
++    {
++        assert!(!neon_available());
++        assert!(!use_neon());
++    }
++
++    {
++        let _scalar = ForceScalar::on();
++        assert!(!use_neon());
++    }
++
++    assert_eq!(use_neon(), neon_available());
++}
+diff --git a/soneflow/tests/simd_parity.rs b/soneflow/tests/simd_parity.rs
+index 7610b55..428af99 100644
+--- a/soneflow/tests/simd_parity.rs
++++ b/soneflow/tests/simd_parity.rs
+@@ -1,50 +1,293 @@
+ #[allow(dead_code)]
+ mod common;
+ 
+-#[cfg(target_arch = "x86_64")]
+ use common::assert_close;
+ #[cfg(target_arch = "x86_64")]
+ use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_avx2;
++#[cfg(target_arch = "aarch64")]
++use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_neon;
+ use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_scalar_with;
+ #[cfg(target_arch = "x86_64")]
+ use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_avx2;
++#[cfg(target_arch = "aarch64")]
++use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_neon;
+ use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_scalar;
+ use soneflow::internals::zwtv::ParMode;
+-use soneflow::NlInit;
++use soneflow::{simd, FieldType, NlInit};
++use std::sync::{Mutex, MutexGuard};
++
++const FS: f64 = 48_000.0;
++
++/// `set_force_scalar` is process-global and the tests here run in parallel:
++/// every test that switches it or reads the automatic dispatch holds this
++/// lock. The kernel tests call a kernel directly and do not need it.
++static FORCE_SCALAR_LOCK: Mutex<()> = Mutex::new(());
++
++fn lock() -> MutexGuard<'static, ()> {
++    FORCE_SCALAR_LOCK
++        .lock()
++        .unwrap_or_else(|poisoned| poisoned.into_inner())
++}
++
++/// Forces the scalar backend until dropped, then restores `false`, also
++/// while unwinding.
++struct ForceScalar;
++
++impl ForceScalar {
++    fn on() -> Self {
++        simd::set_force_scalar(true);
++        ForceScalar
++    }
++}
++
++impl Drop for ForceScalar {
++    fn drop(&mut self) {
++        simd::set_force_scalar(false);
++    }
++}
++
++/// True when this CPU has the target's SIMD backend (x86_64: AVX2; aarch64:
++/// NEON). Without it: fails under `REQUIRE_AVX2` / `REQUIRE_NEON`, otherwise
++/// logs and returns false so the caller can skip.
++fn simd_backend_or_skip(ctx: &str) -> bool {
++    #[cfg(target_arch = "x86_64")]
++    {
++        common::require_avx2_or_skip(ctx)
++    }
++    #[cfg(target_arch = "aarch64")]
++    {
++        common::require_neon_or_skip(ctx)
++    }
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    {
++        eprintln!("{ctx}: no SIMD backend on this architecture; skipping");
++        false
++    }
++}
++
++fn bits(x: &[f64]) -> Vec<u64> {
++    x.iter().map(|v| v.to_bits()).collect()
++}
++
++/// The 48,000-sample ±0.01 LCG signal of the filter-bank comparison.
++fn simd_parity_signal() -> Vec<f64> {
++    let mut state = 0x12345678u64;
++    (0..48_000)
++        .map(|_| {
++            state = state
++                .wrapping_mul(6364136223846793005)
++                .wrapping_add(1442695040888963407);
++            ((state >> 11) as f64 / (1u64 << 53) as f64 - 0.5) * 0.02
++        })
++        .collect()
++}
++
++/// Uniform in [-1, 1) from a 64-bit LCG.
++fn lcg(seed: &mut u64) -> f64 {
++    *seed = seed
++        .wrapping_mul(6364136223846793005)
++        .wrapping_add(1442695040888963407);
++    ((*seed >> 11) as f64 / (1u64 << 53) as f64) * 2.0 - 1.0
++}
++
++/// The five synthetic 3 s signals of the WP4b P1 probe, by name.
++fn synthetic_signals() -> Vec<(&'static str, Vec<f64>)> {
++    let n = 48_000 * 3;
++    let tau = 2.0 * std::f64::consts::PI;
++    let time = |i: usize| i as f64 / FS;
++    let tones = (0..n)
++        .map(|i| {
++            let t = time(i);
++            0.25 * (tau * 440.0 * t).sin()
++                + 0.10 * (tau * 1760.0 * t).sin()
++                + 0.04 * (tau * 6400.0 * t).sin()
++        })
++        .collect();
++    let mut seed = 1u64;
++    let noise: Vec<f64> = (0..n).map(|_| 0.3 * lcg(&mut seed)).collect();
++    let quiet = noise.iter().map(|x| x * 1e-3).collect();
++    let chirp = (0..n)
++        .map(|i| {
++            let t = time(i);
++            0.5 * (tau * (50.0 * t + 1500.0 * t * t)).sin()
++        })
++        .collect();
++    let mut seed = 7u64;
++    let bursts = (0..n)
++        .map(|i| {
++            if (i / 9_600) % 2 == 0 {
++                0.8 * lcg(&mut seed)
++            } else {
++                0.0
++            }
++        })
++        .collect();
++    vec![
++        ("tones", tones),
++        ("noise", noise),
++        ("noise_-60dB", quiet),
++        ("chirp", chirp),
++        ("bursts", bursts),
++    ]
++}
++
++/// The end-to-end signals (E1.3): intermittent noise (the case closest to
++/// the tolerance in the 2026-12-07 x86_64 measurement) and a tone onset after
++/// silence.
++fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
++    let bursts = synthetic_signals()
++        .into_iter()
++        .find(|(name, _)| *name == "bursts")
++        .expect("bursts")
++        .1;
++    let tau = 2.0 * std::f64::consts::PI;
++    let onset = (0..48_000 * 2)
++        .map(|i| {
++            if i < 24_000 {
++                0.0
++            } else {
++                0.5 * (tau * 1000.0 * i as f64 / FS).sin()
++            }
++        })
++        .collect();
++    vec![("bursts", bursts), ("onset", onset)]
++}
++
++/// Prints the largest absolute and relative difference and the worst
++/// difference-to-tolerance ratio, then asserts `assert_close`.
++fn report_and_assert_close(got: &[f64], want: &[f64], rtol: f64, atol: f64, ctx: &str) {
++    assert_eq!(got.len(), want.len(), "{ctx}: length mismatch");
++    let (mut max_abs, mut max_rel, mut worst) = (0.0_f64, 0.0_f64, 0.0_f64);
++    for (g, w) in got.iter().zip(want) {
++        let diff = (g - w).abs();
++        max_abs = max_abs.max(diff);
++        if *w != 0.0 {
++            max_rel = max_rel.max(diff / w.abs());
++        }
++        worst = worst.max(diff / (atol + rtol * w.abs()));
++    }
++    println!("{ctx}: max abs {max_abs:.3e}, max rel {max_rel:.3e}, worst diff/tol {worst:.3e}");
++    assert_close(got, want, rtol, atol, ctx);
++}
++
++/// Runs `f` with the scalar backend forced, then with the automatic backend,
++/// which must be a SIMD backend.
++fn scalar_then_simd<T>(f: impl Fn() -> T) -> (T, T) {
++    let _lock = lock();
++    let scalar = {
++        let _scalar = ForceScalar::on();
++        f()
++    };
++    assert!(
++        simd::use_avx2() || simd::use_neon(),
++        "the automatic backend is not a SIMD backend"
++    );
++    (scalar, f())
++}
+ 
+-/// Targets other than x86_64 have only the scalar backend: the automatic
+-/// dispatch reports no AVX2 and its output is the scalar kernels' output, bit
+-/// for bit (the AVX2 comparisons below do not compile there).
+-#[cfg(not(target_arch = "x86_64"))]
++/// The automatic dispatch: with the scalar backend forced, no SIMD backend is
++/// used and the output is the scalar kernels' output, bit for bit; otherwise
++/// it is the CPU's SIMD backend (x86_64: AVX2; aarch64: NEON) and the output
++/// is that kernel's output, bit for bit. Other targets have only the scalar
++/// backend.
+ #[test]
+-fn automatic_dispatch_is_the_scalar_backend() {
++fn automatic_dispatch_is_the_detected_simd_backend() {
+     use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_with;
+     use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_with_mode;
+ 
+-    assert!(!soneflow::simd::avx2_available());
+-    assert!(!soneflow::simd::use_avx2());
+-    let bits = |x: &[f64]| x.iter().map(|v| v.to_bits()).collect::<Vec<_>>();
+-
++    let _lock = lock();
+     let sig: Vec<f64> = (0..9_600).map(|i| (i as f64 * 0.13).sin() * 0.05).collect();
+-    let (auto, auto_n_time) = third_octave_levels_with_mode(&sig, ParMode::Sequential);
+-    let (scalar, scalar_n_time) = third_octave_levels_scalar(&sig);
+-    assert_eq!(auto_n_time, scalar_n_time);
+-    assert!(auto_n_time > 0);
+-    assert_eq!(
+-        bits(&auto),
+-        bits(&scalar),
+-        "filter bank: dispatch vs scalar"
+-    );
+-
+     let n_time = 500usize;
+     let core = common::synth_core(n_time);
+-    for init in [NlInit::Zero, NlInit::MosqitoTail] {
+-        let auto = nl_loudness_with(&core, n_time, ParMode::Sequential, init);
+-        let scalar = nl_loudness_scalar_with(&core, n_time, init);
++    let inits = [NlInit::Zero, NlInit::MosqitoTail];
++
++    {
++        let _scalar = ForceScalar::on();
++        assert!(!simd::use_avx2());
++        assert!(!simd::use_neon());
++        let (auto, auto_n_time) = third_octave_levels_with_mode(&sig, ParMode::Sequential);
++        let (scalar, scalar_n_time) = third_octave_levels_scalar(&sig);
++        assert_eq!(auto_n_time, scalar_n_time);
++        assert!(auto_n_time > 0);
+         assert_eq!(
+             bits(&auto),
+             bits(&scalar),
+-            "nl: dispatch vs scalar ({init:?})"
++            "filter bank: forced dispatch vs scalar"
++        );
++        for init in inits {
++            let auto = nl_loudness_with(&core, n_time, ParMode::Sequential, init);
++            let scalar = nl_loudness_scalar_with(&core, n_time, init);
++            assert_eq!(
++                bits(&auto),
++                bits(&scalar),
++                "nl: forced dispatch vs scalar ({init:?})"
++            );
++        }
++    }
++
++    #[cfg(target_arch = "x86_64")]
++    {
++        assert!(!simd::neon_available());
++        assert!(!simd::use_neon());
++        if !common::require_avx2_or_skip("automatic_dispatch_is_the_detected_simd_backend") {
++            return;
++        }
++        assert!(simd::use_avx2());
++        let (auto, auto_n_time) = third_octave_levels_with_mode(&sig, ParMode::Sequential);
++        // SAFETY: require_avx2_or_skip checked AVX2 (and FMA, which
++        // `avx2_available` requires as well).
++        let (kernel, kernel_n_time) =
++            unsafe { third_octave_levels_avx2(&sig, ParMode::Sequential) };
++        assert_eq!(auto_n_time, kernel_n_time);
++        assert_eq!(bits(&auto), bits(&kernel), "filter bank: dispatch vs avx2");
++        for init in inits {
++            let auto = nl_loudness_with(&core, n_time, ParMode::Sequential, init);
++            // SAFETY: as above.
++            let kernel = unsafe { nl_loudness_avx2(&core, n_time, ParMode::Sequential, init) };
++            assert_eq!(
++                bits(&auto),
++                bits(&kernel),
++                "nl: dispatch vs avx2 ({init:?})"
++            );
++        }
++    }
++
++    #[cfg(target_arch = "aarch64")]
++    {
++        assert!(!simd::avx2_available());
++        assert!(!simd::use_avx2());
++        if !common::require_neon_or_skip("automatic_dispatch_is_the_detected_simd_backend") {
++            return;
++        }
++        assert!(simd::use_neon());
++        let (auto, auto_n_time) = third_octave_levels_with_mode(&sig, ParMode::Sequential);
++        // SAFETY: require_neon_or_skip checked NEON.
++        let (kernel, kernel_n_time) =
++            unsafe { third_octave_levels_neon(&sig, ParMode::Sequential) };
++        assert_eq!(auto_n_time, kernel_n_time);
++        assert_eq!(bits(&auto), bits(&kernel), "filter bank: dispatch vs neon");
++        for init in inits {
++            let auto = nl_loudness_with(&core, n_time, ParMode::Sequential, init);
++            // SAFETY: as above.
++            let kernel = unsafe { nl_loudness_neon(&core, n_time, ParMode::Sequential, init) };
++            assert_eq!(
++                bits(&auto),
++                bits(&kernel),
++                "nl: dispatch vs neon ({init:?})"
++            );
++        }
++    }
++
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    {
++        assert!(!simd::avx2_available());
++        assert!(!simd::neon_available());
++        let (auto, _) = third_octave_levels_with_mode(&sig, ParMode::Sequential);
++        let (scalar, _) = third_octave_levels_scalar(&sig);
++        assert_eq!(
++            bits(&auto),
++            bits(&scalar),
++            "filter bank: dispatch vs scalar"
+         );
+     }
+ }
+@@ -56,17 +299,10 @@ fn filter_bank_avx2_matches_scalar() {
+         return;
+     }
+ 
+-    let mut state = 0x12345678u64;
+-    let sig: Vec<f64> = (0..48_000)
+-        .map(|_| {
+-            state = state
+-                .wrapping_mul(6364136223846793005)
+-                .wrapping_add(1442695040888963407);
+-            ((state >> 11) as f64 / (1u64 << 53) as f64 - 0.5) * 0.02
+-        })
+-        .collect();
++    let sig = simd_parity_signal();
+ 
+     let (scalar, scalar_n_time) = third_octave_levels_scalar(&sig);
++    // SAFETY: require_avx2_or_skip checked AVX2 and FMA.
+     let (avx2, avx2_n_time) = unsafe { third_octave_levels_avx2(&sig, ParMode::Sequential) };
+ 
+     assert_eq!(avx2_n_time, scalar_n_time);
+@@ -91,6 +327,7 @@ fn nl_loudness_avx2_matches_scalar() {
+ 
+     for init in [NlInit::Zero, NlInit::MosqitoTail] {
+         let scalar = nl_loudness_scalar_with(&core, n_time, init);
++        // SAFETY: require_avx2_or_skip checked AVX2 and FMA.
+         let avx2 = unsafe { nl_loudness_avx2(&core, n_time, ParMode::Sequential, init) };
+         assert_close(
+             &avx2,
+@@ -101,3 +338,132 @@ fn nl_loudness_avx2_matches_scalar() {
+         );
+     }
+ }
++
++/// E1.1 on aarch64: the NEON filter bank against the scalar one, on the
++/// ±0.01 LCG signal only (the tolerance holds for that signal).
++#[cfg(target_arch = "aarch64")]
++#[test]
++fn filter_bank_neon_matches_scalar() {
++    if !common::require_neon_or_skip("filter_bank_neon_matches_scalar") {
++        return;
++    }
++
++    let sig = simd_parity_signal();
++
++    let (scalar, scalar_n_time) = third_octave_levels_scalar(&sig);
++    // SAFETY: require_neon_or_skip checked NEON.
++    let (neon, neon_n_time) = unsafe { third_octave_levels_neon(&sig, ParMode::Sequential) };
++
++    assert_eq!(neon_n_time, scalar_n_time);
++    assert_close(&neon, &scalar, 1e-10, 1e-12, "neon vs scalar");
++}
++
++/// E1.2 on aarch64: the NEON nonlinear decay against the scalar one, with
++/// both initial states.
++#[cfg(target_arch = "aarch64")]
++#[test]
++fn nl_loudness_neon_matches_scalar() {
++    if !common::require_neon_or_skip("nl_loudness_neon_matches_scalar") {
++        return;
++    }
++
++    let n_time = 500usize;
++    let core = common::synth_core(n_time);
++
++    for init in [NlInit::Zero, NlInit::MosqitoTail] {
++        let scalar = nl_loudness_scalar_with(&core, n_time, init);
++        // SAFETY: require_neon_or_skip checked NEON.
++        let neon = unsafe { nl_loudness_neon(&core, n_time, ParMode::Sequential, init) };
++        assert_close(
++            &neon,
++            &scalar,
++            1e-12,
++            1e-14,
++            &format!("nl neon vs scalar ({init:?})"),
++        );
++    }
++}
++
++/// E1.3: the stream on the SIMD backend against the forced scalar backend,
++/// total loudness per frame, at the filter-bank tolerance.
++#[test]
++fn stream_simd_matches_scalar_end_to_end() {
++    if !simd_backend_or_skip("stream_simd_matches_scalar_end_to_end") {
++        return;
++    }
++    for (name, sig) in end_to_end_signals() {
++        let (scalar, simd) = scalar_then_simd(|| {
++            common::run_chunked(&sig, std::iter::empty())
++                .iter()
++                .map(|frame| frame.n)
++                .collect::<Vec<f64>>()
++        });
++        assert!(!scalar.is_empty(), "{name}");
++        report_and_assert_close(&simd, &scalar, 1e-10, 1e-12, &format!("stream n {name}"));
++    }
++}
++
++/// E1.3: the batch `loudness_zwtv` on the SIMD backend against the forced
++/// scalar backend, total and specific loudness, at the filter-bank tolerance.
++#[test]
++fn batch_simd_matches_scalar_end_to_end() {
++    if !simd_backend_or_skip("batch_simd_matches_scalar_end_to_end") {
++        return;
++    }
++    for (name, sig) in end_to_end_signals() {
++        let (scalar, simd) =
++            scalar_then_simd(|| soneflow::loudness_zwtv(&sig, FS, FieldType::Free).unwrap());
++        report_and_assert_close(&simd.n, &scalar.n, 1e-10, 1e-12, &format!("batch n {name}"));
++        report_and_assert_close(
++            &simd.n_specific,
++            &scalar.n_specific,
++            1e-10,
++            1e-12,
++            &format!("batch n_specific {name}"),
++        );
++    }
++}
++
++/// E1.1 across architectures: the SIMD filter bank's output hash for the P1
++/// signals and the LCG signal. P3 found NEON on Linux aarch64 and AVX2 on
++/// Linux x86_64 bit for bit equal (same operations, same glibc); Linux
++/// asserts those values, other systems only print theirs.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[test]
++fn filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64() {
++    const EXPECTED: [(&str, u64); 6] = [
++        ("tones", 0xfa023ea43e45b97c),
++        ("noise", 0xcb2736af59026e24),
++        ("noise_-60dB", 0x78f06f612038a1a5),
++        ("chirp", 0xe72f1e98551e24c0),
++        ("bursts", 0xe8ebb5645372cd35),
++        ("simd_parity_signal", 0x20e6f7a6ecc79d28),
++    ];
++    if !simd_backend_or_skip("filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64") {
++        return;
++    }
++    let mut signals = synthetic_signals();
++    signals.push(("simd_parity_signal", simd_parity_signal()));
++    let mut mismatches = Vec::new();
++    for ((name, sig), (expected_name, expected)) in signals.iter().zip(EXPECTED) {
++        assert_eq!(*name, expected_name);
++        #[cfg(target_arch = "x86_64")]
++        // SAFETY: simd_backend_or_skip checked AVX2 and FMA.
++        let (levels, _) = unsafe { third_octave_levels_avx2(sig, ParMode::Sequential) };
++        #[cfg(target_arch = "aarch64")]
++        // SAFETY: simd_backend_or_skip checked NEON.
++        let (levels, _) = unsafe { third_octave_levels_neon(sig, ParMode::Sequential) };
++        let hash = common::fnv1a_f64(&levels);
++        println!("filter bank simd hash {name}: {hash:#018x}");
++        if hash != expected {
++            mismatches.push(format!("{name}: {hash:#018x} != {expected:#018x}"));
++        }
++    }
++    #[cfg(target_os = "linux")]
++    assert!(
++        mismatches.is_empty(),
++        "filter bank hashes differ from the Linux cross-architecture values: {mismatches:?}"
++    );
++    #[cfg(not(target_os = "linux"))]
++    println!("not Linux: hashes printed only, not asserted ({mismatches:?} differ)");
++}
+diff --git a/soneflow/tests/stream_scalar.rs b/soneflow/tests/stream_scalar.rs
+index 04583fb..701fb86 100644
+--- a/soneflow/tests/stream_scalar.rs
++++ b/soneflow/tests/stream_scalar.rs
+@@ -6,6 +6,7 @@ use soneflow::{simd, FieldType};
+ fn forced_scalar_stream_matches_scalar_zerostate_reference() {
+     simd::set_force_scalar(true);
+     assert!(!simd::use_avx2());
++    assert!(!simd::use_neon());
+     let signal = common::synth_signal();
+     let reference =
+         soneflow::internals::zwtv::stream::zwtv_reference_zerostate(&signal, FieldType::Free);
+diff --git a/soneflow/tests/stream_sharpness.rs b/soneflow/tests/stream_sharpness.rs
+index e0abbbc..368a56a 100644
+--- a/soneflow/tests/stream_sharpness.rs
++++ b/soneflow/tests/stream_sharpness.rs
+@@ -411,8 +411,15 @@ fn stream_sharpness_equals_batch_sharpness_bitwise() {
+         }
+         asserted.push("avx2");
+     }
+-    #[cfg(not(target_arch = "x86_64"))]
+-    eprintln!("stream sharpness T6: no avx2 backend on this architecture");
++    #[cfg(target_arch = "aarch64")]
++    if common::require_neon_or_skip("stream sharpness T6 neon") {
++        for (name, signal) in &signals {
++            check_signal("neon", name, signal);
++        }
++        asserted.push("neon");
++    }
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    eprintln!("stream sharpness T6: no SIMD backend on this architecture");
+ 
+     eprintln!("stream sharpness T6: asserted {asserted:?}");
+ }
+diff --git a/tools/ci_test_lists.py b/tools/ci_test_lists.py
+index 9e0d0a8..125d2cc 100644
+--- a/tools/ci_test_lists.py
++++ b/tools/ci_test_lists.py
+@@ -138,7 +138,7 @@ IF_ASSIGN_RE = re.compile(r"if \[ -x (\S+) \]; then ([A-Za-z_]\w*)=(\S+); else (
+ KEY_RE = re.compile(r"([a-z][a-z0-9-]*):(?:\s|$)")
+ TOP_KEYS = {"name", "on", "jobs"}
+ CHECKED_JOBS = ("test", "coverage-aarch64", "arch", "tools", "py")
+-JOB_ENV = ("HASH_GATE_DUMP_ONLY", "REQUIRE_AVX2")
++JOB_ENV = ("HASH_GATE_DUMP_ONLY", "REQUIRE_AVX2", "REQUIRE_NEON")
+ JOB_WORKDIR = {"test": "soneflow", "py": "soneflow-py"}
+ # The keys of a checked job. A key in JOB_VALUES has its value on its own line,
+ # in the one form given. A key in JOB_BLOCKS is alone on its line (no flow
+diff --git a/tools/test_ci_test_lists.py b/tools/test_ci_test_lists.py
+index 5051c22..fa6551a 100644
+--- a/tools/test_ci_test_lists.py
++++ b/tools/test_ci_test_lists.py
+@@ -364,6 +364,7 @@ COV_GAMMA = "            --test gamma\n          # hash_gate"
+ COV_FIRST = ("          cargo llvm-cov --no-report --release -p soneflow --features internals --lib \\\n"
+              "            --test alpha --test beta \\\n")
+ ARCH_NEEDS = "    needs: coverage-aarch64\n"
++COV_ARM_HEAD = "  coverage-aarch64:\n    runs-on: ubuntu-24.04-arm\n"
+ CONTRACTS_TAIL = "      - run: python tools/contract_tests.py --lists test-lists\n"
+ NEW_TOOL = ["tools/test_three.py"]
+ NEW_PY = ["soneflow-py/tests/test_new.py"]
+@@ -415,6 +416,9 @@ BYPASS_CASES = [
+     ("defaults_run_flow_shell", [(TOOLS_HEAD, TOOLS_HEAD + '    defaults:\n      run: {shell: "echo {0}"}\n')],
+      [], {2}),
+     ("job_env_flow", [(TOOLS_HEAD, TOOLS_HEAD + '    env: {PYTHONOPTIMIZE: "1"}\n')], [], {2}),
++    # WP4b: REQUIRE_NEON joins the job env names; any other name is still rejected.
++    ("job_env_unlisted_name", [(COV_ARM_HEAD, COV_ARM_HEAD + '    env:\n      REQUIRE_NEON: "1"\n'
++                                '      REQUIRE_SVE: "1"\n')], [], {2}),
+     ("strategy_flow", [(TEST_MATRIX, "    strategy: {matrix: {os: [ubuntu-latest]}}\n")], [], {2}),
+     ("matrix_exclude", [(TEST_MATRIX, TEST_MATRIX + "        exclude:\n          - os: ubuntu-latest\n")], [], {2}),
+     ("needs_unchecked_job", [(TOOLS_HEAD, TOOLS_HEAD + "    needs: semver\n")], [], {2}),
+@@ -509,6 +513,8 @@ BYPASS_CASES = [
+ 
+ # Plain forms the gate must keep accepting.
+ ACCEPTED_CASES = [
++    ("job_env_require_neon", [(COV_ARM_HEAD, COV_ARM_HEAD + '    env:\n      HASH_GATE_DUMP_ONLY: "0"\n'
++                               '      REQUIRE_NEON: "1"\n')]),
+     ("needs_flow_list_of_checked_job", [(ARCH_NEEDS, "    needs: [coverage-aarch64]\n")]),
+     ("two_unittest_commands_in_one_step",
+      [(UNITTEST_TWO, ""),

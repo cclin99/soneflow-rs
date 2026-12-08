@@ -1,0 +1,342 @@
+diff --git a/.github/workflows/wp4b-neon-red.yml b/.github/workflows/wp4b-neon-red.yml
+index d37880e..39c4825 100644
+--- a/.github/workflows/wp4b-neon-red.yml
++++ b/.github/workflows/wp4b-neon-red.yml
+@@ -1,7 +1,11 @@
+ # Throwaway (WP4b step B): run the NEON tests on the aarch64 runners and
+-# record which of them fail before the NEON kernels exist. Every step
+-# continues on error and every cargo test runs with --no-fail-fast, so the
+-# log holds the full red list. Delete this file once step D is green (E4.7).
++# record which of them fail before the NEON kernels exist. The five steps
++# that run tests carry both continue-on-error and --no-fail-fast, so neither
++# a failing test nor a failing step stops the rest, and the log holds the
++# full red list. The five `-- --list` steps run no test and carry
++# continue-on-error only. The setup steps (checkout, toolchain, cache) carry
++# neither, so a setup failure stops the job. Delete this file once step D is
++# green (E4.7).
+ # No test that reads data/ runs here: the lists are a subset of ci.yml's.
+ name: wp4b-neon-red
+ 
+diff --git a/soneflow/src/zwtv/stream/sharpness_tests.rs b/soneflow/src/zwtv/stream/sharpness_tests.rs
+index c26877d..368faf8 100644
+--- a/soneflow/src/zwtv/stream/sharpness_tests.rs
++++ b/soneflow/src/zwtv/stream/sharpness_tests.rs
+@@ -2,7 +2,8 @@
+ //! and checked environments, cold replay, check order), T7 (sharpness does
+ //! not change loudness, with faults), T7b (the 240 values are computed only
+ //! for sharpness calls) and T9 (extreme inputs and the premises of the
+-//! overflow bound).
++//! overflow bound). Also WP4b E1.3 for the stream's specific loudness (SIMD
++//! against scalar backend), read from the T9 recorder.
+ //!
+ //! The checked-path reference environment is `FpEnv::DEFAULT.checked_twin()`.
+ //! On x86_64 it unmasks the overflow exception, so nothing that overflows (an
+@@ -1011,7 +1012,164 @@ fn t9_recorder_pairs_each_computed_frame_with_its_write() {
+             tenth_sum,
+             n_visible: 0.5,
+             s: 4.0,
++            spec: [0.25; 240],
+         }]
+     );
+     assert!(test_stream_hooks::take_sharpness_records().is_empty());
+ }
++
++// ------------------------------------------------- WP4b E1.3 (stream)
++
++/// The end-to-end signals of `tests/simd_parity.rs` (WP4b E1.3), copied
++/// word for word: `lcg`, `synthetic_signals` and `end_to_end_signals` there.
++/// `--lib` cannot import an integration test, so the two places must change
++/// together.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++mod e1_3_signals {
++    use super::FS;
++
++    /// Uniform in [-1, 1) from a 64-bit LCG.
++    fn lcg(seed: &mut u64) -> f64 {
++        *seed = seed
++            .wrapping_mul(6364136223846793005)
++            .wrapping_add(1442695040888963407);
++        ((*seed >> 11) as f64 / (1u64 << 53) as f64) * 2.0 - 1.0
++    }
++
++    /// The five synthetic 3 s signals of the WP4b P1 probe, by name.
++    fn synthetic_signals() -> Vec<(&'static str, Vec<f64>)> {
++        let n = 48_000 * 3;
++        let tau = 2.0 * std::f64::consts::PI;
++        let time = |i: usize| i as f64 / FS;
++        let tones = (0..n)
++            .map(|i| {
++                let t = time(i);
++                0.25 * (tau * 440.0 * t).sin()
++                    + 0.10 * (tau * 1760.0 * t).sin()
++                    + 0.04 * (tau * 6400.0 * t).sin()
++            })
++            .collect();
++        let mut seed = 1u64;
++        let noise: Vec<f64> = (0..n).map(|_| 0.3 * lcg(&mut seed)).collect();
++        let quiet = noise.iter().map(|x| x * 1e-3).collect();
++        let chirp = (0..n)
++            .map(|i| {
++                let t = time(i);
++                0.5 * (tau * (50.0 * t + 1500.0 * t * t)).sin()
++            })
++            .collect();
++        let mut seed = 7u64;
++        let bursts = (0..n)
++            .map(|i| {
++                if (i / 9_600) % 2 == 0 {
++                    0.8 * lcg(&mut seed)
++                } else {
++                    0.0
++                }
++            })
++            .collect();
++        vec![
++            ("tones", tones),
++            ("noise", noise),
++            ("noise_-60dB", quiet),
++            ("chirp", chirp),
++            ("bursts", bursts),
++        ]
++    }
++
++    /// The end-to-end signals (E1.3): intermittent noise (the case closest to
++    /// the tolerance in the 2026-12-07 x86_64 measurement) and a tone onset
++    /// after silence.
++    pub(super) fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
++        let bursts = synthetic_signals()
++            .into_iter()
++            .find(|(name, _)| *name == "bursts")
++            .expect("bursts")
++            .1;
++        let tau = 2.0 * std::f64::consts::PI;
++        let onset = (0..48_000 * 2)
++            .map(|i| {
++                if i < 24_000 {
++                    0.0
++                } else {
++                    0.5 * (tau * 1000.0 * i as f64 / FS).sin()
++                }
++            })
++            .collect();
++        vec![("bursts", bursts), ("onset", onset)]
++    }
++}
++
++/// The 240 specific-loudness values of every output frame of a sharpness
++/// run of `signal` on the given backend: 480-sample `push_with_sharpness_din`
++/// calls (`tests/common::run_chunked` with no leading chunk sizes), then
++/// `flush_with_sharpness_din`. Also the SIMD fast-path blocks it ran.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++fn stream_specific_loudness(simd: bool, signal: &[f64]) -> (Vec<[f64; 240]>, usize) {
++    let _restore = FpEnv::guard();
++    FpEnv::DEFAULT.set();
++    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
++    test_stream_hooks::reset_sharpness();
++    test_stream_hooks::reset_backend();
++    run_api(&mut stream, signal, 480, Api::Sharpness);
++    let records = test_stream_hooks::take_sharpness_records();
++    let spec = records.iter().map(|r| r.spec).collect();
++    (spec, test_stream_hooks::simd_fast_blocks())
++}
++
++/// WP4b E1.3, stream specific loudness: the 240 values of every output frame
++/// on the SIMD backend (`with_backend(.., true)`) against the scalar backend
++/// (`with_backend(.., false)`), `|a - b| <= atol + rtol·|b|` with scalar as
++/// `b`, at the filter-bank tolerance (`rtol = 1e-10`, `atol = 1e-12`). As
++/// `report_and_assert_close` in `tests/simd_parity.rs`, it prints the largest
++/// absolute and relative difference and the worst difference-to-tolerance
++/// ratio per signal before asserting. It asserts that the SIMD run ran SIMD
++/// fast-path blocks last, so a red log still shows the differences. No
++/// `set_force_scalar` in `--lib` (WP4b step B, section 3).
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[test]
++fn stream_simd_specific_loudness_matches_scalar_end_to_end() {
++    use crate::numeric_guard::test_env::require_simd_or_skip;
++    if !require_simd_or_skip("stream_simd_specific_loudness_matches_scalar_end_to_end") {
++        return;
++    }
++    let (rtol, atol) = (1e-10, 1e-12);
++    let mut simd_blocks = Vec::new();
++    for (name, signal) in e1_3_signals::end_to_end_signals() {
++        let ctx = format!("stream n_specific {name}");
++        let (scalar, _) = stream_specific_loudness(false, &signal);
++        let (simd, blocks) = stream_specific_loudness(true, &signal);
++        assert!(!scalar.is_empty(), "{ctx}: no scalar record");
++        assert!(!simd.is_empty(), "{ctx}: no SIMD record");
++        assert_eq!(simd.len(), scalar.len(), "{ctx}: record count");
++        let (mut max_abs, mut max_rel, mut worst) = (0.0_f64, 0.0_f64, 0.0_f64);
++        let mut first_failure = None;
++        for (frame, (a, b)) in simd.iter().zip(&scalar).enumerate() {
++            for (i, (g, w)) in a.iter().zip(b).enumerate() {
++                let diff = (g - w).abs();
++                let tol = atol + rtol * w.abs();
++                max_abs = max_abs.max(diff);
++                if *w != 0.0 {
++                    max_rel = max_rel.max(diff / w.abs());
++                }
++                worst = worst.max(diff / tol);
++                if first_failure.is_none() && (diff > tol || diff.is_nan()) {
++                    first_failure = Some(format!(
++                        "{ctx} frame {frame} [{i}]: got {g:e}, want {w:e}, |diff|={diff:e} > tol {tol:e}"
++                    ));
++                }
++            }
++        }
++        println!("{ctx}: max abs {max_abs:.3e}, max rel {max_rel:.3e}, worst diff/tol {worst:.3e}");
++        if let Some(failure) = first_failure {
++            panic!("{failure}");
++        }
++        simd_blocks.push((name, blocks));
++    }
++    for (name, blocks) in simd_blocks {
++        assert!(
++            blocks > 0,
++            "stream n_specific {name}: the SIMD backend ran no SIMD fast-path block"
++        );
++    }
++}
+diff --git a/soneflow/src/zwtv/stream/test_stream_hooks.rs b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+index 88af80c..5cee082 100644
+--- a/soneflow/src/zwtv/stream/test_stream_hooks.rs
++++ b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+@@ -131,13 +131,16 @@ pub(super) fn record_checked_calculate() {
+ 
+ /// One output frame written with its sharpness (WP3 T9): the unweighted
+ /// total of the same internal frame, `Σ 0.1·N'ᵢ` of its 240 values summed in
+-/// order, the `n` written to the frame, and the sharpness written.
++/// order, the `n` written to the frame, the sharpness written, and the 240
++/// values themselves (WP4b E1.3, the stream's SIMD against scalar specific
++/// loudness).
+ #[derive(Clone, Copy, Debug, PartialEq)]
+ pub(super) struct SharpnessRecord {
+     pub total: f64,
+     pub tenth_sum: f64,
+     pub n_visible: f64,
+     pub s: f64,
++    pub spec: [f64; 240],
+ }
+ 
+ /// The stream's `calc_slopes_into` calls (WP3 T7b) and sharpness records
+@@ -201,6 +204,7 @@ pub(super) fn record_sharpness_write(n_visible: f64, spec: &[f64; 240], s: f64)
+                 tenth_sum,
+                 n_visible,
+                 s,
++                spec: *spec,
+             });
+         }
+     });
+diff --git a/soneflow/tests/hash_gate.rs b/soneflow/tests/hash_gate.rs
+index 8445b32..5763ac3 100644
+--- a/soneflow/tests/hash_gate.rs
++++ b/soneflow/tests/hash_gate.rs
+@@ -183,14 +183,49 @@ fn print(label: &str, h: (u64, u64, u64)) {
+     );
+ }
+ 
++type Hashes = (u64, u64, u64);
++
++/// Asserts the scalar sharpness hashes when this platform has them frozen;
++/// returns the asserted labels.
++fn assert_scalar_sharpness(sharpness_scalar: Hashes) -> Vec<&'static str> {
++    let mut sharpness_asserted = Vec::new();
++    if EXPECTED_SHARPNESS_SCALAR != (0, 0, 0) {
++        assert_eq!(
++            sharpness_scalar, EXPECTED_SHARPNESS_SCALAR,
++            "scalar sharpness hash drifted"
++        );
++        sharpness_asserted.push("scalar");
++    }
++    sharpness_asserted
++}
++
++/// The NEON loudness (`Zero`, `MosqitoTail`) and sharpness hashes, printed;
++/// `None` when the CPU has no NEON, and a failure instead under
++/// `REQUIRE_NEON` (`require_neon_or_skip`).
++#[cfg(target_arch = "aarch64")]
++fn neon_hashes(signal: &[f64]) -> Option<(Hashes, Hashes, Hashes)> {
++    if !common::require_neon_or_skip("zwtv_backend_hashes neon") {
++        return None;
++    }
++    let neon = run_hashes(signal, NlInit::Zero);
++    let neon_tail = run_hashes(signal, NlInit::MosqitoTail);
++    print("neon", neon);
++    print("neon mosqito_tail", neon_tail);
++    let sharpness_neon = sharpness_hashes(signal);
++    print_sharpness("neon", sharpness_neon);
++    Some((neon, neon_tail, sharpness_neon))
++}
++
+ // FORCE_SCALAR is process-global. Keep this integration test file to one
+ // #[test] so flag changes cannot race another test in this binary.
+ #[test]
+ fn zwtv_backend_hashes_match_frozen_snapshot() {
+     let signal = common::synth_signal();
+ 
+-    // Compute and print every value before asserting so a single failing
+-    // run (e.g. a new OS) still reveals every value needed to freeze.
++    // Compute and print every scalar (and on x86_64 every AVX2) value before
++    // asserting so a single failing run (e.g. a new OS) still reveals every
++    // value needed to freeze. aarch64 computes NEON after the scalar values
++    // are asserted; see the NEON guard below.
+     simd::set_force_scalar(true);
+     let scalar = run_hashes(&signal, NlInit::Zero);
+     let scalar_tail = run_hashes(&signal, NlInit::MosqitoTail);
+@@ -225,23 +260,13 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         None
+     };
+ 
+-    // NEON last: every scalar value is printed before its guard can fail.
+-    #[cfg(target_arch = "aarch64")]
+-    let neon = if common::require_neon_or_skip("zwtv_backend_hashes neon") {
+-        let neon = run_hashes(&signal, NlInit::Zero);
+-        let neon_tail = run_hashes(&signal, NlInit::MosqitoTail);
+-        print("neon", neon);
+-        print("neon mosqito_tail", neon_tail);
+-        let sharpness_neon = sharpness_hashes(&signal);
+-        print_sharpness("neon", sharpness_neon);
+-        Some((neon, neon_tail, sharpness_neon))
+-    } else {
+-        None
+-    };
+-
+     let dump_only = EXPECTED_SCALAR == (0, 0, 0)
+         || std::env::var("HASH_GATE_DUMP_ONLY").is_ok_and(|v| v == "1");
+     if dump_only {
++        // The NEON guard runs on dump-only runners too (macOS), so a missing
++        // NEON still fails under REQUIRE_NEON there.
++        #[cfg(target_arch = "aarch64")]
++        neon_hashes(&signal);
+         eprintln!(
+             "hash gate: dump only, not asserted (no frozen snapshot for this environment, \
+              or HASH_GATE_DUMP_ONLY=1)"
+@@ -266,6 +291,14 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         );
+         asserted.push("avx2 mosqito_tail");
+     }
++    // aarch64, NEON guard after the scalar assertions: the scalar loudness
++    // above and the scalar sharpness here are asserted before the guard can
++    // fail, so Linux aarch64 keeps asserting its frozen scalar values while
++    // NEON is not dispatched yet (WP4b steps B and C).
++    #[cfg(target_arch = "aarch64")]
++    let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
++    #[cfg(target_arch = "aarch64")]
++    let neon = neon_hashes(&signal);
+     #[cfg(target_arch = "aarch64")]
+     if let Some((neon, neon_tail, _)) = neon {
+         if EXPECTED_NEON == (0, 0, 0) {
+@@ -292,12 +325,8 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         eprintln!("sharpness hash gate: dump only, not frozen");
+         return;
+     }
+-    let mut sharpness_asserted = Vec::new();
+-    assert_eq!(
+-        sharpness_scalar, EXPECTED_SHARPNESS_SCALAR,
+-        "scalar sharpness hash drifted"
+-    );
+-    sharpness_asserted.push("scalar");
++    #[cfg(not(target_arch = "aarch64"))]
++    let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+     #[cfg(target_arch = "x86_64")]
+     if let Some(h) = sharpness_avx2 {
+         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");

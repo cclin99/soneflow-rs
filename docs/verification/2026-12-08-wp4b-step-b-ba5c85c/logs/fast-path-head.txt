@@ -1,0 +1,27 @@
+ba5c85c:soneflow/src/numeric_guard/test_env.rs:357:pub(crate) fn fast_path_backends() -> &'static [bool] {
+ba5c85c:soneflow/src/zwtv/batch_checked/env_tests.rs:186:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/batch_checked/env_tests.rs:224:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/batch_checked/tests.rs:284:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/batch_checked/tests.rs:470:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/batch_checked/tests.rs:647:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/batch_checked/tests.rs:1095:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/stream/env_tests.rs:88:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/env_tests.rs:131:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/env_tests.rs:168:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/env_tests.rs:203:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/env_tests.rs:242:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/env_tests.rs:288:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:335:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:369:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:400:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:490:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:640:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:806:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:864:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/sharpness_tests.rs:950:    for &simd in fast_path_backends() {
+ba5c85c:soneflow/src/zwtv/stream/tests.rs:124:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/stream/tests.rs:245:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/stream/tests.rs:536:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/stream/tests.rs:578:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/stream/tests.rs:622:    let backends = fast_path_backends();
+ba5c85c:soneflow/src/zwtv/stream/tests.rs:799:    let backends = fast_path_backends();

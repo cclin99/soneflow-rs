@@ -1,0 +1,30 @@
+{
+  "scope": [
+    "repo/docs/verification/2026-12-08-wp4b-step-b-ba5c85c",
+    "delivery/ASTRA-DONE.md"
+  ],
+  "redaction_exit": 0,
+  "strict_check_exit": 0,
+  "skipped": 0,
+  "warnings": 0,
+  "all_files_utf8": true,
+  "binary_or_zip_files": 0,
+  "manual_unknown_path_candidates": 0,
+  "reviewed_false_positives": 108,
+  "initial_redaction_log": "logs/redact-initial-evidence.txt",
+  "diff_review": [
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\commands.jsonl",
+      "redaction_replacements": 0,
+      "only_expected_path_replacements": true
+    },
+    {
+      "path": "repo\\docs\\verification\\2026-12-08-wp4b-step-b-ba5c85c\\scripts\\redact_delivery.py",
+      "redaction_replacements": 1,
+      "only_expected_path_replacements": true
+    }
+  ],
+  "diff_review_note": "Each originally delivered text compared exactly with the project redactor output; command ledger append accounted for. No non-path content edits during redaction.",
+  "original_hash_meaning": "input/source hash manifests refer to untouched original files; integrity.json refers to redacted delivery bytes.",
+  "scope_exclusion": "Historical docs not scanned; BRIEF-B additional pre-delivery bullet deferred to user to avoid old ISO evidence."
+}

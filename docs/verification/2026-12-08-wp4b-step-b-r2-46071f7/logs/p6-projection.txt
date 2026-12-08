@@ -1,0 +1,13 @@
+error: variable does not need to be mutable
+  --> <WORK_DIR>\tmp\r2_p6.rs:20:6
+   |
+20 |  let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+   |      ----^^^^^^^^^^^^^^^^^^
+   |      |
+   |      help: remove this `mut`
+   |
+   = note: `-D unused-mut` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_mut)]`
+
+error: aborting due to 1 previous error
+

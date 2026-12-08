@@ -1,0 +1,40 @@
+{
+  "frozen_ids": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "changed": [
+    "G7"
+  ],
+  "added": [
+    "R13"
+  ],
+  "counts": {
+    "guard": 10,
+    "2a": 3,
+    "2b": 10,
+    "total": 23,
+    "lib_per_feature": 12
+  },
+  "basis": "Diff changes only G7 source, cfg(test) recorder storage and new R13; existing T9 asserts augmented, earlier tests not changed. R13 in both feature builds on both ARM architectures; no additional ARM-pass test."
+}

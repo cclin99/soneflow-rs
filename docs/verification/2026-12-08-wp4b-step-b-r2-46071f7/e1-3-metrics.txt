@@ -1,0 +1,10 @@
+new-test-0 | stream n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2
+new-test-0 | stream n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3
+new-test-1 | stream n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2
+new-test-1 | stream n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3
+integration-internals | batch n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4
+integration-internals | batch n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2
+integration-internals | stream n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4
+integration-internals | batch n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5
+integration-internals | batch n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3
+integration-internals | stream n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5

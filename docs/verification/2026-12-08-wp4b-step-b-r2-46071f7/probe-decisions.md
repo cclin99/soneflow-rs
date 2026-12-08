@@ -1,0 +1,5 @@
+# Preregistered narrow decisions
+
+- R2-V1 mutation decision: removal of the SIMD counter write, or changing the SIMD run to scalar, must each fail specifically at the final counter assertion. A matching panic validates the counter guard; success or another failure does not. Two mutations, one test run each, isolated copies and targets. Budget below half a day.
+- R2-V2 P6 decision: project only the non-x86_64/non-aarch64 sharpness assertion block into standalone Rust. If HEAD introduces unused_mut absent from baseline, classify as blocking under BRIEF-B any-configuration prohibition; otherwise revisit source derivation. These are host-compiled branch projections, NOT whole-crate cross-compiles on a third architecture. Other architecture mutation branches are omitted explicitly. Baseline retains unconditional scalar push; HEAD's push is inside helper and its caller mutability is redundant. One paired probe, below half a day.
+- No product implementation or strategy changes authorized. Findings outside these gates stay in parking. Completion conditions remain input/snapshot identity, R2-V1 through V5 adjudication, bilingual delivery/evidence, redaction/integrity.

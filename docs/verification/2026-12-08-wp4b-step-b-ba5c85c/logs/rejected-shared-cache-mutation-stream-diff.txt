@@ -1,0 +1,14 @@
+diff --git a/soneflow/src/zwtv/stream/tol_stage.rs b/soneflow/src/zwtv/stream/tol_stage.rs
+index cfe1c20..8fc087c 100644
+--- a/soneflow/src/zwtv/stream/tol_stage.rs
++++ b/soneflow/src/zwtv/stream/tol_stage.rs
+@@ -243,8 +243,7 @@ unsafe fn run_avx2_fast_block(
+     entry_ordinal: u64,
+     emissions: &mut [SpecEmission; STREAM_MAX_EMISSIONS],
+ ) -> FastBlockOutcome {
+-    #[cfg(test)]
+-    super::test_stream_hooks::record_simd_fast_block();
++    // ASTRA V5 mutation: execution record removed.
+     for (dst, src) in shadow.iter_mut().zip(kernel.iter()) {
+         // SAFETY: this function's own target features are enabled.
+         unsafe { dst.sync_numeric_from(src) };
