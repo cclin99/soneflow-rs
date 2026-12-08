@@ -183,14 +183,49 @@ fn print(label: &str, h: (u64, u64, u64)) {
     );
 }
 
+type Hashes = (u64, u64, u64);
+
+/// Asserts the scalar sharpness hashes when this platform has them frozen;
+/// returns the asserted labels.
+fn assert_scalar_sharpness(sharpness_scalar: Hashes) -> Vec<&'static str> {
+    let mut sharpness_asserted = Vec::new();
+    if EXPECTED_SHARPNESS_SCALAR != (0, 0, 0) {
+        assert_eq!(
+            sharpness_scalar, EXPECTED_SHARPNESS_SCALAR,
+            "scalar sharpness hash drifted"
+        );
+        sharpness_asserted.push("scalar");
+    }
+    sharpness_asserted
+}
+
+/// The NEON loudness (`Zero`, `MosqitoTail`) and sharpness hashes, printed;
+/// `None` when the CPU has no NEON, and a failure instead under
+/// `REQUIRE_NEON` (`require_neon_or_skip`).
+#[cfg(target_arch = "aarch64")]
+fn neon_hashes(signal: &[f64]) -> Option<(Hashes, Hashes, Hashes)> {
+    if !common::require_neon_or_skip("zwtv_backend_hashes neon") {
+        return None;
+    }
+    let neon = run_hashes(signal, NlInit::Zero);
+    let neon_tail = run_hashes(signal, NlInit::MosqitoTail);
+    print("neon", neon);
+    print("neon mosqito_tail", neon_tail);
+    let sharpness_neon = sharpness_hashes(signal);
+    print_sharpness("neon", sharpness_neon);
+    Some((neon, neon_tail, sharpness_neon))
+}
+
 // FORCE_SCALAR is process-global. Keep this integration test file to one
 // #[test] so flag changes cannot race another test in this binary.
 #[test]
 fn zwtv_backend_hashes_match_frozen_snapshot() {
     let signal = common::synth_signal();
 
-    // Compute and print every value before asserting so a single failing
-    // run (e.g. a new OS) still reveals every value needed to freeze.
+    // Compute and print every scalar (and on x86_64 every AVX2) value before
+    // asserting so a single failing run (e.g. a new OS) still reveals every
+    // value needed to freeze. aarch64 computes NEON after the scalar values
+    // are asserted; see the NEON guard below.
     simd::set_force_scalar(true);
     let scalar = run_hashes(&signal, NlInit::Zero);
     let scalar_tail = run_hashes(&signal, NlInit::MosqitoTail);
@@ -225,23 +260,13 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
         None
     };
 
-    // NEON last: every scalar value is printed before its guard can fail.
-    #[cfg(target_arch = "aarch64")]
-    let neon = if common::require_neon_or_skip("zwtv_backend_hashes neon") {
-        let neon = run_hashes(&signal, NlInit::Zero);
-        let neon_tail = run_hashes(&signal, NlInit::MosqitoTail);
-        print("neon", neon);
-        print("neon mosqito_tail", neon_tail);
-        let sharpness_neon = sharpness_hashes(&signal);
-        print_sharpness("neon", sharpness_neon);
-        Some((neon, neon_tail, sharpness_neon))
-    } else {
-        None
-    };
-
     let dump_only = EXPECTED_SCALAR == (0, 0, 0)
         || std::env::var("HASH_GATE_DUMP_ONLY").is_ok_and(|v| v == "1");
     if dump_only {
+        // The NEON guard runs on dump-only runners too (macOS), so a missing
+        // NEON still fails under REQUIRE_NEON there.
+        #[cfg(target_arch = "aarch64")]
+        neon_hashes(&signal);
         eprintln!(
             "hash gate: dump only, not asserted (no frozen snapshot for this environment, \
              or HASH_GATE_DUMP_ONLY=1)"
@@ -266,6 +291,14 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
         );
         asserted.push("avx2 mosqito_tail");
     }
+    // aarch64, NEON guard after the scalar assertions: the scalar loudness
+    // above and the scalar sharpness here are asserted before the guard can
+    // fail, so Linux aarch64 keeps asserting its frozen scalar values while
+    // NEON is not dispatched yet (WP4b steps B and C).
+    #[cfg(target_arch = "aarch64")]
+    let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+    #[cfg(target_arch = "aarch64")]
+    let neon = neon_hashes(&signal);
     #[cfg(target_arch = "aarch64")]
     if let Some((neon, neon_tail, _)) = neon {
         if EXPECTED_NEON == (0, 0, 0) {
@@ -292,12 +325,8 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
         eprintln!("sharpness hash gate: dump only, not frozen");
         return;
     }
-    let mut sharpness_asserted = Vec::new();
-    assert_eq!(
-        sharpness_scalar, EXPECTED_SHARPNESS_SCALAR,
-        "scalar sharpness hash drifted"
-    );
-    sharpness_asserted.push("scalar");
+    #[cfg(not(target_arch = "aarch64"))]
+    let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
     #[cfg(target_arch = "x86_64")]
     if let Some(h) = sharpness_avx2 {
         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");
