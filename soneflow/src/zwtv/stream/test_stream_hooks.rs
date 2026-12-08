@@ -131,13 +131,16 @@ pub(super) fn record_checked_calculate() {
 
 /// One output frame written with its sharpness (WP3 T9): the unweighted
 /// total of the same internal frame, `Σ 0.1·N'ᵢ` of its 240 values summed in
-/// order, the `n` written to the frame, and the sharpness written.
+/// order, the `n` written to the frame, the sharpness written, and the 240
+/// values themselves (WP4b E1.3, the stream's SIMD against scalar specific
+/// loudness).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct SharpnessRecord {
     pub total: f64,
     pub tenth_sum: f64,
     pub n_visible: f64,
     pub s: f64,
+    pub spec: [f64; 240],
 }
 
 /// The stream's `calc_slopes_into` calls (WP3 T7b) and sharpness records
@@ -201,6 +204,7 @@ pub(super) fn record_sharpness_write(n_visible: f64, spec: &[f64; 240], s: f64) 
                 tenth_sum,
                 n_visible,
                 s,
+                spec: *spec,
             });
         }
     });

@@ -2,7 +2,8 @@
 //! and checked environments, cold replay, check order), T7 (sharpness does
 //! not change loudness, with faults), T7b (the 240 values are computed only
 //! for sharpness calls) and T9 (extreme inputs and the premises of the
-//! overflow bound).
+//! overflow bound). Also WP4b E1.3 for the stream's specific loudness (SIMD
+//! against scalar backend), read from the T9 recorder.
 //!
 //! The checked-path reference environment is `FpEnv::DEFAULT.checked_twin()`.
 //! On x86_64 it unmasks the overflow exception, so nothing that overflows (an
@@ -1011,7 +1012,164 @@ fn t9_recorder_pairs_each_computed_frame_with_its_write() {
             tenth_sum,
             n_visible: 0.5,
             s: 4.0,
+            spec: [0.25; 240],
         }]
     );
     assert!(test_stream_hooks::take_sharpness_records().is_empty());
+}
+
+// ------------------------------------------------- WP4b E1.3 (stream)
+
+/// The end-to-end signals of `tests/simd_parity.rs` (WP4b E1.3), copied
+/// word for word: `lcg`, `synthetic_signals` and `end_to_end_signals` there.
+/// `--lib` cannot import an integration test, so the two places must change
+/// together.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+mod e1_3_signals {
+    use super::FS;
+
+    /// Uniform in [-1, 1) from a 64-bit LCG.
+    fn lcg(seed: &mut u64) -> f64 {
+        *seed = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        ((*seed >> 11) as f64 / (1u64 << 53) as f64) * 2.0 - 1.0
+    }
+
+    /// The five synthetic 3 s signals of the WP4b P1 probe, by name.
+    fn synthetic_signals() -> Vec<(&'static str, Vec<f64>)> {
+        let n = 48_000 * 3;
+        let tau = 2.0 * std::f64::consts::PI;
+        let time = |i: usize| i as f64 / FS;
+        let tones = (0..n)
+            .map(|i| {
+                let t = time(i);
+                0.25 * (tau * 440.0 * t).sin()
+                    + 0.10 * (tau * 1760.0 * t).sin()
+                    + 0.04 * (tau * 6400.0 * t).sin()
+            })
+            .collect();
+        let mut seed = 1u64;
+        let noise: Vec<f64> = (0..n).map(|_| 0.3 * lcg(&mut seed)).collect();
+        let quiet = noise.iter().map(|x| x * 1e-3).collect();
+        let chirp = (0..n)
+            .map(|i| {
+                let t = time(i);
+                0.5 * (tau * (50.0 * t + 1500.0 * t * t)).sin()
+            })
+            .collect();
+        let mut seed = 7u64;
+        let bursts = (0..n)
+            .map(|i| {
+                if (i / 9_600) % 2 == 0 {
+                    0.8 * lcg(&mut seed)
+                } else {
+                    0.0
+                }
+            })
+            .collect();
+        vec![
+            ("tones", tones),
+            ("noise", noise),
+            ("noise_-60dB", quiet),
+            ("chirp", chirp),
+            ("bursts", bursts),
+        ]
+    }
+
+    /// The end-to-end signals (E1.3): intermittent noise (the case closest to
+    /// the tolerance in the 2026-12-07 x86_64 measurement) and a tone onset
+    /// after silence.
+    pub(super) fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
+        let bursts = synthetic_signals()
+            .into_iter()
+            .find(|(name, _)| *name == "bursts")
+            .expect("bursts")
+            .1;
+        let tau = 2.0 * std::f64::consts::PI;
+        let onset = (0..48_000 * 2)
+            .map(|i| {
+                if i < 24_000 {
+                    0.0
+                } else {
+                    0.5 * (tau * 1000.0 * i as f64 / FS).sin()
+                }
+            })
+            .collect();
+        vec![("bursts", bursts), ("onset", onset)]
+    }
+}
+
+/// The 240 specific-loudness values of every output frame of a sharpness
+/// run of `signal` on the given backend: 480-sample `push_with_sharpness_din`
+/// calls (`tests/common::run_chunked` with no leading chunk sizes), then
+/// `flush_with_sharpness_din`. Also the SIMD fast-path blocks it ran.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+fn stream_specific_loudness(simd: bool, signal: &[f64]) -> (Vec<[f64; 240]>, usize) {
+    let _restore = FpEnv::guard();
+    FpEnv::DEFAULT.set();
+    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+    test_stream_hooks::reset_sharpness();
+    test_stream_hooks::reset_backend();
+    run_api(&mut stream, signal, 480, Api::Sharpness);
+    let records = test_stream_hooks::take_sharpness_records();
+    let spec = records.iter().map(|r| r.spec).collect();
+    (spec, test_stream_hooks::simd_fast_blocks())
+}
+
+/// WP4b E1.3, stream specific loudness: the 240 values of every output frame
+/// on the SIMD backend (`with_backend(.., true)`) against the scalar backend
+/// (`with_backend(.., false)`), `|a - b| <= atol + rtol·|b|` with scalar as
+/// `b`, at the filter-bank tolerance (`rtol = 1e-10`, `atol = 1e-12`). As
+/// `report_and_assert_close` in `tests/simd_parity.rs`, it prints the largest
+/// absolute and relative difference and the worst difference-to-tolerance
+/// ratio per signal before asserting. It asserts that the SIMD run ran SIMD
+/// fast-path blocks last, so a red log still shows the differences. No
+/// `set_force_scalar` in `--lib` (WP4b step B, section 3).
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+#[test]
+fn stream_simd_specific_loudness_matches_scalar_end_to_end() {
+    use crate::numeric_guard::test_env::require_simd_or_skip;
+    if !require_simd_or_skip("stream_simd_specific_loudness_matches_scalar_end_to_end") {
+        return;
+    }
+    let (rtol, atol) = (1e-10, 1e-12);
+    let mut simd_blocks = Vec::new();
+    for (name, signal) in e1_3_signals::end_to_end_signals() {
+        let ctx = format!("stream n_specific {name}");
+        let (scalar, _) = stream_specific_loudness(false, &signal);
+        let (simd, blocks) = stream_specific_loudness(true, &signal);
+        assert!(!scalar.is_empty(), "{ctx}: no scalar record");
+        assert!(!simd.is_empty(), "{ctx}: no SIMD record");
+        assert_eq!(simd.len(), scalar.len(), "{ctx}: record count");
+        let (mut max_abs, mut max_rel, mut worst) = (0.0_f64, 0.0_f64, 0.0_f64);
+        let mut first_failure = None;
+        for (frame, (a, b)) in simd.iter().zip(&scalar).enumerate() {
+            for (i, (g, w)) in a.iter().zip(b).enumerate() {
+                let diff = (g - w).abs();
+                let tol = atol + rtol * w.abs();
+                max_abs = max_abs.max(diff);
+                if *w != 0.0 {
+                    max_rel = max_rel.max(diff / w.abs());
+                }
+                worst = worst.max(diff / tol);
+                if first_failure.is_none() && (diff > tol || diff.is_nan()) {
+                    first_failure = Some(format!(
+                        "{ctx} frame {frame} [{i}]: got {g:e}, want {w:e}, |diff|={diff:e} > tol {tol:e}"
+                    ));
+                }
+            }
+        }
+        println!("{ctx}: max abs {max_abs:.3e}, max rel {max_rel:.3e}, worst diff/tol {worst:.3e}");
+        if let Some(failure) = first_failure {
+            panic!("{failure}");
+        }
+        simd_blocks.push((name, blocks));
+    }
+    for (name, blocks) in simd_blocks {
+        assert!(
+            blocks > 0,
+            "stream n_specific {name}: the SIMD backend ran no SIMD fast-path block"
+        );
+    }
 }
