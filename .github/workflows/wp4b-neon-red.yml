@@ -1,7 +1,11 @@
 # Throwaway (WP4b step B): run the NEON tests on the aarch64 runners and
-# record which of them fail before the NEON kernels exist. Every step
-# continues on error and every cargo test runs with --no-fail-fast, so the
-# log holds the full red list. Delete this file once step D is green (E4.7).
+# record which of them fail before the NEON kernels exist. The five steps
+# that run tests carry both continue-on-error and --no-fail-fast, so neither
+# a failing test nor a failing step stops the rest, and the log holds the
+# full red list. The five `-- --list` steps run no test and carry
+# continue-on-error only. The setup steps (checkout, toolchain, cache) carry
+# neither, so a setup failure stops the job. Delete this file once step D is
+# green (E4.7).
 # No test that reads data/ runs here: the lists are a subset of ci.yml's.
 name: wp4b-neon-red
 
