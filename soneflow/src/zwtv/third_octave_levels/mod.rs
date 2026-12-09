@@ -2,8 +2,9 @@
 //! squared, smoothed and sampled every `DEC_FACTOR` samples as levels in dB,
 //! returned row-major `(28, n_time)`.
 //!
-//! `coeffs` holds the band coefficients, `scalar` and `avx2` the two kernels;
-//! this module only picks the backend.
+//! `coeffs` holds the band coefficients, `scalar` the scalar kernel and
+//! `avx2` (x86_64) or `neon` (aarch64) the SIMD kernel of the target, named
+//! `simd_kernel` here; this module only picks the backend.
 
 #![cfg_attr(
     all(target_arch = "x86_64", any(test, feature = "internals")),
@@ -23,18 +24,22 @@ mod scalar;
 mod simd_kernel_tests;
 
 #[cfg(target_arch = "x86_64")]
+use avx2 as simd_kernel;
+#[cfg(target_arch = "x86_64")]
 #[cfg(any(test, feature = "internals"))]
 pub use avx2::third_octave_levels_avx2;
-#[cfg(target_arch = "x86_64")]
-pub(crate) use avx2::TolGroupState;
 pub(crate) use coeffs::intensity_to_db;
 #[cfg(feature = "internals")]
 pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
+#[cfg(target_arch = "aarch64")]
+use neon as simd_kernel;
 #[cfg(all(target_arch = "aarch64", feature = "internals"))]
 pub use neon::third_octave_levels_neon;
 #[cfg(feature = "internals")]
 pub use scalar::third_octave_levels_scalar;
 pub(crate) use scalar::TolBandState;
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+pub(crate) use simd_kernel::{store4, TolGroupState};
 
 pub use crate::zwtv::grid::time_axis;
 #[cfg(feature = "internals")]

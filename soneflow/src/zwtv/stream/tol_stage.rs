@@ -3,21 +3,14 @@
 //!
 //! Dual-buffered TOL storage (`kernel` + `shadow`)
 //! with immutable bit-copied creation coefficients, fixed 20-entry emission buffer for
-//! up to 480-sample speculative blocks, and single `target_feature(avx2,fma)` AVX2 block loop.
-
-#![cfg_attr(
-    target_arch = "x86_64",
-    expect(
-        clippy::undocumented_unsafe_blocks,
-        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
-    )
-)]
+//! up to 480-sample speculative blocks, and a single SIMD block loop compiled
+//! with the target's kernel features (`avx2,fma` on x86_64, `neon` on aarch64).
 
 use crate::numeric_guard::DomainFault;
 use crate::zwtv::grid::DEC_FACTOR;
-#[cfg(target_arch = "x86_64")]
-use crate::zwtv::third_octave_levels::TolGroupState;
 use crate::zwtv::third_octave_levels::{intensity_to_db, TolBandState};
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+use crate::zwtv::third_octave_levels::{store4, TolGroupState};
 
 pub(super) const STREAM_BLOCK_LEN: usize = 480;
 pub(super) const STREAM_MAX_EMISSIONS: usize = STREAM_BLOCK_LEN / DEC_FACTOR;
@@ -53,8 +46,9 @@ pub(super) struct TolStage {
 
 pub(super) enum TolKernel {
     Scalar(Box<[TolBandState; 28]>),
-    #[cfg(target_arch = "x86_64")]
-    Avx2(Box<[TolGroupState; 7]>),
+    /// The seven four-lane groups of the target's SIMD kernel.
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+    Simd(Box<[TolGroupState; 7]>),
 }
 
 #[inline]
@@ -65,11 +59,15 @@ fn validate_scalar_slice(states: &[TolBandState; 28]) -> Result<(), (usize, Doma
     Ok(())
 }
 
-#[cfg(target_arch = "x86_64")]
+/// # Safety
+/// Caller must ensure the SIMD kernel's CPU features are available.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline]
-#[target_feature(enable = "avx2,fma")]
-unsafe fn validate_avx2_slice(groups: &[TolGroupState; 7]) -> Result<(), (usize, DomainFault)> {
+#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
+#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
+unsafe fn validate_simd_slice(groups: &[TolGroupState; 7]) -> Result<(), (usize, DomainFault)> {
     for (group, state) in groups.iter().enumerate() {
+        // SAFETY: this function's own target features are enabled.
         unsafe { state.validate_numeric() }.map_err(|(lane, e)| (group * 4 + lane, e))?;
     }
     Ok(())
@@ -104,43 +102,43 @@ impl FilterBank for [TolBandState; 28] {
     }
 }
 
-/// The seven AVX2 groups of one kernel. Built only inside
-/// `run_avx2_fast_block`, which requires AVX2 and FMA; the `unsafe` calls
-/// below rely on that.
-#[cfg(target_arch = "x86_64")]
-struct Avx2Bank<'a>(&'a mut [TolGroupState; 7]);
+/// The seven SIMD groups of one kernel. Built only inside
+/// `run_simd_fast_block`, which requires the kernel's CPU features; the
+/// `unsafe` calls below rely on that.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+struct SimdBank<'a>(&'a mut [TolGroupState; 7]);
 
-#[cfg(target_arch = "x86_64")]
-impl FilterBank for Avx2Bank<'_> {
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+impl FilterBank for SimdBank<'_> {
     #[inline(always)]
     fn advance_emit(&mut self, sample: f64, levels: &mut [f64; 28]) -> u64 {
-        // SAFETY: AVX2 and FMA are available (see `Avx2Bank`).
-        unsafe { avx2_advance_emit(self.0, sample, levels) }
+        // SAFETY: the kernel's CPU features are available (see `SimdBank`).
+        unsafe { simd_advance_emit(self.0, sample, levels) }
     }
 
     #[inline(always)]
     fn advance(&mut self, sample: f64) {
-        // SAFETY: AVX2 and FMA are available (see `Avx2Bank`).
-        unsafe { avx2_advance(self.0, sample) }
+        // SAFETY: the kernel's CPU features are available (see `SimdBank`).
+        unsafe { simd_advance(self.0, sample) }
     }
 }
 
-#[cfg(target_arch = "x86_64")]
+/// # Safety
+/// Caller must ensure the SIMD kernel's CPU features are available.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline]
-#[target_feature(enable = "avx2,fma")]
-unsafe fn avx2_advance_emit(
+#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
+#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
+unsafe fn simd_advance_emit(
     groups: &mut [TolGroupState; 7],
     sample: f64,
     levels: &mut [f64; 28],
 ) -> u64 {
-    use std::arch::x86_64::_mm256_storeu_pd;
     let mut nonfinite = 0u64;
     for (group, state) in groups.iter_mut().enumerate() {
         // SAFETY: this function's own target features are enabled.
         let values = unsafe { state.advance(sample) };
-        let mut lanes = [0.0; 4];
-        // SAFETY: `lanes` holds four f64; unaligned store.
-        unsafe { _mm256_storeu_pd(lanes.as_mut_ptr(), values) };
+        let lanes = store4(values);
         let l0 = intensity_to_db(lanes[0]);
         let l1 = intensity_to_db(lanes[1]);
         let l2 = intensity_to_db(lanes[2]);
@@ -158,10 +156,13 @@ unsafe fn avx2_advance_emit(
     nonfinite
 }
 
-#[cfg(target_arch = "x86_64")]
+/// # Safety
+/// Caller must ensure the SIMD kernel's CPU features are available.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline]
-#[target_feature(enable = "avx2,fma")]
-unsafe fn avx2_advance(groups: &mut [TolGroupState; 7], sample: f64) {
+#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
+#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
+unsafe fn simd_advance(groups: &mut [TolGroupState; 7], sample: f64) {
     for state in groups.iter_mut() {
         // SAFETY: this function's own target features are enabled.
         let _ = unsafe { state.advance(sample) };
@@ -232,10 +233,13 @@ fn run_scalar_fast_block(
     outcome
 }
 
-#[cfg(target_arch = "x86_64")]
+/// # Safety
+/// Caller must ensure the SIMD kernel's CPU features are available.
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline(never)]
-#[target_feature(enable = "avx2,fma")]
-unsafe fn run_avx2_fast_block(
+#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
+#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
+unsafe fn run_simd_fast_block(
     kernel: &[TolGroupState; 7],
     shadow: &mut [TolGroupState; 7],
     block: &[f64],
@@ -250,14 +254,14 @@ unsafe fn run_avx2_fast_block(
         unsafe { dst.sync_numeric_from(src) };
     }
     let mut outcome = scan_block(
-        &mut Avx2Bank(shadow),
+        &mut SimdBank(shadow),
         block,
         entry_phase,
         entry_ordinal,
         emissions,
     );
     // SAFETY: as above.
-    let d1_ok = unsafe { validate_avx2_slice(shadow) }.is_ok();
+    let d1_ok = unsafe { validate_simd_slice(shadow) }.is_ok();
     outcome.ok &= d1_ok;
     outcome
 }
@@ -275,11 +279,13 @@ pub(super) fn advance_block_spec(
         (TolKernel::Scalar(k), TolKernel::Scalar(s)) => {
             run_scalar_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
         }
-        #[cfg(target_arch = "x86_64")]
-        (TolKernel::Avx2(k), TolKernel::Avx2(s)) => unsafe {
-            run_avx2_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
+        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+        // SAFETY: a `Simd` kernel is built only where its CPU features are
+        // available (`TolKernel::new_pair`).
+        (TolKernel::Simd(k), TolKernel::Simd(s)) => unsafe {
+            run_simd_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
         },
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
         _ => unreachable!("kernel and shadow must share the same backend"),
     }
 }
@@ -341,17 +347,20 @@ impl TolStage {
 
 impl TolKernel {
     fn new_pair(simd: bool) -> (Self, Self) {
-        #[cfg(not(target_arch = "x86_64"))]
+        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
         let _ = simd;
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
         if simd {
+            // SAFETY: callers pass `simd` only where the kernel's CPU
+            // features are available.
             let kernel = Box::new(std::array::from_fn(|group| unsafe {
                 TolGroupState::new(group)
             }));
+            // SAFETY: as above.
             let shadow = Box::new(std::array::from_fn(|group| unsafe {
                 kernel[group].copy_exact()
             }));
-            return (Self::Avx2(kernel), Self::Avx2(shadow));
+            return (Self::Simd(kernel), Self::Simd(shadow));
         }
         let kernel = Box::new(std::array::from_fn(TolBandState::new));
         let shadow = Box::new(std::array::from_fn(|band| kernel[band].copy_exact()));
@@ -363,18 +372,21 @@ impl TolKernel {
             Self::Scalar(states) => states
                 .iter()
                 .fold(0, |mask, s| mask | s.numeric_reason_mask()),
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => groups
-                .iter()
-                .fold(0, |mask, s| mask | unsafe { s.numeric_reason_mask() }),
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            Self::Simd(groups) => groups.iter().fold(0, |mask, s| {
+                // SAFETY: a `Simd` kernel exists only where its CPU features
+                // are available (`new_pair`).
+                mask | unsafe { s.numeric_reason_mask() }
+            }),
         }
     }
 
     pub(super) fn validate_numeric(&self) -> Result<(), (usize, DomainFault)> {
         match self {
             Self::Scalar(states) => validate_scalar_slice(states),
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => unsafe { validate_avx2_slice(groups) },
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            // SAFETY: as in `numeric_reason_mask`.
+            Self::Simd(groups) => unsafe { validate_simd_slice(groups) },
         }
     }
 
@@ -396,15 +408,15 @@ impl TolKernel {
                     }
                 }
             }
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => unsafe {
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            // SAFETY: as in `numeric_reason_mask`.
+            Self::Simd(groups) => unsafe {
                 for (group, state) in groups.iter_mut().enumerate() {
                     let values = state
                         .advance_checked(sample)
                         .map_err(|(lane, e)| (group * 4 + lane, e))?;
                     if emit {
-                        let mut lanes = [0.0; 4];
-                        std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), values);
+                        let lanes = store4(values);
                         for lane in 0..4 {
                             levels[group * 4 + lane] = intensity_to_db(lanes[lane]);
                             if !levels[group * 4 + lane].is_finite() {
@@ -421,8 +433,11 @@ impl TolKernel {
     pub(super) fn reset(&mut self) {
         match self {
             Self::Scalar(states) => states.iter_mut().for_each(TolBandState::reset),
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => groups.iter_mut().for_each(|state| unsafe { state.reset() }),
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            Self::Simd(groups) => groups.iter_mut().for_each(|state| {
+                // SAFETY: as in `numeric_reason_mask`.
+                unsafe { state.reset() }
+            }),
         }
     }
 
@@ -431,8 +446,8 @@ impl TolKernel {
         assert!(band < 28, "TOL band out of range: {band}");
         match self {
             Self::Scalar(states) => states[band].inject_raw_bits(field, bits),
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => groups[band / 4].inject_raw_bits(band % 4, field, bits),
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            Self::Simd(groups) => groups[band / 4].inject_raw_bits(band % 4, field, bits),
         }
     }
 
@@ -443,8 +458,8 @@ impl TolKernel {
                 states.as_ptr() as usize,
                 std::mem::align_of::<TolBandState>(),
             ),
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => (
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            Self::Simd(groups) => (
                 groups.as_ptr() as usize,
                 std::mem::align_of::<TolGroupState>(),
             ),
@@ -455,8 +470,8 @@ impl TolKernel {
     pub(super) fn coeff_bits(&self) -> Vec<u64> {
         match self {
             Self::Scalar(states) => states.iter().flat_map(|s| s.coeff_bits()).collect(),
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => groups.iter().flat_map(|g| g.coeff_bits()).collect(),
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            Self::Simd(groups) => groups.iter().flat_map(|g| g.coeff_bits()).collect(),
         }
     }
 
@@ -469,8 +484,8 @@ impl TolKernel {
                     out[band * 9..band * 9 + 9].copy_from_slice(&s.numeric_bits());
                 }
             }
-            #[cfg(target_arch = "x86_64")]
-            Self::Avx2(groups) => {
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            Self::Simd(groups) => {
                 for (group, g) in groups.iter().enumerate() {
                     out[group * 36..group * 36 + 36].copy_from_slice(&g.numeric_bits());
                 }

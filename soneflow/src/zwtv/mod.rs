@@ -12,7 +12,7 @@ mod grid;
 pub mod nonlinear_decay;
 mod par;
 mod processor;
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 mod simd_common;
 mod slopes;
 pub mod stream;

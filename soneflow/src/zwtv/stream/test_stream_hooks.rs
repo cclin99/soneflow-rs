@@ -237,7 +237,7 @@ pub(super) fn simd_fast_blocks() -> usize {
 }
 
 /// The stream ran one filter-bank fast-path block on a SIMD backend.
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline]
 pub(super) fn record_simd_fast_block() {
     BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks += 1);

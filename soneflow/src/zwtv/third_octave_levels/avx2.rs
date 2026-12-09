@@ -8,13 +8,11 @@
 #[cfg(any(test, feature = "internals"))]
 use super::coeffs::intensity_to_db;
 use super::coeffs::{feedback_coeffs, smoothing_coeff};
-#[cfg(any(test, feature = "internals"))]
-use crate::tables::N_TOB_BANDS;
 use crate::tables::TOB_GAIN;
 #[cfg(any(test, feature = "internals"))]
 use crate::zwtv::grid::DEC_FACTOR;
 #[cfg(any(test, feature = "internals"))]
-use crate::zwtv::par::{chunks_dispatch, ParMode};
+use crate::zwtv::par::ParMode;
 use crate::zwtv::simd_common::merge_fault;
 use std::arch::x86_64::__m256d;
 
@@ -341,6 +339,17 @@ impl TolGroupState {
     }
 }
 
+/// The four lanes of a group's output, lane 0 first (`_mm256_storeu_pd`):
+/// the 4-lane write-back the stream stage uses for every SIMD kernel.
+#[inline]
+#[target_feature(enable = "avx2,fma")]
+pub(crate) fn store4(value: __m256d) -> [f64; 4] {
+    let mut lanes = [0.0; 4];
+    // SAFETY: `lanes` holds four f64; unaligned store.
+    unsafe { std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), value) };
+    lanes
+}
+
 #[target_feature(enable = "avx2,fma")]
 #[cfg(any(test, feature = "internals"))]
 unsafe fn tol_group_avx2(sig: &[f64], v: usize, out_group: &mut [f64], n_time: usize) {
@@ -369,18 +378,10 @@ unsafe fn tol_group_avx2(sig: &[f64], v: usize, out_group: &mut [f64], n_time: u
 /// Caller must ensure AVX2 and FMA are available before calling.
 #[cfg(any(test, feature = "internals"))]
 pub unsafe fn third_octave_levels_avx2(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
-    let n_time = sig.len().div_ceil(DEC_FACTOR);
-    let mut out = vec![0.0; N_TOB_BANDS * n_time];
-    if n_time == 0 {
-        return (out, 0);
-    }
-
-    chunks_dispatch(&mut out, 4 * n_time, mode, |v, group| {
+    crate::zwtv::simd_common::tol_levels_shell(sig, mode, |v, group, n_time| {
         // SAFETY: dispatch has already verified AVX2+FMA availability.
         unsafe { tol_group_avx2(sig, v, group, n_time) };
-    });
-
-    (out, n_time)
+    })
 }
 
 /// The four lanes of a vector, lane 0 first.

@@ -73,7 +73,7 @@ pub(crate) unsafe fn lanes_valid(
 ///
 /// # Safety
 /// The caller must ensure NEON is available.
-#[cfg(all(test, target_arch = "aarch64"))]
+#[cfg(target_arch = "aarch64")]
 #[inline]
 #[target_feature(enable = "neon")]
 pub(crate) unsafe fn lanes_valid(
@@ -92,7 +92,7 @@ pub(crate) unsafe fn lanes_valid(
 
 /// The x86_64 test of [`lanes_valid`] on two lanes, step for step: all ones
 /// in a lane that fails, zero in a lane that passes.
-#[cfg(all(test, target_arch = "aarch64"))]
+#[cfg(target_arch = "aarch64")]
 #[inline]
 #[target_feature(enable = "neon")]
 fn invalid_lanes(

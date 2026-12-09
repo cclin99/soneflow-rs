@@ -455,8 +455,8 @@ fn order4_downstream_restart_flush_and_due_ab() {
         s.reset();
         match &mut s.tol.kernel {
             TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
-            #[cfg(target_arch = "x86_64")]
-            TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
+            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+            TolKernel::Simd(gr) => gr[0].inject_nan_for_test(),
         }
         test_stream_hooks::reset();
         s.push_with_quality(&sig_1000, &mut out, &mut q).unwrap();
@@ -515,8 +515,8 @@ fn order4_downstream_restart_flush_and_due_ab() {
             let inc_before = sf.diagnostics().incident_count;
             match &mut sf.tol.kernel {
                 TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
-                #[cfg(target_arch = "x86_64")]
-                TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
+                #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+                TolKernel::Simd(gr) => gr[0].inject_nan_for_test(),
             }
             let fw2 = sf.flush(&mut fout);
             assert_eq!(fw2, 0);
