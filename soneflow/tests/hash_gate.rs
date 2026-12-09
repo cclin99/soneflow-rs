@@ -89,13 +89,19 @@ const EXPECTED_AVX2: (u64, u64, u64) = (0, 0, 0);
 ))]
 const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
 
-// aarch64 NEON (WP4b): not frozen yet, so the NEON values are printed and
-// not asserted (the scalar values above still are). Step E freezes Linux
-// aarch64 from the `neon` and `neon mosqito_tail` lines of a CI dump;
-// macOS stays unfrozen.
-#[cfg(target_arch = "aarch64")]
+// aarch64 NEON (WP4b step E): Linux aarch64 frozen from the `neon` and
+// `neon mosqito_tail` lines that this gate printed in CI run 48286704905 at
+// 7fc9834 (ubuntu-24.04-arm). They equal the Linux x86_64 AVX2 values above
+// bit for bit; they are kept as constants of their own all the same. macOS
+// (and any other aarch64 OS) stays unfrozen: NEON is printed, not asserted.
+#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+const EXPECTED_NEON: (u64, u64, u64) = (0x4d03ad33f1b83dcf, 0x1f03d0e7af6dd0da, 0xf076bcb342595537);
+#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) =
+    (0x3ddcf3034b61da04, 0x01eaa3bce1557cde, 0xf076bcb342595537);
+#[cfg(all(target_arch = "aarch64", not(target_os = "linux")))]
 const EXPECTED_NEON: (u64, u64, u64) = (0, 0, 0);
-#[cfg(target_arch = "aarch64")]
+#[cfg(all(target_arch = "aarch64", not(target_os = "linux")))]
 const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
 
 // WP3 T10: frozen (fnv1a(sharpness_din_st), fnv1a(sharpness_din_tv),
@@ -138,9 +144,14 @@ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
 ))]
 const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
 
-// aarch64 NEON sharpness (WP4b): not frozen yet; step E freezes Linux
-// aarch64 from the `sharpness neon` line of a CI dump.
-#[cfg(target_arch = "aarch64")]
+// aarch64 NEON sharpness (WP4b step E): Linux aarch64 frozen from the
+// `sharpness neon` line of CI run 48286704905 at 7fc9834 (ubuntu-24.04-arm);
+// equal to the Linux x86_64 AVX2 value above bit for bit, kept as a constant
+// of its own. macOS stays unfrozen and only prints.
+#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+const EXPECTED_SHARPNESS_NEON: (u64, u64, u64) =
+    (0x286a120386410eec, 0x43764069325e0d74, 0x5cc12bd5f92825d5);
+#[cfg(all(target_arch = "aarch64", not(target_os = "linux")))]
 const EXPECTED_SHARPNESS_NEON: (u64, u64, u64) = (0, 0, 0);
 
 fn sharpness_hashes(signal: &[f64]) -> (u64, u64, u64) {
