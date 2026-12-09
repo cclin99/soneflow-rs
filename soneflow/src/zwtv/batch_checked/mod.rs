@@ -1,5 +1,5 @@
 //! Fallible batch stages sharing the checked scalar and SIMD state kernels
-//! (AVX2 on x86_64; on aarch64 NEON for the nonlinear stage only).
+//! (AVX2 on x86_64, NEON on aarch64).
 //!
 //! One file per stage (`levels`, `nonlinear`, `temporal`) plus the output
 //! checks (`validate`); `dispatch` runs a stage's bands or band groups on

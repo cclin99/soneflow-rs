@@ -1,6 +1,10 @@
-//! Third-octave levels stage: checked controller (R), scalar fast path and dispatch.
+//! Third-octave levels stage: checked controller (R), scalar fast path and
+//! dispatch to the scalar bands or to the four-band groups of the target's
+//! SIMD kernel (`avx2` on x86_64, `neon` on aarch64, named `simd_kernel`).
 #[cfg(target_arch = "x86_64")]
-use super::avx2;
+use super::avx2 as simd_kernel;
+#[cfg(target_arch = "aarch64")]
+use super::neon as simd_kernel;
 use super::shared::dispatch;
 use super::shared::Fault;
 #[cfg(test)]
@@ -306,13 +310,14 @@ pub(super) fn levels_with_backend(
     let hook_ctx = batch_hooks::snapshot_stage(1, signal.len());
     let n = signal.len().div_ceil(DEC_FACTOR);
     let mut out = vec![0.0; 28 * n];
-    #[cfg(not(target_arch = "x86_64"))]
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     let _ = use_simd;
-    #[cfg(target_arch = "x86_64")]
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
     if use_simd {
-        // SAFETY: caller ensures AVX2 and FMA are available.
+        // SAFETY: callers pass `use_simd` only where the kernel's CPU
+        // features (AVX2 and FMA, or NEON) are available.
         dispatch(&mut out, 4 * n, mode, |g, part| unsafe {
-            avx2::levels(
+            simd_kernel::levels(
                 signal,
                 g,
                 part,

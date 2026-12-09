@@ -127,7 +127,7 @@ pub(super) fn record_scalar_cold_replay() {
     });
 }
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline]
 pub(super) fn record_simd(qualified: bool) {
     ACTIVE_SINK.with(|cell| {
@@ -141,7 +141,7 @@ pub(super) fn record_simd(qualified: bool) {
     });
 }
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline]
 pub(super) fn record_simd_fast_block() {
     ACTIVE_SINK.with(|cell| {
@@ -151,7 +151,7 @@ pub(super) fn record_simd_fast_block() {
     });
 }
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 #[inline]
 pub(super) fn record_simd_cold_replay() {
     ACTIVE_SINK.with(|cell| {
