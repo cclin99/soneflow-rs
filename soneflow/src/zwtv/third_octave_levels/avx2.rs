@@ -15,6 +15,7 @@ use crate::tables::TOB_GAIN;
 use crate::zwtv::grid::DEC_FACTOR;
 #[cfg(any(test, feature = "internals"))]
 use crate::zwtv::par::{chunks_dispatch, ParMode};
+use crate::zwtv::simd_common::merge_fault;
 use std::arch::x86_64::__m256d;
 
 /// Filter and smoother state of one f64x4 group (bands `4v..4v+4`).
@@ -62,17 +63,6 @@ unsafe fn check_lanes_slow(
         }
     }
     Ok(())
-}
-
-fn merge_fault(
-    first: &mut Option<(usize, crate::numeric_guard::DomainFault)>,
-    result: Result<(), (usize, crate::numeric_guard::DomainFault)>,
-) {
-    if let Err(fault) = result {
-        if first.is_none_or(|old| fault.0 < old.0) {
-            *first = Some(fault);
-        }
-    }
 }
 
 impl TolGroupState {

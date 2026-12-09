@@ -4,14 +4,16 @@
 //! loudness (`crate::core::main_loudness`) → [`nonlinear_decay`] → `slopes`
 //! (`crate::core::calc_slopes`) → [`temporal_weighting`] → 2 ms output grid.
 //! `processor` runs it offline over a whole signal, [`stream`] causally per
-//! chunk. `grid` and `par` are leaf modules shared by the stages; no child
-//! module depends on this one.
+//! chunk. `grid`, `par` and `simd_common` are leaf modules shared by the
+//! stages; no child module depends on this one.
 
 mod batch_checked;
 mod grid;
 pub mod nonlinear_decay;
 mod par;
 mod processor;
+#[cfg(target_arch = "x86_64")]
+mod simd_common;
 mod slopes;
 pub mod stream;
 pub mod temporal_weighting;
