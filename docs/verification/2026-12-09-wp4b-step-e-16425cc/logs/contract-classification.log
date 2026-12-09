@@ -1,0 +1,15 @@
+{"id": "contract-classification", "cwd": "<WORK_DIR>\\repo", "argv": ["python", "<WORK_DIR>\\tmp\\contracts_e.py"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-09T23:54:07.811969", "expected_exit": 0}
+{
+  "references": 164,
+  "actual_local_rows": 308,
+  "actual_matched": 130,
+  "actual_missing": 34,
+  "actual_ambiguous": 0,
+  "actual_ignored_references": 0,
+  "categories": {
+    "Python; no local pytest execution": 28,
+    "Rust aarch64-only; local architecture is x86_64": 6
+  }
+}
+
+EXIT_CODE=0

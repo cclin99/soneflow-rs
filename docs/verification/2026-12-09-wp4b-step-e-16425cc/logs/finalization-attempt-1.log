@@ -1,0 +1,15 @@
+Audit helper invocation: python tmp/finalize_e.py
+EXIT_CODE=1
+
+This was an audit-helper output-parser assertion, not a product or redaction failure.
+The helper completed tracked/staged/status checks, redaction (exit 0, 123 files changed),
+and delivery strict redaction check (exit 0, stdout: clean).
+It then incorrectly expected the clean output to contain the literal
+"0 file(s) skipped"; the tool only prints a skip count when files are skipped.
+AssertionError at: assert '0 file(s) skipped' in check
+
+Complete successful tool command logs from this attempt are preserved as
+logs/tracked-diff-final.log, staged-diff-final.log, status-final.log,
+redact-delivery.log and redact-delivery-strict.log.
+The helper was corrected to accept the actual exact "clean" output. Retry logs
+have distinct suffixes. No source or inputs were changed and no gate was relaxed.

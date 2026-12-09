@@ -1,0 +1,11 @@
+{
+  "baseline": [
+    "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+    "sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+  ],
+  "candidate": [
+    "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+    "sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+  ],
+  "equal": true
+}

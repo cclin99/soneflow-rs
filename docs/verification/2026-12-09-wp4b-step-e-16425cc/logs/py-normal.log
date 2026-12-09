@@ -1,0 +1,12 @@
+{"id": "py-normal", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "test", "--test", "py_contract_dump"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-09T23:58:49.006724", "expected_exit": 0}
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests\py_contract_dump.rs (<WORK_DIR>\tmp\target-candidate\debug\deps\py_contract_dump-9de42e848ab15e78.exe)
+
+running 2 tests
+test dump_py_bitwise_contract_hashes ... ignored, manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)
+test fnv1a_known_answer_matches_python_testkit ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+EXIT_CODE=0

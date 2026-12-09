@@ -1,0 +1,10 @@
+{
+  "baseline": [
+    "tests/py_contract_dump.rs::dump_py_bitwise_contract_hashes",
+    "tests/py_contract_dump.rs::fnv1a_known_answer_matches_python_testkit"
+  ],
+  "candidate": [
+    "tests/py_contract_dump.rs::dump_py_bitwise_contract_hashes",
+    "tests/py_contract_dump.rs::fnv1a_known_answer_matches_python_testkit"
+  ]
+}

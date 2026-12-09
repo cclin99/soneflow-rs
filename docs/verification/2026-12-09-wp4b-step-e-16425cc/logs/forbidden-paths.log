@@ -1,0 +1,3 @@
+{"id": "forbidden-paths", "cwd": "<WORK_DIR>\\repo", "argv": ["git", "diff", "b71c7cc", "16425cc", "--", "soneflow/src", "soneflow-ffi", "soneflow-py/src", ".github", "docs", "tools", "soneflow/public-api.txt", "Cargo.lock"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:42:36.809467", "expected_exit": 0}
+
+EXIT_CODE=0

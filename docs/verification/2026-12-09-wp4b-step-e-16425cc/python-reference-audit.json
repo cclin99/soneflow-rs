@@ -1,0 +1,226 @@
+[
+  {
+    "reference": "soneflow-py/tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush",
+    "line": 27,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics",
+    "line": 44,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error",
+    "line": 54,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed",
+    "line": 61,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness",
+    "line": 344,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_sharpness.py::test_from_loudness_shape_errors",
+    "line": 211,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_sharpness.py::test_from_loudness_type_errors",
+    "line": 197,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_sharpness.py::test_from_loudness_value_errors",
+    "line": 216,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise",
+    "line": 139,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality",
+    "line": 258,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise",
+    "line": 149,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_batch_rejects_nonfinite_input",
+    "line": 127,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init",
+    "line": 95,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis",
+    "line": 89,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_error_mapping",
+    "line": 115,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_nl_init_rejects_unknown_value",
+    "line": 108,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_sone2phon_matches_frozen_formula",
+    "line": 163,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_sone2phon_rejects_negative_sone",
+    "line": 176,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone",
+    "line": 182,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_strict_input_contract",
+    "line": 155,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_smoke.py::test_zwtv_output_grid_contract",
+    "line": 141,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_stream.py::test_chunk_invariance_bitwise",
+    "line": 50,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_stream.py::test_constants_are_frozen",
+    "line": 32,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output",
+    "line": 40,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_stream.py::test_nan_is_flagged_not_raised",
+    "line": 75,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers",
+    "line": 95,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_stream.py::test_stream_matches_batch_after_warmup",
+    "line": 59,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  },
+  {
+    "reference": "soneflow-py/tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags",
+    "line": 83,
+    "unique_in_file": true,
+    "skip_xfail_absent": true,
+    "collection": "py / pytest-junit (four runners)",
+    "status": "STATIC ONLY; CI pending"
+  }
+]

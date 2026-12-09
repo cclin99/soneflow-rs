@@ -1,0 +1,9 @@
+{"id": "base-list-hash", "cwd": "<WORK_DIR>\\tmp\\base\\soneflow", "argv": ["cargo", "test", "--test", "hash_gate", "--", "--list"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-base"}, "started": "2026-12-09T23:47:23.815526", "expected_exit": 0}
+   Compiling soneflow v0.4.0 (<WORK_DIR>\tmp\base\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.51s
+     Running tests\hash_gate.rs (<WORK_DIR>\tmp\target-base\debug\deps\hash_gate-8b797b2950d56488.exe)
+zwtv_backend_hashes_match_frozen_snapshot: test
+
+1 test, 0 benchmarks
+
+EXIT_CODE=0

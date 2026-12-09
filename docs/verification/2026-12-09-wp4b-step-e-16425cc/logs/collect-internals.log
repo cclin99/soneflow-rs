@@ -1,0 +1,6 @@
+{"id": "collect-internals", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["python", "../tools/list_tests.py", "rust", "--out", "<WORK_DIR>\\tmp\\test-lists\\internals.jsonl", "--platform", "windows-local", "--step", "internals", "--", "--features", "internals", "--test", "core_characterization", "--test", "determinism", "--test", "low_freq_correction", "--test", "main_loudness_rounding", "--test", "simd_parity", "--test", "stream_contract", "--test", "stream_scalar", "--test", "zup_eps"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-09T23:52:54.641662", "expected_exit": 0}
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.15s
+list_tests: 49 tests -> <WORK_DIR>\tmp\test-lists\internals.jsonl
+
+EXIT_CODE=0

@@ -1,0 +1,17 @@
+{"id": "c2-py-dump", "cwd": "<WORK_DIR>\\tmp\\c2\\soneflow", "argv": ["cargo", "test", "--test", "py_contract_dump", "--", "--ignored", "--nocapture"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-c2"}, "started": "2026-12-09T23:48:57.783387", "expected_exit": 0}
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests\py_contract_dump.rs (<WORK_DIR>\tmp\target-c2\debug\deps\py_contract_dump-9de42e848ab15e78.exe)
+
+running 1 test
+py-contract [auto]: n=0x14ea93cd3db8ee1e time=0xf076bcb342595537 frames=500
+py-contract [auto] mosqito_tail: n=0x6b9dfe6cb1b8dc0a time=0xf076bcb342595537
+py-contract [auto] sharpness: st=0x53172cb2126f1a2a tv=0xd0585e0a285103ce tv_tail=0x33e0cf164b92acb9
+py-contract [scalar]: n=0x3e22d9cd9f4bf78e time=0xf076bcb342595537 frames=500
+py-contract [scalar] mosqito_tail: n=0x8347e1379f1f3f43 time=0xf076bcb342595537
+py-contract [scalar] sharpness: st=0x53172cb2126f1a2a tv=0x5c00d75cdb6bb1a3 tv_tail=0x0ffa7f6d2b91537b
+test dump_py_bitwise_contract_hashes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.65s
+
+
+EXIT_CODE=0

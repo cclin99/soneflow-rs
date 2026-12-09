@@ -1,0 +1,8 @@
+{"id": "targets", "cwd": "<WORK_DIR>\\repo", "argv": ["rustup", "target", "list", "--installed"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:42:51.328476", "expected_exit": 0}
+aarch64-apple-darwin
+aarch64-unknown-linux-gnu
+riscv64gc-unknown-linux-gnu
+x86_64-pc-windows-msvc
+x86_64-unknown-linux-musl
+
+EXIT_CODE=0

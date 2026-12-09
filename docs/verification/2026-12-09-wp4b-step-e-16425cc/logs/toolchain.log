@@ -1,0 +1,10 @@
+{"id": "toolchain", "cwd": "<WORK_DIR>\\repo", "argv": ["rustc", "-vV"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:42:51.247413", "expected_exit": 0}
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-pc-windows-msvc
+release: 1.99.1
+LLVM version: 23.1.1
+
+EXIT_CODE=0

@@ -1,0 +1,10 @@
+{"id": "scope", "cwd": "<WORK_DIR>\\repo", "argv": ["git", "diff", "--stat", "b71c7cc", "16425cc"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:42:36.769467", "expected_exit": 0}
+ soneflow-py/tests/test_sharpness.py |   8 +-
+ soneflow-py/tests/test_smoke.py     |  12 ++-
+ soneflow/benches/core.rs            |   4 +
+ soneflow/benches/loudness.rs        |   4 +
+ soneflow/tests/hash_gate.rs         |  29 ++++--
+ soneflow/tests/py_contract_dump.rs  | 189 ++++++++++++++++++++++++++++++++----
+ 6 files changed, 208 insertions(+), 38 deletions(-)
+
+EXIT_CODE=0

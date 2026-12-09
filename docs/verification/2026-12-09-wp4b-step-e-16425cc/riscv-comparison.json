@@ -1,0 +1,22 @@
+[
+  {
+    "feature": "default",
+    "baseline_count": 14,
+    "candidate_count": 14,
+    "complete_diagnostics_equal": true,
+    "categories": {
+      "soneflow: field `frames` is never read": 1,
+      "fp_environment: cannot find module or crate `fpenv` in this scope": 13
+    }
+  },
+  {
+    "feature": "internals",
+    "baseline_count": 14,
+    "candidate_count": 14,
+    "complete_diagnostics_equal": true,
+    "categories": {
+      "soneflow: field `frames` is never read": 1,
+      "fp_environment: cannot find module or crate `fpenv` in this scope": 13
+    }
+  }
+]

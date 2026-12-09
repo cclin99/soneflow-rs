@@ -1,0 +1,18 @@
+{
+  "all_delivery_files_utf8_text": true,
+  "nul_bytes": 0,
+  "binary_or_zip_files": 0,
+  "redaction_tool_skipped_files": 0,
+  "residual_known_identifying_paths": 0,
+  "manual_unknown_drive_path_hits": [],
+  "retained_standard_installation_path": "C:/Program Files/Git/bin/bash.exe only; generic software location, no user identifier",
+  "formats_before_this_audit_file": {
+    ".jsonl": 6,
+    ".md": 10,
+    ".json": 20,
+    ".log": 127,
+    ".py": 6
+  },
+  "delivery_diff_review": "new untracked folder only; report/log/command/inventory/script text inspected; tracked/staged diffs empty",
+  "manifest_semantics": "SHA256SUMS.json hashes final redacted delivery bytes and excludes itself; source/input hashes retain original semantics"
+}

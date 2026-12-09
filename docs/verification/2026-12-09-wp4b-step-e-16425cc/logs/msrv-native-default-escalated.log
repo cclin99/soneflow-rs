@@ -1,0 +1,30 @@
+{"id": "msrv-native-default-escalated", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "+1.88", "check", "--all-targets", "--locked"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-09T23:48:13.551464", "expected_exit": 0}
+    Blocking waiting for file lock on build directory
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling crossbeam-utils v0.8.22
+   Compiling serde_core v1.0.228
+   Compiling crossbeam-epoch v0.9.20
+   Compiling crossbeam-deque v0.8.7
+   Compiling zerocopy v0.8.52
+    Checking windows-link v0.2.1
+    Checking either v1.16.0
+   Compiling autocfg v1.5.1
+   Compiling rayon-core v1.13.0
+    Checking windows-sys v0.61.2
+   Compiling serde v1.0.228
+   Compiling zmij v1.0.21
+   Compiling num-traits v0.2.19
+   Compiling serde_json v1.0.157
+    Checking cfg-if v1.0.4
+error: failed to run custom build command for `crossbeam-utils v0.8.22`
+
+Caused by:
+  could not execute process `<WORK_DIR>\tmp\target-candidate\debug\build\crossbeam-utils-841c873df30c5016\build-script-build` (never executed)
+
+Caused by:
+  存取被拒。 (os error 5)
+warning: build failed, waiting for other jobs to finish...
+
+EXIT_CODE=101

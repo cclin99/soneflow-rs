@@ -1,0 +1,7 @@
+{"id": "rustdoc-internals", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "doc", "--no-deps", "--features", "internals"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime", "RUSTDOCFLAGS": "-D warnings"}, "started": "2026-12-09T23:52:57.371210", "expected_exit": 0}
+    Blocking waiting for file lock on build directory
+ Documenting soneflow v0.4.0 (<WORK_DIR>\repo\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.22s
+   Generated <WORK_DIR>\tmp\target-candidate\doc\soneflow\index.html
+
+EXIT_CODE=0

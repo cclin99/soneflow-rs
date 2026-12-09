@@ -1,0 +1,5 @@
+{"id": "clippy-native-internals-lib", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "clippy", "--lib", "--features", "internals", "--", "-D", "warnings"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:46:10.630983", "expected_exit": 0}
+    Checking soneflow v0.4.0 (<WORK_DIR>\repo\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.31s
+
+EXIT_CODE=0

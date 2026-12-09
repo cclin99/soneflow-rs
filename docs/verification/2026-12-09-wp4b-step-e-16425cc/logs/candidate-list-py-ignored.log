@@ -1,0 +1,8 @@
+{"id": "candidate-list-py-ignored", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "test", "--test", "py_contract_dump", "--", "--list", "--ignored"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:53:02.562164", "expected_exit": 0}
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests\py_contract_dump.rs (<WORK_DIR>\tmp\target-candidate\debug\deps\py_contract_dump-9de42e848ab15e78.exe)
+dump_py_bitwise_contract_hashes: test
+
+1 test, 0 benchmarks
+
+EXIT_CODE=0

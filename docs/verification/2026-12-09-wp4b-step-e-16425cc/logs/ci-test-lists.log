@@ -1,0 +1,13 @@
+{"id": "ci-test-lists", "cwd": "<WORK_DIR>\\repo", "argv": ["python", "tools/ci_test_lists.py", "--check"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:45:35.530231", "expected_exit": 0}
+ci_test_lists: ok
+  test/hash-gate: 1
+  test/integration: 12
+  test/internals: 8
+  test/annexb_validator: 1
+  coverage-aarch64 coverage: 22
+  arch coverage: 22
+  local-only rust: 6
+  tools unittest: 12
+  py pytest: 4, local-only: 1
+
+EXIT_CODE=0

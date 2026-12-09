@@ -1,0 +1,77 @@
+{"id": "comparison-analysis", "cwd": "<WORK_DIR>\\repo", "argv": ["python", "<WORK_DIR>\\tmp\\compare_e.py"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-10T00:00:09.756810", "expected_exit": 0}
+[
+  {
+    "group": "lib",
+    "baseline_count": 191,
+    "candidate_count": 191,
+    "removed": [],
+    "added": []
+  },
+  {
+    "group": "lib-internals",
+    "baseline_count": 191,
+    "candidate_count": 191,
+    "removed": [],
+    "added": []
+  },
+  {
+    "group": "hash",
+    "baseline_count": 1,
+    "candidate_count": 1,
+    "removed": [],
+    "added": []
+  },
+  {
+    "group": "integration",
+    "baseline_count": 38,
+    "candidate_count": 38,
+    "removed": [],
+    "added": []
+  },
+  {
+    "group": "internals",
+    "baseline_count": 49,
+    "candidate_count": 49,
+    "removed": [],
+    "added": []
+  },
+  {
+    "group": "py",
+    "baseline_count": 2,
+    "candidate_count": 2,
+    "removed": [],
+    "added": []
+  },
+  {
+    "group": "py-ignored",
+    "baseline_count": 1,
+    "candidate_count": 1,
+    "removed": [],
+    "added": []
+  }
+]
+[
+  {
+    "feature": "default",
+    "baseline_count": 14,
+    "candidate_count": 14,
+    "complete_diagnostics_equal": true,
+    "categories": {
+      "soneflow: field `frames` is never read": 1,
+      "fp_environment: cannot find module or crate `fpenv` in this scope": 13
+    }
+  },
+  {
+    "feature": "internals",
+    "baseline_count": 14,
+    "candidate_count": 14,
+    "complete_diagnostics_equal": true,
+    "categories": {
+      "soneflow: field `frames` is never read": 1,
+      "fp_environment: cannot find module or crate `fpenv` in this scope": 13
+    }
+  }
+]
+x86 asserted lines identical
+
+EXIT_CODE=0

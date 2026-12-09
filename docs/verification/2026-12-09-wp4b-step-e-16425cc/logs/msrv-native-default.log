@@ -1,0 +1,7 @@
+{"id": "msrv-native-default", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "+1.88", "check", "--all-targets", "--locked"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:47:20.514517", "expected_exit": 0}
+error: could not execute process `<USER_HOME>\.rustup\toolchains\1.88-x86_64-pc-windows-msvc\bin\rustc.exe -vV` (never executed)
+
+Caused by:
+  存取被拒。 (os error 5)
+
+EXIT_CODE=101

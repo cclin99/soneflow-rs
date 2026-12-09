@@ -1,0 +1,57 @@
+{"id": "python-diff", "cwd": "<WORK_DIR>\\repo", "argv": ["git", "diff", "b71c7cc", "16425cc", "--", "soneflow-py/tests"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-09T23:47:26.488266", "expected_exit": 0}
+diff --git a/soneflow-py/tests/test_sharpness.py b/soneflow-py/tests/test_sharpness.py
+index 0f90f16..2b9f4cc 100644
+--- a/soneflow-py/tests/test_sharpness.py
++++ b/soneflow-py/tests/test_sharpness.py
+@@ -19,7 +19,7 @@ FS = 48000.0
+ 
+ # Frozen from the Rust dump, never invented:
+ #   cd soneflow && cargo test --test py_contract_dump -- --ignored --nocapture
+-# prints "py-contract sharpness: st=... tv=... tv_tail=...". Keyed like
++# prints "py-contract [auto] sharpness: st=... tv=... tv_tail=...". Keyed like
+ # N_HASHES in test_smoke.py; a missing key, or HASH_GATE_DUMP_ONLY=1, only
+ # prints the values. Linux values come from the CI dump on each runner; the
+ # Windows value from the local machine that froze the Windows N hashes (CI's
+@@ -29,8 +29,10 @@ S_HASHES = {
+     # x86_64: AVX2 runtime dispatch
+     ("linux", "x86_64"): (0x53172CB2126F1A2A, 0x0F4F4B11B38C76CC, 0xBAFEA9A5FE24CA9B),
+     ("win32", "x86_64"): (0x53172CB2126F1A2A, 0xD0585E0A285103CE, 0x33E0CF164B92ACB9),
+-    # aarch64: scalar backend
+-    ("linux", "aarch64"): (0x53172CB2126F1A2A, 0x61A606992B5BAF90, 0x930C85E500FEE486),
++    # aarch64: NEON runtime dispatch, frozen from CI run 48286704905 (7fc9834);
++    # the scalar values frozen before NEON moved to
++    # soneflow/tests/py_contract_dump.rs
++    ("linux", "aarch64"): (0x53172CB2126F1A2A, 0x0F4F4B11B38C76CC, 0xBAFEA9A5FE24CA9B),
+ }
+ 
+ 
+diff --git a/soneflow-py/tests/test_smoke.py b/soneflow-py/tests/test_smoke.py
+index 62197ba..ddde09f 100644
+--- a/soneflow-py/tests/test_smoke.py
++++ b/soneflow-py/tests/test_smoke.py
+@@ -27,16 +27,18 @@ FS = 48000.0
+ # bitwise-stable everywhere.
+ # Keyed by (sys.platform, architecture): x86_64 dispatches to AVX2, aarch64
+ # has the scalar backend only, so the two architectures differ on one OS.
+-# linux/aarch64 is frozen from the dump step of the ubuntu-24.04-arm CI job
+-# (runs 46241729291 and 46242754769 printed the same values); darwin/aarch64
+-# (macOS libm) has no entry and stays dump-only.
++# linux/aarch64 holds the NEON values, frozen from the dump step of the
++# ubuntu-24.04-arm CI job in run 48286704905 (commit 7fc9834); the scalar
++# values frozen there before NEON (runs 46241729291 and 46242754769) moved to
++# soneflow/tests/py_contract_dump.rs, which asserts them with the scalar
++# backend forced. darwin/aarch64 (macOS libm) has no entry and stays dump-only.
+ N_HASHES = {
+     # (platform, arch): (N_HASH, N_HASH_MOSQITO_TAIL)
+     # x86_64: AVX2 runtime dispatch
+     ("linux", "x86_64"): (0x0903A8CD5D00E13D, 0xD6208C5D3656EECB),
+     ("win32", "x86_64"): (0x14EA93CD3DB8EE1E, 0x6B9DFE6CB1B8DC0A),
+-    # aarch64: scalar backend
+-    ("linux", "aarch64"): (0xE620694F2130D45B, 0xE234C0D052D7E3BD),
++    # aarch64: NEON runtime dispatch (run 48286704905)
++    ("linux", "aarch64"): (0x0903A8CD5D00E13D, 0xD6208C5D3656EECB),
+ }
+ TIME_HASH = 0xF076BCB342595537
+ 
+
+EXIT_CODE=0

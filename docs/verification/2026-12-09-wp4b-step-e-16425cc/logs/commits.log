@@ -1,0 +1,55 @@
+{"id": "commits", "cwd": "<WORK_DIR>\\repo", "argv": ["git", "log", "--format=fuller", "b71c7cc..16425cc"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:42:36.750374", "expected_exit": 0}
+commit 16425cc266e31c6804b55827d0357fda22ca85d7
+Author:     cclin99 <cclin777@gmail.com>
+AuthorDate: Wed Dec 9 23:12:49 2026 +0800
+Commit:     cclin99 <cclin777@gmail.com>
+CommitDate: Wed Dec 9 23:12:49 2026 +0800
+
+    bench: label the automatic backend neon on aarch64
+    
+    auto_dispatch_label() returns "neon" when NEON is available and AVX2 is
+    not, so aarch64 no longer reports auto_scalar_fallback and measure the
+    scalar path twice. The x86 labels (scalar, avx2) and bench names are
+    unchanged; auto_scalar_fallback remains for targets with neither backend.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit 76b39525e03cd85f3940f0c21770f1a04f9fd014
+Author:     cclin99 <cclin777@gmail.com>
+AuthorDate: Wed Dec 9 23:12:28 2026 +0800
+Commit:     cclin99 <cclin777@gmail.com>
+CommitDate: Wed Dec 9 23:12:28 2026 +0800
+
+    test(py): freeze the Linux aarch64 NEON contract hashes, keep scalar as proof
+    
+    Python always runs the automatic backend, which is NEON on Linux aarch64
+    since 7fc9834, so the ("linux", "aarch64") entries of N_HASHES and S_HASHES
+    now hold the NEON values (CI run 48286704905, ubuntu-24.04-arm; the Rust
+    dump and the Python run printed the same values).
+    
+    py_contract_dump prints two labelled sets in one run, [auto] and [scalar]
+    (set_force_scalar behind a drop guard and a file-wide lock). A new
+    non-ignored test, compiled on Linux aarch64 only, asserts that forced
+    scalar still gives the values frozen before NEON (moved here from the
+    Python files) and that the automatic backend, NEON, gives the new ones,
+    together with the time_axis hash, the frame count and use_neon().
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit 98f03e76cf649586d14f5d359f6aa2c4e047d249
+Author:     cclin99 <cclin777@gmail.com>
+AuthorDate: Wed Dec 9 23:10:38 2026 +0800
+Commit:     cclin99 <cclin777@gmail.com>
+CommitDate: Wed Dec 9 23:10:38 2026 +0800
+
+    test(hash_gate): freeze and assert the Linux aarch64 NEON hashes
+    
+    Linux aarch64 now asserts the NEON loudness (Zero and MosqitoTail) and
+    sharpness hashes, frozen from the values the gate printed in CI run
+    48286704905 at 7fc9834 (ubuntu-24.04-arm). They are separate constants;
+    other aarch64 systems (macOS) keep (0, 0, 0) and only print. The scalar
+    values and every x86_64 value are unchanged.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+EXIT_CODE=0

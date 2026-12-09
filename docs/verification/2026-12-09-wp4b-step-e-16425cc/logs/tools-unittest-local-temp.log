@@ -1,0 +1,48 @@
+{"id": "tools-unittest-local-temp", "cwd": "<WORK_DIR>\\repo", "argv": ["python", "-m", "unittest", "discover", "-s", "tools", "-p", "test_*.py"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-09T23:47:12.016052", "expected_exit": 0}
+................................................................................................................................................................contract_tests: no `path::name` references in C.md
+.contract_tests: 2 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+contract_tests: 1 problem(s)
+..contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+...usage: python.exe -m unittest [-h] [--root ROOT] [--doc DOC] --lists LISTS
+python.exe -m unittest: error: the following arguments are required: --lists
+..contract_tests: 1 problem(s)
+...contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+..contract_tests: 1 problem(s)
+..contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 2 problem(s)
+.contract_tests: no `path::name` references in C.md
+.contract_tests: 2 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.contract_tests: 1 problem(s)
+.........................................................................public_api: 1 added, 0 removed vs api.txt
+..public_api: 0 added, 1 removed vs api.txt
+...................................................................
+----------------------------------------------------------------------
+Ran 334 tests in 16.632s
+
+OK
+list <WORK_DIR>\tmp\runtime\tmp483tvudy\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\runtime\tmp483tvudy\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\runtime\tmp483tvudy\list.jsonl: 1 tests
+list_tests: 3 tests -> <WORK_DIR>\tmp\runtime\tmp81eoztgh\nested\list.jsonl
+list <WORK_DIR>\tmp\runtime\tmp81eoztgh\nested\list.jsonl: 3 tests
+list_tests: 6 tests -> <WORK_DIR>\tmp\runtime\tmpkax8j42t\lists\test.jsonl
+list <WORK_DIR>\tmp\runtime\tmpkax8j42t\lists\test.jsonl: 6 tests
+
+EXIT_CODE=0

@@ -1,0 +1,16 @@
+[
+  {
+    "reference": "soneflow-ffi/tests/quality_v1.rs::environment_errors_preserve_payloads_and_creation_is_sticky",
+    "definitions": [
+      "soneflow-ffi/tests/quality_v1.rs:278:    fn environment_errors_preserve_payloads_and_creation_is_sticky() {",
+      "soneflow-ffi/tests/quality_v1.rs:399:    fn environment_errors_preserve_payloads_and_creation_is_sticky() {"
+    ]
+  },
+  {
+    "reference": "soneflow/tests/main_loudness_rounding.rs::toward_zero_first_then_round_to_nearest_match_run_time_values",
+    "definitions": [
+      "soneflow/tests/main_loudness_rounding.rs:164:fn toward_zero_first_then_round_to_nearest_match_run_time_values() {",
+      "soneflow/tests/main_loudness_rounding.rs:215:fn toward_zero_first_then_round_to_nearest_match_run_time_values() {"
+    ]
+  }
+]

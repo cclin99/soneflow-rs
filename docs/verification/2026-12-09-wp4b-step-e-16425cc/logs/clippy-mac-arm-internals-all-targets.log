@@ -1,0 +1,5 @@
+{"id": "clippy-mac-arm-internals-all-targets", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "clippy", "--all-targets", "--target", "aarch64-apple-darwin", "--features", "internals", "--", "-D", "warnings"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:47:14.857812", "expected_exit": 0}
+    Checking soneflow v0.4.0 (<WORK_DIR>\repo\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.26s
+
+EXIT_CODE=0

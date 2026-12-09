@@ -1,0 +1,758 @@
+[
+  {
+    "id": "head",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/head.log"
+  },
+  {
+    "id": "status-start",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/status-start.log"
+  },
+  {
+    "id": "remote",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/remote.log"
+  },
+  {
+    "id": "commits",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/commits.log"
+  },
+  {
+    "id": "scope",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/scope.log"
+  },
+  {
+    "id": "full-diff",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/full-diff.log"
+  },
+  {
+    "id": "forbidden-paths",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/forbidden-paths.log"
+  },
+  {
+    "id": "worktree-base",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/worktree-base.log"
+  },
+  {
+    "id": "worktree-c1",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/worktree-c1.log"
+  },
+  {
+    "id": "worktree-c2",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/worktree-c2.log"
+  },
+  {
+    "id": "toolchain",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/toolchain.log"
+  },
+  {
+    "id": "cargo-version",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/cargo-version.log"
+  },
+  {
+    "id": "targets",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/targets.log"
+  },
+  {
+    "id": "msrv-version",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/msrv-version.log"
+  },
+  {
+    "id": "python-version",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/python-version.log"
+  },
+  {
+    "id": "fmt",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/fmt.log"
+  },
+  {
+    "id": "module-graph",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/module-graph.log"
+  },
+  {
+    "id": "arch",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/arch.log"
+  },
+  {
+    "id": "fnmetrics",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/fnmetrics.log"
+  },
+  {
+    "id": "ci-test-lists",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/ci-test-lists.log"
+  },
+  {
+    "id": "c1-clippy-native-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c1-clippy-native-default.log"
+  },
+  {
+    "id": "tools-unittest",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/tools-unittest.log"
+  },
+  {
+    "id": "doc-pairs",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/doc-pairs.log"
+  },
+  {
+    "id": "references",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/references.log"
+  },
+  {
+    "id": "c1-clippy-native-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c1-clippy-native-internals.log"
+  },
+  {
+    "id": "clippy-native-default-all-targets",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-native-default-all-targets.log"
+  },
+  {
+    "id": "clippy-native-default-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-native-default-lib.log"
+  },
+  {
+    "id": "clippy-native-internals-all-targets",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-native-internals-all-targets.log"
+  },
+  {
+    "id": "clippy-native-internals-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-native-internals-lib.log"
+  },
+  {
+    "id": "base-riscv-default",
+    "exit_code": 101,
+    "expected_exit": 101,
+    "log": "logs/base-riscv-default.log"
+  },
+  {
+    "id": "c1-clippy-linux-arm-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c1-clippy-linux-arm-default.log"
+  },
+  {
+    "id": "c1-clippy-linux-arm-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c1-clippy-linux-arm-internals.log"
+  },
+  {
+    "id": "base-riscv-lib-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-riscv-lib-default.log"
+  },
+  {
+    "id": "base-riscv-internals",
+    "exit_code": 101,
+    "expected_exit": 101,
+    "log": "logs/base-riscv-internals.log"
+  },
+  {
+    "id": "base-riscv-lib-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-riscv-lib-internals.log"
+  },
+  {
+    "id": "clippy-linux-arm-default-all-targets",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-linux-arm-default-all-targets.log"
+  },
+  {
+    "id": "clippy-linux-arm-default-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-linux-arm-default-lib.log"
+  },
+  {
+    "id": "c1-clippy-mac-arm-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c1-clippy-mac-arm-default.log"
+  },
+  {
+    "id": "clippy-linux-arm-internals-all-targets",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-linux-arm-internals-all-targets.log"
+  },
+  {
+    "id": "c1-clippy-mac-arm-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c1-clippy-mac-arm-internals.log"
+  },
+  {
+    "id": "clippy-linux-arm-internals-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-linux-arm-internals-lib.log"
+  },
+  {
+    "id": "c1-hash",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c1-hash.log"
+  },
+  {
+    "id": "clippy-mac-arm-default-all-targets",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-mac-arm-default-all-targets.log"
+  },
+  {
+    "id": "base-list-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-list-lib.log"
+  },
+  {
+    "id": "clippy-mac-arm-default-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-mac-arm-default-lib.log"
+  },
+  {
+    "id": "clippy-mac-arm-internals-all-targets",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-mac-arm-internals-all-targets.log"
+  },
+  {
+    "id": "clippy-mac-arm-internals-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/clippy-mac-arm-internals-lib.log"
+  },
+  {
+    "id": "msrv-native-default",
+    "exit_code": 101,
+    "expected_exit": 0,
+    "log": "logs/msrv-native-default.log"
+  },
+  {
+    "id": "base-list-lib-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-list-lib-internals.log"
+  },
+  {
+    "id": "static-audit",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/static-audit.log"
+  },
+  {
+    "id": "arm-cfg-audit",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/arm-cfg-audit.log"
+  },
+  {
+    "id": "python-diff",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/python-diff.log"
+  },
+  {
+    "id": "base-list-hash",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-list-hash.log"
+  },
+  {
+    "id": "tools-unittest-local-temp",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/tools-unittest-local-temp.log"
+  },
+  {
+    "id": "c2-clippy-native-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-clippy-native-default.log"
+  },
+  {
+    "id": "base-list-integration",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-list-integration.log"
+  },
+  {
+    "id": "c2-clippy-native-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-clippy-native-internals.log"
+  },
+  {
+    "id": "base-list-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-list-internals.log"
+  },
+  {
+    "id": "base-list-py",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-list-py.log"
+  },
+  {
+    "id": "base-list-py-ignored",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-list-py-ignored.log"
+  },
+  {
+    "id": "base-hash",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/base-hash.log"
+  },
+  {
+    "id": "c2-clippy-linux-arm-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-clippy-linux-arm-default.log"
+  },
+  {
+    "id": "candidate-riscv-default",
+    "exit_code": 101,
+    "expected_exit": 101,
+    "log": "logs/candidate-riscv-default.log"
+  },
+  {
+    "id": "c2-clippy-linux-arm-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-clippy-linux-arm-internals.log"
+  },
+  {
+    "id": "candidate-riscv-lib-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-riscv-lib-default.log"
+  },
+  {
+    "id": "candidate-riscv-internals",
+    "exit_code": 101,
+    "expected_exit": 101,
+    "log": "logs/candidate-riscv-internals.log"
+  },
+  {
+    "id": "candidate-riscv-lib-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-riscv-lib-internals.log"
+  },
+  {
+    "id": "c2-clippy-mac-arm-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-clippy-mac-arm-default.log"
+  },
+  {
+    "id": "c2-clippy-mac-arm-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-clippy-mac-arm-internals.log"
+  },
+  {
+    "id": "candidate-list-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-list-lib.log"
+  },
+  {
+    "id": "c2-py-normal",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-py-normal.log"
+  },
+  {
+    "id": "c2-py-dump",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-py-dump.log"
+  },
+  {
+    "id": "c2-py-compile",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/c2-py-compile.log"
+  },
+  {
+    "id": "msrv-native-default-escalated",
+    "exit_code": 101,
+    "expected_exit": 0,
+    "log": "logs/msrv-native-default-escalated.log"
+  },
+  {
+    "id": "candidate-list-lib-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-list-lib-internals.log"
+  },
+  {
+    "id": "candidate-list-hash",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-list-hash.log"
+  },
+  {
+    "id": "msrv-native-default-bash",
+    "exit_code": 101,
+    "expected_exit": 0,
+    "log": "logs/msrv-native-default-bash.log"
+  },
+  {
+    "id": "rustdoc-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/rustdoc-default.log"
+  },
+  {
+    "id": "collect-lib",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/collect-lib.log"
+  },
+  {
+    "id": "collect-hash-gate",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/collect-hash-gate.log"
+  },
+  {
+    "id": "lib-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/lib-default.log"
+  },
+  {
+    "id": "candidate-list-integration",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-list-integration.log"
+  },
+  {
+    "id": "collect-integration",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/collect-integration.log"
+  },
+  {
+    "id": "doc-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/doc-default.log"
+  },
+  {
+    "id": "rustdoc-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/rustdoc-internals.log"
+  },
+  {
+    "id": "candidate-list-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-list-internals.log"
+  },
+  {
+    "id": "candidate-list-py",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-list-py.log"
+  },
+  {
+    "id": "candidate-list-py-ignored",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/candidate-list-py-ignored.log"
+  },
+  {
+    "id": "collect-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/collect-internals.log"
+  },
+  {
+    "id": "collect-ffi",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/collect-ffi.log"
+  },
+  {
+    "id": "contracts-local",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "log": "logs/contracts-local.log"
+  },
+  {
+    "id": "ignore-audit",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/ignore-audit.log"
+  },
+  {
+    "id": "lib-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/lib-internals.log"
+  },
+  {
+    "id": "contract-classification",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/contract-classification.log"
+  },
+  {
+    "id": "doc-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/doc-internals.log"
+  },
+  {
+    "id": "cli",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/cli.log"
+  },
+  {
+    "id": "integration",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/integration.log"
+  },
+  {
+    "id": "internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/internals.log"
+  },
+  {
+    "id": "hash",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/hash.log"
+  },
+  {
+    "id": "py-normal",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/py-normal.log"
+  },
+  {
+    "id": "py-dump",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/py-dump.log"
+  },
+  {
+    "id": "py-compile",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/py-compile.log"
+  },
+  {
+    "id": "public-api",
+    "exit_code": 1,
+    "expected_exit": 0,
+    "log": "logs/public-api.log"
+  },
+  {
+    "id": "comparison-analysis",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/comparison-analysis.log"
+  },
+  {
+    "id": "public-api-doc-dir",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/public-api-doc-dir.log"
+  },
+  {
+    "id": "msrv-native-internals",
+    "exit_code": 101,
+    "expected_exit": 0,
+    "log": "logs/msrv-native-internals.log"
+  },
+  {
+    "id": "ffi-tests",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/ffi-tests.log"
+  },
+  {
+    "id": "msrv-linux-arm-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/msrv-linux-arm-default.log"
+  },
+  {
+    "id": "msrv-linux-arm-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/msrv-linux-arm-internals.log"
+  },
+  {
+    "id": "msrv-mac-arm-default",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/msrv-mac-arm-default.log"
+  },
+  {
+    "id": "msrv-mac-arm-internals",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/msrv-mac-arm-internals.log"
+  },
+  {
+    "id": "ffi-msrv-native",
+    "exit_code": 101,
+    "expected_exit": 0,
+    "log": "logs/ffi-msrv-native.log"
+  },
+  {
+    "id": "ffi-msrv-linux-arm",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/ffi-msrv-linux-arm.log"
+  },
+  {
+    "id": "report-generation",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/report-generation.log"
+  },
+  {
+    "id": "tracked-diff-final",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/tracked-diff-final.log"
+  },
+  {
+    "id": "staged-diff-final",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/staged-diff-final.log"
+  },
+  {
+    "id": "status-final",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/status-final.log"
+  },
+  {
+    "id": "redact-delivery",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/redact-delivery.log"
+  },
+  {
+    "id": "redact-delivery-strict",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/redact-delivery-strict.log"
+  },
+  {
+    "id": "tracked-diff-final-retry-1",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/tracked-diff-final-retry-1.log"
+  },
+  {
+    "id": "staged-diff-final-retry-1",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/staged-diff-final-retry-1.log"
+  },
+  {
+    "id": "status-final-retry-1",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/status-final-retry-1.log"
+  },
+  {
+    "id": "redact-delivery-retry-1",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/redact-delivery-retry-1.log"
+  },
+  {
+    "id": "redact-delivery-strict-retry-1",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/redact-delivery-strict-retry-1.log"
+  },
+  {
+    "id": "doc-pairs-final",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/doc-pairs-final.log"
+  },
+  {
+    "id": "redact-docs-final",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "log": "logs/redact-docs-final.log"
+  }
+]

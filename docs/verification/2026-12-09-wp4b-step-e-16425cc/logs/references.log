@@ -1,0 +1,4 @@
+{"id": "references", "cwd": "<WORK_DIR>\\repo", "argv": ["python", "-c", "import sys; sys.path.insert(0, 'tools'); import contract_tests as c; from pathlib import Path; en = c.references(Path('docs/BEHAVIOUR-CONTRACTS.md').read_text(encoding='utf-8')); zh = c.references(Path('docs/BEHAVIOUR-CONTRACTS.zh-TW.md').read_text(encoding='utf-8')); assert en == zh and en, (en ^ zh); print('refs ok:', len(en))"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:45:56.340966", "expected_exit": 0}
+refs ok: 164
+
+EXIT_CODE=0

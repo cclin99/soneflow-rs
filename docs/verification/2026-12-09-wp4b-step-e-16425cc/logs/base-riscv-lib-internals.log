@@ -1,0 +1,5 @@
+{"id": "base-riscv-lib-internals", "cwd": "<WORK_DIR>\\tmp\\base\\soneflow", "argv": ["cargo", "clippy", "--target", "riscv64gc-unknown-linux-gnu", "--lib", "--features", "internals", "--", "-D", "warnings"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-base"}, "started": "2026-12-09T23:46:37.321265", "expected_exit": 0}
+    Checking soneflow v0.4.0 (<WORK_DIR>\tmp\base\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.12s
+
+EXIT_CODE=0

@@ -1,0 +1,10 @@
+{"id": "clippy-native-default-lib", "cwd": "<WORK_DIR>\\repo\\soneflow", "argv": ["cargo", "clippy", "--lib", "--", "-D", "warnings"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:45:59.418176", "expected_exit": 0}
+    Checking either v1.16.0
+   Compiling syn v2.0.119
+    Checking rayon v1.12.0
+   Compiling thiserror-impl v1.0.69
+    Checking thiserror v1.0.69
+    Checking soneflow v0.4.0 (<WORK_DIR>\repo\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.74s
+
+EXIT_CODE=0

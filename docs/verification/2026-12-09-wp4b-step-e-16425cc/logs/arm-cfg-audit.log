@@ -1,0 +1,92 @@
+{"id": "arm-cfg-audit", "cwd": "<WORK_DIR>\\repo", "argv": ["git", "grep", "-n", "-B", "4", "-A", "3", "-E", "fn rounding_rejection_is_atomic_and_follows_domain_checks_aarch64|fn fpcr_rounding_modes_are_read_only|fn guard_sets_fz_and_restores_fpcr_and_fpsr|fn push_and_flush_restore_fpcr_and_fpsr|fn filter_bank_neon_matches_scalar|fn nl_loudness_neon_matches_scalar|mod environment|mod environment_aarch64|fn toward_zero_first_then_round_to_nearest_match_run_time_values", "--", "soneflow/src", "soneflow/tests", "soneflow-ffi/tests/quality_v1.rs"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate", "TEMP": "<WORK_DIR>\\tmp\\runtime", "TMP": "<WORK_DIR>\\tmp\\runtime"}, "started": "2026-12-09T23:47:26.449011", "expected_exit": 0}
+soneflow-ffi/tests/quality_v1.rs-251-    }
+soneflow-ffi/tests/quality_v1.rs-252-}
+soneflow-ffi/tests/quality_v1.rs-253-
+soneflow-ffi/tests/quality_v1.rs-254-#[cfg(target_arch = "x86_64")]
+soneflow-ffi/tests/quality_v1.rs:255:mod environment {
+soneflow-ffi/tests/quality_v1.rs-256-    use super::*;
+soneflow-ffi/tests/quality_v1.rs-257-
+soneflow-ffi/tests/quality_v1.rs-258-    fn control() -> u32 {
+--
+soneflow-ffi/tests/quality_v1.rs-367-
+soneflow-ffi/tests/quality_v1.rs-368-/// aarch64 twin of the module above: the rounding mode is FPCR RMode
+soneflow-ffi/tests/quality_v1.rs-369-/// (bits 22-23); 2 rounds toward minus infinity, as 0x2000 does in MXCSR.
+soneflow-ffi/tests/quality_v1.rs-370-#[cfg(target_arch = "aarch64")]
+soneflow-ffi/tests/quality_v1.rs:371:mod environment_aarch64 {
+soneflow-ffi/tests/quality_v1.rs-372-    use super::*;
+soneflow-ffi/tests/quality_v1.rs-373-
+soneflow-ffi/tests/quality_v1.rs-374-    const RMODE: u64 = 3 << 22;
+--
+soneflow/src/core/calc_slopes/checked_tests.rs-149-
+soneflow/src/core/calc_slopes/checked_tests.rs-150-/// aarch64 twin of the test above: the rounding mode is FPCR RMode (bits 22-23).
+soneflow/src/core/calc_slopes/checked_tests.rs-151-#[cfg(target_arch = "aarch64")]
+soneflow/src/core/calc_slopes/checked_tests.rs-152-#[test]
+soneflow/src/core/calc_slopes/checked_tests.rs:153:fn rounding_rejection_is_atomic_and_follows_domain_checks_aarch64() {
+soneflow/src/core/calc_slopes/checked_tests.rs-154-    fn fpcr() -> u64 {
+soneflow/src/core/calc_slopes/checked_tests.rs-155-        let value: u64;
+soneflow/src/core/calc_slopes/checked_tests.rs-156-        // SAFETY: reading FPCR is allowed at EL0 and has no side effects.
+--
+soneflow/src/numeric_guard.rs-581-
+soneflow/src/numeric_guard.rs-582-    /// FPCR RMode (bits 22-23) is read, never written: 0 is round-to-nearest.
+soneflow/src/numeric_guard.rs-583-    #[cfg(target_arch = "aarch64")]
+soneflow/src/numeric_guard.rs-584-    #[test]
+soneflow/src/numeric_guard.rs:585:    fn fpcr_rounding_modes_are_read_only() {
+soneflow/src/numeric_guard.rs-586-        fn fpcr() -> u64 {
+soneflow/src/numeric_guard.rs-587-            let value: u64;
+soneflow/src/numeric_guard.rs-588-            // SAFETY: reading FPCR is allowed at EL0 and has no side effects.
+--
+soneflow/src/zwtv/stream/denormal.rs-120-    /// While the guard lives FZ is 1, so a subnormal result is flushed to zero;
+soneflow/src/zwtv/stream/denormal.rs-121-    /// on drop FPCR and FPSR are the values from before the guard, with FZ off
+soneflow/src/zwtv/stream/denormal.rs-122-    /// or on at entry and the flags the guarded work raised cleared again.
+soneflow/src/zwtv/stream/denormal.rs-123-    #[test]
+soneflow/src/zwtv/stream/denormal.rs:124:    fn guard_sets_fz_and_restores_fpcr_and_fpsr() {
+soneflow/src/zwtv/stream/denormal.rs-125-        let (saved_control, saved_status) = (fpcr(), fpsr());
+soneflow/src/zwtv/stream/denormal.rs-126-        let mut seen = Vec::new();
+soneflow/src/zwtv/stream/denormal.rs-127-        for entry_fz in [0, FZ] {
+--
+soneflow/tests/fp_environment.rs-293-/// entry, and with no cumulative exception flag and all of them set. Both
+soneflow/tests/fp_environment.rs-294-/// backends: the scalar one (forced) and NEON.
+soneflow/tests/fp_environment.rs-295-#[cfg(target_arch = "aarch64")]
+soneflow/tests/fp_environment.rs-296-#[test]
+soneflow/tests/fp_environment.rs:297:fn push_and_flush_restore_fpcr_and_fpsr() {
+soneflow/tests/fp_environment.rs-298-    let _lock = force_scalar_lock();
+soneflow/tests/fp_environment.rs-299-    {
+soneflow/tests/fp_environment.rs-300-        let _scalar = ForceScalar::on();
+--
+soneflow/tests/main_loudness_rounding.rs-160-}
+soneflow/tests/main_loudness_rounding.rs-161-
+soneflow/tests/main_loudness_rounding.rs-162-#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+soneflow/tests/main_loudness_rounding.rs-163-#[test]
+soneflow/tests/main_loudness_rounding.rs:164:fn toward_zero_first_then_round_to_nearest_match_run_time_values() {
+soneflow/tests/main_loudness_rounding.rs-165-    use soneflow::internals::core::main_loudness::main_loudness;
+soneflow/tests/main_loudness_rounding.rs-166-    use soneflow::FieldType;
+soneflow/tests/main_loudness_rounding.rs-167-
+--
+soneflow/tests/main_loudness_rounding.rs-211-}
+soneflow/tests/main_loudness_rounding.rs-212-
+soneflow/tests/main_loudness_rounding.rs-213-#[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+soneflow/tests/main_loudness_rounding.rs-214-#[test]
+soneflow/tests/main_loudness_rounding.rs:215:fn toward_zero_first_then_round_to_nearest_match_run_time_values() {
+soneflow/tests/main_loudness_rounding.rs-216-    // The rounding mode is read from MXCSR or FPCR, which exist only on
+soneflow/tests/main_loudness_rounding.rs-217-    // x86_64 and aarch64.
+soneflow/tests/main_loudness_rounding.rs-218-}
+--
+soneflow/tests/simd_parity.rs-343-/// E1.1 on aarch64: the NEON filter bank against the scalar one, on the
+soneflow/tests/simd_parity.rs-344-/// ±0.01 LCG signal only (the tolerance holds for that signal).
+soneflow/tests/simd_parity.rs-345-#[cfg(target_arch = "aarch64")]
+soneflow/tests/simd_parity.rs-346-#[test]
+soneflow/tests/simd_parity.rs:347:fn filter_bank_neon_matches_scalar() {
+soneflow/tests/simd_parity.rs-348-    if !common::require_neon_or_skip("filter_bank_neon_matches_scalar") {
+soneflow/tests/simd_parity.rs-349-        return;
+soneflow/tests/simd_parity.rs-350-    }
+--
+soneflow/tests/simd_parity.rs-362-/// E1.2 on aarch64: the NEON nonlinear decay against the scalar one, with
+soneflow/tests/simd_parity.rs-363-/// both initial states.
+soneflow/tests/simd_parity.rs-364-#[cfg(target_arch = "aarch64")]
+soneflow/tests/simd_parity.rs-365-#[test]
+soneflow/tests/simd_parity.rs:366:fn nl_loudness_neon_matches_scalar() {
+soneflow/tests/simd_parity.rs-367-    if !common::require_neon_or_skip("nl_loudness_neon_matches_scalar") {
+soneflow/tests/simd_parity.rs-368-        return;
+soneflow/tests/simd_parity.rs-369-    }
+
+EXIT_CODE=0

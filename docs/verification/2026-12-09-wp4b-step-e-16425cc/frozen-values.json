@@ -1,0 +1,68 @@
+[
+  {
+    "item": "EXPECTED_NEON",
+    "value": [
+      "0x4d03ad33f1b83dcf",
+      "0x1f03d0e7af6dd0da",
+      "0xf076bcb342595537"
+    ],
+    "source": "neon:",
+    "source_occurrences": 2,
+    "debug_equals_release_cov": true,
+    "result": "PASS"
+  },
+  {
+    "item": "EXPECTED_NEON_MOSQITO_TAIL",
+    "value": [
+      "0x3ddcf3034b61da04",
+      "0x1eaa3bce1557cde",
+      "0xf076bcb342595537"
+    ],
+    "source": "neon mosqito_tail:",
+    "source_occurrences": 2,
+    "debug_equals_release_cov": true,
+    "result": "PASS"
+  },
+  {
+    "item": "EXPECTED_SHARPNESS_NEON",
+    "value": [
+      "0x286a120386410eec",
+      "0x43764069325e0d74",
+      "0x5cc12bd5f92825d5"
+    ],
+    "source": "sharpness neon:",
+    "source_occurrences": 2,
+    "debug_equals_release_cov": true,
+    "result": "PASS"
+  },
+  {
+    "item": "N_HASHES[(linux,aarch64)] and NEON_N",
+    "value": [
+      "0x903a8cd5d00e13d",
+      "0xd6208c5d3656eecb"
+    ],
+    "old_scalar": [
+      "0xe620694f2130d45b",
+      "0xe234c0d052d7e3bd"
+    ],
+    "scalar_retained_in": "SCALAR_N",
+    "source": "CI py-contract dump; Python assertion failure excerpt",
+    "result": "PASS"
+  },
+  {
+    "item": "S_HASHES[(linux,aarch64)] and NEON_S",
+    "value": [
+      "0x53172cb2126f1a2a",
+      "0xf4f4b11b38c76cc",
+      "0xbafea9a5fe24ca9b"
+    ],
+    "old_scalar": [
+      "0x53172cb2126f1a2a",
+      "0x61a606992b5baf90",
+      "0x930c85e500fee486"
+    ],
+    "scalar_retained_in": "SCALAR_S",
+    "source": "CI py-contract dump; Python assertion failure excerpt",
+    "result": "PASS"
+  }
+]

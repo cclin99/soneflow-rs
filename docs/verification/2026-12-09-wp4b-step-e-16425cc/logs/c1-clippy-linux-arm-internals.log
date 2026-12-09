@@ -1,0 +1,5 @@
+{"id": "c1-clippy-linux-arm-internals", "cwd": "<WORK_DIR>\\tmp\\c1\\soneflow", "argv": ["cargo", "clippy", "--all-targets", "--target", "aarch64-unknown-linux-gnu", "--features", "internals", "--", "-D", "warnings"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-c1"}, "started": "2026-12-09T23:46:28.780433", "expected_exit": 0}
+    Checking soneflow v0.4.0 (<WORK_DIR>\tmp\c1\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.64s
+
+EXIT_CODE=0
