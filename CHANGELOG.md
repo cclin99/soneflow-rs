@@ -30,9 +30,9 @@ happened in a private repository and is not published.
   API, the C ABI and Python.
   - Loudness: on the test signals of `soneflow/tests/simd_parity.rs`, NEON
     differs from scalar within the same tolerances as AVX2 does (relative
-    1e-10, absolute 1e-12 for the total and the specific loudness, batch and
-    stream). This is verified on those test signals only, not for every
-    input.
+    1e-10, absolute 1e-12 for the total loudness, batch and stream, and for
+    the specific loudness, batch). This is verified on those test signals
+    only, not for every input.
   - Time-varying and streaming sharpness may differ from 0.4.0. There is no
     test of NEON against scalar sharpness within a tolerance.
   - The stationary output (`loudness_zwst`, `sharpness_din_st`) does not
