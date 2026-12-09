@@ -19,9 +19,9 @@ pub(crate) fn merge_fault(
 /// `third_octave_levels_neon`): the `(28, n_time)` output,
 /// split into the seven four-band groups that `group(v, rows, n_time)` fills
 /// (rows `4v..4v+4`), sequentially or in parallel per `mode`.
-#[cfg(any(
-    all(target_arch = "x86_64", any(test, feature = "internals")),
-    all(target_arch = "aarch64", feature = "internals")
+#[cfg(all(
+    any(target_arch = "x86_64", target_arch = "aarch64"),
+    any(test, feature = "internals")
 ))]
 pub(crate) fn tol_levels_shell<G>(
     sig: &[f64],

@@ -6,13 +6,13 @@
 //! the AVX2 lane does. The checks read raw bits with integer operations
 //! (`numeric_guard::lanes_valid`) before any value is used, as in `avx2.rs`.
 
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 use super::coeffs::intensity_to_db;
 use super::coeffs::{feedback_coeffs, smoothing_coeff};
 use crate::tables::TOB_GAIN;
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 use crate::zwtv::grid::DEC_FACTOR;
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 use crate::zwtv::par::ParMode;
 use crate::zwtv::simd_common::merge_fault;
 use std::arch::aarch64::*;
@@ -532,7 +532,7 @@ pub(crate) fn store4(value: F64x4) -> [f64; 4] {
 /// # Safety
 /// Caller must ensure NEON is available.
 #[target_feature(enable = "neon")]
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 unsafe fn tol_group_neon(sig: &[f64], v: usize, out_group: &mut [f64], n_time: usize) {
     debug_assert_eq!(out_group.len(), 4 * n_time);
     // SAFETY: this function requires NEON.
@@ -557,7 +557,7 @@ unsafe fn tol_group_neon(sig: &[f64], v: usize, out_group: &mut [f64], n_time: u
 ///
 /// # Safety
 /// Caller must ensure NEON is available before calling.
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 pub unsafe fn third_octave_levels_neon(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
     crate::zwtv::simd_common::tol_levels_shell(sig, mode, |v, group, n_time| {
         // SAFETY: the caller guarantees NEON.

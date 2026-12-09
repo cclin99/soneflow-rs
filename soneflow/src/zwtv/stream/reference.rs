@@ -14,7 +14,7 @@ use crate::zwtv::third_octave_levels::third_octave_levels_with_mode_and_backend;
 #[doc(hidden)]
 pub fn zwtv_reference_zerostate(signal: &[f64], field: FieldType) -> Vec<f64> {
     let _guard = DenormalGuard::new();
-    let simd = crate::simd::use_avx2();
+    let simd = crate::simd::use_simd();
     let core = core_frames(signal, field, simd);
     let mut nl = NlStage::new(simd);
     let mut tw = TwState::new();

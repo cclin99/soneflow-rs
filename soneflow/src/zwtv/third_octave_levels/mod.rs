@@ -6,14 +6,6 @@
 //! `avx2` (x86_64) or `neon` (aarch64) the SIMD kernel of the target, named
 //! `simd_kernel` here; this module only picks the backend.
 
-#![cfg_attr(
-    all(target_arch = "x86_64", any(test, feature = "internals")),
-    expect(
-        clippy::undocumented_unsafe_blocks,
-        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
-    )
-)]
-
 #[cfg(target_arch = "x86_64")]
 mod avx2;
 mod coeffs;
@@ -25,9 +17,10 @@ mod simd_kernel_tests;
 
 #[cfg(target_arch = "x86_64")]
 use avx2 as simd_kernel;
-#[cfg(target_arch = "x86_64")]
-#[cfg(any(test, feature = "internals"))]
+#[cfg(all(target_arch = "x86_64", feature = "internals"))]
 pub use avx2::third_octave_levels_avx2;
+#[cfg(all(target_arch = "x86_64", any(test, feature = "internals")))]
+use avx2::third_octave_levels_avx2 as third_octave_levels_simd;
 pub(crate) use coeffs::intensity_to_db;
 #[cfg(feature = "internals")]
 pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
@@ -35,6 +28,8 @@ pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
 use neon as simd_kernel;
 #[cfg(all(target_arch = "aarch64", feature = "internals"))]
 pub use neon::third_octave_levels_neon;
+#[cfg(all(target_arch = "aarch64", any(test, feature = "internals")))]
+use neon::third_octave_levels_neon as third_octave_levels_simd;
 #[cfg(target_arch = "aarch64")]
 pub(crate) use neon::F64x4;
 #[cfg(feature = "internals")]
@@ -55,18 +50,20 @@ pub(crate) fn third_octave_levels_with_mode_and_backend(
     mode: ParMode,
     simd: bool,
 ) -> (Vec<f64>, usize) {
-    #[cfg(not(target_arch = "x86_64"))]
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     let _ = simd;
-    #[cfg(target_arch = "x86_64")]
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
     if simd {
-        return unsafe { third_octave_levels_avx2(sig, mode) };
+        // SAFETY: callers pass `simd` only where the kernel's CPU features
+        // (AVX2 and FMA, or NEON) are available.
+        return unsafe { third_octave_levels_simd(sig, mode) };
     }
     scalar::third_octave_levels_scalar_impl(sig, mode)
 }
 
 #[cfg(any(test, feature = "internals"))]
 pub fn third_octave_levels_with_mode(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
-    third_octave_levels_with_mode_and_backend(sig, mode, crate::simd::use_avx2())
+    third_octave_levels_with_mode_and_backend(sig, mode, crate::simd::use_simd())
 }
 
 #[cfg(feature = "internals")]

@@ -7,7 +7,7 @@
 //! sees the values, as in `avx2.rs`.
 
 use super::params::{NlInit, NL_EPS, NL_SUBSTEPS};
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 use crate::zwtv::par::ParMode;
 use crate::zwtv::third_octave_levels::F64x4;
 
@@ -15,7 +15,7 @@ use crate::zwtv::third_octave_levels::F64x4;
 ///
 /// # Safety
 /// Caller must ensure NEON is available.
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 pub unsafe fn nl_loudness_neon(
     core: &[f64],
     n_time: usize,
@@ -30,7 +30,7 @@ pub unsafe fn nl_loudness_neon(
 
 #[inline]
 #[target_feature(enable = "neon")]
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 fn nl_loudness_load4(core: &[f64], n_time: usize, band: usize, t: usize) -> F64x4 {
     F64x4::from_array([
         core[band * n_time + t],
@@ -315,7 +315,7 @@ impl NlGroupState {
 /// # Safety
 /// Caller must ensure NEON is available.
 #[target_feature(enable = "neon")]
-#[cfg(feature = "internals")]
+#[cfg(any(test, feature = "internals"))]
 unsafe fn nl_loudness_process4(
     core: &[f64],
     out_group: &mut [f64],

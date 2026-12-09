@@ -2,7 +2,7 @@ use super::*;
 
 #[test]
 fn pending_fault_placeholder_covers_all_sample_phases_and_both_apis() {
-    for simd in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_simd()] {
         for position in 0..96 {
             let mut signal = [0.0; 600];
             signal[position] = f64::MAX;
@@ -39,7 +39,7 @@ fn pending_fault_placeholder_covers_all_sample_phases_and_both_apis() {
 
 #[test]
 fn same_transaction_all_observed_reasons_and_stages_are_unioned_once() {
-    for simd in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_simd()] {
         let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
         let mut out = [StreamFrame::default(); 4];
         let mut quality = [FrameQualityV1::default(); 4];
@@ -62,7 +62,7 @@ fn same_transaction_all_observed_reasons_and_stages_are_unioned_once() {
 
 #[test]
 fn poisoned_held_nl_and_dormant_tw_are_visible_on_flush() {
-    for simd in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_simd()] {
         for (stage, band, field) in [
             (2, 0, 0),
             (2, 20, 0),
@@ -162,7 +162,7 @@ fn trace(
 
 #[test]
 fn finite_overflow_has_numeric_quality_without_input_sanitation_flag() {
-    for simd in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_simd()] {
         let mut signal = vec![0.0; 2400];
         signal[23] = f64::MAX;
         let (frames, quality, summary) = trace(&signal, 7, simd);
@@ -190,7 +190,7 @@ fn fault_trace_is_chunk_invariant_and_recovers_without_ack() {
     for index in [0, 23, 24, 95, 96] {
         signal[index] = f64::MAX;
     }
-    for simd in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_simd()] {
         let expected = trace(&signal, signal.len(), simd);
         for size in [1, 23, 24, 25, 96, 480] {
             assert_eq!(trace(&signal, size, simd), expected, "chunk={size}");
@@ -205,7 +205,7 @@ fn fault_trace_is_chunk_invariant_and_recovers_without_ack() {
 #[test]
 fn sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery() {
     let clean: Vec<_> = (0..2400).map(|i| (i as f64 * 0.13).sin() * 0.01).collect();
-    for simd in [false, crate::simd::use_avx2()] {
+    for simd in [false, crate::simd::use_simd()] {
         for index in [0, 1, 23, 24, 95, 96, 2399] {
             for invalid in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
                 let mut bad = clean.clone();

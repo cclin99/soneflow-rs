@@ -46,9 +46,9 @@ pub(super) fn nl_loudness_scalar_impl(
 /// `nl_loudness_neon`): the `(21, n_time)` output split into groups of four
 /// bands; `process4(rows, band, b)` fills the full groups (rows
 /// `band..band + 4`) and the single-band tail runs here on the scalar kernel.
-#[cfg(any(
-    all(target_arch = "x86_64", any(test, feature = "internals")),
-    all(target_arch = "aarch64", feature = "internals")
+#[cfg(all(
+    any(target_arch = "x86_64", target_arch = "aarch64"),
+    any(test, feature = "internals")
 ))]
 pub(super) fn nl_groups_shell<P>(
     core: &[f64],

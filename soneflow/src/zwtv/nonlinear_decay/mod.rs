@@ -6,14 +6,6 @@
 //! SIMD kernel of the target, named `simd_kernel` here; this module only
 //! picks the backend.
 
-#![cfg_attr(
-    all(target_arch = "x86_64", any(test, feature = "internals")),
-    expect(
-        clippy::undocumented_unsafe_blocks,
-        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
-    )
-)]
-
 #[cfg(target_arch = "x86_64")]
 mod avx2;
 #[cfg(target_arch = "aarch64")]
@@ -28,10 +20,14 @@ use avx2 as simd_kernel;
 #[cfg(target_arch = "x86_64")]
 #[cfg(any(test, feature = "internals"))]
 pub use avx2::nl_loudness_avx2;
+#[cfg(all(target_arch = "x86_64", any(test, feature = "internals")))]
+use avx2::nl_loudness_avx2 as nl_loudness_simd;
 #[cfg(target_arch = "aarch64")]
 use neon as simd_kernel;
 #[cfg(all(target_arch = "aarch64", feature = "internals"))]
 pub use neon::nl_loudness_neon;
+#[cfg(all(target_arch = "aarch64", any(test, feature = "internals")))]
+use neon::nl_loudness_neon as nl_loudness_simd;
 pub use params::{nl_coeffs, NlInit};
 pub(crate) use scalar::NlBandState;
 #[cfg(any(test, feature = "internals"))]
@@ -44,11 +40,11 @@ use crate::zwtv::par::ParMode;
 
 #[cfg(any(test, feature = "internals"))]
 pub fn nl_loudness_with(core: &[f64], n_time: usize, mode: ParMode, init: NlInit) -> Vec<f64> {
-    #[cfg(target_arch = "x86_64")]
-    {
-        if crate::simd::use_avx2() {
-            return unsafe { nl_loudness_avx2(core, n_time, mode, init) };
-        }
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+    if crate::simd::use_simd() {
+        // SAFETY: `use_simd()` is true only where the kernel's CPU features
+        // (AVX2 and FMA, or NEON) are available.
+        return unsafe { nl_loudness_simd(core, n_time, mode, init) };
     }
     scalar::nl_loudness_scalar_impl(core, n_time, mode, init)
 }
@@ -158,6 +154,7 @@ mod tests {
         let (core, n_time) = core_from_rows(&rows);
         for init in [NlInit::Zero, NlInit::MosqitoTail] {
             let s = nl_loudness_scalar_with(&core, n_time, init);
+            // SAFETY: `use_avx2()` above checked AVX2 and FMA.
             let a = unsafe { nl_loudness_avx2(&core, n_time, ParMode::Sequential, init) };
             for (i, (x, y)) in s.iter().zip(&a).enumerate() {
                 assert!(

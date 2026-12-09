@@ -245,7 +245,7 @@ pub(crate) fn nonlinear(
     mode: ParMode,
     init: NlInit,
 ) -> Result<Vec<f64>, SoneflowError> {
-    nonlinear_with_backend(core, n, mode, init, false, crate::simd::use_avx2())
+    nonlinear_with_backend(core, n, mode, init, false, crate::simd::use_simd())
 }
 
 /// Called by `ZwtvProcessor::process_with` immediately after `validate_core(&self.core, n_time)?`
@@ -256,5 +256,5 @@ pub(crate) fn nonlinear_validated_core(
     mode: ParMode,
     init: NlInit,
 ) -> Result<Vec<f64>, SoneflowError> {
-    nonlinear_with_backend(core, n, mode, init, true, crate::simd::use_avx2())
+    nonlinear_with_backend(core, n, mode, init, true, crate::simd::use_simd())
 }

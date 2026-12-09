@@ -363,5 +363,5 @@ pub(super) fn levels_with_backend(
 }
 
 pub(crate) fn levels(signal: &[f64], mode: ParMode) -> Result<(Vec<f64>, usize), SoneflowError> {
-    levels_with_backend(signal, mode, crate::simd::use_avx2())
+    levels_with_backend(signal, mode, crate::simd::use_simd())
 }

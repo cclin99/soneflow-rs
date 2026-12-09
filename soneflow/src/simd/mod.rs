@@ -62,3 +62,22 @@ pub fn use_avx2() -> bool {
 pub fn use_neon() -> bool {
     neon_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
 }
+
+/// Whether a computation starting now uses the target's SIMD backend:
+/// [`use_avx2`] on x86_64, [`use_neon`] on aarch64, `false` on other
+/// targets. The automatic backend choice of the crate; not public API.
+#[inline]
+pub(crate) fn use_simd() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    {
+        use_avx2()
+    }
+    #[cfg(target_arch = "aarch64")]
+    {
+        use_neon()
+    }
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+    {
+        false
+    }
+}

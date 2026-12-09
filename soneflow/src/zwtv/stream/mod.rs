@@ -134,7 +134,7 @@ impl ZwtvStream {
     /// `flush_with_quality` reject streams created under such a rounding mode
     /// in either case.
     pub fn new(field: FieldType) -> Self {
-        Self::with_backend(field, crate::simd::use_avx2())
+        Self::with_backend(field, crate::simd::use_simd())
     }
 
     fn with_backend(field: FieldType, simd: bool) -> Self {
