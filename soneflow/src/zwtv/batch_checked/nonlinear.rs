@@ -1,9 +1,14 @@
 //! Nonlinear temporal decay stage: a scalar band as an `NlUnit`, and the
-//! dispatch of bands (scalar) or groups of four bands (AVX2).
+//! dispatch of bands (scalar) or groups of four bands (the target's SIMD
+//! kernel).
 #[cfg(target_arch = "x86_64")]
 use super::avx2;
 #[cfg(test)]
 use super::batch_hooks;
+#[cfg(target_arch = "aarch64")]
+use super::neon::nonlinear as simd_nonlinear;
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+use super::nl_unit::NlGroupJob;
 use super::nl_unit::{nl_hooks, run_unit, NlHooks, NlUnit};
 use super::shared::{dispatch, unit_qualified, Fault, StageCtx};
 use crate::batch_guard;
@@ -133,6 +138,30 @@ pub(super) fn nl_band<H: NlHooks>(
     run_unit(&mut unit, qualified, ctx.validated, due, hooks)
 }
 
+/// The AVX2 group kernel with its inputs from `job` (the NEON kernel takes
+/// `job` itself).
+///
+/// # Safety
+/// Caller must ensure AVX2 and FMA are available.
+#[cfg(target_arch = "x86_64")]
+#[inline(always)]
+unsafe fn simd_nonlinear<H: NlHooks>(
+    job: NlGroupJob<'_>,
+    out: &mut [f64],
+    hooks: H,
+) -> Result<(), Fault> {
+    let NlGroupJob {
+        core,
+        n,
+        band,
+        b,
+        init,
+        ctx,
+    } = job;
+    // SAFETY: the caller guarantees AVX2 and FMA.
+    unsafe { avx2::nonlinear(core, out, n, band, b, init, ctx, hooks) }
+}
+
 pub(super) fn nonlinear_with_backend(
     core: &[f64],
     n: usize,
@@ -151,13 +180,13 @@ pub(super) fn nonlinear_with_backend(
     let ctx = StageCtx {
         qualified: unit_qualified(),
         validated: core_validated,
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
         simd: use_simd,
     };
-    #[cfg(not(target_arch = "x86_64"))]
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
     let _ = use_simd;
     let b = nl_coeffs();
-    #[cfg(target_arch = "x86_64")]
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
     if ctx.simd {
         dispatch(&mut out, 4 * n, mode, |g, part| {
             let band = 4 * g;
@@ -179,8 +208,10 @@ pub(super) fn nonlinear_with_backend(
                 4,
                 true,
             );
-            // SAFETY: runtime dispatch checks AVX2/FMA; remaining groups have four bands.
-            unsafe { avx2::nonlinear(core, part, n, band, b, init, ctx, hooks) }
+            let job = NlGroupJob::new(core, n, band, b, init, ctx);
+            // SAFETY: callers pass `use_simd` only where the kernel's CPU
+            // features are available; remaining groups have four bands.
+            unsafe { simd_nonlinear(job, part, hooks) }
         })
         .map_err(|(i, b, r)| batch_guard::fault(Stage::Nonlinear, r, i, Some(b)))?;
         return Ok(out);

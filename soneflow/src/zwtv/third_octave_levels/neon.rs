@@ -23,6 +23,11 @@ use std::arch::aarch64::*;
 #[derive(Clone, Copy)]
 pub(crate) struct F64x4(float64x2_t, float64x2_t);
 
+/// A lane mask (all ones or all zeros per lane) from a comparison of two
+/// [`F64x4`], lanes as in `F64x4`.
+#[derive(Clone, Copy)]
+pub(crate) struct Mask4(uint64x2_t, uint64x2_t);
+
 impl F64x4 {
     /// `_mm256_set1_pd`.
     #[inline]
@@ -66,6 +71,13 @@ impl F64x4 {
         Self(vaddq_f64(self.0, b.0), vaddq_f64(self.1, b.1))
     }
 
+    /// `_mm256_sub_pd`.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn sub(self, b: Self) -> Self {
+        Self(vsubq_f64(self.0, b.0), vsubq_f64(self.1, b.1))
+    }
+
     /// `_mm256_mul_pd`.
     #[inline]
     #[target_feature(enable = "neon")]
@@ -87,6 +99,67 @@ impl F64x4 {
     #[target_feature(enable = "neon")]
     pub(crate) fn fnmadd(a: Self, b: Self, c: Self) -> Self {
         Self(vfmsq_f64(c.0, a.0, b.0), vfmsq_f64(c.1, a.1, b.1))
+    }
+
+    /// `_mm256_andnot_pd(_mm256_set1_pd(-0.0), self)`: the sign bit cleared,
+    /// on the bits (no floating-point operation).
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn abs_bits(self) -> Self {
+        let sign = vdupq_n_u64(1 << 63);
+        Self(
+            vreinterpretq_f64_u64(vbicq_u64(vreinterpretq_u64_f64(self.0), sign)),
+            vreinterpretq_f64_u64(vbicq_u64(vreinterpretq_u64_f64(self.1), sign)),
+        )
+    }
+
+    /// `_mm256_cmp_pd(self, b, _CMP_GT_OQ)`; false where a lane is NaN.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn gt(self, b: Self) -> Mask4 {
+        Mask4(vcgtq_f64(self.0, b.0), vcgtq_f64(self.1, b.1))
+    }
+
+    /// `_mm256_cmp_pd(self, b, _CMP_GE_OQ)`; false where a lane is NaN.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn ge(self, b: Self) -> Mask4 {
+        Mask4(vcgeq_f64(self.0, b.0), vcgeq_f64(self.1, b.1))
+    }
+
+    /// `_mm256_cmp_pd(self, b, _CMP_LE_OQ)`; false where a lane is NaN.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn le(self, b: Self) -> Mask4 {
+        Mask4(vcleq_f64(self.0, b.0), vcleq_f64(self.1, b.1))
+    }
+
+    /// `_mm256_cmp_pd(self, b, _CMP_LT_OQ)`; false where a lane is NaN.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn lt(self, b: Self) -> Mask4 {
+        Mask4(vcltq_f64(self.0, b.0), vcltq_f64(self.1, b.1))
+    }
+
+    /// `_mm256_blendv_pd(if_false, if_true, mask)`: `if_true` where `mask` is
+    /// set. NEON puts the mask first and `if_true` before `if_false`.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn select(mask: Mask4, if_true: Self, if_false: Self) -> Self {
+        Self(
+            vbslq_f64(mask.0, if_true.0, if_false.0),
+            vbslq_f64(mask.1, if_true.1, if_false.1),
+        )
+    }
+
+    /// `numeric_guard::lanes_valid` on the four lanes: the exact all-lane
+    /// success test on the raw bits, integer operations only.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn lanes_valid(self, nonnegative: bool, upper: f64) -> bool {
+        // SAFETY: this function requires NEON; callers pass one of the fixed
+        // positive finite product bounds.
+        unsafe { crate::numeric_guard::lanes_valid(self.0, self.1, nonnegative, upper) }
     }
 
     /// The raw bits of the four lanes, lane 0 first.
@@ -116,6 +189,22 @@ impl F64x4 {
     }
 }
 
+impl Mask4 {
+    /// `_mm256_and_pd` of two masks.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn and(self, b: Self) -> Self {
+        Self(vandq_u64(self.0, b.0), vandq_u64(self.1, b.1))
+    }
+
+    /// `_mm256_andnot_pd(self, b)`: `b` where `self` is clear.
+    #[inline]
+    #[target_feature(enable = "neon")]
+    pub(crate) fn andnot(self, b: Self) -> Self {
+        Self(vbicq_u64(b.0, self.0), vbicq_u64(b.1, self.1))
+    }
+}
+
 /// Filter and smoother state of one four-lane group (bands `4v..4v+4`).
 pub(crate) struct TolGroupState {
     gain: F64x4,
@@ -133,8 +222,7 @@ fn check_lanes(
     value: F64x4,
     nonnegative: bool,
 ) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
-    // SAFETY: this function requires NEON; f64::MAX is a positive finite bound.
-    if unsafe { crate::numeric_guard::lanes_valid(value.0, value.1, nonnegative, f64::MAX) } {
+    if value.lanes_valid(nonnegative, f64::MAX) {
         return Ok(());
     }
     check_lanes_slow(value, nonnegative)

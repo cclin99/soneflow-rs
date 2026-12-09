@@ -4,8 +4,12 @@
 //! The product passes [`NoNlHooks`]; unit tests pass [`CtxNlHooks`], which
 //! writes scheduled state and records due flags and path counters.
 use super::shared::Fault;
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+use super::shared::StageCtx;
 #[cfg(test)]
 use super::{batch_hooks, test_counters};
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+use crate::zwtv::nonlinear_decay::NlInit;
 
 /// One unit of NL work: a scalar band, or an AVX2 group of four bands.
 pub(super) trait NlUnit {
@@ -26,6 +30,41 @@ pub(super) trait NlUnit {
     /// Write raw state bits of `band` (test hooks).
     #[cfg(test)]
     fn inject(&mut self, band: usize, field: usize, raw: u64);
+}
+
+/// The inputs of one SIMD group of four bands starting at `band`, as the
+/// target's SIMD kernel takes them (`n` frames of the band-major `core`).
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+#[derive(Clone, Copy)]
+pub(super) struct NlGroupJob<'a> {
+    pub(super) core: &'a [f64],
+    pub(super) n: usize,
+    pub(super) band: usize,
+    pub(super) b: [f64; 6],
+    pub(super) init: NlInit,
+    pub(super) ctx: StageCtx,
+}
+
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+impl<'a> NlGroupJob<'a> {
+    #[inline(always)]
+    pub(super) fn new(
+        core: &'a [f64],
+        n: usize,
+        band: usize,
+        b: [f64; 6],
+        init: NlInit,
+        ctx: StageCtx,
+    ) -> Self {
+        Self {
+            core,
+            n,
+            band,
+            b,
+            init,
+            ctx,
+        }
+    }
 }
 
 /// Observation points of one NL unit.

@@ -6,13 +6,9 @@
     reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
 )]
 
-#[cfg(any(test, feature = "internals"))]
-use super::params::nl_coeffs;
 use super::params::{NlInit, NL_EPS, NL_SUBSTEPS};
 #[cfg(any(test, feature = "internals"))]
-use super::scalar::nl_loudness_band_scalar;
-#[cfg(any(test, feature = "internals"))]
-use crate::zwtv::par::{chunks_dispatch, ParMode};
+use crate::zwtv::par::ParMode;
 use std::arch::x86_64::__m256d;
 
 /// AVX2+FMA nonlinear temporal decay kernel.
@@ -26,50 +22,10 @@ pub unsafe fn nl_loudness_avx2(
     mode: ParMode,
     init: NlInit,
 ) -> Vec<f64> {
-    assert_eq!(
-        core.len(),
-        21 * n_time,
-        "nl_loudness expects row-major (21, n_time) core loudness"
-    );
-    if n_time == 0 {
-        return Vec::new();
-    }
-
-    let b = nl_coeffs();
-    let mut out = vec![0.0; core.len()];
-
-    chunks_dispatch(&mut out, 4 * n_time, mode, |g, group| {
-        let n_bands = if 4 * g + 4 <= 21 { 4 } else { 21 - 4 * g };
-        // SAFETY: dispatch has already verified AVX2+FMA availability.
-        unsafe { nl_group_avx2(core, group, n_time, 4 * g, n_bands, b, init) };
-    });
-
-    out
-}
-
-/// Dispatch one output group: full 4-band groups use AVX2, the final single-band
-/// tail uses scalar processing.
-///
-/// # Safety
-/// Caller must ensure AVX2 and FMA are available before calling.
-#[cfg(any(test, feature = "internals"))]
-unsafe fn nl_group_avx2(
-    core: &[f64],
-    group: &mut [f64],
-    n_time: usize,
-    band: usize,
-    n_bands: usize,
-    b: [f64; 6],
-    init: NlInit,
-) {
-    debug_assert_eq!(group.len(), n_bands * n_time);
-    if n_bands == 4 {
+    super::scalar::nl_groups_shell(core, n_time, mode, init, |group, band, b| {
         // SAFETY: caller has verified AVX2+FMA availability.
         unsafe { nl_loudness_process4(core, group, n_time, band, b, init) };
-    } else {
-        debug_assert_eq!(n_bands, 1);
-        nl_loudness_band_scalar(&core[band * n_time..(band + 1) * n_time], group, &b, init);
-    }
+    })
 }
 
 #[inline]
@@ -86,7 +42,27 @@ unsafe fn nl_loudness_load4(core: &[f64], n_time: usize, band: usize, t: usize) 
     )
 }
 
-/// Broadcast network constants, see [`nl_coeffs`].
+/// The four lanes `src[0..4]`, lane 0 first (`_mm256_loadu_pd`): the 4-lane
+/// load the stream stage uses for every SIMD kernel.
+#[inline]
+#[target_feature(enable = "avx2,fma")]
+pub(crate) fn load4(src: &[f64]) -> __m256d {
+    let src = &src[..4];
+    // SAFETY: `src` holds four f64; unaligned load.
+    unsafe { std::arch::x86_64::_mm256_loadu_pd(src.as_ptr()) }
+}
+
+/// Write the four lanes to `dst[0..4]`, lane 0 first (`_mm256_storeu_pd`):
+/// the 4-lane write-back the stream stage uses for every SIMD kernel.
+#[inline]
+#[target_feature(enable = "avx2,fma")]
+pub(crate) fn write4(value: __m256d, dst: &mut [f64]) {
+    let dst = &mut dst[..4];
+    // SAFETY: `dst` holds four f64; unaligned store.
+    unsafe { std::arch::x86_64::_mm256_storeu_pd(dst.as_mut_ptr(), value) };
+}
+
+/// Broadcast network constants, see [`super::nl_coeffs`].
 pub(crate) struct NlConsts {
     b0: __m256d,
     b1: __m256d,

@@ -1,4 +1,5 @@
-//! Fallible batch stages sharing the checked scalar and AVX2 state kernels.
+//! Fallible batch stages sharing the checked scalar and SIMD state kernels
+//! (AVX2 on x86_64; on aarch64 NEON for the nonlinear stage only).
 //!
 //! One file per stage (`levels`, `nonlinear`, `temporal`) plus the output
 //! checks (`validate`); `dispatch` runs a stage's bands or band groups on
@@ -10,6 +11,8 @@ mod avx2;
 #[allow(dead_code)]
 pub mod batch_hooks;
 mod levels;
+#[cfg(target_arch = "aarch64")]
+mod neon;
 mod nl_unit;
 mod nonlinear;
 mod shared;

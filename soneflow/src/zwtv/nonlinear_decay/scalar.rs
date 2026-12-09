@@ -42,6 +42,51 @@ pub(super) fn nl_loudness_scalar_impl(
     out
 }
 
+/// The outer shell of both SIMD kernels (`nl_loudness_avx2`,
+/// `nl_loudness_neon`): the `(21, n_time)` output split into groups of four
+/// bands; `process4(rows, band, b)` fills the full groups (rows
+/// `band..band + 4`) and the single-band tail runs here on the scalar kernel.
+#[cfg(any(
+    all(target_arch = "x86_64", any(test, feature = "internals")),
+    all(target_arch = "aarch64", feature = "internals")
+))]
+pub(super) fn nl_groups_shell<P>(
+    core: &[f64],
+    n_time: usize,
+    mode: ParMode,
+    init: NlInit,
+    process4: P,
+) -> Vec<f64>
+where
+    P: Fn(&mut [f64], usize, [f64; 6]) + Sync,
+{
+    assert_eq!(
+        core.len(),
+        21 * n_time,
+        "nl_loudness expects row-major (21, n_time) core loudness"
+    );
+    if n_time == 0 {
+        return Vec::new();
+    }
+
+    let b = nl_coeffs();
+    let mut out = vec![0.0; core.len()];
+
+    chunks_dispatch(&mut out, 4 * n_time, mode, |g, group| {
+        let n_bands = if 4 * g + 4 <= 21 { 4 } else { 21 - 4 * g };
+        let band = 4 * g;
+        debug_assert_eq!(group.len(), n_bands * n_time);
+        if n_bands == 4 {
+            process4(group, band, b);
+        } else {
+            debug_assert_eq!(n_bands, 1);
+            nl_loudness_band_scalar(&core[band * n_time..(band + 1) * n_time], group, &b, init);
+        }
+    });
+
+    out
+}
+
 /// The two capacitor voltages of one band after the previous sub-step
 /// (ISO 532-1 Annex A).
 #[derive(Clone, Copy, Debug, Default)]

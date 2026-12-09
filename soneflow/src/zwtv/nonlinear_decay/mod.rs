@@ -2,7 +2,9 @@
 //! (two-capacitor network, upsampled `NL_SUBSTEPS` times per 2 kHz frame).
 //!
 //! `params` holds the network constants and the initial-state choice,
-//! `scalar` and `avx2` the two kernels; this module only picks the backend.
+//! `scalar` the scalar kernel and `avx2` (x86_64) or `neon` (aarch64) the
+//! SIMD kernel of the target, named `simd_kernel` here; this module only
+//! picks the backend.
 
 #![cfg_attr(
     all(target_arch = "x86_64", any(test, feature = "internals")),
@@ -22,16 +24,20 @@ mod scalar;
 mod simd_kernel_tests;
 
 #[cfg(target_arch = "x86_64")]
+use avx2 as simd_kernel;
+#[cfg(target_arch = "x86_64")]
 #[cfg(any(test, feature = "internals"))]
 pub use avx2::nl_loudness_avx2;
-#[cfg(target_arch = "x86_64")]
-pub(crate) use avx2::{NlConsts, NlGroupState};
+#[cfg(target_arch = "aarch64")]
+use neon as simd_kernel;
 #[cfg(all(target_arch = "aarch64", feature = "internals"))]
 pub use neon::nl_loudness_neon;
 pub use params::{nl_coeffs, NlInit};
 pub(crate) use scalar::NlBandState;
 #[cfg(any(test, feature = "internals"))]
 pub use scalar::{nl_loudness_scalar, nl_loudness_scalar_with};
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+pub(crate) use simd_kernel::{load4, write4, NlConsts, NlGroupState};
 
 #[cfg(any(test, feature = "internals"))]
 use crate::zwtv::par::ParMode;

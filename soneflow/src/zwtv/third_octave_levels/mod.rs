@@ -35,6 +35,8 @@ pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
 use neon as simd_kernel;
 #[cfg(all(target_arch = "aarch64", feature = "internals"))]
 pub use neon::third_octave_levels_neon;
+#[cfg(target_arch = "aarch64")]
+pub(crate) use neon::F64x4;
 #[cfg(feature = "internals")]
 pub use scalar::third_octave_levels_scalar;
 pub(crate) use scalar::TolBandState;

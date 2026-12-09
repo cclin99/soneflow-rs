@@ -21,7 +21,7 @@ use crate::zwtv::par::ParMode;
 const UNVALIDATED: StageCtx = StageCtx {
     qualified: true,
     validated: false,
-    #[cfg(target_arch = "x86_64")]
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
     simd: false,
 };
 fn bits(x: &[f64]) -> Vec<u64> {
@@ -58,7 +58,7 @@ fn product_nl_hooks_match_an_empty_hook_schedule() {
             let ctx = StageCtx {
                 qualified: true,
                 validated,
-                #[cfg(target_arch = "x86_64")]
+                #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
                 simd: false,
             };
             for band in 0..21 {
