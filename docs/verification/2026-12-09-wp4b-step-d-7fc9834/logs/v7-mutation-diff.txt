@@ -1,0 +1,14 @@
+diff --git a/soneflow/src/zwtv/batch_checked/avx2.rs b/soneflow/src/zwtv/batch_checked/avx2.rs
+index 20093ea..0b47055 100644
+--- a/soneflow/src/zwtv/batch_checked/avx2.rs
++++ b/soneflow/src/zwtv/batch_checked/avx2.rs
+@@ -65,8 +65,7 @@ unsafe fn levels_fast(
+     out: &mut [f64],
+     n: usize,
+ ) -> Result<(), (usize, usize, DomainFault)> {
+-    #[cfg(test)]
+-    super::test_counters::record_simd_fast_block();
++
+     let mut state = unsafe { TolGroupState::new(group) };
+     let mut nonfinite_acc = 0u64;
+     {

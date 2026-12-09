@@ -1,0 +1,74 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests\core_characterization.rs (<WORK_DIR>\tmp\target-final\debug\deps\core_characterization-9c428cdf5d3c9947.exe)
+a_low_band_above_120_db_is_rejected_and_120_db_is_accepted: test
+a_negative_band_0_leaves_the_upper_bands_unchanged: test
+band_0_starts_from_zero_and_does_not_look_back_at_band_20: test
+band_0_stays_flat_in_the_valid_domain: test
+band_0_valid_values_stay_flat_and_negative_values_are_rejected: test
+bands_from_the_twelfth_up_are_not_limited_to_120_db: test
+core_loudness_is_never_negative: test
+equal_core_loudness_gives_a_flat_pattern: test
+falling_core_loudness_descends_along_the_upper_slope: test
+finite_input_beyond_the_bounds_returns_without_panicking: test
+finite_out_of_domain_input_within_b2_returns_a_finite_non_negative_total: test
+levels_far_below_threshold_give_zero_core_loudness: test
+negative_core_is_rejected_without_inventing_walk_back_area: test
+non_finite_input_returns_without_panicking: test
+out_of_domain_input_is_finite_up_to_b2: test
+raising_one_band_never_lowers_any_core_loudness: test
+rising_core_loudness_jumps_up_at_the_band_edge: test
+the_valid_domain_is_finite_up_to_b1: test
+total_loudness_is_never_negative: test
+total_only_and_with_pattern_give_bitwise_equal_totals: test
+
+20 tests, 0 benchmarks
+     Running tests\determinism.rs (<WORK_DIR>\tmp\target-final\debug\deps\determinism-58976da4c45059e0.exe)
+zwtv_output_is_bitwise_deterministic_over_20_runs: test
+
+1 test, 0 benchmarks
+     Running tests\low_freq_correction.rs (<WORK_DIR>\tmp\target-final\debug\deps\low_freq_correction-a792393e06d65876.exe)
+core_band0_118_000001_db_reaches_the_last_dll_row: test
+core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it: test
+core_diffuse_field_uses_the_same_row_selection: test
+stream_25hz_119db_sine_matches_batch_and_is_not_clamped: test
+zwst_25hz_119db_sine_is_pinned: test
+zwtv_25hz_119db_sine_max_is_pinned: test
+
+6 tests, 0 benchmarks
+     Running tests\main_loudness_rounding.rs (<WORK_DIR>\tmp\target-final\debug\deps\main_loudness_rounding-bdb5750083df83c2.exe)
+toward_zero_first_then_round_to_nearest_match_run_time_values: test
+
+1 test, 0 benchmarks
+     Running tests\simd_parity.rs (<WORK_DIR>\tmp\target-final\debug\deps\simd_parity-b85cd2532e77f004.exe)
+automatic_dispatch_is_the_detected_simd_backend: test
+batch_simd_matches_scalar_end_to_end: test
+filter_bank_avx2_matches_scalar: test
+filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64: test
+nl_loudness_avx2_matches_scalar: test
+stream_simd_matches_scalar_end_to_end: test
+
+6 tests, 0 benchmarks
+     Running tests\stream_contract.rs (<WORK_DIR>\tmp\target-final\debug\deps\stream_contract-82c2cbb24b4e14d7.exe)
+batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero: test
+chunk_size_invariance_is_bitwise: test
+flush_reset_after_partial_nonfinite_chunk_matches_a_new_stream: test
+nonfinite_input_flags_and_recovers: test
+over_120db_is_clamped_and_stream_continues: test
+push_and_flush_restore_mxcsr: test
+reset_matches_a_new_stream: test
+silence_throughput_within_20pct_of_sine: test
+stream_constants_and_single_push_reference: test
+tail_nonfinite_input_is_reported_as_residual_flag: test
+warmup_constant_is_frozen: test
+
+11 tests, 0 benchmarks
+     Running tests\stream_scalar.rs (<WORK_DIR>\tmp\target-final\debug\deps\stream_scalar-3a091450df01d99a.exe)
+forced_scalar_stream_matches_scalar_zerostate_reference: test
+
+1 test, 0 benchmarks
+     Running tests\zup_eps.rs (<WORK_DIR>\tmp\target-final\debug\deps\zup_eps-7d9fb0b05c49cfbd.exe)
+complete_writes_repeatability_and_three_total_apis_remain_bitwise: test
+flat_core_has_analytic_area_including_frozen_edge_extension: test
+independent_fraction_intervals_preserve_original_one_e_minus_twelve_gate: test
+
+3 tests, 0 benchmarks

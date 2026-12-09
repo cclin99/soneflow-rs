@@ -1,0 +1,16 @@
+ soneflow/src/simd/mod.rs                         |  43 ++-
+ soneflow/src/zwtv/batch_checked/levels.rs        |  19 +-
+ soneflow/src/zwtv/batch_checked/mod.rs           |   2 +-
+ soneflow/src/zwtv/batch_checked/neon.rs          | 416 ++++++++++++++++++++++-
+ soneflow/src/zwtv/batch_checked/nonlinear.rs     |   4 +-
+ soneflow/src/zwtv/batch_checked/test_counters.rs |   6 +-
+ soneflow/src/zwtv/nonlinear_decay/mod.rs         |  23 +-
+ soneflow/src/zwtv/nonlinear_decay/neon.rs        |   8 +-
+ soneflow/src/zwtv/nonlinear_decay/scalar.rs      |   6 +-
+ soneflow/src/zwtv/simd_common.rs                 |   6 +-
+ soneflow/src/zwtv/stream/containment_tests.rs    |  12 +-
+ soneflow/src/zwtv/stream/mod.rs                  |   2 +-
+ soneflow/src/zwtv/stream/reference.rs            |   2 +-
+ soneflow/src/zwtv/third_octave_levels/mod.rs     |  25 +-
+ soneflow/src/zwtv/third_octave_levels/neon.rs    |  10 +-
+ 15 files changed, 508 insertions(+), 76 deletions(-)

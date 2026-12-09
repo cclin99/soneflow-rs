@@ -1,0 +1,75 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests\api_errors.rs (<WORK_DIR>\tmp\target-final\debug\deps\api_errors-063345712d37292d.exe)
+batch_rejects_nan_and_infinities_at_head_middle_and_tail: test
+batch_reports_the_first_offending_sample: test
+loudness_zwst_rejects_short_signal: test
+loudness_zwst_rejects_unsupported_sample_rate: test
+loudness_zwtv_rejects_short_signal: test
+loudness_zwtv_rejects_unsupported_sample_rate: test
+nonfinite_error_code_is_frozen_at_4: test
+sample_rate_and_length_errors_take_precedence_over_finiteness: test
+stream_still_flags_instead_of_failing: test
+subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite: test
+
+10 tests, 0 benchmarks
+     Running tests\fp_environment.rs (<WORK_DIR>\tmp\target-final\debug\deps\fp_environment-a746b5843bd59e1f.exe)
+batch_calls_reject_every_directed_rounding_mode: test
+plain_push_and_flush_compute_in_every_rounding_mode: test
+quality_stream_calls_name_the_wrong_environment: test
+
+3 tests, 0 benchmarks
+     Running tests\l4_batch_fault.rs (<WORK_DIR>\tmp\target-final\debug\deps\l4_batch_fault-1f3d606194e42c47.exe)
+stationary_finite_extremes_are_internal_faults: test
+stationary_input_error_precedence_stays_rate_length_finiteness: test
+temporal_extreme_fault_does_not_poison_reusable_processor: test
+
+3 tests, 0 benchmarks
+     Running tests\nl_zero_init.rs (<WORK_DIR>\tmp\target-final\debug\deps\nl_zero_init-c4ebada2b90e3560.exe)
+batch_matches_the_causal_stream_bitwise_from_frame_zero: test
+batch_prefix_is_invariant_to_the_future_tail: test
+both_initialisations_agree_when_the_signal_ends_in_silence: test
+mosqito_tail_init_reproduces_the_audited_pre_fix_numbers: test
+processor_reuse_does_not_leak_state_between_calls: test
+silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts: test
+
+6 tests, 0 benchmarks
+     Running tests\output_grid.rs (<WORK_DIR>\tmp\target-final\debug\deps\output_grid-dba95a477fc5ae9a.exe)
+cli_grids_are_prefixes_of_the_rust_grid: test
+every_point_is_prefix_determined_under_real_continuation: test
+every_point_is_prefix_determined_under_zero_padding: test
+frame_count_is_ceil_of_ceil_for_every_field: test
+shortest_legal_input_is_4800_samples_and_50_points: test
+stream_frame_count_equals_batch_for_any_chunking: test
+time_axis_is_an_exact_2ms_grid_from_zero: test
+
+7 tests, 0 benchmarks
+     Running tests\py_contract_dump.rs (<WORK_DIR>\tmp\target-final\debug\deps\py_contract_dump-9de42e848ab15e78.exe)
+dump_py_bitwise_contract_hashes: test
+fnv1a_known_answer_matches_python_testkit: test
+
+2 tests, 0 benchmarks
+     Running tests\sharpness.rs (<WORK_DIR>\tmp\target-final\debug\deps\sharpness-6c4dec2d40cd08d4.exe)
+sharpness_from_signal_equals_sharpness_from_loudness_bitwise: test
+
+1 test, 0 benchmarks
+     Running tests\simd_dispatch.rs (<WORK_DIR>\tmp\target-final\debug\deps\simd_dispatch-be5f2dd02475ff31.exe)
+force_scalar_overrides_runtime_detection: test
+neon_dispatch_follows_detection_and_force_scalar: test
+
+2 tests, 0 benchmarks
+     Running tests\stream_alloc.rs (<WORK_DIR>\tmp\target-final\debug\deps\stream_alloc-40ca588d0fbe0aeb.exe)
+push_and_flush_do_not_allocate: test
+
+1 test, 0 benchmarks
+     Running tests\stream_fault_rt.rs (<WORK_DIR>\tmp\target-final\debug\deps\stream_fault_rt-c0f66b6d4af93a6c.exe)
+fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon: test
+
+1 test, 0 benchmarks
+     Running tests\stream_no_rayon.rs (<WORK_DIR>\tmp\target-final\debug\deps\stream_no_rayon-c27df0ca544cf025.exe)
+stream_does_not_initialize_rayon_pool: test
+
+1 test, 0 benchmarks
+     Running tests\stream_sharpness.rs (<WORK_DIR>\tmp\target-final\debug\deps\stream_sharpness-262b103a671e34ad.exe)
+stream_sharpness_equals_batch_sharpness_bitwise: test
+
+1 test, 0 benchmarks

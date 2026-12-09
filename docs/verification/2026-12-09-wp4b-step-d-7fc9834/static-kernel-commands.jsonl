@@ -1,0 +1,24 @@
+{"command":"Get-Content -LiteralPath inputs/ASTRA-BRIEF-D.md","exit_code":0}
+{"command":"Read efficient-file-reading and iso532-rust-verification skills; targeted memory search","exit_code":0}
+{"exit_code":1,"command":"Input SHA256 verification; BRIEF-D; report/plan headings and metrics search; repo/AGENTS.md absent"}
+{"exit_code":0,"command":"Read report V4/V5/V8 claims and fnmetrics entry"}
+{"command":"git diff shared source 6b4ff5d..7fc9834","exit_code":0}
+{"command":"List tmp immediate directories","exit_code":0}
+{"command":"python repo/tools/fnmetrics.py --repo repo --out tmp/static-kernel-final-metrics.json --check","exit_code":0}
+{"exit_code":0,"command":"Read complete NEON and AVX2 batch levels with line numbers (first 420 lines)"}
+{"command":"git grep use_avx2() baseline soneflow/src","exit_code":0}
+{"command":"git grep use_avx2()/use_simd() final soneflow/src","exit_code":0}
+{"command":"Locate environment, shared TOL state, arch classification","exit_code":0}
+{"exit_code":0,"command":"Read selected environment, TOL shared state, dispatch and arch gate sections"}
+{"exit_code":0,"command":"git diff two underlying NEON kernels 6b4ff5d..7fc9834"}
+{"exit_code":0,"command":"Read dispatch helper, backend modules, containment tests and NEON arithmetic/store/export contracts"}
+{"command":"Check baseline worktree availability without recursion","exit_code":0}
+{"command":"python repo/tools/fnmetrics.py --repo tmp/base --out tmp/static-kernel-base-metrics.json --check","exit_code":0}
+{"command": "git -C repo diff --name-only 6b4ff5d 7fc9834 -- soneflow/src", "exit_code": 0}
+{"command":"Write and run tmp/static-kernel-metrics.py","exit_code":0}
+{"command":"Read architecture coverage match, reference flow, final SIMD dispatch, explicit AVX2 tests and NEON advance; grep backend helper callers","exit_code":0}
+{"exit_code":0,"command":"Read C brief/addendum carried-forward alias, F64x4, safety and counter rules"}
+{"exit_code":0,"command":"Read plan proof method and D proof index"}
+{"command":"Write tmp/static-kernel.md independent V4 V5 V8 report","exit_code":0}
+{"exit_code":0,"command":"Write tmp/static-kernel.zh-TW.md complete Traditional Chinese translation of existing static report; no new experiment"}
+{"exit_code":0,"command":"Escape Markdown table internal pipes in translated file only; compare table-row counts and numeric token multisets with original"}

@@ -1,0 +1,846 @@
+[
+  {
+    "id": "preflight-head",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-status-initial",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-remotes",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-log",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-diff-stat",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-diff",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-final-commit",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-rustc",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-cargo",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-targets",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "preflight-toolchains",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-protected-diff",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "worktree-base",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "worktree-d1",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "worktree-dpre",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "worktree-mutation",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-fmt",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-base-lib-default",
+    "exit": 101,
+    "expected": 0,
+    "summary": [
+      "warning: build failed, waiting for other jobs to finish..."
+    ]
+  },
+  {
+    "id": "v1-dpre-lib-default",
+    "exit": 101,
+    "expected": 0,
+    "summary": [
+      "warning: build failed, waiting for other jobs to finish..."
+    ]
+  },
+  {
+    "id": "v1-d1-lib-default",
+    "exit": 101,
+    "expected": 0,
+    "summary": [
+      "warning: build failed, waiting for other jobs to finish..."
+    ]
+  },
+  {
+    "id": "v2-fmt-retry",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-module-graph",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-arch",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "crap: SKIPPED (--skip-crap)"
+    ]
+  },
+  {
+    "id": "v2-fnmetrics",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-ci-lists",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-tools-unittest",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "Ran 334 tests in 13.128s",
+      "OK"
+    ]
+  },
+  {
+    "id": "v2-doc-pairs",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-clippy-all-targets-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-clippy-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-doc-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-redact-before",
+    "exit": 1,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-references",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 191 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.16s"
+    ]
+  },
+  {
+    "id": "v2-doctest-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.48s"
+    ]
+  },
+  {
+    "id": "v2-clippy-all-targets-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-clippy-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-doc-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 191 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.82s"
+    ]
+  },
+  {
+    "id": "v2-doctest-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.47s"
+    ]
+  },
+  {
+    "id": "v2-ci-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.82s",
+      "test dump_py_bitwise_contract_hashes ... ignored, manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)",
+      "test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.05s"
+    ]
+  },
+  {
+    "id": "v2-ci-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.54s",
+      "test silence_throughput_within_20pct_of_sine ... ignored",
+      "test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.13s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ]
+  },
+  {
+    "id": "v2-cli",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  },
+  {
+    "id": "v2-hash",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s"
+    ]
+  },
+  {
+    "id": "v2-parity",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.61s"
+    ]
+  },
+  {
+    "id": "v2-stream-parity",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 190 filtered out; finished in 1.99s"
+    ]
+  },
+  {
+    "id": "v2-api",
+    "exit": 1,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-ffi",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.22s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  },
+  {
+    "id": "v2-list-final-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-final-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-final-ci-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-final-ci-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-api-explicit-doc",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-d1-lib-default-retry",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 191 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.30s"
+    ]
+  },
+  {
+    "id": "v1-d1-arm-clippy-all-targets-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-d1-arm-clippy-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-d1-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 191 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.29s"
+    ]
+  },
+  {
+    "id": "v1-d1-arm-clippy-all-targets-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-d1-arm-clippy-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-dpre-lib-default-retry",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 191 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.52s"
+    ]
+  },
+  {
+    "id": "v2-tools-unittest-workspace-temp",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "Ran 334 tests in 11.775s",
+      "OK"
+    ]
+  },
+  {
+    "id": "v1-dpre-arm-clippy-all-targets-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-dpre-arm-clippy-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-dpre-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": [
+      "test result: ok. 191 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.74s"
+    ]
+  },
+  {
+    "id": "v1-dpre-arm-clippy-all-targets-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-dpre-arm-clippy-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-base-lib-default-retry",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-base-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-base-ci-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-list-base-ci-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-base-riscv-all-default",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v3-base-riscv-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-base-riscv-json-default",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v3-base-riscv-all-internals",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v3-base-riscv-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-base-riscv-json-internals",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v2-numeric-compare",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-unknown-linux-gnu-clippy-all-targets-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-unknown-linux-gnu-clippy-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-unknown-linux-gnu-clippy-all-targets-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-unknown-linux-gnu-clippy-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-apple-darwin-clippy-all-targets-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-apple-darwin-clippy-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-apple-darwin-clippy-all-targets-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-aarch64-apple-darwin-clippy-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-native-default",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-native-internals",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-unknown-linux-gnu-default",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-unknown-linux-gnu-internals",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-apple-darwin-default",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-apple-darwin-internals",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-ffi-native",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-ffi-aarch64-unknown-linux-gnu",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-ffi-cross",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-final-riscv-all-default",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v3-final-riscv-lib-default",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-final-riscv-json-default",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v3-final-riscv-all-internals",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v3-final-riscv-lib-internals",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-final-riscv-json-internals",
+    "exit": 101,
+    "expected": 101,
+    "summary": []
+  },
+  {
+    "id": "v7-mutation-diff",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "msrv-toolchain-binary-comparison",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-early-diagnostics-compare",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v7-mutation-test",
+    "exit": 101,
+    "expected": 101,
+    "summary": [
+      "test result: FAILED. 187 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.22s"
+    ]
+  },
+  {
+    "id": "msrv-toolchain-version",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-native-default-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-native-internals-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-unknown-linux-gnu-default-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-unknown-linux-gnu-internals-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-apple-darwin-default-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-apple-darwin-internals-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-ffi-native-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-ffi-aarch64-unknown-linux-gnu-retry",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "msrv-toolchain-version-retry",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v2-api-retry",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "final-tracked-diff",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "final-tracked-cached-diff",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "final-status",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-neon-constants",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-dispatch-d1",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v1-dispatch-dpre",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-native-default-retry2",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-native-internals-retry2",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-unknown-linux-gnu-default-retry2",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-unknown-linux-gnu-internals-retry2",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-apple-darwin-default-retry2",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-aarch64-apple-darwin-internals-retry2",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-ffi-native-retry2",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-ffi-aarch64-unknown-linux-gnu-retry2",
+    "exit": 0,
+    "expected": 0,
+    "summary": []
+  },
+  {
+    "id": "v3-msrv-native-default-retry3",
+    "exit": 101,
+    "expected": 0,
+    "summary": []
+  }
+]

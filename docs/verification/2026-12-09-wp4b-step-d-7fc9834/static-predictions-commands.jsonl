@@ -1,0 +1,58 @@
+{"exit_code":0,"command":"Get-Content -LiteralPath inputs/ASTRA-BRIEF-D.md"}
+{"exit_code":0,"command":"Get-Content inputs/IMPLEMENTATION-REPORT-D.md"}
+{"command":"Read B/B2/C frozen prediction and plan P3/E1.12/E4.6; D 229-281","exit_code":0}
+{"exit_code":0,"command":"Read report D 201-302; git grep fast_path_backends 7fc9834 -- soneflow/src"}
+{"exit_code":0,"command":"Read simd_parity 201-469, common 134-166, simd/mod.rs"}
+{"exit_code":0,"command":"Read G7-G10 R4-R6 assertion ranges"}
+{"command":"Read R7-R12/hook batch tests and env tests ranges","exit_code":0}
+{"exit_code":0,"command":"Read stream 20 fast_path_backends function maps, hardware helper and containment tests"}
+{"exit_code":0,"command":"git diff --name-only 6b4ff5d 7fc9834 -- *.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/simd/mod.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/simd/mod.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/batch_checked/levels.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/batch_checked/levels.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/batch_checked/mod.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/batch_checked/mod.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/batch_checked/neon.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/batch_checked/neon.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/batch_checked/nonlinear.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/batch_checked/nonlinear.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/batch_checked/test_counters.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/batch_checked/test_counters.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/nonlinear_decay/mod.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/nonlinear_decay/mod.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/nonlinear_decay/neon.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/nonlinear_decay/neon.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/nonlinear_decay/scalar.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/nonlinear_decay/scalar.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/simd_common.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/simd_common.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/stream/containment_tests.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/stream/containment_tests.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/stream/mod.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/stream/mod.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/stream/reference.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/stream/reference.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/third_octave_levels/mod.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/third_octave_levels/mod.rs"}
+{"exit_code":0,"command":"git show 6b4ff5d:soneflow/src/zwtv/third_octave_levels/neon.rs"}
+{"exit_code":0,"command":"git show 7fc9834:soneflow/src/zwtv/third_octave_levels/neon.rs"}
+{"exit_code":0,"command":"git diff test_counters.rs"}
+{"exit_code":0,"command":"git grep counter and safety locations"}
+{"exit_code":0,"command":"Read ci.yml job/command map and four named safe Python tests assertion map"}
+{"command":"Read P3/E1.12, CI coverage/arch, NEON levels safety/control flow and TOL recurrence","exit_code":0}
+{"command":"Read Python quality and FFI test assertion maps; module alias safety diff","exit_code":0}
+{"exit_code":0,"command":"git grep reverse scan dispatch flags counters frozen assertions, allowed source/test paths only"}
+{"exit_code":0,"command":"Read R1-R2/R13 and normal bits test, TOL recurrence"}
+{"command":"Read first-dispatch integration test function/entry/assertion map for 12 safe test files","exit_code":0}
+{"command":"Diff added allow/expect/SAFETY/unsafe lines across changed Rust files","exit_code":0}
+{"exit_code":0,"command":"Read tolerant pins, ignored throughput marker, hook validation, NEON advance and reference/TOL wiring"}
+{"exit_code":null,"command":"git grep arch classifier and CRAP gate"}
+{"exit_code":0,"command":"Read hook validation/macOS trap cfg/levels dispatch; calculate CRAP30 coverage bounds"}
+{"command":"apply_patch: create tmp/static-predictions.md","note":"Tool completed successfully; no subprocess exit code","exit_code":0}
+{"exit_code":0,"command":"Validate static report row counts and parse command JSONL"}
+{"command":"Inspect nonzero or null static command exit entry","exit_code":0}
+{"note":"Rerun without Select-Object -First pipeline; earlier entry had null native exit although enclosing exec exited 0","command":"git -C repo grep -n -E 'crap|is_test|cc_max' 7fc9834 -- tools/arch_check.py tools/arch_rules.toml","exit_code":0}
+{"exit_code":0,"command":"Get-Content tmp/static-predictions.md for translation"}
+{"command":"apply_patch create tmp/static-predictions.zh-TW.md","exit_code":0,"note":"Tool success; no subprocess"}
+{"exit_code":0,"command":"Compare translation frozen rows/callsite identities/numeric tokens/PD count"}

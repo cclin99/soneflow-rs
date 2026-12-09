@@ -1,0 +1,64 @@
+{
+  "test_lists": [
+    {
+      "group": "lib-default",
+      "baseline_count": 191,
+      "candidate_count": 191,
+      "removed": [],
+      "added": [],
+      "equal": true
+    },
+    {
+      "group": "lib-internals",
+      "baseline_count": 191,
+      "candidate_count": 191,
+      "removed": [],
+      "added": [],
+      "equal": true
+    },
+    {
+      "group": "ci-default",
+      "baseline_count": 38,
+      "candidate_count": 38,
+      "removed": [],
+      "added": [],
+      "equal": true
+    },
+    {
+      "group": "ci-internals",
+      "baseline_count": 49,
+      "candidate_count": 49,
+      "removed": [],
+      "added": [],
+      "equal": true
+    }
+  ],
+  "riscv": [
+    {
+      "features": "default",
+      "equal": true,
+      "baseline_occurrences": 15,
+      "candidate_occurrences": 15,
+      "baseline_unique": 15,
+      "candidate_unique": 15,
+      "removed": [],
+      "added": []
+    },
+    {
+      "features": "internals",
+      "equal": true,
+      "baseline_occurrences": 15,
+      "candidate_occurrences": 15,
+      "baseline_unique": 15,
+      "candidate_unique": 15,
+      "removed": [],
+      "added": []
+    }
+  ],
+  "failed_mutation": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+  ]
+}

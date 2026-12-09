@@ -1,0 +1,19 @@
+{
+  "exit_code": 101,
+  "failures": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+  ],
+  "failure_count": 4,
+  "test_summaries": [
+    "test result: FAILED. 187 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.22s"
+  ],
+  "expected_suffixes": [
+    "order1_batch_tol_dispatch_counters_and_precedence",
+    "order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "env_tests::worker_environment_decides_each_batch_unit",
+    "env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly"
+  ]
+}

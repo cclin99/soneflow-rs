@@ -1,0 +1,11 @@
+7fc9834:soneflow/tests/hash_gate.rs:97:const EXPECTED_NEON: (u64, u64, u64) = (0, 0, 0);
+7fc9834:soneflow/tests/hash_gate.rs-98-#[cfg(target_arch = "aarch64")]
+7fc9834:soneflow/tests/hash_gate.rs:99:const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
+7fc9834:soneflow/tests/hash_gate.rs-100-
+7fc9834:soneflow/tests/hash_gate.rs-101-// WP3 T10: frozen (fnv1a(sharpness_din_st), fnv1a(sharpness_din_tv),
+7fc9834:soneflow/tests/hash_gate.rs-102-// fnv1a(MosqitoTail sharpness_din)) of the same signal, per backend, grouped
+--
+7fc9834:soneflow/tests/hash_gate.rs:144:const EXPECTED_SHARPNESS_NEON: (u64, u64, u64) = (0, 0, 0);
+7fc9834:soneflow/tests/hash_gate.rs-145-
+7fc9834:soneflow/tests/hash_gate.rs-146-fn sharpness_hashes(signal: &[f64]) -> (u64, u64, u64) {
+7fc9834:soneflow/tests/hash_gate.rs-147-    let st = sharpness_din_st(signal, FS, FieldType::Free).unwrap();

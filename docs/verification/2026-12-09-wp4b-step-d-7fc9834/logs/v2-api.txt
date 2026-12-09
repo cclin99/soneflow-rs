@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<WORK_DIR>\repo\tools\public_api.py", line 218, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<WORK_DIR>\repo\tools\public_api.py", line 193, in main
+    current = collect(doc_dir)
+              ^^^^^^^^^^^^^^^^
+  File "<WORK_DIR>\repo\tools\public_api.py", line 143, in collect
+    all_html = (doc_dir / "all.html").read_text(encoding="utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<WORK_DIR>\\repo\\target\\doc\\soneflow\\all.html'

@@ -1,0 +1,56 @@
+soneflow/src/simd/mod.rs | 28 -> 50 | 5 -> 6
+soneflow/src/zwtv/batch_checked/levels.rs | 98 -> 100 | 10 -> 10
+soneflow/src/zwtv/batch_checked/mod.rs | 15 -> 15 | 0 -> 0
+soneflow/src/zwtv/batch_checked/neon.rs | 149 -> 249 | 15 -> 20
+soneflow/src/zwtv/batch_checked/nonlinear.rs | 213 -> 213 | 21 -> 21
+soneflow/src/zwtv/batch_checked/test_counters.rs | 266 -> 266 | 0 -> 0
+soneflow/src/zwtv/nonlinear_decay/mod.rs | 48 -> 43 | 3 -> 3
+soneflow/src/zwtv/nonlinear_decay/neon.rs | 244 -> 244 | 22 -> 22
+soneflow/src/zwtv/nonlinear_decay/scalar.rs | 197 -> 197 | 18 -> 18
+soneflow/src/zwtv/simd_common.rs | 32 -> 32 | 4 -> 4
+soneflow/src/zwtv/stream/containment_tests.rs | 24 -> 24 | 0 -> 0
+soneflow/src/zwtv/stream/mod.rs | 289 -> 289 | 23 -> 23
+soneflow/src/zwtv/stream/reference.rs | 36 -> 36 | 4 -> 4
+soneflow/src/zwtv/third_octave_levels/mod.rs | 59 -> 55 | 3 -> 3
+soneflow/src/zwtv/third_octave_levels/neon.rs | 347 -> 347 | 35 -> 35
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_checked', 'start': 16, 'end': 41, 'cc': 7.0, 'ploc': 26.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': '<anonymous>', 'start': 25, 'end': 25, 'cc': 1.0, 'ploc': 1.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_cold_replay', 'start': 46, 'end': 57, 'cc': 1.0, 'ploc': 12.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_fast', 'start': 61, 'end': 109, 'cc': 6.0, 'ploc': 49.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_checked_with_hooks', 'start': 122, 'end': 156, 'cc': 9.0, 'ploc': 35.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': '<anonymous>', 'start': 140, 'end': 140, 'cc': 1.0, 'ploc': 1.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_checked_from_snapshot', 'start': 162, 'end': 196, 'cc': 8.0, 'ploc': 35.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': '<anonymous>', 'start': 175, 'end': 175, 'cc': 1.0, 'ploc': 1.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_cold_replay_from_snapshot', 'start': 202, 'end': 225, 'cc': 1.0, 'ploc': 24.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_cold_replay_reconstruct', 'start': 231, 'end': 243, 'cc': 1.0, 'ploc': 13.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels_fast_with_hooks', 'start': 248, 'end': 384, 'cc': 18.0, 'ploc': 128.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': '<anonymous>', 'start': 289, 'end': 289, 'cc': 1.0, 'ploc': 1.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': 'levels', 'start': 387, 'end': 419, 'cc': 5.0, 'ploc': 33.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/avx2.rs', 'name': '<anonymous>', 'start': 397, 'end': 397, 'cc': 1.0, 'ploc': 1.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_checked', 'start': 18, 'end': 42, 'cc': 7.0, 'ploc': 23.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': '<anonymous>', 'start': 29, 'end': 29, 'cc': 1.0, 'ploc': 1.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_cold_replay', 'start': 47, 'end': 58, 'cc': 1.0, 'ploc': 12.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_fast', 'start': 62, 'end': 111, 'cc': 6.0, 'ploc': 46.0, 'test': False}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_checked_with_hooks', 'start': 125, 'end': 158, 'cc': 9.0, 'ploc': 32.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': '<anonymous>', 'start': 145, 'end': 145, 'cc': 1.0, 'ploc': 1.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_checked_from_snapshot', 'start': 164, 'end': 199, 'cc': 8.0, 'ploc': 35.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': '<anonymous>', 'start': 181, 'end': 181, 'cc': 1.0, 'ploc': 1.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_cold_replay_from_snapshot', 'start': 205, 'end': 217, 'cc': 1.0, 'ploc': 13.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_cold_replay_reconstruct', 'start': 223, 'end': 241, 'cc': 1.0, 'ploc': 18.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels_fast_with_hooks', 'start': 246, 'end': 371, 'cc': 18.0, 'ploc': 112.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': '<anonymous>', 'start': 289, 'end': 289, 'cc': 1.0, 'ploc': 1.0, 'test': True}
+{'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'name': 'levels', 'start': 381, 'end': 416, 'cc': 4.0, 'ploc': 36.0, 'test': False}
+specified
+before soneflow/src/simd/mod.rs neon_available 34 1.0 3.0
+before soneflow/src/zwtv/batch_checked/levels.rs levels_with_backend 300 11.0 58.0
+before soneflow/src/zwtv/batch_checked/nonlinear.rs nonlinear_with_backend 165 10.0 72.0
+before soneflow/src/zwtv/nonlinear_decay/mod.rs nl_loudness_with 46 2.0 9.0
+before soneflow/src/zwtv/stream/tol_stage.rs advance_sample_checked 393 14.0 38.0
+before soneflow/src/zwtv/third_octave_levels/mod.rs third_octave_levels_with_mode_and_backend 53 2.0 13.0
+after soneflow/src/simd/mod.rs neon_available 33 1.0 10.0
+after soneflow/src/simd/mod.rs use_simd 76 1.0 14.0
+after soneflow/src/zwtv/batch_checked/levels.rs levels_with_backend 304 11.0 58.0
+after soneflow/src/zwtv/batch_checked/nonlinear.rs nonlinear_with_backend 165 10.0 72.0
+after soneflow/src/zwtv/nonlinear_decay/mod.rs nl_loudness_with 42 2.0 7.0
+after soneflow/src/zwtv/stream/tol_stage.rs advance_sample_checked 393 14.0 38.0
+after soneflow/src/zwtv/third_octave_levels/mod.rs third_octave_levels_with_mode_and_backend 48 2.0 13.0

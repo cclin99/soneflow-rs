@@ -1,0 +1,851 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "final redacted delivery files; excludes this manifest",
+  "files": [
+    {
+      "path": "analyze_d.py",
+      "size_bytes": 7797,
+      "sha256": "ecdc04175b26992b8f8a95998a800cfae4e0b704e00a8c1a1708c9eed2a769f4"
+    },
+    {
+      "path": "command-exits.md",
+      "size_bytes": 15967,
+      "sha256": "0e28b8795df45a63d7c363179c2d04981e0dbecd286fbdae58d9e06a58f35c59"
+    },
+    {
+      "path": "command-results-summary.json",
+      "size_bytes": 18424,
+      "sha256": "bad82911d10b0aaad17ed4265f7311997b130a2182f6f8056b109a7e47a92ab5"
+    },
+    {
+      "path": "commands.jsonl",
+      "size_bytes": 65194,
+      "sha256": "37c494160394a45d258a911a760fef5076b850ca5780b311656ea41e983af7c0"
+    },
+    {
+      "path": "execution_notes.md",
+      "size_bytes": 8614,
+      "sha256": "e5f365d0e82115741a571c6ea8364e31a3ab8c79e420c8da6cb4987efbd53e9e"
+    },
+    {
+      "path": "input-hashes-final.json",
+      "size_bytes": 915,
+      "sha256": "cbcec9ff0efe4c2da9780b6bbacb6b068d66b5790028f765621473732ccef4a6"
+    },
+    {
+      "path": "input-hashes.json",
+      "size_bytes": 859,
+      "sha256": "bd7eb7dd8411314a8e4203fe35ed87ecf3c309fdbf8c64c15efc083f4a2a4a31"
+    },
+    {
+      "path": "inspection-command-exits.md",
+      "size_bytes": 8487,
+      "sha256": "b3a27e9eee0f19ba883552a1cf06993f2ff2223364c5608b401f74f3d6fc0801"
+    },
+    {
+      "path": "logs/delivery-analysis.txt",
+      "size_bytes": 1661,
+      "sha256": "33b7eb78c968c450b373e729b7c62c496db33549027681dd871af75b8a7ba3c3"
+    },
+    {
+      "path": "logs/delivery-docs-strict-pass2.txt",
+      "size_bytes": 8,
+      "sha256": "f2cdfd9ca6bb341ce6999d00cedb775811e4c3374e5bfe94e9826d86294302ee"
+    },
+    {
+      "path": "logs/delivery-docs-strict.txt",
+      "size_bytes": 8,
+      "sha256": "f2cdfd9ca6bb341ce6999d00cedb775811e4c3374e5bfe94e9826d86294302ee"
+    },
+    {
+      "path": "logs/delivery-redact-pass2.txt",
+      "size_bytes": 20,
+      "sha256": "88e07bc9e9149b734f83dd453df99ac1aa998957ef7156923a50bf72d8c49107"
+    },
+    {
+      "path": "logs/delivery-redact-strict-pass2.txt",
+      "size_bytes": 8,
+      "sha256": "f2cdfd9ca6bb341ce6999d00cedb775811e4c3374e5bfe94e9826d86294302ee"
+    },
+    {
+      "path": "logs/delivery-redact-strict.txt",
+      "size_bytes": 8,
+      "sha256": "f2cdfd9ca6bb341ce6999d00cedb775811e4c3374e5bfe94e9826d86294302ee"
+    },
+    {
+      "path": "logs/delivery-redact.txt",
+      "size_bytes": 9376,
+      "sha256": "5329ddbc64ec4a63e595c46432ce81152228e1b3e58d6f6705f67dabffb83c07"
+    },
+    {
+      "path": "logs/delivery-reports.txt",
+      "size_bytes": 80,
+      "sha256": "1f036923b26540fdce299cd9cb2250bfaf0403a5c5b05b5f64fb4824076655b5"
+    },
+    {
+      "path": "logs/final-status.txt",
+      "size_bytes": 54,
+      "sha256": "e80ebe1abad9926960dfdb4d32065186bbcbb7ef6c20839db566120daee2655c"
+    },
+    {
+      "path": "logs/final-tracked-cached-diff.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/final-tracked-diff.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/msrv-toolchain-binary-comparison.txt",
+      "size_bytes": 443,
+      "sha256": "ffc7058a9ff8b9435b9b03c28e9721ad63906cdd6049b184e99908d943558776"
+    },
+    {
+      "path": "logs/msrv-toolchain-version-retry.txt",
+      "size_bytes": 201,
+      "sha256": "220e39acf207c30321661751011500541abb9d3eae20f66c59d9874975465517"
+    },
+    {
+      "path": "logs/msrv-toolchain-version.txt",
+      "size_bytes": 201,
+      "sha256": "220e39acf207c30321661751011500541abb9d3eae20f66c59d9874975465517"
+    },
+    {
+      "path": "logs/preflight-cargo.txt",
+      "size_bytes": 37,
+      "sha256": "cc02d909957298c5200ade3b5a5e344fdfd1902695f34a02c3eae183c5aa896a"
+    },
+    {
+      "path": "logs/preflight-diff-stat.txt",
+      "size_bytes": 977,
+      "sha256": "eb36409a8c85dbbb632c44d35d463146c223cacb28857891654da6459f6ece3e"
+    },
+    {
+      "path": "logs/preflight-diff.txt",
+      "size_bytes": 37401,
+      "sha256": "a0897b735f85f8d405aa328e5dcf6550def41a24ba271ec2ca6e5d484b8b4210"
+    },
+    {
+      "path": "logs/preflight-final-commit.txt",
+      "size_bytes": 2446,
+      "sha256": "fb4895ded25f16ce21b2eb67614cf2bb034fbdc84b85f6ac0583ec6066a33123"
+    },
+    {
+      "path": "logs/preflight-head.txt",
+      "size_bytes": 42,
+      "sha256": "905e814420127e457377c00011d17294210e9396e7340211833e5dcf819ac7e7"
+    },
+    {
+      "path": "logs/preflight-log.txt",
+      "size_bytes": 3466,
+      "sha256": "aa9a7b0c1f1e3c8f92007afe9a28225a53f4b59a321ee9baef8fe26240e9836d"
+    },
+    {
+      "path": "logs/preflight-remotes.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/preflight-rustc.txt",
+      "size_bytes": 201,
+      "sha256": "2a9ba90ddc1895fc7b4d94baee548ac7947533b6ef348fc9f010ab5d9f3d7898"
+    },
+    {
+      "path": "logs/preflight-status-initial.txt",
+      "size_bytes": 54,
+      "sha256": "e80ebe1abad9926960dfdb4d32065186bbcbb7ef6c20839db566120daee2655c"
+    },
+    {
+      "path": "logs/preflight-targets.txt",
+      "size_bytes": 129,
+      "sha256": "799245a2233f5ccefbd2fb211674386f1e112c92c86c5b45b680dc5c42f0012b"
+    },
+    {
+      "path": "logs/preflight-toolchains.txt",
+      "size_bytes": 340,
+      "sha256": "b57daf97820675f561c31a152ac93f513e87ed7a4476980e76164158e44cac87"
+    },
+    {
+      "path": "logs/v1-d1-arm-clippy-all-targets-default.txt",
+      "size_bytes": 1624,
+      "sha256": "5ee0dc5c7ecb1296806f756feaa88fc8c6e957de315bb89c3adad83c81c52898"
+    },
+    {
+      "path": "logs/v1-d1-arm-clippy-all-targets-internals.txt",
+      "size_bytes": 132,
+      "sha256": "5abd7c72858712d6c2e1276b7ba2c050fcd4e874e2d474cd74e3121c5e56b7b5"
+    },
+    {
+      "path": "logs/v1-d1-arm-clippy-lib-default.txt",
+      "size_bytes": 286,
+      "sha256": "5c3fcb38ec62125fea4513a9c5403593c497169bc4ce0089881ab8fb663916ce"
+    },
+    {
+      "path": "logs/v1-d1-arm-clippy-lib-internals.txt",
+      "size_bytes": 132,
+      "sha256": "f200f75ecf1aff116ec0a2252faf7110bf53212b7e72cf137d1bf6269b8f0525"
+    },
+    {
+      "path": "logs/v1-d1-lib-default-retry.txt",
+      "size_bytes": 19017,
+      "sha256": "78a9d48b69aaf5fb9e331e16a58a88d56ddbb216bddf39219eadb1b4534f5ab7"
+    },
+    {
+      "path": "logs/v1-d1-lib-default.txt",
+      "size_bytes": 20100,
+      "sha256": "aa4da334787db5af5d257a01dc6b290f4f5ef84378090f4e5fcc378a1b33ea6c"
+    },
+    {
+      "path": "logs/v1-d1-lib-internals.txt",
+      "size_bytes": 17429,
+      "sha256": "5537d07c6a7f008bb36241498503d14cb58d06eb6fd5818bc1ac04c321efe630"
+    },
+    {
+      "path": "logs/v1-dispatch-d1.txt",
+      "size_bytes": 2384,
+      "sha256": "dc91058e110164ec25925a362910c0061044730be2012463098cad87cfb1f7d9"
+    },
+    {
+      "path": "logs/v1-dispatch-dpre.txt",
+      "size_bytes": 2893,
+      "sha256": "3e6cc122524fd5ffcf9fd9f424370f298da60a77ef681a396a1d2bcef21588d5"
+    },
+    {
+      "path": "logs/v1-dpre-arm-clippy-all-targets-default.txt",
+      "size_bytes": 1654,
+      "sha256": "d4db83c0009d4dbb605e158817f5d85f142b006630bf7eb8b3a0c0e808d3b9c1"
+    },
+    {
+      "path": "logs/v1-dpre-arm-clippy-all-targets-internals.txt",
+      "size_bytes": 134,
+      "sha256": "f486e1f321ef4d8c277b64e5979e95650f6db75b07f0bec56b7018f7a4dcae35"
+    },
+    {
+      "path": "logs/v1-dpre-arm-clippy-lib-default.txt",
+      "size_bytes": 288,
+      "sha256": "84e8add0adfe3ea8639bf2a1fbb48dbf63efb418ae1b43ba4f4964231c656269"
+    },
+    {
+      "path": "logs/v1-dpre-arm-clippy-lib-internals.txt",
+      "size_bytes": 134,
+      "sha256": "afcfeb024e237017ba1c15ebd45ed4d470c1adc3cda01b7c5c541345a9402dcc"
+    },
+    {
+      "path": "logs/v1-dpre-lib-default-retry.txt",
+      "size_bytes": 18992,
+      "sha256": "91a53ae6a5fb7fc2b075723ea7ece65014f05bf87d1e3d4fa30deb73d8d3aa81"
+    },
+    {
+      "path": "logs/v1-dpre-lib-default.txt",
+      "size_bytes": 17137,
+      "sha256": "7860b98845a13fe93867c15d6b01d2a28b84a99aeb0a0fd4a99bc34b7fb48d71"
+    },
+    {
+      "path": "logs/v1-dpre-lib-internals.txt",
+      "size_bytes": 17433,
+      "sha256": "b449c338f591e49c7da3731a793080f6356eee3f9948b7ddfde2e35bb856fa78"
+    },
+    {
+      "path": "logs/v1-neon-constants.txt",
+      "size_bytes": 892,
+      "sha256": "eb0ede62b05712d33b11f3880d50b6346c2f28c5a31e53883342a31b2facac6b"
+    },
+    {
+      "path": "logs/v1-protected-diff.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/v2-api-explicit-doc.txt",
+      "size_bytes": 29,
+      "sha256": "5aa4893ec4ee65fe9a75605507e8c00e6a29f405b9266782bd1817e59da5774d"
+    },
+    {
+      "path": "logs/v2-api-retry.txt",
+      "size_bytes": 29,
+      "sha256": "5aa4893ec4ee65fe9a75605507e8c00e6a29f405b9266782bd1817e59da5774d"
+    },
+    {
+      "path": "logs/v2-api.txt",
+      "size_bytes": 1078,
+      "sha256": "ca78bc908c13539fdecbff8255bcc491c8e9c58eade9f36aea875eddb7e4c4ee"
+    },
+    {
+      "path": "logs/v2-arch.txt",
+      "size_bytes": 611,
+      "sha256": "fff46c892dad94fc27c0b583f594244ee1750751181d76ddc7e8837e423fa519"
+    },
+    {
+      "path": "logs/v2-ci-default.txt",
+      "size_bytes": 5342,
+      "sha256": "4c44cdca14ab976fee494067db7f0c03cfa4e85e829d0a8d540b6eb4238b8d97"
+    },
+    {
+      "path": "logs/v2-ci-internals.txt",
+      "size_bytes": 5006,
+      "sha256": "34b6776ca03bcd9e020ac20dfb9c1b73d10031f10635ad8bf2443b2a35d79751"
+    },
+    {
+      "path": "logs/v2-ci-lists.txt",
+      "size_bytes": 252,
+      "sha256": "017adb156990d68bb531864c257494bb536c1b0cc73437c5c746def3dbf9c3c1"
+    },
+    {
+      "path": "logs/v2-cli.txt",
+      "size_bytes": 670,
+      "sha256": "8f520de6949d134d0bd4587888b04ce5cae4cd1783e74f2b517c0cdfbe7e15cc"
+    },
+    {
+      "path": "logs/v2-clippy-all-targets-default.txt",
+      "size_bytes": 1656,
+      "sha256": "38bf35cd2d9eb5336008cbf171dd47bc3fda2e3dc81e177b20ad624bf0316935"
+    },
+    {
+      "path": "logs/v2-clippy-all-targets-internals.txt",
+      "size_bytes": 130,
+      "sha256": "65937250bd5002cee903dc003c3e8074489817a8487132ba730e91ba77ace4de"
+    },
+    {
+      "path": "logs/v2-clippy-lib-default.txt",
+      "size_bytes": 283,
+      "sha256": "d2e1c8eb15f568dcb78fc2ad0a972e40753bb5fbc8ca344eacc9e7ea1060fc85"
+    },
+    {
+      "path": "logs/v2-clippy-lib-internals.txt",
+      "size_bytes": 130,
+      "sha256": "1ee0e1d4842ae0bf01998d04db9dac5c9b555aefce60f605732431423515088c"
+    },
+    {
+      "path": "logs/v2-doc-default.txt",
+      "size_bytes": 196,
+      "sha256": "b64d48bfceb145bb040053462d8d6e449103590966e7823ef224d58f13872c66"
+    },
+    {
+      "path": "logs/v2-doc-internals.txt",
+      "size_bytes": 196,
+      "sha256": "6bf8d19ef33e62d45e5bbab6173fcedec3ee0b84f9aaf6a3814214d88432b1bf"
+    },
+    {
+      "path": "logs/v2-doc-pairs.txt",
+      "size_bytes": 5,
+      "sha256": "78cc7cf0ed365ba88157db0c8a9a001916a4c3626067abcc27f342ec742e1dcd"
+    },
+    {
+      "path": "logs/v2-doctest-default.txt",
+      "size_bytes": 2511,
+      "sha256": "1d164d98c8571b53345d6019a3d26cec99a06b0a40f21c04fc2b5960a9800716"
+    },
+    {
+      "path": "logs/v2-doctest-internals.txt",
+      "size_bytes": 2497,
+      "sha256": "8a40c3cc26cb3d9f915d065783a93d136a4ef1b2caf4a0be9800445674042bd5"
+    },
+    {
+      "path": "logs/v2-ffi.txt",
+      "size_bytes": 2960,
+      "sha256": "ea7a65e24a5f7159893745266ca1530440ff465cdbd24e4ccc2a87c0e3bf3d35"
+    },
+    {
+      "path": "logs/v2-fmt-retry.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/v2-fmt.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/v2-fnmetrics.txt",
+      "size_bytes": 1968,
+      "sha256": "e57a09aab975c5a15e0512c0401ec7b4dd6492358c72fe04f09702f9facc099c"
+    },
+    {
+      "path": "logs/v2-hash.txt",
+      "size_bytes": 1054,
+      "sha256": "d06939b907039129b62a6cf3299034dc03cbfd57be2ddd54331c53fd23b9dea3"
+    },
+    {
+      "path": "logs/v2-lib-default.txt",
+      "size_bytes": 18851,
+      "sha256": "199653849cf88d58282d7badd9cd44f9017f4eab1fc315111330ac0ae8b57a49"
+    },
+    {
+      "path": "logs/v2-lib-internals.txt",
+      "size_bytes": 17430,
+      "sha256": "e8444a53b13db85069823118922104b64dcc33b24c2541a938f27a416b699d74"
+    },
+    {
+      "path": "logs/v2-list-base-ci-default.txt",
+      "size_bytes": 3912,
+      "sha256": "3a9400ed4ebb49504e86fa84e4c74fb59539df68a427389872b32bc99a9ee1c2"
+    },
+    {
+      "path": "logs/v2-list-base-ci-internals.txt",
+      "size_bytes": 3958,
+      "sha256": "eba0b80b0f6c8d980e86a2c2dfc0a5e49d290c4eec76972e95e5ca309c04b959"
+    },
+    {
+      "path": "logs/v2-list-base-lib-default-retry.txt",
+      "size_bytes": 17695,
+      "sha256": "680ade9a372969fe876e9fbde0ee7e1f2c552516fd114a065d5c81881ada7689"
+    },
+    {
+      "path": "logs/v2-list-base-lib-default.txt",
+      "size_bytes": 10405,
+      "sha256": "ba904332b1de6eef458a8e30f46ed197a3c1fbd5fce29670c80fcb36e4a0e9d7"
+    },
+    {
+      "path": "logs/v2-list-base-lib-internals.txt",
+      "size_bytes": 16175,
+      "sha256": "9872b4ef09750d1192accbf816b5c8c96640af2c25f6da9f3c18c09fe8c5b069"
+    },
+    {
+      "path": "logs/v2-list-final-ci-default.txt",
+      "size_bytes": 3862,
+      "sha256": "f8b867e09f849a28a84d50ab94e5c8f322b39bb39755fd81a92c4e63ee02830a"
+    },
+    {
+      "path": "logs/v2-list-final-ci-internals.txt",
+      "size_bytes": 3904,
+      "sha256": "bf83c1ed60f0bcb76dc24f6d6fc77a5764373af7a92850b79581be3457f7e092"
+    },
+    {
+      "path": "logs/v2-list-final-lib-default.txt",
+      "size_bytes": 16115,
+      "sha256": "ad5eac47208d0133e7095a37cd0ebce707e9fed715dd95644c59422d55a79165"
+    },
+    {
+      "path": "logs/v2-list-final-lib-internals.txt",
+      "size_bytes": 16115,
+      "sha256": "cb8f2cd34a2b23d73baad849d0de5bddf67ea6c8ec55f12f3867822286f6d52f"
+    },
+    {
+      "path": "logs/v2-module-graph.txt",
+      "size_bytes": 8202,
+      "sha256": "32348097b034198501093293325eef54a3f888189b53e11defce889a46f9e0b7"
+    },
+    {
+      "path": "logs/v2-numeric-compare.txt",
+      "size_bytes": 91,
+      "sha256": "db238d1fb644dc660d491e57dbdb20bc72e508c0e5a207b5ba44daf204a198de"
+    },
+    {
+      "path": "logs/v2-parity.txt",
+      "size_bytes": 1815,
+      "sha256": "2cc04fc327323946a4e94b4ab598824dfd0d6051a5231a7fecb45b94a1eec80e"
+    },
+    {
+      "path": "logs/v2-redact-before.txt",
+      "size_bytes": 672,
+      "sha256": "1be3a203de23d673761eae3e8a7469b8a5bd8e9d469e11ffad04813f6bfeddb2"
+    },
+    {
+      "path": "logs/v2-references.txt",
+      "size_bytes": 15,
+      "sha256": "0f91ff966c89492da13ce48be1cab165e03794f09e743014c22e11362ef8fff2"
+    },
+    {
+      "path": "logs/v2-stream-parity.txt",
+      "size_bytes": 576,
+      "sha256": "93753e7e9a70db2d58687de5ad825e22300e4224a19889354a34fdc65d57a73e"
+    },
+    {
+      "path": "logs/v2-tools-unittest-workspace-temp.txt",
+      "size_bytes": 2145,
+      "sha256": "ed68d102506fde6bc1d73a0fed4e7405bbfb3a44507eefa73af5241e02e849a2"
+    },
+    {
+      "path": "logs/v2-tools-unittest.txt",
+      "size_bytes": 2166,
+      "sha256": "a2ce5ab34d0509e9c60c36295d2ecb137289b6a3d10eeb6bb992fef82c34e9d8"
+    },
+    {
+      "path": "logs/v3-aarch64-apple-darwin-clippy-all-targets-default.txt",
+      "size_bytes": 1478,
+      "sha256": "d455623f083eee091519a66da03144e549f711da9d5b82e7b81b9a8502a46a94"
+    },
+    {
+      "path": "logs/v3-aarch64-apple-darwin-clippy-all-targets-internals.txt",
+      "size_bytes": 130,
+      "sha256": "da76b98bf28589bda60cb6b790b1a2db2216424755fefdabc1eaa608dccb0ea0"
+    },
+    {
+      "path": "logs/v3-aarch64-apple-darwin-clippy-lib-default.txt",
+      "size_bytes": 219,
+      "sha256": "4ffac0a2e947263d63e54a9202b95d247ab370c27ff6b243c6527d58f285f16f"
+    },
+    {
+      "path": "logs/v3-aarch64-apple-darwin-clippy-lib-internals.txt",
+      "size_bytes": 130,
+      "sha256": "748e863a6f2f8a2c8dec3298ec845c5d18aa672919dc401690d6cc8e7acea2e0"
+    },
+    {
+      "path": "logs/v3-aarch64-unknown-linux-gnu-clippy-all-targets-default.txt",
+      "size_bytes": 1744,
+      "sha256": "3043345b10dd3b5e9c867f0f0d7fd2195206746060756d25ab8a466deb2bd0d3"
+    },
+    {
+      "path": "logs/v3-aarch64-unknown-linux-gnu-clippy-all-targets-internals.txt",
+      "size_bytes": 130,
+      "sha256": "1bfe221af55955da2bf7b27020e8a07c067cfbf7e3f7a629c3a4365d632ac62f"
+    },
+    {
+      "path": "logs/v3-aarch64-unknown-linux-gnu-clippy-lib-default.txt",
+      "size_bytes": 284,
+      "sha256": "e200ca44b01ef2191b9b7f78c608e1b0fa692c6c26aac600c3bf997eae6f2d03"
+    },
+    {
+      "path": "logs/v3-aarch64-unknown-linux-gnu-clippy-lib-internals.txt",
+      "size_bytes": 130,
+      "sha256": "2bc277f611fb972052434acecde84b347a5340149befca2426bddeb2d7ee7550"
+    },
+    {
+      "path": "logs/v3-base-riscv-all-default.txt",
+      "size_bytes": 6972,
+      "sha256": "ed29f1dfb0feb3d9cfdbb70f90cc874d1e781c01d80eaaf4c2a565243b44e0b6"
+    },
+    {
+      "path": "logs/v3-base-riscv-all-internals.txt",
+      "size_bytes": 5359,
+      "sha256": "5cbece0fda96ce29b38ccb0eeb268c9ef24151c499d0a5dfc73f358fe49b781b"
+    },
+    {
+      "path": "logs/v3-base-riscv-json-default.txt",
+      "size_bytes": 98384,
+      "sha256": "2bbfc4917af28b9590b6779b92ff651c2819cca50543b1fe3924030746cc6332"
+    },
+    {
+      "path": "logs/v3-base-riscv-json-internals.txt",
+      "size_bytes": 108016,
+      "sha256": "18ae08bf6921eb88d5962477922cc047cd8137b313520e54630ef0a98c9b48c1"
+    },
+    {
+      "path": "logs/v3-base-riscv-lib-default.txt",
+      "size_bytes": 288,
+      "sha256": "0c4326129b8a136fa5af2088bc8d1854b825a2b487b07c12611b6f7446aab05d"
+    },
+    {
+      "path": "logs/v3-base-riscv-lib-internals.txt",
+      "size_bytes": 134,
+      "sha256": "1e88be9be620fd65016a4ba05ad76a83d45738f80261df18bad819fe94e9aa7d"
+    },
+    {
+      "path": "logs/v3-early-diagnostics-compare.txt",
+      "size_bytes": 469,
+      "sha256": "76a369ffc295d73670e5b2146ad739fa6479e902039924ba60e75fd393e76c61"
+    },
+    {
+      "path": "logs/v3-ffi-cross.txt",
+      "size_bytes": 195,
+      "sha256": "53f68dd083a033624e3a880cd2d98406a7e926470d939c5497dec29938402c56"
+    },
+    {
+      "path": "logs/v3-final-riscv-all-default.txt",
+      "size_bytes": 6702,
+      "sha256": "a2e800b36baf2cd525def1667b9e69abb2eb32da076f0df1b5f458fb62ecf465"
+    },
+    {
+      "path": "logs/v3-final-riscv-all-internals.txt",
+      "size_bytes": 5355,
+      "sha256": "645bcb6da6a69a8d5ba34ae0bb40dd00e3472a757d06e0e9bb2cc48cb400312d"
+    },
+    {
+      "path": "logs/v3-final-riscv-json-default.txt",
+      "size_bytes": 98056,
+      "sha256": "6a4f3e1100e5ae2e93da96085e522ca77ef0cf5bc0cfa37ede687e771afae620"
+    },
+    {
+      "path": "logs/v3-final-riscv-json-internals.txt",
+      "size_bytes": 107506,
+      "sha256": "8d06f775064563b9bc645e09d9a2a518f47f0de6bf635f5be11de9563edc696d"
+    },
+    {
+      "path": "logs/v3-final-riscv-lib-default.txt",
+      "size_bytes": 219,
+      "sha256": "046816d9a7f99d353a3fe3c8b04f504430f2d82fc99b08d810539b6b055202df"
+    },
+    {
+      "path": "logs/v3-final-riscv-lib-internals.txt",
+      "size_bytes": 130,
+      "sha256": "b7c86b43c3c6190e297c12f8c0b1ebf5e4db8b07309c0e29b74144174f820204"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-apple-darwin-default-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-apple-darwin-default-retry2.txt",
+      "size_bytes": 1478,
+      "sha256": "8efde662930e853dd36fc3ed5d0e0932cffd320cc63842e3753bb43fbd795b8f"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-apple-darwin-default.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-apple-darwin-internals-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-apple-darwin-internals-retry2.txt",
+      "size_bytes": 130,
+      "sha256": "e957b6745d504d114ed0a7448ea574333a6ffd691b6c78f5955a55506c3537e3"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-apple-darwin-internals.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-unknown-linux-gnu-default-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-unknown-linux-gnu-default-retry2.txt",
+      "size_bytes": 1744,
+      "sha256": "730825c121ab2102a9a4849fc5368cf36d89eed5bc35168dcf9da010796d238f"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-unknown-linux-gnu-default.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-unknown-linux-gnu-internals-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-unknown-linux-gnu-internals-retry2.txt",
+      "size_bytes": 130,
+      "sha256": "dbb2270e17ceb04611b2271aef66dbf6b59a11a615af587146e6f5f8e95035a6"
+    },
+    {
+      "path": "logs/v3-msrv-aarch64-unknown-linux-gnu-internals.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v3-msrv-ffi-aarch64-unknown-linux-gnu-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-ffi-aarch64-unknown-linux-gnu-retry2.txt",
+      "size_bytes": 349,
+      "sha256": "d777702c3a28bd1eeafbbcface857abc55a0726e0dc349d6c6cabf907c9949e5"
+    },
+    {
+      "path": "logs/v3-msrv-ffi-aarch64-unknown-linux-gnu.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v3-msrv-ffi-native-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-ffi-native-retry2.txt",
+      "size_bytes": 331,
+      "sha256": "aa1a15796be8d9900c925ae1ab695d9b510fec4e2ba0e89acd7e2ccc93da0fbd"
+    },
+    {
+      "path": "logs/v3-msrv-ffi-native.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v3-msrv-native-default-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-native-default-retry2.txt",
+      "size_bytes": 437,
+      "sha256": "905dda9a4cd7e201575e210f484ca954f4b6b1ec2fb14f114bce39488b711582"
+    },
+    {
+      "path": "logs/v3-msrv-native-default-retry3.txt",
+      "size_bytes": 442,
+      "sha256": "194225827cd66bbb23af40b997b779712b433edf7f114176cafd2674f9d936ba"
+    },
+    {
+      "path": "logs/v3-msrv-native-default.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v3-msrv-native-internals-retry.txt",
+      "size_bytes": 178,
+      "sha256": "5f18bcb4475eb76b0b6d4b62498f74c01be46bf7ef758efd6098cde433619c7c"
+    },
+    {
+      "path": "logs/v3-msrv-native-internals-retry2.txt",
+      "size_bytes": 174,
+      "sha256": "2ed1e790e93875eb164fa4be219bc39547d9d8215c6f817b6f8e980fddcc7b3b"
+    },
+    {
+      "path": "logs/v3-msrv-native-internals.txt",
+      "size_bytes": 176,
+      "sha256": "b8c12382e3c2b1ffef31d02e43593a14eb51373b3da59a748e2a20c7806a7632"
+    },
+    {
+      "path": "logs/v7-mutation-diff.txt",
+      "size_bytes": 531,
+      "sha256": "158de9312f09043bc437bc0ae81bd0ca986d3f5256138c27461bbb3ae4d9e3da"
+    },
+    {
+      "path": "logs/v7-mutation-test.txt",
+      "size_bytes": 21036,
+      "sha256": "ffc4723fe37430f3c383df4b6e58bfb8dc3edcf316358537f9cbe57673084fd1"
+    },
+    {
+      "path": "logs/worktree-base.txt",
+      "size_bytes": 2902,
+      "sha256": "3eef3bb3bdb5c1aad044f023e94c2159b9644f28c018db2c82f9970c52623842"
+    },
+    {
+      "path": "logs/worktree-d1.txt",
+      "size_bytes": 3022,
+      "sha256": "3cda655bcba214f102536eecb554f6ebbce1d7b24a7e69d3d4744d015c348b17"
+    },
+    {
+      "path": "logs/worktree-dpre.txt",
+      "size_bytes": 2929,
+      "sha256": "9601d43ffb42fa6d541c08cbbced1e04586f174e3c5e90010a07b59099742a2d"
+    },
+    {
+      "path": "logs/worktree-mutation.txt",
+      "size_bytes": 2969,
+      "sha256": "a24b9ae2e1a1ac2d7279cb1cf001013d7de3cc36e3243a052b98317c749ff8ea"
+    },
+    {
+      "path": "manual-path-audit.json",
+      "size_bytes": 377,
+      "sha256": "0eb6bb7671623e72f52908cc62f2a583d09bca085641fd94a4c3fb9f6db084d4"
+    },
+    {
+      "path": "matrix-coverage.json",
+      "size_bytes": 2906,
+      "sha256": "5f8b3e5d42061749a35861a63170044de2edb48a57253818ea82d71d333d14b6"
+    },
+    {
+      "path": "report.md",
+      "size_bytes": 18103,
+      "sha256": "092d43986ba77443d98cb5461f9ae3847a5687267b17824fc8a091d13a3d8f0f"
+    },
+    {
+      "path": "report.zh-TW.md",
+      "size_bytes": 15479,
+      "sha256": "2fc45aa0b0d77e7e7e012a7a43ba729652c7ac62a0ddd0a0b2e11027d5b3077f"
+    },
+    {
+      "path": "static-kernel-base-fnmetrics.log",
+      "size_bytes": 1941,
+      "sha256": "17cee1816a28ed1dd19af603abda393e9fec9679d4b527076f19cb8776b1e1f7"
+    },
+    {
+      "path": "static-kernel-base-metrics.json",
+      "size_bytes": 326949,
+      "sha256": "9b3d35f99eb482f72e9abd80e856b2b8ba9a78962e94975d93a403784f414474"
+    },
+    {
+      "path": "static-kernel-commands.jsonl",
+      "size_bytes": 2420,
+      "sha256": "52cbc8920e473284a03dd0a74394f86cb06c57f3996949bc8d2abcf0322e2dc6"
+    },
+    {
+      "path": "static-kernel-final-fnmetrics.log",
+      "size_bytes": 1941,
+      "sha256": "bb5916075dca4af8c343b2600d6f7fdcf3ac716ce5ca68b08e693eb3a7ee5e56"
+    },
+    {
+      "path": "static-kernel-final-metrics.json",
+      "size_bytes": 330187,
+      "sha256": "ae068af46e1885fce9116d564826392da2baf77059d4a2f5bb6592903ef247ad"
+    },
+    {
+      "path": "static-kernel-metrics-comparison.json",
+      "size_bytes": 13666,
+      "sha256": "97875beecc3996cd2f173842623c17051373e8eac080e86722483128b27eb9f5"
+    },
+    {
+      "path": "static-kernel-metrics-comparison.log",
+      "size_bytes": 5983,
+      "sha256": "c153a2554906959cf7b6f3a09ffb768a39763d959cebc7bc27c104a06b19a38c"
+    },
+    {
+      "path": "static-kernel-metrics.py",
+      "size_bytes": 2227,
+      "sha256": "e8bfc8e9f5841612ff733bf873e5b9151778c7ab81a21a25f0046eb7df32ec9b"
+    },
+    {
+      "path": "static-kernel.md",
+      "size_bytes": 26247,
+      "sha256": "3e211eb58d97ef285ad26cfc5f73589397b5627be8ffffef1020a55f8686cc59"
+    },
+    {
+      "path": "static-kernel.zh-TW.md",
+      "size_bytes": 25257,
+      "sha256": "da4ffc279439c844fe029907d36ca30242a446ddebbbeb981006eff594611ac8"
+    },
+    {
+      "path": "static-predictions-commands.jsonl",
+      "size_bytes": 5399,
+      "sha256": "2559caf10e4da283c632e824c80f546dc3dd1e810451a8ad55f1b788a803f7e4"
+    },
+    {
+      "path": "static-predictions.md",
+      "size_bytes": 28180,
+      "sha256": "539ee0d707303166437dba1efc25b12cfb4d7f24d4021ff93e7a5fe256878b97"
+    },
+    {
+      "path": "static-predictions.zh-TW.md",
+      "size_bytes": 27465,
+      "sha256": "a65dde6084a369cd9d4defca2f35ca0b099a1b06a8b1118da13ec53fff393642"
+    },
+    {
+      "path": "user-only-checks.md",
+      "size_bytes": 3588,
+      "sha256": "966ac718578644b34b91607ef85b07068202e7e5dd200472b1ea250352c50aa5"
+    },
+    {
+      "path": "v2-numeric-comparison.json",
+      "size_bytes": 2207,
+      "sha256": "4c02036d92d4375fbe21bd0a025087f5136728461e72fa4dfc444aece3630866"
+    },
+    {
+      "path": "v2-test-list-comparison.json",
+      "size_bytes": 128711,
+      "sha256": "cc04d99900ecaeabc08e9078eca7559488ee7c9be6994b777484085d24b4e5d8"
+    },
+    {
+      "path": "v3-riscv-diagnostics-comparison.json",
+      "size_bytes": 57689,
+      "sha256": "31c6a5c5f1c65a4b31a984983491c8a2b0e0c6b8bf748d507ee1c5a49d454370"
+    },
+    {
+      "path": "v7-mutation-results.json",
+      "size_bytes": 861,
+      "sha256": "3ece7fbc3ffa3fb754a7b44aac0260dfe566dcf58a319a5b69664c80ed877883"
+    },
+    {
+      "path": "v7-mutation.diff",
+      "size_bytes": 531,
+      "sha256": "158de9312f09043bc437bc0ae81bd0ca986d3f5256138c27461bbb3ae4d9e3da"
+    },
+    {
+      "path": "verify_d.py",
+      "size_bytes": 12443,
+      "sha256": "91273866080c4cd25be3c1d661a5fd9b39e57a6a9669b95dbf5813e78ea64b27"
+    }
+  ]
+}

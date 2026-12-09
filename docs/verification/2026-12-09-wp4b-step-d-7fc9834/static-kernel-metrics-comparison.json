@@ -1,0 +1,552 @@
+{
+  "file_metrics": [
+    {
+      "file": "soneflow/src/simd/mod.rs",
+      "non_test_lines_before": 28,
+      "non_test_lines_after": 50,
+      "product_functions_before": 5,
+      "product_functions_after": 6
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/levels.rs",
+      "non_test_lines_before": 98,
+      "non_test_lines_after": 100,
+      "product_functions_before": 10,
+      "product_functions_after": 10
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/mod.rs",
+      "non_test_lines_before": 15,
+      "non_test_lines_after": 15,
+      "product_functions_before": 0,
+      "product_functions_after": 0
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "non_test_lines_before": 149,
+      "non_test_lines_after": 249,
+      "product_functions_before": 15,
+      "product_functions_after": 20
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+      "non_test_lines_before": 213,
+      "non_test_lines_after": 213,
+      "product_functions_before": 21,
+      "product_functions_after": 21
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/test_counters.rs",
+      "non_test_lines_before": 266,
+      "non_test_lines_after": 266,
+      "product_functions_before": 0,
+      "product_functions_after": 0
+    },
+    {
+      "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+      "non_test_lines_before": 48,
+      "non_test_lines_after": 43,
+      "product_functions_before": 3,
+      "product_functions_after": 3
+    },
+    {
+      "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+      "non_test_lines_before": 244,
+      "non_test_lines_after": 244,
+      "product_functions_before": 22,
+      "product_functions_after": 22
+    },
+    {
+      "file": "soneflow/src/zwtv/nonlinear_decay/scalar.rs",
+      "non_test_lines_before": 197,
+      "non_test_lines_after": 197,
+      "product_functions_before": 18,
+      "product_functions_after": 18
+    },
+    {
+      "file": "soneflow/src/zwtv/simd_common.rs",
+      "non_test_lines_before": 32,
+      "non_test_lines_after": 32,
+      "product_functions_before": 4,
+      "product_functions_after": 4
+    },
+    {
+      "file": "soneflow/src/zwtv/stream/containment_tests.rs",
+      "non_test_lines_before": 24,
+      "non_test_lines_after": 24,
+      "product_functions_before": 0,
+      "product_functions_after": 0
+    },
+    {
+      "file": "soneflow/src/zwtv/stream/mod.rs",
+      "non_test_lines_before": 289,
+      "non_test_lines_after": 289,
+      "product_functions_before": 23,
+      "product_functions_after": 23
+    },
+    {
+      "file": "soneflow/src/zwtv/stream/reference.rs",
+      "non_test_lines_before": 36,
+      "non_test_lines_after": 36,
+      "product_functions_before": 4,
+      "product_functions_after": 4
+    },
+    {
+      "file": "soneflow/src/zwtv/third_octave_levels/mod.rs",
+      "non_test_lines_before": 59,
+      "non_test_lines_after": 55,
+      "product_functions_before": 3,
+      "product_functions_after": 3
+    },
+    {
+      "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+      "non_test_lines_before": 347,
+      "non_test_lines_after": 347,
+      "product_functions_before": 35,
+      "product_functions_after": 35
+    }
+  ],
+  "totals": {
+    "before": {
+      "all": 1429,
+      "product": 707
+    },
+    "after": {
+      "all": 1443,
+      "product": 713
+    }
+  },
+  "batch_levels": [
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_checked",
+      "start": 16,
+      "end": 41,
+      "cc": 7.0,
+      "ploc": 26.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "<anonymous>",
+      "start": 25,
+      "end": 25,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_cold_replay",
+      "start": 46,
+      "end": 57,
+      "cc": 1.0,
+      "ploc": 12.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_fast",
+      "start": 61,
+      "end": 109,
+      "cc": 6.0,
+      "ploc": 49.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_checked_with_hooks",
+      "start": 122,
+      "end": 156,
+      "cc": 9.0,
+      "ploc": 35.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "<anonymous>",
+      "start": 140,
+      "end": 140,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_checked_from_snapshot",
+      "start": 162,
+      "end": 196,
+      "cc": 8.0,
+      "ploc": 35.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "<anonymous>",
+      "start": 175,
+      "end": 175,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_cold_replay_from_snapshot",
+      "start": 202,
+      "end": 225,
+      "cc": 1.0,
+      "ploc": 24.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_cold_replay_reconstruct",
+      "start": 231,
+      "end": 243,
+      "cc": 1.0,
+      "ploc": 13.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels_fast_with_hooks",
+      "start": 248,
+      "end": 384,
+      "cc": 18.0,
+      "ploc": 128.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "<anonymous>",
+      "start": 289,
+      "end": 289,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "levels",
+      "start": 387,
+      "end": 419,
+      "cc": 5.0,
+      "ploc": 33.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+      "name": "<anonymous>",
+      "start": 397,
+      "end": 397,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_checked",
+      "start": 18,
+      "end": 42,
+      "cc": 7.0,
+      "ploc": 23.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "<anonymous>",
+      "start": 29,
+      "end": 29,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_cold_replay",
+      "start": 47,
+      "end": 58,
+      "cc": 1.0,
+      "ploc": 12.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_fast",
+      "start": 62,
+      "end": 111,
+      "cc": 6.0,
+      "ploc": 46.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_checked_with_hooks",
+      "start": 125,
+      "end": 158,
+      "cc": 9.0,
+      "ploc": 32.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "<anonymous>",
+      "start": 145,
+      "end": 145,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_checked_from_snapshot",
+      "start": 164,
+      "end": 199,
+      "cc": 8.0,
+      "ploc": 35.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "<anonymous>",
+      "start": 181,
+      "end": 181,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_cold_replay_from_snapshot",
+      "start": 205,
+      "end": 217,
+      "cc": 1.0,
+      "ploc": 13.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_cold_replay_reconstruct",
+      "start": 223,
+      "end": 241,
+      "cc": 1.0,
+      "ploc": 18.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels_fast_with_hooks",
+      "start": 246,
+      "end": 371,
+      "cc": 18.0,
+      "ploc": 112.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "<anonymous>",
+      "start": 289,
+      "end": 289,
+      "cc": 1.0,
+      "ploc": 1.0,
+      "test": true
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+      "name": "levels",
+      "start": 381,
+      "end": 416,
+      "cc": 4.0,
+      "ploc": 36.0,
+      "test": false
+    }
+  ],
+  "specified_functions": {
+    "before": [
+      {
+        "file": "soneflow/src/simd/mod.rs",
+        "name": "neon_available",
+        "start": 34,
+        "end": 36,
+        "sloc": 3.0,
+        "ploc": 3.0,
+        "lloc": 0.0,
+        "cc": 1.0,
+        "cog": 0.0,
+        "nargs": 0.0,
+        "nexits": 1.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/batch_checked/levels.rs",
+        "name": "levels_with_backend",
+        "start": 300,
+        "end": 358,
+        "sloc": 59.0,
+        "ploc": 58.0,
+        "lloc": 17.0,
+        "cc": 11.0,
+        "cog": 10.0,
+        "nargs": 9.0,
+        "nexits": 2.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+        "name": "nonlinear_with_backend",
+        "start": 165,
+        "end": 239,
+        "sloc": 75.0,
+        "ploc": 72.0,
+        "lloc": 20.0,
+        "cc": 10.0,
+        "cog": 5.0,
+        "nargs": 12.0,
+        "nexits": 3.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+        "name": "nl_loudness_with",
+        "start": 46,
+        "end": 54,
+        "sloc": 9.0,
+        "ploc": 9.0,
+        "lloc": 3.0,
+        "cc": 2.0,
+        "cog": 1.0,
+        "nargs": 4.0,
+        "nexits": 2.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+        "name": "advance_sample_checked",
+        "start": 393,
+        "end": 431,
+        "sloc": 39.0,
+        "ploc": 38.0,
+        "lloc": 18.0,
+        "cc": 14.0,
+        "cog": 24.0,
+        "nargs": 5.0,
+        "nexits": 3.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/third_octave_levels/mod.rs",
+        "name": "third_octave_levels_with_mode_and_backend",
+        "start": 53,
+        "end": 65,
+        "sloc": 13.0,
+        "ploc": 13.0,
+        "lloc": 3.0,
+        "cc": 2.0,
+        "cog": 1.0,
+        "nargs": 3.0,
+        "nexits": 2.0,
+        "test": false
+      }
+    ],
+    "after": [
+      {
+        "file": "soneflow/src/simd/mod.rs",
+        "name": "neon_available",
+        "start": 33,
+        "end": 42,
+        "sloc": 10.0,
+        "ploc": 10.0,
+        "lloc": 2.0,
+        "cc": 1.0,
+        "cog": 0.0,
+        "nargs": 0.0,
+        "nexits": 1.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/simd/mod.rs",
+        "name": "use_simd",
+        "start": 76,
+        "end": 89,
+        "sloc": 14.0,
+        "ploc": 14.0,
+        "lloc": 3.0,
+        "cc": 1.0,
+        "cog": 0.0,
+        "nargs": 0.0,
+        "nexits": 1.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/batch_checked/levels.rs",
+        "name": "levels_with_backend",
+        "start": 304,
+        "end": 363,
+        "sloc": 60.0,
+        "ploc": 58.0,
+        "lloc": 17.0,
+        "cc": 11.0,
+        "cog": 10.0,
+        "nargs": 9.0,
+        "nexits": 2.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+        "name": "nonlinear_with_backend",
+        "start": 165,
+        "end": 239,
+        "sloc": 75.0,
+        "ploc": 72.0,
+        "lloc": 20.0,
+        "cc": 10.0,
+        "cog": 5.0,
+        "nargs": 12.0,
+        "nexits": 3.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+        "name": "nl_loudness_with",
+        "start": 42,
+        "end": 50,
+        "sloc": 9.0,
+        "ploc": 7.0,
+        "lloc": 2.0,
+        "cc": 2.0,
+        "cog": 1.0,
+        "nargs": 4.0,
+        "nexits": 2.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+        "name": "advance_sample_checked",
+        "start": 393,
+        "end": 431,
+        "sloc": 39.0,
+        "ploc": 38.0,
+        "lloc": 18.0,
+        "cc": 14.0,
+        "cog": 24.0,
+        "nargs": 5.0,
+        "nexits": 3.0,
+        "test": false
+      },
+      {
+        "file": "soneflow/src/zwtv/third_octave_levels/mod.rs",
+        "name": "third_octave_levels_with_mode_and_backend",
+        "start": 48,
+        "end": 62,
+        "sloc": 15.0,
+        "ploc": 13.0,
+        "lloc": 3.0,
+        "cc": 2.0,
+        "cog": 1.0,
+        "nargs": 3.0,
+        "nexits": 2.0,
+        "test": false
+      }
+    ]
+  }
+}

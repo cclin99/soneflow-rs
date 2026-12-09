@@ -1,0 +1,70 @@
+commit 7fc9834772d546db5857fb873a4d004b2d08ce08
+Author:     <COMMIT_AUTHOR>
+AuthorDate: Wed Dec 9 17:17:09 2026 +0800
+Commit:     <COMMIT_AUTHOR>
+CommitDate: Wed Dec 9 17:17:09 2026 +0800
+
+    feat(neon): detect NEON at run time and dispatch to it
+    
+    neon_available() now asks the CPU (is_aarch64_feature_detected!("neon"))
+    on aarch64 instead of returning false, so use_neon() and use_simd() pick
+    the NEON backend wherever it is present and set_force_scalar is off. The
+    module documentation no longer says the NEON backend is disabled.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit ac3d7611517dc8fba1959e1659c35d49c38de40b
+Author:     <COMMIT_AUTHOR>
+AuthorDate: Wed Dec 9 17:10:44 2026 +0800
+Commit:     <COMMIT_AUTHOR>
+CommitDate: Wed Dec 9 17:10:44 2026 +0800
+
+    refactor(simd): pick the automatic backend with an architecture-neutral use_simd
+    
+    crate::simd gains the crate-internal use_simd(): use_avx2() on x86_64,
+    use_neon() on aarch64, false elsewhere. Every product call site that chose
+    the automatic backend with use_avx2() now asks use_simd(): the batch
+    levels and nonlinear entries, ZwtvStream::new, the stream reference, and
+    the dispatching entries third_octave_levels_with_mode and
+    nl_loudness_with. The containment tests that loop over the automatic
+    backend do the same; tests that call the AVX2 kernel directly keep
+    use_avx2().
+    
+    third_octave_levels_with_mode_and_backend and nl_loudness_with now have
+    one SIMD branch for x86_64 and aarch64, reaching the kernel through a
+    function alias (third_octave_levels_simd, nl_loudness_simd), so their
+    NEON kernels and shells build for tests as well as for internals. The
+    x86_64 re-export of third_octave_levels_avx2 is internals-only, as on
+    aarch64. The unsafe calls in both module files now carry SAFETY comments,
+    so their file-level undocumented_unsafe_blocks expectations go.
+    
+    x86_64 behaviour is unchanged (use_simd() is use_avx2() there), and so is
+    aarch64's while neon_available() still returns false.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit 0d63bc522a9209852800601f96ef93bb0b0e6cf6
+Author:     <COMMIT_AUTHOR>
+AuthorDate: Wed Dec 9 17:07:32 2026 +0800
+Commit:     <COMMIT_AUTHOR>
+CommitDate: Wed Dec 9 17:07:32 2026 +0800
+
+    feat(neon): NEON batch levels behind the levels stage's single SIMD branch
+    
+    batch_checked/neon.rs gains the batch levels of a four-band group, the
+    twin of avx2.rs's levels driver: checked path, fast path, cold replay and
+    the test-only hook variants, with the same control flow, fault
+    coordinates and counter calls. The floating-point environment goes through
+    numeric_guard's UnitEnv (capture_unit_env, read_unit_env,
+    restore_unit_env) where avx2.rs reads and restores MXCSR; the snapshot
+    replay takes the snapshot struct whole instead of eight arguments.
+    
+    levels_with_backend picks the kernel through a simd_kernel alias (avx2 on
+    x86_64, neon on aarch64), one SIMD branch for both targets. The batch
+    levels counters record_simd, record_simd_fast_block and
+    record_simd_cold_replay now also build on aarch64.
+    
+    The automatic dispatch is unchanged: aarch64 still runs the scalar
+    backend unless a caller passes simd = true.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
