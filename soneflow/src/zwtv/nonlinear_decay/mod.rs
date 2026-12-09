@@ -20,7 +20,7 @@ mod avx2;
 mod neon;
 mod params;
 mod scalar;
-#[cfg(all(test, target_arch = "x86_64"))]
+#[cfg(all(test, any(target_arch = "x86_64", target_arch = "aarch64")))]
 mod simd_kernel_tests;
 
 #[cfg(target_arch = "x86_64")]

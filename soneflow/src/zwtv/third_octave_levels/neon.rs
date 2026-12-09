@@ -476,6 +476,23 @@ impl TolGroupState {
         out
     }
 
+    /// One persistent field as four lanes, lane 0 first; field numbers as in
+    /// `inject_raw_bits`.
+    #[cfg(test)]
+    pub(crate) fn field_lanes(&self, field: usize) -> [f64; 4] {
+        let bits = self.numeric_bits();
+        std::array::from_fn(|lane| f64::from_bits(bits[lane * 9 + field]))
+    }
+
+    /// Write one persistent field from four lanes, lane 0 first; field
+    /// numbers as in `inject_raw_bits`.
+    #[cfg(test)]
+    pub(crate) fn set_field_lanes(&mut self, field: usize, values: [f64; 4]) {
+        for (lane, value) in values.into_iter().enumerate() {
+            self.inject_raw_bits(lane, field, value.to_bits());
+        }
+    }
+
     /// # Safety
     /// Caller must ensure NEON is available.
     #[inline]
@@ -546,4 +563,23 @@ pub unsafe fn third_octave_levels_neon(sig: &[f64], mode: ParMode) -> (Vec<f64>,
         // SAFETY: the caller guarantees NEON.
         unsafe { tol_group_neon(sig, v, group, n_time) };
     })
+}
+
+/// The four lanes of a vector, lane 0 first.
+#[cfg(test)]
+pub(super) fn lanes(value: F64x4) -> [f64; 4] {
+    value.to_bits().map(f64::from_bits)
+}
+
+/// `check_lanes` on four lanes given as an array, lane 0 first.
+///
+/// # Safety
+/// Caller must ensure NEON is available.
+#[cfg(test)]
+#[target_feature(enable = "neon")]
+pub(super) unsafe fn check_lanes_of(
+    values: [f64; 4],
+    nonnegative: bool,
+) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
+    check_lanes(F64x4::from_array(values), nonnegative)
 }

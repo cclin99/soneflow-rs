@@ -3,11 +3,10 @@
 //! the name `simd_kernel` and build or read its vectors only as `[f64; 4]`
 //! arrays, lane 0 first.
 //!
-//! Compiled on x86_64 only for now, against the AVX2 kernel; the aarch64 NEON
-//! kernel joins through the same name.
+//! Compiled against the AVX2 kernel on x86_64 and the NEON kernel on aarch64.
 
-use super::avx2 as simd_kernel;
 use super::params::nl_coeffs;
+use super::simd_kernel;
 use crate::numeric_guard::test_env::require_simd_or_skip;
 use crate::numeric_guard::DomainFault;
 use simd_kernel::{from_lanes, lanes, NlConsts, NlGroupState};

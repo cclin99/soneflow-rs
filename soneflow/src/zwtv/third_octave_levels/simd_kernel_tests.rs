@@ -4,10 +4,9 @@
 //! `[f64; 4]` arrays, lane 0 first, and the floating-point environment only
 //! through `FpEnv`.
 //!
-//! Compiled on x86_64 only for now, against the AVX2 kernel; the aarch64 NEON
-//! kernel joins through the same name.
+//! Compiled against the AVX2 kernel on x86_64 and the NEON kernel on aarch64.
 
-use super::avx2 as simd_kernel;
+use super::simd_kernel;
 use crate::numeric_guard::test_env::{lanes_valid4, require_simd_or_skip, FpEnv};
 use crate::numeric_guard::{classify_nonnegative_bounded, DomainFault};
 use simd_kernel::{check_lanes_of, lanes, TolGroupState};

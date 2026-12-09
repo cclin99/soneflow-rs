@@ -347,3 +347,15 @@ unsafe fn nl_loudness_process4(
         }
     }
 }
+
+/// The four lanes of a vector, lane 0 first.
+#[cfg(test)]
+pub(super) fn lanes(value: F64x4) -> [f64; 4] {
+    value.to_bits().map(f64::from_bits)
+}
+
+/// A vector from four lanes, lane 0 first.
+#[cfg(test)]
+pub(super) fn from_lanes(values: [f64; 4]) -> F64x4 {
+    F64x4::from_bits(values.map(f64::to_bits))
+}
