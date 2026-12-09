@@ -19,7 +19,7 @@ FS = 48000.0
 
 # Frozen from the Rust dump, never invented:
 #   cd soneflow && cargo test --test py_contract_dump -- --ignored --nocapture
-# prints "py-contract sharpness: st=... tv=... tv_tail=...". Keyed like
+# prints "py-contract [auto] sharpness: st=... tv=... tv_tail=...". Keyed like
 # N_HASHES in test_smoke.py; a missing key, or HASH_GATE_DUMP_ONLY=1, only
 # prints the values. Linux values come from the CI dump on each runner; the
 # Windows value from the local machine that froze the Windows N hashes (CI's
@@ -29,8 +29,10 @@ S_HASHES = {
     # x86_64: AVX2 runtime dispatch
     ("linux", "x86_64"): (0x53172CB2126F1A2A, 0x0F4F4B11B38C76CC, 0xBAFEA9A5FE24CA9B),
     ("win32", "x86_64"): (0x53172CB2126F1A2A, 0xD0585E0A285103CE, 0x33E0CF164B92ACB9),
-    # aarch64: scalar backend
-    ("linux", "aarch64"): (0x53172CB2126F1A2A, 0x61A606992B5BAF90, 0x930C85E500FEE486),
+    # aarch64: NEON runtime dispatch, frozen from CI run 48286704905 (7fc9834);
+    # the scalar values frozen before NEON moved to
+    # soneflow/tests/py_contract_dump.rs
+    ("linux", "aarch64"): (0x53172CB2126F1A2A, 0x0F4F4B11B38C76CC, 0xBAFEA9A5FE24CA9B),
 }
 
 
