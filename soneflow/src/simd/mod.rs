@@ -1,12 +1,12 @@
 //! Runtime choice between a SIMD backend and the scalar backend.
 //!
-//! The SIMD backends are AVX2+FMA on x86_64 and NEON on aarch64. The NEON
-//! backend is not enabled yet: until it is, [`neon_available`] always returns
-//! `false` and aarch64 runs the scalar backend.
+//! The SIMD backends are AVX2+FMA on x86_64 and NEON on aarch64, each chosen
+//! at run time when the CPU supports it ([`avx2_available`],
+//! [`neon_available`]).
 //!
-//! The AVX2+FMA and scalar backends give the same results within the
-//! documented tolerances; the scalar one is the fallback on CPUs without the
-//! SIMD backend's features. Forcing it lets a caller test or benchmark the
+//! The SIMD and scalar backends give the same results within the documented
+//! tolerances; the scalar one is the fallback on CPUs without the SIMD
+//! backend's features. Forcing it lets a caller test or benchmark the
 //! fallback on any machine.
 
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -28,11 +28,17 @@ pub fn avx2_available() -> bool {
 }
 
 /// Whether this CPU supports NEON (detected at run time). Always `false` on
-/// targets other than aarch64. The NEON backend is not enabled yet, so this
-/// currently returns `false` on aarch64 too.
+/// targets other than aarch64.
 #[inline]
 pub fn neon_available() -> bool {
-    false
+    #[cfg(target_arch = "aarch64")]
+    {
+        std::arch::is_aarch64_feature_detected!("neon")
+    }
+    #[cfg(not(target_arch = "aarch64"))]
+    {
+        false
+    }
 }
 
 /// Force the scalar backend for the whole process (`true`), or return to
