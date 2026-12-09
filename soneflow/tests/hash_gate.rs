@@ -8,7 +8,8 @@ const FS: f64 = 48_000.0;
 
 // Frozen bitwise snapshots of (fnv1a(n), fnv1a(n_specific), fnv1a(time_axis))
 // for the synthetic signal below, one per backend, OS, architecture and
-// nonlinear-decay initialisation. Scalar and AVX2 differ in ULP because FMA rounds once; libm
+// nonlinear-decay initialisation. Scalar and the SIMD backends (AVX2, NEON)
+// differ in ULP (AVX2 because FMA rounds once); libm
 // (sin/powf/log10) differs in ULP across platforms as well. Each path must
 // stay bitwise-stable against its own snapshot (refactor invariance).
 //
@@ -22,7 +23,8 @@ const FS: f64 = 48_000.0;
 // via HASH_GATE_DUMP_ONLY=1 (see .github/workflows/ci.yml); a different dev
 // machine should re-freeze locally.
 //
-// aarch64 has the scalar backend only. Linux aarch64 (glibc) gives the Linux
+// aarch64 has two backends, scalar and NEON (the NEON values are frozen
+// further down). Linux aarch64 (glibc) gives the Linux
 // x86_64 scalar values bit for bit (2026-11-28 trial run on ubuntu-24.04-arm);
 // they are kept as constants of their own all the same. macOS libm differs
 // from glibc and has no frozen values: the gate prints them and asserts
@@ -57,7 +59,8 @@ const EXPECTED_SCALAR_MOSQITO_TAIL: (u64, u64, u64) =
 const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) =
     (0x3ddcf3034b61da04, 0x01eaa3bce1557cde, 0xf076bcb342595537);
 
-// Linux aarch64: scalar only (no AVX2 backend on this architecture).
+// Linux aarch64, the scalar values (forced scalar); the NEON values are
+// further down.
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
 const EXPECTED_SCALAR: (u64, u64, u64) =
     (0x924db9f750987806, 0x703fab1a5ecb2d74, 0xf076bcb342595537);
@@ -126,7 +129,8 @@ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
 const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) =
     (0x286a120386410eec, 0x43764069325e0d74, 0x5cc12bd5f92825d5);
 
-// Linux aarch64: scalar only.
+// Linux aarch64, the scalar value (forced scalar); the NEON value is further
+// down.
 #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
 const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
     (0x286a120386410eec, 0xb0f9cf54f62c5293, 0x2dcfe72dfcf50435);
@@ -304,8 +308,9 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
     }
     // aarch64, NEON guard after the scalar assertions: the scalar loudness
     // above and the scalar sharpness here are asserted before the guard can
-    // fail, so Linux aarch64 keeps asserting its frozen scalar values while
-    // NEON is not dispatched yet (WP4b steps B and C).
+    // fail, so Linux aarch64 asserts its frozen scalar values even when the
+    // NEON guard then fails (no NEON under REQUIRE_NEON), and a scalar drift
+    // is reported before any NEON drift.
     #[cfg(target_arch = "aarch64")]
     let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
     #[cfg(target_arch = "aarch64")]

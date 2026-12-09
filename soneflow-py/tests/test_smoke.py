@@ -26,7 +26,8 @@ FS = 48000.0
 # comparison into a dump, as for the Rust hash gate). time_axis is
 # bitwise-stable everywhere.
 # Keyed by (sys.platform, architecture): x86_64 dispatches to AVX2, aarch64
-# has the scalar backend only, so the two architectures differ on one OS.
+# to NEON. These are different backends, not guaranteed to give the same
+# values, so each architecture keeps its own entry on one OS.
 # linux/aarch64 holds the NEON values, frozen from the dump step of the
 # ubuntu-24.04-arm CI job in run 48286704905 (commit 7fc9834); the scalar
 # values frozen there before NEON (runs 46241729291 and 46242754769) moved to
