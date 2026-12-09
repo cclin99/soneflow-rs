@@ -67,11 +67,9 @@ pub(crate) unsafe fn lanes_valid(
 }
 
 /// aarch64 form of [`lanes_valid`]: lanes 0 and 1 in `lo`, lanes 2 and 3 in
-/// `hi`; the same exact all-lane success test with integer operations only.
-///
-/// WP4b step B: a shell that accepts every value and exists in test builds
-/// only, so the aarch64 tests of the predicate compile and fail on their
-/// rejection asserts. Step C replaces the body and drops the `test` limit.
+/// `hi`; the same exact all-lane success test. It reads the raw bits with
+/// integer operations only (no floating-point compare), so FPSR is neither
+/// read nor written and FZ cannot hide a negative subnormal.
 ///
 /// # Safety
 /// The caller must ensure NEON is available.
@@ -84,8 +82,39 @@ pub(crate) unsafe fn lanes_valid(
     nonnegative: bool,
     upper: f64,
 ) -> bool {
-    let _ = (lo, hi, nonnegative, upper);
-    true
+    use std::arch::aarch64::{vgetq_lane_u64, vorrq_u64};
+    let invalid = vorrq_u64(
+        invalid_lanes(lo, nonnegative, upper),
+        invalid_lanes(hi, nonnegative, upper),
+    );
+    (vgetq_lane_u64::<0>(invalid) | vgetq_lane_u64::<1>(invalid)) == 0
+}
+
+/// The x86_64 test of [`lanes_valid`] on two lanes, step for step: all ones
+/// in a lane that fails, zero in a lane that passes.
+#[cfg(all(test, target_arch = "aarch64"))]
+#[inline]
+#[target_feature(enable = "neon")]
+fn invalid_lanes(
+    value: std::arch::aarch64::float64x2_t,
+    nonnegative: bool,
+    upper: f64,
+) -> std::arch::aarch64::uint64x2_t {
+    use std::arch::aarch64::*;
+    let bits = vreinterpretq_s64_f64(value);
+    let zero = vdupq_n_s64(0);
+    let magnitude = vandq_s64(bits, vdupq_n_s64(i64::MAX));
+    let mut invalid = vcgtq_s64(magnitude, vdupq_n_s64(0x7fef_ffff_ffff_ffff));
+    if nonnegative {
+        let negative = vcgtq_s64(zero, bits);
+        let is_zero = vceqq_s64(magnitude, zero);
+        invalid = vorrq_u64(invalid, vbicq_u64(negative, is_zero));
+        invalid = vorrq_u64(
+            invalid,
+            vcgtq_s64(magnitude, vdupq_n_s64(upper.to_bits() as i64)),
+        );
+    }
+    invalid
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
