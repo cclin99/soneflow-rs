@@ -3,8 +3,10 @@
 //! This crate implements stationary (`loudness_zwst`) and time-varying
 //! (`loudness_zwtv`) loudness for calibrated 48 kHz pressure signals. The
 //! implementation follows the ISO 532-1 / Annex B validation path used by the
-//! repository golden data and uses AVX2+FMA dispatch for the time-varying
-//! filter bank when the host CPU supports it.
+//! repository golden data. The time-varying filter bank and nonlinear decay,
+//! in batch and in the stream, run on a SIMD backend chosen at run time when
+//! the host CPU supports it: AVX2+FMA on x86_64, NEON on aarch64 (see
+//! `soneflow::simd`; scalar otherwise).
 //!
 //! # Stationary example
 //!

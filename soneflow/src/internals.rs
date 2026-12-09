@@ -38,7 +38,7 @@ pub mod zwst {
     pub use crate::zwst::{loudness_zwst, noct_spectrum_rms, spec_to_db};
 }
 
-/// Time-varying pipeline stages, scalar and AVX2 variants, and stream internals.
+/// Time-varying pipeline stages, scalar, AVX2 and NEON variants, and stream internals.
 pub mod zwtv {
     pub use crate::zwtv::{
         loudness_zwtv, nonlinear_decay, stream, temporal_weighting, third_octave_levels,

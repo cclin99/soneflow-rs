@@ -1,6 +1,6 @@
 # Release 檢查清單
 
-> 對照／Pair: [English](RELEASE-CHECKLIST.md) · 來源：en · 同步 2026-12-05
+> 對照／Pair: [English](RELEASE-CHECKLIST.md) · 來源：en · 同步 2026-12-10
 
 發布 release 或公開 README 之前，請立即執行這份檢查清單。
 
@@ -12,7 +12,7 @@
 - [ ] 對照 release tag 與目前的 repository 設定，檢視 `THIRD_PARTY_NOTICES.md`、`CITATION.cff`、`SECURITY.md` 與社群範本。
 - [ ] 在正常的防毒保護啟用下，建置並掃描 release 的 DLL／靜態函式庫、wheel 與任何外掛套件；任何偵測都要記錄產品、版本、產出物 hash 與確切的建置指令。不得將停用防毒下的建置當作 release 證據。
 - [ ] 對 release 的每一個 `soneflow` rlib 執行 `llvm-objdump -d -r`（`target/release/deps/` 裡，建置過的每組 feature 各有一個 `libsoneflow-*.rlib`），確認每一個的 `init_mp1_table_rn` 裡都有 20 筆 `pow` 重定位（Windows COFF 要加 `-r` 才看得到；Linux ELF 的重定位型別不同）。`std::hint::black_box` 只是盡力而為，工具鏈升級後要用這一步重新確認編譯器沒有把這些 `pow` 在編譯期折掉。
-- [ ] 確認 release commit 的 CI 在兩個 aarch64 runner（`ubuntu-24.04-arm`、`macos-15`）上都是綠的，並確認 Linux aarch64 的 `hash_gate` 紀錄列出 scalar 的凍結值已斷言。
+- [ ] 確認 release commit 的 CI 在兩個 aarch64 runner（`ubuntu-24.04-arm`、`macos-15`）上都是綠的，並確認 Linux aarch64 的 `hash_gate` 紀錄逐字包含這兩行：`hash gate: asserted ["scalar", "scalar mosqito_tail", "neon", "neon mosqito_tail"]` 與 `sharpness hash gate: asserted ["scalar", "neon"]`。
 - [ ] 記得 macOS 沒有凍結的雜湊值（系統的 libm 與 glibc 不同）：`hash_gate` 與 Python 的 N 雜湊檢查在那裡只印出、不斷言，所以 macOS 的 job 是綠的不代表有逐位元的閘門。Linux aarch64 的 Python N 雜湊只從那個 runner 上的實際 dump 凍結（`cargo test --test py_contract_dump -- --ignored --nocapture`），不手填。
 - [ ] 為每個 release 產出物產生並發布 SHA-256 校驗值；smoke test 之前，先以這些校驗值驗證下載的產出物。
 - [ ] 確認僅限本機的檔案、壓縮檔、產生的 `data/`、憑證與機器特定路徑未被 stage。
