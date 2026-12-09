@@ -18,9 +18,13 @@ fn bench_signal() -> Vec<f64> {
         .collect()
 }
 
+/// The backend the automatic dispatch picks: `avx2`, `neon`, or, with
+/// neither (e.g. riscv64), `auto_scalar_fallback`.
 fn auto_dispatch_label() -> &'static str {
     if simd::avx2_available() {
         "avx2"
+    } else if simd::neon_available() {
+        "neon"
     } else {
         "auto_scalar_fallback"
     }
