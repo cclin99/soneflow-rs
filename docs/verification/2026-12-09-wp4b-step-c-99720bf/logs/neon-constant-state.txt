@@ -1,0 +1,5 @@
+soneflow/tests/hash_gate.rs:97:const EXPECTED_NEON: (u64, u64, u64) = (0, 0, 0);
+soneflow/tests/hash_gate.rs:99:const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
+soneflow/tests/hash_gate.rs:304:        if EXPECTED_NEON == (0, 0, 0) {
+soneflow/tests/hash_gate.rs:307:            assert_eq!(neon, EXPECTED_NEON, "neon backend hash drifted");
+soneflow/tests/hash_gate.rs:310:                neon_tail, EXPECTED_NEON_MOSQITO_TAIL,

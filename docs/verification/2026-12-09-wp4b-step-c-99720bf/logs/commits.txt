@@ -1,0 +1,5 @@
+99720bf1cff91ea4777c676b4a6398aa66ff7060 test(neon): compile the shared SIMD kernel tests on aarch64
+3658147d9bc0f019f54d534b2c21feb939e95668 feat(neon): NEON nonlinear-decay state for the stream and batch stages
+78ac7872adcaba73afc9e124651f13ce8e9055ef feat(neon): NEON filter-bank state behind the stream's single SIMD branch
+10e967227466e79d4e050dfd6db9c38a7f9846b5 feat(neon): integer-only lanes_valid on aarch64
+02c40c66083e2b4fc0d421e38b22759bada7de70 refactor(zwtv): move merge_fault to a module the SIMD kernels share

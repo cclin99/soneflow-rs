@@ -1,0 +1,664 @@
+## batch_checked/env_tests.rs:182 worker_environment_decides_each_batch_unit
+
+183:     let _restore = FpEnv::guard();
+186:     for &simd in fast_path_backends() {
+187:         let (qualified_out, qualified_counts) = run_in_worker(FpEnv::DEFAULT, &signal, &core, simd);
+189:             (FpEnv::DEFAULT.rounding(Rounding::Down), false),
+190:             (FpEnv::DEFAULT.rounding(Rounding::Up), false),
+191:             (FpEnv::DEFAULT.rounding(Rounding::TowardZero), false),
+194:         unqualified.push((FpEnv::UNQUALIFIED_NO_FLUSH, true));
+195:         if let Some(trap) = FpEnv::DEFAULT.trap_enabled() {
+199:             let (out, counts) = run_in_worker(env, &signal, &core, simd);
+201:             assert_paths(&counts, simd, false, &label);
+203:                 assert!(out == qualified_out, "{label}: output bits differ");
+206:         assert_paths(
+210:             &format!("worker {:#x}, simd={simd}", FpEnv::DEFAULT),
+217: /// the same environment (`checked_twin`). The signal decays into the
+## batch_checked/env_tests.rs:220 flushing_worker_takes_every_batch_fast_path_bit_exactly
+
+221:     let _restore = FpEnv::guard();
+224:     for &simd in fast_path_backends() {
+225:         let twin = FpEnv::FLUSH.checked_twin();
+226:         let (fast_out, fast_counts) = run_in_worker(FpEnv::FLUSH, &signal, &core, simd);
+227:         let (checked_out, checked_counts) = run_in_worker(twin, &signal, &core, simd);
+228:         assert_paths(
+232:             &format!("twin {twin:#x}, simd={simd}"),
+235:             assert!(fast == checked, "stage {stage} bits differ (simd={simd})");
+237:         assert_paths(
+241:             &format!("worker {:#x}, simd={simd}", FpEnv::FLUSH),
+## batch_checked/tests.rs:274 order1_batch_tol_dispatch_counters_and_precedence
+
+278:     let _restore = FpEnv::guard();
+284:     let backends = fast_path_backends();
+291:             FpEnv::DEFAULT,
+292:             FpEnv::DEFAULT.sticky_invalid(),
+293:             FpEnv::FLUSH,
+294:             FpEnv::FLUSH.sticky_invalid(),
+296:             let sink = Arc::new(test_counters::Sink::default());
+298:             let pool = rayon::ThreadPoolBuilder::new()
+306:             let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+307:             assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
+310:                 assert_eq!(c.simd_qualified, expected_units, "wcsr={wcsr:#06x}");
+311:                 assert_eq!(c.simd_unqualified, 0, "wcsr={wcsr:#06x}");
+313:                 assert_eq!(c.scalar_qualified, expected_units, "wcsr={wcsr:#06x}");
+314:                 assert_eq!(c.scalar_unqualified, 0, "wcsr={wcsr:#06x}");
+320:             Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+321:             Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
+322:             Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
+323:             Some(FpEnv::UNQUALIFIED_FLUSH),
+324:             Some(FpEnv::UNQUALIFIED_NO_FLUSH),
+325:             FpEnv::DEFAULT.trap_enabled(),
+328:             let sink = Arc::new(test_counters::Sink::default());
+330:             let pool = rayon::ThreadPoolBuilder::new()
+338:             let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+339:             assert!(
+345:                 assert_eq!(c.simd_qualified, 0, "wcsr={wcsr:#06x}");
+346:                 assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
+348:                 assert_eq!(c.scalar_qualified, 0, "wcsr={wcsr:#06x}");
+349:                 assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
+355:         // and assert worker 0 runs fast path exclusively while worker 1 runs R's checked loop.
+357:             let sink_q = Arc::new(test_counters::Sink::default());
+358:             let sink_u = Arc::new(test_counters::Sink::default());
+361:             let tid = std::sync::atomic::AtomicUsize::new(0);
+362:             let pool = rayon::ThreadPoolBuilder::new()
+367:                         FpEnv::DEFAULT.set();
+370:                         FpEnv::UNQUALIFIED_FLUSH.set();
+380:                 let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+381:                 assert!(res.is_ok(), "mixed worker pool failed: {res:?}");
+404:                 assert_eq!(
+408:                 assert_eq!(
+412:                 assert_eq!(
+416:                 assert_eq!(
+420:                 assert_eq!(
+431:             assert!(
+439:     let sink = Arc::new(test_counters::Sink::default());
+441:     FpEnv::DEFAULT.rounding(Rounding::TowardZero).set(); // caller non-RN
+442:     let bad_rate = ZwtvProcessor::new().process_with(&sig, 44100.0, FieldType::Free, NlInit::Zero);
+443:     assert!(matches!(
+448:         ZwtvProcessor::new().process_with(&sig[..100], 48000.0, FieldType::Free, NlInit::Zero);
+449:     assert!(matches!(
+453:     let bad_env = ZwtvProcessor::new().process_with(&sig, 48000.0, FieldType::Free, NlInit::Zero);
+454:     assert!(matches!(
+462:     assert_eq!(sink.snapshot(), test_counters::TolDispatchCounts::default());
+## batch_checked/tests.rs:466 order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore
+
+469:     let _restore = FpEnv::guard();
+470:     let backends = fast_path_backends();
+494:             FpEnv::DEFAULT,
+495:             FpEnv::DEFAULT.sticky_invalid(),
+496:             FpEnv::FLUSH,
+497:             FpEnv::FLUSH.sticky_invalid(),
+499:             let sink = Arc::new(test_counters::Sink::default());
+501:             let pool = rayon::ThreadPoolBuilder::new()
+509:             let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_simd));
+510:             assert!(res.is_ok(), "normal qualified {wcsr:#06x} failed: {res:?}");
+513:                 assert_eq!(c.simd_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
+514:                 assert_eq!(c.simd_cold_replays, 0, "wcsr={wcsr:#06x}");
+516:                 assert_eq!(c.scalar_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
+517:                 assert_eq!(c.scalar_cold_replays, 0, "wcsr={wcsr:#06x}");
+528:             let sink = Arc::new(test_counters::Sink::default());
+530:             let pool = rayon::ThreadPoolBuilder::new()
+533:                     FpEnv::DEFAULT.set();
+538:             let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_simd));
+539:             assert!(
+551:                 assert_eq!(c.simd_fast_blocks, expected_units, "{tag}");
+552:                 assert!(c.simd_cold_replays > 0, "{tag} expected cold_replays > 0");
+554:                 assert_eq!(c.scalar_fast_blocks, expected_units, "{tag}");
+555:                 assert!(c.scalar_cold_replays > 0, "{tag} expected cold_replays > 0");
+561:             FpEnv::DEFAULT,
+562:             FpEnv::DEFAULT.sticky_invalid(),
+563:             FpEnv::FLUSH,
+564:             FpEnv::FLUSH.sticky_invalid(),
+566:             let sink = Arc::new(test_counters::Sink::default());
+568:             let pool = rayon::ThreadPoolBuilder::new()
+578:                 let r = levels_with_backend(&sig_minnorm_tail, ParMode::Rayon, use_simd);
+579:                 let after = FpEnv::read();
+582:             assert!(
+594:             assert!(
+600:                 assert_eq!(c.simd_fast_blocks, expected_units);
+601:                 assert_eq!(c.simd_cold_replays, expected_units);
+603:                 assert_eq!(c.scalar_fast_blocks, expected_units);
+604:                 assert_eq!(c.scalar_cold_replays, expected_units);
+610:             Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+611:             Some(FpEnv::UNQUALIFIED_FLUSH),
+612:             Some(FpEnv::UNQUALIFIED_NO_FLUSH),
+613:             FpEnv::DEFAULT.trap_enabled(),
+616:             let sink = Arc::new(test_counters::Sink::default());
+618:             let pool = rayon::ThreadPoolBuilder::new()
+626:             let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_simd));
+627:             assert!(res.is_ok());
+630:                 assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
+631:                 assert_eq!(c.simd_fast_blocks, 0, "wcsr={wcsr:#06x}");
+632:                 assert_eq!(c.simd_cold_replays, 0, "wcsr={wcsr:#06x}");
+634:                 assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
+635:                 assert_eq!(c.scalar_fast_blocks, 0, "wcsr={wcsr:#06x}");
+636:                 assert_eq!(c.scalar_cold_replays, 0, "wcsr={wcsr:#06x}");
+## batch_checked/tests.rs:643 order5_batch_hooks_snapshots_due_cd_and_ie_case1
+
+646:     let _restore = FpEnv::guard();
+647:     let backends = fast_path_backends();
+662:         let pool1 = rayon::ThreadPoolBuilder::new()
+664:             .start_handler(|_| FpEnv::DEFAULT.set())
+680:                 let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_simd);
+684:             assert!(
+704:             let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_simd);
+708:         assert!(
+722:         let pool_daz = rayon::ThreadPoolBuilder::new()
+724:             .start_handler(|_| FpEnv::FLUSH.set())
+736:                 let r = levels_with_backend(&calm, ParMode::Rayon, use_simd);
+740:             assert!(
+757:                 FpEnv::DEFAULT,
+758:                 FpEnv::DEFAULT.sticky_div_by_zero(),
+759:                 FpEnv::FLUSH,
+760:                 FpEnv::FLUSH.sticky_div_by_zero(),
+762:                 let pool_ie = rayon::ThreadPoolBuilder::new()
+778:                     let res = levels_with_backend(&sig_ie, ParMode::Rayon, false);
+779:                     let after = FpEnv::read();
+783:                 assert!(matches!(
+792:                 assert!(
+801:         let run_nl = |init: NlInit| {
+818:                             CtxNlHooks::new(&hook_ctx, band, 4, true),
+830:                     CtxNlHooks::new(&hook_ctx, 20, 1, false),
+843:                     CtxNlHooks::new(&hook_ctx, band, 1, false),
+849:             batch_hooks::install_thread_schedule(Vec::new());
+851:             run_nl(NlInit::MosqitoTail);
+854:             run_nl(NlInit::Zero);
+858:             run_nl(NlInit::Zero);
+863:         assert!(
+871:         assert!(
+878:         assert!(
+882:         assert!(
+903:         assert!(tw_log.iter().any(|r| r.stage == 5 && r.index == 4 && r.due));
+904:         assert!(tw_log
+916:                             levels_with_backend(&calm, ParMode::Sequential, use_simd).map(|_| ())
+926:             assert!(
+933:         let pool_unq = rayon::ThreadPoolBuilder::new()
+935:             .start_handler(|_| FpEnv::UNQUALIFIED_FLUSH.set())
+940:             let r = levels_with_backend(&calm, ParMode::Rayon, use_simd);
+945:         assert_eq!(res_unq.1, 1);
+946:         assert!(matches!(
+959: /// `nonlinear_with_backend` (as section 1 goes through `levels_with_backend`),
+## batch_checked/tests.rs:1091 order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry
+
+1094:     let _restore = FpEnv::guard();
+1095:     let backends = fast_path_backends();
+1103:         for wcsr in [FpEnv::DEFAULT, FpEnv::FLUSH] {
+1104:             let sink = Arc::new(test_counters::Sink::default());
+1106:             let pool = rayon::ThreadPoolBuilder::new()
+1116:                 let nl = nonlinear_with_backend(
+1124:                 let mut loud = Vec::new();
+1125:                 let mut spec = Vec::new();
+1132:             assert!(res.is_ok(), "simd={use_simd} wcsr={wcsr:#06x}: {res:?}");
+1135:                 assert_eq!(c.nl_simd_qualified, 5, "avx2 NL 5 groups");
+1136:                 assert_eq!(c.nl_simd_unqualified, 0);
+1137:                 assert_eq!(c.nl_simd_fast_frames, 5 * n_time);
+1138:                 assert_eq!(c.nl_scalar_qualified, 1, "avx2 NL scalar tail band 20");
+1139:                 assert_eq!(c.nl_scalar_fast_frames, n_time);
+1141:                 assert_eq!(c.nl_scalar_qualified, 21, "scalar NL 21 bands");
+1142:                 assert_eq!(c.nl_scalar_unqualified, 0);
+1143:                 assert_eq!(c.nl_scalar_fast_frames, 21 * n_time);
+1145:             assert_eq!(
+1149:             assert_eq!(c.slopes_unqualified, 0);
+1150:             assert_eq!(c.slopes_unqual_validated, 0);
+1151:             assert_eq!(c.tw_qualified, 1);
+1152:             assert_eq!(c.tw_unqualified, 0);
+1153:             assert_eq!(c.tw_fast_frames, n_time);
+1160:         let sink = Arc::new(test_counters::Sink::default());
+1162:         let pool = rayon::ThreadPoolBuilder::new()
+1165:                 FpEnv::UNQUALIFIED_FLUSH.set();
+1171:             let nl = nonlinear_with_backend(
+1179:             let mut loud = Vec::new();
+1180:             let mut spec = Vec::new();
+1186:         assert!(res.is_ok());
+1189:             assert_eq!(c.nl_simd_qualified, 0);
+1190:             assert_eq!(c.nl_simd_unqualified, 5);
+1191:             assert_eq!(c.nl_simd_fast_frames, 0);
+1192:             assert_eq!(c.nl_scalar_unqualified, 1);
+1193:             assert_eq!(c.nl_scalar_fast_frames, 0);
+1195:             assert_eq!(c.nl_scalar_qualified, 0);
+1196:             assert_eq!(c.nl_scalar_unqualified, 21);
+1197:             assert_eq!(c.nl_scalar_fast_frames, 0);
+1199:         assert_eq!(c.slopes_qualified, 0);
+1200:         assert_eq!(c.slopes_unqualified, 50);
+1201:         assert_eq!(c.slopes_unqual_validated, 50);
+1202:         assert_eq!(c.tw_qualified, 0);
+1203:         assert_eq!(c.tw_unqualified, 1);
+1204:         assert_eq!(c.tw_fast_frames, 0);
+1209:         let pool = rayon::ThreadPoolBuilder::new()
+1211:             .start_handler(|_| FpEnv::DEFAULT.set())
+1217:             nonlinear_with_backend(
+1226:         assert!(
+1246:         assert!(matches!(
+1256:         assert!(matches!(
+1266:         assert!(matches!(
+1279:         let pool_daz = rayon::ThreadPoolBuilder::new()
+1281:             .start_handler(|_| FpEnv::FLUSH.set())
+1287:         assert!(pool_daz.install(|| temporal(&neg_zero_vals)).is_ok());
+1288:         assert!(matches!(
+1299:             assert!(pool_daz
+1300:                 .install(|| nonlinear_with_backend(
+1311:             assert!(matches!(
+1312:                 pool_daz.install(|| nonlinear_with_backend(
+## stream/env_tests.rs:84 flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly
+
+85:     let _restore = FpEnv::guard();
+87:     let checked_env = FpEnv::UNQUALIFIED_FLUSH; // FZ and DN
+88:     for &simd in fast_path_backends() {
+89:         let fast = run_stream_in(FpEnv::FLUSH, simd, &signal, true);
+90:         let checked = run_stream_in(checked_env, simd, &signal, true);
+91:         assert_eq!(
+95:         assert_eq!(
+99:         assert_eq!(
+101:             FpEnv::FLUSH,
+104:         assert_eq!(checked.env_after_pushes, checked_env, "simd={simd}");
+105:         assert_eq!(
+109:         assert_eq!(
+113:         assert_eq!(
+## stream/env_tests.rs:127 default_nan_caller_falls_back_with_unchanged_bits
+
+128:     let _restore = FpEnv::guard();
+130:     let dn = FpEnv::UNQUALIFIED_NO_FLUSH; // DN alone
+131:     for &simd in fast_path_backends() {
+132:         let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, true);
+133:         let with_dn = run_stream_in(dn, simd, &signal, true);
+134:         assert_eq!(
+138:         assert_eq!(
+142:         assert_eq!(
+146:         assert_eq!(
+150:         assert_eq!(
+154:         assert_eq!(
+## stream/env_tests.rs:164 directed_rounding_at_call_or_creation_falls_back
+
+165:     let _restore = FpEnv::guard();
+168:     for &simd in fast_path_backends() {
+170:             let directed = FpEnv::DEFAULT.rounding(mode);
+171:             let called = run_stream_in(directed, simd, &signal, false);
+172:             assert_eq!(called.counts.env_fallbacks, 5, "{mode:?} at the call");
+173:             assert_eq!(called.counts.spec_blocks, 0, "{mode:?} at the call");
+174:             assert_eq!(called.env_after_pushes, directed, "{mode:?} restored");
+177:             let mut created = ZwtvStream::with_backend(FieldType::Free, simd);
+179:             FpEnv::DEFAULT.set();
+183:             let after = FpEnv::read();
+185:             assert_eq!(counts.env_fallbacks, 5, "{mode:?} at creation");
+186:             assert_eq!(counts.spec_blocks, 0, "{mode:?} at creation");
+187:             assert_eq!(after, FpEnv::DEFAULT, "{mode:?} at creation");
+## stream/env_tests.rs:197 enabled_trap_falls_back
+
+198:     let _restore = FpEnv::guard();
+200:     let trap = FpEnv::DEFAULT
+203:     for &simd in fast_path_backends() {
+204:         let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, false);
+205:         let run = run_stream_in(trap, simd, &signal, false);
+206:         assert_eq!(run.counts.env_fallbacks, 5, "trap {trap:#x}");
+207:         assert_eq!(run.counts.spec_blocks, 0, "trap {trap:#x}");
+208:         assert_eq!(run.env_after_pushes, trap, "trap {trap:#x} restored");
+209:         assert_eq!(run.frames, reference.frames, "trap {trap:#x}: same bits");
+## stream/env_tests.rs:237 cold_replay_starts_from_the_block_entry_flags
+
+238:     let _restore = FpEnv::guard();
+242:     for &simd in fast_path_backends() {
+244:             FpEnv::DEFAULT,
+245:             FpEnv::DEFAULT.sticky_invalid(),
+246:             FpEnv::FLUSH,
+248:             FpEnv::DEFAULT.set();
+249:             let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+254:             let after = FpEnv::read();
+255:             FpEnv::DEFAULT.set();
+262:             assert_eq!(after, entry, "push restores the caller ({label})");
+263:             assert_eq!(
+268:             assert_eq!(counts.spec_blocks, 1, "{label}");
+269:             assert_eq!(counts.cold_replays, 1, "{label}");
+270:             assert_eq!(stream.diagnostics().incident_count, 1, "{label}");
+## stream/env_tests.rs:283 cold_replay_in_a_later_block_starts_from_that_block_entry_flags
+
+284:     let _restore = FpEnv::guard();
+288:     for &simd in fast_path_backends() {
+290:             FpEnv::DEFAULT,
+291:             FpEnv::DEFAULT.sticky_invalid(),
+292:             FpEnv::FLUSH,
+295:             assert!(!entry.inexact_flag(), "premise ({label})");
+296:             assert!(!entry.overflow_flag(), "premise ({label})");
+297:             FpEnv::DEFAULT.set();
+298:             let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+303:             let after = FpEnv::read();
+304:             FpEnv::DEFAULT.set();
+307:             assert_eq!(after, entry, "push restores the caller ({label})");
+308:             assert_eq!(replays.len(), 1, "one replay ({label})");
+310:             assert_eq!(
+315:             assert!(
+319:             assert!(
+323:             assert_eq!(counts.spec_blocks, 2, "{label}");
+324:             assert_eq!(counts.cold_replays, 1, "{label}");
+325:             assert_eq!(stream.diagnostics().incident_count, 1, "{label}");
+## stream/sharpness_tests.rs:333 t6_qualified_and_checked_environments_write_the_same_bits
+
+334:     let _restore = FpEnv::guard();
+336:     for &simd in fast_path_backends() {
+338:         let (fast, fast_counts) = run_in(FpEnv::DEFAULT, simd, &signal, 480, Api::Sharpness);
+339:         let (checked, checked_counts) = run_in(
+340:             FpEnv::DEFAULT.checked_twin(),
+346:         assert!(fast_counts.spec_blocks > 0, "{label}: {fast_counts:?}");
+347:         assert_eq!(fast_counts.env_fallbacks, 0, "{label}: {fast_counts:?}");
+348:         assert_eq!(checked_counts.spec_blocks, 0, "{label}: {checked_counts:?}");
+349:         assert!(
+353:         assert_sharpness_rules(&fast, &label);
+354:         assert_same_output(&fast, &checked, &label);
+359: /// the checked path. DEFAULT only (under the checked twin it would raise
+## stream/sharpness_tests.rs:365 t6_cold_replay_keeps_loudness_and_the_sharpness_rules
+
+366:     let _restore = FpEnv::guard();
+370:     for &simd in fast_path_backends() {
+372:         let (sharp, counts) = run_in(FpEnv::DEFAULT, simd, &bad, 480, Api::Sharpness);
+373:         let (quality, _) = run_in(FpEnv::DEFAULT, simd, &bad, 480, Api::Quality);
+374:         let (reference, _) = run_in(FpEnv::DEFAULT, simd, &clean, 480, Api::Sharpness);
+375:         assert_eq!(counts.cold_replays, 1, "{label}: {counts:?}");
+376:         assert_eq!(counts.env_fallbacks, 0, "{label}: {counts:?}");
+377:         assert_same_loudness(&sharp, &quality, &label);
+379:         assert!(before > 0, "{label}");
+380:         assert_eq!(
+385:         assert!(
+389:         assert_sharpness_rules(&sharp, &label);
+394: /// `NONFINITE_INPUT`. The result equals the checked twin's, bit for bit
+## stream/sharpness_tests.rs:397 t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin
+
+397: fn t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin() {
+398:     let _restore = FpEnv::guard();
+401:     for &simd in fast_path_backends() {
+403:         let (fast, fast_counts) = run_in(FpEnv::DEFAULT, simd, &signal, 480, Api::Sharpness);
+404:         let (checked, checked_counts) = run_in(
+405:             FpEnv::DEFAULT.checked_twin(),
+411:         assert_eq!(fast_counts.cold_replays, 0, "{label}: {fast_counts:?}");
+412:         assert!(fast_counts.spec_blocks > 0, "{label}: {fast_counts:?}");
+413:         assert!(
+417:         assert!(
+423:         assert_sharpness_rules(&fast, &label);
+424:         assert_same_output(&fast, &checked, &label);
+## stream/sharpness_tests.rs:481 t6_push_checks_run_first_in_order_and_change_nothing
+
+481: fn t6_push_checks_run_first_in_order_and_change_nothing() {
+485:     let _restore = FpEnv::guard();
+489:     let rn = FpEnv::DEFAULT;
+490:     let down = FpEnv::DEFAULT.rounding(Rounding::Down);
+491:     for &simd in fast_path_backends() {
+493:         let new_stream = || ZwtvStream::with_backend(FieldType::Free, simd);
+494:         let fresh = run_api(&mut new_stream(), &signal, 480, Api::Sharpness);
+524:             assert_rejected(&mut stream, sizes, want, &label, push_in(env, chunk));
+525:             let after = run_api(&mut stream, &signal, 480, Api::Sharpness);
+526:             assert_eq!(after, fresh, "{label}: the stream afterwards");
+533:         assert_rejected(
+540:         let mut buffers = Buffers::new((2, 2, 2));
+541:         assert_eq!(
+546:         assert!(buffers.untouched(), "{label}");
+547:         assert_eq!(run_api(&mut stream, &signal, 480, Api::Sharpness), fresh);
+553:         assert_rejected(
+561:         assert_eq!(run_api(&mut stream, &signal, 480, Api::Sharpness), fresh);
+568:         assert_eq!(
+569:             flush_in(rn)(&mut stream, &mut Buffers::new((2, 2, 2))),
+573:         assert_rejected(
+581:         assert_rejected(
+589:         let after = run_api(&mut stream, &signal, 480, Api::Sharpness);
+590:         assert_eq!(
+604:         assert_rejected(
+611:         assert_rejected(
+618:         assert_rejected(
+## stream/sharpness_tests.rs:633 t6_flush_checks_run_first_in_order_and_change_nothing
+
+633: fn t6_flush_checks_run_first_in_order_and_change_nothing() {
+637:     let _restore = FpEnv::guard();
+639:     let rn = FpEnv::DEFAULT;
+640:     let down = FpEnv::DEFAULT.rounding(Rounding::Down);
+641:     for &simd in fast_path_backends() {
+644:             let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+678:             assert_rejected(&mut stream, sizes, want, &label, flush_in(env));
+680:             assert_eq!(run, fresh, "{label}: the flush afterwards");
+688:         assert_rejected(
+697:         assert_eq!(run, fresh, "{label}: the flush afterwards");
+701:         assert_rejected(&mut stream, (1, 1, 0), OutputCapacity, &label, flush_in(rn));
+702:         let mut buffers = Buffers::new((1, 1, 1));
+703:         assert_eq!(flush_in(rn)(&mut stream, &mut buffers), Ok(0), "{label}");
+704:         assert!(buffers.untouched(), "{label}");
+705:         assert_eq!(stream.diagnostics(), fresh.diag.unwrap(), "{label}");
+## stream/sharpness_tests.rs:805 t7_sharpness_calls_leave_loudness_unchanged_through_faults
+
+806:     let _restore = FpEnv::guard();
+807:     for &simd in fast_path_backends() {
+808:         for (env, twin) in [
+809:             (FpEnv::DEFAULT, false),
+810:             (FpEnv::DEFAULT.checked_twin(), true),
+812:             for scenario in scenarios(twin) {
+813:                 let label = format!("{}, simd={simd}, checked twin={twin}", scenario.name);
+814:                 let sharp = run_scheduled(
+822:                     run_scheduled(env, simd, &scenario.signal, &scenario.events, Api::Quality);
+823:                 let (clean, _) = run_in(env, simd, &scenario.clean, 480, Api::Sharpness);
+824:                 assert_same_loudness(&sharp, &quality, &label);
+825:                 assert!(
+829:                 assert!(
+833:                 assert_sharpness_rules(&sharp, &label);
+835:                 assert!(before > 0, "{label}");
+836:                 assert_eq!(
+842:                     assert_eq!(sharp.calls.last(), Some(&1), "{label}: flush frame");
+844:                     assert_ne!(
+849:                     assert_eq!(sharp.s.last(), Some(&0), "{label}");
+## stream/sharpness_tests.rs:862 t7b_only_sharpness_calls_compute_specific_loudness
+
+863:     let _restore = FpEnv::guard();
+865:     for &simd in fast_path_backends() {
+866:         let mut path_counts = Vec::new();
+867:         for env in [FpEnv::DEFAULT, FpEnv::DEFAULT.checked_twin()] {
+870:                 let (run, _) = run_in(env, simd, &signal, 480, api);
+871:                 assert!(!run.frames.is_empty(), "{label} {api:?}");
+872:                 assert_eq!(test_stream_hooks::spec_calcs(), 0, "{label} {api:?}");
+874:             let (run, counts) = run_in(env, simd, &signal, 480, Api::Sharpness);
+875:             assert_eq!(
+883:         assert!(fast.spec_blocks > 0 && fast.env_fallbacks == 0, "{fast:?}");
+884:         assert!(
+## stream/sharpness_tests.rs:934 t9_extreme_inputs_and_the_premises_of_the_overflow_bound
+
+935:     let _restore = FpEnv::guard();
+951:     for &simd in fast_path_backends() {
+954:             let (run, _) = run_in(FpEnv::DEFAULT, simd, signal, 480, Api::Sharpness);
+955:             assert_finite_nonnegative(&run, &label);
+975:                         run_scheduled(FpEnv::DEFAULT, simd, &tone(), &[event], Api::Sharpness);
+976:                     assert_finite_nonnegative(&run, &label);
+977:                     assert_eq!(run.count(diagnostics::FAULT_FALLBACK, 0), 0, "{label}");
+979:                     assert!(
+990:     assert!(stats.points > 0);
+## stream/tests.rs:119 order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch
+
+120:     assert_eq!(std::mem::size_of::<SpecEmission>(), 240);
+121:     assert_eq!(std::mem::align_of::<SpecEmission>(), 8);
+123:     let _restore = FpEnv::guard();
+124:     let backends = fast_path_backends();
+133:         FpEnv::DEFAULT.set();
+134:         let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+145:         assert_eq!(k_align, expected_align, "simd={simd}");
+146:         assert_eq!(s_align, expected_align, "simd={simd}");
+147:         assert_eq!(k_ptr0 % expected_align, 0, "kernel misaligned simd={simd}");
+148:         assert_eq!(s_ptr0 % expected_align, 0, "shadow misaligned simd={simd}");
+149:         assert_ne!(k_ptr0, s_ptr0, "kernel and shadow must not alias");
+152:         assert_eq!(s.tol.shadow_coeff_bits(), coeffs0);
+153:         assert_eq!(s.tol.kernel_numeric_bits(), [0u64; 252]);
+154:         assert_eq!(s.tol.shadow_numeric_bits(), [0u64; 252]);
+161:         assert!(w > 0);
+163:         assert_eq!(c.spec_blocks, 3, "simd={simd}");
+164:         assert_eq!(c.swaps, 3, "simd={simd}");
+165:         assert_eq!(c.cold_replays, 0, "simd={simd}");
+166:         assert_eq!(c.env_fallbacks, 0, "simd={simd}");
+170:         assert_eq!(k_ptr1, s_ptr0);
+171:         assert_eq!(s_ptr1, k_ptr0);
+172:         assert_eq!(s.tol.kernel_coeff_bits(), coeffs0);
+173:         assert_eq!(s.tol.shadow_coeff_bits(), coeffs0);
+177:         assert_eq!(s.tol.kernel_numeric_bits(), [0u64; 252]);
+178:         assert_eq!(s.tol.shadow_numeric_bits(), [0u64; 252]);
+179:         assert_eq!(s.tol.kernel_coeff_bits(), coeffs0);
+180:         assert_eq!(s.tol.shadow_coeff_bits(), coeffs0);
+190:         assert_eq!(c.spec_blocks, 3, "simd={simd}");
+191:         assert_eq!(c.swaps, 2, "block 0 and block 2 swap; block 1 cold-replays");
+192:         assert_eq!(c.cold_replays, 1, "block 1 cold-replays");
+194:         assert_eq!(s.tol.kernel_ptr_and_align().0, k_before);
+195:         assert_eq!(s.tol.shadow_ptr_and_align().0, s_before);
+196:         assert_eq!(s.tol.kernel_coeff_bits(), coeffs0);
+197:         assert_eq!(s.tol.shadow_coeff_bits(), coeffs0);
+198:         assert_eq!(s.diagnostics().incident_count, 1);
+201:         FpEnv::DEFAULT.rounding(Rounding::TowardZero).set();
+202:         let mut s_nonrn = ZwtvStream::with_backend(FieldType::Free, simd);
+203:         FpEnv::DEFAULT.set();
+207:         assert_eq!(c.env_fallbacks, 1, "non-RN creation must fall back to R");
+208:         assert_eq!(c.spec_blocks, 0);
+209:         assert_eq!(c.swaps, 0);
+212:         FpEnv::DEFAULT.set();
+213:         let mut s_env = ZwtvStream::with_backend(FieldType::Free, simd);
+215:             Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+216:             Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
+217:             Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
+218:             FpEnv::DEFAULT.trap_enabled(),
+224:             let after = FpEnv::read();
+225:             FpEnv::DEFAULT.set();
+226:             assert_eq!(after, bad_csr, "DenormalGuard must restore caller MXCSR");
+228:             assert_eq!(c.env_fallbacks, 1, "bad_csr={bad_csr:#06x}");
+229:             assert_eq!(c.spec_blocks, 0, "bad_csr={bad_csr:#06x}");
+234:         assert_eq!(s_env.push_with_quality(&[], &mut out, &mut qual), Ok(0));
+235:         assert_eq!(
+## stream/tests.rs:243 order4_downstream_restart_flush_and_due_ab
+
+244:     let _restore = FpEnv::guard();
+245:     let backends = fast_path_backends();
+258:     let run_chunks = |simd: bool, field: FieldType, sig: &[f64], chunks: &[usize]| {
+259:         FpEnv::DEFAULT.set();
+260:         let mut s = ZwtvStream::with_backend(field, simd);
+261:         let mut frames = Vec::new();
+262:         let mut quals = Vec::new();
+369:             let ref1 = run_chunks(simd, field, sig, &single_chunks);
+371:             let cand = run_chunks(simd, field, sig, &chunks);
+374:                 assert!(
+379:                 assert!(
+384:             assert_eq!(cand.0, ref1.0, "frames mismatch on {tag} simd={simd}");
+385:             assert_eq!(cand.1, ref1.1, "quality mismatch on {tag} simd={simd}");
+386:             assert_eq!(cand.2, ref1.2, "diagnostics mismatch on {tag} simd={simd}");
+387:             assert_eq!(cand.3, ref1.3, "residual mismatch on {tag} simd={simd}");
+388:             assert_eq!(
+392:             assert_eq!(cand.6, ref1.6, "phase mismatch on {tag} simd={simd}");
+393:             assert_eq!(cand.7, ref1.7, "consumed mismatch on {tag} simd={simd}");
+396:                 assert_eq!(
+400:                 assert_eq!(
+404:                 assert_eq!(cand.6, 1, "pos_last phase must be 1 simd={simd}");
+408:                 assert_ne!(
+416:         FpEnv::DEFAULT.set();
+417:         let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+428:         assert_eq!(c.spec_blocks, 3, "simd={simd}");
+429:         assert_eq!(c.entry_due_passed, 1, "rule a: only block 0 checks due.tol");
+430:         assert_eq!(c.entry_due_replays, 0);
+437:         assert_eq!(c.entry_due_passed, 1, "rule a re-armed on next public call");
+447:         assert_eq!(c.cold_replays, 1, "simd={simd}");
+448:         assert_eq!(
+457:             TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
+459:             TolKernel::Simd(gr) => gr[0].inject_nan_for_test(),
+464:         assert_eq!(
+468:         assert_eq!(
+472:         assert_eq!(c.spec_blocks, 2, "blocks 1 and 2 speculate");
+473:         assert_eq!(s.diagnostics().incident_count, 1);
+478:             FpEnv::DEFAULT,
+479:             FpEnv::DEFAULT.rounding(Rounding::Down),
+480:             FpEnv::DEFAULT.rounding(Rounding::Up),
+481:             FpEnv::DEFAULT.rounding(Rounding::TowardZero),
+484:             let mut sf = ZwtvStream::with_backend(FieldType::Free, simd);
+488:             if rm_csr != FpEnv::DEFAULT {
+490:                 assert_eq!(
+494:                 assert_eq!(
+498:                 assert_eq!(
+506:             let after = FpEnv::read();
+507:             assert_eq!(after, rm_csr, "flush must restore caller MXCSR");
+508:             assert_eq!(
+513:             assert!(fw <= 1);
+517:                 TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
+519:                 TolKernel::Simd(gr) => gr[0].inject_nan_for_test(),
+522:             assert_eq!(fw2, 0);
+523:             assert_eq!(sf.diagnostics().incident_count, inc_before);
+524:             if rm_csr == FpEnv::DEFAULT {
+525:                 assert_eq!(sf.flush_with_quality(&mut fout, &mut fq), Ok(0));
+526:                 assert_eq!(sf.diagnostics().incident_count, inc_before);
+529:         FpEnv::DEFAULT.set();
+## stream/tests.rs:534 ac2_d1_catches_post_last_emission_tol_fault
+
+535:     let _restore = FpEnv::guard();
+536:     let backends = fast_path_backends();
+539:         FpEnv::DEFAULT.set();
+541:         let mut s1 = ZwtvStream::with_backend(FieldType::Free, simd);
+548:         assert_eq!(d1.incident_count, 1, "simd={simd}");
+549:         assert_eq!(d1.first_stage, 1, "simd={simd}");
+550:         assert_eq!(d1.first_detection_sample, 23, "simd={simd}");
+553:         let mut s2 = ZwtvStream::with_backend(FieldType::Free, simd);
+558:         assert_eq!(d2.incident_count, 1, "simd={simd}");
+559:         assert_eq!(d2.first_stage, 1, "simd={simd}");
+560:         assert_eq!(d2.first_detection_sample, 479, "simd={simd}");
+563:         let mut s3 = ZwtvStream::with_backend(FieldType::Free, simd);
+569:         assert_eq!(d3.incident_count, 1, "simd={simd}");
+570:         assert_eq!(d3.first_stage, 1, "simd={simd}");
+571:         assert_eq!(d3.first_detection_sample, 6, "simd={simd}");
+## stream/tests.rs:576 ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame
+
+577:     let _restore = FpEnv::guard();
+578:     let backends = fast_path_backends();
+592:             FpEnv::DEFAULT.set();
+596:             let mut s = ZwtvStream::with_backend(field, simd);
+601:             assert_eq!(
+606:             assert!(
+612:             assert!(s.residual_flags().contains(FrameFlags::NONFINITE_INPUT));
+## stream/tests.rs:618 order5_stream_hooks_and_due_rule_c
+
+621:     let _restore = FpEnv::guard();
+622:     let backends = fast_path_backends();
+628:         FpEnv::DEFAULT.set();
+644:         let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+647:         assert_eq!(
+662:         assert_eq!(
+668:         assert_eq!(s.diagnostics().incident_count, 1);
+669:         assert_eq!(s.diagnostics().first_stage, 3);
+682:         let mut s2 = ZwtvStream::with_backend(FieldType::Free, simd);
+684:         assert_eq!(
+697:         assert_eq!(s2.diagnostics().incident_count, 1);
+698:         assert_eq!(s2.diagnostics().first_stage, 1);
+699:         assert_eq!(s2.diagnostics().first_band, 13);
+700:         assert_eq!(s2.diagnostics().first_detection_sample, 25);
+713:         let mut s3 = ZwtvStream::with_backend(FieldType::Free, simd);
+718:         assert_eq!(
+742:         let mut s4 = ZwtvStream::with_backend(FieldType::Free, simd);
+744:         assert_eq!(err, Err(StreamUsageError::OutputCapacity));
+745:         assert_eq!(
+750:         assert_eq!(s4.tol.kernel_numeric_bits(), [0u64; 252]);
+763:             let mut s5 = ZwtvStream::with_backend(FieldType::Free, simd);
+769:         assert!(
+784:             let mut s6 = ZwtvStream::with_backend(FieldType::Free, simd);
+790:         assert!(caught_empty.is_err(), "s = 0 on N = 0 must panic/reject");
+## stream/tests.rs:795 order6_stream_d0_dispatch_due_flush_and_levels_dedup
+
+799:     let backends = fast_path_backends();
+801:         let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+806:         assert!(w > 0);
+808:         assert_eq!(
+812:         assert_eq!(
+816:         assert_eq!(
+820:         assert_eq!(
+831:         assert_eq!(cf.d0_on_levels, 0, "flush must never enter D0 on_levels");
+832:         assert_eq!(cf.d0_calculate, 0, "flush must never enter D0 calculate");
+833:         assert_eq!(
+839:         let mut s_noem = ZwtvStream::with_backend(FieldType::Free, simd);
+841:         assert_eq!(s_noem.push(&calm[..1], &mut o_ne), 0); // phase becomes 1, held_core = Some
+844:         assert_eq!(s_noem.push(&calm[1..10], &mut o_ne), 0); // no emission in samples [1..10)
+846:         assert_eq!(c_ne.d0_on_levels, 0);
+847:         assert_eq!(c_ne.d0_due_checks, 0);
+848:         assert_eq!(s_noem.diagnostics().incident_count, 0);
+853:         assert_eq!(c_hit.d0_due_checks, 1);
+854:         assert_eq!(c_hit.d0_due_fallbacks, 1);
+855:         assert_eq!(s_noem.diagnostics().incident_count, 1);
+858:         let saved_csr = FpEnv::read();
+861:             let stream = ZwtvStream::with_backend(FieldType::Free, simd);
+869:         assert_eq!(
+873:         assert_eq!(c_nr_d0.d0_calculate, 0);
+874:         assert_eq!(c_nr_d0.checked_calculate, 19);
+875:         assert_eq!(c_nr_tol.env_fallbacks, 1);
+878:         let mut s_unq = ZwtvStream::with_backend(FieldType::Free, simd);
+885:         assert_eq!(
+889:         assert_eq!(c_uq_d0.d0_calculate, 0);
+890:         assert_eq!(c_uq_d0.checked_calculate, 19);
+891:         assert_eq!(c_uq_tol.env_fallbacks, 1);

@@ -1,0 +1,127 @@
+[
+  {
+    "log": "logs/arch-check-json.txt",
+    "items": [
+      {
+        "line": 13,
+        "text": "crap: SKIPPED (--skip-crap)"
+      }
+    ]
+  },
+  {
+    "log": "logs/arch-check.txt",
+    "items": [
+      {
+        "line": 13,
+        "text": "crap: SKIPPED (--skip-crap)"
+      }
+    ]
+  },
+  {
+    "log": "logs/doc-pairs.txt",
+    "items": [
+      {
+        "line": 1,
+        "text": "ok"
+      }
+    ]
+  },
+  {
+    "log": "logs/integration-default.txt",
+    "items": [
+      {
+        "line": 65,
+        "text": "test dump_py_bitwise_contract_hashes ... ignored, manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)"
+      }
+    ]
+  },
+  {
+    "log": "logs/integration-internals.txt",
+    "items": [
+      {
+        "line": 70,
+        "text": "test silence_throughput_within_20pct_of_sine ... ignored"
+      }
+    ]
+  },
+  {
+    "log": "logs/mutation-lib.txt",
+    "items": [
+      {
+        "line": 55,
+        "text": "warning: function `record_simd_fast_block` is never used"
+      },
+      {
+        "line": 63,
+        "text": "warning: `soneflow` (lib test) generated 1 warning"
+      }
+    ]
+  },
+  {
+    "log": "logs/riscv-base-default-all.txt",
+    "items": [
+      {
+        "line": 159,
+        "text": "warning: build failed, waiting for other jobs to finish..."
+      }
+    ]
+  },
+  {
+    "log": "logs/riscv-base-internals-all.txt",
+    "items": [
+      {
+        "line": 108,
+        "text": "warning: build failed, waiting for other jobs to finish..."
+      }
+    ]
+  },
+  {
+    "log": "logs/riscv-head-default-all.txt",
+    "items": [
+      {
+        "line": 151,
+        "text": "warning: build failed, waiting for other jobs to finish..."
+      }
+    ]
+  },
+  {
+    "log": "logs/riscv-head-internals-all.txt",
+    "items": [
+      {
+        "line": 108,
+        "text": "warning: build failed, waiting for other jobs to finish..."
+      }
+    ]
+  },
+  {
+    "log": "logs/simd-parity.txt",
+    "items": [
+      {
+        "line": 20,
+        "text": "not Linux: hashes printed only, not asserted ([\"tones: 0x6cb19064a5fd96f4 != 0xfa023ea43e45b97c\", \"noise: 0x1a3b3390ec162fc6 != 0xcb2736af59026e24\", \"noise_-60dB: 0x248f7c69467096a3 != 0x78f06f612038a1a5\", \"chirp: 0x46d4428835f3c7e4 != 0xe72f1e98551e24c0\", \"bursts: 0xab440646a121b189 != 0xe8ebb5645372cd35\", \"simd_parity_signal: 0x36d92333ac8a4935 != 0x20e6f7a6ecc79d28\"] differ)"
+      }
+    ]
+  },
+  {
+    "log": "logs/source-diff.txt",
+    "items": [
+      {
+        "line": 428,
+        "text": "     /// The input was validated before the stage (per-frame input checks skipped)."
+      }
+    ]
+  },
+  {
+    "log": "logs/tools-unittest.txt",
+    "items": [
+      {
+        "line": 71,
+        "text": "Ran 334 tests in 10.996s"
+      },
+      {
+        "line": 75,
+        "text": "OK"
+      }
+    ]
+  }
+]

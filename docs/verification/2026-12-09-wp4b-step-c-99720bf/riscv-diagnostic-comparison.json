@@ -1,0 +1,410 @@
+{
+  "default": {
+    "baseline": [
+      {
+        "code": null,
+        "file": "soneflow/src/zwtv/stream/env_tests.rs",
+        "line": 30,
+        "column": 5,
+        "message": "field `frames` is never read"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 178,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 180,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 186,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 215,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 218,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 220,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 223,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 241,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 244,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 266,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 269,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 271,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 279,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      }
+    ],
+    "head": [
+      {
+        "code": null,
+        "file": "soneflow/src/zwtv/stream/env_tests.rs",
+        "line": 30,
+        "column": 5,
+        "message": "field `frames` is never read"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 178,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 180,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 186,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 215,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 218,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 220,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 223,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 241,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 244,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 266,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 269,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 271,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 279,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      }
+    ],
+    "exact_diagnostic_set_equal": true,
+    "count": 14
+  },
+  "internals": {
+    "baseline": [
+      {
+        "code": null,
+        "file": "soneflow/src/zwtv/stream/env_tests.rs",
+        "line": 30,
+        "column": 5,
+        "message": "field `frames` is never read"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 178,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 180,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 186,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 215,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 218,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 220,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 223,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 241,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 244,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 266,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 269,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 271,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 279,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      }
+    ],
+    "head": [
+      {
+        "code": null,
+        "file": "soneflow/src/zwtv/stream/env_tests.rs",
+        "line": 30,
+        "column": 5,
+        "message": "field `frames` is never read"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 178,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 180,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 186,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 215,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 218,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 220,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 223,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 241,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 244,
+        "column": 9,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 266,
+        "column": 20,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 269,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 271,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      },
+      {
+        "code": "E0433",
+        "file": "soneflow/tests/fp_environment.rs",
+        "line": 279,
+        "column": 13,
+        "message": "cannot find module or crate `fpenv` in this scope"
+      }
+    ],
+    "exact_diagnostic_set_equal": true,
+    "count": 14
+  }
+}

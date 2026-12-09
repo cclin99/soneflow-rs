@@ -1,0 +1,106 @@
+id,cwd_relative_to_workspace,command_argv_json,env_overrides_json,exit_code,expected,seconds,log
+head,repo,"[""git"", ""rev-parse"", ""HEAD""]",{},0,0,0.016,logs/head.txt
+status-before,repo,"[""git"", ""status"", ""--short""]",{},0,0,0.074,logs/status-before.txt
+commits,repo,"[""git"", ""log"", ""--format=%H %s"", ""639f7cd..99720bf""]",{},0,0,0.028,logs/commits.txt
+scope-stat,repo,"[""git"", ""diff"", ""--stat"", ""639f7cd"", ""99720bf""]",{},0,0,0.041,logs/scope-stat.txt
+protected-paths,repo,"[""git"", ""diff"", ""639f7cd"", ""99720bf"", ""--"", ""docs/"", "".github/"", ""soneflow/tests/"", ""soneflow/public-api.txt"", ""Cargo.lock"", ""soneflow-ffi/"", ""soneflow-py/"", ""tools/"", ""soneflow/benches/"", ""soneflow/src/simd/""]",{},0,0,0.028,logs/protected-paths.txt
+agents,repo,"[""git"", ""ls-files"", ""*AGENTS.md""]",{},0,0,0.026,logs/agents.txt
+remotes,repo,"[""git"", ""remote"", ""-v""]",{},0,0,0.019,logs/remotes.txt
+toolchain,repo,"[""rustc"", ""--version"", ""--verbose""]",{},0,0,0.047,logs/toolchain.txt
+installed-targets,repo,"[""rustup"", ""target"", ""list"", ""--installed""]",{},0,0,0.054,logs/installed-targets.txt
+msrv-targets,repo,"[""rustup"", ""target"", ""list"", ""--installed"", ""--toolchain"", ""1.88""]",{},0,0,0.045,logs/msrv-targets.txt
+base-worktree,repo,"[""git"", ""worktree"", ""add"", ""--detach"", ""<WORK_DIR>\\tmp\\base"", ""639f7cd""]",{},0,0,5.067,logs/base-worktree.txt
+fmt,repo\soneflow,"[""cargo"", ""fmt"", ""--check""]",{},0,0,0.731,logs/fmt.txt
+mutation-worktree,repo,"[""git"", ""worktree"", ""add"", ""--detach"", ""<WORK_DIR>\\tmp\\mutation"", ""99720bf""]",{},0,0,5.532,logs/mutation-worktree.txt
+fmt,repo\soneflow,"[""cargo"", ""fmt"", ""--check""]",{},0,0,0.827,logs/fmt.txt
+clippy-x86-default-all-targets,repo\soneflow,"[""cargo"", ""clippy"", ""--all-targets"", ""--"", ""-D"", ""warnings""]",{},0,0,116.295,logs/clippy-x86-default-all-targets.txt
+clippy-x86-default-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--lib"", ""--"", ""-D"", ""warnings""]",{},0,0,17.447,logs/clippy-x86-default-lib.txt
+msrv-x86-default,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked""]",{},101,0,0.326,logs/msrv-x86-default.txt
+clippy-x86-internals-all-targets,repo\soneflow,"[""cargo"", ""clippy"", ""--all-targets"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},0,0,4.381,logs/clippy-x86-internals-all-targets.txt
+clippy-x86-internals-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--lib"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},0,0,1.375,logs/clippy-x86-internals-lib.txt
+msrv-x86-internals,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--features"", ""internals""]",{},101,0,0.097,logs/msrv-x86-internals.txt
+changed-paths,repo,"[""git"", ""diff"", ""--name-only"", ""639f7cd"", ""99720bf""]",{},0,0,0.031,logs/changed-paths.txt
+source-diff,repo,"[""git"", ""diff"", ""639f7cd"", ""99720bf"", ""--"", ""soneflow/src""]",{},0,0,0.048,logs/source-diff.txt
+v6-diff,repo,"[""git"", ""diff"", ""639f7cd"", ""99720bf"", ""--"", ""soneflow/src/zwtv/third_octave_levels/avx2.rs"", ""soneflow/src/zwtv/nonlinear_decay/avx2.rs"", ""soneflow/src/zwtv/batch_checked/avx2.rs"", ""soneflow/src/zwtv/simd_common.rs"", ""soneflow/src/zwtv/nonlinear_decay/scalar.rs""]",{},0,0,0.033,logs/v6-diff.txt
+fast-path-call-sites,repo,"[""git"", ""grep"", ""-n"", ""fast_path_backends()"", ""--"", ""soneflow/src""]",{},0,0,0.036,logs/fast-path-call-sites.txt
+dispatch-references,repo,"[""git"", ""grep"", ""-n"", ""-E"", ""(set_force_scalar\\(|use_neon\\(|neon_available\\()"", ""--"", ""soneflow/src""]",{},0,0,0.043,logs/dispatch-references.txt
+explicit-backend-references,repo,"[""git"", ""grep"", ""-n"", ""-E"", ""(with_backend|fast_path_backends|simd_fast_blocks|record_simd)"", ""--"", ""soneflow/src/zwtv/stream"", ""soneflow/src/zwtv/batch_checked""]",{},0,0,0.036,logs/explicit-backend-references.txt
+cross-comparison-search,repo,"[""git"", ""grep"", ""-n"", ""-E"", ""(levels_with_backend|loudness_zwtv|ZwtvProcessor|zwtv_reference|third_octave_levels)"", ""--"", ""soneflow/src/zwtv/stream/*tests.rs""]",{},1,1,0.032,logs/cross-comparison-search.txt
+neon-constant-state,repo,"[""git"", ""grep"", ""-n"", ""EXPECTED_NEON"", ""--"", ""soneflow/tests/hash_gate.rs""]",{},0,0,0.028,logs/neon-constant-state.txt
+clippy-aarch64-unknown-linux-gnu-default-all-targets,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--all-targets"", ""--"", ""-D"", ""warnings""]",{},0,0,119.326,logs/clippy-aarch64-unknown-linux-gnu-default-all-targets.txt
+mutation-diff,tmp\mutation,"[""git"", ""diff"", ""--"", ""soneflow/src/zwtv/stream/tol_stage.rs""]",{},0,0,0.045,logs/mutation-diff.txt
+msrv-retry-x86-default,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked""]",{},0,0,168.109,logs/msrv-retry-x86-default.txt
+clippy-aarch64-unknown-linux-gnu-default-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--lib"", ""--"", ""-D"", ""warnings""]",{},0,0,86.728,logs/clippy-aarch64-unknown-linux-gnu-default-lib.txt
+msrv-aarch64-unknown-linux-gnu-default,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--all-targets"", ""--locked""]",{},101,0,0.049,logs/msrv-aarch64-unknown-linux-gnu-default.txt
+msrv-retry-x86-internals,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--features"", ""internals""]",{},0,0,19.695,logs/msrv-retry-x86-internals.txt
+clippy-aarch64-unknown-linux-gnu-internals-all-targets,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--all-targets"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},0,0,5.371,logs/clippy-aarch64-unknown-linux-gnu-internals-all-targets.txt
+msrv-retry-aarch64-unknown-linux-gnu-default,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--target"", ""aarch64-unknown-linux-gnu""]",{},0,0,39.27,logs/msrv-retry-aarch64-unknown-linux-gnu-default.txt
+clippy-aarch64-unknown-linux-gnu-internals-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--lib"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},0,0,37.213,logs/clippy-aarch64-unknown-linux-gnu-internals-lib.txt
+msrv-retry-aarch64-unknown-linux-gnu-internals,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--features"", ""internals""]",{},0,0,3.625,logs/msrv-retry-aarch64-unknown-linux-gnu-internals.txt
+msrv-aarch64-unknown-linux-gnu-internals,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--all-targets"", ""--locked"", ""--features"", ""internals""]",{},0,0,2.923,logs/msrv-aarch64-unknown-linux-gnu-internals.txt
+msrv-retry-aarch64-apple-darwin-default,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--target"", ""aarch64-apple-darwin""]",{},0,0,50.878,logs/msrv-retry-aarch64-apple-darwin-default.txt
+mutation-lib,tmp\mutation\soneflow,"[""cargo"", ""test"", ""--lib""]","{""REQUIRE_AVX2"": ""1""}",101,101,144.182,logs/mutation-lib.txt
+clippy-aarch64-apple-darwin-default-all-targets,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-apple-darwin"", ""--all-targets"", ""--"", ""-D"", ""warnings""]",{},0,0,109.917,logs/clippy-aarch64-apple-darwin-default-all-targets.txt
+msrv-retry-aarch64-apple-darwin-internals,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--target"", ""aarch64-apple-darwin"", ""--features"", ""internals""]",{},0,0,61.617,logs/msrv-retry-aarch64-apple-darwin-internals.txt
+clippy-aarch64-apple-darwin-default-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-apple-darwin"", ""--lib"", ""--"", ""-D"", ""warnings""]",{},0,0,4.959,logs/clippy-aarch64-apple-darwin-default-lib.txt
+msrv-aarch64-apple-darwin-default,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--target"", ""aarch64-apple-darwin"", ""--all-targets"", ""--locked""]",{},101,0,0.054,logs/msrv-aarch64-apple-darwin-default.txt
+ffi-msrv-retry-x86,repo\soneflow-ffi,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked""]",{},0,0,18.732,logs/ffi-msrv-retry-x86.txt
+clippy-aarch64-apple-darwin-internals-all-targets,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-apple-darwin"", ""--all-targets"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},0,0,18.908,logs/clippy-aarch64-apple-darwin-internals-all-targets.txt
+ffi-msrv-retry-aarch64-unknown-linux-gnu,repo\soneflow-ffi,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--target"", ""aarch64-unknown-linux-gnu""]",{},0,0,19.557,logs/ffi-msrv-retry-aarch64-unknown-linux-gnu.txt
+clippy-aarch64-apple-darwin-internals-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""aarch64-apple-darwin"", ""--lib"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},0,0,17.632,logs/clippy-aarch64-apple-darwin-internals-lib.txt
+msrv-aarch64-apple-darwin-internals,repo\soneflow,"[""cargo"", ""+1.88"", ""check"", ""--target"", ""aarch64-apple-darwin"", ""--all-targets"", ""--locked"", ""--features"", ""internals""]",{},101,0,0.048,logs/msrv-aarch64-apple-darwin-internals.txt
+doc-default,repo\soneflow,"[""cargo"", ""doc"", ""--no-deps""]","{""RUSTDOCFLAGS"": ""-D warnings""}",0,0,1.468,logs/doc-default.txt
+lib-default,repo\soneflow,"[""cargo"", ""test"", ""--lib""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,63.67,logs/lib-default.txt
+doctest-default,repo\soneflow,"[""cargo"", ""test"", ""--doc""]",{},0,0,238.977,logs/doctest-default.txt
+doc-internals,repo\soneflow,"[""cargo"", ""doc"", ""--no-deps"", ""--features"", ""internals""]","{""RUSTDOCFLAGS"": ""-D warnings""}",0,0,0.905,logs/doc-internals.txt
+lib-internals,repo\soneflow,"[""cargo"", ""test"", ""--lib"", ""--features"", ""internals""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,52.071,logs/lib-internals.txt
+doctest-internals,repo\soneflow,"[""cargo"", ""test"", ""--doc"", ""--features"", ""internals""]",{},0,0,60.881,logs/doctest-internals.txt
+hash-gate-base,tmp\base\soneflow,"[""cargo"", ""test"", ""--test"", ""hash_gate"", ""--"", ""--nocapture""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,70.589,logs/hash-gate-base.txt
+integration-default,repo\soneflow,"[""cargo"", ""test"", ""--test"", ""api_errors"", ""--test"", ""fp_environment"", ""--test"", ""l4_batch_fault"", ""--test"", ""nl_zero_init"", ""--test"", ""output_grid"", ""--test"", ""py_contract_dump"", ""--test"", ""sharpness"", ""--test"", ""simd_dispatch"", ""--test"", ""stream_alloc"", ""--test"", ""stream_fault_rt"", ""--test"", ""stream_no_rayon"", ""--test"", ""stream_sharpness""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,199.231,logs/integration-default.txt
+integration-internals,repo\soneflow,"[""cargo"", ""test"", ""--features"", ""internals"", ""--test"", ""core_characterization"", ""--test"", ""determinism"", ""--test"", ""low_freq_correction"", ""--test"", ""main_loudness_rounding"", ""--test"", ""simd_parity"", ""--test"", ""stream_contract"", ""--test"", ""stream_scalar"", ""--test"", ""zup_eps""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,122.134,logs/integration-internals.txt
+example-cli,repo\soneflow,"[""cargo"", ""test"", ""--example"", ""cli""]",{},0,0,12.959,logs/example-cli.txt
+hash-gate,repo\soneflow,"[""cargo"", ""test"", ""--test"", ""hash_gate"", ""--"", ""--nocapture""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,13.99,logs/hash-gate.txt
+simd-parity,repo\soneflow,"[""cargo"", ""test"", ""--features"", ""internals"", ""--test"", ""simd_parity"", ""--"", ""--nocapture""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,3.059,logs/simd-parity.txt
+stream-specific,repo\soneflow,"[""cargo"", ""test"", ""--lib"", ""stream_simd_specific_loudness_matches_scalar_end_to_end"", ""--"", ""--nocapture""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,2.586,logs/stream-specific.txt
+list-head-lib-default,repo\soneflow,"[""cargo"", ""test"", ""--lib"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,0.48,logs/list-head-lib-default.txt
+list-head-lib-internals,repo\soneflow,"[""cargo"", ""test"", ""--lib"", ""--features"", ""internals"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,0.677,logs/list-head-lib-internals.txt
+list-head-integration-default,repo\soneflow,"[""cargo"", ""test"", ""--test"", ""api_errors"", ""--test"", ""fp_environment"", ""--test"", ""l4_batch_fault"", ""--test"", ""nl_zero_init"", ""--test"", ""output_grid"", ""--test"", ""py_contract_dump"", ""--test"", ""sharpness"", ""--test"", ""simd_dispatch"", ""--test"", ""stream_alloc"", ""--test"", ""stream_fault_rt"", ""--test"", ""stream_no_rayon"", ""--test"", ""stream_sharpness"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,16.699,logs/list-head-integration-default.txt
+list-head-integration-internals,repo\soneflow,"[""cargo"", ""test"", ""--features"", ""internals"", ""--test"", ""core_characterization"", ""--test"", ""determinism"", ""--test"", ""low_freq_correction"", ""--test"", ""main_loudness_rounding"", ""--test"", ""simd_parity"", ""--test"", ""stream_contract"", ""--test"", ""stream_scalar"", ""--test"", ""zup_eps"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,2.988,logs/list-head-integration-internals.txt
+riscv-head-default-all,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""riscv64gc-unknown-linux-gnu"", ""--all-targets"", ""--keep-going"", ""--"", ""-D"", ""warnings""]",{},101,101,33.866,logs/riscv-head-default-all.txt
+riscv-head-default-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""riscv64gc-unknown-linux-gnu"", ""--lib"", ""--"", ""-D"", ""warnings""]",{},0,0,2.44,logs/riscv-head-default-lib.txt
+riscv-head-internals-all,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""riscv64gc-unknown-linux-gnu"", ""--all-targets"", ""--keep-going"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},101,101,2.594,logs/riscv-head-internals-all.txt
+riscv-head-internals-lib,repo\soneflow,"[""cargo"", ""clippy"", ""--target"", ""riscv64gc-unknown-linux-gnu"", ""--lib"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},0,0,0.831,logs/riscv-head-internals-lib.txt
+list-base-lib-default,tmp\base\soneflow,"[""cargo"", ""test"", ""--lib"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,18.497,logs/list-base-lib-default.txt
+list-base-lib-internals,tmp\base\soneflow,"[""cargo"", ""test"", ""--lib"", ""--features"", ""internals"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,18.454,logs/list-base-lib-internals.txt
+list-base-integration-default,tmp\base\soneflow,"[""cargo"", ""test"", ""--test"", ""api_errors"", ""--test"", ""fp_environment"", ""--test"", ""l4_batch_fault"", ""--test"", ""nl_zero_init"", ""--test"", ""output_grid"", ""--test"", ""py_contract_dump"", ""--test"", ""sharpness"", ""--test"", ""simd_dispatch"", ""--test"", ""stream_alloc"", ""--test"", ""stream_fault_rt"", ""--test"", ""stream_no_rayon"", ""--test"", ""stream_sharpness"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,154.86,logs/list-base-integration-default.txt
+list-base-integration-internals,tmp\base\soneflow,"[""cargo"", ""test"", ""--features"", ""internals"", ""--test"", ""core_characterization"", ""--test"", ""determinism"", ""--test"", ""low_freq_correction"", ""--test"", ""main_loudness_rounding"", ""--test"", ""simd_parity"", ""--test"", ""stream_contract"", ""--test"", ""stream_scalar"", ""--test"", ""zup_eps"", ""--"", ""--list""]","{""REQUIRE_AVX2"": ""1"", ""HASH_GATE_DUMP_ONLY"": ""0""}",0,0,102.814,logs/list-base-integration-internals.txt
+riscv-base-default-all,tmp\base\soneflow,"[""cargo"", ""clippy"", ""--target"", ""riscv64gc-unknown-linux-gnu"", ""--all-targets"", ""--keep-going"", ""--"", ""-D"", ""warnings""]",{},101,101,101.581,logs/riscv-base-default-all.txt
+riscv-base-internals-all,tmp\base\soneflow,"[""cargo"", ""clippy"", ""--target"", ""riscv64gc-unknown-linux-gnu"", ""--all-targets"", ""--keep-going"", ""--features"", ""internals"", ""--"", ""-D"", ""warnings""]",{},101,101,2.537,logs/riscv-base-internals-all.txt
+ffi-test,repo\soneflow-ffi,"[""cargo"", ""test"", ""--features"", ""test-panic""]",{},0,0,60.38,logs/ffi-test.txt
+ffi-arm-check,repo\soneflow-ffi,"[""cargo"", ""check"", ""--target"", ""aarch64-unknown-linux-gnu"", ""--all-targets""]",{},0,0,1.042,logs/ffi-arm-check.txt
+ffi-msrv-x86,repo\soneflow-ffi,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked""]",{},101,0,0.086,logs/ffi-msrv-x86.txt
+ffi-msrv-aarch64-unknown-linux-gnu,repo\soneflow-ffi,"[""cargo"", ""+1.88"", ""check"", ""--all-targets"", ""--locked"", ""--target"", ""aarch64-unknown-linux-gnu""]",{},101,0,0.05,logs/ffi-msrv-aarch64-unknown-linux-gnu.txt
+public-api,repo\soneflow,"[""python"", ""../tools/public_api.py"", ""--check""]",{},0,0,0.837,logs/public-api.txt
+module-graph,repo,"[""python"", ""tools/module_graph.py"", ""soneflow/src""]",{},0,0,1.483,logs/module-graph.txt
+arch-check,repo,"[""python"", ""tools/arch_check.py"", ""--skip-crap""]",{},0,0,2.715,logs/arch-check.txt
+fnmetrics,repo,"[""python"", ""tools/fnmetrics.py"", ""--check"", ""--out"", ""<WORK_DIR>\\repo\\docs\\verification\\2026-12-09-wp4b-step-c-99720bf\\fnmetrics-head.json""]",{},0,0,2.789,logs/fnmetrics.txt
+ci-test-lists,repo,"[""python"", ""tools/ci_test_lists.py"", ""--check""]",{},0,0,0.141,logs/ci-test-lists.txt
+tools-unittest,repo,"[""python"", ""-m"", ""unittest"", ""discover"", ""-s"", ""tools"", ""-p"", ""test_*.py""]",{},0,0,17.06,logs/tools-unittest.txt
+doc-pairs,repo,"[""python"", ""tools/doc_pairs.py"", ""--check""]",{},0,0,0.133,logs/doc-pairs.txt
+docs-redact-before,repo,"[""python"", ""tools/redact_paths.py"", ""--check"", ""--strict"", ""docs""]",{},1,0,38.023,logs/docs-redact-before.txt
+references,repo,"[""python"", ""-c"", ""import sys; sys.path.insert(0, 'tools'); import contract_tests as c; from pathlib import Path; en = c.references(Path('docs/BEHAVIOUR-CONTRACTS.md').read_text(encoding='utf-8')); zh = c.references(Path('docs/BEHAVIOUR-CONTRACTS.zh-TW.md').read_text(encoding='utf-8')); assert en == zh and en, (en ^ zh); print('refs ok:', len(en))""]",{},0,0,0.081,logs/references.txt
+fnmetrics-base,tmp\base,"[""python"", ""tools/fnmetrics.py"", ""--check"", ""--out"", ""<WORK_DIR>\\repo\\docs\\verification\\2026-12-09-wp4b-step-c-99720bf\\fnmetrics-base.json""]",{},0,0,2.682,logs/fnmetrics-base.txt
+arch-check-json,repo,"[""python"", ""tools/arch_check.py"", ""--skip-crap"", ""--json"", ""docs\\verification\\2026-12-09-wp4b-step-c-99720bf\\arch-head.json""]",{},0,0,2.679,logs/arch-check-json.txt
+comparisons,.,"[""python"", ""tmp/compare.py""]",{},0,0,1.653,logs/comparisons.txt
+tracked-diff-after,repo,"[""git"", ""diff"", ""--exit-code"", ""HEAD""]",{},0,0,0.062,logs/tracked-diff-after.txt
+status-after,repo,"[""git"", ""status"", ""--short""]",{},0,0,0.077,logs/status-after.txt
+preservation,.,"[""python"", ""tmp/finish.py"", ""preserve""]",{},0,0,0.115,logs/preservation.txt
+build-reports,.,"[""python"", ""tmp/report_builder.py""]",{},0,0,0.103,logs/build-reports.txt
+doc-pairs-final,repo,"[""python"", ""tools/doc_pairs.py"", ""--check""]",{},0,0,0.063,logs/doc-pairs-final.txt
+delivery-redact,repo,"[""python"", ""tools/redact_paths.py"", ""docs/verification/2026-12-09-wp4b-step-c-99720bf""]",{},0,0,0.876,logs/delivery-redact.txt
+delivery-redact-check,repo,"[""python"", ""tools/redact_paths.py"", ""--check"", ""--strict"", ""docs/verification/2026-12-09-wp4b-step-c-99720bf""]",{},0,0,0.845,logs/delivery-redact-check.txt
+docs-redact-final,repo,"[""python"", ""tools/redact_paths.py"", ""--check"", ""--strict"", ""docs""]",{},0,0,31.132,logs/docs-redact-final.txt
+tracked-diff-final,repo,"[""git"", ""diff"", ""--exit-code"", ""HEAD""]",{},0,0,0.049,logs/tracked-diff-final.txt
+preservation-final,.,"[""python"", ""tmp/finish.py"", ""preserve""]",{},0,0,0.088,logs/preservation-final.txt
+done-redact-check,repo,"[""python"", ""tools/redact_paths.py"", ""--check"", ""--strict"", ""../delivery""]",{},0,0,0.087,logs/done-redact-check.txt
+docs-redact-delivery-final,repo,"[""python"", ""tools/redact_paths.py"", ""--check"", ""--strict"", ""docs""]",{},0,0,31.084,logs/docs-redact-delivery-final.txt

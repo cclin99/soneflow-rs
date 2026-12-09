@@ -1,0 +1,102 @@
+{
+  "merge_fault_body_identical": true,
+  "new_waivers": [],
+  "method_sets": [
+    {
+      "type": "TolGroupState",
+      "avx2": [
+        "advance",
+        "advance_checked",
+        "coeff_bits",
+        "copy_exact",
+        "field_lanes",
+        "inject_nan_for_test",
+        "inject_raw_bits",
+        "new",
+        "numeric_bits",
+        "numeric_reason_mask",
+        "reset",
+        "set_field_lanes",
+        "sync_numeric_from",
+        "validate_numeric"
+      ],
+      "neon": [
+        "advance",
+        "advance_checked",
+        "coeff_bits",
+        "copy_exact",
+        "field_lanes",
+        "inject_nan_for_test",
+        "inject_raw_bits",
+        "new",
+        "numeric_bits",
+        "numeric_reason_mask",
+        "reset",
+        "set_field_lanes",
+        "sync_numeric_from",
+        "validate_numeric"
+      ],
+      "equal": true
+    },
+    {
+      "type": "NlConsts",
+      "avx2": [
+        "new"
+      ],
+      "neon": [
+        "new"
+      ],
+      "equal": true
+    },
+    {
+      "type": "NlGroupState",
+      "avx2": [
+        "advance_frame",
+        "advance_frame_checked",
+        "core_lanes_valid",
+        "inject_numeric",
+        "inject_raw_bits",
+        "is_entry_valid",
+        "mosqito_seed",
+        "next_u2",
+        "next_uo",
+        "numeric_reason_mask",
+        "seed",
+        "validate_numeric",
+        "zero"
+      ],
+      "neon": [
+        "advance_frame",
+        "advance_frame_checked",
+        "core_lanes_valid",
+        "inject_numeric",
+        "inject_raw_bits",
+        "is_entry_valid",
+        "mosqito_seed",
+        "next_u2",
+        "next_uo",
+        "numeric_reason_mask",
+        "seed",
+        "validate_numeric",
+        "zero"
+      ],
+      "equal": true
+    }
+  ],
+  "safety_totals": {
+    "before": {
+      "unsafe_blocks": 101,
+      "safety_comments": 43,
+      "unsafe_fn": 41,
+      "safety_docs": 19,
+      "undocumented_expect": 7
+    },
+    "after": {
+      "unsafe_blocks": 129,
+      "safety_comments": 87,
+      "unsafe_fn": 64,
+      "safety_docs": 47,
+      "undocumented_expect": 5
+    }
+  }
+}

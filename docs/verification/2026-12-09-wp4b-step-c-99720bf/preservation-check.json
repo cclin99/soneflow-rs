@@ -1,0 +1,167 @@
+[
+  {
+    "file": "inputs/ASTRA-BRIEF-C.md",
+    "sha256": "44406285eeaac62b22eef719d90e04695559e9f291f81ce92db99ea5679daad1",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/BRIEF-C.md",
+    "sha256": "905ed4443e32ca8a87b0559ff5aff103c61ac321ba9e033cb8f394b005a7337c",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/BRIEF-C-ADDENDUM-1.md",
+    "sha256": "764d3ca0fc050b66c7a1cb469daf21cccadfbc0cd69de1a08c81f58b2d5261f8",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/plan-excerpt-C.md",
+    "sha256": "f4a65560c4d64a818ac687187fdc4eeabbe10a023520f1eca75917b542569eca",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/probe-review-excerpt-C.md",
+    "sha256": "0f3a0b8ec939cd233004c156c4802c59ceceef17a76de50e92532342751192b8",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/p1-prototype-third_octave_levels-neon.rs.txt",
+    "sha256": "a44f475ac7d5d7488d2702084aaea6bd48aed3e54264bdda611a07bfdd97ebab",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/BRIEF-B.md",
+    "sha256": "85aba0d57f9bda14cb1457b20c96977f98fe52d7e65f5b6232f0d451032e2f93",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/BRIEF-B2.md",
+    "sha256": "3c738d022828e9343be40eba339e88d9ae9e24c186b82840beb04bda074374c8",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/IMPLEMENTATION-REPORT-B.md",
+    "sha256": "e99199ad45866261021816fd760f4ed459a6a663568aec76fa04802b3d488a99",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/IMPLEMENTATION-REPORT-B2.md",
+    "sha256": "74710a87b91acf60628354a19c8e9fcbc61fff2bfde931bd891dc3b794422a62",
+    "unchanged": true
+  },
+  {
+    "file": "inputs/IMPLEMENTATION-REPORT-C.md",
+    "sha256": "ad9cd1014134d6ebb455098dcd4b2164312d1768f81e8f048febc4af62ac7f77",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "sha256": "eb584bc660453926386b32862e59cb2ab91f05a8081fa2f6233d88bd9e1ec16d",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/mod.rs",
+    "sha256": "5bbcabfa9af1c2471fdbc45b2e29bb5682de2ecc6a690cd9ffbb1aaa69ab7a3e",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "sha256": "149db4366de16738fc0b5e06e1cdf557868d158ef594c502de6eb6dd007a9aee",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nl_unit.rs",
+    "sha256": "7f9366b405a4f08a434457ceb10bca8a0b51d34f7e3cfe33b3a30e5581a8fde9",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "sha256": "7c76d681cfd536a9eef97fe17d5e6361229dd7a5e033119c68e81db49d102c5f",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/shared.rs",
+    "sha256": "db212ded6aec1e1b1bb6c63a9627cffe8ddc5d6005c167a41e20dc86a8575959",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/tests.rs",
+    "sha256": "a5a964a15bb057d879f03bdea08d0c2aa7ca7d96467140d33d7354918515cd99",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/mod.rs",
+    "sha256": "7c19685bac1b7c6b322c1327c4b92fe3de1a7f43dac98e50b0060b7f8ff27d56",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "sha256": "7a0aee55b0f62643913bafec994981f979d03ef24cd07b9308d0af68f59b623b",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+    "sha256": "c6a6ae98b02c8e6d0118f243d1b69c935fd8fa79bb3998e3abb20a05d0bf3e16",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "sha256": "c3d4abae2b748c61460c878c68c55f968a4f4cfb63de11ea951c49a210b8d329",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/scalar.rs",
+    "sha256": "c96462e948965d9ef9f70ef3e9ab8a0372e7d459868f121a1f555e9b42edcaed",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "sha256": "afdca60ad904f5fff9424d4029cb501dcbaf084fe05651579c86c9e155f02632",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/simd_common.rs",
+    "sha256": "aec717ccf91db60da85a206dfb68f80cf9ee672dbeb2769b0dc2672599300afa",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "sha256": "a9eefa32840c7983a1ba2c3ab0f8621f174b49c9767f7463038db8017b45df77",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/test_stream_hooks.rs",
+    "sha256": "244c1ce9a20c0b1001d0585651a58bd805624d02f98419b9ef59359b7fc92e3b",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tests.rs",
+    "sha256": "73d2e86fe2c48ba2d50ed3881c2f3fbb2cf1cc2652810ce9682b4ff9914d49e7",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "sha256": "816a13208fe4f316d158f972706ef03ebce297649cdf72bcc5acf5d1bbd3e9f0",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "sha256": "45ffccff15b0e000ec8dc9d8854502395fb0eda9b5e133d07153cbf8c6d74f25",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/mod.rs",
+    "sha256": "a5f6cb93d0ae82c29c67650a96cf31b4dde06bfdd0c7119cd8971f94a8d71bbd",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "sha256": "549bb2c9c3756b8dc97e0d75725f6d7eb12a0a722eeab7a6625aaa4ba7105163",
+    "unchanged": true
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "sha256": "4fa79f026ebb6813073b1324fd5da4eed630a1302fa10e7d24c4d84e0ca59a52",
+    "unchanged": true
+  }
+]

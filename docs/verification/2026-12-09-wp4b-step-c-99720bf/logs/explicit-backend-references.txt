@@ -1,0 +1,145 @@
+soneflow/src/zwtv/batch_checked/avx2.rs:54:    super::test_counters::record_simd_cold_replay();
+soneflow/src/zwtv/batch_checked/avx2.rs:69:    super::test_counters::record_simd_fast_block();
+soneflow/src/zwtv/batch_checked/avx2.rs:211:    super::test_counters::record_simd_cold_replay();
+soneflow/src/zwtv/batch_checked/avx2.rs:239:    super::test_counters::record_simd_cold_replay();
+soneflow/src/zwtv/batch_checked/avx2.rs:324:        super::test_counters::record_simd_fast_block();
+soneflow/src/zwtv/batch_checked/avx2.rs:400:        super::test_counters::record_simd(true);
+soneflow/src/zwtv/batch_checked/avx2.rs:410:        super::test_counters::record_simd(false);
+soneflow/src/zwtv/batch_checked/env_tests.rs:6:use super::levels::levels_with_backend;
+soneflow/src/zwtv/batch_checked/env_tests.rs:7:use super::nonlinear::nonlinear_with_backend;
+soneflow/src/zwtv/batch_checked/env_tests.rs:11:use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
+soneflow/src/zwtv/batch_checked/env_tests.rs:60:    let (levels, _) = levels_with_backend(black_box(signal), ParMode::Rayon, simd)?;
+soneflow/src/zwtv/batch_checked/env_tests.rs:61:    let nl = nonlinear_with_backend(
+soneflow/src/zwtv/batch_checked/env_tests.rs:121:        assert_eq!(c.simd_fast_blocks, 7 * q, "levels fast blocks {label}");
+soneflow/src/zwtv/batch_checked/env_tests.rs:186:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/batch_checked/env_tests.rs:224:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/batch_checked/levels.rs:300:pub(super) fn levels_with_backend(
+soneflow/src/zwtv/batch_checked/levels.rs:361:    levels_with_backend(signal, mode, crate::simd::use_avx2())
+soneflow/src/zwtv/batch_checked/nonlinear.rs:165:pub(super) fn nonlinear_with_backend(
+soneflow/src/zwtv/batch_checked/nonlinear.rs:248:    nonlinear_with_backend(core, n, mode, init, false, crate::simd::use_avx2())
+soneflow/src/zwtv/batch_checked/nonlinear.rs:259:    nonlinear_with_backend(core, n, mode, init, true, crate::simd::use_avx2())
+soneflow/src/zwtv/batch_checked/test_counters.rs:15:    pub simd_fast_blocks: usize,
+soneflow/src/zwtv/batch_checked/test_counters.rs:42:    simd_fast_blocks: AtomicUsize,
+soneflow/src/zwtv/batch_checked/test_counters.rs:70:            simd_fast_blocks: self.simd_fast_blocks.load(Ordering::SeqCst),
+soneflow/src/zwtv/batch_checked/test_counters.rs:132:pub(super) fn record_simd(qualified: bool) {
+soneflow/src/zwtv/batch_checked/test_counters.rs:146:pub(super) fn record_simd_fast_block() {
+soneflow/src/zwtv/batch_checked/test_counters.rs:149:            sink.simd_fast_blocks.fetch_add(1, Ordering::Relaxed);
+soneflow/src/zwtv/batch_checked/test_counters.rs:156:pub(super) fn record_simd_cold_replay() {
+soneflow/src/zwtv/batch_checked/tests.rs:8:use super::levels::levels_with_backend;
+soneflow/src/zwtv/batch_checked/tests.rs:11:use super::nonlinear::nonlinear_with_backend;
+soneflow/src/zwtv/batch_checked/tests.rs:16:use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
+soneflow/src/zwtv/batch_checked/tests.rs:224:    let levels_ok = levels_with_backend(&signal, ParMode::Sequential, false).is_ok();
+soneflow/src/zwtv/batch_checked/tests.rs:226:        nonlinear_with_backend(&core, n, ParMode::Sequential, NlInit::Zero, true, false).is_ok();
+soneflow/src/zwtv/batch_checked/tests.rs:235:            c.simd_fast_blocks,
+soneflow/src/zwtv/batch_checked/tests.rs:284:    let backends = fast_path_backends();
+soneflow/src/zwtv/batch_checked/tests.rs:306:            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+soneflow/src/zwtv/batch_checked/tests.rs:338:            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+soneflow/src/zwtv/batch_checked/tests.rs:380:                let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+soneflow/src/zwtv/batch_checked/tests.rs:389:                        cq.simd_fast_blocks,
+soneflow/src/zwtv/batch_checked/tests.rs:392:                        cu.simd_fast_blocks,
+soneflow/src/zwtv/batch_checked/tests.rs:470:    let backends = fast_path_backends();
+soneflow/src/zwtv/batch_checked/tests.rs:509:            let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_simd));
+soneflow/src/zwtv/batch_checked/tests.rs:513:                assert_eq!(c.simd_fast_blocks, expected_units, "wcsr={wcsr:#06x}");
+soneflow/src/zwtv/batch_checked/tests.rs:538:            let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_simd));
+soneflow/src/zwtv/batch_checked/tests.rs:551:                assert_eq!(c.simd_fast_blocks, expected_units, "{tag}");
+soneflow/src/zwtv/batch_checked/tests.rs:578:                let r = levels_with_backend(&sig_minnorm_tail, ParMode::Rayon, use_simd);
+soneflow/src/zwtv/batch_checked/tests.rs:600:                assert_eq!(c.simd_fast_blocks, expected_units);
+soneflow/src/zwtv/batch_checked/tests.rs:626:            let res = pool.install(|| levels_with_backend(&sig_norm, ParMode::Rayon, use_simd));
+soneflow/src/zwtv/batch_checked/tests.rs:631:                assert_eq!(c.simd_fast_blocks, 0, "wcsr={wcsr:#06x}");
+soneflow/src/zwtv/batch_checked/tests.rs:647:    let backends = fast_path_backends();
+soneflow/src/zwtv/batch_checked/tests.rs:680:                let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_simd);
+soneflow/src/zwtv/batch_checked/tests.rs:704:            let r = levels_with_backend(&sig_nat100, ParMode::Rayon, use_simd);
+soneflow/src/zwtv/batch_checked/tests.rs:736:                let r = levels_with_backend(&calm, ParMode::Rayon, use_simd);
+soneflow/src/zwtv/batch_checked/tests.rs:778:                    let res = levels_with_backend(&sig_ie, ParMode::Rayon, false);
+soneflow/src/zwtv/batch_checked/tests.rs:916:                            levels_with_backend(&calm, ParMode::Sequential, use_simd).map(|_| ())
+soneflow/src/zwtv/batch_checked/tests.rs:940:            let r = levels_with_backend(&calm, ParMode::Rayon, use_simd);
+soneflow/src/zwtv/batch_checked/tests.rs:959:/// `nonlinear_with_backend` (as section 1 goes through `levels_with_backend`),
+soneflow/src/zwtv/batch_checked/tests.rs:997:            let r = levels_with_backend(&calm, ParMode::Sequential, true);
+soneflow/src/zwtv/batch_checked/tests.rs:1014:                let r = levels_with_backend(&calm, ParMode::Sequential, true);
+soneflow/src/zwtv/batch_checked/tests.rs:1051:            let out = nonlinear_with_backend(
+soneflow/src/zwtv/batch_checked/tests.rs:1095:    let backends = fast_path_backends();
+soneflow/src/zwtv/batch_checked/tests.rs:1116:                let nl = nonlinear_with_backend(
+soneflow/src/zwtv/batch_checked/tests.rs:1171:            let nl = nonlinear_with_backend(
+soneflow/src/zwtv/batch_checked/tests.rs:1217:            nonlinear_with_backend(
+soneflow/src/zwtv/batch_checked/tests.rs:1300:                .install(|| nonlinear_with_backend(
+soneflow/src/zwtv/batch_checked/tests.rs:1312:                pool_daz.install(|| nonlinear_with_backend(
+soneflow/src/zwtv/stream/containment_tests.rs:11:            let mut legacy = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/containment_tests.rs:43:        let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/containment_tests.rs:78:                let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/containment_tests.rs:100:    let mut stream = ZwtvStream::with_backend(FieldType::Free, false);
+soneflow/src/zwtv/stream/containment_tests.rs:144:    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/containment_tests.rs:232:    let mut stream = ZwtvStream::with_backend(FieldType::Free, false);
+soneflow/src/zwtv/stream/containment_tests.rs:259:    let mut stream = ZwtvStream::with_backend(FieldType::Free, false);
+soneflow/src/zwtv/stream/env_tests.rs:8:use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
+soneflow/src/zwtv/stream/env_tests.rs:46:    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/env_tests.rs:88:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/env_tests.rs:131:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/env_tests.rs:168:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/env_tests.rs:177:            let mut created = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/env_tests.rs:203:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/env_tests.rs:242:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/env_tests.rs:249:            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/env_tests.rs:288:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/env_tests.rs:298:            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/mod.rs:137:        Self::with_backend(field, crate::simd::use_avx2())
+soneflow/src/zwtv/stream/mod.rs:140:    fn with_backend(field: FieldType, simd: bool) -> Self {
+soneflow/src/zwtv/stream/sharpness_tests.rs:12:use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
+soneflow/src/zwtv/stream/sharpness_tests.rs:261:    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/sharpness_tests.rs:336:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:370:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:401:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:491:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:493:        let new_stream = || ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/sharpness_tests.rs:641:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:644:            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/sharpness_tests.rs:807:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:865:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:951:    for &simd in fast_path_backends() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:1111:    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/sharpness_tests.rs:1117:    (spec, test_stream_hooks::simd_fast_blocks())
+soneflow/src/zwtv/stream/sharpness_tests.rs:1121:/// on the SIMD backend (`with_backend(.., true)`) against the scalar backend
+soneflow/src/zwtv/stream/sharpness_tests.rs:1122:/// (`with_backend(.., false)`), `|a - b| <= atol + rtol·|b|` with scalar as
+soneflow/src/zwtv/stream/test_stream_hooks.rs:218:    simd_fast_blocks: usize,
+soneflow/src/zwtv/stream/test_stream_hooks.rs:224:        simd_fast_blocks: 0,
+soneflow/src/zwtv/stream/test_stream_hooks.rs:230:    BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks = 0);
+soneflow/src/zwtv/stream/test_stream_hooks.rs:235:pub(super) fn simd_fast_blocks() -> usize {
+soneflow/src/zwtv/stream/test_stream_hooks.rs:236:    BACKEND_LOG.with(|l| l.borrow().simd_fast_blocks)
+soneflow/src/zwtv/stream/test_stream_hooks.rs:242:pub(super) fn record_simd_fast_block() {
+soneflow/src/zwtv/stream/test_stream_hooks.rs:243:    BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks += 1);
+soneflow/src/zwtv/stream/tests.rs:2:use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
+soneflow/src/zwtv/stream/tests.rs:24:            &mut ZwtvStream::with_backend(FieldType::Free, simd),
+soneflow/src/zwtv/stream/tests.rs:27:        let mut reused = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:44:        let mut product = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:45:        let mut hooked = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:79:fn automatic_stream_backend_runs_simd_fast_blocks() {
+soneflow/src/zwtv/stream/tests.rs:81:    if !require_simd_or_skip("automatic_stream_backend_runs_simd_fast_blocks") {
+soneflow/src/zwtv/stream/tests.rs:94:        test_stream_hooks::simd_fast_blocks() > 0,
+soneflow/src/zwtv/stream/tests.rs:111:        &mut ZwtvStream::with_backend(FieldType::Free, false),
+soneflow/src/zwtv/stream/tests.rs:115:    assert_eq!(test_stream_hooks::simd_fast_blocks(), 0);
+soneflow/src/zwtv/stream/tests.rs:124:    let backends = fast_path_backends();
+soneflow/src/zwtv/stream/tests.rs:134:        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:202:        let mut s_nonrn = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:213:        let mut s_env = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:245:    let backends = fast_path_backends();
+soneflow/src/zwtv/stream/tests.rs:260:        let mut s = ZwtvStream::with_backend(field, simd);
+soneflow/src/zwtv/stream/tests.rs:417:        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:484:            let mut sf = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:536:    let backends = fast_path_backends();
+soneflow/src/zwtv/stream/tests.rs:541:        let mut s1 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:553:        let mut s2 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:563:        let mut s3 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:578:    let backends = fast_path_backends();
+soneflow/src/zwtv/stream/tests.rs:596:            let mut s = ZwtvStream::with_backend(field, simd);
+soneflow/src/zwtv/stream/tests.rs:622:    let backends = fast_path_backends();
+soneflow/src/zwtv/stream/tests.rs:644:        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:682:        let mut s2 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:713:        let mut s3 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:742:        let mut s4 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:763:            let mut s5 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:784:            let mut s6 = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:799:    let backends = fast_path_backends();
+soneflow/src/zwtv/stream/tests.rs:801:        let mut s = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:839:        let mut s_noem = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:861:            let stream = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tests.rs:878:        let mut s_unq = ZwtvStream::with_backend(FieldType::Free, simd);
+soneflow/src/zwtv/stream/tol_stage.rs:251:    super::test_stream_hooks::record_simd_fast_block();

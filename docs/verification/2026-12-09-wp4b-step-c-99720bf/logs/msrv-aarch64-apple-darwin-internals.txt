@@ -1,0 +1,7 @@
+error: failed to run `rustc` to learn about target-specific information
+
+Caused by:
+  could not execute process `<USER_HOME>\.rustup\toolchains\1.88-x86_64-pc-windows-msvc\bin\rustc.exe - --crate-name ___ --print=file-names --target aarch64-apple-darwin --crate-type bin --crate-type rlib --crate-type dylib --crate-type cdylib --crate-type staticlib --crate-type proc-macro --print=sysroot --print=split-debuginfo --print=crate-name --print=cfg -Wwarnings` (never executed)
+
+Caused by:
+  存取被拒。 (os error 5)

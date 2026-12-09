@@ -1,0 +1,26 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests\simd_parity.rs (<WORK_DIR>\repo\target\debug\deps\simd_parity-b85cd2532e77f004.exe)
+
+running 6 tests
+test nl_loudness_avx2_matches_scalar ... ok
+test automatic_dispatch_is_the_detected_simd_backend ... ok
+test filter_bank_avx2_matches_scalar ... ok
+filter bank simd hash tones: 0x6cb19064a5fd96f4
+batch n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4
+batch n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2
+filter bank simd hash noise: 0x1a3b3390ec162fc6
+filter bank simd hash noise_-60dB: 0x248f7c69467096a3
+stream n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4
+filter bank simd hash chirp: 0x46d4428835f3c7e4
+batch n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5
+batch n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3
+test batch_simd_matches_scalar_end_to_end ... ok
+filter bank simd hash bursts: 0xab440646a121b189
+filter bank simd hash simd_parity_signal: 0x36d92333ac8a4935
+not Linux: hashes printed only, not asserted (["tones: 0x6cb19064a5fd96f4 != 0xfa023ea43e45b97c", "noise: 0x1a3b3390ec162fc6 != 0xcb2736af59026e24", "noise_-60dB: 0x248f7c69467096a3 != 0x78f06f612038a1a5", "chirp: 0x46d4428835f3c7e4 != 0xe72f1e98551e24c0", "bursts: 0xab440646a121b189 != 0xe8ebb5645372cd35", "simd_parity_signal: 0x36d92333ac8a4935 != 0x20e6f7a6ecc79d28"] differ)
+test filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64 ... ok
+stream n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5
+test stream_simd_matches_scalar_end_to_end ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.58s
+

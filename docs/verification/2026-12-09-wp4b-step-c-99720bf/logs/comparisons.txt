@@ -1,0 +1,5 @@
+test lists: [('lib-default', 191, 191, 0, 0), ('lib-internals', 191, 191, 0, 0), ('integration-default', 38, 38, 0, 0), ('integration-internals', 49, 49, 0, 0)]
+numerical output: 6 parity + 2 specific + 2 asserted hash lines identical
+riscv: 14 full diagnostics identical per feature
+metrics: 627 707 new max CC/ploc 8.0 35.0
+critical: [('advance_sample_checked', 14.0, 38.0), ('nonlinear_with_backend', 10.0, 72.0), ('levels_with_backend', 11.0, 58.0)]

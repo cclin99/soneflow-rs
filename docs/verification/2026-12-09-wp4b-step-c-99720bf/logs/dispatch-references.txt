@@ -1,0 +1,8 @@
+soneflow/src/simd/mod.rs:34:pub fn neon_available() -> bool {
+soneflow/src/simd/mod.rs:48:pub fn set_force_scalar(value: bool) {
+soneflow/src/simd/mod.rs:62:pub fn use_neon() -> bool {
+soneflow/src/simd/mod.rs:63:    neon_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
+soneflow/src/zwtv/batch_checked/tests.rs:213:/// pick when `crate::simd::use_*` is false (`set_force_scalar(true)`, proven
+soneflow/src/zwtv/stream/tests.rs:21:    let backends = [false, crate::simd::use_avx2() || crate::simd::use_neon()];
+soneflow/src/zwtv/stream/tests.rs:41:    let backends = [false, crate::simd::use_avx2() || crate::simd::use_neon()];
+soneflow/src/zwtv/stream/tests.rs:100:/// when `crate::simd::use_*` is false (`set_force_scalar(true)`, proven by

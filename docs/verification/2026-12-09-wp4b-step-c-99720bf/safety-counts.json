@@ -1,0 +1,376 @@
+[
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "before": {
+      "unsafe_blocks": 9,
+      "safety_comments": 9,
+      "unsafe_fn": 2,
+      "safety_docs": 2,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 9,
+      "safety_comments": 9,
+      "unsafe_fn": 2,
+      "safety_docs": 2,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/mod.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 9,
+      "safety_comments": 9,
+      "unsafe_fn": 1,
+      "safety_docs": 1,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nl_unit.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "before": {
+      "unsafe_blocks": 1,
+      "safety_comments": 1,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 2,
+      "safety_comments": 2,
+      "unsafe_fn": 1,
+      "safety_docs": 1,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/shared.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/tests.rs",
+    "before": {
+      "unsafe_blocks": 2,
+      "safety_comments": 1,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    },
+    "after": {
+      "unsafe_blocks": 2,
+      "safety_comments": 1,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/mod.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "before": {
+      "unsafe_blocks": 27,
+      "safety_comments": 6,
+      "unsafe_fn": 18,
+      "safety_docs": 7,
+      "undocumented_expect": 1
+    },
+    "after": {
+      "unsafe_blocks": 28,
+      "safety_comments": 7,
+      "unsafe_fn": 17,
+      "safety_docs": 6,
+      "undocumented_expect": 1
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+    "before": {
+      "unsafe_blocks": 2,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    },
+    "after": {
+      "unsafe_blocks": 2,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 1,
+      "safety_docs": 1,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 7,
+      "safety_comments": 7,
+      "unsafe_fn": 13,
+      "safety_docs": 13,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/scalar.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "before": {
+      "unsafe_blocks": 3,
+      "safety_comments": 3,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 3,
+      "safety_comments": 3,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/simd_common.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "before": {
+      "unsafe_blocks": 8,
+      "safety_comments": 0,
+      "unsafe_fn": 1,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    },
+    "after": {
+      "unsafe_blocks": 9,
+      "safety_comments": 9,
+      "unsafe_fn": 1,
+      "safety_docs": 1,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/test_stream_hooks.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tests.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "before": {
+      "unsafe_blocks": 15,
+      "safety_comments": 7,
+      "unsafe_fn": 4,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    },
+    "after": {
+      "unsafe_blocks": 14,
+      "safety_comments": 14,
+      "unsafe_fn": 4,
+      "safety_docs": 4,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "before": {
+      "unsafe_blocks": 24,
+      "safety_comments": 7,
+      "unsafe_fn": 13,
+      "safety_docs": 7,
+      "undocumented_expect": 1
+    },
+    "after": {
+      "unsafe_blocks": 25,
+      "safety_comments": 8,
+      "unsafe_fn": 13,
+      "safety_docs": 7,
+      "undocumented_expect": 1
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/mod.rs",
+    "before": {
+      "unsafe_blocks": 1,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    },
+    "after": {
+      "unsafe_blocks": 1,
+      "safety_comments": 0,
+      "unsafe_fn": 0,
+      "safety_docs": 0,
+      "undocumented_expect": 1
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "before": {
+      "unsafe_blocks": 0,
+      "safety_comments": 0,
+      "unsafe_fn": 1,
+      "safety_docs": 1,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 9,
+      "safety_comments": 9,
+      "unsafe_fn": 11,
+      "safety_docs": 11,
+      "undocumented_expect": 0
+    }
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "before": {
+      "unsafe_blocks": 9,
+      "safety_comments": 9,
+      "unsafe_fn": 1,
+      "safety_docs": 1,
+      "undocumented_expect": 0
+    },
+    "after": {
+      "unsafe_blocks": 9,
+      "safety_comments": 9,
+      "unsafe_fn": 1,
+      "safety_docs": 1,
+      "undocumented_expect": 0
+    }
+  }
+]

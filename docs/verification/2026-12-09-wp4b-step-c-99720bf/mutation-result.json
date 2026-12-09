@@ -1,0 +1,12 @@
+{
+  "exit_code": 101,
+  "failed": [
+    "zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end",
+    "zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks"
+  ],
+  "expected": [
+    "zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end",
+    "zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks"
+  ],
+  "matched": true
+}

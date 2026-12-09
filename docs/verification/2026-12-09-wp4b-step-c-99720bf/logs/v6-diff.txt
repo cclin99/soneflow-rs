@@ -1,0 +1,285 @@
+diff --git a/soneflow/src/zwtv/nonlinear_decay/avx2.rs b/soneflow/src/zwtv/nonlinear_decay/avx2.rs
+index d28d136..d410869 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/avx2.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/avx2.rs
+@@ -6,13 +6,9 @@
+     reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+ )]
+ 
+-#[cfg(any(test, feature = "internals"))]
+-use super::params::nl_coeffs;
+ use super::params::{NlInit, NL_EPS, NL_SUBSTEPS};
+ #[cfg(any(test, feature = "internals"))]
+-use super::scalar::nl_loudness_band_scalar;
+-#[cfg(any(test, feature = "internals"))]
+-use crate::zwtv::par::{chunks_dispatch, ParMode};
++use crate::zwtv::par::ParMode;
+ use std::arch::x86_64::__m256d;
+ 
+ /// AVX2+FMA nonlinear temporal decay kernel.
+@@ -26,50 +22,10 @@ pub unsafe fn nl_loudness_avx2(
+     mode: ParMode,
+     init: NlInit,
+ ) -> Vec<f64> {
+-    assert_eq!(
+-        core.len(),
+-        21 * n_time,
+-        "nl_loudness expects row-major (21, n_time) core loudness"
+-    );
+-    if n_time == 0 {
+-        return Vec::new();
+-    }
+-
+-    let b = nl_coeffs();
+-    let mut out = vec![0.0; core.len()];
+-
+-    chunks_dispatch(&mut out, 4 * n_time, mode, |g, group| {
+-        let n_bands = if 4 * g + 4 <= 21 { 4 } else { 21 - 4 * g };
+-        // SAFETY: dispatch has already verified AVX2+FMA availability.
+-        unsafe { nl_group_avx2(core, group, n_time, 4 * g, n_bands, b, init) };
+-    });
+-
+-    out
+-}
+-
+-/// Dispatch one output group: full 4-band groups use AVX2, the final single-band
+-/// tail uses scalar processing.
+-///
+-/// # Safety
+-/// Caller must ensure AVX2 and FMA are available before calling.
+-#[cfg(any(test, feature = "internals"))]
+-unsafe fn nl_group_avx2(
+-    core: &[f64],
+-    group: &mut [f64],
+-    n_time: usize,
+-    band: usize,
+-    n_bands: usize,
+-    b: [f64; 6],
+-    init: NlInit,
+-) {
+-    debug_assert_eq!(group.len(), n_bands * n_time);
+-    if n_bands == 4 {
++    super::scalar::nl_groups_shell(core, n_time, mode, init, |group, band, b| {
+         // SAFETY: caller has verified AVX2+FMA availability.
+         unsafe { nl_loudness_process4(core, group, n_time, band, b, init) };
+-    } else {
+-        debug_assert_eq!(n_bands, 1);
+-        nl_loudness_band_scalar(&core[band * n_time..(band + 1) * n_time], group, &b, init);
+-    }
++    })
+ }
+ 
+ #[inline]
+@@ -86,7 +42,27 @@ unsafe fn nl_loudness_load4(core: &[f64], n_time: usize, band: usize, t: usize)
+     )
+ }
+ 
+-/// Broadcast network constants, see [`nl_coeffs`].
++/// The four lanes `src[0..4]`, lane 0 first (`_mm256_loadu_pd`): the 4-lane
++/// load the stream stage uses for every SIMD kernel.
++#[inline]
++#[target_feature(enable = "avx2,fma")]
++pub(crate) fn load4(src: &[f64]) -> __m256d {
++    let src = &src[..4];
++    // SAFETY: `src` holds four f64; unaligned load.
++    unsafe { std::arch::x86_64::_mm256_loadu_pd(src.as_ptr()) }
++}
++
++/// Write the four lanes to `dst[0..4]`, lane 0 first (`_mm256_storeu_pd`):
++/// the 4-lane write-back the stream stage uses for every SIMD kernel.
++#[inline]
++#[target_feature(enable = "avx2,fma")]
++pub(crate) fn write4(value: __m256d, dst: &mut [f64]) {
++    let dst = &mut dst[..4];
++    // SAFETY: `dst` holds four f64; unaligned store.
++    unsafe { std::arch::x86_64::_mm256_storeu_pd(dst.as_mut_ptr(), value) };
++}
++
++/// Broadcast network constants, see [`super::nl_coeffs`].
+ pub(crate) struct NlConsts {
+     b0: __m256d,
+     b1: __m256d,
+diff --git a/soneflow/src/zwtv/nonlinear_decay/scalar.rs b/soneflow/src/zwtv/nonlinear_decay/scalar.rs
+index 9e738c9..d14ec00 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/scalar.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/scalar.rs
+@@ -42,6 +42,51 @@ pub(super) fn nl_loudness_scalar_impl(
+     out
+ }
+ 
++/// The outer shell of both SIMD kernels (`nl_loudness_avx2`,
++/// `nl_loudness_neon`): the `(21, n_time)` output split into groups of four
++/// bands; `process4(rows, band, b)` fills the full groups (rows
++/// `band..band + 4`) and the single-band tail runs here on the scalar kernel.
++#[cfg(any(
++    all(target_arch = "x86_64", any(test, feature = "internals")),
++    all(target_arch = "aarch64", feature = "internals")
++))]
++pub(super) fn nl_groups_shell<P>(
++    core: &[f64],
++    n_time: usize,
++    mode: ParMode,
++    init: NlInit,
++    process4: P,
++) -> Vec<f64>
++where
++    P: Fn(&mut [f64], usize, [f64; 6]) + Sync,
++{
++    assert_eq!(
++        core.len(),
++        21 * n_time,
++        "nl_loudness expects row-major (21, n_time) core loudness"
++    );
++    if n_time == 0 {
++        return Vec::new();
++    }
++
++    let b = nl_coeffs();
++    let mut out = vec![0.0; core.len()];
++
++    chunks_dispatch(&mut out, 4 * n_time, mode, |g, group| {
++        let n_bands = if 4 * g + 4 <= 21 { 4 } else { 21 - 4 * g };
++        let band = 4 * g;
++        debug_assert_eq!(group.len(), n_bands * n_time);
++        if n_bands == 4 {
++            process4(group, band, b);
++        } else {
++            debug_assert_eq!(n_bands, 1);
++            nl_loudness_band_scalar(&core[band * n_time..(band + 1) * n_time], group, &b, init);
++        }
++    });
++
++    out
++}
++
+ /// The two capacitor voltages of one band after the previous sub-step
+ /// (ISO 532-1 Annex A).
+ #[derive(Clone, Copy, Debug, Default)]
+diff --git a/soneflow/src/zwtv/simd_common.rs b/soneflow/src/zwtv/simd_common.rs
+new file mode 100644
+index 0000000..0a10f6a
+--- /dev/null
++++ b/soneflow/src/zwtv/simd_common.rs
+@@ -0,0 +1,45 @@
++//! Helpers shared by the SIMD kernels of every target (AVX2 on x86_64, NEON
++//! on aarch64): plain Rust on the lane results and the outer shells that
++//! split the work into four-lane groups, no intrinsics.
++
++/// Keep the fault of the lowest lane: `first` holds the fault found so far,
++/// `result` is the check of one more vector.
++pub(crate) fn merge_fault(
++    first: &mut Option<(usize, crate::numeric_guard::DomainFault)>,
++    result: Result<(), (usize, crate::numeric_guard::DomainFault)>,
++) {
++    if let Err(fault) = result {
++        if first.is_none_or(|old| fault.0 < old.0) {
++            *first = Some(fault);
++        }
++    }
++}
++
++/// The outer shell of both SIMD filter banks (`third_octave_levels_avx2`,
++/// `third_octave_levels_neon`): the `(28, n_time)` output,
++/// split into the seven four-band groups that `group(v, rows, n_time)` fills
++/// (rows `4v..4v+4`), sequentially or in parallel per `mode`.
++#[cfg(any(
++    all(target_arch = "x86_64", any(test, feature = "internals")),
++    all(target_arch = "aarch64", feature = "internals")
++))]
++pub(crate) fn tol_levels_shell<G>(
++    sig: &[f64],
++    mode: crate::zwtv::par::ParMode,
++    group: G,
++) -> (Vec<f64>, usize)
++where
++    G: Fn(usize, &mut [f64], usize) + Sync,
++{
++    let n_time = sig.len().div_ceil(crate::zwtv::grid::DEC_FACTOR);
++    let mut out = vec![0.0; crate::tables::N_TOB_BANDS * n_time];
++    if n_time == 0 {
++        return (out, 0);
++    }
++
++    crate::zwtv::par::chunks_dispatch(&mut out, 4 * n_time, mode, |v, rows| {
++        group(v, rows, n_time);
++    });
++
++    (out, n_time)
++}
+diff --git a/soneflow/src/zwtv/third_octave_levels/avx2.rs b/soneflow/src/zwtv/third_octave_levels/avx2.rs
+index 149c19b..27781ee 100644
+--- a/soneflow/src/zwtv/third_octave_levels/avx2.rs
++++ b/soneflow/src/zwtv/third_octave_levels/avx2.rs
+@@ -8,13 +8,12 @@
+ #[cfg(any(test, feature = "internals"))]
+ use super::coeffs::intensity_to_db;
+ use super::coeffs::{feedback_coeffs, smoothing_coeff};
+-#[cfg(any(test, feature = "internals"))]
+-use crate::tables::N_TOB_BANDS;
+ use crate::tables::TOB_GAIN;
+ #[cfg(any(test, feature = "internals"))]
+ use crate::zwtv::grid::DEC_FACTOR;
+ #[cfg(any(test, feature = "internals"))]
+-use crate::zwtv::par::{chunks_dispatch, ParMode};
++use crate::zwtv::par::ParMode;
++use crate::zwtv::simd_common::merge_fault;
+ use std::arch::x86_64::__m256d;
+ 
+ /// Filter and smoother state of one f64x4 group (bands `4v..4v+4`).
+@@ -64,17 +63,6 @@ unsafe fn check_lanes_slow(
+     Ok(())
+ }
+ 
+-fn merge_fault(
+-    first: &mut Option<(usize, crate::numeric_guard::DomainFault)>,
+-    result: Result<(), (usize, crate::numeric_guard::DomainFault)>,
+-) {
+-    if let Err(fault) = result {
+-        if first.is_none_or(|old| fault.0 < old.0) {
+-            *first = Some(fault);
+-        }
+-    }
+-}
+-
+ impl TolGroupState {
+     #[target_feature(enable = "avx2,fma")]
+     pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {
+@@ -351,6 +339,17 @@ impl TolGroupState {
+     }
+ }
+ 
++/// The four lanes of a group's output, lane 0 first (`_mm256_storeu_pd`):
++/// the 4-lane write-back the stream stage uses for every SIMD kernel.
++#[inline]
++#[target_feature(enable = "avx2,fma")]
++pub(crate) fn store4(value: __m256d) -> [f64; 4] {
++    let mut lanes = [0.0; 4];
++    // SAFETY: `lanes` holds four f64; unaligned store.
++    unsafe { std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), value) };
++    lanes
++}
++
+ #[target_feature(enable = "avx2,fma")]
+ #[cfg(any(test, feature = "internals"))]
+ unsafe fn tol_group_avx2(sig: &[f64], v: usize, out_group: &mut [f64], n_time: usize) {
+@@ -379,18 +378,10 @@ unsafe fn tol_group_avx2(sig: &[f64], v: usize, out_group: &mut [f64], n_time: u
+ /// Caller must ensure AVX2 and FMA are available before calling.
+ #[cfg(any(test, feature = "internals"))]
+ pub unsafe fn third_octave_levels_avx2(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
+-    let n_time = sig.len().div_ceil(DEC_FACTOR);
+-    let mut out = vec![0.0; N_TOB_BANDS * n_time];
+-    if n_time == 0 {
+-        return (out, 0);
+-    }
+-
+-    chunks_dispatch(&mut out, 4 * n_time, mode, |v, group| {
++    crate::zwtv::simd_common::tol_levels_shell(sig, mode, |v, group, n_time| {
+         // SAFETY: dispatch has already verified AVX2+FMA availability.
+         unsafe { tol_group_avx2(sig, v, group, n_time) };
+-    });
+-
+-    (out, n_time)
++    })
+ }
+ 
+ /// The four lanes of a vector, lane 0 first.

@@ -1,0 +1,120 @@
+    Checking soneflow v0.4.0 (<WORK_DIR>\repo\soneflow)
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:178:20
+    |
+178 |     let _restore = fpenv::Restore::capture();
+    |                    ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:215:20
+    |
+215 |     let _restore = fpenv::Restore::capture();
+    |                    ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:266:20
+    |
+266 |     let _restore = fpenv::Restore::capture();
+    |                    ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:180:9
+    |
+180 |         fpenv::set_rounding(mode);
+    |         ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:186:9
+    |
+186 |         fpenv::set_rounding(0);
+    |         ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:218:9
+    |
+218 |         fpenv::set_rounding(0);
+    |         ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:220:9
+    |
+220 |         fpenv::set_rounding(mode);
+    |         ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:223:9
+    |
+223 |         fpenv::set_rounding(0);
+    |         ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:241:9
+    |
+241 |         fpenv::set_rounding(mode);
+    |         ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:244:9
+    |
+244 |         fpenv::set_rounding(0);
+    |         ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:269:13
+    |
+269 |             fpenv::set_rounding(if created_in_mode { mode } else { 0 });
+    |             ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:271:13
+    |
+271 |             fpenv::set_rounding(mode);
+    |             ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `fpenv` in this scope
+   --> soneflow\tests\fp_environment.rs:279:13
+    |
+279 |             fpenv::set_rounding(0);
+    |             ^^^^^ use of unresolved module or unlinked crate `fpenv`
+    |
+    = help: if you wanted to use a crate named `fpenv`, use `cargo add fpenv` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `soneflow` (test "fp_environment") due to 13 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: field `frames` is never read
+  --> soneflow\src\zwtv\stream\env_tests.rs:30:5
+   |
+29 | struct StreamRun {
+   |        --------- field in this struct
+30 |     frames: Vec<(u64, u64, u64, u32, u32)>,
+   |     ^^^^^^
+   |
+   = note: `-D dead-code` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: could not compile `soneflow` (lib test) due to 1 previous error

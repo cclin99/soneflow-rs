@@ -1,0 +1,2462 @@
+diff --git a/soneflow/src/numeric_guard.rs b/soneflow/src/numeric_guard.rs
+index 8d65eeb..5fef8f4 100644
+--- a/soneflow/src/numeric_guard.rs
++++ b/soneflow/src/numeric_guard.rs
+@@ -67,15 +67,13 @@ pub(crate) unsafe fn lanes_valid(
+ }
+ 
+ /// aarch64 form of [`lanes_valid`]: lanes 0 and 1 in `lo`, lanes 2 and 3 in
+-/// `hi`; the same exact all-lane success test with integer operations only.
+-///
+-/// WP4b step B: a shell that accepts every value and exists in test builds
+-/// only, so the aarch64 tests of the predicate compile and fail on their
+-/// rejection asserts. Step C replaces the body and drops the `test` limit.
++/// `hi`; the same exact all-lane success test. It reads the raw bits with
++/// integer operations only (no floating-point compare), so FPSR is neither
++/// read nor written and FZ cannot hide a negative subnormal.
+ ///
+ /// # Safety
+ /// The caller must ensure NEON is available.
+-#[cfg(all(test, target_arch = "aarch64"))]
++#[cfg(target_arch = "aarch64")]
+ #[inline]
+ #[target_feature(enable = "neon")]
+ pub(crate) unsafe fn lanes_valid(
+@@ -84,8 +82,39 @@ pub(crate) unsafe fn lanes_valid(
+     nonnegative: bool,
+     upper: f64,
+ ) -> bool {
+-    let _ = (lo, hi, nonnegative, upper);
+-    true
++    use std::arch::aarch64::{vgetq_lane_u64, vorrq_u64};
++    let invalid = vorrq_u64(
++        invalid_lanes(lo, nonnegative, upper),
++        invalid_lanes(hi, nonnegative, upper),
++    );
++    (vgetq_lane_u64::<0>(invalid) | vgetq_lane_u64::<1>(invalid)) == 0
++}
++
++/// The x86_64 test of [`lanes_valid`] on two lanes, step for step: all ones
++/// in a lane that fails, zero in a lane that passes.
++#[cfg(target_arch = "aarch64")]
++#[inline]
++#[target_feature(enable = "neon")]
++fn invalid_lanes(
++    value: std::arch::aarch64::float64x2_t,
++    nonnegative: bool,
++    upper: f64,
++) -> std::arch::aarch64::uint64x2_t {
++    use std::arch::aarch64::*;
++    let bits = vreinterpretq_s64_f64(value);
++    let zero = vdupq_n_s64(0);
++    let magnitude = vandq_s64(bits, vdupq_n_s64(i64::MAX));
++    let mut invalid = vcgtq_s64(magnitude, vdupq_n_s64(0x7fef_ffff_ffff_ffff));
++    if nonnegative {
++        let negative = vcgtq_s64(zero, bits);
++        let is_zero = vceqq_s64(magnitude, zero);
++        invalid = vorrq_u64(invalid, vbicq_u64(negative, is_zero));
++        invalid = vorrq_u64(
++            invalid,
++            vcgtq_s64(magnitude, vdupq_n_s64(upper.to_bits() as i64)),
++        );
++    }
++    invalid
+ }
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+diff --git a/soneflow/src/zwtv/batch_checked/mod.rs b/soneflow/src/zwtv/batch_checked/mod.rs
+index 481e89c..2e90293 100644
+--- a/soneflow/src/zwtv/batch_checked/mod.rs
++++ b/soneflow/src/zwtv/batch_checked/mod.rs
+@@ -1,4 +1,5 @@
+-//! Fallible batch stages sharing the checked scalar and AVX2 state kernels.
++//! Fallible batch stages sharing the checked scalar and SIMD state kernels
++//! (AVX2 on x86_64; on aarch64 NEON for the nonlinear stage only).
+ //!
+ //! One file per stage (`levels`, `nonlinear`, `temporal`) plus the output
+ //! checks (`validate`); `dispatch` runs a stage's bands or band groups on
+@@ -10,6 +11,8 @@ mod avx2;
+ #[allow(dead_code)]
+ pub mod batch_hooks;
+ mod levels;
++#[cfg(target_arch = "aarch64")]
++mod neon;
+ mod nl_unit;
+ mod nonlinear;
+ mod shared;
+diff --git a/soneflow/src/zwtv/batch_checked/neon.rs b/soneflow/src/zwtv/batch_checked/neon.rs
+new file mode 100644
+index 0000000..26e4d1d
+--- /dev/null
++++ b/soneflow/src/zwtv/batch_checked/neon.rs
+@@ -0,0 +1,189 @@
++//! NEON kernels of the batch stages (aarch64): a group of four bands of the
++//! nonlinear decay stage as an `NlUnit`, the twin of `avx2.rs`'s
++//! `Avx2Group`. The batch levels stage stays scalar on aarch64 in this step.
++
++use super::nl_unit::{run_unit, NlGroupJob, NlHooks, NlUnit};
++use super::shared::{unit_qualified, Fault};
++use crate::zwtv::nonlinear_decay::{NlConsts, NlGroupState, NlInit};
++use crate::zwtv::third_octave_levels::F64x4;
++
++/// Core values of four bands at frame `t`, lane 0 first.
++#[target_feature(enable = "neon")]
++#[inline]
++fn load(core: &[f64], n: usize, band: usize, t: usize) -> F64x4 {
++    F64x4::from_array([
++        core[band * n + t],
++        core[(band + 1) * n + t],
++        core[(band + 2) * n + t],
++        core[(band + 3) * n + t],
++    ])
++}
++
++/// Core values of frame `t` and of the next frame (zero after the last), four lanes.
++#[target_feature(enable = "neon")]
++#[inline]
++fn load_frame(core: &[f64], n: usize, band: usize, t: usize) -> (F64x4, F64x4) {
++    let row = load(core, n, band, t);
++    let next = if t + 1 < n {
++        load(core, n, band, t + 1)
++    } else {
++        F64x4::zero()
++    };
++    (row, next)
++}
++
++/// Write the four lanes of frame `t` to the band-major output.
++#[target_feature(enable = "neon")]
++#[inline]
++fn store_frame(out: &mut [f64], n: usize, t: usize, value: F64x4) {
++    let lanes = value.to_array();
++    for lane in 0..4 {
++        out[lane * n + t] = lanes[lane];
++    }
++}
++
++#[cold]
++#[inline(never)]
++#[target_feature(enable = "neon")]
++fn nonlinear_entry_fallback(
++    state: &mut NlGroupState,
++    row: F64x4,
++    next: F64x4,
++    c: &NlConsts,
++    t: usize,
++    band: usize,
++) -> Result<F64x4, Fault> {
++    // D0 entry failure: no speculation occurred, no FPSR restore; delegate frame `t` to R.
++    // SAFETY: this function's own target features are enabled.
++    unsafe { state.advance_frame_checked(row, next, c) }.map_err(|(lane, r)| (t, band + lane, r))
++}
++
++/// Unchecked steps of frames `start..n`; the slices and constants are taken
++/// out of `unit` first so the loop keeps them in registers.
++#[target_feature(enable = "neon")]
++fn advance_group<F: Fn()>(unit: &mut NeonGroup<'_>, start: usize, each: F) {
++    let NeonGroup {
++        state,
++        c,
++        core,
++        out,
++        n,
++        band,
++    } = unit;
++    let (core, n, band) = (*core, *n, *band);
++    for t in start..n {
++        each();
++        let (row, next) = load_frame(core, n, band, t);
++        // SAFETY: this function's own target features are enabled.
++        let value = unsafe { state.advance_frame(row, next, c) };
++        store_frame(out, n, t, value);
++    }
++}
++
++/// A group of four bands starting at `band`, read from the band-major core.
++/// Built only by [`nonlinear`], which requires NEON; every `unsafe` call
++/// below relies on that.
++struct NeonGroup<'a> {
++    state: NlGroupState,
++    c: NlConsts,
++    core: &'a [f64],
++    out: &'a mut [f64],
++    n: usize,
++    band: usize,
++}
++
++impl NlUnit for NeonGroup<'_> {
++    fn frames(&self) -> usize {
++        self.n
++    }
++    fn is_entry_valid(&self) -> bool {
++        // SAFETY: NEON is available (see `NeonGroup`).
++        unsafe { self.state.is_entry_valid() }
++    }
++    fn inputs_ok(&self, t: usize) -> bool {
++        // SAFETY: NEON is available (see `NeonGroup`).
++        unsafe {
++            let (row, next) = load_frame(self.core, self.n, self.band, t);
++            NlGroupState::core_lanes_valid(row) && NlGroupState::core_lanes_valid(next)
++        }
++    }
++    fn advance(&mut self, t: usize) {
++        // SAFETY: NEON is available (see `NeonGroup`).
++        unsafe {
++            let (row, next) = load_frame(self.core, self.n, self.band, t);
++            let value = self.state.advance_frame(row, next, &self.c);
++            store_frame(self.out, self.n, t, value);
++        }
++    }
++    fn advance_from<F: Fn()>(&mut self, start: usize, each: F) {
++        // SAFETY: NEON is available (see `NeonGroup`).
++        unsafe { advance_group(self, start, each) };
++    }
++    fn advance_checked(&mut self, t: usize) -> Result<(), Fault> {
++        // SAFETY: NEON is available (see `NeonGroup`).
++        unsafe {
++            let (row, next) = load_frame(self.core, self.n, self.band, t);
++            let value = self
++                .state
++                .advance_frame_checked(row, next, &self.c)
++                .map_err(|(lane, r)| (t, self.band + lane, r))?;
++            store_frame(self.out, self.n, t, value);
++        }
++        Ok(())
++    }
++    fn entry_fallback(&mut self, t: usize) -> Result<(), Fault> {
++        // SAFETY: NEON is available (see `NeonGroup`).
++        unsafe {
++            let (row, next) = load_frame(self.core, self.n, self.band, t);
++            let value =
++                nonlinear_entry_fallback(&mut self.state, row, next, &self.c, t, self.band)?;
++            store_frame(self.out, self.n, t, value);
++        }
++        Ok(())
++    }
++    #[cfg(test)]
++    fn inject(&mut self, band: usize, field: usize, raw: u64) {
++        self.state.inject_raw_bits(band - self.band, field, raw);
++    }
++}
++
++/// One group of four bands of the NL stage (terms: see `crate::numeric_guard`).
++///
++/// # Safety
++/// Caller must ensure NEON is available.
++#[target_feature(enable = "neon")]
++pub(super) unsafe fn nonlinear<H: NlHooks>(
++    job: NlGroupJob<'_>,
++    out: &mut [f64],
++    hooks: H,
++) -> Result<(), Fault> {
++    let NlGroupJob {
++        core,
++        n,
++        band,
++        b,
++        init,
++        ctx,
++    } = job;
++    // Read the worker FPCR once before seed and frame computation.
++    let qualified = ctx.qualified && unit_qualified();
++    hooks.on_unit(qualified);
++    let last_row = load(core, n, band, n - 1);
++    // SAFETY: this function's own target features are enabled.
++    let (c, state) = unsafe {
++        let c = NlConsts::new(b);
++        let state = NlGroupState::seed(init, last_row, &c);
++        (c, state)
++    };
++    let mut unit = NeonGroup {
++        state,
++        c,
++        core,
++        out,
++        n,
++        band,
++    };
++    // Due rule d: NL state seeded from input (`MosqitoTail`) is due before first use.
++    let due = matches!(init, NlInit::MosqitoTail);
++    run_unit(&mut unit, qualified, ctx.validated, due, hooks)
++}
+diff --git a/soneflow/src/zwtv/batch_checked/nl_unit.rs b/soneflow/src/zwtv/batch_checked/nl_unit.rs
+index 7a40924..c4b01b3 100644
+--- a/soneflow/src/zwtv/batch_checked/nl_unit.rs
++++ b/soneflow/src/zwtv/batch_checked/nl_unit.rs
+@@ -4,8 +4,12 @@
+ //! The product passes [`NoNlHooks`]; unit tests pass [`CtxNlHooks`], which
+ //! writes scheduled state and records due flags and path counters.
+ use super::shared::Fault;
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++use super::shared::StageCtx;
+ #[cfg(test)]
+ use super::{batch_hooks, test_counters};
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++use crate::zwtv::nonlinear_decay::NlInit;
+ 
+ /// One unit of NL work: a scalar band, or an AVX2 group of four bands.
+ pub(super) trait NlUnit {
+@@ -28,6 +32,41 @@ pub(super) trait NlUnit {
+     fn inject(&mut self, band: usize, field: usize, raw: u64);
+ }
+ 
++/// The inputs of one SIMD group of four bands starting at `band`, as the
++/// target's SIMD kernel takes them (`n` frames of the band-major `core`).
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[derive(Clone, Copy)]
++pub(super) struct NlGroupJob<'a> {
++    pub(super) core: &'a [f64],
++    pub(super) n: usize,
++    pub(super) band: usize,
++    pub(super) b: [f64; 6],
++    pub(super) init: NlInit,
++    pub(super) ctx: StageCtx,
++}
++
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++impl<'a> NlGroupJob<'a> {
++    #[inline(always)]
++    pub(super) fn new(
++        core: &'a [f64],
++        n: usize,
++        band: usize,
++        b: [f64; 6],
++        init: NlInit,
++        ctx: StageCtx,
++    ) -> Self {
++        Self {
++            core,
++            n,
++            band,
++            b,
++            init,
++            ctx,
++        }
++    }
++}
++
+ /// Observation points of one NL unit.
+ pub(super) trait NlHooks {
+     /// Hooks are scheduled or due flags are logged: take the per-frame loop.
+diff --git a/soneflow/src/zwtv/batch_checked/nonlinear.rs b/soneflow/src/zwtv/batch_checked/nonlinear.rs
+index a0ed1dd..7c61bbd 100644
+--- a/soneflow/src/zwtv/batch_checked/nonlinear.rs
++++ b/soneflow/src/zwtv/batch_checked/nonlinear.rs
+@@ -1,9 +1,14 @@
+ //! Nonlinear temporal decay stage: a scalar band as an `NlUnit`, and the
+-//! dispatch of bands (scalar) or groups of four bands (AVX2).
++//! dispatch of bands (scalar) or groups of four bands (the target's SIMD
++//! kernel).
+ #[cfg(target_arch = "x86_64")]
+ use super::avx2;
+ #[cfg(test)]
+ use super::batch_hooks;
++#[cfg(target_arch = "aarch64")]
++use super::neon::nonlinear as simd_nonlinear;
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++use super::nl_unit::NlGroupJob;
+ use super::nl_unit::{nl_hooks, run_unit, NlHooks, NlUnit};
+ use super::shared::{dispatch, unit_qualified, Fault, StageCtx};
+ use crate::batch_guard;
+@@ -133,6 +138,30 @@ pub(super) fn nl_band<H: NlHooks>(
+     run_unit(&mut unit, qualified, ctx.validated, due, hooks)
+ }
+ 
++/// The AVX2 group kernel with its inputs from `job` (the NEON kernel takes
++/// `job` itself).
++///
++/// # Safety
++/// Caller must ensure AVX2 and FMA are available.
++#[cfg(target_arch = "x86_64")]
++#[inline(always)]
++unsafe fn simd_nonlinear<H: NlHooks>(
++    job: NlGroupJob<'_>,
++    out: &mut [f64],
++    hooks: H,
++) -> Result<(), Fault> {
++    let NlGroupJob {
++        core,
++        n,
++        band,
++        b,
++        init,
++        ctx,
++    } = job;
++    // SAFETY: the caller guarantees AVX2 and FMA.
++    unsafe { avx2::nonlinear(core, out, n, band, b, init, ctx, hooks) }
++}
++
+ pub(super) fn nonlinear_with_backend(
+     core: &[f64],
+     n: usize,
+@@ -151,13 +180,13 @@ pub(super) fn nonlinear_with_backend(
+     let ctx = StageCtx {
+         qualified: unit_qualified(),
+         validated: core_validated,
+-        #[cfg(target_arch = "x86_64")]
++        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+         simd: use_simd,
+     };
+-    #[cfg(not(target_arch = "x86_64"))]
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+     let _ = use_simd;
+     let b = nl_coeffs();
+-    #[cfg(target_arch = "x86_64")]
++    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+     if ctx.simd {
+         dispatch(&mut out, 4 * n, mode, |g, part| {
+             let band = 4 * g;
+@@ -179,8 +208,10 @@ pub(super) fn nonlinear_with_backend(
+                 4,
+                 true,
+             );
+-            // SAFETY: runtime dispatch checks AVX2/FMA; remaining groups have four bands.
+-            unsafe { avx2::nonlinear(core, part, n, band, b, init, ctx, hooks) }
++            let job = NlGroupJob::new(core, n, band, b, init, ctx);
++            // SAFETY: callers pass `use_simd` only where the kernel's CPU
++            // features are available; remaining groups have four bands.
++            unsafe { simd_nonlinear(job, part, hooks) }
+         })
+         .map_err(|(i, b, r)| batch_guard::fault(Stage::Nonlinear, r, i, Some(b)))?;
+         return Ok(out);
+diff --git a/soneflow/src/zwtv/batch_checked/shared.rs b/soneflow/src/zwtv/batch_checked/shared.rs
+index be4d51f..594af31 100644
+--- a/soneflow/src/zwtv/batch_checked/shared.rs
++++ b/soneflow/src/zwtv/batch_checked/shared.rs
+@@ -12,8 +12,8 @@ pub(super) struct StageCtx {
+     pub(super) qualified: bool,
+     /// The input was validated before the stage (per-frame input checks skipped).
+     pub(super) validated: bool,
+-    /// Run the AVX2 kernels.
+-    #[cfg(target_arch = "x86_64")]
++    /// Run the target's SIMD kernels.
++    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+     pub(super) simd: bool,
+ }
+ 
+diff --git a/soneflow/src/zwtv/batch_checked/tests.rs b/soneflow/src/zwtv/batch_checked/tests.rs
+index 57f98d8..3b9e427 100644
+--- a/soneflow/src/zwtv/batch_checked/tests.rs
++++ b/soneflow/src/zwtv/batch_checked/tests.rs
+@@ -21,7 +21,7 @@ use crate::zwtv::par::ParMode;
+ const UNVALIDATED: StageCtx = StageCtx {
+     qualified: true,
+     validated: false,
+-    #[cfg(target_arch = "x86_64")]
++    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+     simd: false,
+ };
+ fn bits(x: &[f64]) -> Vec<u64> {
+@@ -58,7 +58,7 @@ fn product_nl_hooks_match_an_empty_hook_schedule() {
+             let ctx = StageCtx {
+                 qualified: true,
+                 validated,
+-                #[cfg(target_arch = "x86_64")]
++                #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+                 simd: false,
+             };
+             for band in 0..21 {
+diff --git a/soneflow/src/zwtv/mod.rs b/soneflow/src/zwtv/mod.rs
+index d02553e..49421fe 100644
+--- a/soneflow/src/zwtv/mod.rs
++++ b/soneflow/src/zwtv/mod.rs
+@@ -4,14 +4,16 @@
+ //! loudness (`crate::core::main_loudness`) → [`nonlinear_decay`] → `slopes`
+ //! (`crate::core::calc_slopes`) → [`temporal_weighting`] → 2 ms output grid.
+ //! `processor` runs it offline over a whole signal, [`stream`] causally per
+-//! chunk. `grid` and `par` are leaf modules shared by the stages; no child
+-//! module depends on this one.
++//! chunk. `grid`, `par` and `simd_common` are leaf modules shared by the
++//! stages; no child module depends on this one.
+ 
+ mod batch_checked;
+ mod grid;
+ pub mod nonlinear_decay;
+ mod par;
+ mod processor;
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++mod simd_common;
+ mod slopes;
+ pub mod stream;
+ pub mod temporal_weighting;
+diff --git a/soneflow/src/zwtv/nonlinear_decay/avx2.rs b/soneflow/src/zwtv/nonlinear_decay/avx2.rs
+index d28d136..d410869 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/avx2.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/avx2.rs
+@@ -6,13 +6,9 @@
+     reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+ )]
+ 
+-#[cfg(any(test, feature = "internals"))]
+-use super::params::nl_coeffs;
+ use super::params::{NlInit, NL_EPS, NL_SUBSTEPS};
+ #[cfg(any(test, feature = "internals"))]
+-use super::scalar::nl_loudness_band_scalar;
+-#[cfg(any(test, feature = "internals"))]
+-use crate::zwtv::par::{chunks_dispatch, ParMode};
++use crate::zwtv::par::ParMode;
+ use std::arch::x86_64::__m256d;
+ 
+ /// AVX2+FMA nonlinear temporal decay kernel.
+@@ -26,50 +22,10 @@ pub unsafe fn nl_loudness_avx2(
+     mode: ParMode,
+     init: NlInit,
+ ) -> Vec<f64> {
+-    assert_eq!(
+-        core.len(),
+-        21 * n_time,
+-        "nl_loudness expects row-major (21, n_time) core loudness"
+-    );
+-    if n_time == 0 {
+-        return Vec::new();
+-    }
+-
+-    let b = nl_coeffs();
+-    let mut out = vec![0.0; core.len()];
+-
+-    chunks_dispatch(&mut out, 4 * n_time, mode, |g, group| {
+-        let n_bands = if 4 * g + 4 <= 21 { 4 } else { 21 - 4 * g };
+-        // SAFETY: dispatch has already verified AVX2+FMA availability.
+-        unsafe { nl_group_avx2(core, group, n_time, 4 * g, n_bands, b, init) };
+-    });
+-
+-    out
+-}
+-
+-/// Dispatch one output group: full 4-band groups use AVX2, the final single-band
+-/// tail uses scalar processing.
+-///
+-/// # Safety
+-/// Caller must ensure AVX2 and FMA are available before calling.
+-#[cfg(any(test, feature = "internals"))]
+-unsafe fn nl_group_avx2(
+-    core: &[f64],
+-    group: &mut [f64],
+-    n_time: usize,
+-    band: usize,
+-    n_bands: usize,
+-    b: [f64; 6],
+-    init: NlInit,
+-) {
+-    debug_assert_eq!(group.len(), n_bands * n_time);
+-    if n_bands == 4 {
++    super::scalar::nl_groups_shell(core, n_time, mode, init, |group, band, b| {
+         // SAFETY: caller has verified AVX2+FMA availability.
+         unsafe { nl_loudness_process4(core, group, n_time, band, b, init) };
+-    } else {
+-        debug_assert_eq!(n_bands, 1);
+-        nl_loudness_band_scalar(&core[band * n_time..(band + 1) * n_time], group, &b, init);
+-    }
++    })
+ }
+ 
+ #[inline]
+@@ -86,7 +42,27 @@ unsafe fn nl_loudness_load4(core: &[f64], n_time: usize, band: usize, t: usize)
+     )
+ }
+ 
+-/// Broadcast network constants, see [`nl_coeffs`].
++/// The four lanes `src[0..4]`, lane 0 first (`_mm256_loadu_pd`): the 4-lane
++/// load the stream stage uses for every SIMD kernel.
++#[inline]
++#[target_feature(enable = "avx2,fma")]
++pub(crate) fn load4(src: &[f64]) -> __m256d {
++    let src = &src[..4];
++    // SAFETY: `src` holds four f64; unaligned load.
++    unsafe { std::arch::x86_64::_mm256_loadu_pd(src.as_ptr()) }
++}
++
++/// Write the four lanes to `dst[0..4]`, lane 0 first (`_mm256_storeu_pd`):
++/// the 4-lane write-back the stream stage uses for every SIMD kernel.
++#[inline]
++#[target_feature(enable = "avx2,fma")]
++pub(crate) fn write4(value: __m256d, dst: &mut [f64]) {
++    let dst = &mut dst[..4];
++    // SAFETY: `dst` holds four f64; unaligned store.
++    unsafe { std::arch::x86_64::_mm256_storeu_pd(dst.as_mut_ptr(), value) };
++}
++
++/// Broadcast network constants, see [`super::nl_coeffs`].
+ pub(crate) struct NlConsts {
+     b0: __m256d,
+     b1: __m256d,
+diff --git a/soneflow/src/zwtv/nonlinear_decay/mod.rs b/soneflow/src/zwtv/nonlinear_decay/mod.rs
+index c40bee8..e8f8325 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/mod.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/mod.rs
+@@ -2,7 +2,9 @@
+ //! (two-capacitor network, upsampled `NL_SUBSTEPS` times per 2 kHz frame).
+ //!
+ //! `params` holds the network constants and the initial-state choice,
+-//! `scalar` and `avx2` the two kernels; this module only picks the backend.
++//! `scalar` the scalar kernel and `avx2` (x86_64) or `neon` (aarch64) the
++//! SIMD kernel of the target, named `simd_kernel` here; this module only
++//! picks the backend.
+ 
+ #![cfg_attr(
+     all(target_arch = "x86_64", any(test, feature = "internals")),
+@@ -18,20 +20,24 @@ mod avx2;
+ mod neon;
+ mod params;
+ mod scalar;
+-#[cfg(all(test, target_arch = "x86_64"))]
++#[cfg(all(test, any(target_arch = "x86_64", target_arch = "aarch64")))]
+ mod simd_kernel_tests;
+ 
++#[cfg(target_arch = "x86_64")]
++use avx2 as simd_kernel;
+ #[cfg(target_arch = "x86_64")]
+ #[cfg(any(test, feature = "internals"))]
+ pub use avx2::nl_loudness_avx2;
+-#[cfg(target_arch = "x86_64")]
+-pub(crate) use avx2::{NlConsts, NlGroupState};
++#[cfg(target_arch = "aarch64")]
++use neon as simd_kernel;
+ #[cfg(all(target_arch = "aarch64", feature = "internals"))]
+ pub use neon::nl_loudness_neon;
+ pub use params::{nl_coeffs, NlInit};
+ pub(crate) use scalar::NlBandState;
+ #[cfg(any(test, feature = "internals"))]
+ pub use scalar::{nl_loudness_scalar, nl_loudness_scalar_with};
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++pub(crate) use simd_kernel::{load4, write4, NlConsts, NlGroupState};
+ 
+ #[cfg(any(test, feature = "internals"))]
+ use crate::zwtv::par::ParMode;
+diff --git a/soneflow/src/zwtv/nonlinear_decay/neon.rs b/soneflow/src/zwtv/nonlinear_decay/neon.rs
+index 01fa456..d671b06 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/neon.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/neon.rs
+@@ -1,19 +1,18 @@
+-//! NEON nonlinear-decay kernel (aarch64).
++//! NEON nonlinear-decay kernel (aarch64): 21 bands as five four-lane groups
++//! ([`F64x4`]) plus a scalar tail band.
+ //!
+-//! WP4b step B: only a shell that forwards to the scalar kernel, so the
+-//! aarch64 tests of the NEON kernel compile and run (and fail where they
+-//! need NEON). No dispatch reaches this module; step C adds the NEON state
+-//! types here.
++//! Operation for operation the AVX2 kernel (`avx2.rs`): the same products,
++//! sums, fused multiply-adds, comparisons and selections in the same order.
++//! The checks read raw bits with integer operations before any comparison
++//! sees the values, as in `avx2.rs`.
+ 
+-#[cfg(feature = "internals")]
+-use super::params::NlInit;
++use super::params::{NlInit, NL_EPS, NL_SUBSTEPS};
+ #[cfg(feature = "internals")]
+ use crate::zwtv::par::ParMode;
++use crate::zwtv::third_octave_levels::F64x4;
+ 
+ /// NEON nonlinear temporal decay, with the contract of `nl_loudness_avx2`.
+ ///
+-/// Step B shell: forwards to the scalar kernel.
+-///
+ /// # Safety
+ /// Caller must ensure NEON is available.
+ #[cfg(feature = "internals")]
+@@ -23,5 +22,340 @@ pub unsafe fn nl_loudness_neon(
+     mode: ParMode,
+     init: NlInit,
+ ) -> Vec<f64> {
+-    super::scalar::nl_loudness_scalar_impl(core, n_time, mode, init)
++    super::scalar::nl_groups_shell(core, n_time, mode, init, |group, band, b| {
++        // SAFETY: the caller guarantees NEON.
++        unsafe { nl_loudness_process4(core, group, n_time, band, b, init) };
++    })
++}
++
++#[inline]
++#[target_feature(enable = "neon")]
++#[cfg(feature = "internals")]
++fn nl_loudness_load4(core: &[f64], n_time: usize, band: usize, t: usize) -> F64x4 {
++    F64x4::from_array([
++        core[band * n_time + t],
++        core[(band + 1) * n_time + t],
++        core[(band + 2) * n_time + t],
++        core[(band + 3) * n_time + t],
++    ])
++}
++
++/// The four lanes `src[0..4]`, lane 0 first: the 4-lane load the stream
++/// stage uses for every SIMD kernel (`avx2::load4` on x86_64).
++#[inline]
++#[target_feature(enable = "neon")]
++pub(crate) fn load4(src: &[f64]) -> F64x4 {
++    F64x4::from_array([src[0], src[1], src[2], src[3]])
++}
++
++/// Write the four lanes to `dst[0..4]`, lane 0 first (`avx2::write4` on
++/// x86_64).
++#[inline]
++#[target_feature(enable = "neon")]
++pub(crate) fn write4(value: F64x4, dst: &mut [f64]) {
++    dst[..4].copy_from_slice(&value.to_array());
++}
++
++/// Broadcast network constants, see [`super::nl_coeffs`].
++pub(crate) struct NlConsts {
++    b0: F64x4,
++    b1: F64x4,
++    b2: F64x4,
++    b3: F64x4,
++    b4: F64x4,
++    b5: F64x4,
++    inv_iter: F64x4,
++    eps: F64x4,
++}
++
++impl NlConsts {
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn new(b: [f64; 6]) -> Self {
++        Self {
++            b0: F64x4::splat(b[0]),
++            b1: F64x4::splat(b[1]),
++            b2: F64x4::splat(b[2]),
++            b3: F64x4::splat(b[3]),
++            b4: F64x4::splat(b[4]),
++            b5: F64x4::splat(b[5]),
++            inv_iter: F64x4::splat(1.0 / NL_SUBSTEPS as f64),
++            eps: F64x4::splat(NL_EPS),
++        }
++    }
++}
++
++/// Capacitor voltages of four bands; lane-wise twin of `NlBandState`.
++pub(crate) struct NlGroupState {
++    prev_uo: F64x4,
++    prev_u2: F64x4,
++}
++
++#[target_feature(enable = "neon")]
++fn check_core_lanes(value: F64x4) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
++    if value.lanes_valid(true, crate::numeric_guard::CORE_MAX) {
++        return Ok(());
++    }
++    use crate::numeric_guard::{classify_nonnegative_bounded, CORE_MAX};
++    let lanes = value.to_array();
++    for (lane, v) in lanes.into_iter().enumerate() {
++        classify_nonnegative_bounded(v, CORE_MAX).map_err(|e| (lane, e))?;
++    }
++    Ok(())
++}
++
++impl NlGroupState {
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {
++        use crate::numeric_guard::{classify_nonnegative_bounded, CORE_MAX};
++        let mut mask = 0;
++        for value in [self.prev_uo, self.prev_u2] {
++            let lanes = value.to_array();
++            for v in lanes {
++                if let Err(e) = classify_nonnegative_bounded(v, CORE_MAX) {
++                    mask |= e.reason_mask();
++                }
++            }
++        }
++        mask
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[cfg(test)]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn inject_numeric(&mut self, field: usize, lane: usize, value: f64) {
++        let vector = match field {
++            0 => &mut self.prev_uo,
++            1 => &mut self.prev_u2,
++            _ => panic!("test field"),
++        };
++        let mut values = vector.to_array();
++        values[lane] = value;
++        *vector = F64x4::from_array(values);
++    }
++
++    #[cfg(test)]
++    pub(crate) fn inject_raw_bits(&mut self, lane: usize, field: usize, bits: u64) {
++        assert!(
++            lane < 4 && field < 2,
++            "NL NEON lane/field out of range: lane={lane} field={field}"
++        );
++        let target = match field {
++            0 => &mut self.prev_uo,
++            1 => &mut self.prev_u2,
++            _ => unreachable!(),
++        };
++        let mut values = target.to_bits();
++        values[lane] = bits;
++        *target = F64x4::from_bits(values);
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn validate_numeric(
++        &self,
++    ) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
++        let a = check_core_lanes(self.prev_uo).err();
++        let b = check_core_lanes(self.prev_u2).err();
++        a.into_iter()
++            .chain(b)
++            .min_by_key(|x| x.0)
++            .map_or(Ok(()), Err)
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn is_entry_valid(&self) -> bool {
++        use crate::numeric_guard::CORE_MAX;
++        self.prev_uo.lanes_valid(true, CORE_MAX) && self.prev_u2.lanes_valid(true, CORE_MAX)
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn core_lanes_valid(v: F64x4) -> bool {
++        v.lanes_valid(true, crate::numeric_guard::CORE_MAX)
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn advance_frame_checked(
++        &mut self,
++        row: F64x4,
++        next: F64x4,
++        c: &NlConsts,
++    ) -> Result<F64x4, (usize, crate::numeric_guard::DomainFault)> {
++        // SAFETY: this function requires NEON.
++        unsafe {
++            self.validate_numeric()?;
++        }
++        check_core_lanes(row)?;
++        check_core_lanes(next)?;
++        let delta = next.sub(row).mul(c.inv_iter);
++        let mut out0 = F64x4::zero();
++        for k in 0..NL_SUBSTEPS {
++            let ui = F64x4::fmadd(delta, F64x4::splat(k as f64), row);
++            // A valid interpolation may be a tiny negative subnormal. Only
++            // selected persistent states have the nonnegative invariant.
++            let uo = self.next_uo(ui, c);
++            let u2 = self.next_u2(ui, uo, c);
++            self.prev_uo = uo;
++            self.prev_u2 = u2;
++            let fault = check_core_lanes(uo)
++                .err()
++                .into_iter()
++                .chain(check_core_lanes(u2).err())
++                .min_by_key(|x| x.0);
++            if let Some(fault) = fault {
++                return Err(fault);
++            }
++            if k == 0 {
++                out0 = uo;
++            }
++            self.prev_uo = uo;
++            self.prev_u2 = u2;
++        }
++        Ok(out0)
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn zero() -> Self {
++        Self {
++            prev_uo: F64x4::zero(),
++            prev_u2: F64x4::zero(),
++        }
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn seed(init: NlInit, last_row: F64x4, c: &NlConsts) -> Self {
++        match init {
++            // SAFETY: this function requires NEON.
++            NlInit::Zero => unsafe { Self::zero() },
++            // SAFETY: as above.
++            NlInit::MosqitoTail => unsafe { Self::mosqito_seed(last_row, c) },
++        }
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn mosqito_seed(last_row: F64x4, c: &NlConsts) -> Self {
++        let last_delta = F64x4::zero().sub(last_row).mul(c.inv_iter);
++        Self {
++            prev_uo: F64x4::fmadd(last_delta, F64x4::splat((NL_SUBSTEPS - 1) as f64), last_row),
++            prev_u2: F64x4::zero(),
++        }
++    }
++
++    /// Lane-wise `NlBandState::advance_frame`.
++    ///
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn advance_frame(&mut self, row: F64x4, next: F64x4, c: &NlConsts) -> F64x4 {
++        let delta = next.sub(row).mul(c.inv_iter);
++        let mut out0 = F64x4::zero();
++        for k in 0..NL_SUBSTEPS {
++            let ui = F64x4::fmadd(delta, F64x4::splat(k as f64), row);
++            let uo = self.next_uo(ui, c);
++            let u2 = self.next_u2(ui, uo, c);
++            if k == 0 {
++                out0 = uo;
++            }
++            self.prev_uo = uo;
++            self.prev_u2 = u2;
++        }
++        out0
++    }
++
++    /// Lane-wise `NlBandState::next_uo`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    fn next_uo(&self, ui: F64x4, c: &NlConsts) -> F64x4 {
++        let coupled = F64x4::fnmadd(self.prev_u2, c.b3, self.prev_uo.mul(c.b2));
++        let take_coupled = self.prev_uo.gt(self.prev_u2).and(coupled.ge(ui));
++        let uo = F64x4::select(take_coupled, coupled, ui);
++        let single = self.prev_uo.mul(c.b4);
++        let take_single = self.prev_uo.le(self.prev_u2).and(single.ge(ui));
++        F64x4::select(take_single, single, uo)
++    }
++
++    /// Lane-wise `NlBandState::next_u2`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    fn next_u2(&self, ui: F64x4, uo: F64x4, c: &NlConsts) -> F64x4 {
++        let coupled = F64x4::fnmadd(self.prev_u2, c.b1, self.prev_uo.mul(c.b0));
++        let take_coupled = ui
++            .lt(self.prev_uo)
++            .and(self.prev_uo.gt(self.prev_u2))
++            .and(coupled.le(uo));
++        let u2 = F64x4::select(take_coupled, coupled, uo);
++        let charging = F64x4::fmadd(self.prev_u2.sub(ui), c.b5, ui);
++        let diff_abs = ui.sub(self.prev_uo).abs_bits();
++        let level_and_not_above = diff_abs.lt(c.eps).and(uo.le(self.prev_u2));
++        let take_charging = level_and_not_above.andnot(ui.ge(self.prev_uo));
++        F64x4::select(take_charging, charging, u2)
++    }
++}
++
++/// # Safety
++/// Caller must ensure NEON is available.
++#[target_feature(enable = "neon")]
++#[cfg(feature = "internals")]
++unsafe fn nl_loudness_process4(
++    core: &[f64],
++    out_group: &mut [f64],
++    n_time: usize,
++    band: usize,
++    b: [f64; 6],
++    init: NlInit,
++) {
++    debug_assert_eq!(out_group.len(), 4 * n_time);
++    // SAFETY: this function requires NEON.
++    let c = unsafe { NlConsts::new(b) };
++    let last = n_time - 1;
++    let last_row = nl_loudness_load4(core, n_time, band, last);
++    // SAFETY: as above.
++    let mut state = unsafe { NlGroupState::seed(init, last_row, &c) };
++
++    for t in 0..n_time {
++        let row = nl_loudness_load4(core, n_time, band, t);
++        let next = if t + 1 < n_time {
++            nl_loudness_load4(core, n_time, band, t + 1)
++        } else {
++            F64x4::zero()
++        };
++        // SAFETY: as above.
++        let uo = unsafe { state.advance_frame(row, next, &c) };
++        let lanes = uo.to_array();
++        for lane in 0..4 {
++            out_group[lane * n_time + t] = lanes[lane];
++        }
++    }
++}
++
++/// The four lanes of a vector, lane 0 first.
++#[cfg(test)]
++pub(super) fn lanes(value: F64x4) -> [f64; 4] {
++    value.to_bits().map(f64::from_bits)
++}
++
++/// A vector from four lanes, lane 0 first.
++#[cfg(test)]
++pub(super) fn from_lanes(values: [f64; 4]) -> F64x4 {
++    F64x4::from_bits(values.map(f64::to_bits))
+ }
+diff --git a/soneflow/src/zwtv/nonlinear_decay/scalar.rs b/soneflow/src/zwtv/nonlinear_decay/scalar.rs
+index 9e738c9..d14ec00 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/scalar.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/scalar.rs
+@@ -42,6 +42,51 @@ pub(super) fn nl_loudness_scalar_impl(
+     out
+ }
+ 
++/// The outer shell of both SIMD kernels (`nl_loudness_avx2`,
++/// `nl_loudness_neon`): the `(21, n_time)` output split into groups of four
++/// bands; `process4(rows, band, b)` fills the full groups (rows
++/// `band..band + 4`) and the single-band tail runs here on the scalar kernel.
++#[cfg(any(
++    all(target_arch = "x86_64", any(test, feature = "internals")),
++    all(target_arch = "aarch64", feature = "internals")
++))]
++pub(super) fn nl_groups_shell<P>(
++    core: &[f64],
++    n_time: usize,
++    mode: ParMode,
++    init: NlInit,
++    process4: P,
++) -> Vec<f64>
++where
++    P: Fn(&mut [f64], usize, [f64; 6]) + Sync,
++{
++    assert_eq!(
++        core.len(),
++        21 * n_time,
++        "nl_loudness expects row-major (21, n_time) core loudness"
++    );
++    if n_time == 0 {
++        return Vec::new();
++    }
++
++    let b = nl_coeffs();
++    let mut out = vec![0.0; core.len()];
++
++    chunks_dispatch(&mut out, 4 * n_time, mode, |g, group| {
++        let n_bands = if 4 * g + 4 <= 21 { 4 } else { 21 - 4 * g };
++        let band = 4 * g;
++        debug_assert_eq!(group.len(), n_bands * n_time);
++        if n_bands == 4 {
++            process4(group, band, b);
++        } else {
++            debug_assert_eq!(n_bands, 1);
++            nl_loudness_band_scalar(&core[band * n_time..(band + 1) * n_time], group, &b, init);
++        }
++    });
++
++    out
++}
++
+ /// The two capacitor voltages of one band after the previous sub-step
+ /// (ISO 532-1 Annex A).
+ #[derive(Clone, Copy, Debug, Default)]
+diff --git a/soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs b/soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs
+index e20da28..77371c5 100644
+--- a/soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs
++++ b/soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs
+@@ -3,11 +3,10 @@
+ //! the name `simd_kernel` and build or read its vectors only as `[f64; 4]`
+ //! arrays, lane 0 first.
+ //!
+-//! Compiled on x86_64 only for now, against the AVX2 kernel; the aarch64 NEON
+-//! kernel joins through the same name.
++//! Compiled against the AVX2 kernel on x86_64 and the NEON kernel on aarch64.
+ 
+-use super::avx2 as simd_kernel;
+ use super::params::nl_coeffs;
++use super::simd_kernel;
+ use crate::numeric_guard::test_env::require_simd_or_skip;
+ use crate::numeric_guard::DomainFault;
+ use simd_kernel::{from_lanes, lanes, NlConsts, NlGroupState};
+diff --git a/soneflow/src/zwtv/simd_common.rs b/soneflow/src/zwtv/simd_common.rs
+new file mode 100644
+index 0000000..0a10f6a
+--- /dev/null
++++ b/soneflow/src/zwtv/simd_common.rs
+@@ -0,0 +1,45 @@
++//! Helpers shared by the SIMD kernels of every target (AVX2 on x86_64, NEON
++//! on aarch64): plain Rust on the lane results and the outer shells that
++//! split the work into four-lane groups, no intrinsics.
++
++/// Keep the fault of the lowest lane: `first` holds the fault found so far,
++/// `result` is the check of one more vector.
++pub(crate) fn merge_fault(
++    first: &mut Option<(usize, crate::numeric_guard::DomainFault)>,
++    result: Result<(), (usize, crate::numeric_guard::DomainFault)>,
++) {
++    if let Err(fault) = result {
++        if first.is_none_or(|old| fault.0 < old.0) {
++            *first = Some(fault);
++        }
++    }
++}
++
++/// The outer shell of both SIMD filter banks (`third_octave_levels_avx2`,
++/// `third_octave_levels_neon`): the `(28, n_time)` output,
++/// split into the seven four-band groups that `group(v, rows, n_time)` fills
++/// (rows `4v..4v+4`), sequentially or in parallel per `mode`.
++#[cfg(any(
++    all(target_arch = "x86_64", any(test, feature = "internals")),
++    all(target_arch = "aarch64", feature = "internals")
++))]
++pub(crate) fn tol_levels_shell<G>(
++    sig: &[f64],
++    mode: crate::zwtv::par::ParMode,
++    group: G,
++) -> (Vec<f64>, usize)
++where
++    G: Fn(usize, &mut [f64], usize) + Sync,
++{
++    let n_time = sig.len().div_ceil(crate::zwtv::grid::DEC_FACTOR);
++    let mut out = vec![0.0; crate::tables::N_TOB_BANDS * n_time];
++    if n_time == 0 {
++        return (out, 0);
++    }
++
++    crate::zwtv::par::chunks_dispatch(&mut out, 4 * n_time, mode, |v, rows| {
++        group(v, rows, n_time);
++    });
++
++    (out, n_time)
++}
+diff --git a/soneflow/src/zwtv/stream/nl_stage.rs b/soneflow/src/zwtv/stream/nl_stage.rs
+index d5f37e2..3a51824 100644
+--- a/soneflow/src/zwtv/stream/nl_stage.rs
++++ b/soneflow/src/zwtv/stream/nl_stage.rs
+@@ -1,25 +1,20 @@
+-//! Frame-by-frame nonlinear decay of the 21 core bands, scalar or AVX2
+-//! (five f64x4 groups plus a scalar tail band). Always starts from zero state.
+-
+-#![cfg_attr(
+-    target_arch = "x86_64",
+-    expect(
+-        clippy::undocumented_unsafe_blocks,
+-        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+-    )
+-)]
++//! Frame-by-frame nonlinear decay of the 21 core bands, scalar or the
++//! target's SIMD kernel (five four-lane groups plus a scalar tail band).
++//! Always starts from zero state.
+ 
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++use crate::zwtv::nonlinear_decay::{load4, write4, NlConsts, NlGroupState};
+ use crate::zwtv::nonlinear_decay::{nl_coeffs, NlBandState};
+-#[cfg(target_arch = "x86_64")]
+-use crate::zwtv::nonlinear_decay::{NlConsts, NlGroupState};
+ 
+ pub(super) enum NlStage {
+     Scalar {
+         states: [NlBandState; 21],
+         b: [f64; 6],
+     },
+-    #[cfg(target_arch = "x86_64")]
+-    Avx2 {
++    /// The target's SIMD kernel. Built only where its CPU features are
++    /// available (`NlStage::new`); the `unsafe` calls below rely on that.
++    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++    Simd {
+         groups: Box<[NlGroupState; 5]>,
+         consts: NlConsts,
+         tail: NlBandState,
+@@ -33,9 +28,10 @@ impl NlStage {
+             Self::Scalar { states, .. } => states
+                 .iter()
+                 .fold(0, |mask, s| mask | s.numeric_reason_mask()),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2 { groups, tail, .. } => {
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd { groups, tail, .. } => {
+                 groups.iter().fold(tail.numeric_reason_mask(), |mask, s| {
++                    // SAFETY: the kernel's CPU features are available (see `Simd`).
+                     mask | unsafe { s.numeric_reason_mask() }
+                 })
+             }
+@@ -45,11 +41,12 @@ impl NlStage {
+     pub(super) fn inject_numeric(&mut self, band: usize, field: usize, value: f64) {
+         match self {
+             Self::Scalar { states, .. } => states[band].inject_numeric(field, value),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2 { groups, tail, .. } => {
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd { groups, tail, .. } => {
+                 if band == 20 {
+                     tail.inject_numeric(field, value)
+                 } else {
++                    // SAFETY: the kernel's CPU features are available (see `Simd`).
+                     unsafe { groups[band / 4].inject_numeric(field, band % 4, value) }
+                 }
+             }
+@@ -64,9 +61,10 @@ impl NlStage {
+                     state.validate_numeric().map_err(|e| (band, e))?;
+                 }
+             }
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2 { groups, tail, .. } => {
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd { groups, tail, .. } => {
+                 for (group, state) in groups.iter().enumerate() {
++                    // SAFETY: the kernel's CPU features are available (see `Simd`).
+                     unsafe { state.validate_numeric() }
+                         .map_err(|(lane, e)| (group * 4 + lane, e))?;
+                 }
+@@ -76,15 +74,18 @@ impl NlStage {
+         Ok(())
+     }
+ 
+-    /// Pure integer D0 entry predicate for all 21 bands (5 AVX2 groups + scalar tail or 21 scalar).
++    /// Pure integer D0 entry predicate for all 21 bands (5 SIMD groups + scalar tail or 21 scalar).
+     /// Bit-exact equivalent to `self.validate_numeric().is_ok()`.
+     #[inline]
+     pub(super) fn is_entry_valid(&self) -> bool {
+         match self {
+             Self::Scalar { states, .. } => states.iter().all(NlBandState::is_entry_valid),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2 { groups, tail, .. } => {
+-                groups.iter().all(|g| unsafe { g.is_entry_valid() }) && tail.is_entry_valid()
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd { groups, tail, .. } => {
++                groups.iter().all(|g| {
++                    // SAFETY: the kernel's CPU features are available (see `Simd`).
++                    unsafe { g.is_entry_valid() }
++                }) && tail.is_entry_valid()
+             }
+         }
+     }
+@@ -103,41 +104,42 @@ impl NlStage {
+                         .map_err(|e| (band, e))?;
+                 }
+             }
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2 {
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd {
+                 groups,
+                 consts,
+                 tail,
+                 b,
+-            } => unsafe {
+-                use std::arch::x86_64::{_mm256_loadu_pd, _mm256_storeu_pd};
+-                for (group, state) in groups.iter_mut().enumerate() {
+-                    let band = group * 4;
+-                    let value = state
+-                        .advance_frame_checked(
+-                            _mm256_loadu_pd(held[band..].as_ptr()),
+-                            _mm256_loadu_pd(next[band..].as_ptr()),
+-                            consts,
+-                        )
+-                        .map_err(|(lane, e)| (band + lane, e))?;
+-                    _mm256_storeu_pd(out[band..].as_mut_ptr(), value);
++            } => {
++                // SAFETY: the kernel's CPU features are available (see `Simd`).
++                unsafe {
++                    for (group, state) in groups.iter_mut().enumerate() {
++                        let band = group * 4;
++                        let (row, next_row) = (load4(&held[band..]), load4(&next[band..]));
++                        let value = state
++                            .advance_frame_checked(row, next_row, consts)
++                            .map_err(|(lane, e)| (band + lane, e))?;
++                        write4(value, &mut out[band..]);
++                    }
+                 }
+                 out[20] = tail
+                     .advance_frame_checked(held[20], next[20], b)
+                     .map_err(|e| (20, e))?;
+-            },
++            }
+         }
+         Ok(out)
+     }
+ 
+     pub(super) fn new(simd: bool) -> Self {
+         let b = nl_coeffs();
+-        #[cfg(not(target_arch = "x86_64"))]
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+         let _ = simd;
+-        #[cfg(target_arch = "x86_64")]
++        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+         if simd {
++            // SAFETY: callers pass `simd` only where the kernel's CPU
++            // features are available.
+             return unsafe {
+-                Self::Avx2 {
++                Self::Simd {
+                     groups: Box::new(std::array::from_fn(|_| NlGroupState::zero())),
+                     consts: NlConsts::new(b),
+                     tail: NlBandState::default(),
+@@ -154,11 +156,12 @@ impl NlStage {
+     pub(super) fn reset(&mut self) {
+         match self {
+             Self::Scalar { states, .. } => states.fill(NlBandState::default()),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2 { groups, tail, .. } => {
+-                groups
+-                    .iter_mut()
+-                    .for_each(|state| *state = unsafe { NlGroupState::zero() });
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd { groups, tail, .. } => {
++                groups.iter_mut().for_each(|state| {
++                    // SAFETY: the kernel's CPU features are available (see `Simd`).
++                    *state = unsafe { NlGroupState::zero() }
++                });
+                 *tail = NlBandState::default();
+             }
+         }
+@@ -173,21 +176,27 @@ impl NlStage {
+                     out[band] = states[band].advance_frame(held[band], next[band], b);
+                 }
+             }
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2 {
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd {
+                 groups,
+                 consts,
+                 tail,
+                 b,
+-            } => unsafe { advance_avx2(groups, consts, tail, b, held, next, &mut out) },
++            } => {
++                // SAFETY: the kernel's CPU features are available (see `Simd`).
++                unsafe { advance_simd(groups, consts, tail, b, held, next, &mut out) }
++            }
+         }
+         out
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
+-#[target_feature(enable = "avx2,fma")]
+-unsafe fn advance_avx2(
++/// # Safety
++/// Caller must ensure the SIMD kernel's CPU features are available.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
++#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
++unsafe fn advance_simd(
+     groups: &mut [NlGroupState; 5],
+     consts: &NlConsts,
+     tail: &mut NlBandState,
+@@ -196,13 +205,13 @@ unsafe fn advance_avx2(
+     next: &[f64; 21],
+     out: &mut [f64; 21],
+ ) {
+-    use std::arch::x86_64::{_mm256_loadu_pd, _mm256_storeu_pd};
+     for (group, state) in groups.iter_mut().enumerate() {
+         let band = group * 4;
+-        let row = _mm256_loadu_pd(held[band..].as_ptr());
+-        let next_row = _mm256_loadu_pd(next[band..].as_ptr());
+-        let value = state.advance_frame(row, next_row, consts);
+-        _mm256_storeu_pd(out[band..].as_mut_ptr(), value);
++        let row = load4(&held[band..]);
++        let next_row = load4(&next[band..]);
++        // SAFETY: this function's own target features are enabled.
++        let value = unsafe { state.advance_frame(row, next_row, consts) };
++        write4(value, &mut out[band..]);
+     }
+     out[20] = tail.advance_frame(held[20], next[20], b);
+ }
+diff --git a/soneflow/src/zwtv/stream/test_stream_hooks.rs b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+index 5cee082..cbd691e 100644
+--- a/soneflow/src/zwtv/stream/test_stream_hooks.rs
++++ b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+@@ -237,7 +237,7 @@ pub(super) fn simd_fast_blocks() -> usize {
+ }
+ 
+ /// The stream ran one filter-bank fast-path block on a SIMD backend.
+-#[cfg(target_arch = "x86_64")]
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+ #[inline]
+ pub(super) fn record_simd_fast_block() {
+     BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks += 1);
+diff --git a/soneflow/src/zwtv/stream/tests.rs b/soneflow/src/zwtv/stream/tests.rs
+index 50f3923..8fe098c 100644
+--- a/soneflow/src/zwtv/stream/tests.rs
++++ b/soneflow/src/zwtv/stream/tests.rs
+@@ -455,8 +455,8 @@ fn order4_downstream_restart_flush_and_due_ab() {
+         s.reset();
+         match &mut s.tol.kernel {
+             TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
+-            #[cfg(target_arch = "x86_64")]
+-            TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            TolKernel::Simd(gr) => gr[0].inject_nan_for_test(),
+         }
+         test_stream_hooks::reset();
+         s.push_with_quality(&sig_1000, &mut out, &mut q).unwrap();
+@@ -515,8 +515,8 @@ fn order4_downstream_restart_flush_and_due_ab() {
+             let inc_before = sf.diagnostics().incident_count;
+             match &mut sf.tol.kernel {
+                 TolKernel::Scalar(st) => st[0].inject_nan_for_test(),
+-                #[cfg(target_arch = "x86_64")]
+-                TolKernel::Avx2(gr) => gr[0].inject_nan_for_test(),
++                #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++                TolKernel::Simd(gr) => gr[0].inject_nan_for_test(),
+             }
+             let fw2 = sf.flush(&mut fout);
+             assert_eq!(fw2, 0);
+diff --git a/soneflow/src/zwtv/stream/tol_stage.rs b/soneflow/src/zwtv/stream/tol_stage.rs
+index cfe1c20..c855282 100644
+--- a/soneflow/src/zwtv/stream/tol_stage.rs
++++ b/soneflow/src/zwtv/stream/tol_stage.rs
+@@ -3,21 +3,14 @@
+ //!
+ //! Dual-buffered TOL storage (`kernel` + `shadow`)
+ //! with immutable bit-copied creation coefficients, fixed 20-entry emission buffer for
+-//! up to 480-sample speculative blocks, and single `target_feature(avx2,fma)` AVX2 block loop.
+-
+-#![cfg_attr(
+-    target_arch = "x86_64",
+-    expect(
+-        clippy::undocumented_unsafe_blocks,
+-        reason = "unsafe blocks from 0.1.0 without SAFETY comments; remove once documented"
+-    )
+-)]
++//! up to 480-sample speculative blocks, and a single SIMD block loop compiled
++//! with the target's kernel features (`avx2,fma` on x86_64, `neon` on aarch64).
+ 
+ use crate::numeric_guard::DomainFault;
+ use crate::zwtv::grid::DEC_FACTOR;
+-#[cfg(target_arch = "x86_64")]
+-use crate::zwtv::third_octave_levels::TolGroupState;
+ use crate::zwtv::third_octave_levels::{intensity_to_db, TolBandState};
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++use crate::zwtv::third_octave_levels::{store4, TolGroupState};
+ 
+ pub(super) const STREAM_BLOCK_LEN: usize = 480;
+ pub(super) const STREAM_MAX_EMISSIONS: usize = STREAM_BLOCK_LEN / DEC_FACTOR;
+@@ -53,8 +46,9 @@ pub(super) struct TolStage {
+ 
+ pub(super) enum TolKernel {
+     Scalar(Box<[TolBandState; 28]>),
+-    #[cfg(target_arch = "x86_64")]
+-    Avx2(Box<[TolGroupState; 7]>),
++    /// The seven four-lane groups of the target's SIMD kernel.
++    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++    Simd(Box<[TolGroupState; 7]>),
+ }
+ 
+ #[inline]
+@@ -65,11 +59,15 @@ fn validate_scalar_slice(states: &[TolBandState; 28]) -> Result<(), (usize, Doma
+     Ok(())
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
++/// # Safety
++/// Caller must ensure the SIMD kernel's CPU features are available.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+ #[inline]
+-#[target_feature(enable = "avx2,fma")]
+-unsafe fn validate_avx2_slice(groups: &[TolGroupState; 7]) -> Result<(), (usize, DomainFault)> {
++#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
++#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
++unsafe fn validate_simd_slice(groups: &[TolGroupState; 7]) -> Result<(), (usize, DomainFault)> {
+     for (group, state) in groups.iter().enumerate() {
++        // SAFETY: this function's own target features are enabled.
+         unsafe { state.validate_numeric() }.map_err(|(lane, e)| (group * 4 + lane, e))?;
+     }
+     Ok(())
+@@ -104,43 +102,43 @@ impl FilterBank for [TolBandState; 28] {
+     }
+ }
+ 
+-/// The seven AVX2 groups of one kernel. Built only inside
+-/// `run_avx2_fast_block`, which requires AVX2 and FMA; the `unsafe` calls
+-/// below rely on that.
+-#[cfg(target_arch = "x86_64")]
+-struct Avx2Bank<'a>(&'a mut [TolGroupState; 7]);
++/// The seven SIMD groups of one kernel. Built only inside
++/// `run_simd_fast_block`, which requires the kernel's CPU features; the
++/// `unsafe` calls below rely on that.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++struct SimdBank<'a>(&'a mut [TolGroupState; 7]);
+ 
+-#[cfg(target_arch = "x86_64")]
+-impl FilterBank for Avx2Bank<'_> {
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++impl FilterBank for SimdBank<'_> {
+     #[inline(always)]
+     fn advance_emit(&mut self, sample: f64, levels: &mut [f64; 28]) -> u64 {
+-        // SAFETY: AVX2 and FMA are available (see `Avx2Bank`).
+-        unsafe { avx2_advance_emit(self.0, sample, levels) }
++        // SAFETY: the kernel's CPU features are available (see `SimdBank`).
++        unsafe { simd_advance_emit(self.0, sample, levels) }
+     }
+ 
+     #[inline(always)]
+     fn advance(&mut self, sample: f64) {
+-        // SAFETY: AVX2 and FMA are available (see `Avx2Bank`).
+-        unsafe { avx2_advance(self.0, sample) }
++        // SAFETY: the kernel's CPU features are available (see `SimdBank`).
++        unsafe { simd_advance(self.0, sample) }
+     }
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
++/// # Safety
++/// Caller must ensure the SIMD kernel's CPU features are available.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+ #[inline]
+-#[target_feature(enable = "avx2,fma")]
+-unsafe fn avx2_advance_emit(
++#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
++#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
++unsafe fn simd_advance_emit(
+     groups: &mut [TolGroupState; 7],
+     sample: f64,
+     levels: &mut [f64; 28],
+ ) -> u64 {
+-    use std::arch::x86_64::_mm256_storeu_pd;
+     let mut nonfinite = 0u64;
+     for (group, state) in groups.iter_mut().enumerate() {
+         // SAFETY: this function's own target features are enabled.
+         let values = unsafe { state.advance(sample) };
+-        let mut lanes = [0.0; 4];
+-        // SAFETY: `lanes` holds four f64; unaligned store.
+-        unsafe { _mm256_storeu_pd(lanes.as_mut_ptr(), values) };
++        let lanes = store4(values);
+         let l0 = intensity_to_db(lanes[0]);
+         let l1 = intensity_to_db(lanes[1]);
+         let l2 = intensity_to_db(lanes[2]);
+@@ -158,10 +156,13 @@ unsafe fn avx2_advance_emit(
+     nonfinite
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
++/// # Safety
++/// Caller must ensure the SIMD kernel's CPU features are available.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+ #[inline]
+-#[target_feature(enable = "avx2,fma")]
+-unsafe fn avx2_advance(groups: &mut [TolGroupState; 7], sample: f64) {
++#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
++#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
++unsafe fn simd_advance(groups: &mut [TolGroupState; 7], sample: f64) {
+     for state in groups.iter_mut() {
+         // SAFETY: this function's own target features are enabled.
+         let _ = unsafe { state.advance(sample) };
+@@ -232,10 +233,13 @@ fn run_scalar_fast_block(
+     outcome
+ }
+ 
+-#[cfg(target_arch = "x86_64")]
++/// # Safety
++/// Caller must ensure the SIMD kernel's CPU features are available.
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+ #[inline(never)]
+-#[target_feature(enable = "avx2,fma")]
+-unsafe fn run_avx2_fast_block(
++#[cfg_attr(target_arch = "x86_64", target_feature(enable = "avx2,fma"))]
++#[cfg_attr(target_arch = "aarch64", target_feature(enable = "neon"))]
++unsafe fn run_simd_fast_block(
+     kernel: &[TolGroupState; 7],
+     shadow: &mut [TolGroupState; 7],
+     block: &[f64],
+@@ -250,14 +254,14 @@ unsafe fn run_avx2_fast_block(
+         unsafe { dst.sync_numeric_from(src) };
+     }
+     let mut outcome = scan_block(
+-        &mut Avx2Bank(shadow),
++        &mut SimdBank(shadow),
+         block,
+         entry_phase,
+         entry_ordinal,
+         emissions,
+     );
+     // SAFETY: as above.
+-    let d1_ok = unsafe { validate_avx2_slice(shadow) }.is_ok();
++    let d1_ok = unsafe { validate_simd_slice(shadow) }.is_ok();
+     outcome.ok &= d1_ok;
+     outcome
+ }
+@@ -275,11 +279,13 @@ pub(super) fn advance_block_spec(
+         (TolKernel::Scalar(k), TolKernel::Scalar(s)) => {
+             run_scalar_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
+         }
+-        #[cfg(target_arch = "x86_64")]
+-        (TolKernel::Avx2(k), TolKernel::Avx2(s)) => unsafe {
+-            run_avx2_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
++        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++        // SAFETY: a `Simd` kernel is built only where its CPU features are
++        // available (`TolKernel::new_pair`).
++        (TolKernel::Simd(k), TolKernel::Simd(s)) => unsafe {
++            run_simd_fast_block(k, s, block, entry_phase, entry_ordinal, emissions)
+         },
+-        #[cfg(target_arch = "x86_64")]
++        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+         _ => unreachable!("kernel and shadow must share the same backend"),
+     }
+ }
+@@ -341,17 +347,20 @@ impl TolStage {
+ 
+ impl TolKernel {
+     fn new_pair(simd: bool) -> (Self, Self) {
+-        #[cfg(not(target_arch = "x86_64"))]
++        #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+         let _ = simd;
+-        #[cfg(target_arch = "x86_64")]
++        #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+         if simd {
++            // SAFETY: callers pass `simd` only where the kernel's CPU
++            // features are available.
+             let kernel = Box::new(std::array::from_fn(|group| unsafe {
+                 TolGroupState::new(group)
+             }));
++            // SAFETY: as above.
+             let shadow = Box::new(std::array::from_fn(|group| unsafe {
+                 kernel[group].copy_exact()
+             }));
+-            return (Self::Avx2(kernel), Self::Avx2(shadow));
++            return (Self::Simd(kernel), Self::Simd(shadow));
+         }
+         let kernel = Box::new(std::array::from_fn(TolBandState::new));
+         let shadow = Box::new(std::array::from_fn(|band| kernel[band].copy_exact()));
+@@ -363,18 +372,21 @@ impl TolKernel {
+             Self::Scalar(states) => states
+                 .iter()
+                 .fold(0, |mask, s| mask | s.numeric_reason_mask()),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => groups
+-                .iter()
+-                .fold(0, |mask, s| mask | unsafe { s.numeric_reason_mask() }),
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd(groups) => groups.iter().fold(0, |mask, s| {
++                // SAFETY: a `Simd` kernel exists only where its CPU features
++                // are available (`new_pair`).
++                mask | unsafe { s.numeric_reason_mask() }
++            }),
+         }
+     }
+ 
+     pub(super) fn validate_numeric(&self) -> Result<(), (usize, DomainFault)> {
+         match self {
+             Self::Scalar(states) => validate_scalar_slice(states),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => unsafe { validate_avx2_slice(groups) },
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            // SAFETY: as in `numeric_reason_mask`.
++            Self::Simd(groups) => unsafe { validate_simd_slice(groups) },
+         }
+     }
+ 
+@@ -396,15 +408,15 @@ impl TolKernel {
+                     }
+                 }
+             }
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => unsafe {
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            // SAFETY: as in `numeric_reason_mask`.
++            Self::Simd(groups) => unsafe {
+                 for (group, state) in groups.iter_mut().enumerate() {
+                     let values = state
+                         .advance_checked(sample)
+                         .map_err(|(lane, e)| (group * 4 + lane, e))?;
+                     if emit {
+-                        let mut lanes = [0.0; 4];
+-                        std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), values);
++                        let lanes = store4(values);
+                         for lane in 0..4 {
+                             levels[group * 4 + lane] = intensity_to_db(lanes[lane]);
+                             if !levels[group * 4 + lane].is_finite() {
+@@ -421,8 +433,11 @@ impl TolKernel {
+     pub(super) fn reset(&mut self) {
+         match self {
+             Self::Scalar(states) => states.iter_mut().for_each(TolBandState::reset),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => groups.iter_mut().for_each(|state| unsafe { state.reset() }),
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd(groups) => groups.iter_mut().for_each(|state| {
++                // SAFETY: as in `numeric_reason_mask`.
++                unsafe { state.reset() }
++            }),
+         }
+     }
+ 
+@@ -431,8 +446,8 @@ impl TolKernel {
+         assert!(band < 28, "TOL band out of range: {band}");
+         match self {
+             Self::Scalar(states) => states[band].inject_raw_bits(field, bits),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => groups[band / 4].inject_raw_bits(band % 4, field, bits),
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd(groups) => groups[band / 4].inject_raw_bits(band % 4, field, bits),
+         }
+     }
+ 
+@@ -443,8 +458,8 @@ impl TolKernel {
+                 states.as_ptr() as usize,
+                 std::mem::align_of::<TolBandState>(),
+             ),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => (
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd(groups) => (
+                 groups.as_ptr() as usize,
+                 std::mem::align_of::<TolGroupState>(),
+             ),
+@@ -455,8 +470,8 @@ impl TolKernel {
+     pub(super) fn coeff_bits(&self) -> Vec<u64> {
+         match self {
+             Self::Scalar(states) => states.iter().flat_map(|s| s.coeff_bits()).collect(),
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => groups.iter().flat_map(|g| g.coeff_bits()).collect(),
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd(groups) => groups.iter().flat_map(|g| g.coeff_bits()).collect(),
+         }
+     }
+ 
+@@ -469,8 +484,8 @@ impl TolKernel {
+                     out[band * 9..band * 9 + 9].copy_from_slice(&s.numeric_bits());
+                 }
+             }
+-            #[cfg(target_arch = "x86_64")]
+-            Self::Avx2(groups) => {
++            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++            Self::Simd(groups) => {
+                 for (group, g) in groups.iter().enumerate() {
+                     out[group * 36..group * 36 + 36].copy_from_slice(&g.numeric_bits());
+                 }
+diff --git a/soneflow/src/zwtv/third_octave_levels/avx2.rs b/soneflow/src/zwtv/third_octave_levels/avx2.rs
+index 149c19b..27781ee 100644
+--- a/soneflow/src/zwtv/third_octave_levels/avx2.rs
++++ b/soneflow/src/zwtv/third_octave_levels/avx2.rs
+@@ -8,13 +8,12 @@
+ #[cfg(any(test, feature = "internals"))]
+ use super::coeffs::intensity_to_db;
+ use super::coeffs::{feedback_coeffs, smoothing_coeff};
+-#[cfg(any(test, feature = "internals"))]
+-use crate::tables::N_TOB_BANDS;
+ use crate::tables::TOB_GAIN;
+ #[cfg(any(test, feature = "internals"))]
+ use crate::zwtv::grid::DEC_FACTOR;
+ #[cfg(any(test, feature = "internals"))]
+-use crate::zwtv::par::{chunks_dispatch, ParMode};
++use crate::zwtv::par::ParMode;
++use crate::zwtv::simd_common::merge_fault;
+ use std::arch::x86_64::__m256d;
+ 
+ /// Filter and smoother state of one f64x4 group (bands `4v..4v+4`).
+@@ -64,17 +63,6 @@ unsafe fn check_lanes_slow(
+     Ok(())
+ }
+ 
+-fn merge_fault(
+-    first: &mut Option<(usize, crate::numeric_guard::DomainFault)>,
+-    result: Result<(), (usize, crate::numeric_guard::DomainFault)>,
+-) {
+-    if let Err(fault) = result {
+-        if first.is_none_or(|old| fault.0 < old.0) {
+-            *first = Some(fault);
+-        }
+-    }
+-}
+-
+ impl TolGroupState {
+     #[target_feature(enable = "avx2,fma")]
+     pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {
+@@ -351,6 +339,17 @@ impl TolGroupState {
+     }
+ }
+ 
++/// The four lanes of a group's output, lane 0 first (`_mm256_storeu_pd`):
++/// the 4-lane write-back the stream stage uses for every SIMD kernel.
++#[inline]
++#[target_feature(enable = "avx2,fma")]
++pub(crate) fn store4(value: __m256d) -> [f64; 4] {
++    let mut lanes = [0.0; 4];
++    // SAFETY: `lanes` holds four f64; unaligned store.
++    unsafe { std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), value) };
++    lanes
++}
++
+ #[target_feature(enable = "avx2,fma")]
+ #[cfg(any(test, feature = "internals"))]
+ unsafe fn tol_group_avx2(sig: &[f64], v: usize, out_group: &mut [f64], n_time: usize) {
+@@ -379,18 +378,10 @@ unsafe fn tol_group_avx2(sig: &[f64], v: usize, out_group: &mut [f64], n_time: u
+ /// Caller must ensure AVX2 and FMA are available before calling.
+ #[cfg(any(test, feature = "internals"))]
+ pub unsafe fn third_octave_levels_avx2(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
+-    let n_time = sig.len().div_ceil(DEC_FACTOR);
+-    let mut out = vec![0.0; N_TOB_BANDS * n_time];
+-    if n_time == 0 {
+-        return (out, 0);
+-    }
+-
+-    chunks_dispatch(&mut out, 4 * n_time, mode, |v, group| {
++    crate::zwtv::simd_common::tol_levels_shell(sig, mode, |v, group, n_time| {
+         // SAFETY: dispatch has already verified AVX2+FMA availability.
+         unsafe { tol_group_avx2(sig, v, group, n_time) };
+-    });
+-
+-    (out, n_time)
++    })
+ }
+ 
+ /// The four lanes of a vector, lane 0 first.
+diff --git a/soneflow/src/zwtv/third_octave_levels/mod.rs b/soneflow/src/zwtv/third_octave_levels/mod.rs
+index 21cf536..2c65186 100644
+--- a/soneflow/src/zwtv/third_octave_levels/mod.rs
++++ b/soneflow/src/zwtv/third_octave_levels/mod.rs
+@@ -2,8 +2,9 @@
+ //! squared, smoothed and sampled every `DEC_FACTOR` samples as levels in dB,
+ //! returned row-major `(28, n_time)`.
+ //!
+-//! `coeffs` holds the band coefficients, `scalar` and `avx2` the two kernels;
+-//! this module only picks the backend.
++//! `coeffs` holds the band coefficients, `scalar` the scalar kernel and
++//! `avx2` (x86_64) or `neon` (aarch64) the SIMD kernel of the target, named
++//! `simd_kernel` here; this module only picks the backend.
+ 
+ #![cfg_attr(
+     all(target_arch = "x86_64", any(test, feature = "internals")),
+@@ -19,22 +20,28 @@ mod coeffs;
+ #[cfg(target_arch = "aarch64")]
+ mod neon;
+ mod scalar;
+-#[cfg(all(test, target_arch = "x86_64"))]
++#[cfg(all(test, any(target_arch = "x86_64", target_arch = "aarch64")))]
+ mod simd_kernel_tests;
+ 
++#[cfg(target_arch = "x86_64")]
++use avx2 as simd_kernel;
+ #[cfg(target_arch = "x86_64")]
+ #[cfg(any(test, feature = "internals"))]
+ pub use avx2::third_octave_levels_avx2;
+-#[cfg(target_arch = "x86_64")]
+-pub(crate) use avx2::TolGroupState;
+ pub(crate) use coeffs::intensity_to_db;
+ #[cfg(feature = "internals")]
+ pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
++#[cfg(target_arch = "aarch64")]
++use neon as simd_kernel;
+ #[cfg(all(target_arch = "aarch64", feature = "internals"))]
+ pub use neon::third_octave_levels_neon;
++#[cfg(target_arch = "aarch64")]
++pub(crate) use neon::F64x4;
+ #[cfg(feature = "internals")]
+ pub use scalar::third_octave_levels_scalar;
+ pub(crate) use scalar::TolBandState;
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++pub(crate) use simd_kernel::{store4, TolGroupState};
+ 
+ pub use crate::zwtv::grid::time_axis;
+ #[cfg(feature = "internals")]
+diff --git a/soneflow/src/zwtv/third_octave_levels/neon.rs b/soneflow/src/zwtv/third_octave_levels/neon.rs
+index a254aee..aa16e3f 100644
+--- a/soneflow/src/zwtv/third_octave_levels/neon.rs
++++ b/soneflow/src/zwtv/third_octave_levels/neon.rs
+@@ -1,20 +1,585 @@
+-//! NEON filter-bank kernel (aarch64).
++//! NEON filter-bank kernel (aarch64): 28 bands as 7 groups of four lanes,
++//! each group held as two `float64x2_t` ([`F64x4`]).
+ //!
+-//! WP4b step B: only a shell that forwards to the scalar kernel, so the
+-//! aarch64 tests of the NEON kernel compile and run (and fail where they
+-//! need NEON). No dispatch reaches this module; step C adds the NEON state
+-//! types here.
++//! Operation for operation the AVX2 kernel (`avx2.rs`): the same products,
++//! sums and fused multiply-adds in the same order, so every lane rounds as
++//! the AVX2 lane does. The checks read raw bits with integer operations
++//! (`numeric_guard::lanes_valid`) before any value is used, as in `avx2.rs`.
+ 
++#[cfg(feature = "internals")]
++use super::coeffs::intensity_to_db;
++use super::coeffs::{feedback_coeffs, smoothing_coeff};
++use crate::tables::TOB_GAIN;
++#[cfg(feature = "internals")]
++use crate::zwtv::grid::DEC_FACTOR;
+ #[cfg(feature = "internals")]
+ use crate::zwtv::par::ParMode;
++use crate::zwtv::simd_common::merge_fault;
++use std::arch::aarch64::*;
++
++/// Four f64 lanes as two NEON registers, lanes 0-1 in `.0` and 2-3 in `.1`:
++/// the NEON twin of one AVX2 `__m256d`. Each method is the AVX2 intrinsic
++/// named in its documentation, applied to both halves.
++#[derive(Clone, Copy)]
++pub(crate) struct F64x4(float64x2_t, float64x2_t);
++
++/// A lane mask (all ones or all zeros per lane) from a comparison of two
++/// [`F64x4`], lanes as in `F64x4`.
++#[derive(Clone, Copy)]
++pub(crate) struct Mask4(uint64x2_t, uint64x2_t);
++
++impl F64x4 {
++    /// `_mm256_set1_pd`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn splat(value: f64) -> Self {
++        Self(vdupq_n_f64(value), vdupq_n_f64(value))
++    }
++
++    /// `_mm256_setzero_pd`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn zero() -> Self {
++        Self::splat(0.0)
++    }
++
++    /// `_mm256_loadu_pd` from an array, lane 0 first.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn from_array(values: [f64; 4]) -> Self {
++        // SAFETY: each load reads two initialized f64 of `values` (0-1, then 2-3).
++        unsafe { Self(vld1q_f64(values.as_ptr()), vld1q_f64(values[2..].as_ptr())) }
++    }
++
++    /// `_mm256_storeu_pd` into an array, lane 0 first.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn to_array(self) -> [f64; 4] {
++        let mut out = [0.0; 4];
++        // SAFETY: each store writes two f64 of `out` (0-1, then 2-3).
++        unsafe {
++            vst1q_f64(out.as_mut_ptr(), self.0);
++            vst1q_f64(out[2..].as_mut_ptr(), self.1);
++        }
++        out
++    }
++
++    /// `_mm256_add_pd`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn add(self, b: Self) -> Self {
++        Self(vaddq_f64(self.0, b.0), vaddq_f64(self.1, b.1))
++    }
++
++    /// `_mm256_sub_pd`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn sub(self, b: Self) -> Self {
++        Self(vsubq_f64(self.0, b.0), vsubq_f64(self.1, b.1))
++    }
++
++    /// `_mm256_mul_pd`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn mul(self, b: Self) -> Self {
++        Self(vmulq_f64(self.0, b.0), vmulq_f64(self.1, b.1))
++    }
++
++    /// `_mm256_fmadd_pd(a, b, c)`: `a * b + c` with one rounding. NEON puts
++    /// the addend first: `vfmaq_f64(c, a, b)`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn fmadd(a: Self, b: Self, c: Self) -> Self {
++        Self(vfmaq_f64(c.0, a.0, b.0), vfmaq_f64(c.1, a.1, b.1))
++    }
++
++    /// `_mm256_fnmadd_pd(a, b, c)`: `c - a * b` with one rounding. NEON puts
++    /// the minuend first: `vfmsq_f64(c, a, b)`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn fnmadd(a: Self, b: Self, c: Self) -> Self {
++        Self(vfmsq_f64(c.0, a.0, b.0), vfmsq_f64(c.1, a.1, b.1))
++    }
++
++    /// `_mm256_andnot_pd(_mm256_set1_pd(-0.0), self)`: the sign bit cleared,
++    /// on the bits (no floating-point operation).
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn abs_bits(self) -> Self {
++        let sign = vdupq_n_u64(1 << 63);
++        Self(
++            vreinterpretq_f64_u64(vbicq_u64(vreinterpretq_u64_f64(self.0), sign)),
++            vreinterpretq_f64_u64(vbicq_u64(vreinterpretq_u64_f64(self.1), sign)),
++        )
++    }
++
++    /// `_mm256_cmp_pd(self, b, _CMP_GT_OQ)`; false where a lane is NaN.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn gt(self, b: Self) -> Mask4 {
++        Mask4(vcgtq_f64(self.0, b.0), vcgtq_f64(self.1, b.1))
++    }
++
++    /// `_mm256_cmp_pd(self, b, _CMP_GE_OQ)`; false where a lane is NaN.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn ge(self, b: Self) -> Mask4 {
++        Mask4(vcgeq_f64(self.0, b.0), vcgeq_f64(self.1, b.1))
++    }
++
++    /// `_mm256_cmp_pd(self, b, _CMP_LE_OQ)`; false where a lane is NaN.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn le(self, b: Self) -> Mask4 {
++        Mask4(vcleq_f64(self.0, b.0), vcleq_f64(self.1, b.1))
++    }
++
++    /// `_mm256_cmp_pd(self, b, _CMP_LT_OQ)`; false where a lane is NaN.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn lt(self, b: Self) -> Mask4 {
++        Mask4(vcltq_f64(self.0, b.0), vcltq_f64(self.1, b.1))
++    }
++
++    /// `_mm256_blendv_pd(if_false, if_true, mask)`: `if_true` where `mask` is
++    /// set. NEON puts the mask first and `if_true` before `if_false`.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn select(mask: Mask4, if_true: Self, if_false: Self) -> Self {
++        Self(
++            vbslq_f64(mask.0, if_true.0, if_false.0),
++            vbslq_f64(mask.1, if_true.1, if_false.1),
++        )
++    }
++
++    /// `numeric_guard::lanes_valid` on the four lanes: the exact all-lane
++    /// success test on the raw bits, integer operations only.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn lanes_valid(self, nonnegative: bool, upper: f64) -> bool {
++        // SAFETY: this function requires NEON; callers pass one of the fixed
++        // positive finite product bounds.
++        unsafe { crate::numeric_guard::lanes_valid(self.0, self.1, nonnegative, upper) }
++    }
++
++    /// The raw bits of the four lanes, lane 0 first.
++    #[cfg(test)]
++    pub(crate) fn to_bits(self) -> [u64; 4] {
++        // SAFETY: `float64x2_t` and `[u64; 2]` are both 16-byte plain bit
++        // containers, lane 0 first.
++        let (lo, hi) = unsafe {
++            (
++                std::mem::transmute::<float64x2_t, [u64; 2]>(self.0),
++                std::mem::transmute::<float64x2_t, [u64; 2]>(self.1),
++            )
++        };
++        [lo[0], lo[1], hi[0], hi[1]]
++    }
++
++    /// Four lanes from raw bits, lane 0 first.
++    #[cfg(test)]
++    pub(crate) fn from_bits(bits: [u64; 4]) -> Self {
++        // SAFETY: as in `to_bits`.
++        unsafe {
++            Self(
++                std::mem::transmute::<[u64; 2], float64x2_t>([bits[0], bits[1]]),
++                std::mem::transmute::<[u64; 2], float64x2_t>([bits[2], bits[3]]),
++            )
++        }
++    }
++}
++
++impl Mask4 {
++    /// `_mm256_and_pd` of two masks.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn and(self, b: Self) -> Self {
++        Self(vandq_u64(self.0, b.0), vandq_u64(self.1, b.1))
++    }
++
++    /// `_mm256_andnot_pd(self, b)`: `b` where `self` is clear.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) fn andnot(self, b: Self) -> Self {
++        Self(vbicq_u64(b.0, self.0), vbicq_u64(b.1, self.1))
++    }
++}
++
++/// Filter and smoother state of one four-lane group (bands `4v..4v+4`).
++pub(crate) struct TolGroupState {
++    gain: F64x4,
++    sb0: F64x4,
++    sa1: F64x4,
++    a1: [F64x4; 3],
++    a2: [F64x4; 3],
++    z0: [F64x4; 3],
++    z1: [F64x4; 3],
++    sm: [F64x4; 3],
++}
++
++#[target_feature(enable = "neon")]
++fn check_lanes(
++    value: F64x4,
++    nonnegative: bool,
++) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
++    if value.lanes_valid(nonnegative, f64::MAX) {
++        return Ok(());
++    }
++    check_lanes_slow(value, nonnegative)
++}
++
++#[cold]
++#[inline(never)]
++#[target_feature(enable = "neon")]
++fn check_lanes_slow(
++    value: F64x4,
++    nonnegative: bool,
++) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
++    use crate::numeric_guard::{classify_nonnegative_bounded, DomainFault};
++    let lanes = value.to_array();
++    for (lane, v) in lanes.into_iter().enumerate() {
++        if !v.is_finite() {
++            return Err((lane, DomainFault::NonFinite));
++        }
++        if nonnegative {
++            classify_nonnegative_bounded(v, f64::MAX).map_err(|e| (lane, e))?;
++        }
++    }
++    Ok(())
++}
++
++impl TolGroupState {
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {
++        use crate::numeric_guard::{classify_nonnegative_bounded, DomainFault};
++        let mut mask = 0;
++        for (value, nonnegative) in self
++            .z0
++            .iter()
++            .chain(&self.z1)
++            .map(|v| (v, false))
++            .chain(self.sm.iter().map(|v| (v, true)))
++        {
++            let lanes = value.to_array();
++            for v in lanes {
++                if !v.is_finite() {
++                    mask |= DomainFault::NonFinite.reason_mask();
++                } else if nonnegative {
++                    if let Err(e) = classify_nonnegative_bounded(v, f64::MAX) {
++                        mask |= e.reason_mask();
++                    }
++                }
++            }
++        }
++        mask
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn validate_numeric(
++        &self,
++    ) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
++        let mut fault = None;
++        for &value in self.z0.iter().chain(&self.z1) {
++            merge_fault(&mut fault, check_lanes(value, false));
++        }
++        for &value in &self.sm {
++            merge_fault(&mut fault, check_lanes(value, true));
++        }
++        fault.map_or(Ok(()), Err)
++    }
++
++    /// `advance` with every persistent and intermediate vector checked; the
++    /// state is validated first, so no comparison sees a NaN from it.
++    ///
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn advance_checked(
++        &mut self,
++        sample: f64,
++    ) -> Result<F64x4, (usize, crate::numeric_guard::DomainFault)> {
++        // SAFETY: this function requires NEON.
++        unsafe {
++            self.validate_numeric()?;
++        }
++        let xs = F64x4::splat(sample);
++        let mut y = xs.mul(self.gain);
++        let mut fault = None;
++        merge_fault(&mut fault, check_lanes(y, false));
++        let b1s = [2.0, 0.0, -2.0];
++        let b2s = [1.0, -1.0, 1.0];
++        for section in 0..3 {
++            let xin = y;
++            y = xin.add(self.z0[section]);
++            let b1v = F64x4::splat(b1s[section]);
++            let t = F64x4::fmadd(b1v, xin, self.z1[section]);
++            self.z0[section] = F64x4::fnmadd(self.a1[section], y, t);
++            let b2v = F64x4::splat(b2s[section]);
++            self.z1[section] = F64x4::fnmadd(self.a2[section], y, b2v.mul(xin));
++            for value in [y, self.z0[section], self.z1[section]] {
++                merge_fault(&mut fault, check_lanes(value, false));
++            }
++        }
++        y = y.mul(y);
++        merge_fault(&mut fault, check_lanes(y, true));
++        for stage in &mut self.sm {
++            *stage = F64x4::fmadd(self.sb0, y, self.sa1.mul(*stage));
++            merge_fault(&mut fault, check_lanes(*stage, true));
++            y = *stage;
++        }
++        fault.map_or(Ok(y), Err)
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn new(v: usize) -> Self {
++        let mut g = [0.0; 4];
++        let mut b0s = [0.0; 4];
++        let mut a1s = [0.0; 4];
++        let mut a1c = [[0.0; 4]; 3];
++        let mut a2c = [[0.0; 4]; 3];
++        for lane in 0..4 {
++            let band = 4 * v + lane;
++            g[lane] = TOB_GAIN[band];
++            let (b0, smooth_a1) = smoothing_coeff(band);
++            b0s[lane] = b0;
++            a1s[lane] = smooth_a1;
++            for section in 0..3 {
++                (a1c[section][lane], a2c[section][lane]) = feedback_coeffs(band, section);
++            }
++        }
++        let mut a1 = [F64x4::zero(); 3];
++        let mut a2 = [F64x4::zero(); 3];
++        for section in 0..3 {
++            a1[section] = F64x4::from_array(a1c[section]);
++            a2[section] = F64x4::from_array(a2c[section]);
++        }
++        Self {
++            gain: F64x4::from_array(g),
++            sb0: F64x4::from_array(b0s),
++            sa1: F64x4::from_array(a1s),
++            a1,
++            a2,
++            z0: [F64x4::zero(); 3],
++            z1: [F64x4::zero(); 3],
++            sm: [F64x4::zero(); 3],
++        }
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn reset(&mut self) {
++        self.z0 = [F64x4::zero(); 3];
++        self.z1 = [F64x4::zero(); 3];
++        self.sm = [F64x4::zero(); 3];
++    }
++
++    /// Bit-exact duplicate of creation coefficients and numeric vectors without extra FP arithmetic.
++    ///
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn copy_exact(&self) -> Self {
++        Self {
++            gain: self.gain,
++            sb0: self.sb0,
++            sa1: self.sa1,
++            a1: self.a1,
++            a2: self.a2,
++            z0: self.z0,
++            z1: self.z1,
++            sm: self.sm,
++        }
++    }
++
++    /// Synchronize only the 9 numeric vectors (`z0`, `z1`, `sm`) by lane bits;
++    /// creation coefficients (`gain`, `sb0`, `sa1`, `a1`, `a2`) are never modified.
++    ///
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn sync_numeric_from(&mut self, src: &Self) {
++        self.z0 = src.z0;
++        self.z1 = src.z1;
++        self.sm = src.sm;
++    }
++
++    #[cfg(test)]
++    pub(crate) fn coeff_bits(&self) -> [u64; 36] {
++        let mut out = [0u64; 36];
++        let vecs = [
++            self.gain, self.sb0, self.sa1, self.a1[0], self.a1[1], self.a1[2], self.a2[0],
++            self.a2[1], self.a2[2],
++        ];
++        for (i, v) in vecs.into_iter().enumerate() {
++            out[i * 4..i * 4 + 4].copy_from_slice(&v.to_bits());
++        }
++        out
++    }
++
++    #[cfg(test)]
++    pub(crate) fn inject_nan_for_test(&mut self) {
++        let mut lanes = self.z0[0].to_bits();
++        lanes[0] = f64::NAN.to_bits();
++        self.z0[0] = F64x4::from_bits(lanes);
++    }
++
++    #[cfg(test)]
++    pub(crate) fn inject_raw_bits(&mut self, lane: usize, field: usize, bits: u64) {
++        assert!(
++            lane < 4 && field < 9,
++            "TOL NEON lane/field out of range: lane={lane} field={field}"
++        );
++        let target = if field < 6 {
++            if field.is_multiple_of(2) {
++                &mut self.z0[field / 2]
++            } else {
++                &mut self.z1[field / 2]
++            }
++        } else {
++            &mut self.sm[field - 6]
++        };
++        let mut values = target.to_bits();
++        values[lane] = bits;
++        *target = F64x4::from_bits(values);
++    }
++
++    #[cfg(test)]
++    pub(crate) fn numeric_bits(&self) -> [u64; 36] {
++        let mut out = [0u64; 36];
++        // Same per-band order as scalar: for lane in 0..4: z0[0..3]/z1[0..3], then sm[0..3].
++        let z0 = self.z0.map(F64x4::to_bits);
++        let z1 = self.z1.map(F64x4::to_bits);
++        let sm = self.sm.map(F64x4::to_bits);
++        let mut idx = 0;
++        for lane in 0..4 {
++            for (a, b) in z0.iter().zip(&z1) {
++                out[idx] = a[lane];
++                out[idx + 1] = b[lane];
++                idx += 2;
++            }
++            for s in &sm {
++                out[idx] = s[lane];
++                idx += 1;
++            }
++        }
++        out
++    }
++
++    /// One persistent field as four lanes, lane 0 first; field numbers as in
++    /// `inject_raw_bits`.
++    #[cfg(test)]
++    pub(crate) fn field_lanes(&self, field: usize) -> [f64; 4] {
++        let bits = self.numeric_bits();
++        std::array::from_fn(|lane| f64::from_bits(bits[lane * 9 + field]))
++    }
++
++    /// Write one persistent field from four lanes, lane 0 first; field
++    /// numbers as in `inject_raw_bits`.
++    #[cfg(test)]
++    pub(crate) fn set_field_lanes(&mut self, field: usize, values: [f64; 4]) {
++        for (lane, value) in values.into_iter().enumerate() {
++            self.inject_raw_bits(lane, field, value.to_bits());
++        }
++    }
++
++    /// # Safety
++    /// Caller must ensure NEON is available.
++    #[inline]
++    #[target_feature(enable = "neon")]
++    pub(crate) unsafe fn advance(&mut self, sample: f64) -> F64x4 {
++        let xs = F64x4::splat(sample);
++        let mut y = xs.mul(self.gain);
++        // `TOB_B[section][1..3]`; `TOB_B[section][0] == 1` is folded into the add.
++        let b1s = [2.0, 0.0, -2.0];
++        let b2s = [1.0, -1.0, 1.0];
++        for section in 0..3 {
++            let xin = y;
++            y = xin.add(self.z0[section]);
++            let b1v = F64x4::splat(b1s[section]);
++            let t = F64x4::fmadd(b1v, xin, self.z1[section]);
++            self.z0[section] = F64x4::fnmadd(self.a1[section], y, t);
++            let b2v = F64x4::splat(b2s[section]);
++            self.z1[section] = F64x4::fnmadd(self.a2[section], y, b2v.mul(xin));
++        }
++        y = y.mul(y);
++        for stage_state in &mut self.sm {
++            *stage_state = F64x4::fmadd(self.sb0, y, self.sa1.mul(*stage_state));
++            y = *stage_state;
++        }
++        y
++    }
++}
++
++/// The four lanes of a group's output, lane 0 first: the NEON twin of
++/// `avx2::store4`.
++#[inline]
++#[target_feature(enable = "neon")]
++pub(crate) fn store4(value: F64x4) -> [f64; 4] {
++    value.to_array()
++}
+ 
+-/// NEON filter bank, with the contract of `third_octave_levels_avx2`.
+-///
+-/// Step B shell: forwards to the scalar kernel.
+-///
+ /// # Safety
+ /// Caller must ensure NEON is available.
++#[target_feature(enable = "neon")]
++#[cfg(feature = "internals")]
++unsafe fn tol_group_neon(sig: &[f64], v: usize, out_group: &mut [f64], n_time: usize) {
++    debug_assert_eq!(out_group.len(), 4 * n_time);
++    // SAFETY: this function requires NEON.
++    let mut state = unsafe { TolGroupState::new(v) };
++
++    let mut frame = 0usize;
++    for (i, &sample) in sig.iter().enumerate() {
++        // SAFETY: as above.
++        let y = unsafe { state.advance(sample) };
++        if i % DEC_FACTOR == 0 {
++            let lanes = store4(y);
++            for lane in 0..4 {
++                out_group[lane * n_time + frame] = intensity_to_db(lanes[lane]);
++            }
++            frame += 1;
++        }
++    }
++}
++
++/// NEON filter bank: 28 bands as 7 independent four-lane groups, with the
++/// contract of `third_octave_levels_avx2`.
++///
++/// # Safety
++/// Caller must ensure NEON is available before calling.
+ #[cfg(feature = "internals")]
+ pub unsafe fn third_octave_levels_neon(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
+-    super::scalar::third_octave_levels_scalar_impl(sig, mode)
++    crate::zwtv::simd_common::tol_levels_shell(sig, mode, |v, group, n_time| {
++        // SAFETY: the caller guarantees NEON.
++        unsafe { tol_group_neon(sig, v, group, n_time) };
++    })
++}
++
++/// The four lanes of a vector, lane 0 first.
++#[cfg(test)]
++pub(super) fn lanes(value: F64x4) -> [f64; 4] {
++    value.to_bits().map(f64::from_bits)
++}
++
++/// `check_lanes` on four lanes given as an array, lane 0 first.
++///
++/// # Safety
++/// Caller must ensure NEON is available.
++#[cfg(test)]
++#[target_feature(enable = "neon")]
++pub(super) unsafe fn check_lanes_of(
++    values: [f64; 4],
++    nonnegative: bool,
++) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {
++    check_lanes(F64x4::from_array(values), nonnegative)
+ }
+diff --git a/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs b/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs
+index 3c3c550..6129986 100644
+--- a/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs
++++ b/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs
+@@ -4,10 +4,9 @@
+ //! `[f64; 4]` arrays, lane 0 first, and the floating-point environment only
+ //! through `FpEnv`.
+ //!
+-//! Compiled on x86_64 only for now, against the AVX2 kernel; the aarch64 NEON
+-//! kernel joins through the same name.
++//! Compiled against the AVX2 kernel on x86_64 and the NEON kernel on aarch64.
+ 
+-use super::avx2 as simd_kernel;
++use super::simd_kernel;
+ use crate::numeric_guard::test_env::{lanes_valid4, require_simd_or_skip, FpEnv};
+ use crate::numeric_guard::{classify_nonnegative_bounded, DomainFault};
+ use simd_kernel::{check_lanes_of, lanes, TolGroupState};

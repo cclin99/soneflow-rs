@@ -1,0 +1,45 @@
+{
+  "simd-parity": {
+    "expected": [
+      "batch n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4",
+      "batch n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2",
+      "stream n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4",
+      "batch n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5",
+      "batch n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3",
+      "stream n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5"
+    ],
+    "actual": [
+      "batch n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4",
+      "batch n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2",
+      "stream n bursts: max abs 3.082e-13, max rel 5.251e-14, worst diff/tol 5.240e-4",
+      "batch n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5",
+      "batch n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3",
+      "stream n onset: max abs 2.061e-13, max rel 8.975e-15, worst diff/tol 8.971e-5"
+    ],
+    "exact_lines_equal": true,
+    "order_equal": true
+  },
+  "stream-specific": {
+    "expected": [
+      "stream n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2",
+      "stream n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3"
+    ],
+    "actual": [
+      "stream n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2",
+      "stream n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3"
+    ],
+    "exact_lines_equal": true,
+    "order_equal": true
+  },
+  "hash-gate": {
+    "baseline": [
+      "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+      "sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+    ],
+    "head": [
+      "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+      "sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+    ],
+    "exact_lines_equal": true
+  }
+}

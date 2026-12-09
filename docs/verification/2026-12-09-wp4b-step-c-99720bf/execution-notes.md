@@ -1,0 +1,26 @@
+# Execution and evidence boundaries / 執行與證據界線
+
+Independent verifier: Astra (`gpt-6-astra`), 2026-12-09 Asia/Taipei. Candidate is fixed at `99720bf1cff91ea4777c676b4a6398aa66ff7060`, baseline at `639f7cd`. The brief and all ten supplied input prefixes were independently checked before acceptance work; full hashes are in `input-hashes.json`.
+
+Commands were launched from PowerShell through a Python subprocess runner. POSIX assignments in the brief were implemented by child-process environment variables, not by shell syntax: `REQUIRE_AVX2=1`, `HASH_GATE_DUMP_ONLY=0`, or `RUSTDOCFLAGS=-D warnings` as recorded per command. The runner also sets `CARGO_NET_OFFLINE=true`, `CARGO_TERM_COLOR=never`, `PYTHONUTF8=1`, and points TEMP/TMP to the workspace's `tmp/temp`. Cargo home is the brief's explicit exception. Stable is rustc 1.99.1, host x86_64-pc-windows-msvc; the MSRV checks explicitly select +1.88.
+
+Candidate, baseline and mutation use their own default workspace target directories: `repo/target`, `tmp/base/target`, `tmp/mutation/target`. No target directory is shared between snapshots. Stable and MSRV checks for the same candidate initially overlapped and used Cargo's build-directory locking. No acceptance result is inferred from a historical implementation report or an old binary.
+
+The initial status command ran after creating this new report folder, so its sole untracked entry is this folder. Tracked candidate content was clean; final tracked diff and source/input hash rechecks confirm preservation. Baseline and mutation were added as detached worktrees. Only the mutation worktree changes product source, with the exact two-line deletion in `mutation.diff`.
+
+## Environmental retries and preliminary attempts
+
+- An initial matrix invocation completed fmt (exit 0), then was interrupted while its first Clippy command had not returned. The wrapper's interruption exit was 1; the child Cargo exit was not captured. It is not a gate result. All required Clippy commands were subsequently completed and individually recorded.
+- A standalone diagnostic `cargo clippy --offline --all-targets -- -D warnings` was launched from the candidate soneflow directory while the first matrix was being diagnosed. Its tool session identifier was not retained; therefore its eventual exit is unknown and it supplies no acceptance evidence. It temporarily contended for the candidate target lock, then ceased running. An attempt to terminate that owned diagnostic process tree with `taskkill /PID 40084 /T /F` returned 1, Access denied; no successful termination was claimed.
+- `Get-CimInstance Win32_Process` was denied by the environment. Later process inspection used read-only `Get-Process`. These inspection failures are not compiler diagnostics.
+- Five initial soneflow MSRV commands returned 101 because the sandbox could not execute rustc 1.88 (`Access is denied (os error 5)`). Both later FFI MSRV attempts in the normal sandbox encountered the same process-launch failure. The original logs are retained. The identical required checks were also run with approved sandbox escalation, without changing toolchains or source. All six soneflow MSRV configurations and both FFI MSRV configurations completed with exit 0 in the `msrv-retry-*` / `ffi-msrv-retry-*` logs. This was not an automatic approval rejection. The successful elevated FFI checks preceded the later sandbox failures; no source changed between them.
+- The first diagnosis speculated about dependency/network resolution; that attribution was not supported and was withdrawn. Offline mode was already active. Only observed build-lock waits, compilation, process-launch errors and captured final outcomes are used here.
+- `tmp/astra-c-run.log` is the surrounding Codex invocation transcript, not an independently produced test log. It is excluded from this delivery's evidence and hashes.
+
+Preliminary source-reading, hash-inspection and process-observation tool calls are in the session transcript rather than the gate ledger. The ledger records every completed verification subprocess with its argument vector, working directory, overrides, numeric exit code, expected code, duration and output path. Interrupted/uncaptured attempts above are explicitly not assigned a fabricated Cargo exit code. The helper scripts copied into `evidence-scripts/` document how comparisons were constructed; they are evidence copies and their original relative workspace layout is described here, not a separate test harness installation.
+
+## Exclusions
+
+No ISO material or `data/` file was opened, no forbidden test binary was run or listed, and no ISO checker, generator, material setup script, parity-to-MoSQITo test, benchmark, commit, push or remote CI was invoked. Clippy/check `--all-targets` compile the allowed target set; they do not execute forbidden tests. The FFI test command is the brief's explicit exception to bare-test prohibition in soneflow/workspace.
+
+The requested `arch_check --skip-crap` intentionally omits coverage/CRAP. Cross compilation proves buildability, not ARM behavior. ARM execution of the 23-test prediction, the ten E1.13 contracts, status-register behavior, numerical parity and the full WP4b coverage/performance gates remain outside this local C acceptance. User-only commands are provided in both reports and ASTRA-DONE.
