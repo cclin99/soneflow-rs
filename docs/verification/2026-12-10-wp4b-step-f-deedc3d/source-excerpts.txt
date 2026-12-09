@@ -1,0 +1,1468 @@
+
+## soneflow/src/simd/mod.rs
+1: //! Runtime choice between a SIMD backend and the scalar backend.
+2: //!
+3: //! The SIMD backends are AVX2+FMA on x86_64 and NEON on aarch64, each chosen
+4: //! at run time when the CPU supports it ([`avx2_available`],
+5: //! [`neon_available`]).
+6: //!
+7: //! The SIMD and scalar backends give the same results within the documented
+8: //! tolerances; the scalar one is the fallback on CPUs without the SIMD
+9: //! backend's features. Forcing it lets a caller test or benchmark the
+10: //! fallback on any machine.
+11: 
+12: use std::sync::atomic::{AtomicBool, Ordering};
+13: 
+14: static FORCE_SCALAR: AtomicBool = AtomicBool::new(false);
+15: 
+16: /// Whether this CPU supports AVX2 and FMA (detected at run time). Always
+17: /// `false` on targets other than x86_64.
+18: #[inline]
+19: pub fn avx2_available() -> bool {
+20:     #[cfg(target_arch = "x86_64")]
+21:     {
+22:         std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma")
+23:     }
+24:     #[cfg(not(target_arch = "x86_64"))]
+25:     {
+26:         false
+27:     }
+28: }
+29: 
+30: /// Whether this CPU supports NEON (detected at run time). Always `false` on
+31: /// targets other than aarch64.
+32: #[inline]
+33: pub fn neon_available() -> bool {
+34:     #[cfg(target_arch = "aarch64")]
+35:     {
+36:         std::arch::is_aarch64_feature_detected!("neon")
+37:     }
+38:     #[cfg(not(target_arch = "aarch64"))]
+39:     {
+40:         false
+41:     }
+42: }
+43: 
+44: /// Force the scalar backend for the whole process (`true`), or return to
+45: /// automatic selection (`false`).
+46: ///
+47: /// The setting covers every SIMD backend: AVX2+FMA on x86_64 and NEON on
+48: /// aarch64 ([`use_avx2`] and [`use_neon`] both return `false` while it is
+49: /// set).
+50: ///
+51: /// Batch functions read the setting when they start; a `ZwtvStream` reads it
+52: /// once, in `ZwtvStream::new`, and keeps that backend. Changing it while
+53: /// another thread is inside a call affects only later calls.
+54: pub fn set_force_scalar(value: bool) {
+55:     FORCE_SCALAR.store(value, Ordering::Relaxed);
+56: }
+57: 
+58: /// Whether a computation starting now uses the AVX2 backend:
+59: /// [`avx2_available`] and not forced scalar by [`set_force_scalar`].
+60: #[inline]
+61: pub fn use_avx2() -> bool {
+62:     avx2_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
+63: }
+64: 
+65: /// Whether a computation starting now uses the NEON backend:
+66: /// [`neon_available`] and not forced scalar by [`set_force_scalar`].
+67: #[inline]
+68: pub fn use_neon() -> bool {
+69:     neon_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
+70: }
+71: 
+72: /// Whether a computation starting now uses the target's SIMD backend:
+73: /// [`use_avx2`] on x86_64, [`use_neon`] on aarch64, `false` on other
+74: /// targets. The automatic backend choice of the crate; not public API.
+75: #[inline]
+76: pub(crate) fn use_simd() -> bool {
+77:     #[cfg(target_arch = "x86_64")]
+78:     {
+79:         use_avx2()
+80:     }
+81:     #[cfg(target_arch = "aarch64")]
+82:     {
+83:         use_neon()
+84:     }
+85:     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+86:     {
+87:         false
+88:     }
+89: }
+
+## soneflow/tests/simd_parity.rs
+1: #[allow(dead_code)]
+2: mod common;
+3: 
+4: use common::assert_close;
+5: #[cfg(target_arch = "x86_64")]
+6: use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_avx2;
+7: #[cfg(target_arch = "aarch64")]
+8: use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_neon;
+9: use soneflow::internals::zwtv::nonlinear_decay::nl_loudness_scalar_with;
+10: #[cfg(target_arch = "x86_64")]
+11: use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_avx2;
+12: #[cfg(target_arch = "aarch64")]
+13: use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_neon;
+14: use soneflow::internals::zwtv::third_octave_levels::third_octave_levels_scalar;
+15: use soneflow::internals::zwtv::ParMode;
+16: use soneflow::{simd, FieldType, NlInit};
+17: use std::sync::{Mutex, MutexGuard};
+18: 
+19: const FS: f64 = 48_000.0;
+20: 
+21: /// `set_force_scalar` is process-global and the tests here run in parallel:
+22: /// every test that switches it or reads the automatic dispatch holds this
+23: /// lock. The kernel tests call a kernel directly and do not need it.
+24: static FORCE_SCALAR_LOCK: Mutex<()> = Mutex::new(());
+25: 
+26: fn lock() -> MutexGuard<'static, ()> {
+27:     FORCE_SCALAR_LOCK
+28:         .lock()
+29:         .unwrap_or_else(|poisoned| poisoned.into_inner())
+30: }
+31: 
+32: /// Forces the scalar backend until dropped, then restores `false`, also
+33: /// while unwinding.
+34: struct ForceScalar;
+35: 
+36: impl ForceScalar {
+37:     fn on() -> Self {
+38:         simd::set_force_scalar(true);
+39:         ForceScalar
+40:     }
+41: }
+42: 
+43: impl Drop for ForceScalar {
+44:     fn drop(&mut self) {
+45:         simd::set_force_scalar(false);
+46:     }
+47: }
+48: 
+49: /// True when this CPU has the target's SIMD backend (x86_64: AVX2; aarch64:
+50: /// NEON). Without it: fails under `REQUIRE_AVX2` / `REQUIRE_NEON`, otherwise
+51: /// logs and returns false so the caller can skip.
+52: fn simd_backend_or_skip(ctx: &str) -> bool {
+53:     #[cfg(target_arch = "x86_64")]
+54:     {
+55:         common::require_avx2_or_skip(ctx)
+115:         .collect();
+116:     let mut seed = 7u64;
+117:     let bursts = (0..n)
+118:         .map(|i| {
+119:             if (i / 9_600) % 2 == 0 {
+120:                 0.8 * lcg(&mut seed)
+121:             } else {
+122:                 0.0
+123:             }
+124:         })
+125:         .collect();
+126:     vec![
+127:         ("tones", tones),
+128:         ("noise", noise),
+129:         ("noise_-60dB", quiet),
+130:         ("chirp", chirp),
+131:         ("bursts", bursts),
+132:     ]
+133: }
+134: 
+135: /// The end-to-end signals (E1.3): intermittent noise (the case closest to
+136: /// the tolerance in the 2026-12-07 x86_64 measurement) and a tone onset after
+137: /// silence.
+138: fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
+139:     let bursts = synthetic_signals()
+140:         .into_iter()
+141:         .find(|(name, _)| *name == "bursts")
+142:         .expect("bursts")
+143:         .1;
+144:     let tau = 2.0 * std::f64::consts::PI;
+145:     let onset = (0..48_000 * 2)
+146:         .map(|i| {
+147:             if i < 24_000 {
+148:                 0.0
+149:             } else {
+150:                 0.5 * (tau * 1000.0 * i as f64 / FS).sin()
+151:             }
+152:         })
+153:         .collect();
+154:     vec![("bursts", bursts), ("onset", onset)]
+155: }
+156: 
+157: /// Prints the largest absolute and relative difference and the worst
+158: /// difference-to-tolerance ratio, then asserts `assert_close`.
+159: fn report_and_assert_close(got: &[f64], want: &[f64], rtol: f64, atol: f64, ctx: &str) {
+160:     assert_eq!(got.len(), want.len(), "{ctx}: length mismatch");
+161:     let (mut max_abs, mut max_rel, mut worst) = (0.0_f64, 0.0_f64, 0.0_f64);
+162:     for (g, w) in got.iter().zip(want) {
+163:         let diff = (g - w).abs();
+164:         max_abs = max_abs.max(diff);
+165:         if *w != 0.0 {
+166:             max_rel = max_rel.max(diff / w.abs());
+167:         }
+168:         worst = worst.max(diff / (atol + rtol * w.abs()));
+169:     }
+170:     println!("{ctx}: max abs {max_abs:.3e}, max rel {max_rel:.3e}, worst diff/tol {worst:.3e}");
+171:     assert_close(got, want, rtol, atol, ctx);
+172: }
+173: 
+174: /// Runs `f` with the scalar backend forced, then with the automatic backend,
+175: /// which must be a SIMD backend.
+176: fn scalar_then_simd<T>(f: impl Fn() -> T) -> (T, T) {
+177:     let _lock = lock();
+178:     let scalar = {
+179:         let _scalar = ForceScalar::on();
+180:         f()
+181:     };
+182:     assert!(
+183:         simd::use_avx2() || simd::use_neon(),
+184:         "the automatic backend is not a SIMD backend"
+185:     );
+186:     (scalar, f())
+187: }
+188: 
+189: /// The automatic dispatch: with the scalar backend forced, no SIMD backend is
+190: /// used and the output is the scalar kernels' output, bit for bit; otherwise
+340:     }
+341: }
+342: 
+343: /// E1.1 on aarch64: the NEON filter bank against the scalar one, on the
+344: /// ±0.01 LCG signal only (the tolerance holds for that signal).
+345: #[cfg(target_arch = "aarch64")]
+346: #[test]
+347: fn filter_bank_neon_matches_scalar() {
+348:     if !common::require_neon_or_skip("filter_bank_neon_matches_scalar") {
+349:         return;
+350:     }
+351: 
+352:     let sig = simd_parity_signal();
+353: 
+354:     let (scalar, scalar_n_time) = third_octave_levels_scalar(&sig);
+355:     // SAFETY: require_neon_or_skip checked NEON.
+356:     let (neon, neon_n_time) = unsafe { third_octave_levels_neon(&sig, ParMode::Sequential) };
+357: 
+358:     assert_eq!(neon_n_time, scalar_n_time);
+359:     assert_close(&neon, &scalar, 1e-10, 1e-12, "neon vs scalar");
+360: }
+361: 
+362: /// E1.2 on aarch64: the NEON nonlinear decay against the scalar one, with
+363: /// both initial states.
+364: #[cfg(target_arch = "aarch64")]
+365: #[test]
+366: fn nl_loudness_neon_matches_scalar() {
+367:     if !common::require_neon_or_skip("nl_loudness_neon_matches_scalar") {
+368:         return;
+369:     }
+370: 
+371:     let n_time = 500usize;
+372:     let core = common::synth_core(n_time);
+373: 
+374:     for init in [NlInit::Zero, NlInit::MosqitoTail] {
+375:         let scalar = nl_loudness_scalar_with(&core, n_time, init);
+376:         // SAFETY: require_neon_or_skip checked NEON.
+377:         let neon = unsafe { nl_loudness_neon(&core, n_time, ParMode::Sequential, init) };
+378:         assert_close(
+379:             &neon,
+380:             &scalar,
+381:             1e-12,
+382:             1e-14,
+383:             &format!("nl neon vs scalar ({init:?})"),
+384:         );
+385:     }
+386: }
+387: 
+388: /// E1.3: the stream on the SIMD backend against the forced scalar backend,
+389: /// total loudness per frame, at the filter-bank tolerance.
+390: #[test]
+391: fn stream_simd_matches_scalar_end_to_end() {
+392:     if !simd_backend_or_skip("stream_simd_matches_scalar_end_to_end") {
+393:         return;
+394:     }
+395:     for (name, sig) in end_to_end_signals() {
+396:         let (scalar, simd) = scalar_then_simd(|| {
+397:             common::run_chunked(&sig, std::iter::empty())
+398:                 .iter()
+399:                 .map(|frame| frame.n)
+400:                 .collect::<Vec<f64>>()
+401:         });
+402:         assert!(!scalar.is_empty(), "{name}");
+403:         report_and_assert_close(&simd, &scalar, 1e-10, 1e-12, &format!("stream n {name}"));
+404:     }
+405: }
+406: 
+407: /// E1.3: the batch `loudness_zwtv` on the SIMD backend against the forced
+408: /// scalar backend, total and specific loudness, at the filter-bank tolerance.
+409: #[test]
+410: fn batch_simd_matches_scalar_end_to_end() {
+411:     if !simd_backend_or_skip("batch_simd_matches_scalar_end_to_end") {
+412:         return;
+413:     }
+414:     for (name, sig) in end_to_end_signals() {
+415:         let (scalar, simd) =
+416:             scalar_then_simd(|| soneflow::loudness_zwtv(&sig, FS, FieldType::Free).unwrap());
+417:         report_and_assert_close(&simd.n, &scalar.n, 1e-10, 1e-12, &format!("batch n {name}"));
+418:         report_and_assert_close(
+419:             &simd.n_specific,
+420:             &scalar.n_specific,
+421:             1e-10,
+422:             1e-12,
+423:             &format!("batch n_specific {name}"),
+424:         );
+425:     }
+426: }
+
+## soneflow/src/internals.rs
+40: 
+41: /// Time-varying pipeline stages, scalar, AVX2 and NEON variants, and stream internals.
+42: pub mod zwtv {
+43:     pub use crate::zwtv::{
+44:         loudness_zwtv, nonlinear_decay, stream, temporal_weighting, third_octave_levels,
+45:         zwtv_out_frames, NlInit, ParMode, ZwtvProcessor,
+46:     };
+47: }
+
+## soneflow/src/zwtv/third_octave_levels/mod.rs
+9: #[cfg(target_arch = "x86_64")]
+10: mod avx2;
+11: mod coeffs;
+12: #[cfg(target_arch = "aarch64")]
+13: mod neon;
+14: mod scalar;
+15: #[cfg(all(test, any(target_arch = "x86_64", target_arch = "aarch64")))]
+16: mod simd_kernel_tests;
+17: 
+18: #[cfg(target_arch = "x86_64")]
+19: use avx2 as simd_kernel;
+20: #[cfg(all(target_arch = "x86_64", feature = "internals"))]
+21: pub use avx2::third_octave_levels_avx2;
+22: #[cfg(all(target_arch = "x86_64", any(test, feature = "internals")))]
+23: use avx2::third_octave_levels_avx2 as third_octave_levels_simd;
+24: pub(crate) use coeffs::intensity_to_db;
+25: #[cfg(feature = "internals")]
+26: pub use coeffs::{center_frequency, smoothing_coeff, TOB_B};
+27: #[cfg(target_arch = "aarch64")]
+28: use neon as simd_kernel;
+29: #[cfg(all(target_arch = "aarch64", feature = "internals"))]
+30: pub use neon::third_octave_levels_neon;
+31: #[cfg(all(target_arch = "aarch64", any(test, feature = "internals")))]
+32: use neon::third_octave_levels_neon as third_octave_levels_simd;
+33: #[cfg(target_arch = "aarch64")]
+34: pub(crate) use neon::F64x4;
+35: #[cfg(feature = "internals")]
+36: pub use scalar::third_octave_levels_scalar;
+37: pub(crate) use scalar::TolBandState;
+38: #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+39: pub(crate) use simd_kernel::{store4, TolGroupState};
+40: 
+41: pub use crate::zwtv::grid::time_axis;
+42: #[cfg(feature = "internals")]
+43: pub use crate::zwtv::grid::DEC_FACTOR;
+44: #[cfg(any(test, feature = "internals"))]
+45: use crate::zwtv::par::ParMode;
+46: 
+47: #[cfg(any(test, feature = "internals"))]
+48: pub(crate) fn third_octave_levels_with_mode_and_backend(
+49:     sig: &[f64],
+50:     mode: ParMode,
+51:     simd: bool,
+52: ) -> (Vec<f64>, usize) {
+53:     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+54:     let _ = simd;
+55:     #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+56:     if simd {
+57:         // SAFETY: callers pass `simd` only where the kernel's CPU features
+58:         // (AVX2 and FMA, or NEON) are available.
+59:         return unsafe { third_octave_levels_simd(sig, mode) };
+60:     }
+61:     scalar::third_octave_levels_scalar_impl(sig, mode)
+62: }
+63: 
+64: #[cfg(any(test, feature = "internals"))]
+65: pub fn third_octave_levels_with_mode(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {
+66:     third_octave_levels_with_mode_and_backend(sig, mode, crate::simd::use_simd())
+67: }
+68: 
+69: #[cfg(feature = "internals")]
+70: pub fn third_octave_levels(sig: &[f64]) -> (Vec<f64>, usize) {
+71:     third_octave_levels_with_mode(sig, ParMode::Rayon)
+
+## soneflow/src/zwtv/nonlinear_decay/mod.rs
+1: //! ISO 532-1 Annex A nonlinear temporal decay of the 21 core loudness bands
+2: //! (two-capacitor network, upsampled `NL_SUBSTEPS` times per 2 kHz frame).
+3: //!
+4: //! `params` holds the network constants and the initial-state choice,
+5: //! `scalar` the scalar kernel and `avx2` (x86_64) or `neon` (aarch64) the
+6: //! SIMD kernel of the target, named `simd_kernel` here; this module only
+7: //! picks the backend.
+8: 
+9: #[cfg(target_arch = "x86_64")]
+10: mod avx2;
+11: #[cfg(target_arch = "aarch64")]
+12: mod neon;
+13: mod params;
+14: mod scalar;
+15: #[cfg(all(test, any(target_arch = "x86_64", target_arch = "aarch64")))]
+16: mod simd_kernel_tests;
+17: 
+18: #[cfg(target_arch = "x86_64")]
+19: use avx2 as simd_kernel;
+20: #[cfg(target_arch = "x86_64")]
+21: #[cfg(any(test, feature = "internals"))]
+22: pub use avx2::nl_loudness_avx2;
+23: #[cfg(all(target_arch = "x86_64", any(test, feature = "internals")))]
+24: use avx2::nl_loudness_avx2 as nl_loudness_simd;
+25: #[cfg(target_arch = "aarch64")]
+26: use neon as simd_kernel;
+27: #[cfg(all(target_arch = "aarch64", feature = "internals"))]
+28: pub use neon::nl_loudness_neon;
+29: #[cfg(all(target_arch = "aarch64", any(test, feature = "internals")))]
+30: use neon::nl_loudness_neon as nl_loudness_simd;
+31: pub use params::{nl_coeffs, NlInit};
+32: pub(crate) use scalar::NlBandState;
+33: #[cfg(any(test, feature = "internals"))]
+34: pub use scalar::{nl_loudness_scalar, nl_loudness_scalar_with};
+35: #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+36: pub(crate) use simd_kernel::{load4, write4, NlConsts, NlGroupState};
+37: 
+38: #[cfg(any(test, feature = "internals"))]
+39: use crate::zwtv::par::ParMode;
+40: 
+41: #[cfg(any(test, feature = "internals"))]
+42: pub fn nl_loudness_with(core: &[f64], n_time: usize, mode: ParMode, init: NlInit) -> Vec<f64> {
+43:     #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+44:     if crate::simd::use_simd() {
+45:         // SAFETY: `use_simd()` is true only where the kernel's CPU features
+46:         // (AVX2 and FMA, or NEON) are available.
+47:         return unsafe { nl_loudness_simd(core, n_time, mode, init) };
+48:     }
+49:     scalar::nl_loudness_scalar_impl(core, n_time, mode, init)
+50: }
+51: 
+52: #[cfg(any(test, feature = "internals"))]
+53: pub fn nl_loudness_with_mode(core: &[f64], n_time: usize, mode: ParMode) -> Vec<f64> {
+54:     nl_loudness_with(core, n_time, mode, NlInit::Zero)
+55: }
+56: 
+57: #[cfg(any(test, feature = "internals"))]
+58: pub fn nl_loudness(core: &[f64], n_time: usize) -> Vec<f64> {
+59:     nl_loudness_with_mode(core, n_time, ParMode::Rayon)
+60: }
+
+## soneflow/src/zwtv/third_octave_levels/neon.rs
+1: //! NEON filter-bank kernel (aarch64): 28 bands as 7 groups of four lanes,
+2: //! each group held as two `float64x2_t` ([`F64x4`]).
+3: //!
+4: //! Operation for operation the AVX2 kernel (`avx2.rs`): the same products,
+5: //! sums and fused multiply-adds in the same order, so every lane rounds as
+6: //! the AVX2 lane does. The checks read raw bits with integer operations
+7: //! (`numeric_guard::lanes_valid`) before any value is used, as in `avx2.rs`.
+8: 
+9: #[cfg(any(test, feature = "internals"))]
+10: use super::coeffs::intensity_to_db;
+11: use super::coeffs::{feedback_coeffs, smoothing_coeff};
+12: use crate::tables::TOB_GAIN;
+13: #[cfg(any(test, feature = "internals"))]
+14: use crate::zwtv::grid::DEC_FACTOR;
+15: #[cfg(any(test, feature = "internals"))]
+16: use crate::zwtv::par::ParMode;
+17: use crate::zwtv::simd_common::merge_fault;
+18: use std::arch::aarch64::*;
+19: 
+20: /// Four f64 lanes as two NEON registers, lanes 0-1 in `.0` and 2-3 in `.1`:
+21: /// the NEON twin of one AVX2 `__m256d`. Each method is the AVX2 intrinsic
+22: /// named in its documentation, applied to both halves.
+23: #[derive(Clone, Copy)]
+24: pub(crate) struct F64x4(float64x2_t, float64x2_t);
+25: 
+26: /// A lane mask (all ones or all zeros per lane) from a comparison of two
+27: /// [`F64x4`], lanes as in `F64x4`.
+28: #[derive(Clone, Copy)]
+29: pub(crate) struct Mask4(uint64x2_t, uint64x2_t);
+30: 
+31: impl F64x4 {
+32:     /// `_mm256_set1_pd`.
+33:     #[inline]
+34:     #[target_feature(enable = "neon")]
+35:     pub(crate) fn splat(value: f64) -> Self {
+36:         Self(vdupq_n_f64(value), vdupq_n_f64(value))
+37:     }
+38: 
+39:     /// `_mm256_setzero_pd`.
+40:     #[inline]
+41:     #[target_feature(enable = "neon")]
+42:     pub(crate) fn zero() -> Self {
+43:         Self::splat(0.0)
+44:     }
+45: 
+46:     /// `_mm256_loadu_pd` from an array, lane 0 first.
+47:     #[inline]
+48:     #[target_feature(enable = "neon")]
+49:     pub(crate) fn from_array(values: [f64; 4]) -> Self {
+50:         // SAFETY: each load reads two initialized f64 of `values` (0-1, then 2-3).
+51:         unsafe { Self(vld1q_f64(values.as_ptr()), vld1q_f64(values[2..].as_ptr())) }
+52:     }
+53: 
+54:     /// `_mm256_storeu_pd` into an array, lane 0 first.
+55:     #[inline]
+56:     #[target_feature(enable = "neon")]
+57:     pub(crate) fn to_array(self) -> [f64; 4] {
+58:         let mut out = [0.0; 4];
+59:         // SAFETY: each store writes two f64 of `out` (0-1, then 2-3).
+60:         unsafe {
+61:             vst1q_f64(out.as_mut_ptr(), self.0);
+62:             vst1q_f64(out[2..].as_mut_ptr(), self.1);
+63:         }
+64:         out
+65:     }
+66: 
+67:     /// `_mm256_add_pd`.
+68:     #[inline]
+69:     #[target_feature(enable = "neon")]
+70:     pub(crate) fn add(self, b: Self) -> Self {
+71:         Self(vaddq_f64(self.0, b.0), vaddq_f64(self.1, b.1))
+72:     }
+73: 
+74:     /// `_mm256_sub_pd`.
+75:     #[inline]
+76:     #[target_feature(enable = "neon")]
+77:     pub(crate) fn sub(self, b: Self) -> Self {
+78:         Self(vsubq_f64(self.0, b.0), vsubq_f64(self.1, b.1))
+79:     }
+80: 
+81:     /// `_mm256_mul_pd`.
+82:     #[inline]
+83:     #[target_feature(enable = "neon")]
+84:     pub(crate) fn mul(self, b: Self) -> Self {
+85:         Self(vmulq_f64(self.0, b.0), vmulq_f64(self.1, b.1))
+86:     }
+87: 
+88:     /// `_mm256_fmadd_pd(a, b, c)`: `a * b + c` with one rounding. NEON puts
+89:     /// the addend first: `vfmaq_f64(c, a, b)`.
+90:     #[inline]
+91:     #[target_feature(enable = "neon")]
+92:     pub(crate) fn fmadd(a: Self, b: Self, c: Self) -> Self {
+93:         Self(vfmaq_f64(c.0, a.0, b.0), vfmaq_f64(c.1, a.1, b.1))
+94:     }
+95: 
+96:     /// `_mm256_fnmadd_pd(a, b, c)`: `c - a * b` with one rounding. NEON puts
+97:     /// the minuend first: `vfmsq_f64(c, a, b)`.
+98:     #[inline]
+99:     #[target_feature(enable = "neon")]
+100:     pub(crate) fn fnmadd(a: Self, b: Self, c: Self) -> Self {
+101:         Self(vfmsq_f64(c.0, a.0, b.0), vfmsq_f64(c.1, a.1, b.1))
+102:     }
+103: 
+104:     /// `_mm256_andnot_pd(_mm256_set1_pd(-0.0), self)`: the sign bit cleared,
+105:     /// on the bits (no floating-point operation).
+106:     #[inline]
+107:     #[target_feature(enable = "neon")]
+108:     pub(crate) fn abs_bits(self) -> Self {
+109:         let sign = vdupq_n_u64(1 << 63);
+110:         Self(
+111:             vreinterpretq_f64_u64(vbicq_u64(vreinterpretq_u64_f64(self.0), sign)),
+112:             vreinterpretq_f64_u64(vbicq_u64(vreinterpretq_u64_f64(self.1), sign)),
+113:         )
+114:     }
+115: 
+116:     /// `_mm256_cmp_pd(self, b, _CMP_GT_OQ)`; false where a lane is NaN.
+117:     #[inline]
+118:     #[target_feature(enable = "neon")]
+119:     pub(crate) fn gt(self, b: Self) -> Mask4 {
+120:         Mask4(vcgtq_f64(self.0, b.0), vcgtq_f64(self.1, b.1))
+121:     }
+122: 
+123:     /// `_mm256_cmp_pd(self, b, _CMP_GE_OQ)`; false where a lane is NaN.
+124:     #[inline]
+125:     #[target_feature(enable = "neon")]
+126:     pub(crate) fn ge(self, b: Self) -> Mask4 {
+127:         Mask4(vcgeq_f64(self.0, b.0), vcgeq_f64(self.1, b.1))
+128:     }
+129: 
+130:     /// `_mm256_cmp_pd(self, b, _CMP_LE_OQ)`; false where a lane is NaN.
+131:     #[inline]
+132:     #[target_feature(enable = "neon")]
+133:     pub(crate) fn le(self, b: Self) -> Mask4 {
+134:         Mask4(vcleq_f64(self.0, b.0), vcleq_f64(self.1, b.1))
+135:     }
+136: 
+137:     /// `_mm256_cmp_pd(self, b, _CMP_LT_OQ)`; false where a lane is NaN.
+138:     #[inline]
+139:     #[target_feature(enable = "neon")]
+140:     pub(crate) fn lt(self, b: Self) -> Mask4 {
+141:         Mask4(vcltq_f64(self.0, b.0), vcltq_f64(self.1, b.1))
+142:     }
+143: 
+144:     /// `_mm256_blendv_pd(if_false, if_true, mask)`: `if_true` where `mask` is
+145:     /// set. NEON puts the mask first and `if_true` before `if_false`.
+146:     #[inline]
+147:     #[target_feature(enable = "neon")]
+148:     pub(crate) fn select(mask: Mask4, if_true: Self, if_false: Self) -> Self {
+149:         Self(
+150:             vbslq_f64(mask.0, if_true.0, if_false.0),
+151:             vbslq_f64(mask.1, if_true.1, if_false.1),
+152:         )
+153:     }
+154: 
+155:     /// `numeric_guard::lanes_valid` on the four lanes: the exact all-lane
+156:     /// success test on the raw bits, integer operations only.
+157:     #[inline]
+158:     #[target_feature(enable = "neon")]
+159:     pub(crate) fn lanes_valid(self, nonnegative: bool, upper: f64) -> bool {
+160:         // SAFETY: this function requires NEON; callers pass one of the fixed
+161:         // positive finite product bounds.
+162:         unsafe { crate::numeric_guard::lanes_valid(self.0, self.1, nonnegative, upper) }
+163:     }
+164: 
+165:     /// The raw bits of the four lanes, lane 0 first.
+166:     #[cfg(test)]
+167:     pub(crate) fn to_bits(self) -> [u64; 4] {
+168:         // SAFETY: `float64x2_t` and `[u64; 2]` are both 16-byte plain bit
+169:         // containers, lane 0 first.
+170:         let (lo, hi) = unsafe {
+171:             (
+172:                 std::mem::transmute::<float64x2_t, [u64; 2]>(self.0),
+173:                 std::mem::transmute::<float64x2_t, [u64; 2]>(self.1),
+174:             )
+175:         };
+176:         [lo[0], lo[1], hi[0], hi[1]]
+177:     }
+178: 
+179:     /// Four lanes from raw bits, lane 0 first.
+180:     #[cfg(test)]
+310:         }
+311:         let xs = F64x4::splat(sample);
+312:         let mut y = xs.mul(self.gain);
+313:         let mut fault = None;
+314:         merge_fault(&mut fault, check_lanes(y, false));
+315:         let b1s = [2.0, 0.0, -2.0];
+316:         let b2s = [1.0, -1.0, 1.0];
+317:         for section in 0..3 {
+318:             let xin = y;
+319:             y = xin.add(self.z0[section]);
+320:             let b1v = F64x4::splat(b1s[section]);
+321:             let t = F64x4::fmadd(b1v, xin, self.z1[section]);
+322:             self.z0[section] = F64x4::fnmadd(self.a1[section], y, t);
+323:             let b2v = F64x4::splat(b2s[section]);
+324:             self.z1[section] = F64x4::fnmadd(self.a2[section], y, b2v.mul(xin));
+325:             for value in [y, self.z0[section], self.z1[section]] {
+326:                 merge_fault(&mut fault, check_lanes(value, false));
+327:             }
+328:         }
+329:         y = y.mul(y);
+330:         merge_fault(&mut fault, check_lanes(y, true));
+331:         for stage in &mut self.sm {
+332:             *stage = F64x4::fmadd(self.sb0, y, self.sa1.mul(*stage));
+333:             merge_fault(&mut fault, check_lanes(*stage, true));
+334:             y = *stage;
+335:         }
+336:         fault.map_or(Ok(y), Err)
+337:     }
+338: 
+339:     /// # Safety
+340:     /// Caller must ensure NEON is available.
+341:     #[target_feature(enable = "neon")]
+342:     pub(crate) unsafe fn new(v: usize) -> Self {
+343:         let mut g = [0.0; 4];
+344:         let mut b0s = [0.0; 4];
+345:         let mut a1s = [0.0; 4];
+346:         let mut a1c = [[0.0; 4]; 3];
+347:         let mut a2c = [[0.0; 4]; 3];
+348:         for lane in 0..4 {
+349:             let band = 4 * v + lane;
+350:             g[lane] = TOB_GAIN[band];
+351:             let (b0, smooth_a1) = smoothing_coeff(band);
+352:             b0s[lane] = b0;
+353:             a1s[lane] = smooth_a1;
+354:             for section in 0..3 {
+355:                 (a1c[section][lane], a2c[section][lane]) = feedback_coeffs(band, section);
+356:             }
+357:         }
+358:         let mut a1 = [F64x4::zero(); 3];
+359:         let mut a2 = [F64x4::zero(); 3];
+360:         for section in 0..3 {
+
+## soneflow/src/zwtv/nonlinear_decay/scalar.rs
+42:     out
+43: }
+44: 
+45: /// The outer shell of both SIMD kernels (`nl_loudness_avx2`,
+46: /// `nl_loudness_neon`): the `(21, n_time)` output split into groups of four
+47: /// bands; `process4(rows, band, b)` fills the full groups (rows
+48: /// `band..band + 4`) and the single-band tail runs here on the scalar kernel.
+49: #[cfg(all(
+50:     any(target_arch = "x86_64", target_arch = "aarch64"),
+51:     any(test, feature = "internals")
+52: ))]
+53: pub(super) fn nl_groups_shell<P>(
+54:     core: &[f64],
+55:     n_time: usize,
+56:     mode: ParMode,
+57:     init: NlInit,
+58:     process4: P,
+59: ) -> Vec<f64>
+60: where
+61:     P: Fn(&mut [f64], usize, [f64; 6]) + Sync,
+62: {
+63:     assert_eq!(
+64:         core.len(),
+65:         21 * n_time,
+66:         "nl_loudness expects row-major (21, n_time) core loudness"
+67:     );
+68:     if n_time == 0 {
+69:         return Vec::new();
+70:     }
+71: 
+72:     let b = nl_coeffs();
+73:     let mut out = vec![0.0; core.len()];
+74: 
+75:     chunks_dispatch(&mut out, 4 * n_time, mode, |g, group| {
+76:         let n_bands = if 4 * g + 4 <= 21 { 4 } else { 21 - 4 * g };
+77:         let band = 4 * g;
+78:         debug_assert_eq!(group.len(), n_bands * n_time);
+79:         if n_bands == 4 {
+80:             process4(group, band, b);
+81:         } else {
+82:             debug_assert_eq!(n_bands, 1);
+83:             nl_loudness_band_scalar(&core[band * n_time..(band + 1) * n_time], group, &b, init);
+84:         }
+85:     });
+86: 
+87:     out
+88: }
+89: 
+90: /// The two capacitor voltages of one band after the previous sub-step
+91: /// (ISO 532-1 Annex A).
+92: #[derive(Clone, Copy, Debug, Default)]
+93: pub(crate) struct NlBandState {
+94:     prev_uo: f64,
+95:     prev_u2: f64,
+96: }
+97: 
+98: impl NlBandState {
+99:     pub(crate) fn numeric_reason_mask(&self) -> u32 {
+100:         use crate::numeric_guard::{classify_nonnegative_bounded, CORE_MAX};
+
+## soneflow/src/zwtv/batch_checked/mod.rs
+1: //! Fallible batch stages sharing the checked scalar and SIMD state kernels
+2: //! (AVX2 on x86_64, NEON on aarch64).
+3: //!
+4: //! One file per stage (`levels`, `nonlinear`, `temporal`) plus the output
+5: //! checks (`validate`); `dispatch` runs a stage's bands or band groups on
+6: //! Rayon or sequentially. `batch_hooks` and `test_counters` exist only in
+7: //! test builds.
+8: #[cfg(target_arch = "x86_64")]
+9: mod avx2;
+10: #[cfg(test)]
+11: #[allow(dead_code)]
+12: pub mod batch_hooks;
+13: mod levels;
+14: #[cfg(target_arch = "aarch64")]
+15: mod neon;
+16: mod nl_unit;
+17: mod nonlinear;
+18: mod shared;
+19: mod temporal;
+20: #[cfg(test)]
+21: pub(super) mod test_counters;
+22: mod validate;
+23: 
+24: pub(super) use levels::levels;
+25: pub(super) use nonlinear::nonlinear_validated_core;
+26: pub(super) use temporal::temporal;
+27: pub(super) use validate::{validate_core, validate_slopes_chunks};
+28: 
+29: // Used only by the unit tests in `tests.rs`.
+30: #[cfg(test)]
+31: use {nonlinear::nonlinear, validate::validate_slopes};
+32: 
+33: #[cfg(test)]
+34: mod env_tests;
+35: #[cfg(test)]
+36: mod tests;
+
+## soneflow/tests/hash_gate.rs
+245:     let scalar = run_hashes(&signal, NlInit::Zero);
+246:     let scalar_tail = run_hashes(&signal, NlInit::MosqitoTail);
+247:     simd::set_force_scalar(false);
+248:     print("scalar", scalar);
+249:     print("scalar mosqito_tail", scalar_tail);
+250: 
+251:     #[cfg(target_arch = "x86_64")]
+252:     let avx2 = if common::require_avx2_or_skip("zwtv_backend_hashes avx2") {
+253:         let avx2 = run_hashes(&signal, NlInit::Zero);
+254:         let avx2_tail = run_hashes(&signal, NlInit::MosqitoTail);
+255:         print("avx2", avx2);
+256:         print("avx2 mosqito_tail", avx2_tail);
+257:         Some((avx2, avx2_tail))
+258:     } else {
+259:         None
+260:     };
+261:     #[cfg(not(target_arch = "x86_64"))]
+262:     eprintln!("avx2: no such backend on this architecture");
+263: 
+264:     // WP3 T10: sharpness hashes, computed and printed before any assertion.
+265:     simd::set_force_scalar(true);
+266:     let sharpness_scalar = sharpness_hashes(&signal);
+267:     simd::set_force_scalar(false);
+268:     print_sharpness("scalar", sharpness_scalar);
+269:     #[cfg(target_arch = "x86_64")]
+270:     let sharpness_avx2 = if common::require_avx2_or_skip("sharpness hashes avx2") {
+271:         let h = sharpness_hashes(&signal);
+272:         print_sharpness("avx2", h);
+273:         Some(h)
+274:     } else {
+275:         None
+276:     };
+277: 
+278:     let dump_only = EXPECTED_SCALAR == (0, 0, 0)
+279:         || std::env::var("HASH_GATE_DUMP_ONLY").is_ok_and(|v| v == "1");
+280:     if dump_only {
+281:         // The NEON guard runs on dump-only runners too (macOS), so a missing
+282:         // NEON still fails under REQUIRE_NEON there.
+283:         #[cfg(target_arch = "aarch64")]
+284:         neon_hashes(&signal);
+285:         eprintln!(
+286:             "hash gate: dump only, not asserted (no frozen snapshot for this environment, \
+287:              or HASH_GATE_DUMP_ONLY=1)"
+288:         );
+289:         return;
+290:     }
+291:     let mut asserted = Vec::new();
+292:     assert_eq!(scalar, EXPECTED_SCALAR, "scalar backend hash drifted");
+293:     asserted.push("scalar");
+294:     assert_eq!(
+295:         scalar_tail, EXPECTED_SCALAR_MOSQITO_TAIL,
+296:         "scalar backend (mosqito tail) hash drifted"
+297:     );
+298:     asserted.push("scalar mosqito_tail");
+299:     #[cfg(target_arch = "x86_64")]
+300:     if let Some((avx2, avx2_tail)) = avx2 {
+301:         assert_eq!(avx2, EXPECTED_AVX2, "avx2 backend hash drifted");
+302:         asserted.push("avx2");
+303:         assert_eq!(
+304:             avx2_tail, EXPECTED_AVX2_MOSQITO_TAIL,
+305:             "avx2 backend (mosqito tail) hash drifted"
+306:         );
+307:         asserted.push("avx2 mosqito_tail");
+308:     }
+309:     // aarch64, NEON guard after the scalar assertions: the scalar loudness
+310:     // above and the scalar sharpness here are asserted before the guard can
+311:     // fail, so Linux aarch64 asserts its frozen scalar values even when the
+312:     // NEON guard then fails (no NEON under REQUIRE_NEON), and a scalar drift
+313:     // is reported before any NEON drift.
+314:     #[cfg(target_arch = "aarch64")]
+315:     let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+316:     #[cfg(target_arch = "aarch64")]
+317:     let neon = neon_hashes(&signal);
+318:     #[cfg(target_arch = "aarch64")]
+319:     if let Some((neon, neon_tail, _)) = neon {
+320:         if EXPECTED_NEON == (0, 0, 0) {
+321:             eprintln!("hash gate: neon not frozen for this environment, printed only");
+322:         } else {
+323:             assert_eq!(neon, EXPECTED_NEON, "neon backend hash drifted");
+324:             asserted.push("neon");
+325:             assert_eq!(
+326:                 neon_tail, EXPECTED_NEON_MOSQITO_TAIL,
+327:                 "neon backend (mosqito tail) hash drifted"
+328:             );
+329:             asserted.push("neon mosqito_tail");
+330:         }
+331:     }
+332:     eprintln!("hash gate: asserted {asserted:?}");
+333: 
+334:     // WP3 T10: the sharpness hashes, once frozen for this platform.
+335:     #[cfg(target_arch = "x86_64")]
+336:     let unfrozen = EXPECTED_SHARPNESS_SCALAR == (0, 0, 0)
+337:         || (sharpness_avx2.is_some() && EXPECTED_SHARPNESS_AVX2 == (0, 0, 0));
+338:     #[cfg(not(target_arch = "x86_64"))]
+339:     let unfrozen = EXPECTED_SHARPNESS_SCALAR == (0, 0, 0);
+340:     if unfrozen {
+341:         eprintln!("sharpness hash gate: dump only, not frozen");
+342:         return;
+343:     }
+344:     #[cfg(target_arch = "x86_64")]
+345:     let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+346:     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+347:     let sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+348:     #[cfg(target_arch = "x86_64")]
+349:     if let Some(h) = sharpness_avx2 {
+350:         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");
+351:         sharpness_asserted.push("avx2");
+352:     }
+353:     #[cfg(target_arch = "aarch64")]
+354:     if let Some((_, _, h)) = neon {
+355:         if EXPECTED_SHARPNESS_NEON == (0, 0, 0) {
+356:             eprintln!("sharpness hash gate: neon not frozen for this environment, printed only");
+357:         } else {
+358:             assert_eq!(h, EXPECTED_SHARPNESS_NEON, "neon sharpness hash drifted");
+359:             sharpness_asserted.push("neon");
+360:         }
+361:     }
+362:     eprintln!("sharpness hash gate: asserted {sharpness_asserted:?}");
+363: }
+
+## soneflow/tests/py_contract_dump.rs
+1: //! R3-P3 跨語言 bitwise 契約的凍結工具(手動執行)。
+2: //! 重凍:cargo test --test py_contract_dump -- --ignored --nocapture
+3: //! Python 對應物:tools/soneflow_testkit.py(contract_signal / fnv1a_f64)。
+4: //!
+5: //! The dump prints two sets in one run: `[auto]`, the backend the automatic
+6: //! dispatch picks (the one Python always runs), and `[scalar]`, with the
+7: //! scalar backend forced. On Linux aarch64 the two are also asserted
+8: //! (`py_contract_hashes_scalar_and_neon_on_linux_aarch64`, WP4b E3.4).
+9: 
+10: #[allow(dead_code)]
+11: mod common;
+12: 
+13: use common::fnv1a_f64;
+14: use soneflow::FieldType;
+15: use std::sync::{Mutex, MutexGuard};
+16: 
+17: /// `set_force_scalar` is process-global and the tests here run in parallel
+18: /// (e.g. under `-- --include-ignored`): each test that switches it holds this
+19: /// lock from its first line to its end.
+20: static FORCE_SCALAR_LOCK: Mutex<()> = Mutex::new(());
+21: 
+22: fn lock() -> MutexGuard<'static, ()> {
+23:     FORCE_SCALAR_LOCK
+24:         .lock()
+25:         .unwrap_or_else(|poisoned| poisoned.into_inner())
+26: }
+27: 
+28: /// Forces the scalar backend until dropped, then restores `false`, also
+29: /// while unwinding.
+30: struct ForceScalar;
+31: 
+32: impl ForceScalar {
+110:         h.sharpness.0, h.sharpness.1, h.sharpness.2
+111:     );
+112: }
+113: 
+114: #[test]
+115: fn fnv1a_known_answer_matches_python_testkit() {
+116:     assert_eq!(fnv1a_f64(&[0.0, 1.0, 2.0, 3.0]), 0xb905_57cf_d5e8_3390);
+117: }
+118: 
+119: #[test]
+120: #[ignore = "manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)"]
+121: fn dump_py_bitwise_contract_hashes() {
+122:     let _lock = lock();
+123:     let auto = contract_hashes();
+124:     print_contract_hashes("auto", &auto);
+125:     let scalar = {
+126:         let _scalar = ForceScalar::on();
+127:         contract_hashes()
+128:     };
+129:     print_contract_hashes("scalar", &scalar);
+130: }
+131: 
+132: /// WP4b E3.4: on Linux aarch64 the forced scalar backend still gives the
+133: /// Python contract hashes frozen before NEON (the old
+134: /// `("linux", "aarch64")` entries of `N_HASHES` in
+135: /// soneflow-py/tests/test_smoke.py and `S_HASHES` in test_sharpness.py, moved
+136: /// here at step E), and the automatic backend, NEON, gives the values those
+137: /// entries hold now. HASH_GATE_DUMP_ONLY=1 prints and asserts nothing, as
+138: /// `hash_gate` does.
+139: #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+140: #[test]
+141: fn py_contract_hashes_scalar_and_neon_on_linux_aarch64() {
+142:     // `time_axis` hash and frame count, the same on every backend.
+143:     const TIME: u64 = 0xf076_bcb3_4259_5537;
+144:     const FRAMES: usize = 500;
+145:     // Scalar, frozen before NEON (`N_HASHES` from CI runs 46241729291 and
+146:     // 46242754769, commit 3ddbc98; `S_HASHES` from CI run 47368528170 on
+147:     // e99dc84, commit 7ce87d5): (N_HASH, N_HASH_MOSQITO_TAIL) and
+148:     // (ST_HASH, TV_HASH, TV_TAIL_HASH).
+149:     const SCALAR_N: (u64, u64) = (0xE620_694F_2130_D45B, 0xE234_C0D0_52D7_E3BD);
+150:     const SCALAR_S: (u64, u64, u64) = (
+151:         0x5317_2CB2_126F_1A2A,
+152:         0x61A6_0699_2B5B_AF90,
+153:         0x930C_85E5_00FE_E486,
+154:     );
+155:     // NEON, frozen from the dump step of CI run 48286704905 at 7fc9834
+156:     // (ubuntu-24.04-arm); the same values as Python's new
+157:     // `("linux", "aarch64")` entries.
+158:     const NEON_N: (u64, u64) = (0x0903_A8CD_5D00_E13D, 0xD620_8C5D_3656_EECB);
+159:     const NEON_S: (u64, u64, u64) = (
+160:         0x5317_2CB2_126F_1A2A,
+161:         0x0F4F_4B11_B38C_76CC,
+162:         0xBAFE_A9A5_FE24_CA9B,
+163:     );
+164: 
+165:     let _lock = lock();
+166:     if !common::require_neon_or_skip("py_contract_hashes_scalar_and_neon_on_linux_aarch64") {
+167:         return;
+168:     }
+169:     let auto_is_neon = soneflow::simd::use_neon();
+170:     let auto = contract_hashes();
+171:     print_contract_hashes("auto", &auto);
+172:     let (scalar_is_neon, scalar) = {
+173:         let _scalar = ForceScalar::on();
+174:         (soneflow::simd::use_neon(), contract_hashes())
+175:     };
+
+## .github/workflows/ci.yml
+1: name: CI
+2: 
+3: on:
+4:   push:
+5:     branches: [main]
+6:   pull_request:
+7:   # Manual run on any branch: gh workflow run ci.yml --ref <branch>
+8:   workflow_dispatch:
+9: 
+10: jobs:
+11:   test:
+12:     strategy:
+13:       fail-fast: false
+14:       matrix:
+15:         # ubuntu-24.04-arm and macos-15 are aarch64: the NEON backend (WP4b).
+16:         os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
+17:     runs-on: ${{ matrix.os }}
+18:     env:
+19:       # Windows UCRT libm dispatches by CPU and varies by OS build, and macOS
+20:       # libm differs from glibc as well, so frozen hash constants only hold on
+21:       # the machine that recorded them: assert on linux (glibc stable across
+22:       # runners, x86_64 and aarch64), dump-only on windows and macos CI.
+23:       HASH_GATE_DUMP_ONLY: ${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}
+24:     defaults:
+25:       run:
+26:         working-directory: soneflow
+27:     steps:
+28:       - uses: actions/checkout@v6
+29:       # The SIMD backend must not be skipped silently: AVX2 on the x86_64
+30:       # runners, NEON on the aarch64 runners.
+31:       - name: require AVX2 on x86_64
+32:         if: runner.arch == 'X64'
+33:         shell: bash
+34:         run: echo "REQUIRE_AVX2=1" >> "$GITHUB_ENV"
+35:       - name: require NEON on aarch64
+36:         if: runner.arch == 'ARM64'
+37:         shell: bash
+38:         run: echo "REQUIRE_NEON=1" >> "$GITHUB_ENV"
+39:       - uses: dtolnay/rust-toolchain@stable
+40:         with:
+41:           components: rustfmt, clippy
+42:       - uses: Swatinem/rust-cache@v2
+43:         with:
+44:           workspaces: .
+45:       - run: cargo fmt --check
+46:       # Both feature sets: the default (product) build and `internals`, which
+47:       # exposes internal stages to tests and benches (soneflow/Cargo.toml).
+48:       - run: cargo clippy --all-targets -- -D warnings
+49:       - run: cargo clippy --all-targets --features internals -- -D warnings
+50:       - run: cargo test --lib
+51:       - name: collect lib tests
+52:         run: >
+53:           python ../tools/list_tests.py rust --out ../test-lists/lib.jsonl
+54:           --platform ${{ matrix.os }} --step lib -- --lib
+55:       - run: cargo test --doc
+56:       - run: cargo test --doc --features internals
+57:       - name: rustdoc without warnings
+58:         run: |
+59:           cargo doc --no-deps
+60:           cargo doc --no-deps --features internals
+61:         env:
+62:           RUSTDOCFLAGS: -D warnings
+63:       # The default-feature API must match soneflow/public-api.txt.
+136:   coverage-aarch64:
+137:     runs-on: ubuntu-24.04-arm
+138:     env:
+139:       HASH_GATE_DUMP_ONLY: "0"
+140:       REQUIRE_NEON: "1"
+141:     steps:
+142:       - uses: actions/checkout@v6
+143:       - uses: dtolnay/rust-toolchain@stable
+144:         with:
+145:           components: llvm-tools-preview
+146:       - uses: Swatinem/rust-cache@v2
+147:         with:
+148:           workspaces: .
+149:       - uses: taiki-e/install-action@v2
+150:         with:
+151:           tool: cargo-llvm-cov@0.9.0
+152:       - name: clean coverage workspace
+153:         run: cargo llvm-cov clean --workspace
+154:       - name: coverage of the data-free tests
+155:         run: |
+156:           cargo llvm-cov --no-report --release -p soneflow --features internals --lib \
+157:             --test api_errors --test core_characterization --test determinism \
+158:             --test fp_environment --test l4_batch_fault --test low_freq_correction \
+159:             --test main_loudness_rounding --test nl_zero_init --test output_grid \
+160:             --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity \
+161:             --test stream_alloc --test stream_contract --test stream_fault_rt \
+162:             --test stream_no_rayon --test stream_scalar --test stream_sharpness --test zup_eps
+163:           # hash_gate on its own with --nocapture: this log then also says which
+164:           # snapshots were asserted (a green job is not a gate).
+165:           cargo llvm-cov --no-report --release -p soneflow --features internals \
+166:             --test hash_gate -- --nocapture
+167:           cargo llvm-cov --no-report --release -p soneflow --features internals \
+168:             --test annexb_validator -- --skip csv_
+169:       - name: FFI coverage and lcov report
+170:         run: |
+171:           cargo llvm-cov --no-report --release -p soneflow-ffi
+172:           cargo llvm-cov report --release --lcov --output-path lcov.info
+173:       - uses: actions/upload-artifact@v6
+174:         with:
+175:           name: lcov-aarch64
+176:           path: lcov.info
+177:           if-no-files-found: error
+178: 
+179:   # Architecture gate (layers, cycles, CRAP, file size, forbidden patterns),
+180:   # as in the R7 / R7a / R7b acceptance. Coverage comes from the data-free
+181:   # tests above (built once, with `internals`, so every one of them runs), on
+250:   # Default-feature Rust API compatibility against the preceding release tag.
+251:   semver:
+252:     runs-on: ubuntu-latest
+253:     steps:
+254:       - uses: actions/checkout@v6
+255:         with:
+256:           fetch-depth: 0
+257:       - uses: dtolnay/rust-toolchain@stable
+258:       - uses: taiki-e/install-action@v2
+259:         with:
+260:           tool: cargo-semver-checks@0.51.0
+261:       - name: check patch compatibility for soneflow
+262:         shell: bash
+263:         run: |
+264:           baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)
+265:           cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev "$baseline"
+266: 
+267:   # Minimum supported Rust version: every crate declares rust-version = "1.88"
+268:   # and the other jobs build on stable, so this job compiles all targets
+269:   # (library, tests, examples, benches) of the workspace, and soneflow with
+270:   # `internals`, on 1.88.0 itself. It checks, it does not run tests. Linux
+271:   # x86_64 and aarch64 cover both architecture-specific code paths; Windows
+272:   # is confirmed locally at release time, and the only macOS-specific code
+273:   # is test code.
+274:   msrv:
+275:     strategy:
+276:       fail-fast: false
+277:       matrix:
+278:         os: [ubuntu-latest, ubuntu-24.04-arm]
+279:     runs-on: ${{ matrix.os }}
+280:     steps:
+281:       - uses: actions/checkout@v6
+282:       - uses: dtolnay/rust-toolchain@1.88.0
+283:       - uses: Swatinem/rust-cache@v2
+284:         with:
+285:           workspaces: .
+286:       # soneflow-py's PyO3 build script needs a Python interpreter.
+287:       - uses: actions/setup-python@v6
+288:         with:
+289:           python-version: "3.11"
+290:       - run: cargo check --workspace --all-targets --locked
+291:       - run: cargo check -p soneflow --all-targets --features internals --locked
+292: 
+293:   # Repository tools and documentation rules.
+294:   tools:
+295:     runs-on: ubuntu-latest
+320: 
+321:   ffi:
+322:     strategy:
+323:       fail-fast: false
+324:       matrix:
+325:         os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
+326:     runs-on: ${{ matrix.os }}
+327:     defaults:
+328:       run:
+329:         working-directory: soneflow-ffi
+330:     steps:
+331:       - uses: actions/checkout@v6
+332:       - uses: dtolnay/rust-toolchain@stable
+333:         with:
+390:   py:
+391:     strategy:
+392:       fail-fast: false
+393:       matrix:
+394:         os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-15]
+395:     runs-on: ${{ matrix.os }}
+396:     env:
+397:       # Same rule as the Rust job: the smoke suite's N hashes are
+398:       # per platform and the windows constants only hold on the machine that
+399:       # froze them, so windows and macos CI run the N-hash check dump-only.
+400:       HASH_GATE_DUMP_ONLY: ${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-15') && '1' || '0' }}
+401:     defaults:
+402:       run:
+403:         working-directory: soneflow-py
+404:         shell: bash
+405:     steps:
+406:       - uses: actions/checkout@v6
+407:       - uses: dtolnay/rust-toolchain@stable
+408:         with:
+409:           components: rustfmt, clippy
+410:       - uses: Swatinem/rust-cache@v2
+411:         with:
+412:           workspaces: .
+413:       - uses: actions/setup-python@v6
+414:         with:
+415:           python-version: "3.11"
+416:       - run: cargo fmt --check
+417:       - run: cargo clippy --all-targets -- -D warnings
+445:   contracts:
+446:     runs-on: ubuntu-latest
+447:     needs: [test, ffi, py]
+448:     steps:
+449:       - uses: actions/checkout@v6
+450:       - uses: actions/setup-python@v6
+451:         with:
+452:           python-version: "3.11"
+453:       - uses: actions/download-artifact@v7
+454:         with:
+455:           pattern: test-list-*
+456:           path: test-lists
+457:       - run: python tools/contract_tests.py --lists test-lists
+
+## soneflow/benches/core.rs
+1: //! Micro-benchmarks of single stages: the core stages (refactor guard) and
+2: //! the time-varying third-octave filter bank. Needs feature `internals`.
+3: use std::time::Duration;
+4: 
+5: use criterion::{black_box, criterion_group, criterion_main, BenchmarkId, Criterion, Throughput};
+6: use soneflow::internals::core::calc_slopes::{calc_slopes_into, calc_slopes_n_only};
+7: use soneflow::internals::core::main_loudness::main_loudness;
+8: use soneflow::internals::zwtv::third_octave_levels::third_octave_levels;
+9: use soneflow::{simd, FieldType};
+10: 
+11: #[path = "../tests/common/core_corpus.rs"]
+12: mod core_corpus;
+13: 
+14: fn bench_main_loudness(c: &mut Criterion) {
+15:     let levels = core_corpus::levels_corpus();
+16:     let mut group = c.benchmark_group("core_main_loudness");
+17:     group.measurement_time(Duration::from_secs(6));
+18:     group.throughput(Throughput::Elements(levels.len() as u64));
+19:     for field in [FieldType::Free, FieldType::Diffuse] {
+20:         group.bench_function(format!("{field:?}"), |b| {
+21:             b.iter(|| {
+22:                 let mut acc = 0.0;
+23:                 for frame in &levels {
+24:                     if let Ok(nm) = main_loudness(black_box(frame), field) {
+25:                         acc += nm[0];
+26:                     }
+27:                 }
+28:                 acc
+29:             })
+30:         });
+31:     }
+32:     group.finish();
+33: }
+34: 
+35: fn bench_slopes(c: &mut Criterion) {
+36:     let frames = core_corpus::slopes_corpus();
+37:     let mut group = c.benchmark_group("core_slopes");
+38:     group.measurement_time(Duration::from_secs(6));
+39:     group.throughput(Throughput::Elements(frames.len() as u64));
+40:     group.bench_function("n_only", |b| {
+41:         b.iter(|| {
+42:             frames
+43:                 .iter()
+44:                 .map(|nm| calc_slopes_n_only(black_box(nm)))
+45:                 .sum::<f64>()
+46:         })
+47:     });
+48:     group.bench_function("into", |b| {
+49:         let mut spec = [0.0; 240];
+50:         b.iter(|| {
+51:             frames
+52:                 .iter()
+53:                 .map(|nm| calc_slopes_into(black_box(nm), &mut spec))
+54:                 .sum::<f64>()
+55:         })
+
+## soneflow/benches/loudness.rs
+1: use std::time::Duration;
+2: 
+3: use criterion::{black_box, criterion_group, criterion_main, BenchmarkId, Criterion, Throughput};
+4: use soneflow::{loudness_zwtv, simd, FieldType, StreamFrame, ZwtvStream};
+5: 
+6: const FS: f64 = 48_000.0;
+7: const BENCH_SECS: usize = 10;
+8: const SIGNAL_LEN: usize = 48_000 * BENCH_SECS;
+9: 
+10: fn bench_signal() -> Vec<f64> {
+11:     (0..SIGNAL_LEN)
+12:         .map(|i| {
+13:             let t = i as f64 / FS;
+14:             0.25 * (2.0 * std::f64::consts::PI * 440.0 * t).sin()
+15:                 + 0.10 * (2.0 * std::f64::consts::PI * 1_760.0 * t).sin()
+16:                 + 0.04 * (2.0 * std::f64::consts::PI * 6_400.0 * t).sin()
+17:         })
+18:         .collect()
+19: }
+20: 
+21: /// The backend the automatic dispatch picks: `avx2`, `neon`, or, with
+22: /// neither (e.g. riscv64), `auto_scalar_fallback`.
+23: fn auto_dispatch_label() -> &'static str {
+24:     if simd::avx2_available() {
+25:         "avx2"
+26:     } else if simd::neon_available() {
+27:         "neon"
+28:     } else {
+29:         "auto_scalar_fallback"
+30:     }
+31: }
+32: 
+33: fn thread_suffix() -> String {
+34:     format!("t{}", rayon::current_num_threads())
+35: }
+36: 
+37: fn bench_zwtv_pipeline(c: &mut Criterion) {
+38:     let signal = bench_signal();
+39:     let mut group = c.benchmark_group(format!("zwtv_10s_{}", thread_suffix()));
+40:     group.sample_size(10);
+41:     group.measurement_time(Duration::from_secs(6));
+42:     group.throughput(Throughput::Elements(signal.len() as u64));
+43: 
+44:     group.bench_function(BenchmarkId::new("scalar", signal.len()), |b| {
+45:         simd::set_force_scalar(true);
+46:         b.iter(|| {
+47:             let result = loudness_zwtv(black_box(signal.as_slice()), FS, FieldType::Free)
+48:                 .expect("benchmark signal is a valid 48 kHz ZWTV input");
+49:             black_box(result);
+50:         });
+51:         simd::set_force_scalar(false);
+52:     });
+53: 
+54:     group.bench_function(BenchmarkId::new(auto_dispatch_label(), signal.len()), |b| {
+55:         simd::set_force_scalar(false);
+
+## soneflow/src/zwst/mod.rs
+1: use crate::core::bark_axis::bark_axis;
+2: use crate::core::calc_slopes::calc_slopes;
+3: use crate::core::main_loudness::main_loudness;
+4: #[cfg(any(test, feature = "internals"))]
+5: use crate::dsp::filtfilt::decimate_with_sos;
+6: #[cfg(any(test, feature = "internals"))]
+7: use crate::dsp::sos::sosfilt;
+8: use crate::error::SoneflowError;
+9: #[cfg(any(test, feature = "internals"))]
+10: use crate::tables_noct::{NOCT_DECIM_Q, NOCT_SOS};
+11: use crate::types::{FieldType, LoudnessStationary};
+12: mod checked;
+13: 
+14: /// 1/3-octave band RMS amplitudes, 28 bands (24 Hz..12.6 kHz), fs = 48 kHz.
+15: /// Mirrors mosqito noct_spectrum for a single-channel stationary signal.
+16: #[cfg(any(test, feature = "internals"))]
+17: pub fn noct_spectrum_rms(signal: &[f64]) -> Vec<f64> {
+18:     (0..28)
+19:         .map(|band| {
+20:             let q = NOCT_DECIM_Q[band];
+21:             let mut x = if q > 1 {
+22:                 decimate_with_sos(checked::cheby_sos(q), signal, q)
+23:             } else {
+24:                 signal.to_vec()
+25:             };
+26:             sosfilt(&NOCT_SOS[band], &mut x);
+27:             let ms = x.iter().map(|v| v * v).sum::<f64>() / x.len() as f64;
+28:             ms.sqrt()
+29:         })
+30:         .collect()
+31: }
+32: 
+33: /// Convert pressure amplitudes to dB SPL with ref 2e-5, matching mosqito amp2db.
+34: #[cfg(any(test, feature = "internals"))]
+35: pub fn spec_to_db(spec: &[f64]) -> Vec<f64> {
+36:     spec.iter()
+37:         .map(|&a| {
+38:             let a = if a == 0.0 { 2e-12 } else { a };
+39:             20.0 * (a / 2e-5).log10()
+40:         })
+41:         .collect()
+42: }
+43: 
+44: /// Stationary loudness (ISO 532-1 Zwicker, ZWST) of a 48 kHz pressure signal in Pa.
+45: ///
+46: /// Input contract: `fs == 48000.0`, at least 4800 samples, every sample
+47: /// finite; otherwise `UnsupportedSampleRate`, `SignalTooShort` or
+48: /// `NonFiniteInput` is returned and nothing is computed. A third-octave level
+49: /// above 120 dB below 300 Hz is `LevelExceeds120dB`.
+50: ///
+51: /// # Examples
+52: ///
+53: /// A 1 kHz tone at 40 dB SPL in a free field is close to 1 sone (40 phon):
+54: ///
+55: /// ```
+56: /// use soneflow::{loudness_zwst, FieldType};
+57: /// use std::f64::consts::{PI, SQRT_2};
+58: ///
+59: /// let amplitude = 2e-5 * 100.0 * SQRT_2; // 40 dB SPL re 20 µPa, as a sine peak
+60: /// let signal: Vec<f64> = (0..24_000)
+61: ///     .map(|i| amplitude * (2.0 * PI * 1000.0 * i as f64 / 48_000.0).sin())
+62: ///     .collect();
+63: /// let result = loudness_zwst(&signal, 48_000.0, FieldType::Free)?;
+64: /// assert!((result.n - 1.0).abs() < 0.1, "N = {} sone", result.n);
+65: /// assert_eq!(result.n_specific.len(), 240); // 0.1 to 24 Bark
+66: /// # Ok::<(), soneflow::SoneflowError>(())
+67: /// ```
+68: pub fn loudness_zwst(
+69:     signal: &[f64],
+70:     fs: f64,
+71:     field: FieldType,
+72: ) -> Result<LoudnessStationary, SoneflowError> {
+73:     SoneflowError::check_batch_input(signal, fs)?;
+74:     crate::batch_guard::environment()?;
+75:     let spec = checked::spectrum(signal)?;
+76:     let spec_db = checked::levels(&spec)?;
+77:     let nm = main_loudness(&spec_db, field)?;
+78:     crate::batch_guard::core(&nm, 0)?;
+79:     let (n, n_specific) = calc_slopes(&nm);
+80:     crate::batch_guard::bounded(
+81:         n,
+82:         crate::numeric_guard::TW_INPUT_MAX,
+83:         crate::error::NumericFaultStage::Slope,
+84:         0,
+85:         None,
+86:     )?;
+87:     for (band, &value) in n_specific.iter().enumerate() {
+88:         crate::batch_guard::bounded(
+89:             value,
+90:             crate::numeric_guard::CORE_MAX,
+91:             crate::error::NumericFaultStage::Slope,
+92:             0,
+93:             Some(band),
+94:         )?;
+95:     }
+96:     Ok(LoudnessStationary {
+97:         n,
+98:         n_specific: n_specific.to_vec(),
+99:         bark_axis: bark_axis(),
+100:     })
+101: }
+
+## soneflow/public-api.txt
+1: # Public API of the soneflow crate (default features), one line per item.
+2: # Generated by tools/public_api.py from rustdoc; CI fails if it drifts.
+3: # Regenerate with `python tools/public_api.py --write` and review the diff:
+4: # every added line is a new semver commitment, every removed line a break.
+5: assoc-const soneflow::FrameFlags::CLAMPED_120DB
+6: assoc-const soneflow::FrameFlags::NONFINITE_INPUT
+7: assoc-const soneflow::FrameFlags::WARMUP
+8: const soneflow::N_WARMUP_FRAMES
+9: enum soneflow::FieldType
+10: enum soneflow::NlInit
+11: enum soneflow::NumericFaultReason
+12: enum soneflow::NumericFaultStage
+13: enum soneflow::SharpnessInputError
+14: enum soneflow::SoneflowError
+15: enum soneflow::StreamUsageError
+
+## docs/BEHAVIOUR-CONTRACTS.md
+39: | On aarch64, `push` and `flush` set flush-to-zero (FPCR FZ) while they run and leave the caller's FPCR and FPSR as they found them, whether FZ and the cumulative exception flags were set at entry or not. | `soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr`, `soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr` |
+40: | `max_frames_for_chunk` bounds the frames one `push` can write. | `soneflow-py/tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output`, `soneflow-ffi/tests/ffi.rs::stream_max_frames_forwards_rust_contract`, `soneflow-ffi/tests/ffi.rs::stream_rejects_small_output_without_consuming_input` |
+41: 
+42: ## 4. Numerics and backends
+43: 
+44: | promise | tests |
+45: |---|---|
+46: | AVX2, NEON and scalar kernels give the same result; `simd::set_force_scalar` overrides the runtime detection; the automatic dispatch is the CPU's SIMD backend: AVX2 on x86_64, NEON on aarch64. | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_detected_simd_backend`, `soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`, `soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`, `soneflow/tests/simd_parity.rs::filter_bank_neon_matches_scalar`, `soneflow/tests/simd_parity.rs::nl_loudness_neon_matches_scalar`, `soneflow/tests/simd_parity.rs::stream_simd_matches_scalar_end_to_end`, `soneflow/tests/simd_parity.rs::batch_simd_matches_scalar_end_to_end`, `soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`, `soneflow/tests/simd_dispatch.rs::neon_dispatch_follows_detection_and_force_scalar`, `soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
+47: | Results are bitwise reproducible: repeated runs agree, and frozen hashes of reference outputs hold per platform (operating system and architecture). macOS has no frozen values: there the hash checks print and assert nothing. | `soneflow/tests/determinism.rs::zwtv_output_is_bitwise_deterministic_over_20_runs`, `soneflow/tests/hash_gate.rs::zwtv_backend_hashes_match_frozen_snapshot`, `soneflow-py/tests/test_smoke.py::test_bitwise_contract_n_and_time_axis` |
+48: | Outside round-to-nearest (read from MXCSR on x86-64, from FPCR on aarch64) batch calls return `InternalNumericFault` with reason `UnsupportedRounding`, and the stream calls with quality records return `UnsupportedRoundingMode`, whose `creation` says whether the stream was created or called in that mode; the plain `push` and `flush` still compute. The main loudness stage gives the run-time bits of the caller's rounding mode. | `soneflow/tests/fp_environment.rs::batch_calls_reject_every_directed_rounding_mode`, `soneflow/tests/fp_environment.rs::quality_stream_calls_name_the_wrong_environment`, `soneflow/tests/fp_environment.rs::plain_push_and_flush_compute_in_every_rounding_mode`, `soneflow/tests/main_loudness_rounding.rs::toward_zero_first_then_round_to_nearest_match_run_time_values`, `soneflow/src/numeric_guard.rs::fpcr_rounding_modes_are_read_only`, `soneflow/src/core/calc_slopes/checked_tests.rs::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64` |
+74: |---|---|
+75: | Sharpness is in acum, with the DIN 45692 weights at the 240 Bark positions 0.1, 0.2, …, 24 Bark held as a generated compile-time table, the same bits on every platform: up to 15.8 Bark each weight is the linear weight bit for bit, above it the weights follow the exponential raise, and 82 points lie above 15.8 Bark. | `soneflow/src/core/sharpness.rs::t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise`, `soneflow/src/core/sharpness.rs::t1_weights_above_15_8_bark_match_runtime_exp`, `soneflow/src/core/sharpness.rs::t1_exactly_82_bark_points_lie_above_15_8` |
+76: | `S = (Σ w_i · N'_i) / N` over the 240 specific-loudness values; each time-varying frame gives the bits of the stationary formula on its column. | `soneflow/src/sharpness/tests.rs::t2_below_15_8_bark_matches_closed_form`, `soneflow/src/sharpness/tests.rs::t2_single_point_equals_weight_times_value_over_n_bitwise`, `soneflow/src/sharpness/tests.rs::t2_uniform_specific_loudness_matches_independent_exp`, `soneflow/src/sharpness/tests.rs::t2_time_varying_frames_match_stationary_columns_bitwise` |
+77: | A point whose total loudness is below 0.1 sone has `S = +0.0`, in the stationary and the time-varying case and whatever the specific loudness; from 0.1 sone up, `S` follows the formula. | `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_gives_positive_zero`, `soneflow/src/sharpness/tests.rs::t3_total_at_and_above_0_1_follows_formula`, `soneflow/src/sharpness/tests.rs::t3_total_below_0_1_with_huge_specific_loudness_gives_zero` |
+78: | Sharpness from a loudness result checks the whole input before computing and returns the first error as `SharpnessInputError` (Python `ValueError`; a wrong type is `TypeError`): `Shape`, then frame by frame `NonFinite` or `Negative` for `n` and then for the specific loudness in Bark order (`-0.0` is not negative), then `Overflow` when the quotient is not finite. No partial result is returned. | `soneflow/src/sharpness/tests.rs::t4_stationary_with_239_values_is_shape`, `soneflow/src/sharpness/tests.rs::t4_time_varying_length_mismatch_is_shape`, `soneflow/src/sharpness/tests.rs::t4_zero_frames_with_nonempty_specific_is_shape`, `soneflow/src/sharpness/tests.rs::t4_zero_frames_with_empty_specific_is_empty`, `soneflow/src/sharpness/tests.rs::t4_non_finite_values_are_reported_with_their_position`, `soneflow/src/sharpness/tests.rs::t4_negative_values_are_reported_with_their_position`, `soneflow/src/sharpness/tests.rs::t4_negative_zero_is_not_an_error`, `soneflow/src/sharpness/tests.rs::t4_negative_infinity_is_non_finite_not_negative`, `soneflow/src/sharpness/tests.rs::t4_later_non_finite_precedes_earlier_overflow`, `soneflow/src/sharpness/tests.rs::t4_total_is_checked_before_specific_loudness`, `soneflow/src/sharpness/tests.rs::t4_two_bad_points_report_the_smaller_bark`, `soneflow/src/sharpness/tests.rs::t4_overflow_at_0_1_with_1e306_everywhere`, `soneflow/src/core/sharpness.rs::t4_core_ordinary_frame_returns_some`, `soneflow/src/core/sharpness.rs::t4_core_overflow_returns_none`, `soneflow/src/core/sharpness.rs::t4_core_nan_total_returns_none`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_type_errors`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_shape_errors`, `soneflow-py/tests/test_sharpness.py::test_from_loudness_value_errors` |
+79: | `sharpness_din_st` and `sharpness_din_tv` give the bits of `loudness_zwst` / `loudness_zwtv` followed by `.sharpness_din()`, on the scalar, the AVX2 and the NEON backend; in Python, also with `nl_init="mosqito_tail"`. | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`, `soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
+80: | From the first frame through the tail written by `flush_with_sharpness_din`, the stream's sharpness is bit for bit the batch time-varying sharpness (`NlInit::Zero`) of the same signal, for any chunking, after `reset`, mixed with the other push methods, on the fast and the checked path. | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`, `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
+81: | The sharpness stream calls write the frames, quality records and diagnostics that `push_with_quality` writes, also through numeric faults; a fault-fallback frame has `S = +0.0`, as its `n` is 0. | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`, `soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`, `soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
+82: | Stream calls that do not ask for sharpness never compute the specific loudness; the sharpness calls compute it at most once per written frame: once for each frame whose loudness is computed, that is, whose calculation reaches the slopes stage and gives a total loudness (a frame whose checked calculation fails before the slopes stage does not compute it), and not for a frame written from tainted values (its `n` and `S` are 0). | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |

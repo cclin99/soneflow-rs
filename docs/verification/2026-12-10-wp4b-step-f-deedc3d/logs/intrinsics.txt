@@ -1,0 +1,20 @@
+soneflow/src/zwtv/third_octave_levels/neon.rs:2://! each group held as two `float64x2_t` ([`F64x4`]).
+soneflow/src/zwtv/third_octave_levels/neon.rs:24:pub(crate) struct F64x4(float64x2_t, float64x2_t);
+soneflow/src/zwtv/third_octave_levels/neon.rs:71:        Self(vaddq_f64(self.0, b.0), vaddq_f64(self.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:78:        Self(vsubq_f64(self.0, b.0), vsubq_f64(self.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:85:        Self(vmulq_f64(self.0, b.0), vmulq_f64(self.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:89:    /// the addend first: `vfmaq_f64(c, a, b)`.
+soneflow/src/zwtv/third_octave_levels/neon.rs:93:        Self(vfmaq_f64(c.0, a.0, b.0), vfmaq_f64(c.1, a.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:97:    /// the minuend first: `vfmsq_f64(c, a, b)`.
+soneflow/src/zwtv/third_octave_levels/neon.rs:101:        Self(vfmsq_f64(c.0, a.0, b.0), vfmsq_f64(c.1, a.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:120:        Mask4(vcgtq_f64(self.0, b.0), vcgtq_f64(self.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:127:        Mask4(vcgeq_f64(self.0, b.0), vcgeq_f64(self.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:134:        Mask4(vcleq_f64(self.0, b.0), vcleq_f64(self.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:141:        Mask4(vcltq_f64(self.0, b.0), vcltq_f64(self.1, b.1))
+soneflow/src/zwtv/third_octave_levels/neon.rs:150:            vbslq_f64(mask.0, if_true.0, if_false.0),
+soneflow/src/zwtv/third_octave_levels/neon.rs:151:            vbslq_f64(mask.1, if_true.1, if_false.1),
+soneflow/src/zwtv/third_octave_levels/neon.rs:168:        // SAFETY: `float64x2_t` and `[u64; 2]` are both 16-byte plain bit
+soneflow/src/zwtv/third_octave_levels/neon.rs:172:                std::mem::transmute::<float64x2_t, [u64; 2]>(self.0),
+soneflow/src/zwtv/third_octave_levels/neon.rs:173:                std::mem::transmute::<float64x2_t, [u64; 2]>(self.1),
+soneflow/src/zwtv/third_octave_levels/neon.rs:185:                std::mem::transmute::<[u64; 2], float64x2_t>([bits[0], bits[1]]),
+soneflow/src/zwtv/third_octave_levels/neon.rs:186:                std::mem::transmute::<[u64; 2], float64x2_t>([bits[2], bits[3]]),

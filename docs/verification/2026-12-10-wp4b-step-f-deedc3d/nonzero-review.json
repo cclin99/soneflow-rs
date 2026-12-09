@@ -1,0 +1,42 @@
+[
+  {
+    "id": "final-api-original",
+    "command": "python ../tools/public_api.py --check",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 1,
+    "seconds": 0.77
+  },
+  {
+    "id": "final-api-docdir",
+    "command": "python ../tools/public_api.py --check --doc-dir <WORK_DIR>\\tmp\\targets\\final\\doc",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 1,
+    "seconds": 0.08
+  },
+  {
+    "id": "redact-initial",
+    "command": "python tools/redact_paths.py --check --strict docs",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 1,
+    "seconds": 39.2
+  },
+  {
+    "id": "bindings-switch",
+    "command": "git grep -n -E set_force_scalar|force_scalar -- soneflow-ffi/include/soneflow.h soneflow-ffi/src soneflow-py/src",
+    "cwd": "repo",
+    "exit_code": 1
+  },
+  {
+    "id": "stationary-dispatch",
+    "command": "git grep -n -E simd|neon|avx2 -- soneflow/src/zwst",
+    "cwd": "repo",
+    "exit_code": 1
+  }
+]

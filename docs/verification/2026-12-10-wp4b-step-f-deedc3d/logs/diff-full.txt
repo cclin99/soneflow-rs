@@ -1,0 +1,476 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1fe8d50..b98dbc7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -8,11 +8,61 @@ happened in a private repository and is not published.
+ 
+ ## Unreleased
+ 
++### Added
++
++- A NEON backend on aarch64 (Linux, and macOS on Apple Silicon). The
++  time-varying third-octave filter bank and nonlinear decay, in batch (fast
++  path and checked path) and in the stream, run on NEON when the CPU
++  supports it, detected at run time, as they run on AVX2+FMA on x86-64.
++  `soneflow::simd::set_force_scalar(true)` forces the scalar backend on
++  either architecture.
++- `soneflow::simd::neon_available` and `soneflow::simd::use_neon`, the NEON
++  counterparts of `avx2_available` and `use_avx2`. The C ABI and the Python
++  interface do not change. Building from source still requires Rust 1.88 or
++  newer.
++
++### Changed
++
++- On aarch64 the automatic output of the time-varying path is no longer bit
++  for bit that of 0.4.0, which computed it on the scalar backend. This
++  covers `loudness_zwtv`, `ZwtvProcessor` and `ZwtvStream`, and the
++  time-varying and streaming sharpness computed from them, through the Rust
++  API, the C ABI and Python.
++  - Loudness: on the test signals of `soneflow/tests/simd_parity.rs`, NEON
++    differs from scalar within the same tolerances as AVX2 does (relative
++    1e-10, absolute 1e-12 for the total loudness, batch and stream, and for
++    the specific loudness, batch). This is verified on those test signals
++    only, not for every input.
++  - Time-varying and streaming sharpness may differ from 0.4.0. There is no
++    test of NEON against scalar sharpness within a tolerance.
++  - The stationary output (`loudness_zwst`, `sharpness_din_st`) does not
++    change: that path has no SIMD kernel.
++  - To get the 0.4.0 scalar output back, force the scalar backend through
++    the Rust API: `soneflow::simd::set_force_scalar(true)`. The C ABI and
++    Python do not expose this switch; they always use the automatic backend.
++  - On x86-64 the output does not change, bit for bit.
++- Frozen output hashes on Linux aarch64: the Rust hash gate asserts the
++  scalar and the NEON hashes of loudness and of sharpness. The Python
++  contract hashes for Linux aarch64 now hold the NEON values; the earlier
++  scalar values moved to `soneflow/tests/py_contract_dump.rs`, which asserts
++  them with the scalar backend forced. macOS still has no frozen values and
++  only prints.
++
+ ### Documentation
+ 
+ - The READMEs show badges for the latest release, the licence, the supported
+   languages (Rust 1.88+, C ABI, Python 3.9+) and the LISQM listing, and thank
+   LISQM for listing soneflow.
++- The README (both languages), the crate README, the roadmap (both
++  languages), the release checklist (both languages), the package
++  description of `soneflow` and the crate documentation describe the NEON
++  backend on aarch64. The roadmap lists the NEON kernel as done, not yet
++  released. The release checklist asks for both asserted hash-gate lines on
++  Linux aarch64, scalar and NEON.
++- The behaviour contracts (both languages) say that the automatic dispatch
++  is AVX2 on x86_64 and NEON on aarch64, that sharpness from a signal gives
++  the bits of sharpness from a loudness result on the NEON backend as well,
++  and list the NEON tests.
+ 
+ ### Tools
+ 
+@@ -28,6 +78,15 @@ happened in a private repository and is not published.
+   licences (`cargo deny`).
+ - CI downloads artifacts with `actions/download-artifact` v7, which runs on
+   Node.js 24.
++- CI requires NEON on the aarch64 runners (`REQUIRE_NEON`): a NEON test
++  fails there instead of skipping when NEON is missing.
++- On Linux aarch64, `hash_gate` and the Python contract tests assert the
++  NEON hashes; `py_contract_dump` prints the hashes of the automatic and the
++  forced scalar backend, and asserts both on Linux aarch64.
++- The benchmarks label the automatic backend `neon` on aarch64 (`avx2` on
++  x86-64, `auto_scalar_fallback` on a CPU with neither).
++- The behaviour-contract check in CI (`contracts`) covers the NEON contract
++  tests, which the aarch64 runners collect.
+ 
+ ## 0.4.0 - 2026-12-06
+ 
+diff --git a/README.md b/README.md
+index d4f32e1..1f2be0e 100644
+--- a/README.md
++++ b/README.md
+@@ -28,7 +28,7 @@ The engine was developed through human-directed AI collaboration, test-first ite
+ - Sone-to-phon conversion
+ - DIN 45692 sharpness in **acum**, stationary, time-varying and streaming: a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1
+ - A stateful 48 kHz streaming path with a 2 ms output grid
+-- Automatic AVX2+FMA dispatch on supported x86-64 CPUs, with a scalar fallback
++- Automatic SIMD dispatch, detected at run time: AVX2+FMA on x86-64, NEON on aarch64; a scalar fallback when the CPU has neither
+ - Rust, C ABI, and Python interfaces
+ - A small calibrated-WAV CLI example
+ - API, SIMD, determinism, C ABI and Python checks, with MoSQITo 1.2.1 used as a compatibility baseline
+@@ -44,7 +44,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
+ - The main loudness factors that do not depend on the input are computed once per process, by the first call made under round-to-nearest; creating a stream under round-to-nearest is such a call. A stream created under another rounding mode does not compute them, so if it is then used under round-to-nearest and no earlier call has computed them, its first `push` does. That `push` takes longer.
+ - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
+ - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
+-- On aarch64 (Linux, and macOS on Apple Silicon) the batch functions and the stream compute on the scalar path, and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) they take the same scalar fast path as x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. aarch64 has no NEON kernel yet; the measured results below are x86-64 only. Frozen output hashes are asserted bit for bit on Linux aarch64; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
++- On aarch64 (Linux, and macOS on Apple Silicon) the time-varying filter bank and nonlinear decay, in the batch functions and in the stream, run on the NEON backend automatically (detected at run time; `soneflow::simd::set_force_scalar(true)` forces the scalar backend), and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) the batch functions and the stream take the fast path, as on x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. On the test signals of `simd_parity`, NEON loudness differs from scalar loudness within the same tolerances as AVX2. The measured results below are x86-64 only. Frozen output hashes are asserted bit for bit on Linux aarch64, for the scalar and the NEON backend; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
+ - ISO 532-1 loudness and DIN 45692 sharpness are implemented. Roughness, tonality, and other standards are outside this implementation.
+ 
+ ## Architecture
+@@ -78,7 +78,7 @@ flowchart TB
+     OR --> USE
+ ```
+ 
+-The stationary front end intentionally follows the MoSQITo-compatible spectrum path. The time-varying path uses a third-octave filter bank, nonlinear decay, Bark integration, and temporal weighting. Scalar, AVX2, Rayon, binding, and streaming variants share the same core equations and are guarded by parity tests.
++The stationary front end intentionally follows the MoSQITo-compatible spectrum path. The time-varying path uses a third-octave filter bank, nonlinear decay, Bark integration, and temporal weighting. Scalar, AVX2, NEON, Rayon, binding, and streaming variants share the same core equations and are guarded by parity tests.
+ 
+ ## Repository and data structures
+ 
+diff --git a/README.zh-TW.md b/README.zh-TW.md
+index 034e253..e7ad652 100644
+--- a/README.zh-TW.md
++++ b/README.zh-TW.md
+@@ -28,7 +28,7 @@
+ - sone 轉 phon
+ - DIN 45692 尖銳度（單位 **acum**），穩態、時變與串流：與 MoSQITo 1.2.1 一致的 DIN 45692 尖銳度實作
+ - 48 kHz、有狀態、2 ms 輸出網格的串流處理
+-- 支援的 x86-64 CPU 自動使用 AVX2+FMA，否則回退 scalar
++- 執行期偵測、自動 SIMD 分派：x86-64 用 AVX2+FMA，aarch64 用 NEON；CPU 都不支援時回退 scalar
+ - Rust、C ABI 與 Python 介面
+ - 一個已校準 WAV 的簡易 CLI 範例
+ - API、SIMD、確定性、C ABI 與 Python 檢查，並以 MoSQITo 1.2.1 作為相容性基準
+@@ -44,7 +44,7 @@
+ - main loudness 階段裡與輸入無關的因子，每個 process 只算一次，由第一個在 round-to-nearest 下執行的呼叫算好；在 round-to-nearest 下建立串流也算這樣的呼叫。在其他捨入模式下建立的串流不會先算，之後若改在 round-to-nearest 下使用，而先前沒有任何呼叫算過，就由它的第一次 `push` 來算。那一次 `push` 會比較久。
+ - Batch ZWTV 使用 Rayon 增加吞吐量；batch benchmark 不能直接當作 audio callback deadline 證據。
+ - 本 repo 尚未提供完成的 VST／DAW plugin 或可觀測面板。
+-- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流都能運算，走 scalar 路徑；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。浮點環境合格時（也就是預設的環境：捨入到最近、沒有開啟浮點陷阱、沒有設 default-NaN 或其他替代處理模式；flush-to-zero 開或關都可以），走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑都不影響輸出。aarch64 還沒有 NEON kernel；下方的實測結果只有 x86-64。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
++- aarch64（Linux，以及 Apple Silicon 的 macOS）上，批次函式與串流裡的時變濾波器組與非線性衰減自動用 NEON 後端（執行期偵測；`soneflow::simd::set_force_scalar(true)` 可強制改用 scalar 後端）；兩個平台都在 CI 裡（`ubuntu-24.04-arm`、`macos-15`）。浮點環境合格時（也就是預設的環境：捨入到最近、沒有開啟浮點陷阱、沒有設 default-NaN 或其他替代處理模式；flush-to-zero 開或關都可以），批次函式與串流走快路徑，與 x86-64 相同；其他環境照舊走檢查路徑。走哪一條路徑都不影響輸出。在 `simd_parity` 的測試訊號上，NEON 與 scalar 的響度差異落在與 AVX2 相同的容差內。下方的實測結果只有 x86-64。凍結的輸出雜湊在 Linux aarch64 上逐位元斷言，scalar 與 NEON 兩個後端都有；macOS 沒有凍結值（系統的 libm 與 glibc 不同），雜湊檢查在那裡只印出。
+ - 已實作 ISO 532-1 響度與 DIN 45692 尖銳度；roughness、tonality 及其他標準不在範圍內。
+ 
+ ## 架構圖
+@@ -78,7 +78,7 @@ flowchart TB
+     OR --> USE
+ ```
+ 
+-穩態前端刻意維持與 MoSQITo 相容的頻譜路徑；時變路徑則包含 1/3 倍頻程濾波、非線性衰減、Bark 積分與時間加權。Scalar、AVX2、Rayon、binding 與 streaming 版本共用同一套核心方程，並以 parity tests 看守。
++穩態前端刻意維持與 MoSQITo 相容的頻譜路徑；時變路徑則包含 1/3 倍頻程濾波、非線性衰減、Bark 積分與時間加權。Scalar、AVX2、NEON、Rayon、binding 與 streaming 版本共用同一套核心方程，並以 parity tests 看守。
+ 
+ ## Repo 與資料結構
+ 
+diff --git a/docs/RELEASE-CHECKLIST.md b/docs/RELEASE-CHECKLIST.md
+index 364890d..ef34eb4 100644
+--- a/docs/RELEASE-CHECKLIST.md
++++ b/docs/RELEASE-CHECKLIST.md
+@@ -1,6 +1,6 @@
+ # Release checklist
+ 
+-> 對照／Pair: [中文版](RELEASE-CHECKLIST.zh-TW.md) · source: en · synced 2026-12-05
++> 對照／Pair: [中文版](RELEASE-CHECKLIST.zh-TW.md) · source: en · synced 2026-12-10
+ 
+ Run this checklist immediately before publishing a release or making the README public.
+ 
+@@ -12,7 +12,7 @@ Run this checklist immediately before publishing a release or making the README
+ - [ ] Review `THIRD_PARTY_NOTICES.md`, `CITATION.cff`, `SECURITY.md`, and community templates against the release tag and current repository settings.
+ - [ ] With the normal antivirus protection enabled, build and scan the release DLL/static library, wheel, and any plug-in bundle; record any detection by product, version, artifact hash, and exact build command. Do not treat a disabled-antivirus build as release evidence.
+ - [ ] Run `llvm-objdump -d -r` on every release `soneflow` rlib (`target/release/deps/` holds one `libsoneflow-*.rlib` per feature set that was built) and confirm that `init_mp1_table_rn` has 20 `pow` relocations in each (on Windows COFF they appear only with `-r`; Linux ELF uses other relocation types). `std::hint::black_box` is only best effort, so after a toolchain upgrade this confirms that the compiler has not folded these `pow` calls at compile time.
+-- [ ] Confirm that CI on the release commit is green on both aarch64 runners (`ubuntu-24.04-arm`, `macos-15`), and on Linux aarch64 that the `hash_gate` log lists the scalar snapshots as asserted.
++- [ ] Confirm that CI on the release commit is green on both aarch64 runners (`ubuntu-24.04-arm`, `macos-15`), and on Linux aarch64 that the `hash_gate` log contains both of these lines word for word: `hash gate: asserted ["scalar", "scalar mosqito_tail", "neon", "neon mosqito_tail"]` and `sharpness hash gate: asserted ["scalar", "neon"]`.
+ - [ ] Remember that macOS has no frozen hash values (its system libm differs from glibc): there `hash_gate` and the Python N-hash checks print and assert nothing, so a green macOS job is not a bit-for-bit gate. The Python N hashes for Linux aarch64 are frozen only from a dump on that runner (`cargo test --test py_contract_dump -- --ignored --nocapture`), never typed in.
+ - [ ] Generate and publish SHA-256 checksums for every release artifact; verify downloaded artifacts against those checksums before smoke testing.
+ - [ ] Confirm that local-only files, archives, generated `data/`, credentials, and machine-specific paths are not staged.
+diff --git a/docs/RELEASE-CHECKLIST.zh-TW.md b/docs/RELEASE-CHECKLIST.zh-TW.md
+index 3826bb7..bb7186f 100644
+--- a/docs/RELEASE-CHECKLIST.zh-TW.md
++++ b/docs/RELEASE-CHECKLIST.zh-TW.md
+@@ -1,6 +1,6 @@
+ # Release 檢查清單
+ 
+-> 對照／Pair: [English](RELEASE-CHECKLIST.md) · 來源：en · 同步 2026-12-05
++> 對照／Pair: [English](RELEASE-CHECKLIST.md) · 來源：en · 同步 2026-12-10
+ 
+ 發布 release 或公開 README 之前，請立即執行這份檢查清單。
+ 
+@@ -12,7 +12,7 @@
+ - [ ] 對照 release tag 與目前的 repository 設定，檢視 `THIRD_PARTY_NOTICES.md`、`CITATION.cff`、`SECURITY.md` 與社群範本。
+ - [ ] 在正常的防毒保護啟用下，建置並掃描 release 的 DLL／靜態函式庫、wheel 與任何外掛套件；任何偵測都要記錄產品、版本、產出物 hash 與確切的建置指令。不得將停用防毒下的建置當作 release 證據。
+ - [ ] 對 release 的每一個 `soneflow` rlib 執行 `llvm-objdump -d -r`（`target/release/deps/` 裡，建置過的每組 feature 各有一個 `libsoneflow-*.rlib`），確認每一個的 `init_mp1_table_rn` 裡都有 20 筆 `pow` 重定位（Windows COFF 要加 `-r` 才看得到；Linux ELF 的重定位型別不同）。`std::hint::black_box` 只是盡力而為，工具鏈升級後要用這一步重新確認編譯器沒有把這些 `pow` 在編譯期折掉。
+-- [ ] 確認 release commit 的 CI 在兩個 aarch64 runner（`ubuntu-24.04-arm`、`macos-15`）上都是綠的，並確認 Linux aarch64 的 `hash_gate` 紀錄列出 scalar 的凍結值已斷言。
++- [ ] 確認 release commit 的 CI 在兩個 aarch64 runner（`ubuntu-24.04-arm`、`macos-15`）上都是綠的，並確認 Linux aarch64 的 `hash_gate` 紀錄逐字包含這兩行：`hash gate: asserted ["scalar", "scalar mosqito_tail", "neon", "neon mosqito_tail"]` 與 `sharpness hash gate: asserted ["scalar", "neon"]`。
+ - [ ] 記得 macOS 沒有凍結的雜湊值（系統的 libm 與 glibc 不同）：`hash_gate` 與 Python 的 N 雜湊檢查在那裡只印出、不斷言，所以 macOS 的 job 是綠的不代表有逐位元的閘門。Linux aarch64 的 Python N 雜湊只從那個 runner 上的實際 dump 凍結（`cargo test --test py_contract_dump -- --ignored --nocapture`），不手填。
+ - [ ] 為每個 release 產出物產生並發布 SHA-256 校驗值；smoke test 之前，先以這些校驗值驗證下載的產出物。
+ - [ ] 確認僅限本機的檔案、壓縮檔、產生的 `data/`、憑證與機器特定路徑未被 stage。
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index 2a8a1b1..1344adb 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -1,7 +1,7 @@
+ # soneflow project roadmap
+-> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-05
++> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-10
+ 
+-Current state (0.4.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. 0.4.0 adds DIN 45692 sharpness (batch and streaming, Rust/C/Python); on aarch64, in a qualified floating-point environment, batch and stream take the same scalar fast path as x86-64, and the output does not change, bit for bit.
++Current state (0.4.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. 0.4.0 adds DIN 45692 sharpness (batch and streaming, Rust/C/Python); on aarch64, in a qualified floating-point environment, batch and stream take the same scalar fast path as x86-64, and the output does not change, bit for bit. After 0.4.0 (not yet released): the NEON kernel for aarch64, detected at run time and dispatched automatically.
+ 
+ The items below are follow-on directions (recorded 2026-07-03; scope and order revised 2026-11-28). **None of them is in scope for 0.4.0.** They are listed here because they constrain the current implementation; stating the constraints now avoids rework later.
+ 
+@@ -59,10 +59,10 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ 
+ ## 5. Cross-platform: Linux (Ubuntu) and Apple M series
+ 
+-**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute on the scalar path: in a qualified floating-point environment they take the same scalar fast path as x86-64, otherwise the checked path. There is no NEON kernel yet. The points below are the parts that do not depend on the platform by design:
++**All four platforms are in CI: Windows and Linux on x86-64, and Linux aarch64 and macOS (Apple M).** On aarch64 the rounding mode is read from FPCR, and batch and stream compute, with the time-varying filter bank and nonlinear decay on NEON automatically (runtime detection): in a qualified floating-point environment they take the fast path, as on x86-64, otherwise the checked path. The points below are the parts that do not depend on the platform by design:
+ 
+ - Pure Rust with pure Rust dependencies (thiserror, hound, criterion); no platform-specific system calls.
+-- The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation and the scalar path is taken automatically.
++- The AVX2 kernel and its dispatch call sites are all inside `#[cfg(target_arch = "x86_64")]`; `avx2_available()` returns `false` at compile time on non-x86_64. On aarch64 (Apple M) the whole AVX module is excluded from compilation; the NEON kernel is compiled under `#[cfg(target_arch = "aarch64")]` and dispatched automatically once NEON is detected at run time (`neon_available()`).
+ - Golden `.bin` files are f64 little-endian. Both x86-64 and Apple M (aarch64) are LE, so test data is shared across platforms.
+ - Toolchain scripts (`setup_env.sh`, `gen_golden.py`, `gen_tables.py`) are bash/Python and run natively on Linux/macOS.
+ - The later C-ABI (cdylib) and VST (nih-plug supports Win/macOS/Linux) hold on all three platforms.
+@@ -72,36 +72,32 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
+ | Platform | Build / correctness | SIMD acceleration |
+ |---|---|---|
+ | Windows / Linux x86-64 | ✅ (CI) | AVX2+FMA (runtime detection) |
+-| Linux aarch64, Apple M series | ✅ (CI), scalar: fast path in a qualified floating-point environment, checked path otherwise; frozen hashes asserted on Linux, printed on macOS | NEON kernel pending (see below) |
++| Linux aarch64, Apple M series | ✅ (CI), NEON automatically (`set_force_scalar(true)` forces scalar): fast path in a qualified floating-point environment, checked path otherwise; frozen hashes (scalar and NEON) asserted on Linux, printed on macOS | NEON (runtime detection) |
+ 
+ **Closed when aarch64 entered CI:**
+ 
+ - The rounding mode is read from FPCR RMode; outside round-to-nearest, batch calls and the stream calls with quality records return the existing `UnsupportedRounding` / `UnsupportedRoundingMode`, as on x86-64.
+ - The stream's denormal guard sets FPCR FZ during `push` and `flush` and restores FPCR and FPSR afterwards.
+-- The unit tests, `simd_parity` and `clippy -D warnings` are clean on aarch64; on aarch64 `simd_parity` asserts that the automatic dispatch is the scalar backend.
+-- The frozen values of `hash_gate` are grouped by (operating system, architecture): Linux aarch64 asserts the two scalar snapshots; macOS has none and prints.
+-- The Python N hashes for Linux aarch64 are frozen from the dump on that runner and asserted; macOS has none and prints.
++- The unit tests, `simd_parity` and `clippy -D warnings` are clean on aarch64; on aarch64 `simd_parity` asserts that the automatic dispatch is the scalar backend. (Since NEON: the automatic dispatch is NEON, see below.)
++- The frozen values of `hash_gate` are grouped by (operating system, architecture): Linux aarch64 asserts the two scalar snapshots; macOS has none and prints. (Since NEON: Linux aarch64 also asserts the two NEON snapshots and the NEON sharpness.)
++- The Python N hashes for Linux aarch64 are frozen from the dump on that runner and asserted; macOS has none and prints. (Since NEON: the Python hashes for Linux aarch64 hold the NEON values and cover sharpness as well; the earlier scalar values moved to the Rust `py_contract_dump`, which asserts them with the scalar backend forced.)
+ 
+ **Added after that:**
+ 
+ - The scalar fast path: in a qualified floating-point environment (FPCR set to round to nearest, every trap disabled, the default-NaN and alternate handling modes off; flush-to-zero either way) batch and stream take the same scalar fast path as x86-64; any other environment stays on the checked path. Which path runs does not change the output, bit for bit.
+ 
+-**Not done yet on aarch64:**
++**Done (not yet released): the aarch64 NEON kernel**
+ 
+-- The NEON kernel (below).
++- Two `float64x2_t` make one four-wide `F64x4`, four bands per group as with AVX2: the filter bank's 28 bands in 7 groups, the nonlinear decay's 21 bands in 5 groups plus one scalar tail band. `F64x4` is defined in `third_octave_levels/neon.rs` and shared with all three `neon.rs` files through `third_octave_levels/mod.rs`. The operations follow the AVX2 kernel one for one; the NEON intrinsics used are `vfmaq_f64`, `vfmsq_f64`, `vmulq_f64`, `vaddq_f64`, `vsubq_f64`, comparisons (`vcgeq_f64`, `vcgtq_f64`, `vcleq_f64`, `vcltq_f64`) and selection (`vbslq_f64`).
++- With runtime detection: `soneflow::simd::neon_available()` (`is_aarch64_feature_detected!("neon")`) and `use_neon()`; `set_force_scalar(true)` overrides the detection.
++- The time-varying filter bank and nonlinear decay have NEON versions in batch (fast path and checked path) and in the stream.
++- On aarch64 `simd_parity` compares NEON with scalar (filter bank, nonlinear decay, and end to end for batch and stream) at the same tolerances as AVX2 against scalar, verified on those test signals only; with `REQUIRE_NEON` set, a machine without NEON fails instead of skipping.
+ 
+-**Apple M series NEON kernel (next main line):**
+-
+-- NEON is 128-bit: `f64x2`, so 28 bands = 14 vectors (vs 7 for AVX2); FMA uses `vfmaq_f64`, branch elimination uses `vmaxq_f64`/`vminq_f64`/`vbslq_f64`. These map one-to-one onto the AVX2 kernel, so the port is mechanical.
+-- On aarch64 NEON is a baseline feature. **No runtime detection is needed**; compile it in directly under `#[cfg(target_arch = "aarch64")]`. Dispatch is simpler than on x86.
+-- Approach: copy the structure of the AVX2 kernel; the `simd_parity` test is reused as is (scalar vs NEON).
+-- Note: `simd_parity` skips on machines without AVX2. An all-green `cargo test` on an M-series machine only proves that scalar is correct; it does not prove that SIMD was verified.
+-
+-**CI:** besides `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), `ubuntu-24.04-arm` and `macos-15` verify the aarch64 scalar path; NEON will be verified on the same two runners.
++**CI:** besides `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), `ubuntu-24.04-arm` and `macos-15` verify the aarch64 NEON backend (automatic) and the forced scalar backend; `coverage-aarch64` asserts the same NEON hashes in a release build under llvm-cov.
+ 
+ ## Suggested execution order
+ 
+ 1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI; 0.4.0: sharpness (DIN 45692, batch and streaming, Rust/C/Python); aarch64 takes the scalar fast path in a qualified environment
+-2. Next main line: NEON kernel for aarch64
++2. Done, not yet released: NEON kernel for aarch64
+ 3. Separate project: Sottek hearing model (ECMA-418-2), including roughness and fluctuation strength
+ 4. Separate project: VST plug-in and panel
+diff --git a/docs/ROADMAP.zh-TW.md b/docs/ROADMAP.zh-TW.md
+index 37d6cc1..ddc5c8b 100644
+--- a/docs/ROADMAP.zh-TW.md
++++ b/docs/ROADMAP.zh-TW.md
+@@ -1,7 +1,7 @@
+ # soneflow 專案 Roadmap
+-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-05
++> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-10
+ 
+-目前狀態（0.4.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。0.4.0 新增 DIN 45692 尖銳度（批次與串流，Rust／C／Python）；aarch64 的批次與串流在合格浮點環境走與 x86-64 相同的 scalar 快路徑，輸出逐位元不變。
++目前狀態（0.4.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。0.4.0 新增 DIN 45692 尖銳度（批次與串流，Rust／C／Python）；aarch64 的批次與串流在合格浮點環境走與 x86-64 相同的 scalar 快路徑，輸出逐位元不變。0.4.0 之後（尚未發布）：aarch64 的 NEON kernel，執行期偵測、自動分派。
+ 
+ 以下為後續方向（2026-07-03 記錄，2026-11-28 修訂範圍與順序）。**均不在 0.4.0 的範圍內**，但列出對現行實作的架構影響，避免之後重工。
+ 
+@@ -59,10 +59,10 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ 
+ ## 5. 跨平台：Linux (Ubuntu) 與 Apple M 系列
+ 
+-**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，走 scalar 路徑：浮點環境合格時走與 x86-64 相同的 scalar 快路徑，否則走檢查路徑。還沒有 NEON kernel。以下是設計上與平台無關的部分：
++**四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，時變的濾波器組與非線性衰減自動用 NEON（執行期偵測）：浮點環境合格時走快路徑，與 x86-64 相同，否則走檢查路徑。以下是設計上與平台無關的部分：
+ 
+ - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
+-- AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯，自動走 scalar 路徑。
++- AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯；NEON kernel 在 `#[cfg(target_arch = "aarch64")]` 下編譯，執行期偵測到 NEON（`neon_available()`）後自動分派。
+ - golden `.bin` 為 f64 little-endian——x86-64 與 Apple M（aarch64）皆為 LE，測試資料跨平台共用。
+ - 工具鏈腳本（`setup_env.sh`、`gen_golden.py`、`gen_tables.py`）為 bash/Python，Linux/macOS 原生可跑。
+ - 後續 C-ABI（cdylib）與 VST（nih-plug 支援 Win/macOS/Linux）在三平台皆成立。
+@@ -72,36 +72,32 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
+ | 平台 | 編譯/正確性 | SIMD 加速 |
+ |---|---|---|
+ | Windows / Linux x86-64 | ✅（CI） | AVX2+FMA（runtime 偵測） |
+-| Linux aarch64、Apple M 系列 | ✅（CI），scalar：浮點環境合格時走快路徑，否則走檢查路徑；凍結雜湊在 Linux 斷言、在 macOS 只印出 | 待補 NEON kernel（見下） |
++| Linux aarch64、Apple M 系列 | ✅（CI），自動用 NEON（`set_force_scalar(true)` 可強制 scalar）：浮點環境合格時走快路徑，否則走檢查路徑；凍結雜湊（scalar 與 NEON）在 Linux 斷言、在 macOS 只印出 | NEON（runtime 偵測） |
+ 
+ **aarch64 進 CI 時補上的：**
+ 
+ - 捨入模式讀 FPCR 的 RMode；不是 round-to-nearest 時，批次與帶品質紀錄的串流呼叫回傳既有的 `UnsupportedRounding`／`UnsupportedRoundingMode`，與 x86-64 相同。
+ - 串流的 denormal 防護在 `push` 與 `flush` 期間設 FPCR 的 FZ，結束時還原 FPCR 與 FPSR。
+-- 單元測試、`simd_parity` 與 `clippy -D warnings` 在 aarch64 上都乾淨；`simd_parity` 在 aarch64 斷言自動分派就是 scalar。
+-- `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。
+-- Linux aarch64 的 Python N 雜湊已從那個 runner 的 dump 凍結並斷言；macOS 沒有凍結值、只印出。
++- 單元測試、`simd_parity` 與 `clippy -D warnings` 在 aarch64 上都乾淨；`simd_parity` 在 aarch64 斷言自動分派就是 scalar。（NEON 之後：自動分派是 NEON，見下。）
++- `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。（NEON 之後：Linux aarch64 另外斷言 NEON 的兩組與 NEON 的尖銳度。）
++- Linux aarch64 的 Python N 雜湊已從那個 runner 的 dump 凍結並斷言；macOS 沒有凍結值、只印出。（NEON 之後：Linux aarch64 的 Python 雜湊改凍 NEON 的值，並涵蓋尖銳度；原本的 scalar 值移到 Rust 的 `py_contract_dump`，在強制 scalar 下斷言。）
+ 
+ **之後補上的：**
+ 
+ - scalar 快路徑：浮點環境合格時（FPCR 設為捨入到最近、所有陷阱關閉、default-NaN 與替代處理模式關閉；flush-to-zero 開或關都可以），批次與串流走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑，輸出都逐位元相同。
+ 
+-**aarch64 還沒做的：**
++**已完成（尚未發布）：aarch64 NEON kernel**
+ 
+-- NEON kernel（見下）。
++- 兩個 `float64x2_t` 組成一個 4 寬的 `F64x4`，與 AVX2 一樣 4 個頻帶一組：濾波器組 28 頻帶分 7 組，非線性衰減 21 頻帶分 5 組加 1 個 scalar 尾頻帶。`F64x4` 定義在 `third_octave_levels/neon.rs`，經 `third_octave_levels/mod.rs` 給三個 `neon.rs` 共用。運算與 AVX2 kernel 逐一對應，用到的 NEON 指令有 `vfmaq_f64`、`vfmsq_f64`、`vmulq_f64`、`vaddq_f64`、`vsubq_f64`、比較（`vcgeq_f64`、`vcgtq_f64`、`vcleq_f64`、`vcltq_f64`）與選擇（`vbslq_f64`）。
++- 有執行期偵測：`soneflow::simd::neon_available()`（`is_aarch64_feature_detected!("neon")`）與 `use_neon()`；`set_force_scalar(true)` 優先於偵測。
++- 時變的濾波器組與非線性衰減，批次（快路徑與檢查路徑）與串流都有 NEON 版。
++- `simd_parity` 在 aarch64 比較 NEON 與 scalar（濾波器組、非線性衰減，以及端到端的批次與串流），容差與 AVX2 對 scalar 相同，只在這些測試訊號上驗證；設了 `REQUIRE_NEON` 時，沒有 NEON 會失敗，不會 skip。
+ 
+-**Apple M 系列 NEON kernel（下一個主線項目）：**
+-
+-- NEON 是 128-bit：`f64x2`，28 頻帶 = 14 個向量（vs AVX2 的 7 個）；FMA 用 `vfmaq_f64`，分支消除用 `vmaxq_f64`/`vminq_f64`/`vbslq_f64`，與 AVX2 kernel 一一對應，移植是機械性工作。
+-- aarch64 上 NEON 是 baseline feature——**不需 runtime 偵測**，`#[cfg(target_arch = "aarch64")]` 直接編入即可，dispatch 比 x86 端更簡單。
+-- 做法：照抄 AVX2 kernel 的結構；`simd_parity` 測試同樣直接複用（scalar vs NEON）。
+-- 注意：`simd_parity` 在無 AVX2 的機器上會 skip——在 M 系列機器上跑 `cargo test` 全綠只代表 scalar 正確，不代表驗過 SIMD。
+-
+-**CI：** `windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）之外，`ubuntu-24.04-arm` 與 `macos-15` 驗 aarch64 的 scalar；NEON 完成後同樣在這兩個 runner 上驗。
++**CI：** `windows-latest`、`ubuntu-latest`（x86-64，驗 AVX2 路徑）之外，`ubuntu-24.04-arm` 與 `macos-15` 驗 aarch64 的 NEON（自動後端）與強制 scalar；`coverage-aarch64` 以 release 建置加 llvm-cov 斷言同樣的 NEON 雜湊。
+ 
+ ## 執行順序建議
+ 
+ 1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI；0.4.0：尖銳度（DIN 45692，批次與串流，Rust／C／Python）；aarch64 合格環境走 scalar 快路徑
+-2. 下一個主線：aarch64 的 NEON kernel
++2. 已完成、尚未發布：aarch64 的 NEON kernel
+ 3. 獨立專案：Sottek 聽覺模型（ECMA-418-2），含粗糙度與波動度
+ 4. 獨立專案：VST 插件與面板
+diff --git a/soneflow-py/tests/test_smoke.py b/soneflow-py/tests/test_smoke.py
+index ddde09f..33566e4 100644
+--- a/soneflow-py/tests/test_smoke.py
++++ b/soneflow-py/tests/test_smoke.py
+@@ -26,7 +26,8 @@ FS = 48000.0
+ # comparison into a dump, as for the Rust hash gate). time_axis is
+ # bitwise-stable everywhere.
+ # Keyed by (sys.platform, architecture): x86_64 dispatches to AVX2, aarch64
+-# has the scalar backend only, so the two architectures differ on one OS.
++# to NEON. These are different backends, not guaranteed to give the same
++# values, so each architecture keeps its own entry on one OS.
+ # linux/aarch64 holds the NEON values, frozen from the dump step of the
+ # ubuntu-24.04-arm CI job in run 48286704905 (commit 7fc9834); the scalar
+ # values frozen there before NEON (runs 46241729291 and 46242754769) moved to
+diff --git a/soneflow/Cargo.toml b/soneflow/Cargo.toml
+index d5c9a80..6f5b371 100644
+--- a/soneflow/Cargo.toml
++++ b/soneflow/Cargo.toml
+@@ -3,7 +3,7 @@ name = "soneflow"
+ version = "0.4.0"
+ edition = "2021"
+ rust-version = "1.88"
+-description = "ISO 532-1:2017 Zwicker loudness (stationary + time-varying) and DIN 45692 sharpness; AVX2 on x86-64, scalar on aarch64"
++description = "ISO 532-1:2017 Zwicker loudness (stationary + time-varying) and DIN 45692 sharpness; AVX2 on x86-64, NEON on aarch64"
+ license = "Apache-2.0"
+ 
+ [features]
+diff --git a/soneflow/README.md b/soneflow/README.md
+index 5a3b5bf..ea0ee5a 100644
+--- a/soneflow/README.md
++++ b/soneflow/README.md
+@@ -9,7 +9,7 @@ Rust implementation of ISO 532-1:2017 Zwicker loudness and DIN 45692 sharpness f
+ - DIN 45692 sharpness in acum (a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1): `sharpness_din_st`, `sharpness_din_tv` and `.sharpness_din()` on a loudness result; in the stream, `ZwtvStream::push_with_sharpness_din` and `ZwtvStream::flush_with_sharpness_din`
+ - Input sample rate: 48 kHz only
+ - Output units: total loudness in sone and specific loudness in sone/Bark
+-- SIMD: AVX2+FMA dispatch for the time-varying filter bank and nonlinear decay kernels when supported by the host CPU
++- SIMD: runtime dispatch for the time-varying filter bank and nonlinear decay kernels, in batch and in the stream: AVX2+FMA on x86-64 and NEON on aarch64, when supported by the host CPU; scalar otherwise, or when forced with `simd::set_force_scalar(true)`
+ 
+ The repository tests compare the implementation with MoSQITo-generated golden data. The ISO 532-1 Annex B checks run only with your own licensed copy of the Annex B files; the repository does not carry them.
+ 
+@@ -85,9 +85,11 @@ cargo bench --features internals --bench core
+ 
+ `loudness` uses only the public API; `core` measures single stages and needs
+ the `internals` feature. The benchmark groups `filter_bank_10s` (in `core`)
+-and `zwtv_10s` compare forced scalar dispatch with automatic AVX2 dispatch. Results depend on the CPU, build settings and thread count; measure on the target machine and record the commit together with the numbers.
++and `zwtv_10s` compare forced scalar dispatch with automatic SIMD dispatch
++(AVX2 on x86-64, NEON on aarch64); the automatic case is labelled `avx2`,
++`neon`, or `auto_scalar_fallback` on a CPU with neither. Results depend on the CPU, build settings and thread count; measure on the target machine and record the commit together with the numbers.
+ 
+ ## Non-goals
+ 
+ - No non-48 kHz resampling in the public API
+-- No VST/DAW plug-in and no NEON kernel (ARM uses the scalar path)
++- No VST/DAW plug-in
+diff --git a/soneflow/src/internals.rs b/soneflow/src/internals.rs
+index 7f363e1..f3c1d76 100644
+--- a/soneflow/src/internals.rs
++++ b/soneflow/src/internals.rs
+@@ -38,7 +38,7 @@ pub mod zwst {
+     pub use crate::zwst::{loudness_zwst, noct_spectrum_rms, spec_to_db};
+ }
+ 
+-/// Time-varying pipeline stages, scalar and AVX2 variants, and stream internals.
++/// Time-varying pipeline stages, scalar, AVX2 and NEON variants, and stream internals.
+ pub mod zwtv {
+     pub use crate::zwtv::{
+         loudness_zwtv, nonlinear_decay, stream, temporal_weighting, third_octave_levels,
+diff --git a/soneflow/src/lib.rs b/soneflow/src/lib.rs
+index 088786a..4179bfe 100644
+--- a/soneflow/src/lib.rs
++++ b/soneflow/src/lib.rs
+@@ -3,8 +3,10 @@
+ //! This crate implements stationary (`loudness_zwst`) and time-varying
+ //! (`loudness_zwtv`) loudness for calibrated 48 kHz pressure signals. The
+ //! implementation follows the ISO 532-1 / Annex B validation path used by the
+-//! repository golden data and uses AVX2+FMA dispatch for the time-varying
+-//! filter bank when the host CPU supports it.
++//! repository golden data. The time-varying filter bank and nonlinear decay,
++//! in batch and in the stream, run on a SIMD backend chosen at run time when
++//! the host CPU supports it: AVX2+FMA on x86_64, NEON on aarch64 (see
++//! `soneflow::simd`; scalar otherwise).
+ //!
+ //! # Stationary example
+ //!
+diff --git a/soneflow/tests/hash_gate.rs b/soneflow/tests/hash_gate.rs
+index d71a5a2..a5fdcd0 100644
+--- a/soneflow/tests/hash_gate.rs
++++ b/soneflow/tests/hash_gate.rs
+@@ -8,7 +8,8 @@ const FS: f64 = 48_000.0;
+ 
+ // Frozen bitwise snapshots of (fnv1a(n), fnv1a(n_specific), fnv1a(time_axis))
+ // for the synthetic signal below, one per backend, OS, architecture and
+-// nonlinear-decay initialisation. Scalar and AVX2 differ in ULP because FMA rounds once; libm
++// nonlinear-decay initialisation. Scalar and the SIMD backends (AVX2, NEON)
++// differ in ULP (AVX2 because FMA rounds once); libm
+ // (sin/powf/log10) differs in ULP across platforms as well. Each path must
+ // stay bitwise-stable against its own snapshot (refactor invariance).
+ //
+@@ -22,7 +23,8 @@ const FS: f64 = 48_000.0;
+ // via HASH_GATE_DUMP_ONLY=1 (see .github/workflows/ci.yml); a different dev
+ // machine should re-freeze locally.
+ //
+-// aarch64 has the scalar backend only. Linux aarch64 (glibc) gives the Linux
++// aarch64 has two backends, scalar and NEON (the NEON values are frozen
++// further down). Linux aarch64 (glibc) gives the Linux
+ // x86_64 scalar values bit for bit (2026-11-28 trial run on ubuntu-24.04-arm);
+ // they are kept as constants of their own all the same. macOS libm differs
+ // from glibc and has no frozen values: the gate prints them and asserts
+@@ -57,7 +59,8 @@ const EXPECTED_SCALAR_MOSQITO_TAIL: (u64, u64, u64) =
+ const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) =
+     (0x3ddcf3034b61da04, 0x01eaa3bce1557cde, 0xf076bcb342595537);
+ 
+-// Linux aarch64: scalar only (no AVX2 backend on this architecture).
++// Linux aarch64, the scalar values (forced scalar); the NEON values are
++// further down.
+ #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+ const EXPECTED_SCALAR: (u64, u64, u64) =
+     (0x924db9f750987806, 0x703fab1a5ecb2d74, 0xf076bcb342595537);
+@@ -126,7 +129,8 @@ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
+ const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) =
+     (0x286a120386410eec, 0x43764069325e0d74, 0x5cc12bd5f92825d5);
+ 
+-// Linux aarch64: scalar only.
++// Linux aarch64, the scalar value (forced scalar); the NEON value is further
++// down.
+ #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
+     (0x286a120386410eec, 0xb0f9cf54f62c5293, 0x2dcfe72dfcf50435);
+@@ -304,8 +308,9 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+     }
+     // aarch64, NEON guard after the scalar assertions: the scalar loudness
+     // above and the scalar sharpness here are asserted before the guard can
+-    // fail, so Linux aarch64 keeps asserting its frozen scalar values while
+-    // NEON is not dispatched yet (WP4b steps B and C).
++    // fail, so Linux aarch64 asserts its frozen scalar values even when the
++    // NEON guard then fails (no NEON under REQUIRE_NEON), and a scalar drift
++    // is reported before any NEON drift.
+     #[cfg(target_arch = "aarch64")]
+     let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+     #[cfg(target_arch = "aarch64")]

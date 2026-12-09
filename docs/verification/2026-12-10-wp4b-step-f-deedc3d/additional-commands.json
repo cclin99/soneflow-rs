@@ -1,0 +1,44 @@
+[
+  {
+    "id": "parking-commit-lock",
+    "command": "git show \"--format=%H %s\" --stat 43080a1",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "parking-commit-bench",
+    "command": "git show \"--format=%H %s\" --stat 623844d",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "line-endings",
+    "command": "git ls-files --eol soneflow/tests/hash_gate.rs",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "final-correction-diff",
+    "command": "git diff bd666f1 deedc3d",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "tracked-clean",
+    "command": "git diff --exit-code HEAD",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "release-api-diff",
+    "command": "git diff v0.4.0 deedc3d -- soneflow/public-api.txt soneflow-ffi/include/soneflow.h soneflow-py/src/lib.rs",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "release-stationary-diff",
+    "command": "git diff v0.4.0 deedc3d -- soneflow/src/zwst soneflow/src/sharpness/mod.rs",
+    "cwd": "repo",
+    "exit_code": 0
+  }
+]

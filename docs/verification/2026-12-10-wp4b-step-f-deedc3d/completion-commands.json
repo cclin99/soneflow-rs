@@ -1,0 +1,64 @@
+[
+  {
+    "id": "api-correct-default-rebuild",
+    "command": "cargo doc --no-deps",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 0.15
+  },
+  {
+    "id": "api-correct-docdir",
+    "command": "python ../tools/public_api.py --check --doc-dir <WORK_DIR>\\tmp\\targets\\final\\doc\\soneflow",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 0.09
+  },
+  {
+    "id": "doc-pairs-final",
+    "command": "python tools/doc_pairs.py --check",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.06
+  },
+  {
+    "id": "tracked-diff-final",
+    "command": "git diff --exit-code HEAD",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.05
+  },
+  {
+    "id": "tracked-index-final",
+    "command": "git diff --cached --exit-code",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "status-final",
+    "command": "git status --short",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.08
+  },
+  {
+    "id": "whitespace-final",
+    "command": "git diff --check",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.05
+  }
+]

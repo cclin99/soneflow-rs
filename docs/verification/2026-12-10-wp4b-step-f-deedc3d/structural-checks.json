@@ -1,0 +1,33 @@
+{
+  "changed_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "docs/RELEASE-CHECKLIST.md",
+    "docs/RELEASE-CHECKLIST.zh-TW.md",
+    "docs/ROADMAP.md",
+    "docs/ROADMAP.zh-TW.md",
+    "soneflow-py/tests/test_smoke.py",
+    "soneflow/Cargo.toml",
+    "soneflow/README.md",
+    "soneflow/src/internals.rs",
+    "soneflow/src/lib.rs",
+    "soneflow/tests/hash_gate.rs"
+  ],
+  "soneflow-py/tests/test_smoke.py non-comment unchanged": true,
+  "soneflow/src/internals.rs non-comment unchanged": true,
+  "soneflow/src/lib.rs non-comment unchanged": true,
+  "soneflow/tests/hash_gate.rs non-comment unchanged": true,
+  "changelog history unchanged": true,
+  "README.md measured section unchanged": true,
+  "README.zh-TW.md measured section unchanged": true,
+  "docs/RELEASE-CHECKLIST.md line16 unchanged": true,
+  "docs/RELEASE-CHECKLIST.zh-TW.md line16 unchanged": true,
+  "docs/ROADMAP.md historical lines prefix unchanged": true,
+  "docs/ROADMAP.md x86 table unchanged": true,
+  "docs/ROADMAP.md execution order preserved": true,
+  "docs/ROADMAP.zh-TW.md historical lines prefix unchanged": true,
+  "docs/ROADMAP.zh-TW.md x86 table unchanged": true,
+  "docs/ROADMAP.zh-TW.md execution order preserved": true,
+  "changelog banned identifiers absent": true
+}

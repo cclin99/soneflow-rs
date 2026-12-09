@@ -1,0 +1,46 @@
+CHANGELOG.md:17:  `soneflow::simd::set_force_scalar(true)` forces the scalar backend on
+CHANGELOG.md:27:  for bit that of 0.4.0, which computed it on the scalar backend. This
+CHANGELOG.md:40:  - To get the 0.4.0 scalar output back, force the scalar backend through
+CHANGELOG.md:48:  them with the scalar backend forced. macOS still has no frozen values and
+CHANGELOG.md:59:  backend on aarch64. The roadmap lists the NEON kernel as done, not yet
+CHANGELOG.md:85:  forced scalar backend, and asserts both on Linux aarch64.
+CHANGELOG.md:193:scalar path: there is no fast path and no NEON kernel yet. The public API does
+CHANGELOG.md:209:  the checked scalar path: no fast path, no NEON kernel. Behaviour and
+README.md:47:- On aarch64 (Linux, and macOS on Apple Silicon) the time-varying filter bank and nonlinear decay, in the batch functions and in the stream, run on the NEON backend automatically (detected at run time; `soneflow::simd::set_force_scalar(true)` forces the scalar backend), and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) the batch functions and the stream take the fast path, as on x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. On the test signals of `simd_parity`, NEON loudness differs from scalar loudness within the same tolerances as AVX2. The measured results below are x86-64 only. Frozen output hashes are asserted bit for bit on Linux aarch64, for the scalar and the NEON backend; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
+docs/BEHAVIOUR-CONTRACTS.zh-TW.md:46:| AVX2、NEON 和純量核心結果相同；`simd::set_force_scalar` 優先於執行期偵測；自動分派到 CPU 的 SIMD 後端：x86_64 上是 AVX2，aarch64 上是 NEON。 | `soneflow/tests/simd_parity.rs::automatic_dispatch_is_the_detected_simd_backend`、`soneflow/tests/simd_parity.rs::filter_bank_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_avx2_matches_scalar`、`soneflow/tests/simd_parity.rs::filter_bank_neon_matches_scalar`、`soneflow/tests/simd_parity.rs::nl_loudness_neon_matches_scalar`、`soneflow/tests/simd_parity.rs::stream_simd_matches_scalar_end_to_end`、`soneflow/tests/simd_parity.rs::batch_simd_matches_scalar_end_to_end`、`soneflow/tests/simd_dispatch.rs::force_scalar_overrides_runtime_detection`、`soneflow/tests/simd_dispatch.rs::neon_dispatch_follows_detection_and_force_scalar`、`soneflow/tests/stream_scalar.rs::forced_scalar_stream_matches_scalar_zerostate_reference` |
+docs/ROADMAP.md:4:Current state (0.4.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. 0.4.0 adds DIN 45692 sharpness (batch and streaming, Rust/C/Python); on aarch64, in a qualified floating-point environment, batch and stream take the same scalar fast path as x86-64, and the output does not change, bit for bit. After 0.4.0 (not yet released): the NEON kernel for aarch64, detected at run time and dispatched automatically.
+docs/ROADMAP.md:81:- The unit tests, `simd_parity` and `clippy -D warnings` are clean on aarch64; on aarch64 `simd_parity` asserts that the automatic dispatch is the scalar backend. (Since NEON: the automatic dispatch is NEON, see below.)
+docs/ROADMAP.md:83:- The Python N hashes for Linux aarch64 are frozen from the dump on that runner and asserted; macOS has none and prints. (Since NEON: the Python hashes for Linux aarch64 hold the NEON values and cover sharpness as well; the earlier scalar values moved to the Rust `py_contract_dump`, which asserts them with the scalar backend forced.)
+docs/ROADMAP.md:89:**Done (not yet released): the aarch64 NEON kernel**
+docs/ROADMAP.md:96:**CI:** besides `windows-latest` and `ubuntu-latest` (x86-64, verifies the AVX2 path), `ubuntu-24.04-arm` and `macos-15` verify the aarch64 NEON backend (automatic) and the forced scalar backend; `coverage-aarch64` asserts the same NEON hashes in a release build under llvm-cov.
+docs/ROADMAP.md:101:2. Done, not yet released: NEON kernel for aarch64
+docs/ROADMAP.zh-TW.md:4:目前狀態（0.4.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。0.4.0 新增 DIN 45692 尖銳度（批次與串流，Rust／C／Python）；aarch64 的批次與串流在合格浮點環境走與 x86-64 相同的 scalar 快路徑，輸出逐位元不變。0.4.0 之後（尚未發布）：aarch64 的 NEON kernel，執行期偵測、自動分派。
+docs/ROADMAP.zh-TW.md:81:- 單元測試、`simd_parity` 與 `clippy -D warnings` 在 aarch64 上都乾淨；`simd_parity` 在 aarch64 斷言自動分派就是 scalar。（NEON 之後：自動分派是 NEON，見下。）
+docs/ROADMAP.zh-TW.md:94:- `simd_parity` 在 aarch64 比較 NEON 與 scalar（濾波器組、非線性衰減，以及端到端的批次與串流），容差與 AVX2 對 scalar 相同，只在這些測試訊號上驗證；設了 `REQUIRE_NEON` 時，沒有 NEON 會失敗，不會 skip。
+docs/ROADMAP.zh-TW.md:100:1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI；0.4.0：尖銳度（DIN 45692，批次與串流，Rust／C／Python）；aarch64 合格環境走 scalar 快路徑
+soneflow/src/simd/mod.rs:1://! Runtime choice between a SIMD backend and the scalar backend.
+soneflow/src/simd/mod.rs:7://! The SIMD and scalar backends give the same results within the documented
+soneflow/src/simd/mod.rs:44:/// Force the scalar backend for the whole process (`true`), or return to
+soneflow/src/zwtv/batch_checked/tests.rs:212:/// E1.5, reverse check: the scalar backend, the one the automatic entries
+soneflow/src/zwtv/stream/mod.rs:128:    /// source: with the scalar backend, construction may or may not leave the
+soneflow/src/zwtv/stream/sharpness_tests.rs:6://! against scalar backend), read from the T9 recorder.
+soneflow/src/zwtv/stream/sharpness_tests.rs:1121:/// on the SIMD backend (`with_backend(.., true)`) against the scalar backend
+soneflow/src/zwtv/stream/tests.rs:99:/// E1.5, reverse check: the scalar backend, the one `ZwtvStream::new` picks
+soneflow/tests/fp_environment.rs:25:/// each holds this lock, so the one that forces the scalar backend cannot
+soneflow/tests/fp_environment.rs:35:/// Forces the scalar backend until dropped, then restores `false`, also
+soneflow/tests/hash_gate.rs:218:/// `None` when the CPU has no NEON, and a failure instead under
+soneflow/tests/hash_gate.rs:292:    assert_eq!(scalar, EXPECTED_SCALAR, "scalar backend hash drifted");
+soneflow/tests/hash_gate.rs:296:        "scalar backend (mosqito tail) hash drifted"
+soneflow/tests/hash_gate.rs:312:    // NEON guard then fails (no NEON under REQUIRE_NEON), and a scalar drift
+soneflow/tests/py_contract_dump.rs:7://! scalar backend forced. On Linux aarch64 the two are also asserted
+soneflow/tests/py_contract_dump.rs:28:/// Forces the scalar backend until dropped, then restores `false`, also
+soneflow/tests/py_contract_dump.rs:132:/// WP4b E3.4: on Linux aarch64 the forced scalar backend still gives the
+soneflow/tests/sharpness.rs:115:/// True when NEON is available; with `REQUIRE_NEON` set and no NEON, fails
+soneflow/tests/sharpness.rs:130:/// Forces the scalar backend until dropped, then restores `false`.
+soneflow/tests/simd_dispatch.rs:14:/// Forces the scalar backend until dropped, then restores `false`, also
+soneflow/tests/simd_parity.rs:32:/// Forces the scalar backend until dropped, then restores `false`, also
+soneflow/tests/simd_parity.rs:174:/// Runs `f` with the scalar backend forced, then with the automatic backend,
+soneflow/tests/simd_parity.rs:189:/// The automatic dispatch: with the scalar backend forced, no SIMD backend is
+soneflow/tests/simd_parity.rs:388:/// E1.3: the stream on the SIMD backend against the forced scalar backend,
+soneflow/tests/simd_parity.rs:408:/// scalar backend, total and specific loudness, at the filter-bank tolerance.
+soneflow/tests/stream_sharpness.rs:375:/// Forces the scalar backend until dropped, then restores `false`.

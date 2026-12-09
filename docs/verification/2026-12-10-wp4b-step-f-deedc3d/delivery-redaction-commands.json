@@ -1,0 +1,38 @@
+[
+  {
+    "id": "redact-write",
+    "command": "python tools/redact_paths.py docs/verification/2026-12-10-wp4b-step-f-deedc3d",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "redact-folder-strict",
+    "command": "python tools/redact_paths.py --check --strict docs/verification/2026-12-10-wp4b-step-f-deedc3d",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "redact-docs-final",
+    "command": "python tools/redact_paths.py --check --strict docs",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "redact-write-log-pass",
+    "command": "python tools/redact_paths.py docs/verification/2026-12-10-wp4b-step-f-deedc3d",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "redact-folder-final",
+    "command": "python tools/redact_paths.py --check --strict docs/verification/2026-12-10-wp4b-step-f-deedc3d",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "redact-all-docs-final",
+    "command": "python tools/redact_paths.py --check --strict docs",
+    "cwd": "repo",
+    "exit_code": 0
+  }
+]

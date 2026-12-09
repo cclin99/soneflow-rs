@@ -1,0 +1,30 @@
+diff --git a/soneflow/src/internals.rs b/soneflow/src/internals.rs
+index 7f363e1..f3c1d76 100644
+--- a/soneflow/src/internals.rs
++++ b/soneflow/src/internals.rs
+@@ -38,7 +38,7 @@ pub mod zwst {
+     pub use crate::zwst::{loudness_zwst, noct_spectrum_rms, spec_to_db};
+ }
+ 
+-/// Time-varying pipeline stages, scalar and AVX2 variants, and stream internals.
++/// Time-varying pipeline stages, scalar, AVX2 and NEON variants, and stream internals.
+ pub mod zwtv {
+     pub use crate::zwtv::{
+         loudness_zwtv, nonlinear_decay, stream, temporal_weighting, third_octave_levels,
+diff --git a/soneflow/src/lib.rs b/soneflow/src/lib.rs
+index 088786a..4179bfe 100644
+--- a/soneflow/src/lib.rs
++++ b/soneflow/src/lib.rs
+@@ -3,8 +3,10 @@
+ //! This crate implements stationary (`loudness_zwst`) and time-varying
+ //! (`loudness_zwtv`) loudness for calibrated 48 kHz pressure signals. The
+ //! implementation follows the ISO 532-1 / Annex B validation path used by the
+-//! repository golden data and uses AVX2+FMA dispatch for the time-varying
+-//! filter bank when the host CPU supports it.
++//! repository golden data. The time-varying filter bank and nonlinear decay,
++//! in batch and in the stream, run on a SIMD backend chosen at run time when
++//! the host CPU supports it: AVX2+FMA on x86_64, NEON on aarch64 (see
++//! `soneflow::simd`; scalar otherwise).
+ //!
+ //! # Stationary example
+ //!

@@ -1,0 +1,49 @@
+soneflow/src/zwtv/stream/sharpness_tests.rs:6://! against scalar backend), read from the T9 recorder.
+soneflow/src/zwtv/stream/sharpness_tests.rs:1081:    /// the tolerance in the 2026-12-07 x86_64 measurement) and a tone onset
+soneflow/src/zwtv/stream/sharpness_tests.rs:1121:/// on the SIMD backend (`with_backend(.., true)`) against the scalar backend
+soneflow/src/zwtv/stream/sharpness_tests.rs:1122:/// (`with_backend(.., false)`), `|a - b| <= atol + rtol·|b|` with scalar as
+soneflow/src/zwtv/stream/sharpness_tests.rs:1123:/// `b`, at the filter-bank tolerance (`rtol = 1e-10`, `atol = 1e-12`). As
+soneflow/src/zwtv/stream/sharpness_tests.rs:1124:/// `report_and_assert_close` in `tests/simd_parity.rs`, it prints the largest
+soneflow/src/zwtv/stream/sharpness_tests.rs:1125:/// absolute and relative difference and the worst difference-to-tolerance
+soneflow/src/zwtv/stream/sharpness_tests.rs:1128:/// `set_force_scalar` in `--lib` (WP4b step B, section 3).
+soneflow/src/zwtv/stream/sharpness_tests.rs:1131:fn stream_simd_specific_loudness_matches_scalar_end_to_end() {
+soneflow/src/zwtv/stream/sharpness_tests.rs:1133:    if !require_simd_or_skip("stream_simd_specific_loudness_matches_scalar_end_to_end") {
+soneflow/src/zwtv/stream/sharpness_tests.rs:1140:        let (scalar, _) = stream_specific_loudness(false, &signal);
+soneflow/src/zwtv/stream/sharpness_tests.rs:1142:        assert!(!scalar.is_empty(), "{ctx}: no scalar record");
+soneflow/src/zwtv/stream/sharpness_tests.rs:1144:        assert_eq!(simd.len(), scalar.len(), "{ctx}: record count");
+soneflow/src/zwtv/stream/sharpness_tests.rs:1147:        for (frame, (a, b)) in simd.iter().zip(&scalar).enumerate() {
+soneflow/tests/sharpness.rs:115:/// True when NEON is available; with `REQUIRE_NEON` set and no NEON, fails
+soneflow/tests/sharpness.rs:116:/// (as `hash_gate` does), so the NEON run is never skipped silently in CI.
+soneflow/tests/sharpness.rs:118:fn neon_or_skip() -> bool {
+soneflow/tests/sharpness.rs:119:    if simd::neon_available() {
+soneflow/tests/sharpness.rs:123:        std::env::var_os("REQUIRE_NEON").is_none(),
+soneflow/tests/sharpness.rs:124:        "sharpness T5: REQUIRE_NEON is set but NEON is unavailable"
+soneflow/tests/sharpness.rs:126:    eprintln!("sharpness T5: NEON not available; skipping it");
+soneflow/tests/sharpness.rs:130:/// Forces the scalar backend until dropped, then restores `false`.
+soneflow/tests/sharpness.rs:131:struct ForceScalar;
+soneflow/tests/sharpness.rs:133:impl ForceScalar {
+soneflow/tests/sharpness.rs:135:        simd::set_force_scalar(true);
+soneflow/tests/sharpness.rs:136:        ForceScalar
+soneflow/tests/sharpness.rs:140:impl Drop for ForceScalar {
+soneflow/tests/sharpness.rs:142:        simd::set_force_scalar(false);
+soneflow/tests/sharpness.rs:146:// FORCE_SCALAR is process-global. Keep this integration test file to one
+soneflow/tests/sharpness.rs:154:        let _scalar = ForceScalar::on();
+soneflow/tests/sharpness.rs:156:            check_signal("scalar", name, signal);
+soneflow/tests/sharpness.rs:159:    asserted.push("scalar");
+soneflow/tests/sharpness.rs:168:    if neon_or_skip() {
+soneflow/tests/sharpness.rs:170:            check_signal("neon", name, signal);
+soneflow/tests/sharpness.rs:172:        asserted.push("neon");
+soneflow/tests/stream_sharpness.rs:375:/// Forces the scalar backend until dropped, then restores `false`.
+soneflow/tests/stream_sharpness.rs:376:struct ForceScalar;
+soneflow/tests/stream_sharpness.rs:378:impl ForceScalar {
+soneflow/tests/stream_sharpness.rs:380:        simd::set_force_scalar(true);
+soneflow/tests/stream_sharpness.rs:381:        ForceScalar
+soneflow/tests/stream_sharpness.rs:385:impl Drop for ForceScalar {
+soneflow/tests/stream_sharpness.rs:387:        simd::set_force_scalar(false);
+soneflow/tests/stream_sharpness.rs:391:// FORCE_SCALAR is process-global. Keep this integration test file to one
+soneflow/tests/stream_sharpness.rs:400:        let _scalar = ForceScalar::on();
+soneflow/tests/stream_sharpness.rs:402:            check_signal("scalar", name, signal);
+soneflow/tests/stream_sharpness.rs:405:    asserted.push("scalar");
+soneflow/tests/stream_sharpness.rs:415:    if common::require_neon_or_skip("stream sharpness T6 neon") {
+soneflow/tests/stream_sharpness.rs:417:            check_signal("neon", name, signal);
+soneflow/tests/stream_sharpness.rs:419:        asserted.push("neon");

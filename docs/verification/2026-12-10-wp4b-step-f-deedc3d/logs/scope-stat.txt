@@ -1,0 +1,14 @@
+ CHANGELOG.md                    | 59 +++++++++++++++++++++++++++++++++++++++++
+ README.md                       |  6 ++---
+ README.zh-TW.md                 |  6 ++---
+ docs/RELEASE-CHECKLIST.md       |  4 +--
+ docs/RELEASE-CHECKLIST.zh-TW.md |  4 +--
+ docs/ROADMAP.md                 | 34 +++++++++++-------------
+ docs/ROADMAP.zh-TW.md           | 34 +++++++++++-------------
+ soneflow-py/tests/test_smoke.py |  3 ++-
+ soneflow/Cargo.toml             |  2 +-
+ soneflow/README.md              |  8 +++---
+ soneflow/src/internals.rs       |  2 +-
+ soneflow/src/lib.rs             |  6 +++--
+ soneflow/tests/hash_gate.rs     | 17 +++++++-----
+ 13 files changed, 123 insertions(+), 62 deletions(-)

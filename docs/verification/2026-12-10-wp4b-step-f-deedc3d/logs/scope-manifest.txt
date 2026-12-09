@@ -1,0 +1,13 @@
+diff --git a/soneflow/Cargo.toml b/soneflow/Cargo.toml
+index d5c9a80..6f5b371 100644
+--- a/soneflow/Cargo.toml
++++ b/soneflow/Cargo.toml
+@@ -3,7 +3,7 @@ name = "soneflow"
+ version = "0.4.0"
+ edition = "2021"
+ rust-version = "1.88"
+-description = "ISO 532-1:2017 Zwicker loudness (stationary + time-varying) and DIN 45692 sharpness; AVX2 on x86-64, scalar on aarch64"
++description = "ISO 532-1:2017 Zwicker loudness (stationary + time-varying) and DIN 45692 sharpness; AVX2 on x86-64, NEON on aarch64"
+ license = "Apache-2.0"
+ 
+ [features]

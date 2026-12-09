@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scan-old",
+    "command": "git grep -n -iE \"scalar only|only scalar|scalar backend only|has the scalar backend|scalar path|scalar backend|no NEON|NEON kernel (is )?(pending|yet)|not yet.*NEON|NEON.*not yet|NEON will|scalar on aarch64|aarch64 uses the scalar|ARM uses the scalar|no runtime detection|next main line.*NEON|\u7d14\u91cf.*\u552f\u4e00|\u53ea\u6709 scalar|\u5c1a\u7121 NEON|\u9084\u6c92\u6709.*NEON|\u6c92\u6709 NEON|NEON \u5b8c\u6210\u5f8c|NEON kernel \u5f85|\u5f85.*NEON|\u8d70 scalar|scalar \u8def\u5f91|\u81ea\u52d5\u5206\u6d3e.*scalar|\u4e0b\u4e00\u500b\u4e3b\u7dda.*NEON\" -- . :!docs/verification :!data",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "scan-avx",
+    "command": "git grep -n -E AVX2 -- README.md README.zh-TW.md soneflow/README.md docs/ROADMAP.md docs/ROADMAP.zh-TW.md docs/RELEASE-CHECKLIST.md docs/RELEASE-CHECKLIST.zh-TW.md soneflow/Cargo.toml soneflow/src/lib.rs soneflow/src/internals.rs",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "scan-independent",
+    "command": "git grep -n -iE \"(aarch64|ARM|NEON).*(scalar|\u7d14\u91cf|\u5c1a\u672a|\u672a\u5b8c\u6210|pending|not yet|only|\u6c92\u6709)|(scalar|\u7d14\u91cf|\u5c1a\u672a|only|\u6c92\u6709).*(aarch64|ARM|NEON)\" -- . :!docs/verification :!data",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "bindings-switch",
+    "command": "git grep -n -E set_force_scalar|force_scalar -- soneflow-ffi/include/soneflow.h soneflow-ffi/src soneflow-py/src",
+    "cwd": "repo",
+    "exit_code": 1
+  },
+  {
+    "id": "binding-entry",
+    "command": "git grep -n -E loudness_zwst|loudness_zwtv|sharpness_din|ZwtvStream::new -- soneflow-ffi/src soneflow-py/src",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "dispatch-evidence",
+    "command": "git grep -n -E use_simd|simd_kernel|TolGroupState|NlGroupState|fp_env|qualified -- soneflow/src/zwtv/batch_checked/levels.rs soneflow/src/zwtv/batch_checked/nonlinear.rs soneflow/src/zwtv/stream/state.rs soneflow/src/zwtv/stream/engine.rs soneflow/src/zwtv/stream/mod.rs",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "intrinsics",
+    "command": "git grep -n -E float64x2_t|vfmaq_f64|vfmsq_f64|vmulq_f64|vaddq_f64|vsubq_f64|vcgeq_f64|vcgtq_f64|vcleq_f64|vcltq_f64|vbslq_f64|vmaxq_f64|vminq_f64 -- soneflow/src/zwtv/third_octave_levels/neon.rs soneflow/src/zwtv/nonlinear_decay/neon.rs soneflow/src/zwtv/batch_checked/neon.rs",
+    "cwd": "repo",
+    "exit_code": 0
+  },
+  {
+    "id": "stationary-dispatch",
+    "command": "git grep -n -E simd|neon|avx2 -- soneflow/src/zwst",
+    "cwd": "repo",
+    "exit_code": 1
+  },
+  {
+    "id": "sharpness-parity-search",
+    "command": "git grep -n -iE neon|scalar|toleranc|assert_close -- soneflow/tests/sharpness.rs soneflow/tests/stream_sharpness.rs soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "cwd": "repo",
+    "exit_code": 0
+  }
+]

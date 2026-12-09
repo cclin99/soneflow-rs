@@ -1,0 +1,22 @@
+soneflow/src/zwtv/batch_checked/levels.rs:3://! SIMD kernel (`avx2` on x86_64, `neon` on aarch64, named `simd_kernel`).
+soneflow/src/zwtv/batch_checked/levels.rs:5:use super::avx2 as simd_kernel;
+soneflow/src/zwtv/batch_checked/levels.rs:7:use super::neon as simd_kernel;
+soneflow/src/zwtv/batch_checked/levels.rs:307:    use_simd: bool,
+soneflow/src/zwtv/batch_checked/levels.rs:314:    let _ = use_simd;
+soneflow/src/zwtv/batch_checked/levels.rs:316:    if use_simd {
+soneflow/src/zwtv/batch_checked/levels.rs:317:        // SAFETY: callers pass `use_simd` only where the kernel's CPU
+soneflow/src/zwtv/batch_checked/levels.rs:320:            simd_kernel::levels(
+soneflow/src/zwtv/batch_checked/levels.rs:366:    levels_with_backend(signal, mode, crate::simd::use_simd())
+soneflow/src/zwtv/batch_checked/nonlinear.rs:13:use super::shared::{dispatch, unit_qualified, Fault, StageCtx};
+soneflow/src/zwtv/batch_checked/nonlinear.rs:127:    let qualified = ctx.qualified && unit_qualified();
+soneflow/src/zwtv/batch_checked/nonlinear.rs:128:    hooks.on_unit(qualified);
+soneflow/src/zwtv/batch_checked/nonlinear.rs:138:    run_unit(&mut unit, qualified, ctx.validated, due, hooks)
+soneflow/src/zwtv/batch_checked/nonlinear.rs:171:    use_simd: bool,
+soneflow/src/zwtv/batch_checked/nonlinear.rs:181:        qualified: unit_qualified(),
+soneflow/src/zwtv/batch_checked/nonlinear.rs:184:        simd: use_simd,
+soneflow/src/zwtv/batch_checked/nonlinear.rs:187:    let _ = use_simd;
+soneflow/src/zwtv/batch_checked/nonlinear.rs:212:            // SAFETY: callers pass `use_simd` only where the kernel's CPU
+soneflow/src/zwtv/batch_checked/nonlinear.rs:248:    nonlinear_with_backend(core, n, mode, init, false, crate::simd::use_simd())
+soneflow/src/zwtv/batch_checked/nonlinear.rs:259:    nonlinear_with_backend(core, n, mode, init, true, crate::simd::use_simd())
+soneflow/src/zwtv/stream/mod.rs:7://! qualified path, `sink` the output buffers, and `push_hooks` the push observation points.
+soneflow/src/zwtv/stream/mod.rs:137:        Self::with_backend(field, crate::simd::use_simd())

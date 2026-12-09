@@ -1,0 +1,607 @@
+[
+  {
+    "id": "identity",
+    "command": "git rev-parse HEAD",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "status-before",
+    "command": "git status --short",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.07
+  },
+  {
+    "id": "commits",
+    "command": "git log \"--format=%H %s\" 2d40746..deedc3d",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "remote",
+    "command": "git remote -v",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "diff-full",
+    "command": "git diff 2d40746 deedc3d",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "scope-stat",
+    "command": "git diff --stat 2d40746 HEAD",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "scope-src",
+    "command": "git diff 2d40746 HEAD -- soneflow/src",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "scope-tests",
+    "command": "git diff 2d40746 HEAD -- soneflow/tests soneflow-py/tests",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "scope-manifest",
+    "command": "git diff 2d40746 HEAD -- soneflow/Cargo.toml",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "scope-protected",
+    "command": "git diff 2d40746 HEAD -- Cargo.lock soneflow/public-api.txt .github tools docs/BEHAVIOUR-CONTRACTS.md docs/BEHAVIOUR-CONTRACTS.zh-TW.md docs/verification",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "diff-check",
+    "command": "git diff --check 2d40746 deedc3d",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.02
+  },
+  {
+    "id": "toolchain",
+    "command": "rustc -Vv",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.07
+  },
+  {
+    "id": "worktree-base",
+    "command": "git worktree add ../tmp/base 2d40746",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 4.92
+  },
+  {
+    "id": "worktree-c1",
+    "command": "git worktree add ../tmp/c1 19cabe4",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 4.7
+  },
+  {
+    "id": "worktree-c2",
+    "command": "git worktree add ../tmp/c2 737bf6e",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 5.43
+  },
+  {
+    "id": "worktree-c3",
+    "command": "git worktree add ../tmp/c3 bd666f1",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 4.97
+  },
+  {
+    "id": "base-hash",
+    "command": "cargo test --test hash_gate -- --nocapture",
+    "cwd": "tmp\\base\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\base",
+      "REQUIRE_AVX2": "1",
+      "HASH_GATE_DUMP_ONLY": "0"
+    },
+    "exit_code": 0,
+    "seconds": 195.51
+  },
+  {
+    "id": "c1-fmt",
+    "command": "cargo fmt --check",
+    "cwd": "tmp\\c1\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1"
+    },
+    "exit_code": 0,
+    "seconds": 0.55
+  },
+  {
+    "id": "c1-clippy-default-host",
+    "command": "cargo clippy --all-targets -- -D warnings",
+    "cwd": "tmp\\c1\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1"
+    },
+    "exit_code": 0,
+    "seconds": 110.1
+  },
+  {
+    "id": "c1-doc-default",
+    "command": "cargo doc --no-deps",
+    "cwd": "tmp\\c1\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 3.9
+  },
+  {
+    "id": "c1-doctest-default",
+    "command": "cargo test --doc",
+    "cwd": "tmp\\c1\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1"
+    },
+    "exit_code": 0,
+    "seconds": 205.45
+  },
+  {
+    "id": "c1-clippy-internals-host",
+    "command": "cargo clippy --all-targets --features internals -- -D warnings",
+    "cwd": "tmp\\c1\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1"
+    },
+    "exit_code": 0,
+    "seconds": 2.82
+  },
+  {
+    "id": "c1-doc-internals",
+    "command": "cargo doc --no-deps --features internals",
+    "cwd": "tmp\\c1\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 0.79
+  },
+  {
+    "id": "c1-doctest-internals",
+    "command": "cargo test --doc --features internals",
+    "cwd": "tmp\\c1\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1"
+    },
+    "exit_code": 0,
+    "seconds": 218.98
+  },
+  {
+    "id": "c1-doc-pairs",
+    "command": "python tools/doc_pairs.py --check",
+    "cwd": "tmp\\c1",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c1"
+    },
+    "exit_code": 0,
+    "seconds": 0.08
+  },
+  {
+    "id": "c2-fmt",
+    "command": "cargo fmt --check",
+    "cwd": "tmp\\c2\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2"
+    },
+    "exit_code": 0,
+    "seconds": 0.59
+  },
+  {
+    "id": "c2-clippy-default-host",
+    "command": "cargo clippy --all-targets -- -D warnings",
+    "cwd": "tmp\\c2\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2"
+    },
+    "exit_code": 0,
+    "seconds": 32.48
+  },
+  {
+    "id": "c2-clippy-default-aarch64-unknown-linux-gnu",
+    "command": "cargo clippy --all-targets --target aarch64-unknown-linux-gnu -- -D warnings",
+    "cwd": "tmp\\c2\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2"
+    },
+    "exit_code": 0,
+    "seconds": 43.21
+  },
+  {
+    "id": "c2-clippy-default-aarch64-apple-darwin",
+    "command": "cargo clippy --all-targets --target aarch64-apple-darwin -- -D warnings",
+    "cwd": "tmp\\c2\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2"
+    },
+    "exit_code": 0,
+    "seconds": 126.7
+  },
+  {
+    "id": "c2-doc-default",
+    "command": "cargo doc --no-deps",
+    "cwd": "tmp\\c2\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 15.93
+  },
+  {
+    "id": "c2-doctest-default",
+    "command": "cargo test --doc",
+    "cwd": "tmp\\c2\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2"
+    },
+    "exit_code": 0,
+    "seconds": 270.13
+  },
+  {
+    "id": "c2-doc-pairs",
+    "command": "python tools/doc_pairs.py --check",
+    "cwd": "tmp\\c2",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2"
+    },
+    "exit_code": 0,
+    "seconds": 0.07
+  },
+  {
+    "id": "c2-hash",
+    "command": "cargo test --test hash_gate -- --nocapture",
+    "cwd": "tmp\\c2\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c2",
+      "REQUIRE_AVX2": "1",
+      "HASH_GATE_DUMP_ONLY": "0"
+    },
+    "exit_code": 0,
+    "seconds": 13.93
+  },
+  {
+    "id": "c2-pycompile",
+    "command": "python -m py_compile soneflow-py/tests/test_smoke.py",
+    "cwd": "tmp\\c2",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.09
+  },
+  {
+    "id": "c3-fmt",
+    "command": "cargo fmt --check",
+    "cwd": "tmp\\c3\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c3"
+    },
+    "exit_code": 0,
+    "seconds": 0.51
+  },
+  {
+    "id": "c3-clippy-default-host",
+    "command": "cargo clippy --all-targets -- -D warnings",
+    "cwd": "tmp\\c3\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c3"
+    },
+    "exit_code": 0,
+    "seconds": 168.28
+  },
+  {
+    "id": "c3-doc-default",
+    "command": "cargo doc --no-deps",
+    "cwd": "tmp\\c3\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c3",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 15.84
+  },
+  {
+    "id": "c3-doctest-default",
+    "command": "cargo test --doc",
+    "cwd": "tmp\\c3\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c3"
+    },
+    "exit_code": 0,
+    "seconds": 79.4
+  },
+  {
+    "id": "c3-doc-pairs",
+    "command": "python tools/doc_pairs.py --check",
+    "cwd": "tmp\\c3",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\c3"
+    },
+    "exit_code": 0,
+    "seconds": 0.07
+  },
+  {
+    "id": "final-fmt",
+    "command": "cargo fmt --check",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 0.54
+  },
+  {
+    "id": "final-check-default",
+    "command": "cargo check --all-targets --locked",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 110.04
+  },
+  {
+    "id": "final-clippy-default-host",
+    "command": "cargo clippy --all-targets -- -D warnings",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 2.63
+  },
+  {
+    "id": "final-clippy-default-aarch64-unknown-linux-gnu",
+    "command": "cargo clippy --all-targets --target aarch64-unknown-linux-gnu -- -D warnings",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 192.53
+  },
+  {
+    "id": "final-clippy-default-aarch64-apple-darwin",
+    "command": "cargo clippy --all-targets --target aarch64-apple-darwin -- -D warnings",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 12.14
+  },
+  {
+    "id": "final-doc-default",
+    "command": "cargo doc --no-deps",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 15.76
+  },
+  {
+    "id": "final-doctest-default",
+    "command": "cargo test --doc",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 217.05
+  },
+  {
+    "id": "final-check-internals",
+    "command": "cargo check --all-targets --locked --features internals",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 2.44
+  },
+  {
+    "id": "final-clippy-internals-host",
+    "command": "cargo clippy --all-targets --features internals -- -D warnings",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 2.79
+  },
+  {
+    "id": "final-clippy-internals-aarch64-unknown-linux-gnu",
+    "command": "cargo clippy --all-targets --features internals --target aarch64-unknown-linux-gnu -- -D warnings",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 2.79
+  },
+  {
+    "id": "final-clippy-internals-aarch64-apple-darwin",
+    "command": "cargo clippy --all-targets --features internals --target aarch64-apple-darwin -- -D warnings",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 2.84
+  },
+  {
+    "id": "final-doc-internals",
+    "command": "cargo doc --no-deps --features internals",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 0.83
+  },
+  {
+    "id": "final-doctest-internals",
+    "command": "cargo test --doc --features internals",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 256.51
+  },
+  {
+    "id": "final-doc-pairs",
+    "command": "python tools/doc_pairs.py --check",
+    "cwd": "repo",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 0,
+    "seconds": 0.07
+  },
+  {
+    "id": "final-hash",
+    "command": "cargo test --test hash_gate -- --nocapture",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final",
+      "REQUIRE_AVX2": "1",
+      "HASH_GATE_DUMP_ONLY": "0"
+    },
+    "exit_code": 0,
+    "seconds": 13.91
+  },
+  {
+    "id": "final-api-original",
+    "command": "python ../tools/public_api.py --check",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 1,
+    "seconds": 0.77
+  },
+  {
+    "id": "final-doc-api-default",
+    "command": "cargo doc --no-deps",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final",
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "exit_code": 0,
+    "seconds": 0.64
+  },
+  {
+    "id": "final-api-docdir",
+    "command": "python ../tools/public_api.py --check --doc-dir <WORK_DIR>\\tmp\\targets\\final\\doc",
+    "cwd": "repo\\soneflow",
+    "env": {
+      "CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\targets\\final"
+    },
+    "exit_code": 1,
+    "seconds": 0.08
+  },
+  {
+    "id": "redact-initial",
+    "command": "python tools/redact_paths.py --check --strict docs",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 1,
+    "seconds": 39.2
+  },
+  {
+    "id": "ci-lists",
+    "command": "python tools/ci_test_lists.py --check",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.12
+  },
+  {
+    "id": "fnmetrics",
+    "command": "python tools/fnmetrics.py --check",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 2.91
+  },
+  {
+    "id": "arch",
+    "command": "python tools/arch_check.py --skip-crap",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 2.87
+  },
+  {
+    "id": "tool-tests",
+    "command": "python -m unittest discover -s tools -p test_*.py",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 18.74
+  },
+  {
+    "id": "pycompile",
+    "command": "python -m py_compile soneflow-py/tests/test_smoke.py soneflow-py/tests/test_sharpness.py",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.09
+  },
+  {
+    "id": "references",
+    "command": "python -c \"import sys; sys.path.insert(0, 'tools'); import contract_tests as c; from pathlib import Path; en = c.references(Path('docs/BEHAVIOUR-CONTRACTS.md').read_text(encoding='utf-8')); zh = c.references(Path('docs/BEHAVIOUR-CONTRACTS.zh-TW.md').read_text(encoding='utf-8')); assert en == zh and en, (en ^ zh); print('refs ok:', len(en))\"",
+    "cwd": "repo",
+    "env": {},
+    "exit_code": 0,
+    "seconds": 0.07
+  }
+]

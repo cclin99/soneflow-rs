@@ -1,0 +1,510 @@
+
+## soneflow/benches/core.rs
+76: /// The backend the automatic dispatch picks: `avx2`, `neon`, or, with
+77: /// neither (e.g. riscv64), `auto_scalar_fallback`.
+78: fn auto_dispatch_label() -> &'static str {
+79:     if simd::avx2_available() {
+80:         "avx2"
+81:     } else if simd::neon_available() {
+82:         "neon"
+83:     } else {
+84:         "auto_scalar_fallback"
+85:     }
+86: }
+87: 
+88: fn thread_suffix() -> String {
+
+## soneflow/benches/loudness.rs
+21: /// The backend the automatic dispatch picks: `avx2`, `neon`, or, with
+22: /// neither (e.g. riscv64), `auto_scalar_fallback`.
+23: fn auto_dispatch_label() -> &'static str {
+24:     if simd::avx2_available() {
+25:         "avx2"
+26:     } else if simd::neon_available() {
+27:         "neon"
+28:     } else {
+29:         "auto_scalar_fallback"
+30:     }
+31: }
+32: 
+33: fn thread_suffix() -> String {
+
+## soneflow/tests/common/mod.rs
+149: /// Returns true when NEON is available. When it is not: fails hard if the
+150: /// REQUIRE_NEON env var is set (CI anti-silent-skip gate), otherwise logs
+151: /// and returns false so the caller can skip.
+152: #[allow(dead_code)]
+153: pub fn require_neon_or_skip(ctx: &str) -> bool {
+154:     if soneflow::simd::neon_available() {
+155:         return true;
+156:     }
+157:     assert!(
+158:         std::env::var_os("REQUIRE_NEON").is_none(),
+159:         "{ctx}: REQUIRE_NEON is set but NEON is unavailable on this runner"
+160:     );
+161:     eprintln!("{ctx}: NEON not available; skipping");
+162:     false
+163: }
+
+## soneflow/src/sharpness/mod.rs
+154: pub fn sharpness_din_st(signal: &[f64], fs: f64, field: FieldType) -> Result<f64, SoneflowError> {
+155:     loudness_zwst(signal, fs, field)?
+156:         .sharpness_din()
+157:         .map_err(numeric_fault)
+
+## soneflow/src/zwtv/batch_checked/levels.rs
+303: 
+304: pub(super) fn levels_with_backend(
+305:     signal: &[f64],
+306:     mode: ParMode,
+307:     use_simd: bool,
+308: ) -> Result<(Vec<f64>, usize), SoneflowError> {
+309:     #[cfg(test)]
+310:     let hook_ctx = batch_hooks::snapshot_stage(1, signal.len());
+311:     let n = signal.len().div_ceil(DEC_FACTOR);
+312:     let mut out = vec![0.0; 28 * n];
+313:     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+314:     let _ = use_simd;
+315:     #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+316:     if use_simd {
+317:         // SAFETY: callers pass `use_simd` only where the kernel's CPU
+318:         // features (AVX2 and FMA, or NEON) are available.
+319:         dispatch(&mut out, 4 * n, mode, |g, part| unsafe {
+320:             simd_kernel::levels(
+321:                 signal,
+322:                 g,
+323:                 part,
+324:                 n,
+325:                 #[cfg(test)]
+326:                 &hook_ctx,
+327:             )
+328:         })
+329:         .map_err(|(i, b, r)| batch_guard::fault(Stage::Filter, r, i, Some(b)))?;
+330:         return Ok((out, n));
+
+## soneflow/src/zwtv/batch_checked/nonlinear.rs
+188:     let b = nl_coeffs();
+189:     #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+190:     if ctx.simd {
+191:         dispatch(&mut out, 4 * n, mode, |g, part| {
+192:             let band = 4 * g;
+193:             let band_core = &core[band * n..(band + 1) * n];
+194:             if part.len() == n {
+195:                 let hooks = nl_hooks(
+196:                     #[cfg(test)]
+197:                     &hook_ctx,
+198:                     band,
+199:                     1,
+200:                     false,
+201:                 );
+202:                 return nl_band(band_core, part, &b, init, band, ctx, hooks);
+203:             }
+204:             let hooks = nl_hooks(
+205:                 #[cfg(test)]
+206:                 &hook_ctx,
+207:                 band,
+208:                 4,
+209:                 true,
+210:             );
+211:             let job = NlGroupJob::new(core, n, band, b, init, ctx);
+212:             // SAFETY: callers pass `use_simd` only where the kernel's CPU
+213:             // features are available; remaining groups have four bands.
+214:             unsafe { simd_nonlinear(job, part, hooks) }
+215:         })
+216:         .map_err(|(i, b, r)| batch_guard::fault(Stage::Nonlinear, r, i, Some(b)))?;
+217:         return Ok(out);
+218:     }
+
+## soneflow/src/zwtv/batch_checked/neon.rs
+381: pub(super) unsafe fn levels(
+382:     signal: &[f64],
+383:     group: usize,
+384:     out: &mut [f64],
+385:     n: usize,
+386:     #[cfg(test)] hook_ctx: &super::batch_hooks::StageHookContext,
+387: ) -> Result<(), (usize, usize, DomainFault)> {
+388:     let entry_env = crate::numeric_guard::capture_unit_env();
+389:     #[cfg(test)]
+390:     let group_hooks = hook_ctx.for_range(group * 4, group * 4 + 4);
+391:     if let Some(entry_env) = entry_env {
+392:         #[cfg(test)]
+393:         super::test_counters::record_simd(true);
+394:         #[cfg(test)]
+395:         if !group_hooks.is_empty() {
+396:             return levels_fast_with_hooks(
+397:                 entry_env,
+398:                 signal,
+399:                 group,
+400:                 out,
+401:                 n,
+402:                 &group_hooks,
+403:                 hook_ctx,
+404:             );
+405:         }
+406:         levels_fast(entry_env, signal, group, out, n)
+407:     } else {
+408:         #[cfg(test)]
+409:         super::test_counters::record_simd(false);
+410:         #[cfg(test)]
+411:         if !group_hooks.is_empty() {
+412:             return levels_checked_with_hooks(signal, group, out, n, &group_hooks, hook_ctx);
+413:         }
+414:         levels_checked(signal, group, out, n)
+563: pub(super) unsafe fn nonlinear<H: NlHooks>(
+564:     job: NlGroupJob<'_>,
+565:     out: &mut [f64],
+566:     hooks: H,
+567: ) -> Result<(), Fault> {
+568:     let NlGroupJob {
+569:         core,
+570:         n,
+571:         band,
+572:         b,
+573:         init,
+574:         ctx,
+575:     } = job;
+576:     // Read the worker FPCR once before seed and frame computation.
+577:     let qualified = ctx.qualified && unit_qualified();
+578:     hooks.on_unit(qualified);
+579:     let last_row = load(core, n, band, n - 1);
+580:     // SAFETY: this function's own target features are enabled.
+581:     let (c, state) = unsafe {
+582:         let c = NlConsts::new(b);
+583:         let state = NlGroupState::seed(init, last_row, &c);
+584:         (c, state)
+585:     };
+586:     let mut unit = NeonGroup {
+587:         state,
+588:         c,
+589:         core,
+590:         out,
+
+## soneflow/src/zwtv/batch_checked/env_tests.rs
+175: /// T10: qualification is decided per unit, from the worker's own environment.
+176: /// A worker that sets an unqualified environment runs every unit of the four
+177: /// stages checked; where that environment cannot change a finite result
+178: /// (aarch64 DN; an enabled trap that never fires) the output bits equal those
+179: /// of a qualified worker. Directed rounding changes the results, so there
+180: /// only the paths are checked. The qualified worker's counts come last.
+181: #[test]
+182: fn worker_environment_decides_each_batch_unit() {
+183:     let _restore = FpEnv::guard();
+184:     let signal = burst_then_silence();
+185:     let core = core_with_subnormal_tail();
+186:     for &simd in fast_path_backends() {
+187:         let (qualified_out, qualified_counts) = run_in_worker(FpEnv::DEFAULT, &signal, &core, simd);
+188:         let mut unqualified = vec![
+189:             (FpEnv::DEFAULT.rounding(Rounding::Down), false),
+190:             (FpEnv::DEFAULT.rounding(Rounding::Up), false),
+191:             (FpEnv::DEFAULT.rounding(Rounding::TowardZero), false),
+192:         ];
+193:         #[cfg(target_arch = "aarch64")]
+194:         unqualified.push((FpEnv::UNQUALIFIED_NO_FLUSH, true));
+195:         if let Some(trap) = FpEnv::DEFAULT.trap_enabled() {
+196:             unqualified.push((trap, true));
+197:         }
+198:         for (env, same_bits) in unqualified {
+199:             let (out, counts) = run_in_worker(env, &signal, &core, simd);
+200:             let label = format!("worker {env:#x}, simd={simd}");
+201:             assert_paths(&counts, simd, false, &label);
+202:             if same_bits {
+203:                 assert!(out == qualified_out, "{label}: output bits differ");
+204:             }
+205:         }
+206:         assert_paths(
+207:             &qualified_counts,
+208:             simd,
+209:             true,
+210:             &format!("worker {:#x}, simd={simd}", FpEnv::DEFAULT),
+211:         );
+212:     }
+213: }
+214: 
+215: /// T11: a worker with flushing on (aarch64 FZ; x86_64 FTZ and DAZ) qualifies:
+216: /// all four stages take the fast path, with the bits of the checked path in
+217: /// the same environment (`checked_twin`). The signal decays into the
+218: /// subnormal range and the NL input ends in subnormals, so flushing acts.
+219: #[test]
+220: fn flushing_worker_takes_every_batch_fast_path_bit_exactly() {
+221:     let _restore = FpEnv::guard();
+222:     let signal = burst_then_silence();
+223:     let core = core_with_subnormal_tail();
+224:     for &simd in fast_path_backends() {
+225:         let twin = FpEnv::FLUSH.checked_twin();
+226:         let (fast_out, fast_counts) = run_in_worker(FpEnv::FLUSH, &signal, &core, simd);
+227:         let (checked_out, checked_counts) = run_in_worker(twin, &signal, &core, simd);
+228:         assert_paths(
+229:             &checked_counts,
+230:             simd,
+231:             false,
+232:             &format!("twin {twin:#x}, simd={simd}"),
+233:         );
+234:         for (stage, (fast, checked)) in fast_out.iter().zip(&checked_out).enumerate() {
+235:             assert!(fast == checked, "stage {stage} bits differ (simd={simd})");
+236:         }
+237:         assert_paths(
+238:             &fast_counts,
+239:             simd,
+240:             true,
+241:             &format!("worker {:#x}, simd={simd}", FpEnv::FLUSH),
+242:         );
+243:     }
+244: }
+
+## soneflow/src/zwtv/stream/env_tests.rs
+77: /// T3: a caller with FZ = 1 qualifies. The stream takes the speculative path
+78: /// and gives the bits of the checked path in the same environment; FPCR and
+79: /// FPSR are as the caller left them. The checked reference runs with DN
+80: /// added: DN makes the environment unqualified and only changes NaN results,
+81: /// which a finite signal does not produce.
+82: #[cfg(target_arch = "aarch64")]
+83: #[test]
+84: fn flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly() {
+85:     let _restore = FpEnv::guard();
+86:     let signal = burst_then_silence();
+87:     let checked_env = FpEnv::UNQUALIFIED_FLUSH; // FZ and DN
+88:     for &simd in fast_path_backends() {
+89:         let fast = run_stream_in(FpEnv::FLUSH, simd, &signal, true);
+90:         let checked = run_stream_in(checked_env, simd, &signal, true);
+91:         assert_eq!(
+92:             checked.counts.spec_blocks, 0,
+93:             "the reference runs checked, simd={simd}"
+94:         );
+95:         assert_eq!(
+96:             checked.counts.env_fallbacks, 20,
+97:             "the reference runs checked, simd={simd}"
+98:         );
+99:         assert_eq!(
+100:             fast.env_after_pushes,
+101:             FpEnv::FLUSH,
+102:             "FPCR and FPSR restored, simd={simd}"
+103:         );
+104:         assert_eq!(checked.env_after_pushes, checked_env, "simd={simd}");
+105:         assert_eq!(
+106:             fast.frames, checked.frames,
+107:             "frames bit for bit, simd={simd}"
+108:         );
+109:         assert_eq!(
+110:             fast.counts.env_fallbacks, 0,
+111:             "FZ = 1 qualifies: no environment fallback, simd={simd}"
+112:         );
+113:         assert_eq!(
+114:             fast.counts.spec_blocks, 20,
+115:             "one speculative block per push, simd={simd}"
+116:         );
+117:     }
+118: }
+119: 
+120: /// T4: DN = 1 does not qualify: every push falls back to the checked path,
+121: /// with the bits of the default environment, and DN is still 1 afterwards.
+122: /// The default-environment reference takes the fast path, so this test is
+123: /// also the evidence that, in the default environment (FZ = 0), the fast path
+124: /// gives the bits of the checked path.
+125: #[cfg(target_arch = "aarch64")]
+126: #[test]
+127: fn default_nan_caller_falls_back_with_unchanged_bits() {
+128:     let _restore = FpEnv::guard();
+129:     let signal = burst_then_silence();
+130:     let dn = FpEnv::UNQUALIFIED_NO_FLUSH; // DN alone
+131:     for &simd in fast_path_backends() {
+132:         let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, true);
+133:         let with_dn = run_stream_in(dn, simd, &signal, true);
+134:         assert_eq!(
+135:             with_dn.counts.env_fallbacks, 20,
+136:             "DN = 1 falls back, simd={simd}"
+137:         );
+138:         assert_eq!(
+139:             with_dn.counts.spec_blocks, 0,
+140:             "DN = 1 never speculates, simd={simd}"
+141:         );
+142:         assert_eq!(
+143:             with_dn.frames, reference.frames,
+144:             "frames bit for bit, simd={simd}"
+145:         );
+146:         assert_eq!(
+147:             with_dn.env_after_pushes, dn,
+148:             "DN is still 1 after the calls, simd={simd}"
+149:         );
+150:         assert_eq!(
+151:             reference.counts.env_fallbacks, 0,
+152:             "the default environment qualifies: no environment fallback, simd={simd}"
+153:         );
+154:         assert_eq!(
+155:             reference.counts.spec_blocks, 20,
+156:             "one speculative block per push, simd={simd}"
+157:         );
+158:     }
+159: }
+160: 
+161: /// T5: a directed rounding mode at the call, or at creation, sends every push
+
+## soneflow/src/zwtv/stream/mod.rs
+126:     ///
+127:     /// Two details depend on how the compiler built this crate, not on the
+128:     /// source: with the scalar backend, construction may or may not leave the
+129:     /// inexact status flag set (PE in MXCSR on x86_64, IXC in FPSR on
+130:     /// aarch64); and a scalar stream created
+131:     /// under a rounding mode other than round-to-nearest may or may not carry
+132:     /// filter coefficients rounded in that mode, which then shows in the
+133:     /// output of the legacy `push`/`flush`. `push_with_quality` and
+134:     /// `flush_with_quality` reject streams created under such a rounding mode
+135:     /// in either case.
+136:     pub fn new(field: FieldType) -> Self {
+137:         Self::with_backend(field, crate::simd::use_simd())
+138:     }
+421:         &mut self,
+422:         chunk: &[f64],
+423:         mut sink: FrameSink<'_>,
+424:         mut hooks: H,
+425:     ) -> usize {
+426:         let _guard = DenormalGuard::new();
+427:         if chunk.is_empty() {
+428:             return 0;
+429:         }
+430:         // A stream created outside round-to-nearest runs the whole call checked (R) on
+431:         // kernel. Otherwise the first block's environment read inside DenormalGuard also
+432:         // checks qualification.
+433:         let entry_env = if self.creation_environment == RoundingEnvironment::KnownRn {
+434:             crate::numeric_guard::capture_unit_env()
+435:         } else {
+436:             None
+437:         };
+438:         match entry_env {
+439:             Some(env) => self.push_speculative(chunk, &mut sink, env, &mut hooks),
+440:             None => {
+441:                 hooks.on_env_fallback();
+442:                 self.push_checked(chunk, &mut sink, &mut hooks);
+443:             }
+444:         }
+445:         sink.written
+446:     }
+447: 
+448:     /// Finish the held slot (see `flush_with_quality`); returns the number of
+449:     /// frames written to `out`.
+450:     ///
+
+## soneflow/src/zwtv/stream/tol_stage.rs
+347: 
+348: impl TolKernel {
+349:     fn new_pair(simd: bool) -> (Self, Self) {
+350:         #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+351:         let _ = simd;
+352:         #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+353:         if simd {
+354:             // SAFETY: callers pass `simd` only where the kernel's CPU
+355:             // features are available.
+356:             let kernel = Box::new(std::array::from_fn(|group| unsafe {
+357:                 TolGroupState::new(group)
+358:             }));
+359:             // SAFETY: as above.
+360:             let shadow = Box::new(std::array::from_fn(|group| unsafe {
+361:                 kernel[group].copy_exact()
+362:             }));
+363:             return (Self::Simd(kernel), Self::Simd(shadow));
+364:         }
+365:         let kernel = Box::new(std::array::from_fn(TolBandState::new));
+
+## soneflow/src/zwtv/stream/nl_stage.rs
+132: 
+133:     pub(super) fn new(simd: bool) -> Self {
+134:         let b = nl_coeffs();
+135:         #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+136:         let _ = simd;
+137:         #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+138:         if simd {
+139:             // SAFETY: callers pass `simd` only where the kernel's CPU
+140:             // features are available.
+141:             return unsafe {
+142:                 Self::Simd {
+143:                     groups: Box::new(std::array::from_fn(|_| NlGroupState::zero())),
+144:                     consts: NlConsts::new(b),
+145:                     tail: NlBandState::default(),
+146:                     b,
+147:                 }
+148:             };
+149:         }
+150:         Self::Scalar {
+151:             states: [NlBandState::default(); 21],
+152:             b,
+153:         }
+
+## soneflow/src/numeric_guard.rs
+316:     (mxcsr & 0x7f80) == 0x1f80 && ((mxcsr >> 15) & 1) == ((mxcsr >> 6) & 1)
+317: }
+318: 
+319: /// Pure integer qualification predicate on a captured aarch64 FPCR word:
+320: /// qualified iff `fpcr & 0x02C0_9F07 == 0`, that is round-to-nearest (RMode,
+321: /// bits 22-23), every trap disabled (IOE, DZE, OFE, UFE, IXE, IDE: bits 8-12
+322: /// and 15), and DN (bit 25), AH (bit 1), FIZ (bit 0) and NEP (bit 2) clear.
+323: /// FZ (bit 24) qualifies either way; FZ16 (bit 19) and AHP (bit 26) only
+324: /// concern half precision and are not looked at.
+325: /// Compiled on every target in test builds for its truth-table test.
+326: #[cfg(any(target_arch = "aarch64", test))]
+327: #[inline(always)]
+328: pub(crate) const fn is_fpcr_qualified(fpcr: u64) -> bool {
+329:     fpcr & 0x02C0_9F07 == 0
+330: }
+
+## soneflow/src/core/sharpness.rs
+12: /// The sum runs from i = 0 to 239 in order, from an accumulator of `0.0`,
+13: /// with plain `*` and `+` (no `mul_add`, which `core` forbids), followed by
+14: /// one division. This fixed order of correctly rounded operations, with the
+15: /// weights a compile-time table (no `exp` at run time), gives the same bits
+16: /// on every backend (scalar, AVX2) and platform.
+17: ///
+
+## soneflow/src/zwtv/batch_checked/nl_unit.rs
+1: //! The control flow of the nonlinear decay stage, shared by a scalar band
+2: //! (`nonlinear`) and an AVX2 group of four bands (`avx2`), and its hooks.
+3: //!
+4: //! The product passes [`NoNlHooks`]; unit tests pass [`CtxNlHooks`], which
+5: //! writes scheduled state and records due flags and path counters.
+6: use super::shared::Fault;
+7: #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+8: use super::shared::StageCtx;
+9: #[cfg(test)]
+10: use super::{batch_hooks, test_counters};
+11: #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+12: use crate::zwtv::nonlinear_decay::NlInit;
+13: 
+14: /// One unit of NL work: a scalar band, or an AVX2 group of four bands.
+80: 
+81: /// Run one unit (terms: see `crate::numeric_guard`).
+82: ///
+83: /// - `qualified`: the caller and worker MXCSR qualify; otherwise every frame
+84: ///   goes through R.
+85: /// - `validated`: the core input was checked before the stage, so the
+122: }
+123: 
+124: /// Every frame through R (unqualified MXCSR).
+125: #[inline(never)]
+126: fn run_checked<U: NlUnit, H: NlHooks>(
+168: 
+169: #[cfg(test)]
+170: impl<'a> CtxNlHooks<'a> {
+171:     /// Hooks for bands `band..band + lanes` (`lanes` is 1 for scalar, 4 for AVX2).
+172:     pub(super) fn new(
+173:         ctx: &'a batch_hooks::StageHookContext,
+
+## soneflow/src/zwtv/batch_checked/shared.rs
+8: /// What every band worker of one stage call shares.
+9: #[derive(Clone, Copy)]
+10: pub(super) struct StageCtx {
+11:     /// The caller's MXCSR qualified when the stage started.
+12:     pub(super) qualified: bool,
+13:     /// The input was validated before the stage (per-frame input checks skipped).
+14:     pub(super) validated: bool,
+
+## soneflow/src/zwtv/stream/denormal.rs
+1: //! Flush-to-zero / denormals-are-zero for the duration of a stream call, so
+2: //! decaying filter states never hit the subnormal slow path on the audio
+3: //! thread. The previous MXCSR is restored on drop.
+4: 
+5: #![cfg_attr(
+42: }
+43: 
+44: /// aarch64: FPCR FZ flushes subnormal results to zero and treats subnormal
+45: /// inputs as zero, as FTZ and DAZ do together on x86_64. FPCR and FPSR (the
+46: /// cumulative exception flags) are both restored on drop, as the whole MXCSR
+47: /// is on x86_64.
+48: #[cfg(target_arch = "aarch64")]

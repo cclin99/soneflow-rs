@@ -1,0 +1,53 @@
+soneflow-ffi/src/lib.rs:16:/// A batch input (`snf_loudness_zwst`, `snf_loudness_zwtv`) contains a
+soneflow-ffi/src/lib.rs:61:use soneflow::{loudness_zwst, loudness_zwtv, sharpness_din_st, sharpness_din_tv, FieldType};
+soneflow-ffi/src/lib.rs:191:            inner: soneflow::ZwtvStream::new(field),
+soneflow-ffi/src/lib.rs:456:pub unsafe extern "C" fn snf_stream_push_with_sharpness_din_v1(
+soneflow-ffi/src/lib.rs:506:        match stream.push_with_sharpness_din(chunk, out, quality, sharpness) {
+soneflow-ffi/src/lib.rs:523:/// one value per frame written, as for snf_stream_push_with_sharpness_din_v1.
+soneflow-ffi/src/lib.rs:530:/// snf_stream_push_with_sharpness_din_v1; out_written must be writable.
+soneflow-ffi/src/lib.rs:532:pub unsafe extern "C" fn snf_stream_flush_with_sharpness_din_v1(
+soneflow-ffi/src/lib.rs:570:        match stream.flush_with_sharpness_din(out, quality, sharpness) {
+soneflow-ffi/src/lib.rs:689:/// Number of output frames `snf_loudness_zwtv` will write for a signal of
+soneflow-ffi/src/lib.rs:715:pub unsafe extern "C" fn snf_loudness_zwtv(
+soneflow-ffi/src/lib.rs:740:        match loudness_zwtv(signal, fs, field) {
+soneflow-ffi/src/lib.rs:778:pub unsafe extern "C" fn snf_loudness_zwst(
+soneflow-ffi/src/lib.rs:796:        match loudness_zwst(signal, fs, field) {
+soneflow-ffi/src/lib.rs:814:/// Stationary DIN 45692 sharpness, in acum, of a signal: snf_loudness_zwst
+soneflow-ffi/src/lib.rs:826:pub unsafe extern "C" fn snf_sharpness_din_st(
+soneflow-ffi/src/lib.rs:842:        match sharpness_din_st(signal, fs, field) {
+soneflow-ffi/src/lib.rs:855:/// Time-varying DIN 45692 sharpness, in acum, of a signal: snf_loudness_zwtv
+soneflow-ffi/src/lib.rs:861:/// snf_stream_push_with_sharpness_din_v1 and its flush on the same signal.
+soneflow-ffi/src/lib.rs:864:/// process-wide thread pool (rayon), as snf_loudness_zwtv does.
+soneflow-ffi/src/lib.rs:872:pub unsafe extern "C" fn snf_sharpness_din_tv(
+soneflow-ffi/src/lib.rs:888:        match sharpness_din_tv(signal, fs, field) {
+soneflow-ffi/src/lib.rs:933:        let _stream = soneflow::ZwtvStream::new(FieldType::Free);
+soneflow-py/src/lib.rs:187:fn loudness_zwtv<'py>(
+soneflow-py/src/lib.rs:216:fn loudness_zwst<'py>(
+soneflow-py/src/lib.rs:225:        .detach(move || soneflow_core::loudness_zwst(&owned, fs, field))
+soneflow-py/src/lib.rs:234:/// Stationary DIN 45692 sharpness, in acum: `loudness_zwst` followed by the
+soneflow-py/src/lib.rs:245:fn sharpness_din_st<'py>(
+soneflow-py/src/lib.rs:253:    py.detach(move || soneflow_core::sharpness_din_st(&owned, fs, field))
+soneflow-py/src/lib.rs:257:/// DIN 45692 sharpness over time, in acum: `loudness_zwtv` followed by the
+soneflow-py/src/lib.rs:260:/// on the 2 ms output grid of `loudness_zwtv`.
+soneflow-py/src/lib.rs:262:/// `nl_init` is as for `loudness_zwtv`. With `"zero"` (default) the values are
+soneflow-py/src/lib.rs:263:/// bitwise identical to those of `ZwtvStream.push_with_sharpness_din` and its
+soneflow-py/src/lib.rs:275:fn sharpness_din_tv<'py>(
+soneflow-py/src/lib.rs:292:        .sharpness_din()
+soneflow-py/src/lib.rs:298:/// MoSQITo's `sharpness_din_from_loudness`.
+soneflow-py/src/lib.rs:301:///   (240,), as returned by `loudness_zwst`: returns a float.
+soneflow-py/src/lib.rs:303:///   (240, frames), as returned by `loudness_zwtv`: returns a 1-D float64
+soneflow-py/src/lib.rs:314:fn sharpness_din_from_loudness<'py>(
+soneflow-py/src/lib.rs:334:        let s = loudness.sharpness_din().map_err(sharpness_input_error)?;
+soneflow-py/src/lib.rs:356:    let s = loudness.sharpness_din().map_err(sharpness_input_error)?;
+soneflow-py/src/lib.rs:447:            inner: Box::new(soneflow_core::ZwtvStream::new(parse_field(field_type)?)),
+soneflow-py/src/lib.rs:558:    /// and the flush are bitwise identical to `sharpness_din_tv` of the whole
+soneflow-py/src/lib.rs:564:    fn push_with_sharpness_din<'py>(
+soneflow-py/src/lib.rs:584:            .detach(move || inner.push_with_sharpness_din(&owned, out, quality, sharpness))
+soneflow-py/src/lib.rs:590:    /// of `push_with_sharpness_din`. Repeated calls return six empty arrays.
+soneflow-py/src/lib.rs:591:    fn flush_with_sharpness_din<'py>(&mut self, py: Python<'py>) -> PyResult<SharpnessOutput<'py>> {
+soneflow-py/src/lib.rs:602:            .detach(move || inner.flush_with_sharpness_din(out, quality, sharpness))
+soneflow-py/src/lib.rs:675:    m.add_function(wrap_pyfunction!(loudness_zwtv, m)?)?;
+soneflow-py/src/lib.rs:676:    m.add_function(wrap_pyfunction!(loudness_zwst, m)?)?;
+soneflow-py/src/lib.rs:678:    m.add_function(wrap_pyfunction!(sharpness_din_st, m)?)?;
+soneflow-py/src/lib.rs:679:    m.add_function(wrap_pyfunction!(sharpness_din_tv, m)?)?;
+soneflow-py/src/lib.rs:680:    m.add_function(wrap_pyfunction!(sharpness_din_from_loudness, m)?)?;
