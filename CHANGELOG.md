@@ -8,11 +8,61 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+### Added
+
+- A NEON backend on aarch64 (Linux, and macOS on Apple Silicon). The
+  time-varying third-octave filter bank and nonlinear decay, in batch (fast
+  path and checked path) and in the stream, run on NEON when the CPU
+  supports it, detected at run time, as they run on AVX2+FMA on x86-64.
+  `soneflow::simd::set_force_scalar(true)` forces the scalar backend on
+  either architecture.
+- `soneflow::simd::neon_available` and `soneflow::simd::use_neon`, the NEON
+  counterparts of `avx2_available` and `use_avx2`. The C ABI and the Python
+  interface do not change. Building from source still requires Rust 1.88 or
+  newer.
+
+### Changed
+
+- On aarch64 the automatic output of the time-varying path is no longer bit
+  for bit that of 0.4.0, which computed it on the scalar backend. This
+  covers `loudness_zwtv`, `ZwtvProcessor` and `ZwtvStream`, and the
+  time-varying and streaming sharpness computed from them, through the Rust
+  API, the C ABI and Python.
+  - Loudness: on the test signals of `soneflow/tests/simd_parity.rs`, NEON
+    differs from scalar within the same tolerances as AVX2 does (relative
+    1e-10, absolute 1e-12 for the total and the specific loudness, batch and
+    stream). This is verified on those test signals only, not for every
+    input.
+  - Time-varying and streaming sharpness may differ from 0.4.0. There is no
+    test of NEON against scalar sharpness within a tolerance.
+  - The stationary output (`loudness_zwst`, `sharpness_din_st`) does not
+    change: that path has no SIMD kernel.
+  - To get the 0.4.0 scalar output back, force the scalar backend through
+    the Rust API: `soneflow::simd::set_force_scalar(true)`. The C ABI and
+    Python do not expose this switch; they always use the automatic backend.
+  - On x86-64 the output does not change, bit for bit.
+- Frozen output hashes on Linux aarch64: the Rust hash gate asserts the
+  scalar and the NEON hashes of loudness and of sharpness. The Python
+  contract hashes for Linux aarch64 now hold the NEON values; the earlier
+  scalar values moved to `soneflow/tests/py_contract_dump.rs`, which asserts
+  them with the scalar backend forced. macOS still has no frozen values and
+  only prints.
+
 ### Documentation
 
 - The READMEs show badges for the latest release, the licence, the supported
   languages (Rust 1.88+, C ABI, Python 3.9+) and the LISQM listing, and thank
   LISQM for listing soneflow.
+- The README (both languages), the crate README, the roadmap (both
+  languages), the release checklist (both languages), the package
+  description of `soneflow` and the crate documentation describe the NEON
+  backend on aarch64. The roadmap lists the NEON kernel as done, not yet
+  released. The release checklist asks for both asserted hash-gate lines on
+  Linux aarch64, scalar and NEON.
+- The behaviour contracts (both languages) say that the automatic dispatch
+  is AVX2 on x86_64 and NEON on aarch64, that sharpness from a signal gives
+  the bits of sharpness from a loudness result on the NEON backend as well,
+  and list the NEON tests.
 
 ### Tools
 
@@ -28,6 +78,15 @@ happened in a private repository and is not published.
   licences (`cargo deny`).
 - CI downloads artifacts with `actions/download-artifact` v7, which runs on
   Node.js 24.
+- CI requires NEON on the aarch64 runners (`REQUIRE_NEON`): a NEON test
+  fails there instead of skipping when NEON is missing.
+- On Linux aarch64, `hash_gate` and the Python contract tests assert the
+  NEON hashes; `py_contract_dump` prints the hashes of the automatic and the
+  forced scalar backend, and asserts both on Linux aarch64.
+- The benchmarks label the automatic backend `neon` on aarch64 (`avx2` on
+  x86-64, `auto_scalar_fallback` on a CPU with neither).
+- The behaviour-contract check in CI (`contracts`) covers the NEON contract
+  tests, which the aarch64 runners collect.
 
 ## 0.4.0 - 2026-12-06
 
