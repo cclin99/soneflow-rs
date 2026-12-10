@@ -955,6 +955,71 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
     }
 }
 
+/// E1.12: reaches the "fault in a block with no hook snapshot" branch of
+/// `levels_fast_with_hooks`, which rebuilds the block's state from scratch and
+/// replays it through the checked path:
+/// scalar `levels.rs` (`levels_scalar_cold_replay_reconstruct`, call at 289),
+/// AVX2 `avx2.rs` (`levels_cold_replay_reconstruct`, call at 371) and
+/// NEON `neon.rs` (`levels_cold_replay_reconstruct`, call at 358).
+///
+/// The other hook tests place their hook before the fault or on it, so the
+/// faulting block always has a snapshot. Here the natural fault is at sample
+/// 100 and the only hook is at sample 200: the first block faults before any
+/// hook has run, so it has no snapshot and must be replayed from a fresh state.
+///
+/// The replay must report the same fault as the unhooked call. It stops at
+/// sample 100, before the hook's sample, so `executed_writes == 0` shows the
+/// hook was never applied; a replay that skipped the checked path would run on
+/// past the hook and report a different band.
+#[test]
+fn order5_batch_hooks_unhooked_first_block_fault_replays_from_start() {
+    use batch_hooks::BatchHookEvent;
+
+    let _restore = FpEnv::guard();
+
+    let mut sig: Vec<f64> = (0..4800)
+        .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+        .collect();
+    sig[100] = f64::MAX;
+
+    for &use_simd in fast_path_backends() {
+        let pool1 = rayon::ThreadPoolBuilder::new()
+            .num_threads(1)
+            .start_handler(|_| FpEnv::DEFAULT.set())
+            .build()
+            .unwrap();
+
+        let plain = pool1.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+        let (hooked, executed_writes) = pool1.install(|| {
+            batch_hooks::install_thread_schedule(vec![BatchHookEvent {
+                public_call_id: 0,
+                sample: 200,
+                stage: 1,
+                band: 0,
+                field: 0,
+                raw_u64: 0.5_f64.to_bits(),
+            }]);
+            let r = levels_with_backend(&sig, ParMode::Rayon, use_simd);
+            let w = batch_hooks::executed_writes();
+            batch_hooks::clear_thread_schedule();
+            (r, w)
+        });
+
+        assert_eq!(
+            plain,
+            Err(SoneflowError::InternalNumericFault {
+                stage: Stage::Filter,
+                reason: crate::NumericFaultReason::NonFinite,
+                index: 100,
+                band: Some(0),
+            }),
+            "unhooked call simd={use_simd}"
+        );
+        assert_eq!(hooked, plain, "hooked vs unhooked simd={use_simd}");
+        assert_eq!(executed_writes, 0, "hook writes simd={use_simd}");
+    }
+}
+
 /// E1.8: the SIMD backend keeps its four lanes apart. Section 2 goes through
 /// `nonlinear_with_backend` (as section 1 goes through `levels_with_backend`),
 /// so it runs whichever SIMD backend the target has. Both sections count the
