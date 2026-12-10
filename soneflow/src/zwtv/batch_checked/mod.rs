@@ -33,4 +33,6 @@ use {nonlinear::nonlinear, validate::validate_slopes};
 #[cfg(test)]
 mod env_tests;
 #[cfg(test)]
+mod lane_path_tests;
+#[cfg(test)]
 mod tests;
