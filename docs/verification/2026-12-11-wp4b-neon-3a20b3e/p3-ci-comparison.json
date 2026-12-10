@@ -1,0 +1,354 @@
+[
+  {
+    "job": "tools",
+    "job_id": "149279445896",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "msrv (ubuntu-24.04-arm)",
+    "job_id": "149279446345",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "msrv (ubuntu-latest)",
+    "job_id": "149279446399",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "test (windows-latest)",
+    "job_id": "149279446465",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 6,
+    "hash_equal": true,
+    "hash_lines": [
+      "scalar: n=0xa5c169e50eb05414 spec=0x334a9c0cce3f5b57 time=0xf076bcb342595537",
+      "scalar mosqito_tail: n=0x3b2600d6861db12e spec=0xfc3593e7e98b6f2c time=0xf076bcb342595537",
+      "avx2: n=0x0ea36644a71c49e0 spec=0x3ad04e75c5c5a9f7 time=0xf076bcb342595537",
+      "avx2 mosqito_tail: n=0xb2093de8a6629985 spec=0xf6f61aecd7096a5f time=0xf076bcb342595537",
+      "sharpness scalar: st=0x4304f899364ff4cf tv=0xcda358167dac76d7 tv_tail=0x5a431d6858b6489d",
+      "sharpness avx2: st=0x4304f899364ff4cf tv=0x1f0a9c4e042a7bc7 tv_tail=0xc1d9f1e8751d3468"
+    ],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "py (ubuntu-latest)",
+    "job_id": "149279446480",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 4,
+    "hash_equal": true,
+    "hash_lines": [
+      "py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))",
+      "py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))",
+      "py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))",
+      "py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'x86_64'))"
+    ],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "test (ubuntu-24.04-arm)",
+    "job_id": "149279446483",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 12,
+    "hash_equal": true,
+    "hash_lines": [
+      "scalar: n=0x924db9f750987806 spec=0x703fab1a5ecb2d74 time=0xf076bcb342595537",
+      "scalar mosqito_tail: n=0xcc54d94d2033a5ea spec=0x4dcb1dda99efd42e time=0xf076bcb342595537",
+      "sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435",
+      "neon: n=0x4d03ad33f1b83dcf spec=0x1f03d0e7af6dd0da time=0xf076bcb342595537",
+      "neon mosqito_tail: n=0x3ddcf3034b61da04 spec=0x01eaa3bce1557cde time=0xf076bcb342595537",
+      "sharpness neon: st=0x286a120386410eec tv=0x43764069325e0d74 tv_tail=0x5cc12bd5f92825d5",
+      "py-contract [auto]: n=0x0903a8cd5d00e13d time=0xf076bcb342595537 frames=500",
+      "py-contract [auto] mosqito_tail: n=0xd6208c5d3656eecb time=0xf076bcb342595537",
+      "py-contract [auto] sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b",
+      "py-contract [scalar]: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500",
+      "py-contract [scalar] mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537",
+      "py-contract [scalar] sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486"
+    ],
+    "asserted_count": 2,
+    "asserted_equal": true,
+    "asserted_lines": [
+      "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"neon\", \"neon mosqito_tail\"]",
+      "sharpness hash gate: asserted [\"scalar\", \"neon\"]"
+    ]
+  },
+  {
+    "job": "ffi (macos-15)",
+    "job_id": "149279446515",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "semver",
+    "job_id": "149279446540",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "ffi (windows-latest)",
+    "job_id": "149279446590",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "ffi (ubuntu-latest)",
+    "job_id": "149279446602",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "test (ubuntu-latest)",
+    "job_id": "149279446667",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 12,
+    "hash_equal": true,
+    "hash_lines": [
+      "scalar: n=0x924db9f750987806 spec=0x703fab1a5ecb2d74 time=0xf076bcb342595537",
+      "scalar mosqito_tail: n=0xcc54d94d2033a5ea spec=0x4dcb1dda99efd42e time=0xf076bcb342595537",
+      "avx2: n=0x4d03ad33f1b83dcf spec=0x1f03d0e7af6dd0da time=0xf076bcb342595537",
+      "avx2 mosqito_tail: n=0x3ddcf3034b61da04 spec=0x01eaa3bce1557cde time=0xf076bcb342595537",
+      "sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435",
+      "sharpness avx2: st=0x286a120386410eec tv=0x43764069325e0d74 tv_tail=0x5cc12bd5f92825d5",
+      "py-contract [auto]: n=0x0903a8cd5d00e13d time=0xf076bcb342595537 frames=500",
+      "py-contract [auto] mosqito_tail: n=0xd6208c5d3656eecb time=0xf076bcb342595537",
+      "py-contract [auto] sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b",
+      "py-contract [scalar]: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500",
+      "py-contract [scalar] mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537",
+      "py-contract [scalar] sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486"
+    ],
+    "asserted_count": 2,
+    "asserted_equal": true,
+    "asserted_lines": [
+      "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+      "sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+    ]
+  },
+  {
+    "job": "py (macos-15)",
+    "job_id": "149279446697",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 4,
+    "hash_equal": true,
+    "hash_lines": [
+      "py-contract zero: n=0xb13bb763cc1ff3f4 (dump only, not asserted, on ('darwin', 'aarch64'))",
+      "py-contract mosqito_tail: n=0xf09a19cb35029e23 (dump only, not asserted, on ('darwin', 'aarch64'))",
+      "py-contract zero: n=0xb13bb763cc1ff3f4 (dump only, not asserted, on ('darwin', 'aarch64'))",
+      "py-contract sharpness: st=0x53172cb2126f1a2a tv=0xe74627c6e233285c tv_tail=0xbf87ae4d61f2b83c (dump only, not asserted, on ('darwin', 'aarch64'))"
+    ],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "py (ubuntu-24.04-arm)",
+    "job_id": "149279446705",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 4,
+    "hash_equal": true,
+    "hash_lines": [
+      "py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'aarch64'))",
+      "py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'aarch64'))",
+      "py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'aarch64'))",
+      "py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'aarch64'))"
+    ],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "test (macos-15)",
+    "job_id": "149279446739",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 6,
+    "hash_equal": true,
+    "hash_lines": [
+      "scalar: n=0xad804e7f580ccdb5 spec=0x047b421059a7402d time=0xf076bcb342595537",
+      "scalar mosqito_tail: n=0xab4ac9f07afb11c2 spec=0x31c23e22b8159487 time=0xf076bcb342595537",
+      "sharpness scalar: st=0x9b73795bfe1e8af7 tv=0x44af4988ab17daae tv_tail=0x08e1a883f34731ad",
+      "neon: n=0x90df4efbfe268d19 spec=0x9f40c6723376c993 time=0xf076bcb342595537",
+      "neon mosqito_tail: n=0xd2a67db166b393b3 spec=0x57141f2aa6a78bbd time=0xf076bcb342595537",
+      "sharpness neon: st=0x9b73795bfe1e8af7 tv=0x7e50db3957d7225f tv_tail=0x7f677af8aff3fc1d"
+    ],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "ffi (ubuntu-24.04-arm)",
+    "job_id": "149279446764",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "coverage-aarch64",
+    "job_id": "149279446792",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 6,
+    "hash_equal": true,
+    "hash_lines": [
+      "scalar: n=0x924db9f750987806 spec=0x703fab1a5ecb2d74 time=0xf076bcb342595537",
+      "scalar mosqito_tail: n=0xcc54d94d2033a5ea spec=0x4dcb1dda99efd42e time=0xf076bcb342595537",
+      "sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435",
+      "neon: n=0x4d03ad33f1b83dcf spec=0x1f03d0e7af6dd0da time=0xf076bcb342595537",
+      "neon mosqito_tail: n=0x3ddcf3034b61da04 spec=0x01eaa3bce1557cde time=0xf076bcb342595537",
+      "sharpness neon: st=0x286a120386410eec tv=0x43764069325e0d74 tv_tail=0x5cc12bd5f92825d5"
+    ],
+    "asserted_count": 2,
+    "asserted_equal": true,
+    "asserted_lines": [
+      "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"neon\", \"neon mosqito_tail\"]",
+      "sharpness hash gate: asserted [\"scalar\", \"neon\"]"
+    ]
+  },
+  {
+    "job": "py (windows-latest)",
+    "job_id": "149279446797",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 4,
+    "hash_equal": true,
+    "hash_lines": [
+      "py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))",
+      "py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))",
+      "py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))",
+      "py-contract sharpness: st=0x53172cb2126f1a2a tv=0x7a7fe9f871202ba8 tv_tail=0x90044d44db50fb92 (dump only, not asserted, on ('win32', 'x86_64'))"
+    ],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  },
+  {
+    "job": "arch",
+    "job_id": "149281181935",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 6,
+    "hash_equal": true,
+    "hash_lines": [
+      "scalar: n=0x924db9f750987806 spec=0x703fab1a5ecb2d74 time=0xf076bcb342595537",
+      "scalar mosqito_tail: n=0xcc54d94d2033a5ea spec=0x4dcb1dda99efd42e time=0xf076bcb342595537",
+      "avx2: n=0x4d03ad33f1b83dcf spec=0x1f03d0e7af6dd0da time=0xf076bcb342595537",
+      "avx2 mosqito_tail: n=0x3ddcf3034b61da04 spec=0x01eaa3bce1557cde time=0xf076bcb342595537",
+      "sharpness scalar: st=0x286a120386410eec tv=0xb0f9cf54f62c5293 tv_tail=0x2dcfe72dfcf50435",
+      "sharpness avx2: st=0x286a120386410eec tv=0x43764069325e0d74 tv_tail=0x5cc12bd5f92825d5"
+    ],
+    "asserted_count": 2,
+    "asserted_equal": true,
+    "asserted_lines": [
+      "hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]",
+      "sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+    ]
+  },
+  {
+    "job": "contracts",
+    "job_id": "149282338005",
+    "result": "success",
+    "checkout": [
+      "3a20b3e5a20635f5921b255048e21157a7330b49"
+    ],
+    "hash_count": 0,
+    "hash_equal": true,
+    "hash_lines": [],
+    "asserted_count": 0,
+    "asserted_equal": true,
+    "asserted_lines": []
+  }
+]

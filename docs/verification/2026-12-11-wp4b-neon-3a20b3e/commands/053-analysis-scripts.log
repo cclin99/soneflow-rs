@@ -1,0 +1,7 @@
+Commands run from acceptance workspace, PowerShell; Python subprocess runners preserve argv, cwd, child-only environment, exit and complete output.
+python tmp/audit.py: EXIT 0, P3 PASS, 64 raw hash lines / 60 unique per-job lines, 8 asserted lines.
+python tmp/local_checks.py: EXIT 0, all 15 child checks EXIT 0.
+python tmp/redlight.py: EXIT 0, original EXIT 0, scalar EXIT 101, AVX2 EXIT 101 (required outcomes).
+python tmp/static_checks.py: EXIT 0, coverage and mac provenance PASS.
+python tmp/lists_checks.py: EXIT 0, 10 comparisons PASS.
+python tmp/finish_evidence.py: EXIT 0, metrics and source integrity PASS.

@@ -1,0 +1,171 @@
+[
+  {
+    "command": [
+      "git",
+      "-C",
+      "e13-check",
+      "rev-parse",
+      "0c95d94^"
+    ],
+    "exit_code": 0,
+    "stdout": "8224c17b44b46a5b9ecbc0cea357babcb7d369ef\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "e13-check",
+      "diff",
+      "--name-status",
+      "8224c17",
+      "0c95d94"
+    ],
+    "exit_code": 0,
+    "stdout": "A\t.github/workflows/e13-nocapture.yml\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "e13-check",
+      "show",
+      "0c95d94:.github/workflows/e13-nocapture.yml"
+    ],
+    "exit_code": 0,
+    "stdout": "name: e13 nocapture (throwaway)\n\n# Throwaway probe: lives only on probe/wp4b-e13 and is deleted with it.\n# WP4b E1.3 numbers on C* = 8224c17: ci.yml runs the three end-to-end\n# NEON/AVX2-vs-scalar tests without --nocapture, so the max abs / max rel /\n# worst diff-to-tolerance lines are never printed. This runs exactly those\n# three tests with --nocapture, same profile and features as the ci.yml\n# `test` job (debug; simd_parity with --features internals as in its\n# internals list, the --lib test with default features). Product code is\n# not changed.\n\non:\n  push:\n    branches: [probe/wp4b-e13]\n\npermissions:\n  contents: read\n\njobs:\n  e13:\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-24.04-arm, macos-15, ubuntu-latest]\n    runs-on: ${{ matrix.os }}\n    env:\n      CARGO_TERM_COLOR: never\n    defaults:\n      run:\n        working-directory: soneflow\n        shell: bash\n    steps:\n      - uses: actions/checkout@v6\n      - name: require AVX2 on x86_64\n        if: runner.arch == 'X64'\n        run: echo \"REQUIRE_AVX2=1\" >> \"$GITHUB_ENV\"\n      - name: require NEON on aarch64\n        if: runner.arch == 'ARM64'\n        run: echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\"\n      - uses: dtolnay/rust-toolchain@stable\n      - name: identity\n        run: |\n          set -euo pipefail\n          git log -2 --format='%H %s'\n          rustc -Vv\n          uname -m\n          echo \"REQUIRE_NEON=${REQUIRE_NEON:-} REQUIRE_AVX2=${REQUIRE_AVX2:-}\"\n      - name: simd_parity end-to-end (stream and batch, N and N_specific)\n        run: |\n          set -euo pipefail\n          cargo test --features internals --test simd_parity -- --exact --nocapture --test-threads=1 \\\n            stream_simd_matches_scalar_end_to_end \\\n            batch_simd_matches_scalar_end_to_end 2>&1 | tee ../e13-simd_parity.log\n          grep -q 'test result: ok. 2 passed' ../e13-simd_parity.log\n      - name: lib stream specific loudness end-to-end\n        run: |\n          set -euo pipefail\n          cargo test --lib -- --exact --nocapture --test-threads=1 \\\n            zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end \\\n            2>&1 | tee ../e13-lib.log\n          grep -q 'test result: ok. 1 passed' ../e13-lib.log\n      - uses: actions/upload-artifact@v6\n        if: always()\n        with:\n          name: e13-${{ matrix.os }}\n          path: |\n            e13-simd_parity.log\n            e13-lib.log\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "diff",
+      "943c6f5",
+      "8224c17",
+      "--",
+      "soneflow/public-api.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "diff --git a/soneflow/public-api.txt b/soneflow/public-api.txt\nindex 64b521f..2d1adc3 100644\n--- a/soneflow/public-api.txt\n+++ b/soneflow/public-api.txt\n@@ -57,8 +57,10 @@ fn soneflow::loudness_zwtv\n fn soneflow::sharpness_din_st\n fn soneflow::sharpness_din_tv\n fn soneflow::simd::avx2_available\n+fn soneflow::simd::neon_available\n fn soneflow::simd::set_force_scalar\n fn soneflow::simd::use_avx2\n+fn soneflow::simd::use_neon\n fn soneflow::sone2phon\n fn soneflow::zwtv_out_frames\n impl soneflow::DiagnosticSnapshotV1: Clone\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "ls-tree",
+      "--name-only",
+      "8224c17",
+      ".github/workflows/"
+    ],
+    "exit_code": 0,
+    "stdout": ".github/workflows/bench-ab.yml\n.github/workflows/ci.yml\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "show",
+      "--stat",
+      "142b6cc"
+    ],
+    "exit_code": 0,
+    "stdout": "commit 142b6cc6f188531e669128f467fbb982bc0fd360\nAuthor: cclin99 <<EMAIL>>\nDate:   Mon Dec 7 22:20:47 2026 +0800\n\n    refactor(zwtv): name the internal backend flag simd instead of avx2\n    \n    The bool that picks this computation's SIMD backend was called avx2\n    throughout the stream and batch-checked stages. With a NEON backend\n    coming on aarch64 it means \"use this architecture's SIMD backend\", so\n    the parameters, struct fields (StageCtx, CtxNlHooks) and locals that\n    carry it are renamed to simd (use_avx2 locals to use_simd), together\n    with the tests that pass it. Rename only: no type, parameter order,\n    control flow, cfg gate or attribute changes. Names that mean AVX2\n    itself (the simd::use_avx2/avx2_available functions, the avx2 modules,\n    their kernels and types, the test counters) are unchanged.\n    \n    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n soneflow/src/zwtv/batch_checked/env_tests.rs  |  46 ++++----\n soneflow/src/zwtv/batch_checked/levels.rs     |   6 +-\n soneflow/src/zwtv/batch_checked/nl_unit.rs    |  18 +--\n soneflow/src/zwtv/batch_checked/nonlinear.rs  |   8 +-\n soneflow/src/zwtv/batch_checked/shared.rs     |   2 +-\n soneflow/src/zwtv/batch_checked/tests.rs      | 108 +++++++++---------\n soneflow/src/zwtv/stream/containment_tests.rs |  38 +++----\n soneflow/src/zwtv/stream/emitter.rs           |   4 +-\n soneflow/src/zwtv/stream/env_tests.rs         |  28 ++---\n soneflow/src/zwtv/stream/mod.rs               |   6 +-\n soneflow/src/zwtv/stream/nl_stage.rs          |   6 +-\n soneflow/src/zwtv/stream/reference.rs         |  10 +-\n soneflow/src/zwtv/stream/sharpness_tests.rs   |  86 +++++++-------\n soneflow/src/zwtv/stream/tests.rs             | 158 +++++++++++++-------------\n soneflow/src/zwtv/stream/tol_stage.rs         |  10 +-\n soneflow/src/zwtv/third_octave_levels/mod.rs  |   6 +-\n 16 files changed, 270 insertions(+), 270 deletions(-)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "show",
+      "65b0edd",
+      "--",
+      "soneflow/src/lib.rs",
+      "soneflow/src/simd/mod.rs",
+      "soneflow/public-api.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "commit 65b0eddacd9cde8cc4f1a0ca4b83ba2c80034893\nAuthor: cclin99 <<EMAIL>>\nDate:   Mon Dec 7 22:22:23 2026 +0800\n\n    feat(simd): add neon_available and use_neon (always false for now)\n    \n    Two public functions, symmetric with avx2_available and use_avx2:\n    neon_available reports whether the CPU supports NEON and use_neon\n    whether a computation starting now uses the NEON backend (available\n    and not forced scalar). The NEON backend is not enabled yet, so\n    neon_available returns false on every target, aarch64 included, and\n    nothing in the product calls either function; the run-time detection\n    and the dispatch come with the NEON kernels.\n    \n    The module and set_force_scalar docs now say the switch covers every\n    SIMD backend (AVX2+FMA on x86_64, NEON on aarch64). public-api.txt\n    gains the two functions and the api_boundary doctest names them.\n    \n    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\ndiff --git a/soneflow/public-api.txt b/soneflow/public-api.txt\nindex 64b521f..2d1adc3 100644\n--- a/soneflow/public-api.txt\n+++ b/soneflow/public-api.txt\n@@ -57,8 +57,10 @@ fn soneflow::loudness_zwtv\n fn soneflow::sharpness_din_st\n fn soneflow::sharpness_din_tv\n fn soneflow::simd::avx2_available\n+fn soneflow::simd::neon_available\n fn soneflow::simd::set_force_scalar\n fn soneflow::simd::use_avx2\n+fn soneflow::simd::use_neon\n fn soneflow::sone2phon\n fn soneflow::zwtv_out_frames\n impl soneflow::DiagnosticSnapshotV1: Clone\ndiff --git a/soneflow/src/lib.rs b/soneflow/src/lib.rs\nindex fbe2254..088786a 100644\n--- a/soneflow/src/lib.rs\n+++ b/soneflow/src/lib.rs\n@@ -47,7 +47,7 @@\n /// reach them through `soneflow::internals` (feature `internals`).\n ///\n /// ```\n-/// use soneflow::simd::{avx2_available, set_force_scalar, use_avx2};\n+/// use soneflow::simd::{avx2_available, neon_available, set_force_scalar, use_avx2, use_neon};\n /// use soneflow::{loudness_zwst, loudness_zwtv, ZwtvStream};\n /// ```\n ///\ndiff --git a/soneflow/src/simd/mod.rs b/soneflow/src/simd/mod.rs\nindex f14d2d1..12acaa2 100644\n--- a/soneflow/src/simd/mod.rs\n+++ b/soneflow/src/simd/mod.rs\n@@ -1,8 +1,13 @@\n-//! Runtime choice between the AVX2+FMA and the scalar backend.\n+//! Runtime choice between a SIMD backend and the scalar backend.\n //!\n-//! Both backends give the same results within the documented tolerances; the\n-//! scalar one is the fallback on CPUs without AVX2 and FMA. Forcing it lets a\n-//! caller test or benchmark the fallback on any machine.\n+//! The SIMD backends are AVX2+FMA on x86_64 and NEON on aarch64. The NEON\n+//! backend is not enabled yet: until it is, [`neon_available`] always returns\n+//! `false` and aarch64 runs the scalar backend.\n+//!\n+//! The AVX2+FMA and scalar backends give the same results within the\n+//! documented tolerances; the scalar one is the fallback on CPUs without the\n+//! SIMD backend's features. Forcing it lets a caller test or benchmark the\n+//! fallback on any machine.\n \n use std::sync::atomic::{AtomicBool, Ordering};\n \n@@ -22,9 +27,21 @@ pub fn avx2_available() -> bool {\n     }\n }\n \n+/// Whether this CPU supports NEON (detected at run time). Always `false` on\n+/// targets other than aarch64. The NEON backend is not enabled yet, so this\n+/// currently returns `false` on aarch64 too.\n+#[inline]\n+pub fn neon_available() -> bool {\n+    false\n+}\n+\n /// Force the scalar backend for the whole process (`true`), or return to\n /// automatic selection (`false`).\n ///\n+/// The setting covers every SIMD backend: AVX2+FMA on x86_64 and NEON on\n+/// aarch64 ([`use_avx2`] and [`use_neon`] both return `false` while it is\n+/// set).\n+///\n /// Batch functions read the setting when they start; a `ZwtvStream` reads it\n /// once, in `ZwtvStream::new`, and keeps that backend. Changing it while\n /// another thread is inside a call affects only later calls.\n@@ -38,3 +55,10 @@ pub fn set_force_scalar(value: bool) {\n pub fn use_avx2() -> bool {\n     avx2_available() && !FORCE_SCALAR.load(Ordering::Relaxed)\n }\n+\n+/// Whether a computation starting now uses the NEON backend:\n+/// [`neon_available`] and not forced scalar by [`set_force_scalar`].\n+#[inline]\n+pub fn use_neon() -> bool {\n+    neon_available() && !FORCE_SCALAR.load(Ordering::Relaxed)\n+}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "merge-base",
+      "--is-ancestor",
+      "623844d",
+      "8224c17"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "diff",
+      "deedc3d",
+      "8224c17",
+      "--",
+      "README.md",
+      "README.zh-TW.md",
+      "CHANGELOG.md",
+      "docs/BEHAVIOUR-CONTRACTS.md",
+      "docs/BEHAVIOUR-CONTRACTS.zh-TW.md",
+      "docs/ROADMAP.md",
+      "docs/ROADMAP.zh-TW.md",
+      "soneflow/Cargo.toml",
+      "soneflow/src/lib.rs",
+      "soneflow/src/internals.rs",
+      "soneflow/tests/hash_gate.rs",
+      "soneflow-py/tests/test_smoke.py",
+      "soneflow-py/tests/test_sharpness.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "diff",
+      "03e2d6c",
+      "8224c17",
+      "--",
+      "soneflow/src/zwtv/batch_checked/mod.rs"
+    ],
+    "exit_code": 0,
+    "stdout": "diff --git a/soneflow/src/zwtv/batch_checked/mod.rs b/soneflow/src/zwtv/batch_checked/mod.rs\nindex 3005371..221b251 100644\n--- a/soneflow/src/zwtv/batch_checked/mod.rs\n+++ b/soneflow/src/zwtv/batch_checked/mod.rs\n@@ -33,4 +33,6 @@ use {nonlinear::nonlinear, validate::validate_slopes};\n #[cfg(test)]\n mod env_tests;\n #[cfg(test)]\n+mod lane_path_tests;\n+#[cfg(test)]\n mod tests;\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "diff",
+      "943c6f5",
+      "8224c17",
+      "--",
+      "soneflow-ffi/src",
+      "soneflow-ffi/include",
+      "soneflow/src/error.rs"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

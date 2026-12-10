@@ -1,0 +1,18 @@
+--- baseline
++++ candidate
+@@ -1,9 +1,8 @@
+ fn c5_cold_boundary_routes_fault_vector() {
+-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
+-            return;
+-        }
+-        unsafe {
+-            let value = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::INFINITY);
+-            assert_eq!(check_lanes(value, false), Err((0, DomainFault::NonFinite)));
+-        }
+-    }+    if !require_simd_or_skip("c5_cold_boundary_routes_fault_vector") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    let result = unsafe { check_lanes_of([f64::INFINITY, 0.0, 0.0, 0.0], false) };
++    assert_eq!(result, Err((0, DomainFault::NonFinite)));
++}

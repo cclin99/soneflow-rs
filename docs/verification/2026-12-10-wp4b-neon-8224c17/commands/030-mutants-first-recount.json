@@ -1,0 +1,16 @@
+{
+  "cwd": "<WORK_DIR>",
+  "command": "python inputs\\mutants\\g-mutants-48444368127\\libonly_recount.py inputs\\mutants\\g-mutants-48444368127 tmp\\mutants-first-recount.json; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "start": "2026-12-10T23:01:48.2837365+08:00",
+  "tail": [
+    "outcome counts {'CaughtMutant': 60, 'Unviable': 4, 'MissedMutant': 28}",
+    "caught 60 lib-only 43 caught by integration 17",
+    "lib failed per mutant min/max/sum 1 21 228",
+    "integ bins per mutant [21] integ passed per mutant [87]",
+    "hash_gate per mutant [\"('ok', 1, 0)\"]",
+    "distinct catching lib tests 33"
+  ],
+  "name": "030-mutants-first-recount",
+  "end": "2026-12-10T23:01:48.9039652+08:00"
+}

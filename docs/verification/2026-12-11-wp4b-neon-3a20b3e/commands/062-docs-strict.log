@@ -1,0 +1,5 @@
+COMMAND: python tools/redact_paths.py --check --strict docs
+CWD: <REPO>
+EXIT: 0
+
+clean

@@ -1,0 +1,11 @@
+{
+  "cwd": "<WORK_DIR>",
+  "command": "git -C e13-check diff --name-status 8224c17 0c95d94; exit $LASTEXITCODE",
+  "exit_code": 128,
+  "start": "2026-12-10T23:01:51.0948716+08:00",
+  "tail": [
+    "fatal: cannot change to 'e13-check': No such file or directory"
+  ],
+  "name": "035-e13-diff",
+  "end": "2026-12-10T23:01:51.5726553+08:00"
+}

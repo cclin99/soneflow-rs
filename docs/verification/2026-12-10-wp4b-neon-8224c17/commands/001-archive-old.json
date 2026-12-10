@@ -1,0 +1,9 @@
+{
+  "tail": [],
+  "start": "2026-12-10T21:52:29.6013339+08:00",
+  "command": "git -C repo archive --format=tar --output=..\\perf-old.tar 943c6f5; exit $LASTEXITCODE",
+  "name": "001-archive-old",
+  "cwd": "<WORK_DIR>",
+  "exit_code": 0,
+  "end": "2026-12-10T21:52:30.4362356+08:00"
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "test": "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+    "test (ubuntu-24.04-arm)": [
+      554
+    ],
+    "coverage-aarch64": [
+      602
+    ]
+  },
+  {
+    "test": "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+    "test (ubuntu-24.04-arm)": [
+      520
+    ],
+    "coverage-aarch64": [
+      569
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "test (ubuntu-24.04-arm)": [
+      566
+    ],
+    "coverage-aarch64": [
+      614
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "test (ubuntu-24.04-arm)": [
+      588
+    ],
+    "coverage-aarch64": [
+      618
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::nl_checked_frame_fault_reports_lane_3_of_group_8",
+    "test (ubuntu-24.04-arm)": [
+      555
+    ],
+    "coverage-aarch64": [
+      603
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "test (ubuntu-24.04-arm)": [
+      556
+    ],
+    "coverage-aarch64": [
+      604
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+    "test (ubuntu-24.04-arm)": [
+      558
+    ],
+    "coverage-aarch64": [
+      605
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::nl_unqualified_caller_keeps_stolen_units_checked",
+    "test (ubuntu-24.04-arm)": [
+      567
+    ],
+    "coverage-aarch64": [
+      617
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+    "test (ubuntu-24.04-arm)": [
+      559
+    ],
+    "coverage-aarch64": [
+      607
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame",
+    "test (ubuntu-24.04-arm)": [
+      560
+    ],
+    "coverage-aarch64": [
+      608
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+    "test (ubuntu-24.04-arm)": [
+      561
+    ],
+    "coverage-aarch64": [
+      609
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6",
+    "test (ubuntu-24.04-arm)": [
+      562
+    ],
+    "coverage-aarch64": [
+      610
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6",
+    "test (ubuntu-24.04-arm)": [
+      563
+    ],
+    "coverage-aarch64": [
+      611
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+    "test (ubuntu-24.04-arm)": [
+      569
+    ],
+    "coverage-aarch64": [
+      615
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+    "test (ubuntu-24.04-arm)": [
+      590
+    ],
+    "coverage-aarch64": [
+      637
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "test (ubuntu-24.04-arm)": [
+      597
+    ],
+    "coverage-aarch64": [
+      639
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "test (ubuntu-24.04-arm)": [
+      570
+    ],
+    "coverage-aarch64": [
+      636
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl",
+    "test (ubuntu-24.04-arm)": [
+      571
+    ],
+    "coverage-aarch64": [
+      619
+    ]
+  },
+  {
+    "test": "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "test (ubuntu-24.04-arm)": [
+      572
+    ],
+    "coverage-aarch64": [
+      620
+    ]
+  },
+  {
+    "test": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "test (ubuntu-24.04-arm)": [
+      580
+    ],
+    "coverage-aarch64": [
+      628
+    ]
+  },
+  {
+    "test": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+    "test (ubuntu-24.04-arm)": [
+      581
+    ],
+    "coverage-aarch64": [
+      629
+    ]
+  },
+  {
+    "test": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits",
+    "test (ubuntu-24.04-arm)": [
+      582
+    ],
+    "coverage-aarch64": [
+      630
+    ]
+  },
+  {
+    "test": "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "test (ubuntu-24.04-arm)": [
+      631
+    ],
+    "coverage-aarch64": [
+      678
+    ]
+  },
+  {
+    "test": "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+    "test (ubuntu-24.04-arm)": [
+      592
+    ],
+    "coverage-aarch64": [
+      640
+    ]
+  },
+  {
+    "test": "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+    "test (ubuntu-24.04-arm)": [
+      594
+    ],
+    "coverage-aarch64": [
+      642
+    ]
+  },
+  {
+    "test": "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+    "test (ubuntu-24.04-arm)": [
+      596
+    ],
+    "coverage-aarch64": [
+      644
+    ]
+  },
+  {
+    "test": "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+    "test (ubuntu-24.04-arm)": [
+      618
+    ],
+    "coverage-aarch64": [
+      666
+    ]
+  },
+  {
+    "test": "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+    "test (ubuntu-24.04-arm)": [
+      620
+    ],
+    "coverage-aarch64": [
+      672
+    ]
+  },
+  {
+    "test": "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+    "test (ubuntu-24.04-arm)": [
+      627
+    ],
+    "coverage-aarch64": [
+      675
+    ]
+  },
+  {
+    "test": "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+    "test (ubuntu-24.04-arm)": [
+      630
+    ],
+    "coverage-aarch64": [
+      679
+    ]
+  },
+  {
+    "test": "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "test (ubuntu-24.04-arm)": [
+      657
+    ],
+    "coverage-aarch64": [
+      705
+    ]
+  },
+  {
+    "test": "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "test (ubuntu-24.04-arm)": [
+      634
+    ],
+    "coverage-aarch64": [
+      682
+    ]
+  },
+  {
+    "test": "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "test (ubuntu-24.04-arm)": [
+      641
+    ],
+    "coverage-aarch64": [
+      686
+    ]
+  },
+  {
+    "test": "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "test (ubuntu-24.04-arm)": [
+      639
+    ],
+    "coverage-aarch64": [
+      687
+    ]
+  },
+  {
+    "test": "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+    "test (ubuntu-24.04-arm)": [
+      640
+    ],
+    "coverage-aarch64": [
+      688
+    ]
+  },
+  {
+    "test": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "test (ubuntu-24.04-arm)": [
+      648
+    ],
+    "coverage-aarch64": [
+      696
+    ]
+  },
+  {
+    "test": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "test (ubuntu-24.04-arm)": [
+      649
+    ],
+    "coverage-aarch64": [
+      697
+    ]
+  },
+  {
+    "test": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "test (ubuntu-24.04-arm)": [
+      650
+    ],
+    "coverage-aarch64": [
+      698
+    ]
+  },
+  {
+    "test": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "test (ubuntu-24.04-arm)": [
+      651
+    ],
+    "coverage-aarch64": [
+      699
+    ]
+  },
+  {
+    "test": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "test (ubuntu-24.04-arm)": [
+      652
+    ],
+    "coverage-aarch64": [
+      700
+    ]
+  },
+  {
+    "test": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields",
+    "test (ubuntu-24.04-arm)": [
+      653
+    ],
+    "coverage-aarch64": [
+      701
+    ]
+  },
+  {
+    "test": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits",
+    "test (ubuntu-24.04-arm)": [
+      654
+    ],
+    "coverage-aarch64": [
+      702
+    ]
+  }
+]

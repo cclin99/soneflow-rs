@@ -1,0 +1,29 @@
+[
+  {
+    "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+    "function": "levels_cold_replay_reconstruct",
+    "line": 231,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_cold_replay_reconstruct",
+    "line": 223,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/levels.rs",
+    "function": "levels_scalar_cold_replay_reconstruct",
+    "line": 171,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  }
+]

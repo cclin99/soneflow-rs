@@ -1,0 +1,105 @@
+{
+  "source": "inputs/mutants/g3b-48549374876/job-149161954281.log",
+  "lines": [
+    {
+      "line": 235,
+      "text": "2026-12-10T12:48:21.8663560Z   stable-aarch64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)"
+    },
+    {
+      "line": 252,
+      "text": "2026-12-10T12:48:21.9604810Z   stable-aarch64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)"
+    },
+    {
+      "line": 334,
+      "text": "2026-12-10T12:48:22.5466890Z rustc 1.100.1 (20ddd0171 2026-11-25)"
+    },
+    {
+      "line": 338,
+      "text": "2026-12-10T12:48:22.5469600Z host: aarch64-apple-darwin"
+    },
+    {
+      "line": 372,
+      "text": "2026-12-10T12:48:22.6068270Z 943c6f5 docs: independent acceptance of the stage-1 CI guards (five rounds)"
+    },
+    {
+      "line": 373,
+      "text": "2026-12-10T12:48:22.6184870Z Preparing worktree (detached HEAD 943c6f5)"
+    },
+    {
+      "line": 410,
+      "text": "2026-12-10T12:48:24.0764940Z HEAD is now at 943c6f5 docs: independent acceptance of the stage-1 CI guards (five rounds)"
+    },
+    {
+      "line": 516,
+      "text": "2026-12-10T12:48:47.6076960Z    Compiling soneflow v0.4.0 (/Users/runner/work/soneflow-rs/soneflow-rs/wt-943c6f5fc21cf756eb212692c26515f090a1fcee/soneflow)"
+    },
+    {
+      "line": 521,
+      "text": "2026-12-10T12:48:51.3364950Z    Compiling soneflow v0.4.0 (/Users/runner/work/soneflow-rs/soneflow-rs/wt-943c6f5fc21cf756eb212692c26515f090a1fcee/soneflow)"
+    },
+    {
+      "line": 526,
+      "text": "2026-12-10T12:48:55.2683220Z 8224c17 test: cover the 26 missed NEON mutants of the E1.11 run"
+    },
+    {
+      "line": 527,
+      "text": "2026-12-10T12:48:55.2753370Z Preparing worktree (detached HEAD 8224c17)"
+    },
+    {
+      "line": 591,
+      "text": "2026-12-10T12:48:57.6599310Z HEAD is now at 8224c17 test: cover the 26 missed NEON mutants of the E1.11 run"
+    },
+    {
+      "line": 645,
+      "text": "2026-12-10T12:49:17.3230600Z    Compiling soneflow v0.4.0 (/Users/runner/work/soneflow-rs/soneflow-rs/wt-8224c17b44b46a5b9ecbc0cea357babcb7d369ef/soneflow)"
+    },
+    {
+      "line": 650,
+      "text": "2026-12-10T12:49:21.5279220Z    Compiling soneflow v0.4.0 (/Users/runner/work/soneflow-rs/soneflow-rs/wt-8224c17b44b46a5b9ecbc0cea357babcb7d369ef/soneflow)"
+    },
+    {
+      "line": 655,
+      "text": "2026-12-10T12:49:25.6230440Z        0 lib-lists/8224c17b44b46a5b9ecbc0cea357babcb7d369ef-default-ignored.txt"
+    },
+    {
+      "line": 656,
+      "text": "2026-12-10T12:49:25.6232980Z      201 lib-lists/8224c17b44b46a5b9ecbc0cea357babcb7d369ef-default.txt"
+    },
+    {
+      "line": 657,
+      "text": "2026-12-10T12:49:25.6234630Z        0 lib-lists/8224c17b44b46a5b9ecbc0cea357babcb7d369ef-internals-ignored.txt"
+    },
+    {
+      "line": 658,
+      "text": "2026-12-10T12:49:25.6236340Z      201 lib-lists/8224c17b44b46a5b9ecbc0cea357babcb7d369ef-internals.txt"
+    },
+    {
+      "line": 659,
+      "text": "2026-12-10T12:49:25.6244210Z        0 lib-lists/943c6f5fc21cf756eb212692c26515f090a1fcee-default-ignored.txt"
+    },
+    {
+      "line": 660,
+      "text": "2026-12-10T12:49:25.6246170Z      173 lib-lists/943c6f5fc21cf756eb212692c26515f090a1fcee-default.txt"
+    },
+    {
+      "line": 661,
+      "text": "2026-12-10T12:49:25.6248330Z        0 lib-lists/943c6f5fc21cf756eb212692c26515f090a1fcee-internals-ignored.txt"
+    },
+    {
+      "line": 662,
+      "text": "2026-12-10T12:49:25.6249800Z      173 lib-lists/943c6f5fc21cf756eb212692c26515f090a1fcee-internals.txt"
+    },
+    {
+      "line": 664,
+      "text": "2026-12-10T12:49:25.6561120Z rustc 1.100.1 (20ddd0171 2026-11-25)"
+    },
+    {
+      "line": 668,
+      "text": "2026-12-10T12:49:25.6574240Z host: aarch64-apple-darwin"
+    },
+    {
+      "line": 671,
+      "text": "2026-12-10T12:49:25.6620950Z arm64"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "end": "2026-12-10T23:16:29.4241413+08:00",
+  "name": "050-inputs-final",
+  "start": "2026-12-10T23:16:27.9555982+08:00",
+  "command": "python tmp/verify_inputs.py",
+  "tail": [
+    "PASS: all 1061 inputs match; manifest 583e3868069c1087842709e362282968517cd7d1b02537ef86b3cd9191a1a318"
+  ],
+  "cwd": "<WORK_DIR>"
+}

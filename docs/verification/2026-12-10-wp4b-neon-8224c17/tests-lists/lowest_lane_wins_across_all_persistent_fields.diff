@@ -1,0 +1,32 @@
+--- baseline
++++ candidate
+@@ -1,15 +1,16 @@
+ fn lowest_lane_wins_across_all_persistent_fields() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            let mut state = TolGroupState::new(0);
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
+-            state.z1[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::INFINITY);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
+-            state.reset();
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
+-            state.sm[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, -1.0, 0.0);
+-            assert_eq!(state.validate_numeric(), Err((1, DomainFault::Negative)));
+-        }
+-    }+    if !require_simd_or_skip("lowest_lane_wins_across_all_persistent_fields") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = TolGroupState::new(0);
++        state.set_field_lanes(Z0_0, [0.0, 0.0, 0.0, f64::NAN]);
++        state.set_field_lanes(Z1_2, [f64::INFINITY, 0.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
++        state.reset();
++        state.set_field_lanes(Z0_0, [0.0, 0.0, 0.0, f64::NAN]);
++        state.set_field_lanes(SM_2, [0.0, -1.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((1, DomainFault::Negative)));
++    }
++}

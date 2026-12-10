@@ -1,0 +1,11 @@
+{
+  "end": "2026-12-10T23:10:56.0408393+08:00",
+  "start": "2026-12-10T23:10:55.2913773+08:00",
+  "cwd": "<WORK_DIR>",
+  "command": "python tmp/audit_final.py",
+  "tail": [
+    "Current gate evidence groups: 142 ; Rust/Python old/new constants equal; historical reports hashed; E2.2 both orders confirmed."
+  ],
+  "exit_code": 0,
+  "name": "044-final-audit"
+}

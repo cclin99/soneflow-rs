@@ -1,8 +1,8 @@
 {"id": "commits", "cwd": "<WORK_DIR>\\repo", "argv": ["git", "log", "--format=fuller", "b71c7cc..16425cc"], "env": {"CARGO_TARGET_DIR": "<WORK_DIR>\\tmp\\target-candidate"}, "started": "2026-12-09T23:42:36.750374", "expected_exit": 0}
 commit 16425cc266e31c6804b55827d0357fda22ca85d7
-Author:     cclin99 <cclin777@gmail.com>
+Author:     cclin99 <<EMAIL>>
 AuthorDate: Wed Dec 9 23:12:49 2026 +0800
-Commit:     cclin99 <cclin777@gmail.com>
+Commit:     cclin99 <<EMAIL>>
 CommitDate: Wed Dec 9 23:12:49 2026 +0800
 
     bench: label the automatic backend neon on aarch64
@@ -15,9 +15,9 @@ CommitDate: Wed Dec 9 23:12:49 2026 +0800
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 commit 76b39525e03cd85f3940f0c21770f1a04f9fd014
-Author:     cclin99 <cclin777@gmail.com>
+Author:     cclin99 <<EMAIL>>
 AuthorDate: Wed Dec 9 23:12:28 2026 +0800
-Commit:     cclin99 <cclin777@gmail.com>
+Commit:     cclin99 <<EMAIL>>
 CommitDate: Wed Dec 9 23:12:28 2026 +0800
 
     test(py): freeze the Linux aarch64 NEON contract hashes, keep scalar as proof
@@ -37,9 +37,9 @@ CommitDate: Wed Dec 9 23:12:28 2026 +0800
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 commit 98f03e76cf649586d14f5d359f6aa2c4e047d249
-Author:     cclin99 <cclin777@gmail.com>
+Author:     cclin99 <<EMAIL>>
 AuthorDate: Wed Dec 9 23:10:38 2026 +0800
-Commit:     cclin99 <cclin777@gmail.com>
+Commit:     cclin99 <<EMAIL>>
 CommitDate: Wed Dec 9 23:10:38 2026 +0800
 
     test(hash_gate): freeze and assert the Linux aarch64 NEON hashes

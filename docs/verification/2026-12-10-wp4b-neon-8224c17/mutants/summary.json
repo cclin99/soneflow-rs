@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "first": {
+      "CaughtMutant": 60,
+      "Unviable": 4,
+      "MissedMutant": 28
+    },
+    "second": {
+      "CaughtMutant": 26
+    }
+  },
+  "equivalent_remaining": [
+    "simd/mod.rs:34:5: replace neon_available -> bool with true",
+    "zwtv/batch_checked/neon.rs:107:31: replace < with <= in levels_fast"
+  ],
+  "scope_exact": true,
+  "first_lib_only": 43,
+  "second_lib_only": 26,
+  "catching_tests": 42
+}

@@ -1,0 +1,12 @@
+{
+  "start": "2026-12-10T23:02:01.2211294+08:00",
+  "exit_code": 0,
+  "name": "032b-e13-clone-elevated",
+  "tail": [
+    "Cloning into 'e13-check'...",
+    "done."
+  ],
+  "end": "2026-12-10T23:02:01.8720020+08:00",
+  "cwd": "<WORK_DIR>",
+  "command": "git clone --no-checkout repo e13-check; exit $LASTEXITCODE"
+}

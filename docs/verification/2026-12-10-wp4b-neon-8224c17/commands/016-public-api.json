@@ -1,0 +1,11 @@
+{
+  "name": "016-public-api",
+  "tail": [
+    "public_api: ok (299 lines)"
+  ],
+  "command": "python tools/public_api.py --check --doc-dir <WORK_DIR>\\target-check-new\\doc\\soneflow; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "start": "2026-12-10T23:10:32.0277827+08:00",
+  "end": "2026-12-10T23:10:32.7887546+08:00",
+  "cwd": "<WORK_DIR>\\repo"
+}

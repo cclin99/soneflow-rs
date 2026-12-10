@@ -1,0 +1,11 @@
+{
+  "cwd": "<WORK_DIR>",
+  "end": "2026-12-10T23:04:14.0395641+08:00",
+  "tail": [
+    "E1.3: 24 metric rows; probe exact. E1.12: 86 reported functions; coverage/gate-failures.json is authoritative. Mutants: {'first': {'CaughtMutant': 60, 'Unviable': 4, 'MissedMutant': 28}, 'second': {'CaughtMutant': 26}} ;42 catching tests confirmed. E2.4 raw validation:60 arms."
+  ],
+  "name": "040c-artifact-audit",
+  "exit_code": 0,
+  "start": "2026-12-10T23:04:12.7121685+08:00",
+  "command": "python tmp\\audit_artifacts.py; exit $LASTEXITCODE"
+}

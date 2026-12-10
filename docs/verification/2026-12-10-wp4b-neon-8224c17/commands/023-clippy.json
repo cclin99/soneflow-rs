@@ -1,0 +1,12 @@
+{
+  "name": "023-clippy",
+  "tail": [
+    "    Checking soneflow v0.4.0 (<WORK_DIR>\\repo\\soneflow)",
+    "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.75s"
+  ],
+  "command": "$env:CARGO_TARGET_DIR=\"<WORK_DIR>\\target-check-new\"; cargo clippy -p soneflow --all-targets --features internals --target aarch64-unknown-linux-gnu -- -D warnings; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "start": "2026-12-10T23:13:46.3965570+08:00",
+  "end": "2026-12-10T23:13:49.6900447+08:00",
+  "cwd": "<WORK_DIR>\\repo"
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-c",
+    "import hashlib,pathlib;h=hashlib.sha256(pathlib.Path('../ASTRA-BRIEF-G.md').read_bytes()).hexdigest();print(h);assert h=='9c360301c2ae790ff7911b494c07b30d0df8b5bfe06513ea710a0239c66eeca8'"
+  ],
+  "cwd": "<WORKSPACE>/repo",
+  "start": "2026-12-10T23:19:53.383722+08:00",
+  "end": "2026-12-10T23:19:53.449950+08:00",
+  "exit_code": 0,
+  "tail": [
+    "9c360301c2ae790ff7911b494c07b30d0df8b5bfe06513ea710a0239c66eeca8"
+  ]
+}

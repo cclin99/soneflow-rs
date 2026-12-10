@@ -1,0 +1,1041 @@
+{
+ "lo": [
+  {
+   "m": "soneflow/src/numeric_guard.rs:85:5: replace lanes_valid -> bool with true",
+   "lib": [
+    "FAILED",
+    171,
+    21
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+    "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+    "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+    "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/numeric_guard.rs:85:5: replace lanes_valid -> bool with false",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr"
+   ]
+  },
+  {
+   "m": "soneflow/src/numeric_guard.rs:90:67: replace == with != in lanes_valid",
+   "lib": [
+    "FAILED",
+    171,
+    21
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+    "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+    "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+    "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/numeric_guard.rs:90:35: replace | with & in lanes_valid",
+   "lib": [
+    "FAILED",
+    175,
+    17
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+    "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+    "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/numeric_guard.rs:90:35: replace | with ^ in lanes_valid",
+   "lib": [
+    "FAILED",
+    185,
+    7
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:29:44: replace * with + in levels_checked",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:30:27: replace == with != in levels_checked",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:30:14: replace % with / in levels_checked",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:30:14: replace % with + in levels_checked",
+   "lib": [
+    "FAILED",
+    189,
+    3
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:34:20: delete ! in levels_checked",
+   "lib": [
+    "FAILED",
+    187,
+    5
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:37:26: replace * with + in levels_checked",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:37:26: replace * with / in levels_checked",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:37:34: replace / with % in levels_checked",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:91:31: replace |= with &= in levels_fast",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:107:35: replace || with && in levels_fast",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:107:31: replace < with == in levels_fast",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:107:31: replace < with > in levels_fast",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:505:9: replace <impl NlUnit for NeonGroup<'_>>::frames -> usize with 0",
+   "lib": [
+    "FAILED",
+    188,
+    4
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+    "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:505:9: replace <impl NlUnit for NeonGroup<'_>>::frames -> usize with 1",
+   "lib": [
+    "FAILED",
+    188,
+    4
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+    "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:509:9: replace <impl NlUnit for NeonGroup<'_>>::is_entry_valid -> bool with true",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:520:9: replace <impl NlUnit for NeonGroup<'_>>::advance with ()",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+    "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:532:9: replace <impl NlUnit for NeonGroup<'_>>::advance_checked -> Result<(), Fault> with Ok(())",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:544:9: replace <impl NlUnit for NeonGroup<'_>>::entry_fallback -> Result<(), Fault> with Ok(())",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:97:5: replace check_core_lanes -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+   "lib": [
+    "FAILED",
+    185,
+    7
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+    "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:113:9: replace NlGroupState::numeric_reason_mask -> u32 with 0",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:113:9: replace NlGroupState::numeric_reason_mask -> u32 with 1",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:119:26: replace |= with &= in NlGroupState::numeric_reason_mask",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:163:9: replace NlGroupState::validate_numeric -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+   "lib": [
+    "FAILED",
+    185,
+    7
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+    "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:176:9: replace NlGroupState::is_entry_valid -> bool with true",
+   "lib": [
+    "FAILED",
+    189,
+    3
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:177:50: replace && with || in NlGroupState::is_entry_valid",
+   "lib": [
+    "FAILED",
+    189,
+    3
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:221:18: replace == with != in NlGroupState::advance_frame_checked",
+   "lib": [
+    "FAILED",
+    184,
+    8
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits",
+    "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+    "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+    "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+    "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:162:9: replace F64x4::lanes_valid -> bool with true",
+   "lib": [
+    "FAILED",
+    173,
+    19
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+    "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+    "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+    "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+    "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:225:5: replace check_lanes -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+   "lib": [
+    "FAILED",
+    178,
+    14
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:238:5: replace check_lanes_slow -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+   "lib": [
+    "FAILED",
+    178,
+    14
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:241:12: delete ! in check_lanes_slow",
+   "lib": [
+    "FAILED",
+    184,
+    8
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+    "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:256:9: replace TolGroupState::numeric_reason_mask -> u32 with 0",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:256:9: replace TolGroupState::numeric_reason_mask -> u32 with 1",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:267:20: delete ! in TolGroupState::numeric_reason_mask",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:268:26: replace |= with &= in TolGroupState::numeric_reason_mask",
+   "lib": [
+    "FAILED",
+    191,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:271:30: replace |= with &= in TolGroupState::numeric_reason_mask",
+   "lib": [
+    "FAILED",
+    190,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:286:9: replace TolGroupState::validate_numeric -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+   "lib": [
+    "FAILED",
+    182,
+    10
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+    "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+    "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+    "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+    "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+    "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+    "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:315:30: delete - in TolGroupState::advance_checked",
+   "lib": [
+    "FAILED",
+    184,
+    8
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+    "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+    "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+    "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:316:25: delete - in TolGroupState::advance_checked",
+   "lib": [
+    "FAILED",
+    184,
+    8
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+    "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+    "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+    "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+    "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+    "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+    "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+    "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits"
+   ]
+  }
+ ],
+ "names": [
+  "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+  "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+  "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+  "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+  "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+  "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+  "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+  "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+  "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl",
+  "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+  "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+  "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+  "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits",
+  "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+  "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+  "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+  "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once",
+  "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+  "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+  "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+  "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+  "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+  "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+  "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+  "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+  "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+  "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+  "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+  "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+  "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+  "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+  "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields",
+  "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits"
+ ]
+}

@@ -1,0 +1,4 @@
+COMMAND: python tmp/finalize.py (delivery integrity phase)
+CWD: <WORK_DIR>
+EXIT: 0
+UTF-8/LF text only; no NUL/binary/non-UTF-8 files. No CRLF files; .gitattributes -text not required. All file formats individually decoded and examined. SHA256SUMS.json excludes itself and hashes final post-redaction bytes.

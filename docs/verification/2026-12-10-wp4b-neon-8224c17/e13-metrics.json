@@ -1,0 +1,242 @@
+[
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "batch",
+    "output": "n",
+    "signal": "bursts",
+    "max_abs": 3.082e-13,
+    "max_rel": 5.251e-14,
+    "worst_ratio": 0.000524,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "batch",
+    "output": "n_specific",
+    "signal": "bursts",
+    "max_abs": 3.512e-13,
+    "max_rel": 7.742e-11,
+    "worst_ratio": 0.07208,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "batch",
+    "output": "n",
+    "signal": "onset",
+    "max_abs": 1.812e-13,
+    "max_rel": 7.892e-15,
+    "worst_ratio": 7.888e-05,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "batch",
+    "output": "n_specific",
+    "signal": "onset",
+    "max_abs": 4.53e-14,
+    "max_rel": 9.414e-13,
+    "worst_ratio": 0.006271,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "stream",
+    "output": "n",
+    "signal": "bursts",
+    "max_abs": 3.082e-13,
+    "max_rel": 5.251e-14,
+    "worst_ratio": 0.000524,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "stream",
+    "output": "n",
+    "signal": "onset",
+    "max_abs": 1.812e-13,
+    "max_rel": 7.892e-15,
+    "worst_ratio": 7.888e-05,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "stream",
+    "output": "n_specific",
+    "signal": "bursts",
+    "max_abs": 3.512e-13,
+    "max_rel": 7.742e-11,
+    "worst_ratio": 0.07208,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-lib.log"
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "mode": "stream",
+    "output": "n_specific",
+    "signal": "onset",
+    "max_abs": 4.53e-14,
+    "max_rel": 9.414e-13,
+    "worst_ratio": 0.006271,
+    "source": "inputs/e13-48558510837/e13-ubuntu-24.04-arm/e13-lib.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "batch",
+    "output": "n",
+    "signal": "bursts",
+    "max_abs": 3.082e-13,
+    "max_rel": 5.251e-14,
+    "worst_ratio": 0.000524,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-simd_parity.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "batch",
+    "output": "n_specific",
+    "signal": "bursts",
+    "max_abs": 3.512e-13,
+    "max_rel": 7.742e-11,
+    "worst_ratio": 0.07208,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-simd_parity.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "batch",
+    "output": "n",
+    "signal": "onset",
+    "max_abs": 1.812e-13,
+    "max_rel": 7.892e-15,
+    "worst_ratio": 7.888e-05,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-simd_parity.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "batch",
+    "output": "n_specific",
+    "signal": "onset",
+    "max_abs": 4.974e-14,
+    "max_rel": 1.448e-12,
+    "worst_ratio": 0.006125,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-simd_parity.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "stream",
+    "output": "n",
+    "signal": "bursts",
+    "max_abs": 3.082e-13,
+    "max_rel": 5.251e-14,
+    "worst_ratio": 0.000524,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-simd_parity.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "stream",
+    "output": "n",
+    "signal": "onset",
+    "max_abs": 1.812e-13,
+    "max_rel": 7.892e-15,
+    "worst_ratio": 7.888e-05,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-simd_parity.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "stream",
+    "output": "n_specific",
+    "signal": "bursts",
+    "max_abs": 3.512e-13,
+    "max_rel": 7.742e-11,
+    "worst_ratio": 0.07208,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-lib.log"
+  },
+  {
+    "platform": "macos-15",
+    "mode": "stream",
+    "output": "n_specific",
+    "signal": "onset",
+    "max_abs": 4.974e-14,
+    "max_rel": 1.448e-12,
+    "worst_ratio": 0.006125,
+    "source": "inputs/e13-48558510837/e13-macos-15/e13-lib.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "batch",
+    "output": "n",
+    "signal": "bursts",
+    "max_abs": 3.082e-13,
+    "max_rel": 5.251e-14,
+    "worst_ratio": 0.000524,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "batch",
+    "output": "n_specific",
+    "signal": "bursts",
+    "max_abs": 3.512e-13,
+    "max_rel": 7.742e-11,
+    "worst_ratio": 0.07208,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "batch",
+    "output": "n",
+    "signal": "onset",
+    "max_abs": 1.812e-13,
+    "max_rel": 7.892e-15,
+    "worst_ratio": 7.888e-05,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "batch",
+    "output": "n_specific",
+    "signal": "onset",
+    "max_abs": 4.53e-14,
+    "max_rel": 9.414e-13,
+    "worst_ratio": 0.006271,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "stream",
+    "output": "n",
+    "signal": "bursts",
+    "max_abs": 3.082e-13,
+    "max_rel": 5.251e-14,
+    "worst_ratio": 0.000524,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "stream",
+    "output": "n",
+    "signal": "onset",
+    "max_abs": 1.812e-13,
+    "max_rel": 7.892e-15,
+    "worst_ratio": 7.888e-05,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-simd_parity.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "stream",
+    "output": "n_specific",
+    "signal": "bursts",
+    "max_abs": 3.512e-13,
+    "max_rel": 7.742e-11,
+    "worst_ratio": 0.07208,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-lib.log"
+  },
+  {
+    "platform": "ubuntu-latest",
+    "mode": "stream",
+    "output": "n_specific",
+    "signal": "onset",
+    "max_abs": 4.53e-14,
+    "max_rel": 9.414e-13,
+    "worst_ratio": 0.006271,
+    "source": "inputs/e13-48558510837/e13-ubuntu-latest/e13-lib.log"
+  }
+]

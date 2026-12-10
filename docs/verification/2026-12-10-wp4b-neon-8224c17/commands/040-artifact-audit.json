@@ -1,0 +1,15 @@
+{
+  "name": "040-artifact-audit",
+  "cwd": "<WORK_DIR>",
+  "start": "2026-12-10T23:03:39.2236235+08:00",
+  "end": "2026-12-10T23:03:40.0031867+08:00",
+  "exit_code": 1,
+  "command": "python tmp\\audit_artifacts.py; exit $LASTEXITCODE",
+  "tail": [
+    "Traceback (most recent call last):",
+    "  File \"<WORK_DIR>\\tmp\\audit_artifacts.py\", line 35, in <module>",
+    "    for x in neon:assert x['coverage'] is not None and x['coverage']>0 and x['crap']<=30,x",
+    "                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "AssertionError: {'file': '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs', 'function': 'levels_cold_replay_reconstruct', 'line': 223, 'cyclomatic': 1.0, 'coverage': 0.0, 'crap': 2.0, 'crate': 'soneflow'}"
+  ]
+}

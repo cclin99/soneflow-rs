@@ -1,0 +1,4 @@
+COMMAND: git diff --no-index -- NUL <DELIVERY>/report.md
+CWD: <REPO>
+EXIT: 1 (new report differs, expected)
+REVIEW: all 36 rows, 28 reused / 8 reviewed, coverage counts, redlight assertions, test-set deltas, metrics, manual E5.3 and scope checked. Full evidence reviewed by typed inventory and SHA256SUMS.

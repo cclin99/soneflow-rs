@@ -1,0 +1,27 @@
+{
+  "overall": "PASS",
+  "blockers": 0,
+  "environment_blockers": 0,
+  "files_UTF8": true,
+  "CRLF_files": [],
+  "non_UTF8_files": [],
+  "NUL_files": [],
+  "formats": {
+    ".json": 25,
+    ".md": 6,
+    ".log": 54,
+    ".py": 9,
+    ".txt": 1
+  },
+  "redactor_skipped": 0,
+  "folder_strict_exit": 0,
+  "docs_strict_exit": 0,
+  "source_tracked_diff_empty": true,
+  "final_inputs_match": 2347,
+  "manifest_sha256": "289ad51008555557f7607334b6cf427d5a93834c85e3285265e3ac8826bc5cb1",
+  "brief_sha256": "8584c173f2ea97ebd2fa15105e1fb89ccf15c238b6d7c4dd77046102c1f82f12",
+  "absolute_path_review": "absolute-path-review.json; only generic system tool and public CI runner paths retained; verifier user SID replaced",
+  "full_inventory_including_manifest": 95,
+  "absolute_path_review_complete": true,
+  "diff_review": "Tracked diff empty; new reports reviewed against all 36 evidence rows; remaining new files reviewed by typed inventory and validation scripts."
+}

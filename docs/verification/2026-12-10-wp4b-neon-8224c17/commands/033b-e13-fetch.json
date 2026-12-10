@@ -1,0 +1,12 @@
+{
+  "command": "git fetch ..\\inputs\\e13-48558510837\\probe-0c95d94.bundle refs/heads/probe/wp4b-e13; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "start": "2026-12-10T23:02:08.9055622+08:00",
+  "end": "2026-12-10T23:02:09.5001784+08:00",
+  "tail": [
+    "From ..\\inputs\\e13-48558510837\\probe-0c95d94.bundle",
+    " * branch            probe/wp4b-e13 -> FETCH_HEAD"
+  ],
+  "name": "033b-e13-fetch",
+  "cwd": "<WORK_DIR>\\e13-check"
+}

@@ -1,0 +1,38 @@
+--- baseline
++++ candidate
+@@ -1,18 +1,19 @@
+ fn c4_field_first_selection_is_not_lane_precedence() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            let mut state = TolGroupState::new(0);
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(f64::NAN, 0.0, 0.0, 0.0);
+-            state.sm[2] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, -1.0);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-            let field_first = check_lanes(state.z0[0], false);
+-            // Negative control: field-first incorrectly selects lane 3.
+-            assert_eq!(field_first, Err((3, DomainFault::NonFinite)));
+-            state.z0[0] = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, f64::NAN);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-        }
+-    }+    if !require_simd_or_skip("c4_field_first_selection_is_not_lane_precedence") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = TolGroupState::new(0);
++        state.set_field_lanes(Z0_0, [0.0, 0.0, 0.0, f64::NAN]);
++        state.set_field_lanes(SM_2, [-1.0, 0.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++        let field_first = check_lanes_of(state.field_lanes(Z0_0), false);
++        // Negative control: field-first incorrectly selects lane 3.
++        assert_eq!(field_first, Err((3, DomainFault::NonFinite)));
++        state.set_field_lanes(Z0_0, [f64::NAN, 0.0, 0.0, 0.0]);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++    }
++}

@@ -1,0 +1,544 @@
+[
+  {
+    "path": "repo/docs/verification/2026-12-08-wp4b-step-b-ba5c85c/report.md",
+    "sha256": "e786b13443d225b07ff8626cc81c21112f1afb845d781ba63e2efdee592150b3",
+    "excerpts": [
+      {
+        "line": 3,
+        "text": "**Verdict: FAIL — one blocker (B1), one correction (C1).**"
+      },
+      {
+        "line": 7,
+        "text": "B1 is a missing required test dimension, not an observed numerical regression. The stream E1.3 test checks total loudness only, whereas the frozen plan requires total and specific loudness. The requested local runtime, compile and mutation checks were still completed. No source repair or weakened assertion was made."
+      },
+      {
+        "line": 19,
+        "text": "| V1 scope/protected paths | PASS | Frozen identity, five commits, permitted changes only; protected diff empty and tracked sources unchanged. |"
+      },
+      {
+        "line": 20,
+        "text": "| V2 x86 local gates | PASS within authorized scope | All prescribed safe runtime/build/tool gates passed. ISO tests excluded; full historical docs scan deferred. See commands and user-only.md. |"
+      },
+      {
+        "line": 21,
+        "text": "| V3 ARM compilation | PASS | Linux GNU and Apple Darwin, both feature sets, all-targets/lib clippy -D warnings; all-targets check; FFI GNU ARM all-targets check. No ARM execution. |"
+      },
+      {
+        "line": 22,
+        "text": "| V4 test completeness and red/pass inventory | FAIL (B1); red/pass prediction subcheck PASS | Ten guards, three 2a, nine 2b match source; 24→26 call sites all assigned; no extra predicted failure. B1 is missing stream-specific evidence, not an incorrect red-list entry. |"
+      },
+      {
+        "line": 23,
+        "text": "| V5 movement/counters | PASS | All 10 assertion sets retained and run on x86 before/after; four counter tests pass; two one-point mutations each cause the intended positive-counter test to fail. |"
+      },
+      {
+        "line": 24,
+        "text": "| V6 safety | PASS | Six added unsafe fn and 28 blocks documented; only the explicitly permitted tests/common dead_code attribute is new. |"
+      },
+      {
+        "line": 25,
+        "text": "| V7 docs/CI | PASS | 164 bilingual references equal and source names exist; allowed REQUIRE_NEON placement and tool accept/reject tests pass. Real ARM collection and contracts CI remain deferred. |"
+      },
+      {
+        "line": 29,
+        "text": "**B1 — blocking: E1.3 stream-specific-loudness comparison is absent.** `inputs/plan-excerpt-B.md`, E1.3 requires stream and batch scalar/SIMD comparisons of total and specific loudness, with separate maximum absolute/relative errors and worst difference/tolerance ratios. `soneflow/tests/simd_parity.rs:390-405` collects only `frame.n`; it neither observes nor asserts a specific-loudness vector. `:409-425` covers n_specific only in the batch test. `StreamFrame` (`src/zwtv/stream/frame.rs:42-48`) does not expose that vector, and plain stream calls deliberately do not compute it. The absence cannot be replaced by batch evidence or stream total-loudness agreement without prior user approval (plan §0.4). No such exception is in the frozen inputs. B must deliver the agreed tests, so overall PASS is unavailable even though all executed non-mutant gates pass."
+      },
+      {
+        "line": 39,
+        "text": "| E1.1 | PASS: ARM scalar-parity test and six-signal cross-architecture hash test exist with exact requested thresholds/constants; Windows hash test prints only; Linux constants need CI. |"
+      },
+      {
+        "line": 40,
+        "text": "| E1.2 | PASS: ARM nonlinear test retains Zero/MosqitoTail and 1e-12/1e-14 tolerance. |"
+      },
+      {
+        "line": 41,
+        "text": "| E1.3 | FAIL (B1): bursts/onset and 1e-10/1e-12 are present; batch total/specific and stream total pass locally; stream specific is absent. |"
+      },
+      {
+        "line": 42,
+        "text": "| E1.4 | PASS for B test delivery: disabled ARM dispatch is correctly predicted red; x86/forced scalar assertions pass. |"
+      },
+      {
+        "line": 43,
+        "text": "| E1.5 | PASS: automatic batch/stream positive counters and explicit false zero counters pass; mutation sensitivity demonstrated. |"
+      },
+      {
+        "line": 44,
+        "text": "| E1.6 | PASS for B setup: hardware-vs-dispatch guards, ARM-only env, tool acceptance/rejection and workflow collection commands exist; actual ARM collection pending. |"
+      },
+      {
+        "line": 45,
+        "text": "| E1.7 | PASS for B test delivery: ARM predicate shell true and negative assertions produce expected R1/R2; TwState prestate test is ARM reachable. |"
+      },
+      {
+        "line": 46,
+        "text": "| E1.8 | PASS for B test delivery: TOL/NL lane tests retain sibling-bit assertions and demand SIMD execution; expected R7. |"
+      },
+      {
+        "line": 47,
+        "text": "| E1.9 | PASS for B test delivery: all 26 helper call sites, FZ/DN/cold replay, FP environment and architecture-specific alignment assessed. |"
+      },
+      {
+        "line": 48,
+        "text": "| E1.10 | PASS for B test delivery: sharpness scalar/NEON branches preserve bit assertions; expected G8/G10. |"
+      },
+      {
+        "line": 49,
+        "text": "| E1.13 | PASS: 10 moved tests retain assertion strength and pass before/after; intentionally x86-only in B. |"
+      },
+      {
+        "line": 50,
+        "text": "| E4.4 | PASS for B scaffolding only: NEON unfrozen constants and selective print-only handling exist; existing scalar constants/dump_only expression unchanged. E freezes NEON; B guard prevents ARM scalar assertions, as already recorded by implementer P1. |"
+      },
+      {
+        "line": 51,
+        "text": "| E4.5 | PASS for local document change/reference equality; actual contracts CI deferred until D per brief. |"
+      },
+      {
+        "line": 52,
+        "text": "| E4.6/E4.9 | PASS for local architecture/metrics/safety gates; CRAP explicitly skipped as B requires. |"
+      },
+      {
+        "line": 58,
+        "text": "`commands.jsonl` records argv, working directory, explicit overrides, start time, exit code and output-log link for the verification runs. The run environment used CARGO_NET_OFFLINE=true, TMP/TEMP inside the authorized tmp directory, and REQUIRE_AVX2=1 / HASH_GATE_DUMP_ONLY=0 for the corresponding host tests. `scripts/` retains the local orchestration/audit sources; set WP4B_ACC_ROOT to a fresh authorized workspace before adapting them. A shared-target secondary run was rejected after the HEAD inventory revealed baseline binaries. All affected evidence and the failed inventory analysis are retained under rejected-shared-cache IDs; cache-evidence-rejection.json maps them to replacements. Final admitted baseline, HEAD-list/metrics, batch-mutation and stream-mutation runs use four distinct target directories. The primary V2/V3 matrix was completed before baseline builds and is unaffected."
+      },
+      {
+        "line": 87,
+        "text": "E1.3 host metrics / 本機差值（only emitted observables; no stream-specific row exists / 僅既有觀察量，串流比響度沒有結果）："
+      }
+    ]
+  },
+  {
+    "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r2-46071f7/report.md",
+    "sha256": "b6b56415ff10495025fdad2ad9bf901868257aa89e05cd9edddcdd316902ffb3",
+    "excerpts": [
+      {
+        "line": 3,
+        "text": "Date: 2026-12-08 (Asia/Taipei). Reviewer: Astra (gpt-6-astra). Tested commit: `46071f745e82dc5c697222ffbbf5463d3d8f1980`; baseline: `ba5c85c`. **FAIL: one blocker, zero corrections, zero new parking items.** All required checks completed despite the blocker. No product edits, commits, pushes, performance measurements or ARM execution."
+      },
+      {
+        "line": 9,
+        "text": "| R2-V1 | PASS | New test both features, both counter mutants killed at the specified final assertion; source review and metrics |"
+      },
+      {
+        "line": 10,
+        "text": "| R2-V2 | FAIL | Requested Linux ARM/macOS/x86 order is correct; new P6 unused_mut violates the any-configuration prohibition |"
+      },
+      {
+        "line": 11,
+        "text": "| R2-V3 | PASS | All five execution steps and five list steps match the comment; setup steps match; YAML noncomment text identical |"
+      },
+      {
+        "line": 12,
+        "text": "| R2-V4 | PASS | G7 paths and new R13 match source; 10 guard + 3 type 2a + 10 type 2b = 23; lib 12 per feature |"
+      },
+      {
+        "line": 13,
+        "text": "| R2-V5 | PASS (specified regression matrix) | Four-file scope; no product/API/lock/header change; fmt, 12 clippy checks, 2 lib suites, 2 CI lists, 5 Python checks pass |"
+      },
+      {
+        "line": 33,
+        "text": "### E1.3 freshly measured metrics"
+      },
+      {
+        "line": 68,
+        "text": "Only the requested R2 regression matrix was run. P5/P7/P8 were not reverified or repaired. No new parking items. No prohibited ISO test/checker, data read or official material processing. The following are user-only commands, not PASS evidence:"
+      },
+      {
+        "line": 83,
+        "text": "Delivery is processed by redact_paths then --check --strict, with skipped/warnings reviewed and manual unknown-path inspection. All delivered files are UTF-8 text, no binary/ZIP. integrity-manifest.json hashes final redacted files and external receipt, excluding only itself. See delivery-audit.md and final-preservation.json. READY-FOR-RECEIPT means delivery is complete; the product verdict remains FAIL."
+      }
+    ]
+  },
+  {
+    "path": "repo/docs/verification/2026-12-08-wp4b-step-b-r3-0a67bd5/report.md",
+    "sha256": "6e12e83d64c62a16e9cc11349eeb676949ad59f91ad7f6d9e13f4dd07794ed68",
+    "excerpts": [
+      {
+        "line": 3,
+        "text": "Overall **PASS**, zero blocking findings. This accepts only the two unused-item fixes and the specified regression checks under the user's R3 ruling. It does not assert that riscv all-targets compilation is green, or supersede R1/R2 conclusions outside this narrow scope."
+      },
+      {
+        "line": 11,
+        "text": "| R3-V1 | PASS | `logs/scope-*`: exactly one commit, two files, +4/-1; no product/API/lock/FFI change or added allow/expect |"
+      },
+      {
+        "line": 12,
+        "text": "| R3-V2 | PASS (comparison) | `riscv-comparison.json`; both feature configurations have identical complete diagnostic multisets; four clippy invocations exit 101 |"
+      },
+      {
+        "line": 13,
+        "text": "| R3-V3 | PASS | fmt and all six x86/ARM clippy invocations exit 0; asserted lines exact; simd_parity 6 passed; static ARM order and both architecture test sets unchanged |"
+      }
+    ]
+  },
+  {
+    "path": "repo/docs/verification/2026-12-09-wp4b-step-c-99720bf/report.md",
+    "sha256": "b537f9c4036f2c80ee054e825e728fb76f107515acbbab8fd0b5c719c2c64b79",
+    "excerpts": [
+      {
+        "line": 3,
+        "text": "**PASS — 0 blockers, 2 documentation corrections, 9 parking-lot items.** This verdict covers only the local C acceptance authorized by ASTRA-BRIEF-C; it does not assert ARM runtime success or completion of WP4b."
+      },
+      {
+        "line": 11,
+        "text": "| V1 scope | PASS | Exactly five specified commits; all protected-path diffs empty; dispatch remains off, levels scalar on ARM; frozen NEON values and bench labels unchanged. `logs/commits.txt`, `logs/protected-paths.txt`, static review. |"
+      },
+      {
+        "line": 12,
+        "text": "| V2 x86 | PASS | Required executable tests and tools completed; two lib configurations 191/191 each, doctests 29/29 each, integration 37+48 passed and two existing ignored entries, CLI 6, FFI 29. Hash/parity lines and all four test sets match. |"
+      },
+      {
+        "line": 13,
+        "text": "| V3 targets/MSRV | PASS | 12 x86/ARM Clippy configurations exit 0; all eight MSRV configurations pass after documented environment retries. Riscv lib 0/0; all-targets 101/101 exactly matches baseline's 14 diagnostics per feature. FFI ARM check 0. |"
+      },
+      {
+        "line": 14,
+        "text": "| V4 kernel mapping | PASS (static) | TOL 8 and NL 6 FMA call sites, operands, selections, lane order, alignment, interfaces, integer predicate and safety contracts correspond. P1 differences individually classified. No ARM execution claim. |"
+      },
+      {
+        "line": 15,
+        "text": "| V5 r3 | PASS (prediction review) | All 23 tests, all 26 fast_path sites and ten E1.13 contracts reviewed. Five turn green, 18 stay red, no additional red predicted. No selected-NEON stream versus scalar-batch bitwise test at C. |"
+      },
+      {
+        "line": 16,
+        "text": "| V6 shared/AVX2 diff | PASS | Exact merge_fault move; grouping, tail and zero-length shells preserve behavior; load/write/store helpers authorized by addendum §3; no unclassified arithmetic changes. |"
+      },
+      {
+        "line": 17,
+        "text": "| V7 counters/waivers | PASS | Isolated mutation returns 101, 189 pass and exactly the required two failures. No added allow/expect; two old header expectations removed; safety counts split between new code and old-debt cleanup. |"
+      },
+      {
+        "line": 18,
+        "text": "| V8 metrics | PASS | Product functions 627→707; all CC≤15/ploc≤80. New implementation max CC 8/ploc 35; every changed file is below 550 non-test code lines. |"
+      },
+      {
+        "line": 31,
+        "text": "All eight E1.3 lines are verbatim equal to frozen B2 lines (ordering may reflect parallel test output; each line is compared exactly):"
+      },
+      {
+        "line": 55,
+        "text": "| Critical function | Before CC/ploc | After CC/ploc |"
+      },
+      {
+        "line": 86,
+        "text": "The maximum new implementation function is nonlinear_decay/neon.rs::advance_frame_checked (8/35); third_octave_levels/neon.rs::numeric_reason_mask also has CC 8 (ploc 23). The 627→707 total covers all three crates: soneflow 524→604, FFI 43→43, Python 60→60. Moved and renamed functions are separately identified in `metrics-comparison.json`; function identity comparison alone would count such functions as new. The complete before/after analyzer output is `fnmetrics-base.json` / `fnmetrics-head.json`. † marks whole test modules: lexical code_lines can count their helpers, but they have zero product functions and effective product lines. This retains the implementation report's counting convention while distinguishing actual test-only code."
+      },
+      {
+        "line": 92,
+        "text": "| Dispatch stays off | PASS, source/diff verified. |"
+      },
+      {
+        "line": 93,
+        "text": "| E3.2 x86 outputs unchanged after shared-helper move | PASS, asserted hash lines plus unchanged constants and exact E1.3 differences; no machine-code equivalence claim. |"
+      },
+      {
+        "line": 94,
+        "text": "| 2a / E1.7 | Implementation and compilation PASS; integer contract and expected transition reviewed. ARM FZ/FPSR execution remains pending by explicit brief scope. |"
+      },
+      {
+        "line": 95,
+        "text": "| E1.13 | Shared bodies preserved; x86 execution and both ARM cross builds PASS. All ten ARM green predictions have individual reasons in static review; actual ARM result pending. |"
+      },
+      {
+        "line": 97,
+        "text": "`static-review.md` is the detailed auditable argument for V1/V4–V7, including all 23 frozen predictions, all 26 call sites, all ten E1.13 names/reasons, P1 region mapping, AVX2 hunk classification and safety accounting. E4.6/E4.9 local checks pass; `arch_check --skip-crap` intentionally omits CRAP/coverage. E5.2 delivery redaction/integrity evidence is in `delivery-audit.md`; E5.3 remains user-only."
+      },
+      {
+        "line": 110,
+        "text": "| PC-6 | nonlinear_with_backend is ploc 72/80. Monitor D's additional code. |"
+      },
+      {
+        "line": 128,
+        "text": "The user must record exit codes and final output; these results are pending. Material provisioning/regeneration tools (`tools/setup_env.sh`, `tools/gen_golden.py`, `tools/golden_manifest.py`) were also not invoked. They are not checks required for this local C verdict, and no instruction to regenerate frozen materials is implied. No `data/` programs, forbidden binary `--list`, benchmarks, remote CI, commits or pushes were run. ARM runtime, full CRAP/coverage, later D/E/F behavior and performance remain outside this round. The later disposable ARM workflow must compare r3's 23 tests individually and verify all ten E1.13 tests; no historical P1/P3 result substitutes for that run."
+      }
+    ]
+  },
+  {
+    "path": "repo/docs/verification/2026-12-09-wp4b-step-d-7fc9834/report.md",
+    "sha256": "092d43986ba77443d98cb5461f9ae3847a5687267b17824fc8a091d13a3d8f0f",
+    "excerpts": [
+      {
+        "line": 3,
+        "text": "**FAIL: required V3 native MSRV evidence is blocked by the Windows execution environment.** The two native core feature configurations and native FFI check remain unverified. All five ARM MSRV configurations passed. This is one acceptance blocker covering three commands, not a demonstrated product defect. V1/V2/V4–V9 pass within their stated local/static scope. This is not completion of all WP4b proof items or an ARM-runtime acceptance. Fixed candidate `7fc9834772d546db5857fb873a4d004b2d08ce08`; baseline `6b4ff5d`; date 2026-12-09 (Asia/Taipei). Astra performed the executable matrix and independent delegated Astra reviewers performed the static review. Implementation reports were treated as claims and checked against fresh commands/source."
+      },
+      {
+        "line": 9,
+        "text": "| V1 | PASS | Exactly three commits; protected paths unchanged; dispatch enabled only in final simd/mod.rs commit. D1 and D-pre each pass both x86 lib configurations and both ARM clippy scopes in both features. |"
+      },
+      {
+        "line": 10,
+        "text": "| V2 | PASS | x86 fmt, four clippy, two docs, two lib/doctests, CI 12+8 lists, CLI, FFI, API and tools; numeric strings unchanged; no test-list additions/deletions. |"
+      },
+      {
+        "line": 11,
+        "text": "| V3 | FAIL / native MSRV blocked | Both ARM clippy targets, four ARM core MSRV configurations, ARM FFI MSRV and FFI cross-check pass. Three native MSRV checks remain blocked by build-script access denied. RISC-V retains exact baseline diagnostics and expected exit 101; lib passes. |"
+      },
+      {
+        "line": 12,
+        "text": "| V4 | PASS (static) | NEON driver control flow/environment timing/counters and arithmetic match AVX2; every hook CC equal, maximum 18. |"
+      },
+      {
+        "line": 13,
+        "text": "| V5 | PASS | All seven product automatic sites wired through private use_simd; test intent preserved; shared x86 behavior unchanged; actual API/warning gates pass. |"
+      },
+      {
+        "line": 14,
+        "text": "| V6 | PASS (prediction review) | Frozen 23 and 26 call sites checked; D-pre 13 red / 10 green, D-final 23 green is credible. ARM execution remains pending. |"
+      },
+      {
+        "line": 15,
+        "text": "| V7 | PASS | Independent x86 mutation gives exactly four expected failures and exit 101; recording sites symmetric; E4.9 no new exemption. |"
+      },
+      {
+        "line": 16,
+        "text": "| V8 | PASS | New product maximum CC 7/ploc 46; specified functions 11/58,10/72,14/38; all 15 file metrics agree; highest changed-file non-test lines 347. |"
+      },
+      {
+        "line": 17,
+        "text": "| V9 | PASS (scope judgment) | PD1–PD7 assessed; no observed local D blocker. Coverage/CRAP and later work remain open. |"
+      },
+      {
+        "line": 38,
+        "text": "Both asserted hash lines exactly match the required baseline statements. All six C E1.3 strings and both B2 stream-specific strings match word-for-word (markdown bold removed only when extracting C's table). [Exact comparison](v2-numeric-comparison.json):"
+      },
+      {
+        "line": 77,
+        "text": "E4.9: 15 new unsafe blocks with 15 comments, one new unsafe fn with one Safety section; zero new allow/expect. Separately, three old unsafe blocks receive comments and two old module expects are removed. All15 changed files remain below 550 non-test lines. Full per-file/function tables are in the static appendix."
+      },
+      {
+        "line": 88,
+        "text": "6. CC 8 needs about 29.949% coverage for CRAP 30; 30.5% is sufficient but not the exact minimum."
+      },
+      {
+        "line": 90,
+        "text": "PD1 reconstruct coverage remains a later E1.12 concern; PD2 ARM NL due instrumentation, PD3 stale documentation assigned F, PD4 equivalent test spelling, PD5 actual merged CRAP, PD6 restricted validator evidence, and PD7 Option::expect lexical distinction remain parked with the judgments in the appendix. The arch_rules comment versus arch_check test-classifier behavior is an additional already-identified parking item. None is silently waived; E1.12's every-function requirement is not claimed met."
+      },
+      {
+        "line": 94,
+        "text": "No ARM executable was run. Cross-check/clippy is compile evidence only. The 23 red/green outcomes, ARM parity and bitwise stream/batch equality, real Python values, nonzero per-function coverage and merged CRAP remain pending future ARM CI. `arch_check --skip-crap` explicitly skipped CRAP. Performance and later E/F work were not performed. Linux ARM Python is expected to fail only `test_bitwise_contract_n_and_time_axis` (test_smoke.py:89→59), `test_bitwise_contract_mosqito_tail_init` (97→59), and `test_cross_language_sharpness_hashes` (test_sharpness.py:367); `contracts` then skips. The authorized E4.5 and E1.14 Python deferral is preserved. Rust NEON frozen tuples remain `(0,0,0)`; this review does not claim a frozen NEON hash gate. The disposable workflow remains as required for D."
+      },
+      {
+        "line": 105,
+        "text": "| E1.1–E1.5, E1.8–E1.10, E1.14 FFI | Local x86 regression and static ARM prediction reviewed; actual ARM results pending as explicitly out of scope. |"
+      },
+      {
+        "line": 106,
+        "text": "| E1.6, E1.7, E1.13 | Existing configuration/kernel tests retained; local safe tests run; no new claim of repeating prior ARM evidence. |"
+      },
+      {
+        "line": 107,
+        "text": "| E1.11–E1.12 | Later ARM mutation and per-function coverage/CRAP pending; local V7 is only its specified x86 counter experiment. |"
+      },
+      {
+        "line": 109,
+        "text": "| E3.1–E3.2 | Unchanged scope plus current x86 tests/hash checked; historical A evidence is not rerun/relabelled. |"
+      },
+      {
+        "line": 110,
+        "text": "| E3.3–E3.4 | ARM scalar/NEON hash evidence and E refreeze pending. |"
+      },
+      {
+        "line": 111,
+        "text": "| E3.5 | All authorized local safe tests checked; user-only/ARM CI remain separate. |"
+      },
+      {
+        "line": 112,
+        "text": "| E3.6 | x86 performance pending later phase, not measured. |"
+      },
+      {
+        "line": 113,
+        "text": "| E4.1–E4.3 | Public API check and unchanged API/FFI paths; no semver CI or cbindgen execution claimed. |"
+      },
+      {
+        "line": 114,
+        "text": "| E4.4 | E-phase freeze intentionally unchanged. |"
+      },
+      {
+        "line": 115,
+        "text": "| E4.5 | Authorized deferral to E; local bilingual/reference tools pass. |"
+      },
+      {
+        "line": 116,
+        "text": "| E4.6 | Local metrics/architecture subset passes; merged ARM coverage/CRAP pending. |"
+      },
+      {
+        "line": 117,
+        "text": "| E4.7–E4.8 | Global CI/workflow removal and F documentation are later work; protected paths unchanged here. |"
+      },
+      {
+        "line": 118,
+        "text": "| E4.9 | Current D diff safety/exemptions and cross-clippy checked; five ARM MSRV checks pass, three required native MSRV checks blocked (B1). |"
+      },
+      {
+        "line": 151,
+        "text": "These were **not executed**. Run only in your licensed, material-complete checkout. The audit clone has no private ISO checker/materials. Paths below are relative to that checkout; `Set-Location` states the working directory. These checks are not silently counted as PASS in D's local verdict."
+      }
+    ]
+  },
+  {
+    "path": "repo/docs/verification/2026-12-09-wp4b-step-e-16425cc/report.md",
+    "sha256": "1683b0db50c9aeb95b08b1a272bfe18754d8b4c195a212463e011090b5c3e389",
+    "excerpts": [
+      {
+        "line": 3,
+        "text": "Overall verdict: **FAIL** for candidate `16425cc266e31c6804b55827d0357fda22ca85d7`, baseline `b71c7cc`. No product or scope blocker was found. **3 required MSRV cells remain environment-blocked**; passing other gates cannot waive them. ASTRA-BRIEF-E section 3 explicitly makes unresolved environment blockers an overall FAIL. This is not acceptance of the complete WP4b package, ARM runtime, performance, ISO conformity or a release."
+      },
+      {
+        "line": 11,
+        "text": "| V1 scope and individual commits | PASS | Exactly three commits and six allowed files. Product, workflow, existing docs/tools/API and lockfile diff is empty. Each c1/c2 passes six all-targets clippy cells; c1 hash and c2 normal/dump/py_compile pass. See commits/scope/forbidden-paths and c1-/c2- logs. |"
+      },
+      {
+        "line": 12,
+        "text": "| V2 frozen values | PASS | [Comparison](frozen-values.md): three Rust NEON tuples and Python N/S exactly match supplied CI excerpts. Old/new Python tuples remain in the Rust assertion test. Other Rust constants/Python keys are unchanged. Independent NEON literals, correct field order and disjoint cfg partitions. |"
+      },
+      {
+        "line": 13,
+        "text": "| V3 hash_gate flow | PASS, static | Linux ARM asserts scalar first, then guarded NEON loudness/sharpness. macOS exits dump-only. Keeping unfrozen unchanged is correct: Linux scalar sharpness is frozen, NEON has its own branch; other ARM OSes return early. REQUIRE_NEON still panics when unavailable. |"
+      },
+      {
+        "line": 14,
+        "text": "| V4 py_contract_dump | PASS, local/static | Mutex is the first executable statement in both switching tests and stays held until exit; preceding const declarations do not execute. Drop restores false on normal/unwind paths. New nonignored test is Linux-aarch64-only, guard follows lock, dump-only returns, both backend states/time/time_tail/500 frames/N/S are asserted. Windows normal:1 passed/1 ignored; dump:1 passed/1 filtered. [Actual six lines](windows-py-dump.md). ARM assertion was not executed here. |"
+      },
+      {
+        "line": 15,
+        "text": "| V5 Python | PASS, syntax/diff | py_compile exits0. [Full diff](logs/python-diff.log) changes only the two Linux ARM tuples and allowed comments including the dump-prefix exception. Logic/assertions/dump-only behavior unchanged; pytest not executed. |"
+      },
+      {
+        "line": 16,
+        "text": "| V6 bench labels | PASS, static/compile | Both functions select avx2, else neon, else auto_scalar_fallback. x86 names/labels unchanged. All-targets cross-clippy covers compilation; actual ARM list remains E2.4 work. No bench ran. |"
+      },
+      {
+        "line": 17,
+        "text": "| V7 local/cross gates | FAIL | Stable clippy12/12, fmt, rustdoc, permitted tests and tools pass. MSRV environment cells below remain unresolved. riscv all-targets expected101 diagnostics equal baseline; both lib configurations pass. [Lists](test-list-comparison.md), [diagnostics](riscv-comparison.md), [hash](x86-hash-comparison.json). |"
+      },
+      {
+        "line": 18,
+        "text": "| V8 post-push predictions | PASS, code prediction | 308 actual inventory rows,130/164 references matched,34 missing=28 Python+6 ARM-only; expected exit1,zero ambiguous/ignored references. [Every missing reference](contract-reference-classification.md). No candidate CI run is claimed. |"
+      },
+      {
+        "line": 19,
+        "text": "| V9 parking assessment | PASS, blocker assessment | P1–P5 are not E blockers. Supplied debug/release+llvm-cov excerpt resolves the specific P6 source-value uncertainty, not execution of the new candidate assertions. |"
+      },
+      {
+        "line": 23,
+        "text": "PASS below means only the designated local/static part. **None of the six complete platform proof items is claimed complete.** No pending requirement is relabeled not applicable."
+      },
+      {
+        "line": 27,
+        "text": "| E2.3 | PASS: labels, x86 invariance, cross-compilation | Actual aarch64 bench list/neon filter during E2.4. |"
+      },
+      {
+        "line": 28,
+        "text": "| E3.3 | PASS: unchanged Linux ARM scalar literals, product code and assertion flow | Post-push ARM forced-scalar hash_gate execution. |"
+      },
+      {
+        "line": 29,
+        "text": "| E3.4 | PASS: literals, cfg, locking/drop guard, assertions; same-run Windows dual dump | Same-CI-run Linux ARM old/new dual dump and new assertions; release/instrumented coverage execution. |"
+      },
+      {
+        "line": 30,
+        "text": "| E4.4 | PASS: frozen source values, cfg/flow, local x86 regression | Actual Linux ARM Rust/Python assertions and macOS dump-only CI. |"
+      },
+      {
+        "line": 31,
+        "text": "| E4.5 | PASS:164 bilingual references,130 mechanical local matches plus34 static classifications, no ambiguous/ignored | Real contracts job must download all inventories and exit0; local expected exit1 is not a passing contracts job. |"
+      },
+      {
+        "line": 32,
+        "text": "| E1.14 Python | PASS: Rust auto constants equal Python new ARM literals and old supplied CI output; syntax/diff | Candidate ARM wheel/pytest and same-run Rust comparison; other py runners. No local Python runtime evidence. |"
+      },
+      {
+        "line": 55,
+        "text": "| msrv-linux-arm-default | 0 | PASS | [log](logs/msrv-linux-arm-default.log) |"
+      },
+      {
+        "line": 56,
+        "text": "| msrv-linux-arm-internals | 0 | PASS | [log](logs/msrv-linux-arm-internals.log) |"
+      },
+      {
+        "line": 57,
+        "text": "| msrv-mac-arm-default | 0 | PASS | [log](logs/msrv-mac-arm-default.log) |"
+      },
+      {
+        "line": 58,
+        "text": "| msrv-mac-arm-internals | 0 | PASS | [log](logs/msrv-mac-arm-internals.log) |"
+      },
+      {
+        "line": 60,
+        "text": "| ffi-msrv-linux-arm | 0 | PASS | [log](logs/ffi-msrv-linux-arm.log) |"
+      },
+      {
+        "line": 82,
+        "text": "- P1/P2 stale scalar-only comments belong to F/E4.8; P3 may clarify auto selection when refreezing; P4 currently unreachable unfrozen-per-backend branches and P5 old ignore wording are harmless observations. User decides future action; no source edits."
+      },
+      {
+        "line": 87,
+        "text": "[user-actions.md](user-actions.md) lists exact commands for blocked cells and user-only checks. This round remains FAIL until the environment-blocked requirements succeed outside the sandbox. No ISO/data, annexb_validator (including skip/list), golden, MoSQITo parity or private ISO checker was executed. No bench,maturin,pytest,venv,push,CI trigger or commit. These explicitly excluded tasks are not local environment blockers."
+      }
+    ]
+  },
+  {
+    "path": "repo/docs/verification/2026-12-10-wp4b-step-f-deedc3d/report.md",
+    "sha256": "a03ccab2d8f78bec15bcc04773008fbec9996d571fd47a01a52eb5eca8f6fcfe",
+    "excerpts": [
+      {
+        "line": 4,
+        "text": "**Overall PASS. E4.8 PASS within this local round. Product blockers: 0. Environment blockers: 0. Corrections: 1. PF-1–PF-7 remain for the owner to disposition.**"
+      },
+      {
+        "line": 10,
+        "text": "| V1 | PASS | Four commits, thirteen permitted files; protected diff empty; comments/description only; published changelog history untouched. Distinct base/c1/c2/c3/final target directories. All per-commit fmt, clippy, warning-free rustdoc, doctests and doc_pairs passed, including c1 internals additions and c2 ARM cross-clippy, py_compile and hash gate. commands.json, scope logs, structural-checks.json. |"
+      },
+      {
+        "line": 11,
+        "text": "| V2 | PASS | V2-facts.md independently checks facts 1–10. Both NEON stages exist in batch fast/checked and stream; signal-limited tolerances cover stream total only and batch total+specific; no scalar switch exposed by C/Python. |"
+      },
+      {
+        "line": 12,
+        "text": "| V3 | PASS | V3-changes.md and full diff. English/Chinese meanings match, dates are 2026-12-10 and source labels unchanged. Measurements, required historical text and release-checklist line 16 preserved. Hash-order comment baseline 305–308 maps to final 309–313. |"
+      },
+      {
+        "line": 13,
+        "text": "| V4 | PASS | V4-claims.md contains 109 sentence rows including internals.rs:41 and actual NEON re-exports. F64x4 sharing/intrinsics checked. No new unmeasured speed, universal tolerance, NEON/scalar bitwise-equality or unverified numerical-cause claim. |"
+      },
+      {
+        "line": 14,
+        "text": "| V5 | PASS | V5-old.md, V5-avx.md and V5-independent.md classify every hit; raw outputs retained. No current out-of-scope scalar-only/unfinished-NEON architecture claim remains. Explicit internal-comment exceptions follow BRIEF §2. |"
+      },
+      {
+        "line": 15,
+        "text": "| V6 | PASS | Both final feature sets: check, clippy on host/two ARM targets, rustdoc and doctests. fmt, hash_gate, public_api and all specified Python/document tools completed; command/exit/output records included. Corrections to evidence routing are preserved below. |"
+      },
+      {
+        "line": 16,
+        "text": "| V7 | PASS as prediction | V7-prediction.md checks the bd666f1 §5 forecast and deedc3d continuation: 19 jobs, unchanged hashes, 164 references, semver/MSRV expectations agree with source. Final remote CI not observed. |"
+      },
+      {
+        "line": 17,
+        "text": "| V8 | PASS, no blocker | V8-parking.md reviews PF-1–PF-7 without expanding implementation or testing. |"
+      },
+      {
+        "line": 19,
+        "text": "## E4.8"
+      },
+      {
+        "line": 23,
+        "text": "| doc_pairs.py --check | PASS | Per-commit doc-pairs logs and doc-pairs-final |"
+      },
+      {
+        "line": 24,
+        "text": "| redact_paths.py --check docs | PASS | Actual delivery redaction followed by strict folder and whole-docs checks; delivery-redaction-commands.json and logs. Strict exceeds the plan threshold. |"
+      },
+      {
+        "line": 25,
+        "text": "| Every named location no longer says ARM is scalar-only | PASS | V3/V4/V5 and scope diffs; existing behaviour contracts already name NEON and were not modified. |"
+      },
+      {
+        "line": 26,
+        "text": "| Documentation/comments/description only; Unreleased entry | PASS | Five scope logs, full diff and structural comparisons; thirteen-file list included. |"
+      }
+    ]
+  }
+]

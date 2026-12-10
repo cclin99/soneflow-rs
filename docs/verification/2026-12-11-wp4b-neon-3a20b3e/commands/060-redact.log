@@ -1,0 +1,51 @@
+COMMAND: python tools/redact_paths.py docs/verification/2026-12-11-wp4b-neon-3a20b3e
+CWD: <REPO>
+EXIT: 0
+
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\ci-required-step-outputs.json: 2 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\000-input-integrity.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\001-head.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\002-status.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\003-parent.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\004-name-status.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\005-numstat.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\006-module.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\007-test-declarations.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\008-path-includes.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\009-diff.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\010-toolchain.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\011-lib-new-default.log: 4 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\012-lib-new-internals.log: 4 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\013-lib-ignored-default.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\014-lib-ignored-internals.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\015-fnmetrics-check.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\016-ci-test-lists.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\017-fnmetrics-out.log: 2 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\018-workflows.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\020-clippy-None-False.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\021-clippy-None-True.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\022-clippy-aarch64-unknown-linux-gnu-False.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\023-clippy-aarch64-unknown-linux-gnu-True.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\024-clippy-aarch64-apple-darwin-False.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\025-clippy-aarch64-apple-darwin-True.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\030-archive.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\031-extract.log: 3 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\032-avx2.log: 4 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\032-original.log: 4 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\032-scalar.log: 4 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\040-mac-clone.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\040b-mac-clone-escalated.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\041-mac-fetch.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\042-mac-parent.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\043-mac-diff.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\044-mac-workflow.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\045-mac-commits.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\050-final-tracked-diff.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\051-final-status.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\052-final-head.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\setup-001-head.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\commands\setup-002-status.log: 1 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\redlight\avx2.log: 4 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\redlight\original.log: 4 replaced
+docs\verification\2026-12-11-wp4b-neon-3a20b3e\redlight\scalar.log: 4 replaced
+46 file(s) changed

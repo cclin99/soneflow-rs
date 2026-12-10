@@ -1,0 +1,38 @@
+--- baseline
++++ candidate
+@@ -1,22 +1,18 @@
+ fn normal_vector_updates_keep_all_lane_bits() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
++    if !require_simd_or_skip("normal_vector_updates_keep_all_lane_bits") {
++        return;
++    }
++    for group in 0..7 {
++        // SAFETY: require_simd_or_skip checked the kernel's CPU features.
+         unsafe {
+-            for group in 0..7 {
+-                let mut old = TolGroupState::new(group);
+-                let mut checked = TolGroupState::new(group);
+-                for i in 0..200 {
+-                    let sample = (i as f64 * 0.13).sin() * 0.2;
+-                    let mut a = [0.0_f64; 4];
+-                    let mut b = [0.0_f64; 4];
+-                    std::arch::x86_64::_mm256_storeu_pd(a.as_mut_ptr(), old.advance(sample));
+-                    std::arch::x86_64::_mm256_storeu_pd(
+-                        b.as_mut_ptr(),
+-                        checked.advance_checked(sample).unwrap(),
+-                    );
+-                    assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
+-                }
++            let mut old = TolGroupState::new(group);
++            let mut checked = TolGroupState::new(group);
++            for i in 0..200 {
++                let sample = (i as f64 * 0.13).sin() * 0.2;
++                let a = lanes(old.advance(sample));
++                let b = lanes(checked.advance_checked(sample).unwrap());
++                assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
+             }
+         }
+-    }+    }
++}

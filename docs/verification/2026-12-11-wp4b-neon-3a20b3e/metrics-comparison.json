@@ -1,0 +1,29 @@
+{
+  "same_as_round1": true,
+  "functions": [
+    {
+      "file": "soneflow/src/zwtv/batch_checked/levels.rs",
+      "name": "levels_with_backend",
+      "start": 304,
+      "cc": 11.0,
+      "ploc": 58.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+      "name": "nonlinear_with_backend",
+      "start": 165,
+      "cc": 10.0,
+      "ploc": 72.0,
+      "test": false
+    },
+    {
+      "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+      "name": "advance_sample_checked",
+      "start": 393,
+      "cc": 14.0,
+      "ploc": 38.0,
+      "test": false
+    }
+  ]
+}

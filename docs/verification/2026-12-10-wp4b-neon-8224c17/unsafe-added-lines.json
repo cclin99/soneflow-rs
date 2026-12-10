@@ -1,0 +1,1147 @@
+[
+  {
+    "file": "soneflow/src/numeric_guard.rs",
+    "line": 79,
+    "text": "pub(crate) unsafe fn lanes_valid("
+  },
+  {
+    "file": "soneflow/src/numeric_guard/c4_tests.rs",
+    "line": 63,
+    "text": "        // SAFETY: require_simd_or_skip checked the CPU's SIMD features; all"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/c4_tests.rs",
+    "line": 65,
+    "text": "        let valid = unsafe { lanes_valid4(values, true, CORE_MAX) };"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/c4_tests.rs",
+    "line": 132,
+    "text": "    // SAFETY: the test checked the CPU's SIMD features (require_simd_or_skip);"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/c4_tests.rs",
+    "line": 134,
+    "text": "    let actual = unsafe { lanes_valid4(values, nonnegative, upper) };"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/test_env.rs",
+    "line": 407,
+    "text": "pub(crate) unsafe fn lanes_valid4(values: [f64; 4], nonnegative: bool, upper: f64) -> bool {"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/test_env.rs",
+    "line": 410,
+    "text": "        // SAFETY: the caller guarantees AVX2; the load reads the four"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/test_env.rs",
+    "line": 412,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/test_env.rs",
+    "line": 423,
+    "text": "        // SAFETY: the caller guarantees NEON; each load reads two initialized"
+  },
+  {
+    "file": "soneflow/src/numeric_guard/test_env.rs",
+    "line": 425,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/levels.rs",
+    "line": 317,
+    "text": "        // SAFETY: callers pass `use_simd` only where the kernel's CPU"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 24,
+    "text": "    // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 25,
+    "text": "    let mut state = unsafe { TolGroupState::new(group) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 27,
+    "text": "        // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 28,
+    "text": "        let value = unsafe { state.advance_checked(sample) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 71,
+    "text": "    // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 72,
+    "text": "    let mut state = unsafe { TolGroupState::new(group) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 84,
+    "text": "                // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 85,
+    "text": "                let value = unsafe { state.advance(first) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 100,
+    "text": "                    // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 101,
+    "text": "                    let _ = unsafe { state.advance(sample) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 106,
+    "text": "    // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 107,
+    "text": "    if (nonfinite_acc as i64) < 0 || unsafe { state.validate_numeric() }.is_err() {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 133,
+    "text": "    // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 134,
+    "text": "    let mut state = unsafe { TolGroupState::new(group) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 143,
+    "text": "        // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 144,
+    "text": "        let value = unsafe { state.advance_checked(sample) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 179,
+    "text": "        // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 180,
+    "text": "        let value = unsafe { state.advance_checked(sample) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 234,
+    "text": "        // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 235,
+    "text": "        state: unsafe { TolGroupState::new(group) },"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 255,
+    "text": "    // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 256,
+    "text": "    let mut state = unsafe { TolGroupState::new(group) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 279,
+    "text": "                // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 280,
+    "text": "                state: unsafe { state.copy_exact() },"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 294,
+    "text": "            // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 295,
+    "text": "            if unsafe { state.validate_numeric() }.is_err() {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 302,
+    "text": "                let snap = hook_snap.expect(\"due_tol entry fault must have snapshot\");"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 319,
+    "text": "            // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 320,
+    "text": "            let value = unsafe { state.advance(sample) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 343,
+    "text": "        // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 344,
+    "text": "        if (nonfinite_acc as i64) < 0 || unsafe { state.validate_numeric() }.is_err() {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 381,
+    "text": "pub(super) unsafe fn levels("
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 465,
+    "text": "    // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 466,
+    "text": "    unsafe { state.advance_frame_checked(row, next, c) }.map_err(|(lane, r)| (t, band + lane, r))"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 485,
+    "text": "        // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 486,
+    "text": "        let value = unsafe { state.advance_frame(row, next, c) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 492,
+    "text": "/// Built only by [`nonlinear`], which requires NEON; every `unsafe` call"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 508,
+    "text": "        // SAFETY: NEON is available (see `NeonGroup`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 509,
+    "text": "        unsafe { self.state.is_entry_valid() }"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 512,
+    "text": "        // SAFETY: NEON is available (see `NeonGroup`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 513,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 519,
+    "text": "        // SAFETY: NEON is available (see `NeonGroup`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 520,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 527,
+    "text": "        // SAFETY: NEON is available (see `NeonGroup`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 528,
+    "text": "        unsafe { advance_group(self, start, each) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 531,
+    "text": "        // SAFETY: NEON is available (see `NeonGroup`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 532,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 543,
+    "text": "        // SAFETY: NEON is available (see `NeonGroup`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 544,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 563,
+    "text": "pub(super) unsafe fn nonlinear<H: NlHooks>("
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 580,
+    "text": "    // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "line": 581,
+    "text": "    let (c, state) = unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "line": 148,
+    "text": "unsafe fn simd_nonlinear<H: NlHooks>("
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "line": 161,
+    "text": "    // SAFETY: the caller guarantees AVX2 and FMA."
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "line": 162,
+    "text": "    unsafe { avx2::nonlinear(core, out, n, band, b, init, ctx, hooks) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "line": 212,
+    "text": "            // SAFETY: callers pass `use_simd` only where the kernel's CPU"
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/nonlinear.rs",
+    "line": 214,
+    "text": "            unsafe { simd_nonlinear(job, part, hooks) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 51,
+    "text": "    // SAFETY: `src` holds four f64; unaligned load."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 52,
+    "text": "    unsafe { std::arch::x86_64::_mm256_loadu_pd(src.as_ptr()) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 61,
+    "text": "    // SAFETY: `dst` holds four f64; unaligned store."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 62,
+    "text": "    unsafe { std::arch::x86_64::_mm256_storeu_pd(dst.as_mut_ptr(), value) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 386,
+    "text": "    // SAFETY: `__m256d` and `[f64; 4]` are both 32-byte plain containers,"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 388,
+    "text": "    unsafe { std::mem::transmute(value) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 394,
+    "text": "    // SAFETY: `[f64; 4]` and `__m256d` are both 32-byte plain containers,"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/avx2.rs",
+    "line": 396,
+    "text": "    unsafe { std::mem::transmute(values) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+    "line": 45,
+    "text": "        // SAFETY: `use_simd()` is true only where the kernel's CPU features"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+    "line": 47,
+    "text": "        return unsafe { nl_loudness_simd(core, n_time, mode, init) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/mod.rs",
+    "line": 157,
+    "text": "            // SAFETY: `use_avx2()` above checked AVX2 and FMA."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 19,
+    "text": "pub unsafe fn nl_loudness_neon("
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 26,
+    "text": "        // SAFETY: the caller guarantees NEON."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 27,
+    "text": "        unsafe { nl_loudness_process4(core, group, n_time, band, b, init) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 75,
+    "text": "    pub(crate) unsafe fn new(b: [f64; 6]) -> Self {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 112,
+    "text": "    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 130,
+    "text": "    pub(crate) unsafe fn inject_numeric(&mut self, field: usize, lane: usize, value: f64) {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 160,
+    "text": "    pub(crate) unsafe fn validate_numeric("
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 175,
+    "text": "    pub(crate) unsafe fn is_entry_valid(&self) -> bool {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 184,
+    "text": "    pub(crate) unsafe fn core_lanes_valid(v: F64x4) -> bool {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 191,
+    "text": "    pub(crate) unsafe fn advance_frame_checked("
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 197,
+    "text": "        // SAFETY: this function requires NEON."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 198,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 233,
+    "text": "    pub(crate) unsafe fn zero() -> Self {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 243,
+    "text": "    pub(crate) unsafe fn seed(init: NlInit, last_row: F64x4, c: &NlConsts) -> Self {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 245,
+    "text": "            // SAFETY: this function requires NEON."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 246,
+    "text": "            NlInit::Zero => unsafe { Self::zero() },"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 247,
+    "text": "            // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 248,
+    "text": "            NlInit::MosqitoTail => unsafe { Self::mosqito_seed(last_row, c) },"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 255,
+    "text": "    pub(crate) unsafe fn mosqito_seed(last_row: F64x4, c: &NlConsts) -> Self {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 269,
+    "text": "    pub(crate) unsafe fn advance_frame(&mut self, row: F64x4, next: F64x4, c: &NlConsts) -> F64x4 {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 319,
+    "text": "unsafe fn nl_loudness_process4("
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 328,
+    "text": "    // SAFETY: this function requires NEON."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 329,
+    "text": "    let c = unsafe { NlConsts::new(b) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 332,
+    "text": "    // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 333,
+    "text": "    let mut state = unsafe { NlGroupState::seed(init, last_row, &c) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 342,
+    "text": "        // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "line": 343,
+    "text": "        let uo = unsafe { state.advance_frame(row, next, &c) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "line": 19,
+    "text": "    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "line": 20,
+    "text": "    unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "line": 37,
+    "text": "    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "line": 38,
+    "text": "    unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "line": 51,
+    "text": "    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "line": 52,
+    "text": "    unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 15,
+    "text": "    /// available (`NlStage::new`); the `unsafe` calls below rely on that."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 34,
+    "text": "                    // SAFETY: the kernel's CPU features are available (see `Simd`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 49,
+    "text": "                    // SAFETY: the kernel's CPU features are available (see `Simd`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 67,
+    "text": "                    // SAFETY: the kernel's CPU features are available (see `Simd`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 86,
+    "text": "                    // SAFETY: the kernel's CPU features are available (see `Simd`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 87,
+    "text": "                    unsafe { g.is_entry_valid() }"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 114,
+    "text": "                // SAFETY: the kernel's CPU features are available (see `Simd`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 115,
+    "text": "                unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 139,
+    "text": "            // SAFETY: callers pass `simd` only where the kernel's CPU"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 162,
+    "text": "                    // SAFETY: the kernel's CPU features are available (see `Simd`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 163,
+    "text": "                    *state = unsafe { NlGroupState::zero() }"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 186,
+    "text": "                // SAFETY: the kernel's CPU features are available (see `Simd`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 187,
+    "text": "                unsafe { advance_simd(groups, consts, tail, b, held, next, &mut out) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 199,
+    "text": "unsafe fn advance_simd("
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 212,
+    "text": "        // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/nl_stage.rs",
+    "line": 213,
+    "text": "        let value = unsafe { state.advance_frame(row, next_row, consts) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/sharpness_tests.rs",
+    "line": 1087,
+    "text": "            .expect(\"bursts\")"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 68,
+    "text": "unsafe fn validate_simd_slice(groups: &[TolGroupState; 7]) -> Result<(), (usize, DomainFault)> {"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 70,
+    "text": "        // SAFETY: this function's own target features are enabled."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 107,
+    "text": "/// `unsafe` calls below rely on that."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 115,
+    "text": "        // SAFETY: the kernel's CPU features are available (see `SimdBank`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 116,
+    "text": "        unsafe { simd_advance_emit(self.0, sample, levels) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 121,
+    "text": "        // SAFETY: the kernel's CPU features are available (see `SimdBank`)."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 122,
+    "text": "        unsafe { simd_advance(self.0, sample) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 132,
+    "text": "unsafe fn simd_advance_emit("
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 165,
+    "text": "unsafe fn simd_advance(groups: &mut [TolGroupState; 7], sample: f64) {"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 242,
+    "text": "unsafe fn run_simd_fast_block("
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 264,
+    "text": "    let d1_ok = unsafe { validate_simd_slice(shadow) }.is_ok();"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 283,
+    "text": "        // SAFETY: a `Simd` kernel is built only where its CPU features are"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 285,
+    "text": "        (TolKernel::Simd(k), TolKernel::Simd(s)) => unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 354,
+    "text": "            // SAFETY: callers pass `simd` only where the kernel's CPU"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 359,
+    "text": "            // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 377,
+    "text": "                // SAFETY: a `Simd` kernel exists only where its CPU features"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 379,
+    "text": "                mask | unsafe { s.numeric_reason_mask() }"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 388,
+    "text": "            // SAFETY: as in `numeric_reason_mask`."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 389,
+    "text": "            Self::Simd(groups) => unsafe { validate_simd_slice(groups) },"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 412,
+    "text": "            // SAFETY: as in `numeric_reason_mask`."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 413,
+    "text": "            Self::Simd(groups) => unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 438,
+    "text": "                // SAFETY: as in `numeric_reason_mask`."
+  },
+  {
+    "file": "soneflow/src/zwtv/stream/tol_stage.rs",
+    "line": 439,
+    "text": "                unsafe { state.reset() }"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "line": 348,
+    "text": "    // SAFETY: `lanes` holds four f64; unaligned store."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "line": 349,
+    "text": "    unsafe { std::arch::x86_64::_mm256_storeu_pd(lanes.as_mut_ptr(), value) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "line": 390,
+    "text": "    // SAFETY: `__m256d` and `[f64; 4]` are both 32-byte plain containers,"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "line": 392,
+    "text": "    unsafe { std::mem::transmute(value) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "line": 401,
+    "text": "pub(super) unsafe fn check_lanes_of("
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "line": 405,
+    "text": "    // SAFETY: the caller guarantees AVX2 and FMA; the load reads the four"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/avx2.rs",
+    "line": 407,
+    "text": "    unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/mod.rs",
+    "line": 57,
+    "text": "        // SAFETY: callers pass `simd` only where the kernel's CPU features"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/mod.rs",
+    "line": 59,
+    "text": "        return unsafe { third_octave_levels_simd(sig, mode) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 50,
+    "text": "        // SAFETY: each load reads two initialized f64 of `values` (0-1, then 2-3)."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 51,
+    "text": "        unsafe { Self(vld1q_f64(values.as_ptr()), vld1q_f64(values[2..].as_ptr())) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 59,
+    "text": "        // SAFETY: each store writes two f64 of `out` (0-1, then 2-3)."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 60,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 160,
+    "text": "        // SAFETY: this function requires NEON; callers pass one of the fixed"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 162,
+    "text": "        unsafe { crate::numeric_guard::lanes_valid(self.0, self.1, nonnegative, upper) }"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 168,
+    "text": "        // SAFETY: `float64x2_t` and `[u64; 2]` are both 16-byte plain bit"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 170,
+    "text": "        let (lo, hi) = unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 182,
+    "text": "        // SAFETY: as in `to_bits`."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 183,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 255,
+    "text": "    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 283,
+    "text": "    pub(crate) unsafe fn validate_numeric("
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 303,
+    "text": "    pub(crate) unsafe fn advance_checked("
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 307,
+    "text": "        // SAFETY: this function requires NEON."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 308,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 342,
+    "text": "    pub(crate) unsafe fn new(v: usize) -> Self {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 379,
+    "text": "    pub(crate) unsafe fn reset(&mut self) {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 391,
+    "text": "    pub(crate) unsafe fn copy_exact(&self) -> Self {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 411,
+    "text": "    pub(crate) unsafe fn sync_numeric_from(&mut self, src: &Self) {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 500,
+    "text": "    pub(crate) unsafe fn advance(&mut self, sample: f64) -> F64x4 {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 536,
+    "text": "unsafe fn tol_group_neon(sig: &[f64], v: usize, out_group: &mut [f64], n_time: usize) {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 538,
+    "text": "    // SAFETY: this function requires NEON."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 539,
+    "text": "    let mut state = unsafe { TolGroupState::new(v) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 543,
+    "text": "        // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 544,
+    "text": "        let y = unsafe { state.advance(sample) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 561,
+    "text": "pub unsafe fn third_octave_levels_neon(sig: &[f64], mode: ParMode) -> (Vec<f64>, usize) {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 563,
+    "text": "        // SAFETY: the caller guarantees NEON."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 564,
+    "text": "        unsafe { tol_group_neon(sig, v, group, n_time) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "line": 580,
+    "text": "pub(super) unsafe fn check_lanes_of("
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 28,
+    "text": "unsafe fn check_lanes_reference("
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 32,
+    "text": "    // SAFETY: the caller guarantees the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 33,
+    "text": "    if unsafe { lanes_valid4(values, nonnegative, f64::MAX) } {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 89,
+    "text": "    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 90,
+    "text": "    let result = unsafe { check_lanes_of([f64::INFINITY, 0.0, 0.0, 0.0], false) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 99,
+    "text": "    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 100,
+    "text": "    let result = unsafe { check_lanes_of([-1.0, 0.0, 0.0, 0.0], true) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 149,
+    "text": "                    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 150,
+    "text": "                    let result = unsafe { check_lanes_of(values, nonnegative) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 153,
+    "text": "                    // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 154,
+    "text": "                    let reference = unsafe { check_lanes_reference(values, nonnegative) };"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 188,
+    "text": "            // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 189,
+    "text": "            unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 213,
+    "text": "    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 214,
+    "text": "    unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 234,
+    "text": "    // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 235,
+    "text": "    unsafe {"
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 253,
+    "text": "        // SAFETY: require_simd_or_skip checked the kernel's CPU features."
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "line": 254,
+    "text": "        unsafe {"
+  },
+  {
+    "file": "soneflow/tests/common/mod.rs",
+    "line": 152,
+    "text": "#[allow(dead_code)]"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 142,
+    "text": "        .expect(\"bursts\")"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 238,
+    "text": "        // SAFETY: require_avx2_or_skip checked AVX2 (and FMA, which"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 241,
+    "text": "            unsafe { third_octave_levels_avx2(&sig, ParMode::Sequential) };"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 246,
+    "text": "            // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 247,
+    "text": "            let kernel = unsafe { nl_loudness_avx2(&core, n_time, ParMode::Sequential, init) };"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 265,
+    "text": "        // SAFETY: require_neon_or_skip checked NEON."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 267,
+    "text": "            unsafe { third_octave_levels_neon(&sig, ParMode::Sequential) };"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 272,
+    "text": "            // SAFETY: as above."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 273,
+    "text": "            let kernel = unsafe { nl_loudness_neon(&core, n_time, ParMode::Sequential, init) };"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 306,
+    "text": "    // SAFETY: require_avx2_or_skip checked AVX2 and FMA."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 331,
+    "text": "        // SAFETY: require_avx2_or_skip checked AVX2 and FMA."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 355,
+    "text": "    // SAFETY: require_neon_or_skip checked NEON."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 356,
+    "text": "    let (neon, neon_n_time) = unsafe { third_octave_levels_neon(&sig, ParMode::Sequential) };"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 376,
+    "text": "        // SAFETY: require_neon_or_skip checked NEON."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 377,
+    "text": "        let neon = unsafe { nl_loudness_neon(&core, n_time, ParMode::Sequential, init) };"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 452,
+    "text": "        // SAFETY: simd_backend_or_skip checked AVX2 and FMA."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 453,
+    "text": "        let (levels, _) = unsafe { third_octave_levels_avx2(sig, ParMode::Sequential) };"
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 455,
+    "text": "        // SAFETY: simd_backend_or_skip checked NEON."
+  },
+  {
+    "file": "soneflow/tests/simd_parity.rs",
+    "line": 456,
+    "text": "        let (levels, _) = unsafe { third_octave_levels_neon(sig, ParMode::Sequential) };"
+  }
+]

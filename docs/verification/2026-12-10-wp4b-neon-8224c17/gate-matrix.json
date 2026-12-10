@@ -1,0 +1,240 @@
+[
+  {
+    "id": "E1.1",
+    "status": "PASS",
+    "en": "Filter-bank tolerance and Linux AVX2/NEON frozen hash pass.",
+    "zh": "濾波器容差及 Linux AVX2/NEON 凍結雜湊通過。",
+    "evidence": "gate-current-evidence.json; simd_parity filter_bank_neon_matches_scalar / filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64; historical B–D"
+  },
+  {
+    "id": "E1.2",
+    "status": "PASS",
+    "en": "Nonlinear parity passes 1e-12 relative / 1e-14 absolute.",
+    "zh": "nonlinear parity 通過相對 1e-12／絕對 1e-14。",
+    "evidence": "gate-current-evidence.json; nl_loudness_neon_matches_scalar; historical C/D"
+  },
+  {
+    "id": "E1.3",
+    "status": "PASS",
+    "en": "Both ARM runners pass total/specific loudness, batch/stream and bursts/onset; maximum tolerance fraction 0.07208.",
+    "zh": "兩個 ARM 的批次／串流、總響度／比響度、bursts／onset 皆過；最差容差使用率 0.07208。",
+    "evidence": "e13-provenance.json; e13-job-proof.json; e13-metrics.json; final CI same three tests ok"
+  },
+  {
+    "id": "E1.4",
+    "status": "PASS",
+    "en": "ARM dispatch detects NEON; forced scalar disables SIMD; x86 tests retain dispatch behavior.",
+    "zh": "ARM 偵測 NEON，強制 scalar 關閉 SIMD；x86 分派行為保留。",
+    "evidence": "gate-current-evidence.json; neon_dispatch_follows_detection_and_force_scalar; automatic_dispatch_is_the_detected_simd_backend"
+  },
+  {
+    "id": "E1.5",
+    "status": "PASS",
+    "en": "Batch and stream automatic counters >0; forced scalar counters =0.",
+    "zh": "批次及串流自動 SIMD 計數 >0；強制 scalar 計數 =0。",
+    "evidence": "gate-current-evidence.json; automatic_* / scalar_* counter tests on both ARM runners"
+  },
+  {
+    "id": "E1.6",
+    "status": "PASS",
+    "en": "REQUIRE_NEON=1 in both ARM test jobs and coverage; new tests collected and pass.",
+    "zh": "兩個 ARM test 與 coverage 設 REQUIRE_NEON=1；新測試有收集並通過。",
+    "evidence": "gate-current-evidence.json; tests-lists/set-comparisons.json; ci-evidence.json tools env guards"
+  },
+  {
+    "id": "E1.7",
+    "status": "PASS",
+    "en": "Negative subnormal rejected with FZ; integer predicate preserves environment; temporal prestate tested.",
+    "zh": "FZ 下拒絕負次正規數；整數 predicate 保留浮點環境；temporal prestate 測試通過。",
+    "evidence": "gate-current-evidence.json; c4_negative_subnormal_with_daz_is_rejected_in_each_lane / c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr / c4_tw_prestate_fault_cannot_be_hidden_by_overwrite"
+  },
+  {
+    "id": "E1.8",
+    "status": "PASS",
+    "en": "Four-lane isolation retains old checks and adds two SIMD execution assertions.",
+    "zh": "四 lane 隔離保留舊斷言，另加兩個 SIMD 執行斷言。",
+    "evidence": "tests-lists/renamed-test-bodies.json; order5_batch_simd_lane_isolation_tol_and_nl"
+  },
+  {
+    "id": "E1.9",
+    "status": "PASS",
+    "en": "Fast/checked replay and FPCR/FPSR restoration pass; ARM alignment 16, x86 32.",
+    "zh": "快／檢查回放與 FPCR/FPSR 還原通過；ARM 對齊 16、x86 32。",
+    "evidence": "gate-current-evidence.json; flushing_worker / flush_to_zero_caller / order3 / push_and_flush_restore_fpcr_and_fpsr; historical C/D"
+  },
+  {
+    "id": "E1.10",
+    "status": "PASS",
+    "en": "Sharpness same-backend and stream/batch bitwise checks pass on both ARM runners.",
+    "zh": "兩個 ARM 的尖銳度同後端及串流／批次逐位元檢查通過。",
+    "evidence": "gate-current-evidence.json; sharpness_from_signal_equals_sharpness_from_loudness_bitwise / stream_sharpness_equals_batch_sharpness_bitwise"
+  },
+  {
+    "id": "E1.11",
+    "status": "PASS",
+    "en": "92 outcomes and 26 reruns independently recounted; two equivalent survivors; 69 lib-only accepted by user.",
+    "zh": "92 結果與 26 重跑獨立重算；剩餘兩個等價；69 個 lib-only 已由使用者接受。",
+    "evidence": "mutants/summary.json; outcomes-and-predictions.json; probe-tree.json; catching-tests-final-ci.json; plan §13"
+  },
+  {
+    "id": "E1.12",
+    "status": "FAIL",
+    "en": "B1: levels_cold_replay_reconstruct has 0% coverage. All 86 named functions present and CRAP <=30.",
+    "zh": "B1：levels_cold_replay_reconstruct 覆蓋率 0%。86 個具名函式皆有紀錄，CRAP 皆 ≤30。",
+    "evidence": "coverage/functions.json; inventory.json; gate-failures.json; crap.json run 48550249333"
+  },
+  {
+    "id": "E1.13",
+    "status": "PASS",
+    "en": "All ten common checked-kernel tests run and pass on four test runners, arch and ARM coverage.",
+    "zh": "10 個共用 checked-kernel 測試在四個 test runner、arch、ARM coverage 都 ok。",
+    "evidence": "gate-current-evidence.json; tests-lists/renamed-test-bodies.json"
+  },
+  {
+    "id": "E1.14",
+    "status": "PASS",
+    "en": "ARM FFI bitwise tests pass; Python/Rust automatic NEON values agree.",
+    "zh": "ARM FFI 逐位元測試通過；Python/Rust 自動 NEON 值相同。",
+    "evidence": "gate-current-evidence.json; hash-constants.json; ffi and py ARM jobs"
+  },
+  {
+    "id": "E2.1",
+    "status": "PASS",
+    "en": "Prereg SHA matches e10452cf prefix and 2026-12-07 22:16 record predates formal rounds.",
+    "zh": "事前登記 hash 符合 e10452cf，2026-12-07 22:16 記錄早於正式量測。",
+    "evidence": "source-hashes.json; inputs/prereg.md; plan §14"
+  },
+  {
+    "id": "E2.2",
+    "status": "PASS",
+    "en": "623844d ancestor; trial two rounds alternate order and print paired/order summary; same executable.",
+    "zh": "623844d 為祖先；試跑兩輪交換順序並輸出配對／順序分組；同一執行檔。",
+    "evidence": "commands/e22-ancestor.txt; inputs/e22/e22-trial-47840603993/{workflow.log,bench-ab-macos-15-47840603993/summary.md}"
+  },
+  {
+    "id": "E2.3",
+    "status": "PASS",
+    "en": "ARM names are neon; x86 names remain scalar/avx2.",
+    "zh": "ARM 標籤為 neon；x86 保留 scalar/avx2。",
+    "evidence": "performance/aarch64/raw-validation.json; performance/x86/batch-1; historical step E; loudness.rs/core.rs"
+  },
+  {
+    "id": "E2.4",
+    "status": "PASS",
+    "en": "30 paired raw estimates: upper -110.176052 ms <0; mean speedup 2.906870x.",
+    "zh": "30 輪原始 estimates 重算：上界 -110.176052 ms <0；平均倍數 2.906870。",
+    "evidence": "performance/aarch64/summary.json; raw-validation.json; run 48550255698 job 149165048089"
+  },
+  {
+    "id": "E3.1",
+    "status": "PASS",
+    "en": "Step A rename/API diffs and all 19 historical CI jobs checked; frozen hashes unchanged. Quicklook is descriptive only.",
+    "zh": "步驟 A 改名/API diff 與歷史 19 CI jobs 已核對；凍結雜湊不變，快看僅描述。",
+    "evidence": "commands/step-a-rename.txt; step-a-api.txt; step-a-ci.json; inputs/e31; plan §14"
+  },
+  {
+    "id": "E3.2",
+    "status": "PASS",
+    "en": "Local release hash_gate exit 0 and required asserted line; Linux test/arch assert too.",
+    "zh": "本機 release hash_gate exit 0 且有指定 asserted；Linux test/arch 亦斷言通過。",
+    "evidence": "commands/010-hash-gate.{json,log}; gate-current-evidence.json; user-local-report.md"
+  },
+  {
+    "id": "E3.3",
+    "status": "PASS",
+    "en": "Linux ARM forced scalar Rust frozen hashes preserved.",
+    "zh": "Linux ARM 強制 scalar Rust 凍結值保留。",
+    "evidence": "gate-current-evidence.json; hash_gate scalar asserted in test/coverage; historical E"
+  },
+  {
+    "id": "E3.4",
+    "status": "PASS",
+    "en": "Rust scalar constants equal old Python constants; Rust NEON equals new Python and asserted CI output.",
+    "zh": "Rust scalar 常數等於舊 Python；Rust NEON 等於新 Python 與 CI asserted 值。",
+    "evidence": "hash-constants.json; gate-current-evidence.json; py_contract_hashes_scalar_and_neon_on_linux_aarch64"
+  },
+  {
+    "id": "E3.5",
+    "status": "PASS",
+    "en": "Final CI 19/19; baseline lib sets preserved after 11 authorized renames; user reports data tests passed.",
+    "zh": "最終 CI 19/19；11 個授權改名後舊 lib 集合保留；使用者回報 data 測試全過。",
+    "evidence": "ci-recorded-conclusion.json; ci-job-audit.json; tests-lists/set-comparisons.json; inputs/user-local-report.md"
+  },
+  {
+    "id": "E3.6",
+    "status": "PASS",
+    "en": "All four local x86 paired upper bounds <=1% old mean; one valid batch, no retry or exclusions.",
+    "zh": "本機 x86 四組配對上界皆 ≤舊平均 1%；一批有效、未重跑、未剔除。",
+    "evidence": "performance/x86/method.md; batch-1/analysis/summary.json; all 240 raw estimates"
+  },
+  {
+    "id": "E4.1",
+    "status": "PASS",
+    "en": "Exactly two new public API lines; local doc/API checks exit 0 (299 lines).",
+    "zh": "公開 API 僅新增兩行；本機 doc/API exit 0（299 行）。",
+    "evidence": "commands/api-diff.txt; 015-doc/016-public-api; final four test jobs"
+  },
+  {
+    "id": "E4.2",
+    "status": "PASS",
+    "en": "Semver patch compatibility CI check passes; release versioning remains future work.",
+    "zh": "CI semver patch 相容檢查通過；發版版本規劃另案。",
+    "evidence": "gate-current-evidence.json; job 149165033675 semver"
+  },
+  {
+    "id": "E4.3",
+    "status": "PASS",
+    "en": "FFI/error source diff empty; no added extern C or public error variants; regenerated headers clean.",
+    "zh": "FFI/error 來源 diff 空；無新增 extern C 或公開錯誤變體；再生標頭無差異。",
+    "evidence": "commands/ffi-diff.txt; gate-current-evidence.json ffi ubuntu-latest"
+  },
+  {
+    "id": "E4.4",
+    "status": "PASS",
+    "en": "Linux ARM NEON loudness/sharpness frozen and asserted; macOS remains dump-only.",
+    "zh": "Linux ARM NEON 響度／尖銳度凍結並斷言；macOS 仍僅列印。",
+    "evidence": "hash-constants.json; gate-current-evidence.json; historical E"
+  },
+  {
+    "id": "E4.5",
+    "status": "PASS",
+    "en": "Contracts runs after successful test/ffi/py; bilingual pairs and dates checked.",
+    "zh": "contracts 在 test/ffi/py 成功後執行；雙語文件配對及日期檢查通過。",
+    "evidence": "gate-current-evidence.json; contracts 149167001051; tools doc_pairs"
+  },
+  {
+    "id": "E4.6",
+    "status": "PASS",
+    "en": "Product metrics within CC15/ploc80; specified functions 14/38,10/72,11/58. Test hooks CC18 equals AVX2.",
+    "zh": "產品度量在 CC15/ploc80 內；指定三函式 14/38、10/72、11/58。測試 hooks CC18 等於 AVX2。",
+    "evidence": "function-metrics.json; commands/017-fnmetrics-check/018-ci-test-lists/019-fnmetrics-out; arch job"
+  },
+  {
+    "id": "E4.7",
+    "status": "PASS",
+    "en": "Final recorded 19 jobs successful, corroborated by full logs; only bench-ab.yml and ci.yml remain.",
+    "zh": "最終紀錄 19 jobs 全成功並以全文 log 交叉確認；僅剩 bench-ab.yml、ci.yml。",
+    "evidence": "ci-job-audit.json; ci-recorded-conclusion.json; commands/workflows.txt"
+  },
+  {
+    "id": "E4.8",
+    "status": "PASS",
+    "en": "Step F reviewed docs/comments unchanged through C*; final doc_pairs and strict path check pass.",
+    "zh": "步驟 F 已審文件／註解到 C* 未變；最終 doc_pairs 與 strict 路徑檢查通過。",
+    "evidence": "commands/f-doc-diff.txt; historical-reports.json; gate-current-evidence.json; delivery checks"
+  },
+  {
+    "id": "E4.9",
+    "status": "PASS",
+    "en": "No new product exemptions; each new unsafe block has SAFETY. Six local clippy configurations and CI checks.",
+    "zh": "無新增產品豁免；每個新增 unsafe block 有 SAFETY。六組本機 clippy 與 CI 檢查。",
+    "evidence": "unsafe-added-lines.json; unsafe-new-files.json; commands/020–025-clippy"
+  },
+  {
+    "id": "E5.1",
+    "status": "FAIL",
+    "en": "Independent acceptance cannot be PASS while E1.12 B1 remains.",
+    "zh": "E1.12 B1 未解，獨立驗收不能 PASS。",
+    "evidence": "This report / 本報告"
+  }
+]

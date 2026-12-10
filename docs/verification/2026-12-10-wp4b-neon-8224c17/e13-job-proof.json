@@ -1,0 +1,368 @@
+[
+  {
+    "platform": "ubuntu-latest",
+    "job": "149194168230",
+    "lines": [
+      {
+        "line": 104,
+        "text": "2026-12-10T13:38:27.2501574Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0c95d942682790dbea6da95a89321fe8a2e8cb7d:refs/remotes/origin/probe/wp4b-e13"
+      },
+      {
+        "line": 106,
+        "text": "2026-12-10T13:38:28.4305749Z  * [new ref]         0c95d942682790dbea6da95a89321fe8a2e8cb7d -> origin/probe/wp4b-e13"
+      },
+      {
+        "line": 110,
+        "text": "2026-12-10T13:38:28.4372736Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d"
+      },
+      {
+        "line": 122,
+        "text": "2026-12-10T13:38:28.7886352Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d"
+      },
+      {
+        "line": 123,
+        "text": "2026-12-10T13:38:28.8196215Z ##[group]Run echo \"REQUIRE_AVX2=1\" >> \"$GITHUB_ENV\""
+      },
+      {
+        "line": 124,
+        "text": "2026-12-10T13:38:28.8198065Z echo \"REQUIRE_AVX2=1\" >> \"$GITHUB_ENV\""
+      },
+      {
+        "line": 134,
+        "text": "2026-12-10T13:38:28.8858932Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 160,
+        "text": "2026-12-10T13:38:28.9097622Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 170,
+        "text": "2026-12-10T13:38:28.9297385Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 182,
+        "text": "2026-12-10T13:38:28.9478009Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 213,
+        "text": "2026-12-10T13:38:28.9706294Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 231,
+        "text": "2026-12-10T13:38:29.3988509Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 249,
+        "text": "2026-12-10T13:38:29.4309390Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 262,
+        "text": "2026-12-10T13:38:29.4770734Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 274,
+        "text": "2026-12-10T13:38:29.4933957Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 294,
+        "text": "2026-12-10T13:38:29.5123395Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 309,
+        "text": "2026-12-10T13:38:29.5530705Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 321,
+        "text": "2026-12-10T13:38:29.5859484Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 339,
+        "text": "2026-12-10T13:38:29.6197204Z echo \"REQUIRE_NEON=${REQUIRE_NEON:-} REQUIRE_AVX2=${REQUIRE_AVX2:-}\""
+      },
+      {
+        "line": 343,
+        "text": "2026-12-10T13:38:29.6226506Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 347,
+        "text": "2026-12-10T13:38:29.6300465Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d probe: E1.3 end-to-end numbers with --nocapture on 8224c17 (throwaway)"
+      },
+      {
+        "line": 356,
+        "text": "2026-12-10T13:38:29.6440634Z REQUIRE_NEON= REQUIRE_AVX2=1"
+      },
+      {
+        "line": 362,
+        "text": "2026-12-10T13:38:29.6508560Z grep -q 'test result: ok. 2 passed' ../e13-simd_parity.log"
+      },
+      {
+        "line": 366,
+        "text": "2026-12-10T13:38:29.6538293Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 489,
+        "text": "2026-12-10T13:38:52.5548280Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 2.38s"
+      },
+      {
+        "line": 496,
+        "text": "2026-12-10T13:38:52.5805745Z grep -q 'test result: ok. 1 passed' ../e13-lib.log"
+      },
+      {
+        "line": 500,
+        "text": "2026-12-10T13:38:52.5837175Z   REQUIRE_AVX2: 1"
+      },
+      {
+        "line": 513,
+        "text": "2026-12-10T13:38:57.4914057Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 199 filtered out; finished in 1.61s"
+      },
+      {
+        "line": 527,
+        "text": "2026-12-10T13:38:57.5036266Z   REQUIRE_AVX2: 1"
+      }
+    ]
+  },
+  {
+    "platform": "ubuntu-24.04-arm",
+    "job": "149194168548",
+    "lines": [
+      {
+        "line": 104,
+        "text": "2026-12-10T13:38:32.1432826Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0c95d942682790dbea6da95a89321fe8a2e8cb7d:refs/remotes/origin/probe/wp4b-e13"
+      },
+      {
+        "line": 106,
+        "text": "2026-12-10T13:38:33.2517017Z  * [new ref]         0c95d942682790dbea6da95a89321fe8a2e8cb7d -> origin/probe/wp4b-e13"
+      },
+      {
+        "line": 110,
+        "text": "2026-12-10T13:38:33.2584729Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d"
+      },
+      {
+        "line": 122,
+        "text": "2026-12-10T13:38:33.7386106Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d"
+      },
+      {
+        "line": 123,
+        "text": "2026-12-10T13:38:33.7647303Z ##[group]Run echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+      },
+      {
+        "line": 124,
+        "text": "2026-12-10T13:38:33.7647940Z echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+      },
+      {
+        "line": 134,
+        "text": "2026-12-10T13:38:33.8053394Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 160,
+        "text": "2026-12-10T13:38:33.8264478Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 170,
+        "text": "2026-12-10T13:38:33.8488522Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 182,
+        "text": "2026-12-10T13:38:33.8684558Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 213,
+        "text": "2026-12-10T13:38:33.8904397Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 231,
+        "text": "2026-12-10T13:38:36.7399371Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 249,
+        "text": "2026-12-10T13:38:36.7641136Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 262,
+        "text": "2026-12-10T13:38:36.8362060Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 274,
+        "text": "2026-12-10T13:38:36.8473824Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 294,
+        "text": "2026-12-10T13:38:36.8595885Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 309,
+        "text": "2026-12-10T13:38:36.8937951Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 321,
+        "text": "2026-12-10T13:38:36.9165985Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 339,
+        "text": "2026-12-10T13:38:36.9402465Z echo \"REQUIRE_NEON=${REQUIRE_NEON:-} REQUIRE_AVX2=${REQUIRE_AVX2:-}\""
+      },
+      {
+        "line": 343,
+        "text": "2026-12-10T13:38:36.9431925Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 347,
+        "text": "2026-12-10T13:38:36.9495927Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d probe: E1.3 end-to-end numbers with --nocapture on 8224c17 (throwaway)"
+      },
+      {
+        "line": 356,
+        "text": "2026-12-10T13:38:36.9619269Z REQUIRE_NEON=1 REQUIRE_AVX2="
+      },
+      {
+        "line": 362,
+        "text": "2026-12-10T13:38:36.9665011Z grep -q 'test result: ok. 2 passed' ../e13-simd_parity.log"
+      },
+      {
+        "line": 366,
+        "text": "2026-12-10T13:38:36.9694890Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 489,
+        "text": "2026-12-10T13:38:58.3900697Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 3.89s"
+      },
+      {
+        "line": 496,
+        "text": "2026-12-10T13:38:58.4057425Z grep -q 'test result: ok. 1 passed' ../e13-lib.log"
+      },
+      {
+        "line": 500,
+        "text": "2026-12-10T13:38:58.4085284Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 513,
+        "text": "2026-12-10T13:39:04.9367208Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 200 filtered out; finished in 3.01s"
+      },
+      {
+        "line": 527,
+        "text": "2026-12-10T13:39:04.9489180Z   REQUIRE_NEON: 1"
+      }
+    ]
+  },
+  {
+    "platform": "macos-15",
+    "job": "149194168978",
+    "lines": [
+      {
+        "line": 105,
+        "text": "2026-12-10T13:38:44.7700870Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0c95d942682790dbea6da95a89321fe8a2e8cb7d:refs/remotes/origin/probe/wp4b-e13"
+      },
+      {
+        "line": 107,
+        "text": "2026-12-10T13:38:46.2472300Z  * [new ref]         0c95d942682790dbea6da95a89321fe8a2e8cb7d -> origin/probe/wp4b-e13"
+      },
+      {
+        "line": 111,
+        "text": "2026-12-10T13:38:46.2620030Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d"
+      },
+      {
+        "line": 161,
+        "text": "2026-12-10T13:38:47.8007890Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d"
+      },
+      {
+        "line": 162,
+        "text": "2026-12-10T13:38:47.8258930Z ##[group]Run echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+      },
+      {
+        "line": 163,
+        "text": "2026-12-10T13:38:47.8260080Z echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+      },
+      {
+        "line": 173,
+        "text": "2026-12-10T13:38:47.9132340Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 199,
+        "text": "2026-12-10T13:38:47.9382320Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 209,
+        "text": "2026-12-10T13:38:47.9707070Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 221,
+        "text": "2026-12-10T13:38:47.9979790Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 252,
+        "text": "2026-12-10T13:38:48.0260650Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 272,
+        "text": "2026-12-10T13:38:48.6203020Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 290,
+        "text": "2026-12-10T13:38:48.6921560Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 303,
+        "text": "2026-12-10T13:38:48.8113440Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 315,
+        "text": "2026-12-10T13:38:48.8415610Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 335,
+        "text": "2026-12-10T13:38:48.8692940Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 350,
+        "text": "2026-12-10T13:38:48.9628100Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 362,
+        "text": "2026-12-10T13:38:49.0125480Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 380,
+        "text": "2026-12-10T13:38:49.0759460Z echo \"REQUIRE_NEON=${REQUIRE_NEON:-} REQUIRE_AVX2=${REQUIRE_AVX2:-}\""
+      },
+      {
+        "line": 384,
+        "text": "2026-12-10T13:38:49.0801190Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 388,
+        "text": "2026-12-10T13:38:49.1044740Z 0c95d942682790dbea6da95a89321fe8a2e8cb7d probe: E1.3 end-to-end numbers with --nocapture on 8224c17 (throwaway)"
+      },
+      {
+        "line": 397,
+        "text": "2026-12-10T13:38:49.1341330Z REQUIRE_NEON=1 REQUIRE_AVX2="
+      },
+      {
+        "line": 403,
+        "text": "2026-12-10T13:38:49.1378400Z grep -q 'test result: ok. 2 passed' ../e13-simd_parity.log"
+      },
+      {
+        "line": 407,
+        "text": "2026-12-10T13:38:49.1409310Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 530,
+        "text": "2026-12-10T13:39:14.1882940Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 3.22s"
+      },
+      {
+        "line": 537,
+        "text": "2026-12-10T13:39:14.2395310Z grep -q 'test result: ok. 1 passed' ../e13-lib.log"
+      },
+      {
+        "line": 541,
+        "text": "2026-12-10T13:39:14.2431260Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 554,
+        "text": "2026-12-10T13:39:21.1836320Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 200 filtered out; finished in 2.32s"
+      },
+      {
+        "line": 568,
+        "text": "2026-12-10T13:39:21.1973310Z   REQUIRE_NEON: 1"
+      }
+    ]
+  }
+]

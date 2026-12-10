@@ -1,0 +1,776 @@
+[
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_fast_with_hooks",
+    "line": 246,
+    "cyclomatic": 17.0,
+    "coverage": 87.36842105263159,
+    "crap": 17.5824662487243,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_checked_from_snapshot",
+    "line": 164,
+    "cyclomatic": 7.0,
+    "coverage": 46.42857142857143,
+    "crap": 14.533482142857142,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_checked_with_hooks",
+    "line": 125,
+    "cyclomatic": 8.0,
+    "coverage": 93.10344827586206,
+    "crap": 8.020993070646602,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::advance_frame_checked",
+    "line": 191,
+    "cyclomatic": 7.0,
+    "coverage": 93.75,
+    "crap": 7.011962890625,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_fast",
+    "line": 62,
+    "cyclomatic": 6.0,
+    "coverage": 97.5609756097561,
+    "crap": 6.0005223371686425,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::numeric_reason_mask",
+    "line": 255,
+    "cyclomatic": 6.0,
+    "coverage": 100.0,
+    "crap": 6.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_checked",
+    "line": 18,
+    "cyclomatic": 6.0,
+    "coverage": 100.0,
+    "crap": 6.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "check_lanes_slow",
+    "line": 234,
+    "cyclomatic": 5.0,
+    "coverage": 92.85714285714286,
+    "crap": 5.009110787172012,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::advance_checked",
+    "line": 303,
+    "cyclomatic": 5.0,
+    "coverage": 100.0,
+    "crap": 5.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "check_core_lanes",
+    "line": 96,
+    "cyclomatic": 4.0,
+    "coverage": 88.88888888888889,
+    "crap": 4.021947873799726,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::inject_numeric",
+    "line": 130,
+    "cyclomatic": 4.0,
+    "coverage": 88.88888888888889,
+    "crap": 4.021947873799726,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::inject_raw_bits",
+    "line": 142,
+    "cyclomatic": 4.0,
+    "coverage": 90.9090909090909,
+    "crap": 4.012021036814425,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::new",
+    "line": 342,
+    "cyclomatic": 4.0,
+    "coverage": 100.0,
+    "crap": 4.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::numeric_bits",
+    "line": 458,
+    "cyclomatic": 4.0,
+    "coverage": 100.0,
+    "crap": 4.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "tol_group_neon",
+    "line": 536,
+    "cyclomatic": 4.0,
+    "coverage": 100.0,
+    "crap": 4.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels",
+    "line": 381,
+    "cyclomatic": 4.0,
+    "coverage": 100.0,
+    "crap": 4.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::numeric_reason_mask",
+    "line": 112,
+    "cyclomatic": 4.0,
+    "coverage": 100.0,
+    "crap": 4.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "nl_loudness_process4",
+    "line": 319,
+    "cyclomatic": 4.0,
+    "coverage": 100.0,
+    "crap": 4.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::validate_numeric",
+    "line": 283,
+    "cyclomatic": 3.0,
+    "coverage": 100.0,
+    "crap": 3.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::inject_raw_bits",
+    "line": 438,
+    "cyclomatic": 3.0,
+    "coverage": 100.0,
+    "crap": 3.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::advance",
+    "line": 500,
+    "cyclomatic": 3.0,
+    "coverage": 100.0,
+    "crap": 3.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::seed",
+    "line": 243,
+    "cyclomatic": 3.0,
+    "coverage": 100.0,
+    "crap": 3.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::advance_frame",
+    "line": 269,
+    "cyclomatic": 3.0,
+    "coverage": 100.0,
+    "crap": 3.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::entry_fallback",
+    "line": 542,
+    "cyclomatic": 2.0,
+    "coverage": 66.66666666666666,
+    "crap": 2.1481481481481484,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "check_lanes",
+    "line": 221,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::coeff_bits",
+    "line": 418,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::set_field_lanes",
+    "line": 490,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_cold_replay_reconstruct",
+    "line": 223,
+    "cyclomatic": 1.0,
+    "coverage": 0.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "load_frame",
+    "line": 433,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "store_frame",
+    "line": 446,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "advance_group",
+    "line": 472,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::inputs_ok",
+    "line": 511,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::advance_checked",
+    "line": 530,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "nonlinear",
+    "line": 563,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::is_entry_valid",
+    "line": 175,
+    "cyclomatic": 2.0,
+    "coverage": 100.0,
+    "crap": 2.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::splat",
+    "line": 35,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::zero",
+    "line": 42,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::from_array",
+    "line": 49,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::to_array",
+    "line": 57,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::add",
+    "line": 70,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::sub",
+    "line": 77,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::mul",
+    "line": 84,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::fmadd",
+    "line": 92,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::fnmadd",
+    "line": 100,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::abs_bits",
+    "line": 108,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::gt",
+    "line": 119,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::ge",
+    "line": 126,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::le",
+    "line": 133,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::lt",
+    "line": 140,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::select",
+    "line": 148,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::lanes_valid",
+    "line": 159,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::to_bits",
+    "line": 167,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "F64x4::from_bits",
+    "line": 181,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "Mask4::and",
+    "line": 196,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "Mask4::andnot",
+    "line": 203,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::reset",
+    "line": 379,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::copy_exact",
+    "line": 391,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::sync_numeric_from",
+    "line": 411,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::inject_nan_for_test",
+    "line": 431,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "TolGroupState::field_lanes",
+    "line": 482,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "store4",
+    "line": 528,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "third_octave_levels_neon",
+    "line": 561,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "lanes",
+    "line": 570,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "function": "check_lanes_of",
+    "line": 580,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_cold_replay",
+    "line": 47,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "levels_cold_replay_from_snapshot",
+    "line": 205,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "load",
+    "line": 421,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "nonlinear_entry_fallback",
+    "line": 456,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::frames",
+    "line": 504,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::is_entry_valid",
+    "line": 507,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::advance",
+    "line": 518,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::advance_from",
+    "line": 526,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/neon.rs",
+    "function": "NeonGroup::inject",
+    "line": 553,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "nl_loudness_neon",
+    "line": 19,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "nl_loudness_load4",
+    "line": 34,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "load4",
+    "line": 47,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "write4",
+    "line": 55,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlConsts::new",
+    "line": 75,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::validate_numeric",
+    "line": 160,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::core_lanes_valid",
+    "line": 184,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::zero",
+    "line": 233,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::mosqito_seed",
+    "line": 255,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::next_uo",
+    "line": 288,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "NlGroupState::next_u2",
+    "line": 300,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "lanes",
+    "line": 353,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  },
+  {
+    "file": "/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "function": "from_lanes",
+    "line": 359,
+    "cyclomatic": 1.0,
+    "coverage": 100.0,
+    "crap": 1.0,
+    "crate": "soneflow"
+  }
+]

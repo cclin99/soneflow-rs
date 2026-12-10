@@ -1,0 +1,23 @@
+{
+  "id": "G5-final-ci",
+  "what": "ci.yml 19/19 green on C*; logs, crap-report artifact and the four test-list-test-* artifacts saved; baseline from 943c6f5 run 47720896812 (four test-list-test-* artifacts, coverage-aarch64 and arch logs) saved (E1.12, E3.2 CI, E3.5 CI incl. cell 8, E4.3, E4.6, E4.7)",
+  "status": "pass",
+  "attempts": [
+    {
+      "date": "2026-12-10",
+      "result": "pending",
+      "run": "48550249333",
+      "note": "ci.yml workflow_dispatch --ref feat/neon at 8224c17"
+    },
+    {
+      "date": "2026-12-10",
+      "result": "pass",
+      "run": "48550249333",
+      "evidence": "private/plans/wp4b-probes/g-ci-48550249333/ (19 job logs ANSI-stripped, jobs.tsv, all artifacts incl. crap-report and 4 test-list-test-*; baseline-47720896812/ with 943c6f5 test-list-test-* x4 and coverage-aarch64/arch logs)",
+      "note": "19/19 success on 8224c17. hash_gate asserted: test(ubuntu-latest) and arch [scalar, scalar mosqito_tail, avx2, avx2 mosqito_tail]; test(ubuntu-24.04-arm) and coverage-aarch64 [scalar, scalar mosqito_tail, neon, neon mosqito_tail]; macos-15/windows dump only (D5). crap-report sha256: crap.json 086e0a18..., lcov.info 991df08d..., lcov-aarch64/lcov.info 7ec4a99d.... arch ran fnmetrics.py --check and arch_check.py --crap. Ignored counts in coverage/arch: only integration binaries py_contract_dump (1) and stream_contract (1); --lib 0 ignored"
+    }
+  ],
+  "depends_on": [
+    "G4-candidate"
+  ]
+}

@@ -1,0 +1,35 @@
+commit 142b6cc6f188531e669128f467fbb982bc0fd360
+Author: cclin99 <<EMAIL>>
+Date:   Mon Dec 7 22:20:47 2026 +0800
+
+    refactor(zwtv): name the internal backend flag simd instead of avx2
+    
+    The bool that picks this computation's SIMD backend was called avx2
+    throughout the stream and batch-checked stages. With a NEON backend
+    coming on aarch64 it means "use this architecture's SIMD backend", so
+    the parameters, struct fields (StageCtx, CtxNlHooks) and locals that
+    carry it are renamed to simd (use_avx2 locals to use_simd), together
+    with the tests that pass it. Rename only: no type, parameter order,
+    control flow, cfg gate or attribute changes. Names that mean AVX2
+    itself (the simd::use_avx2/avx2_available functions, the avx2 modules,
+    their kernels and types, the test counters) are unchanged.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ soneflow/src/zwtv/batch_checked/env_tests.rs  |  46 ++++----
+ soneflow/src/zwtv/batch_checked/levels.rs     |   6 +-
+ soneflow/src/zwtv/batch_checked/nl_unit.rs    |  18 +--
+ soneflow/src/zwtv/batch_checked/nonlinear.rs  |   8 +-
+ soneflow/src/zwtv/batch_checked/shared.rs     |   2 +-
+ soneflow/src/zwtv/batch_checked/tests.rs      | 108 +++++++++---------
+ soneflow/src/zwtv/stream/containment_tests.rs |  38 +++----
+ soneflow/src/zwtv/stream/emitter.rs           |   4 +-
+ soneflow/src/zwtv/stream/env_tests.rs         |  28 ++---
+ soneflow/src/zwtv/stream/mod.rs               |   6 +-
+ soneflow/src/zwtv/stream/nl_stage.rs          |   6 +-
+ soneflow/src/zwtv/stream/reference.rs         |  10 +-
+ soneflow/src/zwtv/stream/sharpness_tests.rs   |  86 +++++++-------
+ soneflow/src/zwtv/stream/tests.rs             | 158 +++++++++++++-------------
+ soneflow/src/zwtv/stream/tol_stage.rs         |  10 +-
+ soneflow/src/zwtv/third_octave_levels/mod.rs  |   6 +-
+ 16 files changed, 270 insertions(+), 270 deletions(-)

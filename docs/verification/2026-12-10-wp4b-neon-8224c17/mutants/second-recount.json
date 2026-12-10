@@ -1,0 +1,527 @@
+{
+ "lo": [
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:29:48: replace + with - in levels_checked",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:29:48: replace + with * in levels_checked",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:29:44: replace * with / in levels_checked",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:35:46: replace + with - in levels_checked",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:35:46: replace + with * in levels_checked",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:35:42: replace * with + in levels_checked",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:35:42: replace * with / in levels_checked",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:94:21: replace | with & in levels_fast",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:94:21: replace | with ^ in levels_fast",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:93:21: replace | with & in levels_fast",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:93:21: replace | with ^ in levels_fast",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:92:21: replace | with & in levels_fast",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:92:21: replace | with ^ in levels_fast",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:466:87: replace + with - in nonlinear_entry_fallback",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:466:87: replace + with * in nonlinear_entry_fallback",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:509:9: replace <impl NlUnit for NeonGroup<'_>>::is_entry_valid -> bool with false",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with true",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with false",
+   "lib": [
+    "FAILED",
+    197,
+    4
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:515:49: replace && with || in <impl NlUnit for NeonGroup<'_>>::inputs_ok",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:537:52: replace + with - in <impl NlUnit for NeonGroup<'_>>::advance_checked",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_checked_frame_fault_reports_lane_3_of_group_8"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:537:52: replace + with * in <impl NlUnit for NeonGroup<'_>>::advance_checked",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_checked_frame_fault_reports_lane_3_of_group_8"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/batch_checked/neon.rs:577:35: replace && with || in nonlinear",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_unqualified_caller_keeps_stolen_units_checked"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:176:9: replace NlGroupState::is_entry_valid -> bool with false",
+   "lib": [
+    "FAILED",
+    199,
+    2
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with true",
+   "lib": [
+    "FAILED",
+    200,
+    1
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with false",
+   "lib": [
+    "FAILED",
+    197,
+    4
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame"
+   ]
+  },
+  {
+   "m": "soneflow/src/zwtv/third_octave_levels/neon.rs:162:9: replace F64x4::lanes_valid -> bool with false",
+   "lib": [
+    "FAILED",
+    197,
+    4
+   ],
+   "integ_bins": 21,
+   "integ_fail": 0,
+   "integ_pass": 87,
+   "hash_gate": [
+    "ok",
+    1,
+    0
+   ],
+   "libfail": [
+    "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+    "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+    "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame"
+   ]
+  }
+ ],
+ "names": [
+  "zwtv::batch_checked::lane_path_tests::nl_checked_frame_fault_reports_lane_3_of_group_8",
+  "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+  "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+  "zwtv::batch_checked::lane_path_tests::nl_unqualified_caller_keeps_stolen_units_checked",
+  "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+  "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame",
+  "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+  "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6",
+  "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+ ]
+}

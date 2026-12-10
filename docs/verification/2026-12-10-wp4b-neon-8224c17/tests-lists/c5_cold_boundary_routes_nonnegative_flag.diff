@@ -1,0 +1,18 @@
+--- baseline
++++ candidate
+@@ -1,9 +1,8 @@
+ fn c5_cold_boundary_routes_nonnegative_flag() {
+-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
+-            return;
+-        }
+-        unsafe {
+-            let value = std::arch::x86_64::_mm256_set_pd(0.0, 0.0, 0.0, -1.0);
+-            assert_eq!(check_lanes(value, true), Err((0, DomainFault::Negative)));
+-        }
+-    }+    if !require_simd_or_skip("c5_cold_boundary_routes_nonnegative_flag") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    let result = unsafe { check_lanes_of([-1.0, 0.0, 0.0, 0.0], true) };
++    assert_eq!(result, Err((0, DomainFault::Negative)));
++}

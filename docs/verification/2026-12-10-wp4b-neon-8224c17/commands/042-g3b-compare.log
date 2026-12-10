@@ -1,0 +1,33 @@
+baseline Success mutants-shard-0\mutants.out\outcomes.json
+baseline Success mutants-shard-1\mutants.out\outcomes.json
+baseline Success mutants-shard-2\mutants.out\outcomes.json
+baseline Success mutants-shard-3\mutants.out\outcomes.json
+outcomes 26 {'CaughtMutant': 26}
+set equal to the 26: True missing set() extra set()
+OK CaughtMutant batch_checked/neon.rs:29:48: replace + with - in levels_checked | pred ['T1'] | failed ['out_of_range_tol_filter_fault_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:29:48: replace + with * in levels_checked | pred ['T1'] | failed ['out_of_range_tol_filter_fault_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:29:44: replace * with / in levels_checked | pred ['T1'] | failed ['out_of_range_tol_filter_fault_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:35:46: replace + with - in levels_checked | pred ['T2'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair', 'out_of_range_tol_level_overflow_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:35:46: replace + with * in levels_checked | pred ['T2'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair', 'out_of_range_tol_level_overflow_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:35:42: replace * with + in levels_checked | pred ['T2'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair', 'out_of_range_tol_level_overflow_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:35:42: replace * with / in levels_checked | pred ['T2'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair', 'out_of_range_tol_level_overflow_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:94:21: replace | with & in levels_fast | pred ['T3', 'T2'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair', 'out_of_range_tol_level_overflow_reports_band_27_of_group_6']
+OK CaughtMutant batch_checked/neon.rs:94:21: replace | with ^ in levels_fast | pred ['T3'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair']
+OK CaughtMutant batch_checked/neon.rs:93:21: replace | with & in levels_fast | pred ['T3'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair']
+OK CaughtMutant batch_checked/neon.rs:93:21: replace | with ^ in levels_fast | pred ['T3'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair']
+OK CaughtMutant batch_checked/neon.rs:92:21: replace | with & in levels_fast | pred ['T3'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair']
+OK CaughtMutant batch_checked/neon.rs:92:21: replace | with ^ in levels_fast | pred ['T3'] | failed ['out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair']
+OK CaughtMutant batch_checked/neon.rs:466:87: replace + with - in nonlinear_entry_fallback | pred ['T4'] | failed ['nl_entry_fallback_fault_reports_lane_3_of_group_8', 'nl_unvalidated_core_rejects_one_bad_frame_of_band_11']
+OK CaughtMutant batch_checked/neon.rs:466:87: replace + with * in nonlinear_entry_fallback | pred ['T4'] | failed ['nl_entry_fallback_fault_reports_lane_3_of_group_8', 'nl_unvalidated_core_rejects_one_bad_frame_of_band_11']
+OK CaughtMutant batch_checked/neon.rs:509:9: replace <impl NlUnit for NeonGroup<'_>>::is_entry_valid -> bool with false | pred ['T6'] | failed ['nl_entry_fallback_fault_reports_lane_3_of_group_8', 'nl_mosqito_tail_valid_seed_takes_no_entry_fallback']
+OK CaughtMutant batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with true | pred ['T8'] | failed ['nl_unvalidated_core_rejects_one_bad_frame_of_band_11']
+OK CaughtMutant batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with false | pred ['T7'] | failed ['nl_entry_fallback_fault_reports_lane_3_of_group_8', 'nl_mosqito_tail_valid_seed_takes_no_entry_fallback', 'nl_unvalidated_core_rejects_one_bad_frame_of_band_11', 'nl_unvalidated_valid_core_takes_the_fast_path_every_frame']
+OK CaughtMutant batch_checked/neon.rs:515:49: replace && with || in <impl NlUnit for NeonGroup<'_>>::inputs_ok | pred ['T8'] | failed ['nl_unvalidated_core_rejects_one_bad_frame_of_band_11']
+OK CaughtMutant batch_checked/neon.rs:537:52: replace + with - in <impl NlUnit for NeonGroup<'_>>::advance_checked | pred ['T5'] | failed ['nl_checked_frame_fault_reports_lane_3_of_group_8']
+OK CaughtMutant batch_checked/neon.rs:537:52: replace + with * in <impl NlUnit for NeonGroup<'_>>::advance_checked | pred ['T5'] | failed ['nl_checked_frame_fault_reports_lane_3_of_group_8']
+OK CaughtMutant batch_checked/neon.rs:577:35: replace && with || in nonlinear | pred ['T9'] | failed ['nl_unqualified_caller_keeps_stolen_units_checked']
+OK CaughtMutant nonlinear_decay/neon.rs:176:9: replace NlGroupState::is_entry_valid -> bool with false | pred ['T6'] | failed ['nl_entry_fallback_fault_reports_lane_3_of_group_8', 'nl_mosqito_tail_valid_seed_takes_no_entry_fallback']
+OK CaughtMutant nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with true | pred ['T8'] | failed ['nl_unvalidated_core_rejects_one_bad_frame_of_band_11']
+OK CaughtMutant nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with false | pred ['T7'] | failed ['nl_entry_fallback_fault_reports_lane_3_of_group_8', 'nl_mosqito_tail_valid_seed_takes_no_entry_fallback', 'nl_unvalidated_core_rejects_one_bad_frame_of_band_11', 'nl_unvalidated_valid_core_takes_the_fast_path_every_frame']
+OK CaughtMutant third_octave_levels/neon.rs:162:9: replace F64x4::lanes_valid -> bool with false | pred ['T6', 'T7'] | failed ['nl_entry_fallback_fault_reports_lane_3_of_group_8', 'nl_mosqito_tail_valid_seed_takes_no_entry_fallback', 'nl_unvalidated_core_rejects_one_bad_frame_of_band_11', 'nl_unvalidated_valid_core_takes_the_fast_path_every_frame']
+mismatches 0

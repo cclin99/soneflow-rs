@@ -1,0 +1,1473 @@
+{
+  "first": [
+    {
+      "number": 1,
+      "name": "soneflow/src/numeric_guard.rs:85:5: replace lanes_valid -> bool with true",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+        "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__numeric_guard.rs_line_85_col_5.log"
+    },
+    {
+      "number": 2,
+      "name": "soneflow/src/numeric_guard.rs:85:5: replace lanes_valid -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__numeric_guard.rs_line_85_col_5_001.log"
+    },
+    {
+      "number": 3,
+      "name": "soneflow/src/numeric_guard.rs:90:67: replace == with != in lanes_valid",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+        "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__numeric_guard.rs_line_90_col_67.log"
+    },
+    {
+      "number": 4,
+      "name": "soneflow/src/numeric_guard.rs:90:35: replace | with & in lanes_valid",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+        "numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__numeric_guard.rs_line_90_col_35.log"
+    },
+    {
+      "number": 5,
+      "name": "soneflow/src/numeric_guard.rs:90:35: replace | with ^ in lanes_valid",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__numeric_guard.rs_line_90_col_35_001.log"
+    },
+    {
+      "number": 6,
+      "name": "soneflow/src/numeric_guard.rs:103:5: replace invalid_lanes -> std::arch::aarch64::uint64x2_t with Default::default()",
+      "actual": "Unviable",
+      "prediction": "unviable ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__numeric_guard.rs_line_103_col_5.log"
+    },
+    {
+      "number": 7,
+      "name": "soneflow/src/simd/mod.rs:34:5: replace neon_available -> bool with true",
+      "actual": "MissedMutant",
+      "prediction": "missed（等價） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__simd__mod.rs_line_34_col_5.log"
+    },
+    {
+      "number": 8,
+      "name": "soneflow/src/simd/mod.rs:34:5: replace neon_available -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "automatic_dispatch_is_the_detected_simd_backend",
+        "batch_simd_matches_scalar_end_to_end",
+        "filter_bank_neon_matches_scalar",
+        "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64",
+        "neon_dispatch_follows_detection_and_force_scalar",
+        "nl_loudness_neon_matches_scalar",
+        "push_and_flush_restore_fpcr_and_fpsr",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "sharpness_from_signal_equals_sharpness_from_loudness_bitwise",
+        "stream_sharpness_equals_batch_sharpness_bitwise",
+        "stream_simd_matches_scalar_end_to_end",
+        "zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units",
+        "zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__simd__mod.rs_line_34_col_5_001.log"
+    },
+    {
+      "number": 9,
+      "name": "soneflow/src/simd/mod.rs:69:5: replace use_neon -> bool with true",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "automatic_dispatch_is_the_detected_simd_backend",
+        "forced_scalar_stream_matches_scalar_zerostate_reference",
+        "neon_dispatch_follows_detection_and_force_scalar",
+        "push_and_flush_restore_fpcr_and_fpsr",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__simd__mod.rs_line_69_col_5.log"
+    },
+    {
+      "number": 10,
+      "name": "soneflow/src/simd/mod.rs:69:5: replace use_neon -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "automatic_dispatch_is_the_detected_simd_backend",
+        "batch_simd_matches_scalar_end_to_end",
+        "neon_dispatch_follows_detection_and_force_scalar",
+        "push_and_flush_restore_fpcr_and_fpsr",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "stream_simd_matches_scalar_end_to_end",
+        "zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units",
+        "zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__simd__mod.rs_line_69_col_5_001.log"
+    },
+    {
+      "number": 11,
+      "name": "soneflow/src/simd/mod.rs:69:22: replace && with || in use_neon",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "automatic_dispatch_is_the_detected_simd_backend",
+        "forced_scalar_stream_matches_scalar_zerostate_reference",
+        "neon_dispatch_follows_detection_and_force_scalar",
+        "push_and_flush_restore_fpcr_and_fpsr",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__simd__mod.rs_line_69_col_22.log"
+    },
+    {
+      "number": 12,
+      "name": "soneflow/src/simd/mod.rs:69:25: delete ! in use_neon",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "automatic_dispatch_is_the_detected_simd_backend",
+        "batch_simd_matches_scalar_end_to_end",
+        "forced_scalar_stream_matches_scalar_zerostate_reference",
+        "neon_dispatch_follows_detection_and_force_scalar",
+        "push_and_flush_restore_fpcr_and_fpsr",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "stream_simd_matches_scalar_end_to_end",
+        "zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units",
+        "zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__simd__mod.rs_line_69_col_25.log"
+    },
+    {
+      "number": 13,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:25:5: replace levels_checked -> Result<(), (usize, usize, DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "temporal_extreme_fault_does_not_poison_reusable_processor",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_25_col_5.log"
+    },
+    {
+      "number": 14,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:29:48: replace + with - in levels_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_29_col_48.log"
+    },
+    {
+      "number": 15,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:29:48: replace + with * in levels_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_29_col_48_001.log"
+    },
+    {
+      "number": 16,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:29:44: replace * with + in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_29_col_44.log"
+    },
+    {
+      "number": 17,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:29:44: replace * with / in levels_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_29_col_44_001.log"
+    },
+    {
+      "number": 18,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:30:27: replace == with != in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_30_col_27.log"
+    },
+    {
+      "number": 19,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:30:14: replace % with / in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_30_col_14.log"
+    },
+    {
+      "number": 20,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:30:14: replace % with + in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_30_col_14_001.log"
+    },
+    {
+      "number": 21,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:34:20: delete ! in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_34_col_20.log"
+    },
+    {
+      "number": 22,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:46: replace + with - in levels_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_46.log"
+    },
+    {
+      "number": 23,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:46: replace + with * in levels_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_46_001.log"
+    },
+    {
+      "number": 24,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:42: replace * with + in levels_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_42.log"
+    },
+    {
+      "number": 25,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:42: replace * with / in levels_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_42_001.log"
+    },
+    {
+      "number": 26,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:37:30: replace + with - in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_37_col_30.log"
+    },
+    {
+      "number": 27,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:37:30: replace + with * in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_37_col_30_001.log"
+    },
+    {
+      "number": 28,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:37:26: replace * with + in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_37_col_26.log"
+    },
+    {
+      "number": 29,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:37:26: replace * with / in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_37_col_26_001.log"
+    },
+    {
+      "number": 30,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:37:34: replace / with % in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_37_col_34.log"
+    },
+    {
+      "number": 31,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:37:34: replace / with * in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_37_col_34_001.log"
+    },
+    {
+      "number": 32,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:54:5: replace levels_cold_replay -> Result<(), (usize, usize, DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "temporal_extreme_fault_does_not_poison_reusable_processor",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_54_col_5.log"
+    },
+    {
+      "number": 33,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:69:5: replace levels_fast -> Result<(), (usize, usize, DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+        "batch_simd_matches_scalar_end_to_end",
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "over_120db_is_clamped_and_stream_continues",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+        "stream_sharpness_equals_batch_sharpness_bitwise",
+        "temporal_extreme_fault_does_not_poison_reusable_processor",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl",
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_69_col_5.log"
+    },
+    {
+      "number": 34,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:91:31: replace |= with &= in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_91_col_31.log"
+    },
+    {
+      "number": 35,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:94:21: replace | with & in levels_fast",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_94_col_21.log"
+    },
+    {
+      "number": 36,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:94:21: replace | with ^ in levels_fast",
+      "actual": "MissedMutant",
+      "prediction": "不確定（可能 missed） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_94_col_21_001.log"
+    },
+    {
+      "number": 37,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:93:21: replace | with & in levels_fast",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_93_col_21.log"
+    },
+    {
+      "number": 38,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:93:21: replace | with ^ in levels_fast",
+      "actual": "MissedMutant",
+      "prediction": "不確定（可能 missed） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_93_col_21_001.log"
+    },
+    {
+      "number": 39,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:92:21: replace | with & in levels_fast",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_92_col_21.log"
+    },
+    {
+      "number": 40,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:92:21: replace | with ^ in levels_fast",
+      "actual": "MissedMutant",
+      "prediction": "不確定（可能 missed） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_92_col_21_001.log"
+    },
+    {
+      "number": 41,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:107:35: replace || with && in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_107_col_35.log"
+    },
+    {
+      "number": 42,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:107:31: replace < with == in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_107_col_31.log"
+    },
+    {
+      "number": 43,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:107:31: replace < with > in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_107_col_31_001.log"
+    },
+    {
+      "number": 44,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:107:31: replace < with <= in levels_fast",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_107_col_31_002.log"
+    },
+    {
+      "number": 45,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:388:5: replace levels -> Result<(), (usize, usize, DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+        "batch_simd_matches_scalar_end_to_end",
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "over_120db_is_clamped_and_stream_continues",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+        "stream_sharpness_equals_batch_sharpness_bitwise",
+        "temporal_extreme_fault_does_not_poison_reusable_processor",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units",
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence",
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl",
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_388_col_5.log"
+    },
+    {
+      "number": 46,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:466:5: replace nonlinear_entry_fallback -> Result<F64x4, Fault> with Ok(Default::default())",
+      "actual": "Unviable",
+      "prediction": "unviable ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_466_col_5.log"
+    },
+    {
+      "number": 47,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:466:87: replace + with - in nonlinear_entry_fallback",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_466_col_87.log"
+    },
+    {
+      "number": 48,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:466:87: replace + with * in nonlinear_entry_fallback",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_466_col_87_001.log"
+    },
+    {
+      "number": 49,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:505:9: replace <impl NlUnit for NeonGroup<'_>>::frames -> usize with 0",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_505_col_9.log"
+    },
+    {
+      "number": 50,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:505:9: replace <impl NlUnit for NeonGroup<'_>>::frames -> usize with 1",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_505_col_9_001.log"
+    },
+    {
+      "number": 51,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:509:9: replace <impl NlUnit for NeonGroup<'_>>::is_entry_valid -> bool with true",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_509_col_9.log"
+    },
+    {
+      "number": 52,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:509:9: replace <impl NlUnit for NeonGroup<'_>>::is_entry_valid -> bool with false",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_509_col_9_001.log"
+    },
+    {
+      "number": 53,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with true",
+      "actual": "MissedMutant",
+      "prediction": "caught ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_513_col_9.log"
+    },
+    {
+      "number": 54,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with false",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_513_col_9_001.log"
+    },
+    {
+      "number": 55,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:515:49: replace && with || in <impl NlUnit for NeonGroup<'_>>::inputs_ok",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_515_col_49.log"
+    },
+    {
+      "number": 56,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:520:9: replace <impl NlUnit for NeonGroup<'_>>::advance with ()",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_520_col_9.log"
+    },
+    {
+      "number": 57,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:528:9: replace <impl NlUnit for NeonGroup<'_>>::advance_from with ()",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "batch_calls_reject_every_directed_rounding_mode",
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+        "batch_simd_matches_scalar_end_to_end",
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+        "stream_sharpness_equals_batch_sharpness_bitwise",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_528_col_9.log"
+    },
+    {
+      "number": 58,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:532:9: replace <impl NlUnit for NeonGroup<'_>>::advance_checked -> Result<(), Fault> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_532_col_9.log"
+    },
+    {
+      "number": 59,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:537:52: replace + with - in <impl NlUnit for NeonGroup<'_>>::advance_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_537_col_52.log"
+    },
+    {
+      "number": 60,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:537:52: replace + with * in <impl NlUnit for NeonGroup<'_>>::advance_checked",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_537_col_52_001.log"
+    },
+    {
+      "number": 61,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:544:9: replace <impl NlUnit for NeonGroup<'_>>::entry_fallback -> Result<(), Fault> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_544_col_9.log"
+    },
+    {
+      "number": 62,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:568:5: replace nonlinear -> Result<(), Fault> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "batch_calls_reject_every_directed_rounding_mode",
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+        "batch_simd_matches_scalar_end_to_end",
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+        "stream_sharpness_equals_batch_sharpness_bitwise",
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units",
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv_25hz_119db_sine_max_is_pinned",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_568_col_5.log"
+    },
+    {
+      "number": 63,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:577:35: replace && with || in nonlinear",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_577_col_35.log"
+    },
+    {
+      "number": 64,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:579:42: replace - with + in nonlinear",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "both_initialisations_agree_when_the_signal_ends_in_silence",
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_579_col_42.log"
+    },
+    {
+      "number": 65,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:579:42: replace - with / in nonlinear",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "mosqito_tail_init_reproduces_the_audited_pre_fix_numbers",
+        "py_contract_hashes_scalar_and_neon_on_linux_aarch64",
+        "zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv_backend_hashes_match_frozen_snapshot"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_579_col_42_001.log"
+    },
+    {
+      "number": 66,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:97:5: replace check_core_lanes -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_97_col_5.log"
+    },
+    {
+      "number": 67,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:113:9: replace NlGroupState::numeric_reason_mask -> u32 with 0",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_113_col_9.log"
+    },
+    {
+      "number": 68,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:113:9: replace NlGroupState::numeric_reason_mask -> u32 with 1",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_113_col_9_001.log"
+    },
+    {
+      "number": 69,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:119:26: replace |= with &= in NlGroupState::numeric_reason_mask",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_119_col_26.log"
+    },
+    {
+      "number": 70,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:163:9: replace NlGroupState::validate_numeric -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_163_col_9.log"
+    },
+    {
+      "number": 71,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:176:9: replace NlGroupState::is_entry_valid -> bool with true",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_176_col_9.log"
+    },
+    {
+      "number": 72,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:176:9: replace NlGroupState::is_entry_valid -> bool with false",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_176_col_9_001.log"
+    },
+    {
+      "number": 73,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:177:50: replace && with || in NlGroupState::is_entry_valid",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_177_col_50.log"
+    },
+    {
+      "number": 74,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with true",
+      "actual": "MissedMutant",
+      "prediction": "caught ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_185_col_9.log"
+    },
+    {
+      "number": 75,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with false",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_185_col_9_001.log"
+    },
+    {
+      "number": 76,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:198:9: replace NlGroupState::advance_frame_checked -> Result<F64x4, (usize, crate::numeric_guard::DomainFault)> with Ok(Default::default())",
+      "actual": "Unviable",
+      "prediction": "unviable ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_198_col_9.log"
+    },
+    {
+      "number": 77,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:221:18: replace == with != in NlGroupState::advance_frame_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits",
+        "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+        "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+        "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+        "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_221_col_18.log"
+    },
+    {
+      "number": 78,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:162:9: replace F64x4::lanes_valid -> bool with true",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry",
+        "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons",
+        "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_162_col_9.log"
+    },
+    {
+      "number": 79,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:162:9: replace F64x4::lanes_valid -> bool with false",
+      "actual": "MissedMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_162_col_9_001.log"
+    },
+    {
+      "number": 80,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:225:5: replace check_lanes -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_225_col_5.log"
+    },
+    {
+      "number": 81,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:238:5: replace check_lanes_slow -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_238_col_5.log"
+    },
+    {
+      "number": 82,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:241:12: delete ! in check_lanes_slow",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector",
+        "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_241_col_12.log"
+    },
+    {
+      "number": 83,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:256:9: replace TolGroupState::numeric_reason_mask -> u32 with 0",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_256_col_9.log"
+    },
+    {
+      "number": 84,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:256:9: replace TolGroupState::numeric_reason_mask -> u32 with 1",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_256_col_9_001.log"
+    },
+    {
+      "number": 85,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:267:20: delete ! in TolGroupState::numeric_reason_mask",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_267_col_20.log"
+    },
+    {
+      "number": 86,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:268:26: replace |= with &= in TolGroupState::numeric_reason_mask",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_268_col_26.log"
+    },
+    {
+      "number": 87,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:271:30: replace |= with &= in TolGroupState::numeric_reason_mask",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_271_col_30.log"
+    },
+    {
+      "number": 88,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:286:9: replace TolGroupState::validate_numeric -> Result<(), (usize, crate::numeric_guard::DomainFault)> with Ok(())",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore",
+        "zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1",
+        "zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack",
+        "zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults",
+        "zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::stream::tests::order5_stream_hooks_and_due_rule_c",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence",
+        "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite",
+        "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_286_col_9.log"
+    },
+    {
+      "number": 89,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:308:9: replace TolGroupState::advance_checked -> Result<F64x4, (usize, crate::numeric_guard::DomainFault)> with Ok(Default::default())",
+      "actual": "Unviable",
+      "prediction": "unviable ",
+      "failed_tests": [],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_308_col_9.log"
+    },
+    {
+      "number": 90,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:315:30: delete - in TolGroupState::advance_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+        "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+        "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+        "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_315_col_30.log"
+    },
+    {
+      "number": 91,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:316:25: delete - in TolGroupState::advance_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly",
+        "zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit",
+        "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+        "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+        "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+        "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab",
+        "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_316_col_25.log"
+    },
+    {
+      "number": 92,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:412:9: replace TolGroupState::sync_numeric_from with ()",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "batch_matches_the_causal_stream_bitwise_from_frame_zero",
+        "batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero",
+        "chunk_size_invariance_is_bitwise",
+        "nonfinite_input_flags_and_recovers",
+        "stream_25hz_119db_sine_matches_batch_and_is_not_clamped",
+        "stream_constants_and_single_push_reference",
+        "stream_sharpness_equals_batch_sharpness_bitwise",
+        "stream_simd_matches_scalar_end_to_end",
+        "zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits",
+        "zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly",
+        "zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end",
+        "zwtv::stream::sharpness_tests::t6_cold_replay_keeps_loudness_and_the_sharpness_rules",
+        "zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin",
+        "zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits",
+        "zwtv::stream::tests::order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch",
+        "zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab"
+      ],
+      "source": "inputs/mutants/g-mutants-48444368127/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_412_col_9.log"
+    }
+  ],
+  "second": [
+    {
+      "number": 14,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:29:48: replace + with - in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_29_col_48.log"
+    },
+    {
+      "number": 15,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:29:48: replace + with * in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_29_col_48_001.log"
+    },
+    {
+      "number": 17,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:29:44: replace * with / in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_29_col_44.log"
+    },
+    {
+      "number": 22,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:46: replace + with - in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_46.log"
+    },
+    {
+      "number": 23,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:46: replace + with * in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_46_001.log"
+    },
+    {
+      "number": 24,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:42: replace * with + in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_42.log"
+    },
+    {
+      "number": 25,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:35:42: replace * with / in levels_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-0/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_35_col_42_001.log"
+    },
+    {
+      "number": 35,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:94:21: replace | with & in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair",
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_94_col_21.log"
+    },
+    {
+      "number": 36,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:94:21: replace | with ^ in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "不確定（可能 missed） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_94_col_21_001.log"
+    },
+    {
+      "number": 37,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:93:21: replace | with & in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_93_col_21.log"
+    },
+    {
+      "number": 38,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:93:21: replace | with ^ in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "不確定（可能 missed） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_93_col_21_001.log"
+    },
+    {
+      "number": 39,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:92:21: replace | with & in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_92_col_21.log"
+    },
+    {
+      "number": 40,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:92:21: replace | with ^ in levels_fast",
+      "actual": "CaughtMutant",
+      "prediction": "不確定（可能 missed） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_92_col_21_001.log"
+    },
+    {
+      "number": 47,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:466:87: replace + with - in nonlinear_entry_fallback",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-1/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_466_col_87.log"
+    },
+    {
+      "number": 48,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:466:87: replace + with * in nonlinear_entry_fallback",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_466_col_87.log"
+    },
+    {
+      "number": 52,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:509:9: replace <impl NlUnit for NeonGroup<'_>>::is_entry_valid -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+        "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_509_col_9.log"
+    },
+    {
+      "number": 53,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with true",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_513_col_9.log"
+    },
+    {
+      "number": 54,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:513:9: replace <impl NlUnit for NeonGroup<'_>>::inputs_ok -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+        "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_513_col_9_001.log"
+    },
+    {
+      "number": 55,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:515:49: replace && with || in <impl NlUnit for NeonGroup<'_>>::inputs_ok",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_515_col_49.log"
+    },
+    {
+      "number": 59,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:537:52: replace + with - in <impl NlUnit for NeonGroup<'_>>::advance_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_checked_frame_fault_reports_lane_3_of_group_8"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_537_col_52.log"
+    },
+    {
+      "number": 60,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:537:52: replace + with * in <impl NlUnit for NeonGroup<'_>>::advance_checked",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_checked_frame_fault_reports_lane_3_of_group_8"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-2/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_537_col_52_001.log"
+    },
+    {
+      "number": 63,
+      "name": "soneflow/src/zwtv/batch_checked/neon.rs:577:35: replace && with || in nonlinear",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_unqualified_caller_keeps_stolen_units_checked"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__batch_checked__neon.rs_line_577_col_35.log"
+    },
+    {
+      "number": 72,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:176:9: replace NlGroupState::is_entry_valid -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+        "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_176_col_9.log"
+    },
+    {
+      "number": 74,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with true",
+      "actual": "CaughtMutant",
+      "prediction": "caught ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_185_col_9.log"
+    },
+    {
+      "number": 75,
+      "name": "soneflow/src/zwtv/nonlinear_decay/neon.rs:185:9: replace NlGroupState::core_lanes_valid -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+        "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__nonlinear_decay__neon.rs_line_185_col_9_001.log"
+    },
+    {
+      "number": 79,
+      "name": "soneflow/src/zwtv/third_octave_levels/neon.rs:162:9: replace F64x4::lanes_valid -> bool with false",
+      "actual": "CaughtMutant",
+      "prediction": "caught（預期只被 --lib） ",
+      "failed_tests": [
+        "zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8",
+        "zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11",
+        "zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame"
+      ],
+      "source": "inputs/mutants/g3b-48549374876/mutants-shard-3/mutants.out/log/soneflow__src__zwtv__third_octave_levels__neon.rs_line_162_col_9.log"
+    }
+  ]
+}

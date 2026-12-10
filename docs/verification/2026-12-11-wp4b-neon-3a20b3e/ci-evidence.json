@@ -1,0 +1,1844 @@
+{
+  "tools": {
+    "job": "149279445896",
+    "conclusion": "success",
+    "log_sha256": "928acb54a09233189a438f7700bcc1de645fa096a4951b08c424e671c7b9b556",
+    "excerpts": [
+      {
+        "line": 1085,
+        "text": "##[group]Run python tools/ci_test_lists.py --check"
+      },
+      {
+        "line": 1086,
+        "text": "python tools/ci_test_lists.py --check"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-a1fdcf1c-54ef-461a-b1c5-5bdfe6424dab.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a1fdcf1c-54ef-461a-b1c5-5bdfe6424dab.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-a1fdcf1c-54ef-461a-b1c5-5bdfe6424dab.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "msrv (ubuntu-24.04-arm)": {
+    "job": "149279446345",
+    "conclusion": "success",
+    "log_sha256": "26f5917ee24dc942502d978a35caccb04c01f7e04eb8517ed1e073244575a889",
+    "excerpts": [],
+    "tail": [
+      "/github/runner_temp/git-credentials-c50bcad9-3b69-4669-b069-475943277b30.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c50bcad9-3b69-4669-b069-475943277b30.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-c50bcad9-3b69-4669-b069-475943277b30.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "msrv (ubuntu-latest)": {
+    "job": "149279446399",
+    "conclusion": "success",
+    "log_sha256": "03a72ef24fbc5c3134cc831532e9715c4322ec2a85b878f8beec2a9823f5c913",
+    "excerpts": [],
+    "tail": [
+      "/github/runner_temp/git-credentials-cca483d5-990a-4109-be98-0d9fe0faa45f.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cca483d5-990a-4109-be98-0d9fe0faa45f.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-cca483d5-990a-4109-be98-0d9fe0faa45f.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "test (windows-latest)": {
+    "job": "149279446465",
+    "conclusion": "success",
+    "log_sha256": "8cfeec56866c89e066c1b5169872a5c2e76722147f69cb23f2ee09dcf0c3fd0c",
+    "excerpts": [
+      {
+        "line": 458,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 459,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 472,
+        "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 473,
+        "text": "cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 616,
+        "text": "test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... ok"
+      }
+    ],
+    "tail": [
+      "[command]\"C:\\Program Files\\Git\\bin\\git.exe\" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-243f4f53-8789-47c6-a8cc-b1adf6b7356b.config",
+      "[command]\"C:\\Program Files\\Git\\bin\\git.exe\" submodule foreach --recursive \"git config --local --show-origin --name-only --get-regexp remote.origin.url\"",
+      "Removing credentials config 'D:\\a\\_temp\\git-credentials-243f4f53-8789-47c6-a8cc-b1adf6b7356b.config'",
+      "Cleaning up orphan processes",
+      "Terminate orphan process: pid (724) (vctip)"
+    ]
+  },
+  "py (ubuntu-latest)": {
+    "job": "149279446480",
+    "conclusion": "success",
+    "log_sha256": "02aca381eb8f561938f0442ecfaa03297a4d74dbb2ff48427c9f2791bb04f788",
+    "excerpts": [
+      {
+        "line": 419,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 420,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 518,
+        "text": "tests/test_smoke.py::test_zwtv_shapes_and_axes PASSED                    [  1%]"
+      },
+      {
+        "line": 519,
+        "text": "tests/test_smoke.py::test_zwtv_diffuse_accepted PASSED                   [  2%]"
+      },
+      {
+        "line": 520,
+        "text": "tests/test_smoke.py::test_zwst_shapes PASSED                             [  3%]"
+      },
+      {
+        "line": 521,
+        "text": "tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  4%]"
+      },
+      {
+        "line": 522,
+        "text": "tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [  5%]"
+      },
+      {
+        "line": 523,
+        "text": "tests/test_smoke.py::test_nl_init_rejects_unknown_value PASSED           [  7%]"
+      },
+      {
+        "line": 524,
+        "text": "tests/test_smoke.py::test_error_mapping PASSED                           [  8%]"
+      },
+      {
+        "line": 525,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-nan] PASSED    [  9%]"
+      },
+      {
+        "line": 526,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-inf] PASSED    [ 10%]"
+      },
+      {
+        "line": 527,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0--inf] PASSED   [ 11%]"
+      },
+      {
+        "line": 528,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-nan] PASSED [ 13%]"
+      },
+      {
+        "line": 529,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-inf] PASSED [ 14%]"
+      },
+      {
+        "line": 530,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000--inf] PASSED [ 15%]"
+      },
+      {
+        "line": 531,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-nan] PASSED [ 16%]"
+      },
+      {
+        "line": 532,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-inf] PASSED [ 17%]"
+      },
+      {
+        "line": 533,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999--inf] PASSED [ 19%]"
+      },
+      {
+        "line": 534,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4800] PASSED         [ 20%]"
+      },
+      {
+        "line": 535,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4801] PASSED         [ 21%]"
+      },
+      {
+        "line": 536,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4823] PASSED         [ 22%]"
+      },
+      {
+        "line": 537,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4824] PASSED         [ 23%]"
+      },
+      {
+        "line": 538,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4825] PASSED         [ 25%]"
+      },
+      {
+        "line": 539,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4895] PASSED         [ 26%]"
+      },
+      {
+        "line": 540,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4896] PASSED         [ 27%]"
+      },
+      {
+        "line": 541,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4897] PASSED         [ 28%]"
+      },
+      {
+        "line": 542,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47905] PASSED        [ 29%]"
+      },
+      {
+        "line": 543,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47927] PASSED        [ 30%]"
+      },
+      {
+        "line": 544,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47928] PASSED        [ 32%]"
+      },
+      {
+        "line": 545,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47999] PASSED        [ 33%]"
+      },
+      {
+        "line": 546,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[48000] PASSED        [ 34%]"
+      },
+      {
+        "line": 547,
+        "text": "tests/test_smoke.py::test_strict_input_contract PASSED                   [ 35%]"
+      },
+      {
+        "line": 548,
+        "text": "tests/test_smoke.py::test_sone2phon_matches_frozen_formula PASSED        [ 36%]"
+      },
+      {
+        "line": 549,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_negative_sone PASSED         [ 38%]"
+      },
+      {
+        "line": 550,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[nan] PASSED   [ 39%]"
+      },
+      {
+        "line": 551,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[inf] PASSED   [ 40%]"
+      },
+      {
+        "line": 552,
+        "text": "tests/test_stream.py::test_constants_are_frozen PASSED                   [ 41%]"
+      },
+      {
+        "line": 553,
+        "text": "tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output PASSED [ 42%]"
+      },
+      {
+        "line": 554,
+        "text": "tests/test_stream.py::test_chunk_invariance_bitwise PASSED               [ 44%]"
+      },
+      {
+        "line": 555,
+        "text": "tests/test_stream.py::test_stream_matches_batch_after_warmup PASSED      [ 45%]"
+      },
+      {
+        "line": 556,
+        "text": "tests/test_stream.py::test_nan_is_flagged_not_raised PASSED              [ 46%]"
+      },
+      {
+        "line": 557,
+        "text": "tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags PASSED    [ 47%]"
+      },
+      {
+        "line": 558,
+        "text": "tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers PASSED [ 48%]"
+      },
+      {
+        "line": 559,
+        "text": "tests/test_stream.py::test_input_validation PASSED                       [ 50%]"
+      },
+      {
+        "line": 560,
+        "text": "tests/test_quality_v1.py::test_quality_keeps_legacy_arrays_and_supplies_structured_rows PASSED [ 51%]"
+      },
+      {
+        "line": 561,
+        "text": "tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush PASSED [ 52%]"
+      },
+      {
+        "line": 562,
+        "text": "tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics PASSED [ 53%]"
+      },
+      {
+        "line": 563,
+        "text": "tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error PASSED [ 54%]"
+      },
+      {
+        "line": 564,
+        "text": "tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed PASSED [ 55%]"
+      },
+      {
+        "line": 565,
+        "text": "tests/test_sharpness.py::test_st_returns_float PASSED                    [ 57%]"
+      },
+      {
+        "line": 566,
+        "text": "tests/test_sharpness.py::test_tv_returns_two_float64_arrays_on_the_loudness_time_axis PASSED [ 58%]"
+      },
+      {
+        "line": 567,
+        "text": "tests/test_sharpness.py::test_stream_methods_return_six_arrays_like_push_with_quality PASSED [ 59%]"
+      },
+      {
+        "line": 568,
+        "text": "tests/test_sharpness.py::test_repeated_flush_with_sharpness_returns_six_empty_arrays PASSED [ 60%]"
+      },
+      {
+        "line": 569,
+        "text": "tests/test_sharpness.py::test_st_matches_from_loudness_bitwise PASSED    [ 61%]"
+      },
+      {
+        "line": 570,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[zero] PASSED [ 63%]"
+      },
+      {
+        "line": 571,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[mosqito_tail] PASSED [ 64%]"
+      },
+      {
+        "line": 572,
+        "text": "tests/test_sharpness.py::test_scalar_n_accepts_python_and_numpy_numbers PASSED [ 65%]"
+      },
+      {
+        "line": 573,
+        "text": "tests/test_sharpness.py::test_empty_frames_give_an_empty_array PASSED    [ 66%]"
+      },
+      {
+        "line": 574,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific float32] PASSED [ 67%]"
+      },
+      {
+        "line": 575,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[float32 before shape] PASSED [ 69%]"
+      },
+      {
+        "line": 576,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific Fortran order] PASSED [ 70%]"
+      },
+      {
+        "line": 577,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific strided] PASSED [ 71%]"
+      },
+      {
+        "line": 578,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific list] PASSED [ 72%]"
+      },
+      {
+        "line": 579,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n float32 array] PASSED [ 73%]"
+      },
+      {
+        "line": 580,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n str] PASSED    [ 75%]"
+      },
+      {
+        "line": 581,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n None] PASSED   [ 76%]"
+      },
+      {
+        "line": 582,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[scalar n with (240, 3)] PASSED [ 77%]"
+      },
+      {
+        "line": 583,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[3 frames with (240, 4)] PASSED [ 78%]"
+      },
+      {
+        "line": 584,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n_specific (239,)] PASSED [ 79%]"
+      },
+      {
+        "line": 585,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n 0-d ndarray] PASSED [ 80%]"
+      },
+      {
+        "line": 586,
+        "text": "tests/test_sharpness.py::test_from_loudness_value_errors PASSED          [ 82%]"
+      },
+      {
+        "line": 587,
+        "text": "tests/test_sharpness.py::test_signal_errors[st] PASSED                   [ 83%]"
+      },
+      {
+        "line": 588,
+        "text": "tests/test_sharpness.py::test_signal_errors[tv] PASSED                   [ 84%]"
+      },
+      {
+        "line": 589,
+        "text": "tests/test_sharpness.py::test_tv_rejects_unknown_nl_init PASSED          [ 85%]"
+      },
+      {
+        "line": 590,
+        "text": "tests/test_sharpness.py::test_st_numeric_fault_is_runtime_error PASSED   [ 86%]"
+      },
+      {
+        "line": 591,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[480] PASSED [ 88%]"
+      },
+      {
+        "line": 592,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[97] PASSED [ 89%]"
+      },
+      {
+        "line": 593,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[random] PASSED [ 90%]"
+      },
+      {
+        "line": 594,
+        "text": "tests/test_sharpness.py::test_flush_with_sharpness_rejects_every_push PASSED [ 91%]"
+      },
+      {
+        "line": 595,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush] PASSED [ 92%]"
+      },
+      {
+        "line": 596,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush_with_quality] PASSED [ 94%]"
+      },
+      {
+        "line": 597,
+        "text": "tests/test_sharpness.py::test_reset_restores_a_fresh_stream_bitwise PASSED [ 95%]"
+      },
+      {
+        "line": 598,
+        "text": "tests/test_sharpness.py::test_interleaved_push_and_push_with_sharpness PASSED [ 96%]"
+      },
+      {
+        "line": 599,
+        "text": "tests/test_sharpness.py::test_float32_chunk_is_type_error_and_keeps_diagnostics PASSED [ 97%]"
+      },
+      {
+        "line": 600,
+        "text": "tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness PASSED [ 98%]"
+      },
+      {
+        "line": 601,
+        "text": "tests/test_sharpness.py::test_cross_language_sharpness_hashes PASSED     [100%]"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-6639d742-4190-4ba9-9ca8-dd4be8b8ef28.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6639d742-4190-4ba9-9ca8-dd4be8b8ef28.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-6639d742-4190-4ba9-9ca8-dd4be8b8ef28.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "test (ubuntu-24.04-arm)": {
+    "job": "149279446483",
+    "conclusion": "success",
+    "log_sha256": "130a8c5ccbd7ed6435037fb95e31a60d225f89c5cd9900afa530fbd94dd07b06",
+    "excerpts": [
+      {
+        "line": 413,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 414,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 427,
+        "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 428,
+        "text": "cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 570,
+        "text": "test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... ok"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-35342d27-32d5-43c7-96da-8b9d32f97d4b.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-35342d27-32d5-43c7-96da-8b9d32f97d4b.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-35342d27-32d5-43c7-96da-8b9d32f97d4b.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "ffi (macos-15)": {
+    "job": "149279446515",
+    "conclusion": "success",
+    "log_sha256": "a18e86c48a59b02fa9e9ae6ecb6d8070cb05c4ef7441be1b8cac7007fb6143a6",
+    "excerpts": [
+      {
+        "line": 394,
+        "text": "##[group]Run cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 395,
+        "text": "cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 543,
+        "text": "PASS native C ABI sharpness: stream, batch parity, atomic rejection"
+      },
+      {
+        "line": 544,
+        "text": "PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-19248c96-a572-4ad9-b42d-9444ea109f06.config",
+      "[command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-19248c96-a572-4ad9-b42d-9444ea109f06.config",
+      "[command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/Users/runner/work/_temp/git-credentials-19248c96-a572-4ad9-b42d-9444ea109f06.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "semver": {
+    "job": "149279446540",
+    "conclusion": "success",
+    "log_sha256": "679d5d7c1c48ec7ba4f6ca98625ee3f46d7e5528bc10d9d3d57a8e69e3fbf87c",
+    "excerpts": [],
+    "tail": [
+      "/github/runner_temp/git-credentials-6ccac44b-36c9-46d3-8068-e07404c9b5ba.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6ccac44b-36c9-46d3-8068-e07404c9b5ba.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-6ccac44b-36c9-46d3-8068-e07404c9b5ba.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "ffi (windows-latest)": {
+    "job": "149279446590",
+    "conclusion": "success",
+    "log_sha256": "fe8e5d71b2817d4d4a852cb526a87ceb3267c0fe5aada58d5295855aa3c76fe6",
+    "excerpts": [
+      {
+        "line": 422,
+        "text": "##[group]Run cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 423,
+        "text": "cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 684,
+        "text": "PASS native C ABI sharpness: stream, batch parity, atomic rejection"
+      },
+      {
+        "line": 685,
+        "text": "PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback"
+      }
+    ],
+    "tail": [
+      "[command]\"C:\\Program Files\\Git\\bin\\git.exe\" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7b878a28-a28c-4e43-928f-1083a910a26f.config",
+      "[command]\"C:\\Program Files\\Git\\bin\\git.exe\" submodule foreach --recursive \"git config --local --show-origin --name-only --get-regexp remote.origin.url\"",
+      "Removing credentials config 'D:\\a\\_temp\\git-credentials-7b878a28-a28c-4e43-928f-1083a910a26f.config'",
+      "Cleaning up orphan processes",
+      "Terminate orphan process: pid (3192) (vctip)"
+    ]
+  },
+  "ffi (ubuntu-latest)": {
+    "job": "149279446602",
+    "conclusion": "success",
+    "log_sha256": "845c54a8476164c04f3a1351e40c2e09cd8ec2ac8feb14ae6639ebb70a0d0de0",
+    "excerpts": [
+      {
+        "line": 444,
+        "text": "##[group]Run cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 445,
+        "text": "cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 604,
+        "text": "PASS native C ABI sharpness: stream, batch parity, atomic rejection"
+      },
+      {
+        "line": 605,
+        "text": "PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-8455d44f-c5d8-4f12-ba3b-7cad658f2290.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8455d44f-c5d8-4f12-ba3b-7cad658f2290.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-8455d44f-c5d8-4f12-ba3b-7cad658f2290.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "test (ubuntu-latest)": {
+    "job": "149279446667",
+    "conclusion": "success",
+    "log_sha256": "325dc4db17d42d9aa896d0e0693c51bc073dc98690a25734c367773669e63628",
+    "excerpts": [
+      {
+        "line": 413,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 414,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 427,
+        "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 428,
+        "text": "cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 571,
+        "text": "test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... ok"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-b8b7e68d-c2bb-4fc4-9bf8-915c5ae97f36.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b8b7e68d-c2bb-4fc4-9bf8-915c5ae97f36.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-b8b7e68d-c2bb-4fc4-9bf8-915c5ae97f36.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "py (macos-15)": {
+    "job": "149279446697",
+    "conclusion": "success",
+    "log_sha256": "df8ec3b53d82cff7d26e271ec669f475a9b26d66c207acc6c3aef88a6a2ec213",
+    "excerpts": [
+      {
+        "line": 420,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 421,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 513,
+        "text": "tests/test_smoke.py::test_zwtv_shapes_and_axes PASSED                    [  1%]"
+      },
+      {
+        "line": 514,
+        "text": "tests/test_smoke.py::test_zwtv_diffuse_accepted PASSED                   [  2%]"
+      },
+      {
+        "line": 515,
+        "text": "tests/test_smoke.py::test_zwst_shapes PASSED                             [  3%]"
+      },
+      {
+        "line": 516,
+        "text": "tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  4%]"
+      },
+      {
+        "line": 517,
+        "text": "tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [  5%]"
+      },
+      {
+        "line": 518,
+        "text": "tests/test_smoke.py::test_nl_init_rejects_unknown_value PASSED           [  7%]"
+      },
+      {
+        "line": 519,
+        "text": "tests/test_smoke.py::test_error_mapping PASSED                           [  8%]"
+      },
+      {
+        "line": 520,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-nan] PASSED    [  9%]"
+      },
+      {
+        "line": 521,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-inf] PASSED    [ 10%]"
+      },
+      {
+        "line": 522,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0--inf] PASSED   [ 11%]"
+      },
+      {
+        "line": 523,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-nan] PASSED [ 13%]"
+      },
+      {
+        "line": 524,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-inf] PASSED [ 14%]"
+      },
+      {
+        "line": 525,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000--inf] PASSED [ 15%]"
+      },
+      {
+        "line": 526,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-nan] PASSED [ 16%]"
+      },
+      {
+        "line": 527,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-inf] PASSED [ 17%]"
+      },
+      {
+        "line": 528,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999--inf] PASSED [ 19%]"
+      },
+      {
+        "line": 529,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4800] PASSED         [ 20%]"
+      },
+      {
+        "line": 530,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4801] PASSED         [ 21%]"
+      },
+      {
+        "line": 531,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4823] PASSED         [ 22%]"
+      },
+      {
+        "line": 532,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4824] PASSED         [ 23%]"
+      },
+      {
+        "line": 533,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4825] PASSED         [ 25%]"
+      },
+      {
+        "line": 534,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4895] PASSED         [ 26%]"
+      },
+      {
+        "line": 535,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4896] PASSED         [ 27%]"
+      },
+      {
+        "line": 536,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4897] PASSED         [ 28%]"
+      },
+      {
+        "line": 537,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47905] PASSED        [ 29%]"
+      },
+      {
+        "line": 538,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47927] PASSED        [ 30%]"
+      },
+      {
+        "line": 539,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47928] PASSED        [ 32%]"
+      },
+      {
+        "line": 540,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47999] PASSED        [ 33%]"
+      },
+      {
+        "line": 541,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[48000] PASSED        [ 34%]"
+      },
+      {
+        "line": 542,
+        "text": "tests/test_smoke.py::test_strict_input_contract PASSED                   [ 35%]"
+      },
+      {
+        "line": 543,
+        "text": "tests/test_smoke.py::test_sone2phon_matches_frozen_formula PASSED        [ 36%]"
+      },
+      {
+        "line": 544,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_negative_sone PASSED         [ 38%]"
+      },
+      {
+        "line": 545,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[nan] PASSED   [ 39%]"
+      },
+      {
+        "line": 546,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[inf] PASSED   [ 40%]"
+      },
+      {
+        "line": 547,
+        "text": "tests/test_stream.py::test_constants_are_frozen PASSED                   [ 41%]"
+      },
+      {
+        "line": 548,
+        "text": "tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output PASSED [ 42%]"
+      },
+      {
+        "line": 549,
+        "text": "tests/test_stream.py::test_chunk_invariance_bitwise PASSED               [ 44%]"
+      },
+      {
+        "line": 550,
+        "text": "tests/test_stream.py::test_stream_matches_batch_after_warmup PASSED      [ 45%]"
+      },
+      {
+        "line": 551,
+        "text": "tests/test_stream.py::test_nan_is_flagged_not_raised PASSED              [ 46%]"
+      },
+      {
+        "line": 552,
+        "text": "tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags PASSED    [ 47%]"
+      },
+      {
+        "line": 553,
+        "text": "tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers PASSED [ 48%]"
+      },
+      {
+        "line": 554,
+        "text": "tests/test_stream.py::test_input_validation PASSED                       [ 50%]"
+      },
+      {
+        "line": 555,
+        "text": "tests/test_quality_v1.py::test_quality_keeps_legacy_arrays_and_supplies_structured_rows PASSED [ 51%]"
+      },
+      {
+        "line": 556,
+        "text": "tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush PASSED [ 52%]"
+      },
+      {
+        "line": 557,
+        "text": "tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics PASSED [ 53%]"
+      },
+      {
+        "line": 558,
+        "text": "tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error PASSED [ 54%]"
+      },
+      {
+        "line": 559,
+        "text": "tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed PASSED [ 55%]"
+      },
+      {
+        "line": 560,
+        "text": "tests/test_sharpness.py::test_st_returns_float PASSED                    [ 57%]"
+      },
+      {
+        "line": 561,
+        "text": "tests/test_sharpness.py::test_tv_returns_two_float64_arrays_on_the_loudness_time_axis PASSED [ 58%]"
+      },
+      {
+        "line": 562,
+        "text": "tests/test_sharpness.py::test_stream_methods_return_six_arrays_like_push_with_quality PASSED [ 59%]"
+      },
+      {
+        "line": 563,
+        "text": "tests/test_sharpness.py::test_repeated_flush_with_sharpness_returns_six_empty_arrays PASSED [ 60%]"
+      },
+      {
+        "line": 564,
+        "text": "tests/test_sharpness.py::test_st_matches_from_loudness_bitwise PASSED    [ 61%]"
+      },
+      {
+        "line": 565,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[zero] PASSED [ 63%]"
+      },
+      {
+        "line": 566,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[mosqito_tail] PASSED [ 64%]"
+      },
+      {
+        "line": 567,
+        "text": "tests/test_sharpness.py::test_scalar_n_accepts_python_and_numpy_numbers PASSED [ 65%]"
+      },
+      {
+        "line": 568,
+        "text": "tests/test_sharpness.py::test_empty_frames_give_an_empty_array PASSED    [ 66%]"
+      },
+      {
+        "line": 569,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific float32] PASSED [ 67%]"
+      },
+      {
+        "line": 570,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[float32 before shape] PASSED [ 69%]"
+      },
+      {
+        "line": 571,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific Fortran order] PASSED [ 70%]"
+      },
+      {
+        "line": 572,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific strided] PASSED [ 71%]"
+      },
+      {
+        "line": 573,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific list] PASSED [ 72%]"
+      },
+      {
+        "line": 574,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n float32 array] PASSED [ 73%]"
+      },
+      {
+        "line": 575,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n str] PASSED    [ 75%]"
+      },
+      {
+        "line": 576,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n None] PASSED   [ 76%]"
+      },
+      {
+        "line": 577,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[scalar n with (240, 3)] PASSED [ 77%]"
+      },
+      {
+        "line": 578,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[3 frames with (240, 4)] PASSED [ 78%]"
+      },
+      {
+        "line": 579,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n_specific (239,)] PASSED [ 79%]"
+      },
+      {
+        "line": 580,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n 0-d ndarray] PASSED [ 80%]"
+      },
+      {
+        "line": 581,
+        "text": "tests/test_sharpness.py::test_from_loudness_value_errors PASSED          [ 82%]"
+      },
+      {
+        "line": 582,
+        "text": "tests/test_sharpness.py::test_signal_errors[st] PASSED                   [ 83%]"
+      },
+      {
+        "line": 583,
+        "text": "tests/test_sharpness.py::test_signal_errors[tv] PASSED                   [ 84%]"
+      },
+      {
+        "line": 584,
+        "text": "tests/test_sharpness.py::test_tv_rejects_unknown_nl_init PASSED          [ 85%]"
+      },
+      {
+        "line": 585,
+        "text": "tests/test_sharpness.py::test_st_numeric_fault_is_runtime_error PASSED   [ 86%]"
+      },
+      {
+        "line": 586,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[480] PASSED [ 88%]"
+      },
+      {
+        "line": 587,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[97] PASSED [ 89%]"
+      },
+      {
+        "line": 588,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[random] PASSED [ 90%]"
+      },
+      {
+        "line": 589,
+        "text": "tests/test_sharpness.py::test_flush_with_sharpness_rejects_every_push PASSED [ 91%]"
+      },
+      {
+        "line": 590,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush] PASSED [ 92%]"
+      },
+      {
+        "line": 591,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush_with_quality] PASSED [ 94%]"
+      },
+      {
+        "line": 592,
+        "text": "tests/test_sharpness.py::test_reset_restores_a_fresh_stream_bitwise PASSED [ 95%]"
+      },
+      {
+        "line": 593,
+        "text": "tests/test_sharpness.py::test_interleaved_push_and_push_with_sharpness PASSED [ 96%]"
+      },
+      {
+        "line": 594,
+        "text": "tests/test_sharpness.py::test_float32_chunk_is_type_error_and_keeps_diagnostics PASSED [ 97%]"
+      },
+      {
+        "line": 595,
+        "text": "tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness PASSED [ 98%]"
+      },
+      {
+        "line": 596,
+        "text": "tests/test_sharpness.py::test_cross_language_sharpness_hashes PASSED     [100%]"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-9e65f90e-dbeb-463b-8c59-4dbe978ab31f.config",
+      "[command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9e65f90e-dbeb-463b-8c59-4dbe978ab31f.config",
+      "[command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/Users/runner/work/_temp/git-credentials-9e65f90e-dbeb-463b-8c59-4dbe978ab31f.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "py (ubuntu-24.04-arm)": {
+    "job": "149279446705",
+    "conclusion": "success",
+    "log_sha256": "822ea48328f766d380a1bffcb52c71752d85bd8a9ae0f567fcf81ceca6e1c37e",
+    "excerpts": [
+      {
+        "line": 418,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 419,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 517,
+        "text": "tests/test_smoke.py::test_zwtv_shapes_and_axes PASSED                    [  1%]"
+      },
+      {
+        "line": 518,
+        "text": "tests/test_smoke.py::test_zwtv_diffuse_accepted PASSED                   [  2%]"
+      },
+      {
+        "line": 519,
+        "text": "tests/test_smoke.py::test_zwst_shapes PASSED                             [  3%]"
+      },
+      {
+        "line": 520,
+        "text": "tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  4%]"
+      },
+      {
+        "line": 521,
+        "text": "tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [  5%]"
+      },
+      {
+        "line": 522,
+        "text": "tests/test_smoke.py::test_nl_init_rejects_unknown_value PASSED           [  7%]"
+      },
+      {
+        "line": 523,
+        "text": "tests/test_smoke.py::test_error_mapping PASSED                           [  8%]"
+      },
+      {
+        "line": 524,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-nan] PASSED    [  9%]"
+      },
+      {
+        "line": 525,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-inf] PASSED    [ 10%]"
+      },
+      {
+        "line": 526,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0--inf] PASSED   [ 11%]"
+      },
+      {
+        "line": 527,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-nan] PASSED [ 13%]"
+      },
+      {
+        "line": 528,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-inf] PASSED [ 14%]"
+      },
+      {
+        "line": 529,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000--inf] PASSED [ 15%]"
+      },
+      {
+        "line": 530,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-nan] PASSED [ 16%]"
+      },
+      {
+        "line": 531,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-inf] PASSED [ 17%]"
+      },
+      {
+        "line": 532,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999--inf] PASSED [ 19%]"
+      },
+      {
+        "line": 533,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4800] PASSED         [ 20%]"
+      },
+      {
+        "line": 534,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4801] PASSED         [ 21%]"
+      },
+      {
+        "line": 535,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4823] PASSED         [ 22%]"
+      },
+      {
+        "line": 536,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4824] PASSED         [ 23%]"
+      },
+      {
+        "line": 537,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4825] PASSED         [ 25%]"
+      },
+      {
+        "line": 538,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4895] PASSED         [ 26%]"
+      },
+      {
+        "line": 539,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4896] PASSED         [ 27%]"
+      },
+      {
+        "line": 540,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4897] PASSED         [ 28%]"
+      },
+      {
+        "line": 541,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47905] PASSED        [ 29%]"
+      },
+      {
+        "line": 542,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47927] PASSED        [ 30%]"
+      },
+      {
+        "line": 543,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47928] PASSED        [ 32%]"
+      },
+      {
+        "line": 544,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47999] PASSED        [ 33%]"
+      },
+      {
+        "line": 545,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[48000] PASSED        [ 34%]"
+      },
+      {
+        "line": 546,
+        "text": "tests/test_smoke.py::test_strict_input_contract PASSED                   [ 35%]"
+      },
+      {
+        "line": 547,
+        "text": "tests/test_smoke.py::test_sone2phon_matches_frozen_formula PASSED        [ 36%]"
+      },
+      {
+        "line": 548,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_negative_sone PASSED         [ 38%]"
+      },
+      {
+        "line": 549,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[nan] PASSED   [ 39%]"
+      },
+      {
+        "line": 550,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[inf] PASSED   [ 40%]"
+      },
+      {
+        "line": 551,
+        "text": "tests/test_stream.py::test_constants_are_frozen PASSED                   [ 41%]"
+      },
+      {
+        "line": 552,
+        "text": "tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output PASSED [ 42%]"
+      },
+      {
+        "line": 553,
+        "text": "tests/test_stream.py::test_chunk_invariance_bitwise PASSED               [ 44%]"
+      },
+      {
+        "line": 554,
+        "text": "tests/test_stream.py::test_stream_matches_batch_after_warmup PASSED      [ 45%]"
+      },
+      {
+        "line": 555,
+        "text": "tests/test_stream.py::test_nan_is_flagged_not_raised PASSED              [ 46%]"
+      },
+      {
+        "line": 556,
+        "text": "tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags PASSED    [ 47%]"
+      },
+      {
+        "line": 557,
+        "text": "tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers PASSED [ 48%]"
+      },
+      {
+        "line": 558,
+        "text": "tests/test_stream.py::test_input_validation PASSED                       [ 50%]"
+      },
+      {
+        "line": 559,
+        "text": "tests/test_quality_v1.py::test_quality_keeps_legacy_arrays_and_supplies_structured_rows PASSED [ 51%]"
+      },
+      {
+        "line": 560,
+        "text": "tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush PASSED [ 52%]"
+      },
+      {
+        "line": 561,
+        "text": "tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics PASSED [ 53%]"
+      },
+      {
+        "line": 562,
+        "text": "tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error PASSED [ 54%]"
+      },
+      {
+        "line": 563,
+        "text": "tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed PASSED [ 55%]"
+      },
+      {
+        "line": 564,
+        "text": "tests/test_sharpness.py::test_st_returns_float PASSED                    [ 57%]"
+      },
+      {
+        "line": 565,
+        "text": "tests/test_sharpness.py::test_tv_returns_two_float64_arrays_on_the_loudness_time_axis PASSED [ 58%]"
+      },
+      {
+        "line": 566,
+        "text": "tests/test_sharpness.py::test_stream_methods_return_six_arrays_like_push_with_quality PASSED [ 59%]"
+      },
+      {
+        "line": 567,
+        "text": "tests/test_sharpness.py::test_repeated_flush_with_sharpness_returns_six_empty_arrays PASSED [ 60%]"
+      },
+      {
+        "line": 568,
+        "text": "tests/test_sharpness.py::test_st_matches_from_loudness_bitwise PASSED    [ 61%]"
+      },
+      {
+        "line": 569,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[zero] PASSED [ 63%]"
+      },
+      {
+        "line": 570,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[mosqito_tail] PASSED [ 64%]"
+      },
+      {
+        "line": 571,
+        "text": "tests/test_sharpness.py::test_scalar_n_accepts_python_and_numpy_numbers PASSED [ 65%]"
+      },
+      {
+        "line": 572,
+        "text": "tests/test_sharpness.py::test_empty_frames_give_an_empty_array PASSED    [ 66%]"
+      },
+      {
+        "line": 573,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific float32] PASSED [ 67%]"
+      },
+      {
+        "line": 574,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[float32 before shape] PASSED [ 69%]"
+      },
+      {
+        "line": 575,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific Fortran order] PASSED [ 70%]"
+      },
+      {
+        "line": 576,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific strided] PASSED [ 71%]"
+      },
+      {
+        "line": 577,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific list] PASSED [ 72%]"
+      },
+      {
+        "line": 578,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n float32 array] PASSED [ 73%]"
+      },
+      {
+        "line": 579,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n str] PASSED    [ 75%]"
+      },
+      {
+        "line": 580,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n None] PASSED   [ 76%]"
+      },
+      {
+        "line": 581,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[scalar n with (240, 3)] PASSED [ 77%]"
+      },
+      {
+        "line": 582,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[3 frames with (240, 4)] PASSED [ 78%]"
+      },
+      {
+        "line": 583,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n_specific (239,)] PASSED [ 79%]"
+      },
+      {
+        "line": 584,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n 0-d ndarray] PASSED [ 80%]"
+      },
+      {
+        "line": 585,
+        "text": "tests/test_sharpness.py::test_from_loudness_value_errors PASSED          [ 82%]"
+      },
+      {
+        "line": 586,
+        "text": "tests/test_sharpness.py::test_signal_errors[st] PASSED                   [ 83%]"
+      },
+      {
+        "line": 587,
+        "text": "tests/test_sharpness.py::test_signal_errors[tv] PASSED                   [ 84%]"
+      },
+      {
+        "line": 588,
+        "text": "tests/test_sharpness.py::test_tv_rejects_unknown_nl_init PASSED          [ 85%]"
+      },
+      {
+        "line": 589,
+        "text": "tests/test_sharpness.py::test_st_numeric_fault_is_runtime_error PASSED   [ 86%]"
+      },
+      {
+        "line": 590,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[480] PASSED [ 88%]"
+      },
+      {
+        "line": 591,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[97] PASSED [ 89%]"
+      },
+      {
+        "line": 592,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[random] PASSED [ 90%]"
+      },
+      {
+        "line": 593,
+        "text": "tests/test_sharpness.py::test_flush_with_sharpness_rejects_every_push PASSED [ 91%]"
+      },
+      {
+        "line": 594,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush] PASSED [ 92%]"
+      },
+      {
+        "line": 595,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush_with_quality] PASSED [ 94%]"
+      },
+      {
+        "line": 596,
+        "text": "tests/test_sharpness.py::test_reset_restores_a_fresh_stream_bitwise PASSED [ 95%]"
+      },
+      {
+        "line": 597,
+        "text": "tests/test_sharpness.py::test_interleaved_push_and_push_with_sharpness PASSED [ 96%]"
+      },
+      {
+        "line": 598,
+        "text": "tests/test_sharpness.py::test_float32_chunk_is_type_error_and_keeps_diagnostics PASSED [ 97%]"
+      },
+      {
+        "line": 599,
+        "text": "tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness PASSED [ 98%]"
+      },
+      {
+        "line": 600,
+        "text": "tests/test_sharpness.py::test_cross_language_sharpness_hashes PASSED     [100%]"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-6de6ca84-7298-4204-815d-ebf48c0db2fa.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6de6ca84-7298-4204-815d-ebf48c0db2fa.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-6de6ca84-7298-4204-815d-ebf48c0db2fa.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "test (macos-15)": {
+    "job": "149279446739",
+    "conclusion": "success",
+    "log_sha256": "bcee212d8cc33f8aef8e8f53edc30a968b3310ad654469d8d58e49a44c6e9fa7",
+    "excerpts": [
+      {
+        "line": 505,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 506,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 519,
+        "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 520,
+        "text": "cargo clippy --all-targets --features internals -- -D warnings"
+      },
+      {
+        "line": 664,
+        "text": "test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... ok"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-acfba1f3-bfc3-4143-a598-0b698edeafa4.config",
+      "[command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-acfba1f3-bfc3-4143-a598-0b698edeafa4.config",
+      "[command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/Users/runner/work/_temp/git-credentials-acfba1f3-bfc3-4143-a598-0b698edeafa4.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "ffi (ubuntu-24.04-arm)": {
+    "job": "149279446764",
+    "conclusion": "success",
+    "log_sha256": "3ac5ffeaeddf06bde576ac7df13b71b1fc5a46ce1e0a6c47d1e5fdfc277bfa2a",
+    "excerpts": [
+      {
+        "line": 377,
+        "text": "##[group]Run cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 378,
+        "text": "cargo clippy --all-targets --all-features -- -D warnings"
+      },
+      {
+        "line": 526,
+        "text": "PASS native C ABI sharpness: stream, batch parity, atomic rejection"
+      },
+      {
+        "line": 527,
+        "text": "PASS native C ABI/layout, quality, diagnostics/reset, atomic rejection, finite-MAX fallback"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-21212e9c-7174-49cf-8432-7c974d40446a.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-21212e9c-7174-49cf-8432-7c974d40446a.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-21212e9c-7174-49cf-8432-7c974d40446a.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "coverage-aarch64": {
+    "job": "149279446792",
+    "conclusion": "success",
+    "log_sha256": "b57dee9473ac769fda6dca4b674df9e4252f7c7650758fd103ccae48afbc8912",
+    "excerpts": [
+      {
+        "line": 619,
+        "text": "test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... ok"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-debaaabd-537e-4804-b0c9-9245947e8a98.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-debaaabd-537e-4804-b0c9-9245947e8a98.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-debaaabd-537e-4804-b0c9-9245947e8a98.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "py (windows-latest)": {
+    "job": "149279446797",
+    "conclusion": "success",
+    "log_sha256": "b67ebb9782f87fcf5460c532365497e51af455bd87870abe5ac980df75dbcde5",
+    "excerpts": [
+      {
+        "line": 442,
+        "text": "##[group]Run cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 443,
+        "text": "cargo clippy --all-targets -- -D warnings"
+      },
+      {
+        "line": 537,
+        "text": "tests/test_smoke.py::test_zwtv_shapes_and_axes PASSED                    [  1%]"
+      },
+      {
+        "line": 538,
+        "text": "tests/test_smoke.py::test_zwtv_diffuse_accepted PASSED                   [  2%]"
+      },
+      {
+        "line": 539,
+        "text": "tests/test_smoke.py::test_zwst_shapes PASSED                             [  3%]"
+      },
+      {
+        "line": 540,
+        "text": "tests/test_smoke.py::test_bitwise_contract_n_and_time_axis PASSED        [  4%]"
+      },
+      {
+        "line": 541,
+        "text": "tests/test_smoke.py::test_bitwise_contract_mosqito_tail_init PASSED      [  5%]"
+      },
+      {
+        "line": 542,
+        "text": "tests/test_smoke.py::test_nl_init_rejects_unknown_value PASSED           [  7%]"
+      },
+      {
+        "line": 543,
+        "text": "tests/test_smoke.py::test_error_mapping PASSED                           [  8%]"
+      },
+      {
+        "line": 544,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-nan] PASSED    [  9%]"
+      },
+      {
+        "line": 545,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0-inf] PASSED    [ 10%]"
+      },
+      {
+        "line": 546,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[0--inf] PASSED   [ 11%]"
+      },
+      {
+        "line": 547,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-nan] PASSED [ 13%]"
+      },
+      {
+        "line": 548,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000-inf] PASSED [ 14%]"
+      },
+      {
+        "line": 549,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[24000--inf] PASSED [ 15%]"
+      },
+      {
+        "line": 550,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-nan] PASSED [ 16%]"
+      },
+      {
+        "line": 551,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999-inf] PASSED [ 17%]"
+      },
+      {
+        "line": 552,
+        "text": "tests/test_smoke.py::test_batch_rejects_nonfinite_input[47999--inf] PASSED [ 19%]"
+      },
+      {
+        "line": 553,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4800] PASSED         [ 20%]"
+      },
+      {
+        "line": 554,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4801] PASSED         [ 21%]"
+      },
+      {
+        "line": 555,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4823] PASSED         [ 22%]"
+      },
+      {
+        "line": 556,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4824] PASSED         [ 23%]"
+      },
+      {
+        "line": 557,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4825] PASSED         [ 25%]"
+      },
+      {
+        "line": 558,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4895] PASSED         [ 26%]"
+      },
+      {
+        "line": 559,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4896] PASSED         [ 27%]"
+      },
+      {
+        "line": 560,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[4897] PASSED         [ 28%]"
+      },
+      {
+        "line": 561,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47905] PASSED        [ 29%]"
+      },
+      {
+        "line": 562,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47927] PASSED        [ 30%]"
+      },
+      {
+        "line": 563,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47928] PASSED        [ 32%]"
+      },
+      {
+        "line": 564,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[47999] PASSED        [ 33%]"
+      },
+      {
+        "line": 565,
+        "text": "tests/test_smoke.py::test_zwtv_output_grid_contract[48000] PASSED        [ 34%]"
+      },
+      {
+        "line": 566,
+        "text": "tests/test_smoke.py::test_strict_input_contract PASSED                   [ 35%]"
+      },
+      {
+        "line": 567,
+        "text": "tests/test_smoke.py::test_sone2phon_matches_frozen_formula PASSED        [ 36%]"
+      },
+      {
+        "line": 568,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_negative_sone PASSED         [ 38%]"
+      },
+      {
+        "line": 569,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[nan] PASSED   [ 39%]"
+      },
+      {
+        "line": 570,
+        "text": "tests/test_smoke.py::test_sone2phon_rejects_nonfinite_sone[inf] PASSED   [ 40%]"
+      },
+      {
+        "line": 571,
+        "text": "tests/test_stream.py::test_constants_are_frozen PASSED                   [ 41%]"
+      },
+      {
+        "line": 572,
+        "text": "tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output PASSED [ 42%]"
+      },
+      {
+        "line": 573,
+        "text": "tests/test_stream.py::test_chunk_invariance_bitwise PASSED               [ 44%]"
+      },
+      {
+        "line": 574,
+        "text": "tests/test_stream.py::test_stream_matches_batch_after_warmup PASSED      [ 45%]"
+      },
+      {
+        "line": 575,
+        "text": "tests/test_stream.py::test_nan_is_flagged_not_raised PASSED              [ 46%]"
+      },
+      {
+        "line": 576,
+        "text": "tests/test_stream.py::test_tail_nan_surfaces_in_residual_flags PASSED    [ 47%]"
+      },
+      {
+        "line": 577,
+        "text": "tests/test_stream.py::test_push_after_flush_raises_and_reset_recovers PASSED [ 48%]"
+      },
+      {
+        "line": 578,
+        "text": "tests/test_stream.py::test_input_validation PASSED                       [ 50%]"
+      },
+      {
+        "line": 579,
+        "text": "tests/test_quality_v1.py::test_quality_keeps_legacy_arrays_and_supplies_structured_rows PASSED [ 51%]"
+      },
+      {
+        "line": 580,
+        "text": "tests/test_quality_v1.py::test_diagnostics_peek_stale_ack_reset_and_flush PASSED [ 52%]"
+      },
+      {
+        "line": 581,
+        "text": "tests/test_quality_v1.py::test_dtype_shape_rejection_does_not_change_diagnostics PASSED [ 53%]"
+      },
+      {
+        "line": 582,
+        "text": "tests/test_quality_v1.py::test_internal_numeric_batch_fault_is_runtime_error PASSED [ 54%]"
+      },
+      {
+        "line": 583,
+        "text": "tests/test_quality_v1.py::test_numeric_fault_quality_and_sticky_snapshot_are_exposed PASSED [ 55%]"
+      },
+      {
+        "line": 584,
+        "text": "tests/test_sharpness.py::test_st_returns_float PASSED                    [ 57%]"
+      },
+      {
+        "line": 585,
+        "text": "tests/test_sharpness.py::test_tv_returns_two_float64_arrays_on_the_loudness_time_axis PASSED [ 58%]"
+      },
+      {
+        "line": 586,
+        "text": "tests/test_sharpness.py::test_stream_methods_return_six_arrays_like_push_with_quality PASSED [ 59%]"
+      },
+      {
+        "line": 587,
+        "text": "tests/test_sharpness.py::test_repeated_flush_with_sharpness_returns_six_empty_arrays PASSED [ 60%]"
+      },
+      {
+        "line": 588,
+        "text": "tests/test_sharpness.py::test_st_matches_from_loudness_bitwise PASSED    [ 61%]"
+      },
+      {
+        "line": 589,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[zero] PASSED [ 63%]"
+      },
+      {
+        "line": 590,
+        "text": "tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise[mosqito_tail] PASSED [ 64%]"
+      },
+      {
+        "line": 591,
+        "text": "tests/test_sharpness.py::test_scalar_n_accepts_python_and_numpy_numbers PASSED [ 65%]"
+      },
+      {
+        "line": 592,
+        "text": "tests/test_sharpness.py::test_empty_frames_give_an_empty_array PASSED    [ 66%]"
+      },
+      {
+        "line": 593,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific float32] PASSED [ 67%]"
+      },
+      {
+        "line": 594,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[float32 before shape] PASSED [ 69%]"
+      },
+      {
+        "line": 595,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific Fortran order] PASSED [ 70%]"
+      },
+      {
+        "line": 596,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific strided] PASSED [ 71%]"
+      },
+      {
+        "line": 597,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n_specific list] PASSED [ 72%]"
+      },
+      {
+        "line": 598,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n float32 array] PASSED [ 73%]"
+      },
+      {
+        "line": 599,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n str] PASSED    [ 75%]"
+      },
+      {
+        "line": 600,
+        "text": "tests/test_sharpness.py::test_from_loudness_type_errors[n None] PASSED   [ 76%]"
+      },
+      {
+        "line": 601,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[scalar n with (240, 3)] PASSED [ 77%]"
+      },
+      {
+        "line": 602,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[3 frames with (240, 4)] PASSED [ 78%]"
+      },
+      {
+        "line": 603,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n_specific (239,)] PASSED [ 79%]"
+      },
+      {
+        "line": 604,
+        "text": "tests/test_sharpness.py::test_from_loudness_shape_errors[n 0-d ndarray] PASSED [ 80%]"
+      },
+      {
+        "line": 605,
+        "text": "tests/test_sharpness.py::test_from_loudness_value_errors PASSED          [ 82%]"
+      },
+      {
+        "line": 606,
+        "text": "tests/test_sharpness.py::test_signal_errors[st] PASSED                   [ 83%]"
+      },
+      {
+        "line": 607,
+        "text": "tests/test_sharpness.py::test_signal_errors[tv] PASSED                   [ 84%]"
+      },
+      {
+        "line": 608,
+        "text": "tests/test_sharpness.py::test_tv_rejects_unknown_nl_init PASSED          [ 85%]"
+      },
+      {
+        "line": 609,
+        "text": "tests/test_sharpness.py::test_st_numeric_fault_is_runtime_error PASSED   [ 86%]"
+      },
+      {
+        "line": 610,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[480] PASSED [ 88%]"
+      },
+      {
+        "line": 611,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[97] PASSED [ 89%]"
+      },
+      {
+        "line": 612,
+        "text": "tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality[random] PASSED [ 90%]"
+      },
+      {
+        "line": 613,
+        "text": "tests/test_sharpness.py::test_flush_with_sharpness_rejects_every_push PASSED [ 91%]"
+      },
+      {
+        "line": 614,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush] PASSED [ 92%]"
+      },
+      {
+        "line": 615,
+        "text": "tests/test_sharpness.py::test_legacy_flushes_reject_push_with_sharpness[flush_with_quality] PASSED [ 94%]"
+      },
+      {
+        "line": 616,
+        "text": "tests/test_sharpness.py::test_reset_restores_a_fresh_stream_bitwise PASSED [ 95%]"
+      },
+      {
+        "line": 617,
+        "text": "tests/test_sharpness.py::test_interleaved_push_and_push_with_sharpness PASSED [ 96%]"
+      },
+      {
+        "line": 618,
+        "text": "tests/test_sharpness.py::test_float32_chunk_is_type_error_and_keeps_diagnostics PASSED [ 97%]"
+      },
+      {
+        "line": 619,
+        "text": "tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness PASSED [ 98%]"
+      },
+      {
+        "line": 620,
+        "text": "tests/test_sharpness.py::test_cross_language_sharpness_hashes PASSED     [100%]"
+      }
+    ],
+    "tail": [
+      "[command]\"C:\\Program Files\\Git\\bin\\git.exe\" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a09200a7-1629-4388-9df6-60ea481a3e7d.config",
+      "[command]\"C:\\Program Files\\Git\\bin\\git.exe\" submodule foreach --recursive \"git config --local --show-origin --name-only --get-regexp remote.origin.url\"",
+      "Removing credentials config 'D:\\a\\_temp\\git-credentials-a09200a7-1629-4388-9df6-60ea481a3e7d.config'",
+      "Cleaning up orphan processes",
+      "Terminate orphan process: pid (6720) (vctip)"
+    ]
+  },
+  "arch": {
+    "job": "149281181935",
+    "conclusion": "success",
+    "log_sha256": "bb731ad6c90414ae8d32b97bdbc2dcc28254eef10b74941ba49e0b3a44f9df13",
+    "excerpts": [
+      {
+        "line": 502,
+        "text": "##[group]Run python tools/fnmetrics.py --check"
+      },
+      {
+        "line": 503,
+        "text": "python tools/fnmetrics.py --check"
+      },
+      {
+        "line": 715,
+        "text": "test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... ok"
+      },
+      {
+        "line": 1231,
+        "text": "##[group]Run python tools/arch_check.py --crap crap.json"
+      },
+      {
+        "line": 1232,
+        "text": "python tools/arch_check.py --crap crap.json"
+      },
+      {
+        "line": 1250,
+        "text": "cycles: PASS"
+      },
+      {
+        "line": 1251,
+        "text": "layers: PASS"
+      },
+      {
+        "line": 1252,
+        "text": "unruled: PASS"
+      },
+      {
+        "line": 1253,
+        "text": "unsupported: PASS"
+      },
+      {
+        "line": 1254,
+        "text": "crap: PASS"
+      },
+      {
+        "line": 1255,
+        "text": "size: PASS"
+      },
+      {
+        "line": 1256,
+        "text": "forbid: PASS"
+      }
+    ],
+    "tail": [
+      "/github/runner_temp/git-credentials-046a1945-ee42-4e32-b3b9-8631fb42f3f7.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-046a1945-ee42-4e32-b3b9-8631fb42f3f7.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-046a1945-ee42-4e32-b3b9-8631fb42f3f7.config'",
+      "Cleaning up orphan processes"
+    ]
+  },
+  "contracts": {
+    "job": "149282338005",
+    "conclusion": "success",
+    "log_sha256": "197c9122592bee4594d9e180edf26f4d8182c59f4b9bf9949bc749b8de28590f",
+    "excerpts": [],
+    "tail": [
+      "/github/runner_temp/git-credentials-e99ae8c5-b8d2-41fb-bcce-d20e03a817e8.config",
+      "[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e99ae8c5-b8d2-41fb-bcce-d20e03a817e8.config",
+      "[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+      "Removing credentials config '/home/runner/work/_temp/git-credentials-e99ae8c5-b8d2-41fb-bcce-d20e03a817e8.config'",
+      "Cleaning up orphan processes"
+    ]
+  }
+}

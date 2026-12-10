@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "tools/redact_paths.py",
+    "--check",
+    "--strict",
+    "docs/verification/2026-12-10-wp4b-neon-8224c17"
+  ],
+  "cwd": "<WORKSPACE>/repo",
+  "start": "2026-12-10T23:19:09.169940+08:00",
+  "end": "2026-12-10T23:19:11.699634+08:00",
+  "exit_code": 0,
+  "tail": [
+    "clean"
+  ]
+}

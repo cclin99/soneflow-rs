@@ -1,0 +1,12 @@
+{
+  "start": "2026-12-10T23:16:55.9466981+08:00",
+  "tail": [
+    "8224c17b44b46a5b9ecbc0cea357babcb7d369ef",
+    "?? docs/verification/2026-12-10-wp4b-neon-8224c17/"
+  ],
+  "end": "2026-12-10T23:16:56.5666006+08:00",
+  "name": "051-tracked-final",
+  "command": "git -C repo rev-parse HEAD; git -C repo status --short; git -C repo diff --exit-code; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git -C repo diff --cached --exit-code; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "cwd": "<WORK_DIR>"
+}

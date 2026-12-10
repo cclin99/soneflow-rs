@@ -1,0 +1,923 @@
+{
+  "batch": 1,
+  "env": {
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "executables": {
+    "old": {
+      "path": "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+      "sha256": "ca932268aa616687fc968972e322d287c01f74c64c5c3abb55471911ccdcb971"
+    },
+    "new": {
+      "path": "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+      "sha256": "05a0894208dfa920374b50efba5db954b075bbf126358bf9e6e6197509d008f8"
+    }
+  },
+  "start": "2026-12-10T22:00:26.052969+08:00",
+  "commands": [
+    {
+      "round": 1,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-01\\old",
+      "start": "2026-12-10T22:00:26.634290+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:01:37.391252+08:00"
+    },
+    {
+      "round": 1,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-01\\new",
+      "start": "2026-12-10T22:01:37.393252+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:02:48.847599+08:00"
+    },
+    {
+      "round": 2,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-02\\new",
+      "start": "2026-12-10T22:02:48.849603+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:03:47.068814+08:00"
+    },
+    {
+      "round": 2,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-02\\old",
+      "start": "2026-12-10T22:03:47.071492+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:04:45.208396+08:00"
+    },
+    {
+      "round": 3,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-03\\old",
+      "start": "2026-12-10T22:04:45.210408+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:05:43.695313+08:00"
+    },
+    {
+      "round": 3,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-03\\new",
+      "start": "2026-12-10T22:05:43.697318+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:06:42.121099+08:00"
+    },
+    {
+      "round": 4,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-04\\new",
+      "start": "2026-12-10T22:06:42.124102+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:07:40.314611+08:00"
+    },
+    {
+      "round": 4,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-04\\old",
+      "start": "2026-12-10T22:07:40.317614+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:08:38.968914+08:00"
+    },
+    {
+      "round": 5,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-05\\old",
+      "start": "2026-12-10T22:08:38.971916+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:09:36.660783+08:00"
+    },
+    {
+      "round": 5,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-05\\new",
+      "start": "2026-12-10T22:09:36.663782+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:10:34.840724+08:00"
+    },
+    {
+      "round": 6,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-06\\new",
+      "start": "2026-12-10T22:10:34.843726+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:11:32.568779+08:00"
+    },
+    {
+      "round": 6,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-06\\old",
+      "start": "2026-12-10T22:11:32.571402+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:12:30.540221+08:00"
+    },
+    {
+      "round": 7,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-07\\old",
+      "start": "2026-12-10T22:12:30.542859+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:13:30.170177+08:00"
+    },
+    {
+      "round": 7,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-07\\new",
+      "start": "2026-12-10T22:13:30.172179+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:14:28.844010+08:00"
+    },
+    {
+      "round": 8,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-08\\new",
+      "start": "2026-12-10T22:14:28.847011+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:15:27.350442+08:00"
+    },
+    {
+      "round": 8,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-08\\old",
+      "start": "2026-12-10T22:15:27.352442+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:16:26.093959+08:00"
+    },
+    {
+      "round": 9,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-09\\old",
+      "start": "2026-12-10T22:16:26.096961+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:17:24.556070+08:00"
+    },
+    {
+      "round": 9,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-09\\new",
+      "start": "2026-12-10T22:17:24.558733+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:18:24.719206+08:00"
+    },
+    {
+      "round": 10,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-10\\new",
+      "start": "2026-12-10T22:18:24.722204+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:19:25.491212+08:00"
+    },
+    {
+      "round": 10,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-10\\old",
+      "start": "2026-12-10T22:19:25.494213+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:20:26.294223+08:00"
+    },
+    {
+      "round": 11,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-11\\old",
+      "start": "2026-12-10T22:20:26.297224+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:21:27.480793+08:00"
+    },
+    {
+      "round": 11,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-11\\new",
+      "start": "2026-12-10T22:21:27.483796+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:22:28.028238+08:00"
+    },
+    {
+      "round": 12,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-12\\new",
+      "start": "2026-12-10T22:22:28.030241+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:23:28.149588+08:00"
+    },
+    {
+      "round": 12,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-12\\old",
+      "start": "2026-12-10T22:23:28.153683+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:24:29.133411+08:00"
+    },
+    {
+      "round": 13,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-13\\old",
+      "start": "2026-12-10T22:24:29.136411+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:25:29.272489+08:00"
+    },
+    {
+      "round": 13,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-13\\new",
+      "start": "2026-12-10T22:25:29.276373+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:26:29.278340+08:00"
+    },
+    {
+      "round": 14,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-14\\new",
+      "start": "2026-12-10T22:26:29.281352+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:27:29.116584+08:00"
+    },
+    {
+      "round": 14,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-14\\old",
+      "start": "2026-12-10T22:27:29.119332+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:28:29.009971+08:00"
+    },
+    {
+      "round": 15,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-15\\old",
+      "start": "2026-12-10T22:28:29.012973+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:29:29.604795+08:00"
+    },
+    {
+      "round": 15,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-15\\new",
+      "start": "2026-12-10T22:29:29.607794+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:30:29.644128+08:00"
+    },
+    {
+      "round": 16,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-16\\new",
+      "start": "2026-12-10T22:30:29.647126+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:31:29.390295+08:00"
+    },
+    {
+      "round": 16,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-16\\old",
+      "start": "2026-12-10T22:31:29.393296+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:32:29.208975+08:00"
+    },
+    {
+      "round": 17,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-17\\old",
+      "start": "2026-12-10T22:32:29.211976+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:33:29.038134+08:00"
+    },
+    {
+      "round": 17,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-17\\new",
+      "start": "2026-12-10T22:33:29.041135+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:34:28.850219+08:00"
+    },
+    {
+      "round": 18,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-18\\new",
+      "start": "2026-12-10T22:34:28.853216+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:35:28.533638+08:00"
+    },
+    {
+      "round": 18,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-18\\old",
+      "start": "2026-12-10T22:35:28.536388+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:36:28.465219+08:00"
+    },
+    {
+      "round": 19,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-19\\old",
+      "start": "2026-12-10T22:36:28.468386+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:37:27.861482+08:00"
+    },
+    {
+      "round": 19,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-19\\new",
+      "start": "2026-12-10T22:37:27.863482+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:38:27.905402+08:00"
+    },
+    {
+      "round": 20,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-20\\new",
+      "start": "2026-12-10T22:38:27.909403+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:39:28.895600+08:00"
+    },
+    {
+      "round": 20,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-20\\old",
+      "start": "2026-12-10T22:39:28.898602+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:40:28.721049+08:00"
+    },
+    {
+      "round": 21,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-21\\old",
+      "start": "2026-12-10T22:40:28.724049+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:41:28.515099+08:00"
+    },
+    {
+      "round": 21,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-21\\new",
+      "start": "2026-12-10T22:41:28.518100+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:42:28.018128+08:00"
+    },
+    {
+      "round": 22,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-22\\new",
+      "start": "2026-12-10T22:42:28.021129+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:43:27.204945+08:00"
+    },
+    {
+      "round": 22,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-22\\old",
+      "start": "2026-12-10T22:43:27.208678+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:44:26.586054+08:00"
+    },
+    {
+      "round": 23,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-23\\old",
+      "start": "2026-12-10T22:44:26.589593+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:45:25.718204+08:00"
+    },
+    {
+      "round": 23,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-23\\new",
+      "start": "2026-12-10T22:45:25.721210+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:46:25.386631+08:00"
+    },
+    {
+      "round": 24,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-24\\new",
+      "start": "2026-12-10T22:46:25.390631+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:47:24.618678+08:00"
+    },
+    {
+      "round": 24,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-24\\old",
+      "start": "2026-12-10T22:47:24.620676+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:48:23.905414+08:00"
+    },
+    {
+      "round": 25,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-25\\old",
+      "start": "2026-12-10T22:48:23.908412+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:49:23.212662+08:00"
+    },
+    {
+      "round": 25,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-25\\new",
+      "start": "2026-12-10T22:49:23.215663+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:50:22.465705+08:00"
+    },
+    {
+      "round": 26,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-26\\new",
+      "start": "2026-12-10T22:50:22.468703+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:51:21.563181+08:00"
+    },
+    {
+      "round": 26,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-26\\old",
+      "start": "2026-12-10T22:51:21.566180+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:52:21.134289+08:00"
+    },
+    {
+      "round": 27,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-27\\old",
+      "start": "2026-12-10T22:52:21.137288+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:53:20.339784+08:00"
+    },
+    {
+      "round": 27,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-27\\new",
+      "start": "2026-12-10T22:53:20.342787+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:54:19.946797+08:00"
+    },
+    {
+      "round": 28,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-28\\new",
+      "start": "2026-12-10T22:54:19.949798+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:55:19.290899+08:00"
+    },
+    {
+      "round": 28,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-28\\old",
+      "start": "2026-12-10T22:55:19.293902+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:56:18.520895+08:00"
+    },
+    {
+      "round": 29,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-29\\old",
+      "start": "2026-12-10T22:56:18.523890+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:57:18.055827+08:00"
+    },
+    {
+      "round": 29,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-29\\new",
+      "start": "2026-12-10T22:57:18.058825+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:58:17.557914+08:00"
+    },
+    {
+      "round": 30,
+      "side": "new",
+      "command": [
+        "<WORK_DIR>\\target-perf-new\\release\\deps\\loudness-edf3e85cf1369c4f.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-new",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-30\\new",
+      "start": "2026-12-10T22:58:17.561007+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T22:59:17.320258+08:00"
+    },
+    {
+      "round": 30,
+      "side": "old",
+      "command": [
+        "<WORK_DIR>\\target-perf-old\\release\\deps\\loudness-c99cbe5c3def4dc8.exe",
+        "--bench",
+        "--noplot",
+        "zwtv_10s_t1|stream_push_10s_480chunk"
+      ],
+      "cwd": "<WORK_DIR>\\perf-old",
+      "criterion_home": "<WORK_DIR>\\tmp\\performance-x86\\batch-1\\round-30\\old",
+      "start": "2026-12-10T22:59:17.323404+08:00",
+      "exit_code": 0,
+      "end": "2026-12-10T23:00:17.202835+08:00"
+    }
+  ],
+  "processes_before_exit": 0,
+  "end": "2026-12-10T23:00:17.205836+08:00",
+  "processes_after_exit": 0
+}

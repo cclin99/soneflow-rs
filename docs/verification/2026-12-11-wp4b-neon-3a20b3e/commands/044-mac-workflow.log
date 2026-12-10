@@ -1,0 +1,70 @@
+COMMAND: git show b42a5ef68e22df188d36f0512d039f887ae63418:.github/workflows/maclist-wp4b.yml
+CWD: <WORK_DIR>\maclist-check
+ENV: {}
+EXIT: 0
+
+name: maclist wp4b round 2 (throwaway)
+
+# Throwaway probe for the WP4b final acceptance round 2: list the macos-15
+# lib tests of 8224c17 (round 1 C*) and 3a20b3e (C**, one added test) for
+# both feature sets, so E3.5 can compare them from a real run (user decision
+# 2026-12-10: macos-15 internals lists are run, not inferred). Lists only;
+# runs no test. Same job as dcec2e0 .github/workflows/mutants-wp4b.yml.
+
+on:
+  push:
+    branches: [probe/wp4b-maclist2]
+
+permissions:
+  contents: read
+
+jobs:
+  # Prereg part 2 cell 8 on macos-15 (user decision 2026-12-10): ci.yml never
+  # runs `--features internals --lib` there, so list the lib tests of the old
+  # and the candidate commit for both feature sets. Lists only; runs no test.
+  # .github/lib-list-commits.txt: line 1 = baseline 943c6f5 (full SHA), line 2 =
+  # the unpatched candidate C* (full SHA). Plain SHAs only, no comments. If G3b
+  # adds tests and C* changes, update line 2 to the new C* before re-pushing
+  # (also in private/plans/wp4b-probes/g-mutants/lib-list-commits.txt).
+  lib-list-macos:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - name: list lib tests (both commits, both feature sets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          commits="$(tr -d '\r' < .github/lib-list-commits.txt)"
+          n=0
+          for c in $commits; do
+            [[ "$c" =~ ^[0-9a-f]{40}$ ]] || { echo "bad SHA: $c"; exit 1; }
+            n=$((n+1))
+          done
+          [ "$n" -eq 2 ] || { echo "expected 2 SHAs, got $n"; exit 1; }
+          mkdir -p lib-lists
+          for c in $commits; do
+            git log -1 --oneline "$c"
+            git worktree add --detach "wt-$c" "$c"
+            (
+              cd "wt-$c"
+              cargo test -p soneflow --lib --locked -- --list --format terse > "../lib-lists/$c-default.txt"
+              cargo test -p soneflow --lib --locked -- --ignored --list --format terse > "../lib-lists/$c-default-ignored.txt"
+              cargo test -p soneflow --lib --locked --features internals -- --list --format terse > "../lib-lists/$c-internals.txt"
+              cargo test -p soneflow --lib --locked --features internals -- --ignored --list --format terse > "../lib-lists/$c-internals-ignored.txt"
+            )
+          done
+          wc -l lib-lists/*
+          rustc -Vv
+          uname -m
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: lib-lists-macos-15
+          path: lib-lists
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+outcome counts {'CaughtMutant': 60, 'Unviable': 4, 'MissedMutant': 28}
+caught 60 lib-only 43 caught by integration 17
+lib failed per mutant min/max/sum 1 21 228
+integ bins per mutant [21] integ passed per mutant [87]
+hash_gate per mutant ["('ok', 1, 0)"]
+distinct catching lib tests 33

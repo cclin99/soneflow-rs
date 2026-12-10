@@ -1,0 +1,97 @@
+COMMAND: cargo test -p soneflow --lib -- --exact zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start
+CWD: <WORK_DIR>\redlight
+ENV: {"REQUIRE_AVX2": "1", "CARGO_TARGET_DIR": "<WORK_DIR>\\target-red-scalar"}
+EXIT: 101
+
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.228
+   Compiling crossbeam-utils v0.8.22
+   Compiling crossbeam-epoch v0.9.20
+   Compiling zerocopy v0.8.52
+   Compiling windows-link v0.2.1
+   Compiling zmij v1.0.21
+   Compiling serde v1.0.228
+   Compiling crossbeam-deque v0.8.7
+   Compiling autocfg v1.5.1
+   Compiling windows-sys v0.61.2
+   Compiling rayon-core v1.13.0
+   Compiling num-traits v0.2.19
+   Compiling serde_json v1.0.157
+   Compiling cfg-if v1.0.4
+   Compiling either v1.16.0
+   Compiling winapi-util v0.1.11
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.2
+   Compiling regex-syntax v0.8.11
+   Compiling ciborium-io v0.2.2
+   Compiling plotters-backend v0.3.7
+   Compiling clap_lex v1.1.0
+   Compiling anstyle v1.0.14
+   Compiling same-file v1.0.6
+   Compiling itertools v0.10.5
+   Compiling cast v0.3.0
+   Compiling plotters-svg v0.3.7
+   Compiling clap_builder v4.6.0
+   Compiling thiserror v1.0.69
+   Compiling walkdir v2.5.0
+   Compiling is-terminal v0.4.17
+   Compiling anes v0.1.6
+   Compiling syn v2.0.119
+   Compiling plotters v0.3.7
+   Compiling oorandom v11.1.5
+   Compiling once_cell v1.21.4
+   Compiling hound v3.5.1
+   Compiling regex-automata v0.4.14
+   Compiling rayon v1.12.0
+   Compiling criterion-plot v0.5.0
+   Compiling clap v4.6.1
+   Compiling regex v1.12.4
+   Compiling zerocopy-derive v0.8.52
+   Compiling serde_derive v1.0.228
+   Compiling thiserror-impl v1.0.69
+   Compiling tinytemplate v1.2.1
+   Compiling half v2.7.1
+   Compiling ciborium-ll v0.2.2
+   Compiling ciborium v0.2.2
+   Compiling criterion v0.5.1
+   Compiling soneflow v0.4.0 (<WORK_DIR>\redlight\soneflow)
+warning: unused variable: `signal_slice`
+   --> soneflow\src\zwtv\batch_checked\levels.rs:173:5
+    |
+173 |     signal_slice: &[f64],
+    |     ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_signal_slice`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `row`
+   --> soneflow\src\zwtv\batch_checked\levels.rs:175:5
+    |
+175 |     row: &mut [f64],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_row`
+
+warning: `soneflow` (lib test) generated 2 warnings (run `cargo fix --lib -p soneflow --tests` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.31s
+     Running unittests src\lib.rs (<WORK_DIR>\target-red-scalar\debug\deps\soneflow-271ecca85583b40c.exe)
+
+running 1 test
+test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... FAILED
+
+failures:
+
+---- zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start stdout ----
+
+thread 'zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start' (40672) panicked at soneflow\src\zwtv\batch_checked\tests.rs:1018:9:
+assertion `left == right` failed: hooked vs unhooked simd=false
+  left: Err(InternalNumericFault { stage: Filter, reason: NonFinite, index: 100, band: Some(1) })
+ right: Err(InternalNumericFault { stage: Filter, reason: NonFinite, index: 100, band: Some(0) })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 200 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `-p soneflow --lib`

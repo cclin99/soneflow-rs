@@ -1,0 +1,103 @@
+commit 65b0eddacd9cde8cc4f1a0ca4b83ba2c80034893
+Author: cclin99 <<EMAIL>>
+Date:   Mon Dec 7 22:22:23 2026 +0800
+
+    feat(simd): add neon_available and use_neon (always false for now)
+    
+    Two public functions, symmetric with avx2_available and use_avx2:
+    neon_available reports whether the CPU supports NEON and use_neon
+    whether a computation starting now uses the NEON backend (available
+    and not forced scalar). The NEON backend is not enabled yet, so
+    neon_available returns false on every target, aarch64 included, and
+    nothing in the product calls either function; the run-time detection
+    and the dispatch come with the NEON kernels.
+    
+    The module and set_force_scalar docs now say the switch covers every
+    SIMD backend (AVX2+FMA on x86_64, NEON on aarch64). public-api.txt
+    gains the two functions and the api_boundary doctest names them.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/soneflow/public-api.txt b/soneflow/public-api.txt
+index 64b521f..2d1adc3 100644
+--- a/soneflow/public-api.txt
++++ b/soneflow/public-api.txt
+@@ -57,8 +57,10 @@ fn soneflow::loudness_zwtv
+ fn soneflow::sharpness_din_st
+ fn soneflow::sharpness_din_tv
+ fn soneflow::simd::avx2_available
++fn soneflow::simd::neon_available
+ fn soneflow::simd::set_force_scalar
+ fn soneflow::simd::use_avx2
++fn soneflow::simd::use_neon
+ fn soneflow::sone2phon
+ fn soneflow::zwtv_out_frames
+ impl soneflow::DiagnosticSnapshotV1: Clone
+diff --git a/soneflow/src/lib.rs b/soneflow/src/lib.rs
+index fbe2254..088786a 100644
+--- a/soneflow/src/lib.rs
++++ b/soneflow/src/lib.rs
+@@ -47,7 +47,7 @@
+ /// reach them through `soneflow::internals` (feature `internals`).
+ ///
+ /// ```
+-/// use soneflow::simd::{avx2_available, set_force_scalar, use_avx2};
++/// use soneflow::simd::{avx2_available, neon_available, set_force_scalar, use_avx2, use_neon};
+ /// use soneflow::{loudness_zwst, loudness_zwtv, ZwtvStream};
+ /// ```
+ ///
+diff --git a/soneflow/src/simd/mod.rs b/soneflow/src/simd/mod.rs
+index f14d2d1..12acaa2 100644
+--- a/soneflow/src/simd/mod.rs
++++ b/soneflow/src/simd/mod.rs
+@@ -1,8 +1,13 @@
+-//! Runtime choice between the AVX2+FMA and the scalar backend.
++//! Runtime choice between a SIMD backend and the scalar backend.
+ //!
+-//! Both backends give the same results within the documented tolerances; the
+-//! scalar one is the fallback on CPUs without AVX2 and FMA. Forcing it lets a
+-//! caller test or benchmark the fallback on any machine.
++//! The SIMD backends are AVX2+FMA on x86_64 and NEON on aarch64. The NEON
++//! backend is not enabled yet: until it is, [`neon_available`] always returns
++//! `false` and aarch64 runs the scalar backend.
++//!
++//! The AVX2+FMA and scalar backends give the same results within the
++//! documented tolerances; the scalar one is the fallback on CPUs without the
++//! SIMD backend's features. Forcing it lets a caller test or benchmark the
++//! fallback on any machine.
+ 
+ use std::sync::atomic::{AtomicBool, Ordering};
+ 
+@@ -22,9 +27,21 @@ pub fn avx2_available() -> bool {
+     }
+ }
+ 
++/// Whether this CPU supports NEON (detected at run time). Always `false` on
++/// targets other than aarch64. The NEON backend is not enabled yet, so this
++/// currently returns `false` on aarch64 too.
++#[inline]
++pub fn neon_available() -> bool {
++    false
++}
++
+ /// Force the scalar backend for the whole process (`true`), or return to
+ /// automatic selection (`false`).
+ ///
++/// The setting covers every SIMD backend: AVX2+FMA on x86_64 and NEON on
++/// aarch64 ([`use_avx2`] and [`use_neon`] both return `false` while it is
++/// set).
++///
+ /// Batch functions read the setting when they start; a `ZwtvStream` reads it
+ /// once, in `ZwtvStream::new`, and keeps that backend. Changing it while
+ /// another thread is inside a call affects only later calls.
+@@ -38,3 +55,10 @@ pub fn set_force_scalar(value: bool) {
+ pub fn use_avx2() -> bool {
+     avx2_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
+ }
++
++/// Whether a computation starting now uses the NEON backend:
++/// [`neon_available`] and not forced scalar by [`set_force_scalar`].
++#[inline]
++pub fn use_neon() -> bool {
++    neon_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
++}

@@ -1,0 +1,9 @@
+{
+  "cwd": "<WORK_DIR>",
+  "start": "2026-12-10T21:52:43.5537518+08:00",
+  "command": "& C:\\Windows\\System32\\tar.exe -xf perf-new.tar -C perf-new; exit $LASTEXITCODE",
+  "tail": [],
+  "end": "2026-12-10T21:52:48.4394325+08:00",
+  "exit_code": 0,
+  "name": "004-extract-new"
+}

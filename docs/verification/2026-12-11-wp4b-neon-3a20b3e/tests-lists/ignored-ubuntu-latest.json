@@ -1,0 +1,23 @@
+{
+  "old": [
+    [
+      "soneflow/tests/py_contract_dump.rs",
+      "dump_py_bitwise_contract_hashes"
+    ],
+    [
+      "soneflow/tests/stream_contract.rs",
+      "silence_throughput_within_20pct_of_sine"
+    ]
+  ],
+  "new": [
+    [
+      "soneflow/tests/py_contract_dump.rs",
+      "dump_py_bitwise_contract_hashes"
+    ],
+    [
+      "soneflow/tests/stream_contract.rs",
+      "silence_throughput_within_20pct_of_sine"
+    ]
+  ],
+  "equal": true
+}

@@ -1,0 +1,13 @@
+{
+  "tail": [
+    "11 renamed tests: [('c5_cold_boundary_routes_fault_vector', 1, 1), ('c5_cold_boundary_routes_nonnegative_flag', 1, 1), ('c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr', 4, 4), ('c4_negative_smoother_is_checked_before_daz_overwrite', 4, 4), ('c4_field_first_selection_is_not_lane_precedence', 5, 5), ('lowest_lane_wins_across_all_persistent_fields', 2, 2), ('normal_vector_updates_keep_all_lane_bits', 1, 1), ('c4_field_and_lane_ties_preserve_all_reasons', 4, 4), ('lowest_lane_in_either_persistent_field_is_reported', 1, 1), ('vector_subnormal_interpolation_and_updates_preserve_bits', 1, 1), ('order5_batch_simd_lane_isolation_tol_and_nl', 6, 8)]",
+    "New file safety: [{'file': 'soneflow/src/zwtv/batch_checked/lane_path_tests.rs', 'unsafe_blocks': 0, 'safety_comments': 0, 'attributes': []}, {'file': 'soneflow/src/zwtv/batch_checked/neon.rs', 'unsafe_blocks': 24, 'safety_comments': 24, 'attributes': []}, {'file': 'soneflow/src/zwtv/nonlinear_decay/neon.rs', 'unsafe_blocks': 7, 'safety_comments': 7, 'attributes': []}, {'file': 'soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs', 'unsafe_blocks': 3, 'safety_comments': 3, 'attributes': []}, {'file': 'soneflow/src/zwtv/simd_common.rs', 'unsafe_blocks': 0, 'safety_comments': 0, 'attributes': []}, {'file': 'soneflow/src/zwtv/third_octave_levels/neon.rs', 'unsafe_blocks': 9, 'safety_comments': 9, 'attributes': []}, {'file': 'soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs', 'unsafe_blocks': 9, 'safety_comments': 9, 'attributes': []}]",
+    "Added exemptions: [{'file': 'soneflow/tests/common/mod.rs', 'line': 152, 'text': '#[allow(dead_code)]'}]"
+  ],
+  "end": "2026-12-10T23:05:02.6473152+08:00",
+  "exit_code": 0,
+  "start": "2026-12-10T23:05:01.7850777+08:00",
+  "cwd": "<WORK_DIR>",
+  "command": "python tmp\\audit_sources.py; exit $LASTEXITCODE",
+  "name": "041-source-audit"
+}

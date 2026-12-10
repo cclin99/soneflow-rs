@@ -1,0 +1,33 @@
+{
+  "commit": "dcec2e048b9d816b0803e23e8bb54c0f59ed3f6f",
+  "changes": [
+    "-pub(crate) unsafe fn lanes_valid(",
+    "+pub(crate) fn lanes_valid(",
+    "-pub(super) unsafe fn levels(",
+    "+pub(super) fn levels(",
+    "-pub(super) unsafe fn nonlinear<H: NlHooks>(",
+    "+pub(super) fn nonlinear<H: NlHooks>(",
+    "-    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {",
+    "+    pub(crate) fn numeric_reason_mask(&self) -> u32 {",
+    "-    pub(crate) unsafe fn validate_numeric(",
+    "+    pub(crate) fn validate_numeric(",
+    "-    pub(crate) unsafe fn is_entry_valid(&self) -> bool {",
+    "+    pub(crate) fn is_entry_valid(&self) -> bool {",
+    "-    pub(crate) unsafe fn core_lanes_valid(v: F64x4) -> bool {",
+    "+    pub(crate) fn core_lanes_valid(v: F64x4) -> bool {",
+    "-    pub(crate) unsafe fn advance_frame_checked(",
+    "+    pub(crate) fn advance_frame_checked(",
+    "-    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {",
+    "+    pub(crate) fn numeric_reason_mask(&self) -> u32 {",
+    "-    pub(crate) unsafe fn validate_numeric(",
+    "+    pub(crate) fn validate_numeric(",
+    "-    pub(crate) unsafe fn advance_checked(",
+    "+    pub(crate) fn advance_checked(",
+    "-    pub(crate) unsafe fn sync_numeric_from(&mut self, src: &Self) {",
+    "+    pub(crate) fn sync_numeric_from(&mut self, src: &Self) {"
+  ],
+  "exact_visibility_patch_lines": true,
+  "source_diff_only_12_unsafe_signatures": true,
+  "full_diff_stat": " .github/lib-list-commits.txt                  |   2 +\n .github/mutants-scope-re.txt                  |   1 +\n .github/workflows/mutants-wp4b.yml            | 125 ++++++++++++++++++++++++++\n soneflow/src/numeric_guard.rs                 |   2 +-\n soneflow/src/zwtv/batch_checked/neon.rs       |   4 +-\n soneflow/src/zwtv/nonlinear_decay/neon.rs     |  10 +--\n soneflow/src/zwtv/third_octave_levels/neon.rs |   8 +-\n 7 files changed, 140 insertions(+), 12 deletions(-)\n",
+  "gap_commit_stat": " soneflow/src/zwtv/batch_checked/lane_path_tests.rs | 541 +++++++++++++++++++++\n soneflow/src/zwtv/batch_checked/mod.rs             |   2 +\n 2 files changed, 543 insertions(+)\n"
+}

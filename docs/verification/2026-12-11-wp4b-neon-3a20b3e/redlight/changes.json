@@ -1,0 +1,18 @@
+[
+  {
+    "variant": "scalar",
+    "file": "soneflow/src/zwtv/batch_checked/levels.rs",
+    "line": 181,
+    "replacement": "Ok(fresh)",
+    "exit": 101,
+    "assertion": "---- zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start stdout ----\n\nthread 'zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start' (40672) panicked at soneflow\\src\\zwtv\\batch_checked\\tests.rs:1018:9:\nassertion `left == right` failed: hooked vs unhooked simd=false\n  left: Err(InternalNumericFault { stage: Filter, reason: NonFinite, index: 100, band: Some(1) })\n right: Err(InternalNumericFault { stage: Filter, reason: NonFinite, index: 100, band: Some(0) })\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\n"
+  },
+  {
+    "variant": "avx2",
+    "file": "soneflow/src/zwtv/batch_checked/avx2.rs",
+    "line": 242,
+    "replacement": "Ok(fresh)",
+    "exit": 101,
+    "assertion": "---- zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start stdout ----\n\nthread 'zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start' (38384) panicked at soneflow\\src\\zwtv\\batch_checked\\tests.rs:1018:9:\nassertion `left == right` failed: hooked vs unhooked simd=true\n  left: Err(InternalNumericFault { stage: Filter, reason: NonFinite, index: 100, band: Some(4) })\n right: Err(InternalNumericFault { stage: Filter, reason: NonFinite, index: 100, band: Some(0) })\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\n"
+  }
+]

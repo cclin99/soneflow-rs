@@ -1,0 +1,60 @@
+[
+  {
+    "platform": "ubuntu-24.04-arm",
+    "baseline": [
+      "dump_py_bitwise_contract_hashes",
+      "silence_throughput_within_20pct_of_sine"
+    ],
+    "candidate": [
+      "dump_py_bitwise_contract_hashes",
+      "silence_throughput_within_20pct_of_sine"
+    ],
+    "same": true,
+    "lib_ignored": 0,
+    "baseline_lib_summaries": [
+      [
+        "2026-12-07T00:13:43.3509670Z test result: ok. 173 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.77s"
+      ],
+      [
+        "2026-12-07T00:14:28.5710528Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    ],
+    "candidate_lib_summaries": [
+      [
+        "2026-12-10T12:54:04.8133368Z test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.52s"
+      ],
+      [
+        "2026-12-10T12:55:16.7779526Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    ]
+  },
+  {
+    "platform": "ubuntu-latest",
+    "baseline": [
+      "dump_py_bitwise_contract_hashes",
+      "silence_throughput_within_20pct_of_sine"
+    ],
+    "candidate": [
+      "dump_py_bitwise_contract_hashes",
+      "silence_throughput_within_20pct_of_sine"
+    ],
+    "same": true,
+    "lib_ignored": 0,
+    "baseline_lib_summaries": [
+      [
+        "2026-12-07T00:15:33.1525470Z test result: ok. 186 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.09s"
+      ],
+      [
+        "2026-12-07T00:15:58.0674028Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    ],
+    "candidate_lib_summaries": [
+      [
+        "2026-12-10T12:56:15.1659904Z test result: ok. 200 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.07s"
+      ],
+      [
+        "2026-12-10T12:56:45.7542290Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    ]
+  }
+]

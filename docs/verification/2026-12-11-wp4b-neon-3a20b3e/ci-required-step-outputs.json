@@ -1,0 +1,79 @@
+[
+  {
+    "job": "arch",
+    "id": "149281181935",
+    "start_line": 502,
+    "end_line": 545,
+    "text": "##[group]Run python tools/fnmetrics.py --check\npython tools/fnmetrics.py --check\nshell: /usr/bin/bash -e {0}\nenv:\n  REQUIRE_AVX2: 1\n  HASH_GATE_DUMP_ONLY: 0\n  CARGO_HOME: /home/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64\n  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig\n  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib\n##[endgroup]\nfunctions 1475  product 713  test 762\n\n== product, highest cc\n     14  soneflow-ffi/src/lib.rs:456 snf_stream_push_with_sharpness_din_v1  (cc 14, ploc 59, sloc 62)\n     14  soneflow-py/src/lib.rs:674 add_api  (cc 14, ploc 10, sloc 10)\n     14  soneflow/src/zwtv/batch_checked/nl_unit.rs:89 run_unit  (cc 14, ploc 34, sloc 34)\n     14  soneflow/src/zwtv/stream/tol_stage.rs:393 advance_sample_checked  (cc 14, ploc 38, sloc 39)\n     13  soneflow-ffi/src/lib.rs:322 snf_stream_push_with_quality_v1  (cc 13, ploc 55, sloc 58)\n     13  soneflow-ffi/src/lib.rs:470 <anonymous>  (cc 13, ploc 44, sloc 47)\n     13  soneflow-ffi/src/lib.rs:715 snf_loudness_zwtv  (cc 13, ploc 49, sloc 52)\n     13  soneflow-py/src/lib.rs:314 sharpness_din_from_loudness  (cc 13, ploc 45, sloc 45)\n     12  soneflow-ffi/src/lib.rs:334 <anonymous>  (cc 12, ploc 42, sloc 45)\n     12  soneflow-ffi/src/lib.rs:725 <anonymous>  (cc 12, ploc 38, sloc 41)\n\n== product, highest ploc\n     75  soneflow/src/zwtv/stream/fast.rs:60 push_block  (cc 7, ploc 75, sloc 88)\n     72  soneflow/src/zwtv/batch_checked/nonlinear.rs:165 nonlinear_with_backend  (cc 10, ploc 72, sloc 75)\n     66  soneflow/src/zwtv/stream/emitter.rs:536 emit  (cc 12, ploc 66, sloc 69)\n     62  soneflow/src/zwtv/stream/checked.rs:80 push_checked_range_on_kernel  (cc 9, ploc 62, sloc 62)\n     59  soneflow-ffi/src/lib.rs:456 snf_stream_push_with_sharpness_din_v1  (cc 14, ploc 59, sloc 62)\n     58  soneflow/src/zwtv/batch_checked/levels.rs:304 levels_with_backend  (cc 11, ploc 58, sloc 60)\n     55  soneflow-ffi/src/lib.rs:322 snf_stream_push_with_quality_v1  (cc 13, ploc 55, sloc 58)\n     54  soneflow/src/zwtv/stream/emitter.rs:192 on_levels  (cc 10, ploc 54, sloc 54)\n     53  soneflow/src/zwtv/stream/emitter.rs:456 emit_d0  (cc 9, ploc 53, sloc 53)\n     49  soneflow-ffi/src/lib.rs:715 snf_loudness_zwtv  (cc 13, ploc 49, sloc 52)\n\nover limits (cc > 15 or ploc > 80): 0"
+  },
+  {
+    "job": "arch",
+    "id": "149281181935",
+    "start_line": 1231,
+    "end_line": 1297,
+    "text": "##[group]Run python tools/arch_check.py --crap crap.json\npython tools/arch_check.py --crap crap.json\nshell: /usr/bin/bash -e {0}\nenv:\n  REQUIRE_AVX2: 1\n  HASH_GATE_DUMP_ONLY: 0\n  CARGO_HOME: /home/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64\n  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig\n  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib\n##[endgroup]\nsrc: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src  rules: /home/runner/work/soneflow-rs/soneflow-rs/tools/arch_rules.toml\nmodules: 77  edges: 247\ncycles: PASS\nlayers: PASS\nunruled: PASS\nunsupported: PASS\ncrap: PASS\nsize: PASS\nforbid: PASS\ncrap diagnostics: {'analyzed_files': 84, 'lcov_files': 68, 'matched_files': 67, 'source_only': {'count': 17, 'examples': ['/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/analytic.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/area_domain.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/cut_clamp.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/extremes.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/pieces.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/targeted.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/terminal_slice.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/numeric_guard/c4_tests.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/sharpness/tests.rs', '/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/env_tests.rs']}, 'lcov_only': {'count': 1, 'examples': ['/home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/tables.rs']}}\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/analytic.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/area_domain.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/cut_clamp.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/extremes.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/pieces.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/targeted.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/core/calc_slopes/tests/terminal_slice.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/numeric_guard/c4_tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/sharpness/tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/env_tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/lane_path_tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/batch_checked/tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/containment_tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/env_tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/sharpness_tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/stream/tests.rs: test-only module\n  allowed unmatched: /home/runner/work/soneflow-rs/soneflow-rs/soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs: test-only module\ncrap per crate: soneflow: 440, soneflow-ffi: 23\ncrap: 463 functions {'core': 40, 'zwtv': 332}, highest:\n  CRAP 20.0 CC 4 cov 0.0 product_model core/calc_slopes/product.rs:10\n  CRAP 13.0 CC 13 cov 96.55172413793103 run_unit zwtv/batch_checked/nl_unit.rs:89\n  CRAP 12.2 CC 12 cov 89.83050847457628 FrameEmitter::emit zwtv/stream/emitter.rs:536\n  CRAP 12.0 CC 12 cov 93.10344827586206 TolKernel::advance_sample_checked zwtv/stream/tol_stage.rs:393\n  CRAP 10.0 CC 10 cov 96.15384615384616 TolBandState::advance_checked zwtv/third_octave_levels/scalar.rs:54\n  CRAP 10.0 CC 10 cov 96.29629629629629 TwState::advance_checked zwtv/temporal_weighting.rs:65\n  CRAP 10.0 CC 10 cov 100.0 loudness_zwst zwst/mod.rs:68\n  CRAP 9.2 CC 9 cov 87.09677419354838 sos_mapped dsp/checked.rs:9\n  CRAP 9.0 CC 9 cov 95.83333333333334 FrameEmitter::on_levels zwtv/stream/emitter.rs:192\n  CRAP 9.0 CC 9 cov 95.83333333333334 band_rms zwst/checked.rs:25\nlargest files (non-test code lines):\n  498 zwtv/stream/emitter.rs\n  347 zwtv/third_octave_levels/neon.rs\n  337 zwtv/stream/tol_stage.rs\n  294 zwtv/nonlinear_decay/avx2.rs\n  289 zwtv/stream/mod.rs\n  279 numeric_guard.rs\n  271 zwtv/batch_checked/avx2.rs\n  255 zwtv/stream/diagnostics.rs\n  255 zwtv/third_octave_levels/avx2.rs\n  249 zwtv/batch_checked/neon.rs"
+  },
+  {
+    "job": "tools",
+    "id": "149279445896",
+    "start_line": 1085,
+    "end_line": 1108,
+    "text": "##[group]Run python tools/ci_test_lists.py --check\npython tools/ci_test_lists.py --check\nshell: /usr/bin/bash -e {0}\nenv:\n  CARGO_HOME: /home/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64\n  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig\n  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib\n##[endgroup]\nci_test_lists: ok\n  test/hash-gate: 1\n  test/integration: 12\n  test/internals: 8\n  test/annexb_validator: 1\n  coverage-aarch64 coverage: 22\n  arch coverage: 22\n  local-only rust: 6\n  tools unittest: 12\n  py pytest: 4, local-only: 1"
+  },
+  {
+    "job": "test (ubuntu-latest)",
+    "id": "149279446667",
+    "start_line": 413,
+    "end_line": 426,
+    "text": "##[group]Run cargo clippy --all-targets -- -D warnings\ncargo clippy --all-targets -- -D warnings\nshell: /usr/bin/bash -e {0}\nenv:\n  HASH_GATE_DUMP_ONLY: 0\n  REQUIRE_AVX2: 1\n  CARGO_HOME: /home/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Updating crates.io index\n    Checking soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.35s"
+  },
+  {
+    "job": "test (ubuntu-latest)",
+    "id": "149279446667",
+    "start_line": 427,
+    "end_line": 439,
+    "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings\ncargo clippy --all-targets --features internals -- -D warnings\nshell: /usr/bin/bash -e {0}\nenv:\n  HASH_GATE_DUMP_ONLY: 0\n  REQUIRE_AVX2: 1\n  CARGO_HOME: /home/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Checking soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.93s"
+  },
+  {
+    "job": "test (windows-latest)",
+    "id": "149279446465",
+    "start_line": 458,
+    "end_line": 471,
+    "text": "##[group]Run cargo clippy --all-targets -- -D warnings\ncargo clippy --all-targets -- -D warnings\nshell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\nenv:\n  HASH_GATE_DUMP_ONLY: 1\n  REQUIRE_AVX2: 1\n  CARGO_HOME: <USER_HOME>\\.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Updating crates.io index\n    Checking soneflow v0.4.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.22s"
+  },
+  {
+    "job": "test (windows-latest)",
+    "id": "149279446465",
+    "start_line": 472,
+    "end_line": 484,
+    "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings\ncargo clippy --all-targets --features internals -- -D warnings\nshell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\nenv:\n  HASH_GATE_DUMP_ONLY: 1\n  REQUIRE_AVX2: 1\n  CARGO_HOME: <USER_HOME>\\.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Checking soneflow v0.4.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.34s"
+  },
+  {
+    "job": "test (ubuntu-24.04-arm)",
+    "id": "149279446483",
+    "start_line": 413,
+    "end_line": 426,
+    "text": "##[group]Run cargo clippy --all-targets -- -D warnings\ncargo clippy --all-targets -- -D warnings\nshell: /usr/bin/bash -e {0}\nenv:\n  HASH_GATE_DUMP_ONLY: 0\n  REQUIRE_NEON: 1\n  CARGO_HOME: /home/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Updating crates.io index\n    Checking soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.25s"
+  },
+  {
+    "job": "test (ubuntu-24.04-arm)",
+    "id": "149279446483",
+    "start_line": 427,
+    "end_line": 439,
+    "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings\ncargo clippy --all-targets --features internals -- -D warnings\nshell: /usr/bin/bash -e {0}\nenv:\n  HASH_GATE_DUMP_ONLY: 0\n  REQUIRE_NEON: 1\n  CARGO_HOME: /home/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Checking soneflow v0.4.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.58s"
+  },
+  {
+    "job": "test (macos-15)",
+    "id": "149279446739",
+    "start_line": 505,
+    "end_line": 518,
+    "text": "##[group]Run cargo clippy --all-targets -- -D warnings\ncargo clippy --all-targets -- -D warnings\nshell: /bin/bash -e {0}\nenv:\n  HASH_GATE_DUMP_ONLY: 1\n  REQUIRE_NEON: 1\n  CARGO_HOME: /Users/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Updating crates.io index\n    Checking soneflow v0.4.0 (/Users/runner/work/soneflow-rs/soneflow-rs/soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.75s"
+  },
+  {
+    "job": "test (macos-15)",
+    "id": "149279446739",
+    "start_line": 519,
+    "end_line": 531,
+    "text": "##[group]Run cargo clippy --all-targets --features internals -- -D warnings\ncargo clippy --all-targets --features internals -- -D warnings\nshell: /bin/bash -e {0}\nenv:\n  HASH_GATE_DUMP_ONLY: 1\n  REQUIRE_NEON: 1\n  CARGO_HOME: /Users/runner/.cargo\n  CARGO_INCREMENTAL: 0\n  CARGO_TERM_COLOR: always\n  CACHE_ON_FAILURE: false\n##[endgroup]\n    Checking soneflow v0.4.0 (/Users/runner/work/soneflow-rs/soneflow-rs/soneflow)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.15s"
+  }
+]

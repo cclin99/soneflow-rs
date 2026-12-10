@@ -1,0 +1,122 @@
+--- baseline
++++ candidate
+@@ -1,7 +1,9 @@
+-fn order5_batch_avx2_lane_isolation_tol_and_nl() {
++fn order5_batch_simd_lane_isolation_tol_and_nl() {
++    use crate::numeric_guard::test_env::require_simd_or_skip;
+     use batch_hooks::BatchHookEvent;
++    use std::sync::Arc;
+ 
+-    if !(std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma")) {
++    if !require_simd_or_skip("order5_batch_simd_lane_isolation_tol_and_nl") {
+         return;
+     }
+     let _restore = FpEnv::guard();
+@@ -23,11 +25,19 @@
+         raw_u64,
+     };
+ 
+-    // 1. TOL AVX2 lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
++    // 1. TOL SIMD lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
+     //    that band's output; the 3 sibling lanes MUST remain bit-exact identical to unhooked.
++    let sink = Arc::new(test_counters::Sink::default());
+     let (base_tol, n_tol) = pool1
+-        .install(|| levels_with_backend(&calm, ParMode::Sequential, true))
++        .install(|| {
++            let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
++            let r = levels_with_backend(&calm, ParMode::Sequential, true);
++            test_counters::attach_thread(previous);
++            r
++        })
+         .unwrap();
++    let c = sink.snapshot();
++    assert!(c.simd_qualified > 0, "TOL ran no SIMD unit: {c:?}");
+     for target_lane in 0..4usize {
+         let (hooked_tol, n_h) = pool1
+             .install(|| {
+@@ -52,49 +62,47 @@
+             if lane == target_lane {
+                 assert_ne!(
+                     h_slice, b_slice,
+-                    "TOL AVX2 hook on lane {target_lane} must affect target lane"
++                    "TOL SIMD hook on lane {target_lane} must affect target lane"
+                 );
+             } else {
+                 assert_eq!(
+                     h_slice, b_slice,
+-                    "TOL AVX2 hook on lane {target_lane} clobbered sibling lane {lane}"
++                    "TOL SIMD hook on lane {target_lane} clobbered sibling lane {lane}"
+                 );
+             }
+         }
+     }
+ 
+-    // 2. NL AVX2 lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
++    // 2. NL SIMD lane isolation: hooking one lane of group 0 (bands 0..4) must change ONLY
+     //    that band's output; the 3 sibling lanes MUST remain bit-exact identical to unhooked.
++    //    Core not validated: the per-frame checks run, as with `UNVALIDATED`.
+     let n_nl = 16usize;
+     let core_ok: Vec<f64> = (0..21 * n_nl)
+         .map(|i| 0.25 + ((i % 13) as f64) * 0.05)
+         .collect();
+-    let b_coeffs = nl_coeffs();
+-    let run_nl_g0 = |hooks: Vec<BatchHookEvent>| -> Vec<f64> {
++    let run_nl_g0 = |hooks: Vec<BatchHookEvent>| -> (Vec<f64>, test_counters::TolDispatchCounts) {
+         pool1.install(|| {
++            let sink = Arc::new(test_counters::Sink::default());
++            let previous = test_counters::attach_thread(Some(Arc::clone(&sink)));
+             batch_hooks::install_thread_schedule(hooks);
+-            let hook_ctx = batch_hooks::snapshot_stage(3, n_nl);
+-            let mut out = vec![0.0; 4 * n_nl];
+-            unsafe {
+-                avx2::nonlinear(
+-                    &core_ok,
+-                    &mut out,
+-                    n_nl,
+-                    0,
+-                    b_coeffs,
+-                    NlInit::Zero,
+-                    UNVALIDATED,
+-                    CtxNlHooks::new(&hook_ctx, 0, 4, true),
+-                )
+-                .unwrap();
+-            }
++            let out = nonlinear_with_backend(
++                &core_ok,
++                n_nl,
++                ParMode::Sequential,
++                NlInit::Zero,
++                false,
++                true,
++            )
++            .unwrap();
+             batch_hooks::clear_thread_schedule();
+-            out
++            test_counters::attach_thread(previous);
++            (out[..4 * n_nl].to_vec(), sink.snapshot())
+         })
+     };
+-    let base_nl = run_nl_g0(Vec::new());
++    let (base_nl, c) = run_nl_g0(Vec::new());
++    assert!(c.nl_simd_qualified > 0, "NL ran no SIMD unit: {c:?}");
+     for target_lane in 0..4usize {
+-        let hooked_nl = run_nl_g0(vec![
++        let (hooked_nl, _) = run_nl_g0(vec![
+             hev(3, 3, target_lane, 0, 5.0_f64.to_bits()),
+             hev(3, 3, target_lane, 1, 2.0_f64.to_bits()),
+         ]);
+@@ -104,12 +112,12 @@
+             if lane == target_lane {
+                 assert_ne!(
+                     h_slice, b_slice,
+-                    "NL AVX2 hook on lane {target_lane} must affect target lane"
++                    "NL SIMD hook on lane {target_lane} must affect target lane"
+                 );
+             } else {
+                 assert_eq!(
+                     h_slice, b_slice,
+-                    "NL AVX2 hook on lane {target_lane} clobbered sibling lane {lane}"
++                    "NL SIMD hook on lane {target_lane} clobbered sibling lane {lane}"
+                 );
+             }
+         }

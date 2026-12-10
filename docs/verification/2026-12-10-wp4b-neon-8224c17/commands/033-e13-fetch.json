@@ -1,0 +1,11 @@
+{
+  "cwd": "<WORK_DIR>\\e13-check",
+  "command": "git fetch ..\\inputs\\e13-48558510837\\probe-0c95d94.bundle refs/heads/probe/wp4b-e13; exit $LASTEXITCODE",
+  "exit_code": 128,
+  "start": "2026-12-10T23:01:50.0483484+08:00",
+  "tail": [
+    "fatal: not a git repository (or any of the parent directories): .git"
+  ],
+  "name": "033-e13-fetch",
+  "end": "2026-12-10T23:01:50.6185871+08:00"
+}

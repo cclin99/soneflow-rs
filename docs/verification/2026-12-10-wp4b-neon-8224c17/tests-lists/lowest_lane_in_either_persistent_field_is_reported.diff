@@ -1,0 +1,24 @@
+--- baseline
++++ candidate
+@@ -1,11 +1,12 @@
+ fn lowest_lane_in_either_persistent_field_is_reported() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        unsafe {
+-            let mut state = NlGroupState::zero();
+-            state.inject_numeric(0, 3, f64::NAN);
+-            state.inject_numeric(1, 0, -1.0);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
+-        }
+-    }+    if !require_simd_or_skip("lowest_lane_in_either_persistent_field_is_reported") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = NlGroupState::zero();
++        state.inject_numeric(0, 3, f64::NAN);
++        state.inject_numeric(1, 0, -1.0);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
++    }
++}

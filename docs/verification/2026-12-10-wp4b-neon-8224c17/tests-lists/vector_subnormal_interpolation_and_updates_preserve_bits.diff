@@ -1,0 +1,55 @@
+--- baseline
++++ candidate
+@@ -1,31 +1,24 @@
+ fn vector_subnormal_interpolation_and_updates_preserve_bits() {
+-        if !crate::simd::use_avx2() {
+-            return;
++    if !require_simd_or_skip("vector_subnormal_interpolation_and_updates_preserve_bits") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let constants = NlConsts::new(nl_coeffs());
++        let mut old = NlGroupState::zero();
++        let mut checked = NlGroupState::zero();
++        for (row, next) in [
++            (f64::from_bits(13), 0.0),
++            (0.0, 0.0),
++            (1.0, 0.0),
++            (0.0, 10.0),
++            (10.0, 1.0),
++        ] {
++            let a = from_lanes([row; 4]);
++            let b = from_lanes([next; 4]);
++            let x = lanes(old.advance_frame(a, b, &constants));
++            let y = lanes(checked.advance_frame_checked(a, b, &constants).unwrap());
++            assert_eq!(x.map(f64::to_bits), y.map(f64::to_bits));
+         }
+-        unsafe {
+-            let constants = NlConsts::new(super::super::nl_coeffs());
+-            let mut old = NlGroupState::zero();
+-            let mut checked = NlGroupState::zero();
+-            for (row, next) in [
+-                (f64::from_bits(13), 0.0),
+-                (0.0, 0.0),
+-                (1.0, 0.0),
+-                (0.0, 10.0),
+-                (10.0, 1.0),
+-            ] {
+-                let a = std::arch::x86_64::_mm256_set1_pd(row);
+-                let b = std::arch::x86_64::_mm256_set1_pd(next);
+-                let mut x = [0.0_f64; 4];
+-                let mut y = [0.0_f64; 4];
+-                std::arch::x86_64::_mm256_storeu_pd(
+-                    x.as_mut_ptr(),
+-                    old.advance_frame(a, b, &constants),
+-                );
+-                std::arch::x86_64::_mm256_storeu_pd(
+-                    y.as_mut_ptr(),
+-                    checked.advance_frame_checked(a, b, &constants).unwrap(),
+-                );
+-                assert_eq!(x.map(f64::to_bits), y.map(f64::to_bits));
+-            }
+-        }
+-    }+    }
++}

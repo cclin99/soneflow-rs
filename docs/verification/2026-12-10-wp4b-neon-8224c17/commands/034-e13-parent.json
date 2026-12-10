@@ -1,0 +1,11 @@
+{
+  "cwd": "<WORK_DIR>",
+  "command": "git -C e13-check rev-parse 0c95d94^; exit $LASTEXITCODE",
+  "exit_code": 128,
+  "start": "2026-12-10T23:01:50.6231119+08:00",
+  "tail": [
+    "fatal: cannot change to 'e13-check': No such file or directory"
+  ],
+  "name": "034-e13-parent",
+  "end": "2026-12-10T23:01:51.0903122+08:00"
+}

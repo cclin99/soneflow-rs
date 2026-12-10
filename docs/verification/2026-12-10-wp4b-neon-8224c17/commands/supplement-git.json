@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "diff",
+      "8224c17",
+      "dcec2e0",
+      "--",
+      "soneflow/src"
+    ],
+    "exit_code": 0,
+    "output": "diff --git a/soneflow/src/numeric_guard.rs b/soneflow/src/numeric_guard.rs\nindex 5fef8f4..a82330c 100644\n--- a/soneflow/src/numeric_guard.rs\n+++ b/soneflow/src/numeric_guard.rs\n@@ -76,7 +76,7 @@ pub(crate) unsafe fn lanes_valid(\n #[cfg(target_arch = \"aarch64\")]\n #[inline]\n #[target_feature(enable = \"neon\")]\n-pub(crate) unsafe fn lanes_valid(\n+pub(crate) fn lanes_valid(\n     lo: std::arch::aarch64::float64x2_t,\n     hi: std::arch::aarch64::float64x2_t,\n     nonnegative: bool,\ndiff --git a/soneflow/src/zwtv/batch_checked/neon.rs b/soneflow/src/zwtv/batch_checked/neon.rs\nindex 49220b4..faf6b52 100644\n--- a/soneflow/src/zwtv/batch_checked/neon.rs\n+++ b/soneflow/src/zwtv/batch_checked/neon.rs\n@@ -378,7 +378,7 @@ fn levels_fast_with_hooks(\n /// # Safety\n /// Caller must ensure NEON is available.\n #[target_feature(enable = \"neon\")]\n-pub(super) unsafe fn levels(\n+pub(super) fn levels(\n     signal: &[f64],\n     group: usize,\n     out: &mut [f64],\n@@ -560,7 +560,7 @@ impl NlUnit for NeonGroup<'_> {\n /// # Safety\n /// Caller must ensure NEON is available.\n #[target_feature(enable = \"neon\")]\n-pub(super) unsafe fn nonlinear<H: NlHooks>(\n+pub(super) fn nonlinear<H: NlHooks>(\n     job: NlGroupJob<'_>,\n     out: &mut [f64],\n     hooks: H,\ndiff --git a/soneflow/src/zwtv/nonlinear_decay/neon.rs b/soneflow/src/zwtv/nonlinear_decay/neon.rs\nindex 034d60a..a185aa4 100644\n--- a/soneflow/src/zwtv/nonlinear_decay/neon.rs\n+++ b/soneflow/src/zwtv/nonlinear_decay/neon.rs\n@@ -109,7 +109,7 @@ impl NlGroupState {\n     /// # Safety\n     /// Caller must ensure NEON is available.\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {\n+    pub(crate) fn numeric_reason_mask(&self) -> u32 {\n         use crate::numeric_guard::{classify_nonnegative_bounded, CORE_MAX};\n         let mut mask = 0;\n         for value in [self.prev_uo, self.prev_u2] {\n@@ -157,7 +157,7 @@ impl NlGroupState {\n     /// # Safety\n     /// Caller must ensure NEON is available.\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn validate_numeric(\n+    pub(crate) fn validate_numeric(\n         &self,\n     ) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {\n         let a = check_core_lanes(self.prev_uo).err();\n@@ -172,7 +172,7 @@ impl NlGroupState {\n     /// Caller must ensure NEON is available.\n     #[inline]\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn is_entry_valid(&self) -> bool {\n+    pub(crate) fn is_entry_valid(&self) -> bool {\n         use crate::numeric_guard::CORE_MAX;\n         self.prev_uo.lanes_valid(true, CORE_MAX) && self.prev_u2.lanes_valid(true, CORE_MAX)\n     }\n@@ -181,14 +181,14 @@ impl NlGroupState {\n     /// Caller must ensure NEON is available.\n     #[inline]\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn core_lanes_valid(v: F64x4) -> bool {\n+    pub(crate) fn core_lanes_valid(v: F64x4) -> bool {\n         v.lanes_valid(true, crate::numeric_guard::CORE_MAX)\n     }\n \n     /// # Safety\n     /// Caller must ensure NEON is available.\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn advance_frame_checked(\n+    pub(crate) fn advance_frame_checked(\n         &mut self,\n         row: F64x4,\n         next: F64x4,\ndiff --git a/soneflow/src/zwtv/third_octave_levels/neon.rs b/soneflow/src/zwtv/third_octave_levels/neon.rs\nindex 297de60..1a02959 100644\n--- a/soneflow/src/zwtv/third_octave_levels/neon.rs\n+++ b/soneflow/src/zwtv/third_octave_levels/neon.rs\n@@ -252,7 +252,7 @@ impl TolGroupState {\n     /// # Safety\n     /// Caller must ensure NEON is available.\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn numeric_reason_mask(&self) -> u32 {\n+    pub(crate) fn numeric_reason_mask(&self) -> u32 {\n         use crate::numeric_guard::{classify_nonnegative_bounded, DomainFault};\n         let mut mask = 0;\n         for (value, nonnegative) in self\n@@ -280,7 +280,7 @@ impl TolGroupState {\n     /// Caller must ensure NEON is available.\n     #[inline]\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn validate_numeric(\n+    pub(crate) fn validate_numeric(\n         &self,\n     ) -> Result<(), (usize, crate::numeric_guard::DomainFault)> {\n         let mut fault = None;\n@@ -300,7 +300,7 @@ impl TolGroupState {\n     /// Caller must ensure NEON is available.\n     #[inline]\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn advance_checked(\n+    pub(crate) fn advance_checked(\n         &mut self,\n         sample: f64,\n     ) -> Result<F64x4, (usize, crate::numeric_guard::DomainFault)> {\n@@ -408,7 +408,7 @@ impl TolGroupState {\n     /// Caller must ensure NEON is available.\n     #[inline]\n     #[target_feature(enable = \"neon\")]\n-    pub(crate) unsafe fn sync_numeric_from(&mut self, src: &Self) {\n+    pub(crate) fn sync_numeric_from(&mut self, src: &Self) {\n         self.z0 = src.z0;\n         self.z1 = src.z1;\n         self.sm = src.sm;\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "diff",
+      "--stat",
+      "8224c17",
+      "dcec2e0"
+    ],
+    "exit_code": 0,
+    "output": " .github/lib-list-commits.txt                  |   2 +\n .github/mutants-scope-re.txt                  |   1 +\n .github/workflows/mutants-wp4b.yml            | 125 ++++++++++++++++++++++++++\n soneflow/src/numeric_guard.rs                 |   2 +-\n soneflow/src/zwtv/batch_checked/neon.rs       |   4 +-\n soneflow/src/zwtv/nonlinear_decay/neon.rs     |  10 +--\n soneflow/src/zwtv/third_octave_levels/neon.rs |   8 +-\n 7 files changed, 140 insertions(+), 12 deletions(-)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "diff",
+      "--stat",
+      "03e2d6c",
+      "8224c17"
+    ],
+    "exit_code": 0,
+    "output": " soneflow/src/zwtv/batch_checked/lane_path_tests.rs | 541 +++++++++++++++++++++\n soneflow/src/zwtv/batch_checked/mod.rs             |   2 +\n 2 files changed, 543 insertions(+)\n",
+    "stderr": ""
+  }
+]

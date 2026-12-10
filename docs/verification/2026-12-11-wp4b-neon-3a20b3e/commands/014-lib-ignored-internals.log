@@ -1,0 +1,8 @@
+COMMAND: cargo test -p soneflow --lib --features internals -- --list --ignored
+CWD: <WORK_DIR>\repo
+ENV: {"CARGO_TARGET_DIR": "<WORK_DIR>\\target-candidate"}
+EXIT: 0
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src\lib.rs (<WORK_DIR>\target-candidate\debug\deps\soneflow-bd5a0abb617f0320.exe)
+0 tests, 0 benchmarks

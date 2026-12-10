@@ -1,0 +1,20 @@
+[
+  {
+    "ProcessId": 15648,
+    "ParentProcessId": 21420,
+    "Name": "claude.exe",
+    "CommandLine": "<USER_HOME>\\.vscode\\extensions\\anthropic.claude-code-2.1.340-win32-x64\\resources\\native-binary\\claude.exe --output-format stream-json --verbose --input-format stream-json --max-thinking-tokens=31999 --permission-prompt-tool=stdio --setting-sources=user,project,local --permission-mode=auto --include-partial-messages --debug --debug-to-stderr --enable-auth-status --no-chrome --replay-user-messages"
+  },
+  {
+    "ProcessId": 31728,
+    "ParentProcessId": 25056,
+    "Name": "claude.exe",
+    "CommandLine": "<USER_HOME>\\.vscode\\extensions\\anthropic.claude-code-2.1.341-win32-x64\\resources\\native-binary\\claude.exe --output-format stream-json --verbose --input-format stream-json --max-thinking-tokens=31999 --permission-prompt-tool=stdio --setting-sources=user,project,local --permission-mode=auto --include-partial-messages --debug --debug-to-stderr --enable-auth-status --no-chrome --replay-user-messages"
+  },
+  {
+    "ProcessId": 24224,
+    "ParentProcessId": 30980,
+    "Name": "claude.exe",
+    "CommandLine": "\"C:\\Program Files\\WindowsApps\\Claude_18.57950.2.0_x64__pzs8sxrjxfjjc\\app\\Claude.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=zh-TW --service-sandbox-type=audio --video-capture-use-gpu-memory-buffer --user-data-dir=\"<USER_HOME>\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\" --standard-schemes=cowork-artifact,cowork-file,claude-media,claude-simulator,app,claude-mcp-app,cowork-artifact-read --secure-schemes=cowork-artifact,cowork-file,claude-media,claude-simulator,app,claude-mcp-app,cowork-artifact-read --bypasscsp-schemes=claude-media,claude-simulator --cors-schemes=claude-simulator,cowork-artifact-read --fetch-schemes=cowork-artifact,cowork-file,claude-simulator,app,cowork-artifact-read --service-worker-schemes=app --streaming-schemes=cowork-artifact,cowork-file,claude-media,claude-simulator --ipc-connection-timeout=120 --field-trial-handle=2232,i,3615307440260256292,17583309536664381110,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,BlockingFocusWithoutUserActivation,DocumentPolicyIncludeJSCallStacksInCrashReports,HttpCacheZstdCompression,HttpCacheZstdDecompression,IsolatesPriorityUseProcessPriority,PdfUseShowSaveFilePicker --disable-features=BackForwardCache,DocumentIsolationPolicy,DocumentPictureInPictureAPI,DropInputEventsWhilePaintHolding,FileSystemAccessLocal,LocalNetworkAccessChecks,MediaFoundationCameraUsageMonitoring,NetworkServiceSandbox,PartitionAllocLargeThreadCacheSize,ScreenAIOCREnabled,SharedWorkerExtendedLifetime,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2248,i,11873818550123116058,10125017953837319379,4 --trace-process-track-uuid=3190709000367499229 --mojo-platform-channel-handle=5960 /prefetch:8"
+  }
+]

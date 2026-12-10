@@ -1,0 +1,2338 @@
+[
+  {
+    "gate": "E1.1",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "filter_bank_neon_matches_scalar <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1051,
+        "text": "2026-12-10T12:55:07.9789648Z test filter_bank_neon_matches_scalar ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.1",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64 <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1053,
+        "text": "2026-12-10T12:55:09.8873475Z test filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64 ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.1",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "filter_bank_neon_matches_scalar <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1090,
+        "text": "2026-12-10T12:55:34.0800190Z test filter_bank_neon_matches_scalar ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.1",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64 <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1093,
+        "text": "2026-12-10T12:55:36.9424650Z test filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64 ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.2",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "nl_loudness_neon_matches_scalar <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1050,
+        "text": "2026-12-10T12:55:07.9521144Z test nl_loudness_neon_matches_scalar ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.2",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "nl_loudness_neon_matches_scalar <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1091,
+        "text": "2026-12-10T12:55:34.1241540Z test nl_loudness_neon_matches_scalar ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.3",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "stream_simd_matches_scalar_end_to_end <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1054,
+        "text": "2026-12-10T12:55:10.6168768Z test stream_simd_matches_scalar_end_to_end ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.3",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "batch_simd_matches_scalar_end_to_end <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1052,
+        "text": "2026-12-10T12:55:09.8679769Z test batch_simd_matches_scalar_end_to_end ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.3",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "stream_simd_specific_loudness_matches_scalar_end_to_end <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 629,
+        "text": "2026-12-10T12:53:39.7559787Z test zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.3",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "stream_simd_matches_scalar_end_to_end <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1094,
+        "text": "2026-12-10T12:55:37.8306190Z test stream_simd_matches_scalar_end_to_end ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.3",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "batch_simd_matches_scalar_end_to_end <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1092,
+        "text": "2026-12-10T12:55:36.8381640Z test batch_simd_matches_scalar_end_to_end ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.3",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "stream_simd_specific_loudness_matches_scalar_end_to_end <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 667,
+        "text": "2026-12-10T12:53:49.8854910Z test zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.4",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "neon_dispatch_follows_detection_and_force_scalar <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 935,
+        "text": "2026-12-10T12:54:38.1021883Z test neon_dispatch_follows_detection_and_force_scalar ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.4",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "automatic_dispatch_is_the_detected_simd_backend <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1049,
+        "text": "2026-12-10T12:55:07.9060328Z test automatic_dispatch_is_the_detected_simd_backend ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.4",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "neon_dispatch_follows_detection_and_force_scalar <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 975,
+        "text": "2026-12-10T12:55:00.9749510Z test neon_dispatch_follows_detection_and_force_scalar ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.4",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "automatic_dispatch_is_the_detected_simd_backend <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1089,
+        "text": "2026-12-10T12:55:34.0268570Z test automatic_dispatch_is_the_detected_simd_backend ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "automatic_batch_backend_runs_simd_units <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 564,
+        "text": "2026-12-10T12:53:35.0492970Z test zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "scalar_batch_backend_runs_no_simd_unit <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 575,
+        "text": "2026-12-10T12:53:35.5641386Z test zwtv::batch_checked::tests::scalar_batch_backend_runs_no_simd_unit ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "automatic_stream_backend_runs_simd_fast_blocks <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 636,
+        "text": "2026-12-10T12:53:41.6419672Z test zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "scalar_stream_backend_runs_no_simd_fast_block <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 643,
+        "text": "2026-12-10T12:53:41.9550058Z test zwtv::stream::tests::scalar_stream_backend_runs_no_simd_fast_block ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "automatic_batch_backend_runs_simd_units <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 609,
+        "text": "2026-12-10T12:53:43.0200980Z test zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "scalar_batch_backend_runs_no_simd_unit <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 618,
+        "text": "2026-12-10T12:53:43.6235180Z test zwtv::batch_checked::tests::scalar_batch_backend_runs_no_simd_unit ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "automatic_stream_backend_runs_simd_fast_blocks <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 679,
+        "text": "2026-12-10T12:53:53.1014600Z test zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.5",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "scalar_stream_backend_runs_no_simd_fast_block <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 686,
+        "text": "2026-12-10T12:53:53.9939390Z test zwtv::stream::tests::scalar_stream_backend_runs_no_simd_fast_block ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.7",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "c4_negative_subnormal_with_daz_is_rejected_in_each_lane <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 520,
+        "text": "2026-12-10T12:53:34.8200295Z test numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.7",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 554,
+        "text": "2026-12-10T12:53:34.8829949Z test numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.7",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "c4_tw_prestate_fault_cannot_be_hidden_by_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 521,
+        "text": "2026-12-10T12:53:34.8201155Z test numeric_guard::c4_tests::c4_tw_prestate_fault_cannot_be_hidden_by_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.7",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "c4_negative_subnormal_with_daz_is_rejected_in_each_lane <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 563,
+        "text": "2026-12-10T12:53:42.7352470Z test numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.7",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 596,
+        "text": "2026-12-10T12:53:42.8867820Z test numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.7",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "c4_tw_prestate_fault_cannot_be_hidden_by_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 564,
+        "text": "2026-12-10T12:53:42.7453590Z test numeric_guard::c4_tests::c4_tw_prestate_fault_cannot_be_hidden_by_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.8",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "order5_batch_simd_lane_isolation_tol_and_nl <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 571,
+        "text": "2026-12-10T12:53:35.4997047Z test zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.8",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "order5_batch_simd_lane_isolation_tol_and_nl <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 615,
+        "text": "2026-12-10T12:53:43.5952070Z test zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "flushing_worker_takes_every_batch_fast_path_bit_exactly <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 566,
+        "text": "2026-12-10T12:53:35.0779889Z test zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 620,
+        "text": "2026-12-10T12:53:37.7551024Z test zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 638,
+        "text": "2026-12-10T12:53:41.7159842Z test zwtv::stream::tests::order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "push_and_flush_restore_fpcr_and_fpsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 877,
+        "text": "2026-12-10T12:54:13.8224435Z test push_and_flush_restore_fpcr_and_fpsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "flushing_worker_takes_every_batch_fast_path_bit_exactly <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 601,
+        "text": "2026-12-10T12:53:42.9393280Z test zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 664,
+        "text": "2026-12-10T12:53:47.6095770Z test zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 680,
+        "text": "2026-12-10T12:53:53.2107620Z test zwtv::stream::tests::order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.9",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "push_and_flush_restore_fpcr_and_fpsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 917,
+        "text": "2026-12-10T12:54:29.9727980Z test push_and_flush_restore_fpcr_and_fpsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.10",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "sharpness_from_signal_equals_sharpness_from_loudness_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 928,
+        "text": "2026-12-10T12:54:38.1008326Z test sharpness_from_signal_equals_sharpness_from_loudness_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.10",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "stream_sharpness_equals_batch_sharpness_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 964,
+        "text": "2026-12-10T12:55:02.6471893Z test stream_sharpness_equals_batch_sharpness_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.10",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "sharpness_from_signal_equals_sharpness_from_loudness_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 968,
+        "text": "2026-12-10T12:55:00.9095050Z test sharpness_from_signal_equals_sharpness_from_loudness_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.10",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "stream_sharpness_equals_batch_sharpness_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 1004,
+        "text": "2026-12-10T12:55:25.6100410Z test stream_sharpness_equals_batch_sharpness_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.6",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "REQUIRE_NEON: 1",
+    "hits": [
+      {
+        "line": 137,
+        "text": "2026-12-10T12:53:18.6025462Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 163,
+        "text": "2026-12-10T12:53:18.6142187Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 173,
+        "text": "2026-12-10T12:53:18.6235961Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 185,
+        "text": "2026-12-10T12:53:18.6313052Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 216,
+        "text": "2026-12-10T12:53:18.6500388Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 237,
+        "text": "2026-12-10T12:53:20.9232612Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 255,
+        "text": "2026-12-10T12:53:20.9530140Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 268,
+        "text": "2026-12-10T12:53:21.0157265Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 280,
+        "text": "2026-12-10T12:53:21.0257823Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 300,
+        "text": "2026-12-10T12:53:21.0363521Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 316,
+        "text": "2026-12-10T12:53:21.0633861Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 329,
+        "text": "2026-12-10T12:53:21.0853671Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 359,
+        "text": "2026-12-10T12:53:21.1123445Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 408,
+        "text": "2026-12-10T12:53:24.2421014Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 419,
+        "text": "2026-12-10T12:53:24.9522687Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 433,
+        "text": "2026-12-10T12:53:29.4143620Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 446,
+        "text": "2026-12-10T12:53:30.4500893Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 666,
+        "text": "2026-12-10T12:54:02.7773662Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 679,
+        "text": "2026-12-10T12:54:02.8752242Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 727,
+        "text": "2026-12-10T12:54:05.4716091Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 776,
+        "text": "2026-12-10T12:54:07.8724187Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 794,
+        "text": "2026-12-10T12:54:08.8071626Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 806,
+        "text": "2026-12-10T12:54:09.0440246Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 835,
+        "text": "2026-12-10T12:54:10.2709178Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 848,
+        "text": "2026-12-10T12:54:10.3392488Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 973,
+        "text": "2026-12-10T12:55:02.6543477Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 986,
+        "text": "2026-12-10T12:55:02.7382093Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1095,
+        "text": "2026-12-10T12:55:13.4766751Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1108,
+        "text": "2026-12-10T12:55:13.5744220Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1145,
+        "text": "2026-12-10T12:55:14.0438424Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1170,
+        "text": "2026-12-10T12:55:14.3114012Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1200,
+        "text": "2026-12-10T12:55:15.1916417Z   REQUIRE_NEON: 1"
+      }
+    ]
+  },
+  {
+    "gate": "E1.6",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "REQUIRE_NEON: 1",
+    "hits": [
+      {
+        "line": 177,
+        "text": "2026-12-10T12:53:24.0848890Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 203,
+        "text": "2026-12-10T12:53:24.1021160Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 213,
+        "text": "2026-12-10T12:53:24.1440290Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 225,
+        "text": "2026-12-10T12:53:24.1847600Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 256,
+        "text": "2026-12-10T12:53:24.2239400Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 279,
+        "text": "2026-12-10T12:53:25.0976160Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 297,
+        "text": "2026-12-10T12:53:25.1759360Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 310,
+        "text": "2026-12-10T12:53:25.2993740Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 322,
+        "text": "2026-12-10T12:53:25.3491980Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 342,
+        "text": "2026-12-10T12:53:25.3996480Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 358,
+        "text": "2026-12-10T12:53:25.5146510Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 371,
+        "text": "2026-12-10T12:53:25.5868130Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 401,
+        "text": "2026-12-10T12:53:25.6680450Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 450,
+        "text": "2026-12-10T12:53:29.9223600Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 461,
+        "text": "2026-12-10T12:53:30.5142980Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 475,
+        "text": "2026-12-10T12:53:33.9268250Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 488,
+        "text": "2026-12-10T12:53:36.3747180Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 708,
+        "text": "2026-12-10T12:54:15.4060390Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 721,
+        "text": "2026-12-10T12:54:15.9534740Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 769,
+        "text": "2026-12-10T12:54:19.7543490Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 818,
+        "text": "2026-12-10T12:54:23.9897920Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 836,
+        "text": "2026-12-10T12:54:25.0185820Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 848,
+        "text": "2026-12-10T12:54:25.5616550Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 876,
+        "text": "2026-12-10T12:54:27.1140050Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 889,
+        "text": "2026-12-10T12:54:27.2651160Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1013,
+        "text": "2026-12-10T12:55:25.6416360Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1026,
+        "text": "2026-12-10T12:55:26.2310380Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1135,
+        "text": "2026-12-10T12:55:42.8785700Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1148,
+        "text": "2026-12-10T12:55:43.4228740Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1185,
+        "text": "2026-12-10T12:55:45.1023080Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1215,
+        "text": "2026-12-10T12:55:45.4719080Z   REQUIRE_NEON: 1"
+      }
+    ]
+  },
+  {
+    "gate": "E1.6",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "REQUIRE_NEON: 1",
+    "hits": [
+      {
+        "line": 56,
+        "text": "2026-12-10T12:53:17.3299372Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 133,
+        "text": "2026-12-10T12:53:18.5104272Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 159,
+        "text": "2026-12-10T12:53:18.5299025Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 169,
+        "text": "2026-12-10T12:53:18.5504800Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 181,
+        "text": "2026-12-10T12:53:18.5651164Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 212,
+        "text": "2026-12-10T12:53:18.5820382Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 232,
+        "text": "2026-12-10T12:53:20.9439335Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 250,
+        "text": "2026-12-10T12:53:20.9653592Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 263,
+        "text": "2026-12-10T12:53:21.0359846Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 275,
+        "text": "2026-12-10T12:53:21.0448475Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 295,
+        "text": "2026-12-10T12:53:21.0542109Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 311,
+        "text": "2026-12-10T12:53:21.0861636Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 324,
+        "text": "2026-12-10T12:53:21.1058297Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 354,
+        "text": "2026-12-10T12:53:21.1349658Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 404,
+        "text": "2026-12-10T12:53:24.4584752Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 441,
+        "text": "2026-12-10T12:53:24.4631490Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 470,
+        "text": "2026-12-10T12:53:24.8502117Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 493,
+        "text": "2026-12-10T12:53:25.6002190Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 969,
+        "text": "2026-12-10T12:55:13.0711207Z   REQUIRE_NEON: 1"
+      },
+      {
+        "line": 1041,
+        "text": "2026-12-10T12:55:23.6059198Z   REQUIRE_NEON: 1"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 651,
+        "text": "2026-12-10T12:53:42.0039719Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 652,
+        "text": "2026-12-10T12:53:42.0069634Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 650,
+        "text": "2026-12-10T12:53:42.0029997Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 649,
+        "text": "2026-12-10T12:53:41.9699657Z test zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 648,
+        "text": "2026-12-10T12:53:41.9669711Z test zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 653,
+        "text": "2026-12-10T12:53:42.0099728Z test zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 654,
+        "text": "2026-12-10T12:53:42.0100272Z test zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 580,
+        "text": "2026-12-10T12:53:35.5650198Z test zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 581,
+        "text": "2026-12-10T12:53:35.5650708Z test zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 582,
+        "text": "2026-12-10T12:53:35.5651222Z test zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 694,
+        "text": "2026-12-10T12:53:54.0790220Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 695,
+        "text": "2026-12-10T12:53:54.0892310Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 693,
+        "text": "2026-12-10T12:53:54.0688330Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 692,
+        "text": "2026-12-10T12:53:54.0556160Z test zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 691,
+        "text": "2026-12-10T12:53:54.0448060Z test zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 696,
+        "text": "2026-12-10T12:53:54.0992730Z test zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 697,
+        "text": "2026-12-10T12:53:54.1110510Z test zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 623,
+        "text": "2026-12-10T12:53:43.6813380Z test zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 624,
+        "text": "2026-12-10T12:53:43.6914800Z test zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 625,
+        "text": "2026-12-10T12:53:43.7016970Z test zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 649,
+        "text": "2026-12-10T12:53:47.5045940Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 650,
+        "text": "2026-12-10T12:53:47.5074375Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 648,
+        "text": "2026-12-10T12:53:47.5044944Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 647,
+        "text": "2026-12-10T12:53:47.4204660Z test zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 646,
+        "text": "2026-12-10T12:53:47.4178973Z test zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 651,
+        "text": "2026-12-10T12:53:47.5075242Z test zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 652,
+        "text": "2026-12-10T12:53:47.5124808Z test zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 580,
+        "text": "2026-12-10T12:53:38.2759755Z test zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 581,
+        "text": "2026-12-10T12:53:38.2760652Z test zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 582,
+        "text": "2026-12-10T12:53:38.2761591Z test zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 691,
+        "text": "2026-12-10T12:54:16.4415978Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 692,
+        "text": "2026-12-10T12:54:16.4418841Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 690,
+        "text": "2026-12-10T12:54:16.4411556Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 689,
+        "text": "2026-12-10T12:54:16.3490105Z test zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 688,
+        "text": "2026-12-10T12:54:16.3484183Z test zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 693,
+        "text": "2026-12-10T12:54:16.4421756Z test zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 694,
+        "text": "2026-12-10T12:54:16.4501071Z test zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 622,
+        "text": "2026-12-10T12:54:06.5659747Z test zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 623,
+        "text": "2026-12-10T12:54:06.5662422Z test zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 624,
+        "text": "2026-12-10T12:54:06.5666741Z test zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 791,
+        "text": "2026-12-10T12:56:09.7635455Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 792,
+        "text": "2026-12-10T12:56:09.7645559Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 790,
+        "text": "2026-12-10T12:56:09.7622911Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 789,
+        "text": "2026-12-10T12:56:09.7535557Z test zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 788,
+        "text": "2026-12-10T12:56:09.7515515Z test zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 793,
+        "text": "2026-12-10T12:56:09.7655876Z test zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 794,
+        "text": "2026-12-10T12:56:09.7657149Z test zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 722,
+        "text": "2026-12-10T12:55:59.8522939Z test zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 723,
+        "text": "2026-12-10T12:55:59.8524229Z test zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 724,
+        "text": "2026-12-10T12:55:59.8525807Z test zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 699,
+        "text": "2026-12-10T12:53:53.0338454Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 700,
+        "text": "2026-12-10T12:53:53.0355255Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 698,
+        "text": "2026-12-10T12:53:53.0318505Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 697,
+        "text": "2026-12-10T12:53:53.0078121Z test zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 696,
+        "text": "2026-12-10T12:53:53.0068013Z test zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 701,
+        "text": "2026-12-10T12:53:53.0356521Z test zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 702,
+        "text": "2026-12-10T12:53:53.0358255Z test zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 628,
+        "text": "2026-12-10T12:53:42.3572861Z test zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 629,
+        "text": "2026-12-10T12:53:42.3578477Z test zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.13",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 630,
+        "text": "2026-12-10T12:53:42.3579951Z test zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033526.log",
+    "pattern": "zwtv_happy_path_matches_rust_api_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 427,
+        "text": "2026-12-10T12:53:33.8108723Z test zwtv_happy_path_matches_rust_api_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033526.log",
+    "pattern": "zwst_happy_path_matches_rust_api_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 426,
+        "text": "2026-12-10T12:53:33.7357138Z test zwst_happy_path_matches_rust_api_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033526.log",
+    "pattern": "stream_matches_rust_stream_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 428,
+        "text": "2026-12-10T12:53:33.8525966Z test stream_matches_rust_stream_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033526.log",
+    "pattern": "batch_matches_rust_bitwise_on_synthetic_signals <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 452,
+        "text": "2026-12-10T12:53:36.6343430Z test batch_matches_rust_bitwise_on_synthetic_signals ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033526.log",
+    "pattern": "stream_matches_batch_tv_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 451,
+        "text": "2026-12-10T12:53:34.2667312Z test stream_matches_batch_tv_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033676.log",
+    "pattern": "zwtv_happy_path_matches_rust_api_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 429,
+        "text": "2026-12-10T12:53:40.5169020Z test zwtv_happy_path_matches_rust_api_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033676.log",
+    "pattern": "zwst_happy_path_matches_rust_api_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 428,
+        "text": "2026-12-10T12:53:40.4558190Z test zwst_happy_path_matches_rust_api_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033676.log",
+    "pattern": "stream_matches_rust_stream_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 430,
+        "text": "2026-12-10T12:53:40.5388270Z test stream_matches_rust_stream_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033676.log",
+    "pattern": "batch_matches_rust_bitwise_on_synthetic_signals <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 454,
+        "text": "2026-12-10T12:53:43.0608260Z test batch_matches_rust_bitwise_on_synthetic_signals ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E1.14",
+    "job": "ffi (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033676.log",
+    "pattern": "stream_matches_batch_tv_bitwise <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 453,
+        "text": "2026-12-10T12:53:40.9190580Z test stream_matches_batch_tv_bitwise ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E3.3/E4.4",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "hash gate: asserted .*neon",
+    "hits": [
+      {
+        "line": 824,
+        "text": "2026-12-10T12:54:10.2645341Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"neon\", \"neon mosqito_tail\"]"
+      },
+      {
+        "line": 829,
+        "text": "2026-12-10T12:54:10.2646422Z sharpness hash gate: asserted [\"scalar\", \"neon\"]"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "py_contract_hashes_scalar_and_neon_on_linux_aarch64 <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 921,
+        "text": "2026-12-10T12:54:36.3859506Z test py_contract_hashes_scalar_and_neon_on_linux_aarch64 ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "HASH_GATE_DUMP_ONLY: 0",
+    "hits": [
+      {
+        "line": 54,
+        "text": "2026-12-10T12:53:17.2411937Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 129,
+        "text": "2026-12-10T12:53:18.5819771Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 136,
+        "text": "2026-12-10T12:53:18.6025234Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 162,
+        "text": "2026-12-10T12:53:18.6141941Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 172,
+        "text": "2026-12-10T12:53:18.6235677Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 184,
+        "text": "2026-12-10T12:53:18.6312701Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 215,
+        "text": "2026-12-10T12:53:18.6500210Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 236,
+        "text": "2026-12-10T12:53:20.9232436Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 254,
+        "text": "2026-12-10T12:53:20.9529981Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 267,
+        "text": "2026-12-10T12:53:21.0157103Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 279,
+        "text": "2026-12-10T12:53:21.0257664Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 299,
+        "text": "2026-12-10T12:53:21.0363358Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 315,
+        "text": "2026-12-10T12:53:21.0633703Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 328,
+        "text": "2026-12-10T12:53:21.0853507Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 358,
+        "text": "2026-12-10T12:53:21.1123289Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 407,
+        "text": "2026-12-10T12:53:24.2420853Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 418,
+        "text": "2026-12-10T12:53:24.9522528Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 432,
+        "text": "2026-12-10T12:53:29.4143458Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 445,
+        "text": "2026-12-10T12:53:30.4500727Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 665,
+        "text": "2026-12-10T12:54:02.7773485Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 678,
+        "text": "2026-12-10T12:54:02.8752081Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 726,
+        "text": "2026-12-10T12:54:05.4715930Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 775,
+        "text": "2026-12-10T12:54:07.8724026Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 793,
+        "text": "2026-12-10T12:54:08.8071460Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 805,
+        "text": "2026-12-10T12:54:09.0440088Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 834,
+        "text": "2026-12-10T12:54:10.2709017Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 847,
+        "text": "2026-12-10T12:54:10.3392328Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 972,
+        "text": "2026-12-10T12:55:02.6543291Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 985,
+        "text": "2026-12-10T12:55:02.7381932Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 1094,
+        "text": "2026-12-10T12:55:13.4766593Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 1107,
+        "text": "2026-12-10T12:55:13.5744057Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 1144,
+        "text": "2026-12-10T12:55:14.0438261Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 1169,
+        "text": "2026-12-10T12:55:14.3113851Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 1199,
+        "text": "2026-12-10T12:55:15.1916124Z   HASH_GATE_DUMP_ONLY: 0"
+      }
+    ]
+  },
+  {
+    "gate": "E3.3/E4.4",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "hash gate: asserted .*neon",
+    "hits": [
+      {
+        "line": 930,
+        "text": "2026-12-10T12:55:12.4347150Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"neon\", \"neon mosqito_tail\"]"
+      },
+      {
+        "line": 931,
+        "text": "2026-12-10T12:55:12.4347821Z sharpness hash gate: asserted [\"scalar\", \"neon\"]"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "py_contract_hashes_scalar_and_neon_on_linux_aarch64 <UNC_SHARE>\\. ok",
+    "hits": [
+      {
+        "line": 826,
+        "text": "2026-12-10T12:54:42.7621506Z test py_contract_hashes_scalar_and_neon_on_linux_aarch64 ... ok"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4",
+    "job": "coverage-aarch64",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033489.log",
+    "pattern": "HASH_GATE_DUMP_ONLY: 0",
+    "hits": [
+      {
+        "line": 55,
+        "text": "2026-12-10T12:53:17.3298606Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 132,
+        "text": "2026-12-10T12:53:18.5103978Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 158,
+        "text": "2026-12-10T12:53:18.5298745Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 168,
+        "text": "2026-12-10T12:53:18.5504491Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 180,
+        "text": "2026-12-10T12:53:18.5650848Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 211,
+        "text": "2026-12-10T12:53:18.5820103Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 231,
+        "text": "2026-12-10T12:53:20.9439128Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 249,
+        "text": "2026-12-10T12:53:20.9653384Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 262,
+        "text": "2026-12-10T12:53:21.0359636Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 274,
+        "text": "2026-12-10T12:53:21.0448262Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 294,
+        "text": "2026-12-10T12:53:21.0541885Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 310,
+        "text": "2026-12-10T12:53:21.0861429Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 323,
+        "text": "2026-12-10T12:53:21.1058090Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 353,
+        "text": "2026-12-10T12:53:21.1349453Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 403,
+        "text": "2026-12-10T12:53:24.4584442Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 440,
+        "text": "2026-12-10T12:53:24.4631203Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 469,
+        "text": "2026-12-10T12:53:24.8501758Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 492,
+        "text": "2026-12-10T12:53:25.6001941Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 968,
+        "text": "2026-12-10T12:55:13.0710904Z   HASH_GATE_DUMP_ONLY: 0"
+      },
+      {
+        "line": 1040,
+        "text": "2026-12-10T12:55:23.6058895Z   HASH_GATE_DUMP_ONLY: 0"
+      }
+    ]
+  },
+  {
+    "gate": "E3.2",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "hash gate: asserted .*avx2",
+    "hits": [
+      {
+        "line": 821,
+        "text": "2026-12-10T12:54:24.8421657Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+      },
+      {
+        "line": 822,
+        "text": "2026-12-10T12:54:24.8422097Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+      }
+    ]
+  },
+  {
+    "gate": "E3.2",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "hash gate: asserted .*avx2",
+    "hits": [
+      {
+        "line": 1020,
+        "text": "2026-12-10T12:56:41.9552254Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+      },
+      {
+        "line": 1021,
+        "text": "2026-12-10T12:56:41.9552970Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+      }
+    ]
+  },
+  {
+    "gate": "E4.1",
+    "job": "test (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033826.log",
+    "pattern": "public_api.py --check",
+    "hits": [
+      {
+        "line": 789,
+        "text": "2026-12-10T12:54:08.8055799Z ##[group]Run python ../tools/public_api.py --check"
+      },
+      {
+        "line": 790,
+        "text": "2026-12-10T12:54:08.8056108Z python ../tools/public_api.py --check"
+      }
+    ]
+  },
+  {
+    "gate": "E4.1",
+    "job": "test (macos-15)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034837.log",
+    "pattern": "public_api.py --check",
+    "hits": [
+      {
+        "line": 831,
+        "text": "2026-12-10T12:54:25.0150890Z ##[group]Run python ../tools/public_api.py --check"
+      },
+      {
+        "line": 832,
+        "text": "2026-12-10T12:54:25.0151400Z python ../tools/public_api.py --check"
+      }
+    ]
+  },
+  {
+    "gate": "E4.1",
+    "job": "test (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034055.log",
+    "pattern": "public_api.py --check",
+    "hits": [
+      {
+        "line": 787,
+        "text": "2026-12-10T12:54:23.3230030Z ##[group]Run python ../tools/public_api.py --check"
+      },
+      {
+        "line": 788,
+        "text": "2026-12-10T12:54:23.3230566Z python ../tools/public_api.py --check"
+      }
+    ]
+  },
+  {
+    "gate": "E4.1",
+    "job": "test (windows-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033541.log",
+    "pattern": "public_api.py --check",
+    "hits": [
+      {
+        "line": 829,
+        "text": "2026-12-10T12:54:57.0751767Z ##[group]Run python ../tools/public_api.py --check"
+      },
+      {
+        "line": 830,
+        "text": "2026-12-10T12:54:57.0752196Z python ../tools/public_api.py --check"
+      }
+    ]
+  },
+  {
+    "gate": "E4.2",
+    "job": "semver",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033675.log",
+    "pattern": "release-type patch",
+    "hits": [
+      {
+        "line": 375,
+        "text": "2026-12-10T12:53:18.7242089Z cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev \"$baseline\""
+      }
+    ]
+  },
+  {
+    "gate": "E4.3",
+    "job": "ffi (ubuntu-latest)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165033460.log",
+    "pattern": "cbindgen",
+    "hits": [
+      {
+        "line": 371,
+        "text": "2026-12-10T12:53:23.5929988Z   tool: cbindgen@0.29.4"
+      },
+      {
+        "line": 414,
+        "text": "2026-12-10T12:53:23.5961097Z   INPUT_TOOL: cbindgen@0.29.4"
+      },
+      {
+        "line": 423,
+        "text": "2026-12-10T12:53:23.6190259Z info: install-action does not support cbindgen@0.29.4 (updating install-action might resolve this); fallback to cargo-binstall"
+      },
+      {
+        "line": 425,
+        "text": "2026-12-10T12:53:23.6306638Z cargo-binstall:  INFO resolve: Resolving package: 'cbindgen@=0.29.4'"
+      },
+      {
+        "line": 426,
+        "text": "2026-12-10T12:53:24.8627996Z cargo-binstall:  INFO resolve: Verified signature for package 'cbindgen-0.29.4-x86_64-unknown-linux-gnu': timestamp:1781281535\tfile:cbindgen-0.29.4-x86_64-unknown-linux-gnu.tar.gz\thashed"
+      },
+      {
+        "line": 427,
+        "text": "2026-12-10T12:53:24.8631197Z cargo-binstall:  WARN The package cbindgen v0.29.4 (x86_64-unknown-linux-gnu, released 2026-06-09) has been downloaded from third-party source QuickInstall"
+      },
+      {
+        "line": 429,
+        "text": "2026-12-10T12:53:24.8632163Z cargo-binstall:  INFO   - cbindgen => /home/runner/.cargo/bin/cbindgen"
+      },
+      {
+        "line": 457,
+        "text": "2026-12-10T12:53:34.3430472Z ##[group]Run cbindgen --config cbindgen.toml --crate soneflow-ffi --output include/soneflow.h"
+      },
+      {
+        "line": 458,
+        "text": "2026-12-10T12:53:34.3431002Z cbindgen --config cbindgen.toml --crate soneflow-ffi --output include/soneflow.h"
+      }
+    ]
+  },
+  {
+    "gate": "E4.5",
+    "job": "contracts",
+    "source": "inputs/ci/g-ci-48550249333/job-149167001051.log",
+    "pattern": "contract",
+    "hits": [
+      {
+        "line": 35,
+        "text": "2026-12-10T12:56:25.4923001Z Complete job name: contracts"
+      },
+      {
+        "line": 216,
+        "text": "2026-12-10T12:56:29.6239385Z ##[group]Run python tools/contract_tests.py --lists test-lists"
+      },
+      {
+        "line": 217,
+        "text": "2026-12-10T12:56:29.6240076Z python tools/contract_tests.py --lists test-lists"
+      },
+      {
+        "line": 251,
+        "text": "2026-12-10T12:56:31.2991510Z contract_tests: matched 164/164 references"
+      },
+      {
+        "line": 252,
+        "text": "2026-12-10T12:56:31.2991987Z contract_tests: ok (164 tests)"
+      }
+    ]
+  },
+  {
+    "gate": "E4.6",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "fnmetrics.py --check",
+    "hits": [
+      {
+        "line": 502,
+        "text": "2026-12-10T12:55:44.8965200Z ##[group]Run python tools/fnmetrics.py --check"
+      },
+      {
+        "line": 503,
+        "text": "2026-12-10T12:55:44.8965849Z python tools/fnmetrics.py --check"
+      }
+    ]
+  },
+  {
+    "gate": "E4.6",
+    "job": "arch",
+    "source": "inputs/ci/g-ci-48550249333/job-149166449068.log",
+    "pattern": "arch_check.py --crap",
+    "hits": [
+      {
+        "line": 1230,
+        "text": "2026-12-10T12:56:50.8751431Z ##[group]Run python tools/arch_check.py --crap crap.json"
+      },
+      {
+        "line": 1231,
+        "text": "2026-12-10T12:56:50.8751884Z python tools/arch_check.py --crap crap.json"
+      }
+    ]
+  },
+  {
+    "gate": "E4.6",
+    "job": "tools",
+    "source": "inputs/ci/g-ci-48550249333/job-149165032962.log",
+    "pattern": "ci_test_lists.py --check",
+    "hits": [
+      {
+        "line": 1085,
+        "text": "2026-12-10T12:54:04.0240870Z ##[group]Run python tools/ci_test_lists.py --check"
+      },
+      {
+        "line": 1086,
+        "text": "2026-12-10T12:54:04.0241287Z python tools/ci_test_lists.py --check"
+      }
+    ]
+  },
+  {
+    "gate": "E4.8",
+    "job": "tools",
+    "source": "inputs/ci/g-ci-48550249333/job-149165032962.log",
+    "pattern": "doc_pairs.py --check",
+    "hits": [
+      {
+        "line": 1070,
+        "text": "2026-12-10T12:54:03.9871583Z ##[group]Run python tools/doc_pairs.py --check"
+      },
+      {
+        "line": 1071,
+        "text": "2026-12-10T12:54:03.9871990Z python tools/doc_pairs.py --check"
+      }
+    ]
+  },
+  {
+    "gate": "E4.8",
+    "job": "tools",
+    "source": "inputs/ci/g-ci-48550249333/job-149165032962.log",
+    "pattern": "redact_paths.py --check --strict docs",
+    "hits": [
+      {
+        "line": 1055,
+        "text": "2026-12-10T12:53:37.1756646Z ##[group]Run python tools/redact_paths.py --check --strict docs"
+      },
+      {
+        "line": 1056,
+        "text": "2026-12-10T12:53:37.1757149Z python tools/redact_paths.py --check --strict docs"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4/E4.4",
+    "job": "py (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034241.log",
+    "pattern": "0x0903a8cd5d00e13d",
+    "hits": [
+      {
+        "line": 606,
+        "text": "2026-12-10T12:54:00.9360658Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'aarch64'))"
+      },
+      {
+        "line": 610,
+        "text": "2026-12-10T12:54:00.9362827Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'aarch64'))"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4/E4.4",
+    "job": "py (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034241.log",
+    "pattern": "0xd6208c5d3656eecb",
+    "hits": [
+      {
+        "line": 609,
+        "text": "2026-12-10T12:54:00.9362306Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'aarch64'))"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4/E4.4",
+    "job": "py (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034241.log",
+    "pattern": "0x53172cb2126f1a2a",
+    "hits": [
+      {
+        "line": 613,
+        "text": "2026-12-10T12:54:00.9364353Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'aarch64'))"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4/E4.4",
+    "job": "py (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034241.log",
+    "pattern": "0x0f4f4b11b38c76cc",
+    "hits": [
+      {
+        "line": 613,
+        "text": "2026-12-10T12:54:00.9364353Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'aarch64'))"
+      }
+    ]
+  },
+  {
+    "gate": "E3.4/E4.4",
+    "job": "py (ubuntu-24.04-arm)",
+    "source": "inputs/ci/g-ci-48550249333/job-149165034241.log",
+    "pattern": "0xbafea9a5fe24ca9b",
+    "hits": [
+      {
+        "line": 613,
+        "text": "2026-12-10T12:54:00.9364353Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'aarch64'))"
+      }
+    ]
+  }
+]

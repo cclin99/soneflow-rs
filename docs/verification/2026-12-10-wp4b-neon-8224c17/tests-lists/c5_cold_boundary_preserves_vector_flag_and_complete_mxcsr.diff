@@ -1,0 +1,141 @@
+--- baseline
++++ candidate
+@@ -1,91 +1,53 @@
+ fn c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr() {
+-        if !is_x86_feature_detected!("avx2") || !is_x86_feature_detected!("fma") {
+-            return;
+-        }
+-        struct Restore(u32);
+-        impl Drop for Restore {
+-            fn drop(&mut self) {
+-                unsafe {
+-                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &self.0,options(readonly,nostack,preserves_flags));
+-                }
+-            }
+-        }
+-        unsafe {
+-            let mut saved = 0u32;
+-            std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut saved,options(nostack,preserves_flags));
+-            let _restore = Restore(saved);
+-            for rounding in [0, 0x2000, 0x4000, 0x6000] {
+-                for mode in [0, 0x40, 0x8000, 0x8040] {
+-                    for sticky in 0..=0x3f {
+-                        let control =
+-                            (saved & !(0x6000 | 0x8040 | 0x3f)) | rounding | mode | sticky;
+-                        std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
+-                        for nonnegative in [false, true] {
+-                            for lane in 0..4 {
+-                                for raw in [
+-                                    0,
+-                                    1 << 63,
+-                                    1,
+-                                    0x000f_ffff_ffff_ffff,
+-                                    0x8000_0000_0000_0001,
+-                                    0x800f_ffff_ffff_ffff,
+-                                    0xbff0_0000_0000_0000,
+-                                    0x7fef_ffff_ffff_ffff,
+-                                    0xffef_ffff_ffff_ffff,
+-                                    0x7ff0_0000_0000_0000,
+-                                    0xfff0_0000_0000_0000,
+-                                    0x7ff0_0000_0000_0001,
+-                                    0xfff0_0000_0000_0001,
+-                                    0x7ff8_0000_1234_5678,
+-                                    0xfff8_0000_1234_5678,
+-                                ] {
+-                                    let mut values = [0.0; 4];
+-                                    values[lane] = f64::from_bits(raw);
+-                                    // A valid subnormal before a later bad lane exercises
+-                                    // the old scan's reachable sticky-flag behavior.
+-                                    if lane > 0 {
+-                                        values[0] = f64::from_bits(1);
+-                                    }
+-                                    let expected = if (raw >> 52) & 0x7ff == 0x7ff {
+-                                        Err((lane, DomainFault::NonFinite))
+-                                    } else if nonnegative
+-                                        && raw >> 63 != 0
+-                                        && raw & 0x7fff_ffff_ffff_ffff != 0
+-                                    {
+-                                        Err((lane, DomainFault::Negative))
+-                                    } else {
+-                                        Ok(())
+-                                    };
+-                                    let vector =
+-                                        std::arch::x86_64::_mm256_loadu_pd(values.as_ptr());
+-                                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
+-                                    let result = check_lanes(vector, nonnegative);
+-                                    let mut actual = 0u32;
+-                                    std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut actual,options(nostack,preserves_flags));
+-                                    std::arch::asm!("ldmxcsr [{p}]",p=in(reg) &control,options(readonly,nostack,preserves_flags));
+-                                    let reference = c4_check_lanes_reference(vector, nonnegative);
+-                                    let mut reference_control = 0u32;
+-                                    std::arch::asm!("stmxcsr [{p}]",p=in(reg) &mut reference_control,options(nostack,preserves_flags));
+-                                    assert_eq!(
+-                                        result, expected,
+-                                        "wrapper raw={raw:x} lane={lane} nonnegative={nonnegative}"
+-                                    );
+-                                    assert_eq!(reference, expected);
+-                                    assert_eq!(
+-                                        actual, reference_control,
+-                                        "complete MXCSR differs from the reference lane scan"
+-                                    );
+-                                    if expected.is_ok() {
+-                                        assert_eq!(
+-                                            actual, control,
+-                                            "fast-success changed complete MXCSR"
+-                                        );
+-                                    }
+-                                }
+-                            }
+-                        }
++    if !require_simd_or_skip("c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr") {
++        return;
++    }
++    let saved = FpEnv::read();
++    let _restore = FpEnv::guard();
++    for control in environments(saved) {
++        control.set();
++        for nonnegative in [false, true] {
++            for lane in 0..4 {
++                for raw in COLD_BOUNDARY_RAWS {
++                    let mut values = [0.0; 4];
++                    values[lane] = f64::from_bits(raw);
++                    // A valid subnormal before a later bad lane exercises
++                    // the old scan's reachable sticky-flag behavior.
++                    if lane > 0 {
++                        values[0] = f64::from_bits(1);
++                    }
++                    let expected = if (raw >> 52) & 0x7ff == 0x7ff {
++                        Err((lane, DomainFault::NonFinite))
++                    } else if nonnegative && raw >> 63 != 0 && raw & 0x7fff_ffff_ffff_ffff != 0 {
++                        Err((lane, DomainFault::Negative))
++                    } else {
++                        Ok(())
++                    };
++                    control.set();
++                    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++                    let result = unsafe { check_lanes_of(values, nonnegative) };
++                    let actual = FpEnv::read();
++                    control.set();
++                    // SAFETY: as above.
++                    let reference = unsafe { check_lanes_reference(values, nonnegative) };
++                    let reference_control = FpEnv::read();
++                    assert_eq!(
++                        result, expected,
++                        "wrapper raw={raw:x} lane={lane} nonnegative={nonnegative}"
++                    );
++                    assert_eq!(reference, expected);
++                    assert_eq!(
++                        actual, reference_control,
++                        "complete MXCSR (aarch64: FPCR and FPSR) differs from the reference lane scan"
++                    );
++                    if expected.is_ok() {
++                        assert_eq!(
++                            actual, control,
++                            "fast-success changed complete MXCSR (aarch64: FPCR and FPSR)"
++                        );
+                     }
+                 }
+             }
+         }
+-    }+    }
++}

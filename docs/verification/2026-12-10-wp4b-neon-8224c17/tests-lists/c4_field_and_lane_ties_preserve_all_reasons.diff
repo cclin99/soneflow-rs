@@ -1,0 +1,33 @@
+--- baseline
++++ candidate
+@@ -1,16 +1,16 @@
+ fn c4_field_and_lane_ties_preserve_all_reasons() {
+-        if !crate::simd::use_avx2() {
+-            return;
+-        }
+-        use crate::numeric_guard::DomainFault;
+-        unsafe {
+-            let mut state = NlGroupState::zero();
+-            state.inject_numeric(0, 3, f64::NAN);
+-            state.inject_numeric(1, 0, -1.0);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-            state.inject_numeric(0, 0, f64::NAN);
+-            assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
+-            assert_eq!(state.numeric_reason_mask(), 3);
+-        }
+-    }+    if !require_simd_or_skip("c4_field_and_lane_ties_preserve_all_reasons") {
++        return;
++    }
++    // SAFETY: require_simd_or_skip checked the kernel's CPU features.
++    unsafe {
++        let mut state = NlGroupState::zero();
++        state.inject_numeric(0, 3, f64::NAN);
++        state.inject_numeric(1, 0, -1.0);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::Negative)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++        state.inject_numeric(0, 0, f64::NAN);
++        assert_eq!(state.validate_numeric(), Err((0, DomainFault::NonFinite)));
++        assert_eq!(state.numeric_reason_mask(), 3);
++    }
++}

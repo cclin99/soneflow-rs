@@ -1,0 +1,11 @@
+{
+  "end": "2026-12-10T23:12:59.0900774+08:00",
+  "name": "045-supplement",
+  "command": "python tmp/audit_supplement.py",
+  "exit_code": 0,
+  "tail": [
+    "86/86 named functions; 12 visibility signatures exactly match; E1.3 commit/env proof verified; metric and historical provenance saved."
+  ],
+  "start": "2026-12-10T23:12:58.4334728+08:00",
+  "cwd": "<WORK_DIR>"
+}

@@ -1,0 +1,18 @@
+{
+  "cwd": "<WORK_DIR>",
+  "name": "043-test-list-audit",
+  "tail": [
+    "Traceback (most recent call last):",
+    "  File \"<WORK_DIR>\\tmp\\audit_test_lists.py\", line 10, in <module>",
+    "    a=jsonlist(base/f'artifacts/test-list-test-{platform}/lib.jsonl');b=jsonlist(ci/f'artifacts/test-list-test-{platform}/lib.jsonl');compare(platform+' CI default',a,b,platform in ['ubuntu-latest','windows-latest'])",
+    "                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"<WORK_DIR>\\tmp\\audit_test_lists.py\", line 8, in compare",
+    "    missing=sorted(a-b);unexplained=sorted({rename.get(x,x) if renames else x for x in a}-b);results.append(dict(label=label,old_count=len(a),new_count=len(b),raw_missing=missing,unexplained_missing=unexplained,added=sorted(b-{rename.get(x,x) for x in a}),pass_gate=not unexplained));assert not unexplained,(label,unexplained)",
+    "                                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^",
+    "AssertionError: ('ubuntu-latest CI default', ['zwtv::nonlinear_decay::avx2::checked_tests::c4_field_and_lane_ties_preserve_all_reasons', 'zwtv::nonlinear_decay::avx2::checked_tests::lowest_lane_in_either_persistent_field_is_reported', 'zwtv::nonlinear_decay::avx2::checked_tests::vector_subnormal_interpolation_and_updates_preserve_bits', 'zwtv::third_octave_levels::avx2::checked_tests::c4_field_first_selection_is_not_lane_precedence', 'zwtv::third_octave_levels::avx2::checked_tests::c4_negative_smoother_is_checked_before_daz_overwrite', 'zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr', 'zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_fault_vector', 'zwtv::third_octave_levels::avx2::checked_tests::c5_cold_boundary_routes_nonnegative_flag', 'zwtv::third_octave_levels::avx2::checked_tests::lowest_lane_wins_across_all_persistent_fields', 'zwtv::third_octave_levels::avx2::checked_tests::normal_vector_updates_keep_all_lane_bits'])"
+  ],
+  "start": "2026-12-10T23:05:53.0901149+08:00",
+  "command": "python tmp\\audit_test_lists.py; exit $LASTEXITCODE",
+  "exit_code": 1,
+  "end": "2026-12-10T23:05:53.6773900+08:00"
+}

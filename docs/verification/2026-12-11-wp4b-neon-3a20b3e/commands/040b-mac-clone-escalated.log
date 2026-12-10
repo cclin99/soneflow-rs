@@ -1,0 +1,6 @@
+COMMAND: git clone --no-checkout repo maclist-check
+CWD: <WORK_DIR>
+ESCALATION: require_escalated after Win32 error 5
+EXIT: 0
+Cloning into 'maclist-check'...
+done.

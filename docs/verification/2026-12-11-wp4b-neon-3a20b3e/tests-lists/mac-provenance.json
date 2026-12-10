@@ -1,0 +1,28 @@
+{
+  "probe": "b42a5ef68e22df188d36f0512d039f887ae63418",
+  "parent": "3a20b3e5a20635f5921b255048e21157a7330b49",
+  "workflow_byte_identical": true,
+  "workflow_sha256": "0bde750b9632e155335ad09e7afba91ad16e7489ca1118f6e3f607d8790e5d5f",
+  "job": "149291311132",
+  "conclusion": "success",
+  "excerpts": [
+    "Image: macos-15-arm64",
+    "Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261130.0572/images/macos/macos-15-arm64-Readme.md",
+    "Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261130.0572",
+    "b42a5ef68e22df188d36f0512d039f887ae63418",
+    "[command]/opt/homebrew/bin/git log -1 --format=%H",
+    "b42a5ef68e22df188d36f0512d039f887ae63418",
+    "  stable-aarch64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "  stable-aarch64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "HASH=$(rustc +\"$toolchain\" --version --verbose | sed -ne 's/^commit-hash: //p')",
+    "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+    "host: aarch64-apple-darwin",
+    "8224c17 test: cover the 26 missed NEON mutants of the E1.11 run",
+    "3a20b3e test: reach the unhooked first-block cold replay (E1.12)",
+    "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+    "host: aarch64-apple-darwin",
+    "arm64"
+  ]
+}

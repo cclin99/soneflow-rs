@@ -1,0 +1,22 @@
+{
+  "cwd": "<WORK_DIR>",
+  "start": "2026-12-10T21:52:48.4443374+08:00",
+  "command": "rustc -Vv; $c=$LASTEXITCODE; Get-FileHash perf-old.tar,perf-new.tar; exit $c",
+  "tail": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-pc-windows-msvc",
+    "release: 1.99.1",
+    "LLVM version: 23.1.1",
+    "",
+    "Algorithm       Hash                                                                   Path",
+    "---------       ----                                                                   ----",
+    "SHA256          128057ECC2C4FD69C48F6B7DF4C065E3A2DABF06D8EB002F1EA62398817209A5       <WORK_DIR>\\perf-old…",
+    "SHA256          A874D8BA12EF336CCFFFD74754672FF84EE799FA0125CEC8F3FF0DC9B9834750       <WORK_DIR>\\perf-new…"
+  ],
+  "end": "2026-12-10T21:52:49.2075830+08:00",
+  "exit_code": 0,
+  "name": "005-toolchain"
+}

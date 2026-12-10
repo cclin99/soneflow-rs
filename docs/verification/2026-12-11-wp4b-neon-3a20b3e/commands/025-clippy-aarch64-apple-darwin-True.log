@@ -1,0 +1,7 @@
+COMMAND: cargo clippy -p soneflow --all-targets --target aarch64-apple-darwin --features internals -- -D warnings
+CWD: <WORK_DIR>\repo
+ENV: {"CARGO_TARGET_DIR": "<WORK_DIR>\\target-candidate"}
+EXIT: 0
+
+    Checking soneflow v0.4.0 (<WORK_DIR>\repo\soneflow)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.75s

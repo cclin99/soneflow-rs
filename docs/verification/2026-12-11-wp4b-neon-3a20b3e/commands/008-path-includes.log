@@ -1,0 +1,9 @@
+COMMAND: git grep -n -E #\[path|include!\( 3a20b3e5a20635f5921b255048e21157a7330b49 -- soneflow soneflow-ffi soneflow-py
+CWD: <WORK_DIR>\repo
+ENV: {}
+EXIT: 0
+
+3a20b3e5a20635f5921b255048e21157a7330b49:soneflow/benches/core.rs:11:#[path = "../tests/common/core_corpus.rs"]
+3a20b3e5a20635f5921b255048e21157a7330b49:soneflow/tests/common/core_corpus.rs:3://! `benches/core.rs` (included there with `#[path]`).
+3a20b3e5a20635f5921b255048e21157a7330b49:soneflow/tests/core_characterization.rs:9:#[path = "common/core_corpus.rs"]
+3a20b3e5a20635f5921b255048e21157a7330b49:soneflow/tests/golden_core.rs:71:#[path = "common/core_corpus.rs"]

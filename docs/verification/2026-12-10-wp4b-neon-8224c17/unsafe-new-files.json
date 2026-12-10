@@ -1,0 +1,44 @@
+[
+  {
+    "file": "soneflow/src/zwtv/batch_checked/lane_path_tests.rs",
+    "unsafe_blocks": 0,
+    "safety_comments": 0,
+    "attributes": []
+  },
+  {
+    "file": "soneflow/src/zwtv/batch_checked/neon.rs",
+    "unsafe_blocks": 24,
+    "safety_comments": 24,
+    "attributes": []
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "unsafe_blocks": 7,
+    "safety_comments": 7,
+    "attributes": []
+  },
+  {
+    "file": "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "unsafe_blocks": 3,
+    "safety_comments": 3,
+    "attributes": []
+  },
+  {
+    "file": "soneflow/src/zwtv/simd_common.rs",
+    "unsafe_blocks": 0,
+    "safety_comments": 0,
+    "attributes": []
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "unsafe_blocks": 9,
+    "safety_comments": 9,
+    "attributes": []
+  },
+  {
+    "file": "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "unsafe_blocks": 9,
+    "safety_comments": 9,
+    "attributes": []
+  }
+]
