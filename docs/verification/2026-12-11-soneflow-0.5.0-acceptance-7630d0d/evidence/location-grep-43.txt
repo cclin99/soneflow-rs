@@ -1,0 +1,4 @@
+7630d0d:soneflow/src/numeric_guard.rs:38:/// Exact all-lane success test; failures still use the caller's detailed scan.
+7630d0d:soneflow/src/numeric_guard.rs:39:/// `upper` is one of the fixed positive finite product bounds (never -0); the
+7630d0d:soneflow/src/numeric_guard.rs:40:/// function does not assert this.
+7630d0d:soneflow/src/numeric_guard.rs:41:/// Integer operations preserve negative subnormals under DAZ and MXCSR flags.

@@ -1,0 +1,53 @@
+   Compiling soneflow v0.5.0 (<WORK_DIR>\repo\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.89s
+   Doc-tests soneflow
+
+running 29 tests
+test soneflow\src\lib.rs - api_boundary (line 72) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 60) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 68) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 56) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 64) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 76) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 80) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 84) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 88) - compile fail ... ok
+test soneflow\src\lib.rs - api_boundary (line 51) ... ok
+test soneflow\src\lib.rs - api_boundary (line 91) ... ok
+test soneflow\src\lib.rs - (line 26) ... ok
+test soneflow\src\sone2phon.rs - sone2phon::sone2phon (line 7) ... ok
+test soneflow\src\error.rs - error::SharpnessInputError (line 181) has been running for over 60 seconds
+test soneflow\src\error.rs - error::SoneflowError (line 85) has been running for over 60 seconds
+test soneflow\src\error.rs - error::StreamUsageError (line 31) has been running for over 60 seconds
+test soneflow\src\lib.rs - (line 13) has been running for over 60 seconds
+test soneflow\src\sharpness\mod.rs - sharpness::LoudnessStationary::sharpness_din (line 33) has been running for over 60 seconds
+test soneflow\src\sharpness\mod.rs - sharpness::LoudnessTimeVarying::sharpness_din (line 89) has been running for over 60 seconds
+test soneflow\src\sharpness\mod.rs - sharpness::sharpness_din_st (line 140) has been running for over 60 seconds
+test soneflow\src\sharpness\mod.rs - sharpness::sharpness_din_tv (line 181) has been running for over 60 seconds
+test soneflow\src\error.rs - error::StreamUsageError (line 31) ... ok
+test soneflow\src\error.rs - error::SharpnessInputError (line 181) ... ok
+test soneflow\src\zwst\mod.rs - zwst::loudness_zwst (line 55) has been running for over 60 seconds
+test soneflow\src\zwtv\grid.rs - zwtv::grid::zwtv_out_frames (line 29) has been running for over 60 seconds
+test soneflow\src\sharpness\mod.rs - sharpness::LoudnessTimeVarying::sharpness_din (line 89) ... ok
+test soneflow\src\sharpness\mod.rs - sharpness::LoudnessStationary::sharpness_din (line 33) ... ok
+test soneflow\src\zwtv\processor.rs - zwtv::processor::ZwtvProcessor (line 24) has been running for over 60 seconds
+test soneflow\src\sharpness\mod.rs - sharpness::sharpness_din_tv (line 181) ... ok
+test soneflow\src\zwtv\processor.rs - zwtv::processor::loudness_zwtv (line 132) has been running for over 60 seconds
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream (line 68) has been running for over 60 seconds
+test soneflow\src\sharpness\mod.rs - sharpness::sharpness_din_st (line 140) ... ok
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream (line 93) has been running for over 60 seconds
+test soneflow\src\lib.rs - (line 13) ... ok
+test soneflow\src\error.rs - error::SoneflowError (line 85) ... ok
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream::flush_with_sharpness_din (line 514) has been running for over 60 seconds
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream::push_with_sharpness_din (line 310) has been running for over 60 seconds
+test soneflow\src\zwtv\grid.rs - zwtv::grid::zwtv_out_frames (line 29) ... ok
+test soneflow\src\zwtv\processor.rs - zwtv::processor::loudness_zwtv (line 132) ... ok
+test soneflow\src\zwtv\processor.rs - zwtv::processor::ZwtvProcessor (line 24) ... ok
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream::push_with_sharpness_din (line 310) ... ok
+test soneflow\src\zwst\mod.rs - zwst::loudness_zwst (line 55) ... ok
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream (line 93) ... ok
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream (line 68) ... ok
+test soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream::flush_with_sharpness_din (line 514) ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 241.68s
+

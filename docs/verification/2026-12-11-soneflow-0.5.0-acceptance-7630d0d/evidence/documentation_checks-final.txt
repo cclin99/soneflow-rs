@@ -1,0 +1,68 @@
+diff-static-community exit= 0 
+   - name: "cclin99"
+-version: 0.4.0
+-date-released: 2026-12-06
++version: 0.5.0
++date-released: 2026-12-12
+ url: "https://github.com/cclin99/soneflow-rs"
+ repository-code: "https://github.com/cclin99/soneflow-rs"
+ license: Apache-2.0
+diff-cbindgen-unchanged exit= 0 
+
+release-history exit= 0 
+3ac2859 docs: comment and contract corrections for the NEON backend
+fa0c316 ci: require NEON on the aarch64 runners and name the NEON contracts
+43080a1 deps: serde_json 1.0.157 for RUSTSEC-2026-0650
+3454ee1 tools: allow only counted commands in counted CI test steps
+b11b3ae ci: check dependency licenses with cargo-deny
+c59b547 ci: check the workspace on the minimum supported Rust version 1.88
+f8afd6e tools: check the hand-written CI test lists
+9dac783 ci: run download-artifact on Node.js 24 (v7)
+source-capability-grep exit= 0 
+7630d0d:soneflow/src/zwtv/stream/mod.rs:392:                    return Err(StreamUsageError::UnsupportedRoundingMode { creation })
+7630d0d:soneflow/src/zwtv/stream/mod.rs:395:                    return Err(StreamUsageError::UnsupportedEnvironment { creation })
+7630d0d:soneflow/src/zwtv/stream/mod.rs:507:    /// `push_with_sharpness_din` (`UnsupportedRoundingMode`, and
+7630d0d:soneflow/src/zwtv/stream/mod.rs:508:    /// `UnsupportedEnvironment` on targets other than x86_64 and aarch64).
+7630d0d:soneflow/src/zwtv/third_octave_levels/avx2.rs:37:    if unsafe { crate::numeric_guard::lanes_valid(value, nonnegative, f64::MAX) } {
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:162:    pub(crate) fn lanes_valid(self, nonnegative: bool, upper: f64) -> bool {
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:165:        unsafe { crate::numeric_guard::lanes_valid(self.0, self.1, nonnegative, upper) }
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:228:    if value.lanes_valid(nonnegative, f64::MAX) {
+new-file-names-all exit= 0 
+A	soneflow/src/zwtv/batch_checked/neon.rs
+A	soneflow/src/zwtv/nonlinear_decay/neon.rs
+A	soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs
+A	soneflow/src/zwtv/simd_common.rs
+A	soneflow/src/zwtv/third_octave_levels/neon.rs
+A	soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs
+A	tools/ci_test_lists.py
+A	tools/test_ci_test_lists.py
+sop-paths-only exit= 0 
+soneflow/tests/golden_zwst.rs
+soneflow/tests/golden_zwtv.rs
+soneflow/tests/stream_golden.rs
+tools/gen_golden.py
+tools/golden.sha256
+tools/golden_manifest.py
+tools/requirements.lock
+tools/setup_env.sh
+third-arch-history-fp_environment exit= 0 
+             );
+             assert_eq!(
+                 after_flush, before,
+-                "flush must restore FPCR and FPSR (fz={fz:#x}, fpsr={status:#x})"
++                "flush must restore FPCR and FPSR ({backend}, fz={fz:#x}, fpsr={status:#x})"
+             );
+         }
+     }
+third-arch-history-env_tests exit= 0 
+             assert!(!entry.inexact_flag(), "premise ({label})");
+             assert!(!entry.overflow_flag(), "premise ({label})");
+             FpEnv::DEFAULT.set();
+-            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+             test_stream_hooks::reset();
+             let _ = test_stream_hooks::take_replay_envs();
+             entry.set();
+ROADMAP15 {'docs/ROADMAP.md': True, 'docs/ROADMAP.zh-TW.md': True}
+Bilingual numeric mismatches [(304, {'10': 1, '1': 2, '179.0': 1, '87.3': 1}, {'10': 1, '1': 1, '179.0': 1, '87.3': 1}), (317, {'10': 1, '1': 1, '203.6': 1, '116.0': 1, '1.75': 1, '235.3': 1, '87.1': 1, '2.70': 1}, {'10': 1, '203.6': 1, '116.0': 1, '1.75': 1, '235.3': 1, '87.1': 1, '2.70': 1})]
+Location table rows 24

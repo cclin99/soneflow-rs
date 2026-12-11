@@ -1,0 +1,2 @@
+7630d0d:soneflow/src/numeric_guard.rs:353:/// Uses integer operations only (zero FP comparisons, no effect on the
+7630d0d:soneflow/src/numeric_guard.rs:354:/// floating-point status flags: MXCSR on x86_64, FPSR on aarch64).

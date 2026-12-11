@@ -1,0 +1,32 @@
+7630d0d:soneflow/src/batch_guard.rs:27:        RoundingEnvironment::NonRn => Reason::UnsupportedRounding,
+7630d0d:soneflow/src/batch_guard.rs:28:        RoundingEnvironment::Unknown => Reason::UnsupportedEnvironment,
+7630d0d:soneflow/src/numeric_guard.rs:48:pub(crate) unsafe fn lanes_valid(
+7630d0d:soneflow/src/numeric_guard.rs:84:pub(crate) unsafe fn lanes_valid(
+7630d0d:soneflow/src/numeric_guard.rs:183:    match rounding_bits() {
+7630d0d:soneflow/src/numeric_guard.rs:360:fn rounding_bits() -> Option<u32> {
+7630d0d:soneflow/src/simd/mod.rs:5://! [`neon_available`]).
+7630d0d:soneflow/src/simd/mod.rs:33:pub fn neon_available() -> bool {
+7630d0d:soneflow/src/simd/mod.rs:48:/// aarch64 ([`use_avx2`] and [`use_neon`] both return `false` while it is
+7630d0d:soneflow/src/simd/mod.rs:66:/// [`neon_available`] and not forced scalar by [`set_force_scalar`].
+7630d0d:soneflow/src/simd/mod.rs:68:pub fn use_neon() -> bool {
+7630d0d:soneflow/src/simd/mod.rs:69:    neon_available() && !FORCE_SCALAR.load(Ordering::Relaxed)
+7630d0d:soneflow/src/simd/mod.rs:73:/// [`use_avx2`] on x86_64, [`use_neon`] on aarch64, `false` on other
+7630d0d:soneflow/src/simd/mod.rs:83:        use_neon()
+7630d0d:soneflow/src/zwtv/nonlinear_decay/avx2.rs:107:    if unsafe { crate::numeric_guard::lanes_valid(value, true, crate::numeric_guard::CORE_MAX) } {
+7630d0d:soneflow/src/zwtv/nonlinear_decay/avx2.rs:187:            lanes_valid(self.prev_uo, true, CORE_MAX) && lanes_valid(self.prev_u2, true, CORE_MAX)
+7630d0d:soneflow/src/zwtv/nonlinear_decay/avx2.rs:193:    pub(crate) unsafe fn core_lanes_valid(v: __m256d) -> bool {
+7630d0d:soneflow/src/zwtv/nonlinear_decay/avx2.rs:194:        unsafe { crate::numeric_guard::lanes_valid(v, true, crate::numeric_guard::CORE_MAX) }
+7630d0d:soneflow/src/zwtv/nonlinear_decay/neon.rs:97:    if value.lanes_valid(true, crate::numeric_guard::CORE_MAX) {
+7630d0d:soneflow/src/zwtv/nonlinear_decay/neon.rs:177:        self.prev_uo.lanes_valid(true, CORE_MAX) && self.prev_u2.lanes_valid(true, CORE_MAX)
+7630d0d:soneflow/src/zwtv/nonlinear_decay/neon.rs:184:    pub(crate) unsafe fn core_lanes_valid(v: F64x4) -> bool {
+7630d0d:soneflow/src/zwtv/nonlinear_decay/neon.rs:185:        v.lanes_valid(true, crate::numeric_guard::CORE_MAX)
+7630d0d:soneflow/src/zwtv/stream/mod.rs:300:    ///   [`UnsupportedRoundingMode`](StreamUsageError::UnsupportedRoundingMode)
+7630d0d:soneflow/src/zwtv/stream/mod.rs:302:    ///   [`UnsupportedEnvironment`](StreamUsageError::UnsupportedEnvironment)
+7630d0d:soneflow/src/zwtv/stream/mod.rs:392:                    return Err(StreamUsageError::UnsupportedRoundingMode { creation })
+7630d0d:soneflow/src/zwtv/stream/mod.rs:395:                    return Err(StreamUsageError::UnsupportedEnvironment { creation })
+7630d0d:soneflow/src/zwtv/stream/mod.rs:507:    /// `push_with_sharpness_din` (`UnsupportedRoundingMode`, and
+7630d0d:soneflow/src/zwtv/stream/mod.rs:508:    /// `UnsupportedEnvironment` on targets other than x86_64 and aarch64).
+7630d0d:soneflow/src/zwtv/third_octave_levels/avx2.rs:37:    if unsafe { crate::numeric_guard::lanes_valid(value, nonnegative, f64::MAX) } {
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:162:    pub(crate) fn lanes_valid(self, nonnegative: bool, upper: f64) -> bool {
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:165:        unsafe { crate::numeric_guard::lanes_valid(self.0, self.1, nonnegative, upper) }
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:228:    if value.lanes_valid(nonnegative, f64::MAX) {

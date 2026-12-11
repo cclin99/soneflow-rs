@@ -1,0 +1,1 @@
+6791b5d:docs/ROADMAP.zh-TW.md:65:- AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯；NEON kernel 在 `#[cfg(target_arch = "aarch64")]` 下編譯，執行期偵測到 NEON（`neon_available()`）後自動分派。

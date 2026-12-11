@@ -1,0 +1,4 @@
+6791b5d:.github/workflows/ci.yml:117:      # The Python contract hashes for linux on x86_64 and aarch64
+6791b5d:.github/workflows/ci.yml:118:      # (soneflow-py/tests/test_smoke.py, test_sharpness.py) are frozen from a
+6791b5d:.github/workflows/ci.yml:119:      # dump on these runners: print them here, from the Rust side, so a
+6791b5d:.github/workflows/ci.yml:120:      # refreeze starts from an actual dump.

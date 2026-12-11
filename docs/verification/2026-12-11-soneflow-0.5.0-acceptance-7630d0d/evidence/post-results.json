@@ -1,0 +1,234 @@
+{
+  "doctest-default": {
+    "base_count": 29,
+    "c2_count": 29,
+    "same_collection": true,
+    "base_only": [],
+    "c2_only": [],
+    "names": [
+      "soneflow/src/error.rs - error::SharpnessInputError: test",
+      "soneflow/src/error.rs - error::SoneflowError: test",
+      "soneflow/src/error.rs - error::StreamUsageError: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs -: test",
+      "soneflow/src/lib.rs -: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::LoudnessStationary::sharpness_din: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::LoudnessTimeVarying::sharpness_din: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_st: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_tv: test",
+      "soneflow/src/sone2phon.rs - sone2phon::sone2phon: test",
+      "soneflow/src/zwst/mod.rs - zwst::loudness_zwst: test",
+      "soneflow/src/zwtv/grid.rs - zwtv::grid::zwtv_out_frames: test",
+      "soneflow/src/zwtv/processor.rs - zwtv::processor::ZwtvProcessor: test",
+      "soneflow/src/zwtv/processor.rs - zwtv::processor::loudness_zwtv: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::flush_with_sharpness_din: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::push_with_sharpness_din: test"
+    ]
+  },
+  "pow-default": [
+    {
+      "raw_log": "objdump-default-libsoneflow-3946f88eabbc8e9e.txt",
+      "pow_relocation_count": 20,
+      "line_numbers": [
+        17542,
+        17548,
+        17559,
+        17565,
+        17575,
+        17581,
+        17590,
+        17596,
+        17604,
+        17610,
+        17618,
+        17624,
+        17632,
+        17638,
+        17646,
+        17652,
+        17661,
+        17667,
+        17676,
+        17682
+      ]
+    }
+  ],
+  "doctest-internals": {
+    "base_count": 29,
+    "c2_count": 29,
+    "same_collection": true,
+    "base_only": [],
+    "c2_only": [],
+    "names": [
+      "soneflow/src/error.rs - error::SharpnessInputError: test",
+      "soneflow/src/error.rs - error::SoneflowError: test",
+      "soneflow/src/error.rs - error::StreamUsageError: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs - api_boundary: test",
+      "soneflow/src/lib.rs -: test",
+      "soneflow/src/lib.rs -: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::LoudnessStationary::sharpness_din: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::LoudnessTimeVarying::sharpness_din: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_st: test",
+      "soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_tv: test",
+      "soneflow/src/sone2phon.rs - sone2phon::sone2phon: test",
+      "soneflow/src/zwst/mod.rs - zwst::loudness_zwst: test",
+      "soneflow/src/zwtv/grid.rs - zwtv::grid::zwtv_out_frames: test",
+      "soneflow/src/zwtv/processor.rs - zwtv::processor::ZwtvProcessor: test",
+      "soneflow/src/zwtv/processor.rs - zwtv::processor::loudness_zwtv: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::flush_with_sharpness_din: test",
+      "soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::push_with_sharpness_din: test"
+    ]
+  },
+  "pow-internals": [
+    {
+      "raw_log": "objdump-internals-libsoneflow-387edcc17ced71c9.txt",
+      "pow_relocation_count": 20,
+      "line_numbers": [
+        94281,
+        94287,
+        94298,
+        94304,
+        94314,
+        94320,
+        94329,
+        94335,
+        94343,
+        94349,
+        94357,
+        94363,
+        94371,
+        94377,
+        94385,
+        94391,
+        94400,
+        94406,
+        94415,
+        94421
+      ]
+    }
+  ],
+  "initial_integrity": {
+    "manifest_sha256": "421fd9dadf159211c7b5b899ac7cbc6da20e38833443140b4893badb79b52b7c",
+    "files": 3830,
+    "mismatches": [],
+    "unlisted": [],
+    "brief_sha256": "39b58d2191699ee6a21ffd7cdf76a918a13cc632d878f818b84170ff2991247b"
+  },
+  "final_integrity": {
+    "manifest_sha256": "421fd9dadf159211c7b5b899ac7cbc6da20e38833443140b4893badb79b52b7c",
+    "files": 3830,
+    "mismatches": [],
+    "unlisted": [],
+    "brief_sha256": "39b58d2191699ee6a21ffd7cdf76a918a13cc632d878f818b84170ff2991247b"
+  },
+  "inputs_and_brief_unchanged": true,
+  "source_index_unchanged": true,
+  "tracked_worktree_clean": true,
+  "head_unchanged": true,
+  "required_final_exits": {
+    "integration-default": 0,
+    "integration-internals": 0,
+    "ffi-test": 0,
+    "tools-unittest": 0,
+    "list-tests-unittest": 0,
+    "doc_pairs": 0,
+    "ci_test_lists": 0,
+    "gen_tables": 0,
+    "gen_sharpness_weights": 0,
+    "public-api-doc": 0,
+    "public-api-check": 0,
+    "cbindgen-regenerate": 0,
+    "cbindgen-compare": 0,
+    "pow-build-default": 0,
+    "pow-build-internals": 0
+  },
+  "local_counts": {
+    "hash-debug": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s"
+    ],
+    "hash-release": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+    ],
+    "python-hashes": [
+      "============================= 84 passed in 14.26s ============================="
+    ],
+    "lib-default": [
+      "test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.37s"
+    ],
+    "lib-internals": [
+      "test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.41s"
+    ],
+    "doc-default": [
+      "test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 230.12s"
+    ],
+    "doc-internals": [
+      "test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 241.68s"
+    ],
+    "example-cli": [
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "integration-default": [
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.11s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.93s",
+      "test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.77s"
+    ],
+    "integration-internals": [
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.55s",
+      "test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.05s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ],
+    "ffi-test": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "tools-unittest": [
+      "Ran 324 tests in 10.617s",
+      "OK"
+    ],
+    "list-tests-unittest": [
+      "Ran 10 tests in 0.054s",
+      "OK"
+    ]
+  }
+}

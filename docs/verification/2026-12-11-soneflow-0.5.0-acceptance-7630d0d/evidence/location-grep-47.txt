@@ -1,0 +1,5 @@
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:155:    /// `numeric_guard::lanes_valid` on the four lanes: the exact all-lane
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:156:    /// success test on the raw bits, integer operations only. `upper` must be
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:157:    /// positive and finite; every caller in the product code passes one of
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:158:    /// the fixed positive finite product bounds, and the function does not
+7630d0d:soneflow/src/zwtv/third_octave_levels/neon.rs:159:    /// assert this.

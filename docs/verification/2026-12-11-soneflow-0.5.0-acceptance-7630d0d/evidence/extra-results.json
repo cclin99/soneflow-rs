@@ -1,0 +1,74 @@
+{
+  "new_files_total": 3942,
+  "new_nonverification_files": [
+    ".github/workflows/compare-mosqito.yml",
+    "soneflow/src/zwtv/batch_checked/lane_path_tests.rs",
+    "soneflow/src/zwtv/batch_checked/neon.rs",
+    "soneflow/src/zwtv/nonlinear_decay/neon.rs",
+    "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs",
+    "soneflow/src/zwtv/simd_common.rs",
+    "soneflow/src/zwtv/third_octave_levels/neon.rs",
+    "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs",
+    "tools/ci_test_lists.py",
+    "tools/test_ci_test_lists.py"
+  ],
+  "forbidden_name_hits": [],
+  "credential_pattern_hits": [],
+  "extension_counts": {
+    ".yml": 1,
+    "": 14,
+    ".json": 2219,
+    ".txt": 930,
+    ".diff": 176,
+    ".md": 113,
+    ".py": 78,
+    ".jsonl": 13,
+    ".rs": 9,
+    ".log": 384,
+    ".csv": 3,
+    ".ps1": 2
+  },
+  "new_nonverification_blob_sha256": {
+    ".github/workflows/compare-mosqito.yml": "f1142583cf7f5b26799e3b10ab8ab94b9c6e7017a459ead3cf463dc89d882c3d",
+    "soneflow/src/zwtv/batch_checked/lane_path_tests.rs": "322956e2f2322b6841a1541d0abe5e4487680207f0d3603192a22b1f02028913",
+    "soneflow/src/zwtv/batch_checked/neon.rs": "f58396c789c16c7bbd1f6c19ed50032e29d2da9d677177ab8833f52adaa6a942",
+    "soneflow/src/zwtv/nonlinear_decay/neon.rs": "db8b1b7e21361727fab4626bd5125aaa5ee8eec24a74c549601e430ed6a626cf",
+    "soneflow/src/zwtv/nonlinear_decay/simd_kernel_tests.rs": "27f35af14df655efce4a32f67b49f794dc122c017b48b9827f27804ff008e3be",
+    "soneflow/src/zwtv/simd_common.rs": "571294782ce00b947eb01b5dcc09b29c384a8f85d627f223895eab06548f5514",
+    "soneflow/src/zwtv/third_octave_levels/neon.rs": "9261237637d5619ce05fa6c12833ec1f81a28a219b102d529c6d1f17e661919c",
+    "soneflow/src/zwtv/third_octave_levels/simd_kernel_tests.rs": "ecc87cb270e85955c927fa1463df7dee247f55455c63c24ac36fe412b319d429",
+    "tools/ci_test_lists.py": "9de36b0b7a8b445aee3f62dbe77ee66bf62276512845f5233a064b943e5f8ac6",
+    "tools/test_ci_test_lists.py": "f6f6594782b022ee874ce111314b03aec5741bd4106ae8217ffb10a607a53ae0"
+  },
+  "prior_report_references": {
+    "repo/docs/verification/2026-12-10-wp4b-neon-8224c17/report.zh-TW.md": {
+      "sha256": "16be624c6ef641ea9c05ccb3105370a28723cce9b73a23caa0ae62f1da9c4648",
+      "used_lines": [
+        3,
+        5,
+        55,
+        68,
+        74,
+        75,
+        76,
+        77
+      ]
+    },
+    "repo/docs/verification/2026-12-11-wp4b-neon-3a20b3e/report.zh-TW.md": {
+      "sha256": "26970419d02103f0bd1c983ccd0fa4f506c6a60acabe84693e3f2c7bcf141c3f",
+      "used_lines": [
+        3,
+        5,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        42
+      ]
+    }
+  }
+}

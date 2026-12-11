@@ -1,0 +1,86 @@
+6791b5d:soneflow/src/numeric_guard.rs:38:/// Exact all-lane success test; failures still use the caller's detailed scan.
+6791b5d:soneflow/src/numeric_guard.rs:39:/// `upper` is one of the fixed positive finite product bounds (never -0).
+6791b5d:soneflow/src/numeric_guard.rs:40:/// Integer operations preserve negative subnormals under DAZ and MXCSR flags.
+6791b5d:soneflow/src/numeric_guard.rs:41:///
+6791b5d:soneflow/src/numeric_guard.rs:42:/// # Safety
+6791b5d:soneflow/src/numeric_guard.rs:43:/// The caller must ensure AVX2 is available.
+6791b5d:soneflow/src/numeric_guard.rs:69:/// aarch64 form of [`lanes_valid`]: lanes 0 and 1 in `lo`, lanes 2 and 3 in
+6791b5d:soneflow/src/numeric_guard.rs:70:/// `hi`; the same exact all-lane success test. It reads the raw bits with
+6791b5d:soneflow/src/numeric_guard.rs:71:/// integer operations only (no floating-point compare), so FPSR is neither
+6791b5d:soneflow/src/numeric_guard.rs:72:/// read nor written and FZ cannot hide a negative subnormal.
+6791b5d:soneflow/src/numeric_guard.rs:73:///
+6791b5d:soneflow/src/numeric_guard.rs:74:/// # Safety
+6791b5d:soneflow/src/numeric_guard.rs:75:/// The caller must ensure NEON is available.
+6791b5d:soneflow/src/numeric_guard.rs:93:/// The x86_64 test of [`lanes_valid`] on two lanes, step for step: all ones
+6791b5d:soneflow/src/numeric_guard.rs:94:/// in a lane that fails, zero in a lane that passes.
+6791b5d:soneflow/src/numeric_guard.rs:137:/// `upper` is a fixed finite nonnegative product bound, not arbitrary user input.
+6791b5d:soneflow/src/numeric_guard.rs:152:/// Pure integer D0 entry predicate bit-exact equivalent to
+6791b5d:soneflow/src/numeric_guard.rs:153:/// `classify_nonnegative_bounded(value, upper).is_ok()` for any positive finite `upper`.
+6791b5d:soneflow/src/numeric_guard.rs:154:/// Accepts `+0.0`, `-0.0`, and finite positive values `<= upper`; rejects NaN, ±Inf,
+6791b5d:soneflow/src/numeric_guard.rs:155:/// negative non-zero (including negative subnormals flushed on input), and values `> upper`.
+6791b5d:soneflow/src/numeric_guard.rs:156:/// Uses integer bit operations only (zero FP comparisons, zero FP status flag effects).
+6791b5d:soneflow/src/numeric_guard.rs:185:/// Single-read MXCSR capture for one x86_64 execution unit (see the module
+6791b5d:soneflow/src/numeric_guard.rs:186:/// docs); the AVX2 batch kernels and the x86_64 tests use it. Always `Some`.
+6791b5d:soneflow/src/numeric_guard.rs:193:/// Qualification only: read the current unit's floating-point environment once
+6791b5d:soneflow/src/numeric_guard.rs:194:/// and report whether it qualifies for a fast path (see the module docs). For
+6791b5d:soneflow/src/numeric_guard.rs:195:/// units that never restore the environment.
+6791b5d:soneflow/src/numeric_guard.rs:196:///
+6791b5d:soneflow/src/numeric_guard.rs:197:/// x86_64: MXCSR passes `is_mxcsr_qualified`. aarch64: FPCR (read once; FPSR
+6791b5d:soneflow/src/numeric_guard.rs:198:/// is not read) passes `is_fpcr_qualified`. Other targets: never qualified.
+6791b5d:soneflow/src/numeric_guard.rs:215:/// The restorable floating-point environment of one execution unit: what a
+6791b5d:soneflow/src/numeric_guard.rs:216:/// cold replay writes back before its first floating-point operation.
+6791b5d:soneflow/src/numeric_guard.rs:217:///
+6791b5d:soneflow/src/numeric_guard.rs:218:/// x86_64: the whole MXCSR word. aarch64: FPCR and FPSR. Other targets never
+6791b5d:soneflow/src/numeric_guard.rs:219:/// capture one, so the type is a placeholder that is never constructed.
+6791b5d:soneflow/src/numeric_guard.rs:222:/// See the x86_64 definition: the control register (rounding mode, FZ,
+6791b5d:soneflow/src/numeric_guard.rs:223:/// traps) and the status register (cumulative exception flags).
+6791b5d:soneflow/src/numeric_guard.rs:230:/// See the x86_64 definition; never constructed on this target.
+6791b5d:soneflow/src/numeric_guard.rs:234:/// Capture a restorable environment: read the current unit's environment once
+6791b5d:soneflow/src/numeric_guard.rs:235:/// and return it only if it qualifies for a fast path (see the module docs).
+6791b5d:soneflow/src/numeric_guard.rs:236:/// For units that may replay: the replay restores it with `restore_unit_env`.
+6791b5d:soneflow/src/numeric_guard.rs:237:///
+6791b5d:soneflow/src/numeric_guard.rs:238:/// x86_64: `Some(mxcsr)` when MXCSR passes `is_mxcsr_qualified`. aarch64:
+6791b5d:soneflow/src/numeric_guard.rs:239:/// FPCR and FPSR, returned when FPCR passes `is_fpcr_qualified`. Other
+6791b5d:soneflow/src/numeric_guard.rs:240:/// targets: always `None`.
+6791b5d:soneflow/src/numeric_guard.rs:259:/// Re-read the environment at a later block boundary of a unit that
+6791b5d:soneflow/src/numeric_guard.rs:260:/// `capture_unit_env` already qualified, without qualifying it again: the
+6791b5d:soneflow/src/numeric_guard.rs:261:/// value a replay of that block restores.
+6791b5d:soneflow/src/numeric_guard.rs:262:///
+6791b5d:soneflow/src/numeric_guard.rs:263:/// x86_64: `Some(mxcsr)`. aarch64: `Some` of FPCR and FPSR. Other targets:
+6791b5d:soneflow/src/numeric_guard.rs:264:/// always `None`.
+6791b5d:soneflow/src/numeric_guard.rs:284:/// Write back an environment captured on this thread (cold replay path only).
+6791b5d:soneflow/src/numeric_guard.rs:285:///
+6791b5d:soneflow/src/numeric_guard.rs:286:/// x86_64: writes the whole MXCSR word (`restore_mxcsr`). aarch64: writes FPSR
+6791b5d:soneflow/src/numeric_guard.rs:287:/// first, then FPCR. The speculative block left its exception flags in FPSR,
+6791b5d:soneflow/src/numeric_guard.rs:288:/// and the replay must start from the flags the block started with to end as
+6791b5d:soneflow/src/numeric_guard.rs:289:/// if it had run checked from the start; nothing writes FPCR during
+6791b5d:soneflow/src/numeric_guard.rs:290:/// speculation, and it is written back as well to mirror x86_64 (cold path
+6791b5d:soneflow/src/numeric_guard.rs:291:/// only). Neither write declares `preserves_flags` (which on aarch64 also
+6791b5d:soneflow/src/numeric_guard.rs:292:/// covers FPSR) or `nomem`, so the compiler treats them as changing the flags
+6791b5d:soneflow/src/numeric_guard.rs:293:/// and memory; the callers keep the replay out of line so its first
+6791b5d:soneflow/src/numeric_guard.rs:294:/// floating-point operation comes after both writes. Other targets never
+6791b5d:soneflow/src/numeric_guard.rs:295:/// capture an environment, so there is nothing to write.
+6791b5d:soneflow/src/numeric_guard.rs:309:/// Pure integer qualification predicate on a captured MXCSR word:
+6791b5d:soneflow/src/numeric_guard.rs:310:/// RN rounding (`bits 13..=14 == 0`), all six exception masks set (`bits 7..=12 == 0x3f`),
+6791b5d:soneflow/src/numeric_guard.rs:311:/// and `(FTZ, DAZ)` in `{(0, 0), (1, 1)}` (`bit 15 == bit 6`).
+6791b5d:soneflow/src/numeric_guard.rs:312:/// Compiled on every target in test builds for its truth-table test.
+6791b5d:soneflow/src/numeric_guard.rs:319:/// Pure integer qualification predicate on a captured aarch64 FPCR word:
+6791b5d:soneflow/src/numeric_guard.rs:320:/// qualified iff `fpcr & 0x02C0_9F07 == 0`, that is round-to-nearest (RMode,
+6791b5d:soneflow/src/numeric_guard.rs:321:/// bits 22-23), every trap disabled (IOE, DZE, OFE, UFE, IXE, IDE: bits 8-12
+6791b5d:soneflow/src/numeric_guard.rs:322:/// and 15), and DN (bit 25), AH (bit 1), FIZ (bit 0) and NEP (bit 2) clear.
+6791b5d:soneflow/src/numeric_guard.rs:323:/// FZ (bit 24) qualifies either way; FZ16 (bit 19) and AHP (bit 26) only
+6791b5d:soneflow/src/numeric_guard.rs:324:/// concern half precision and are not looked at.
+6791b5d:soneflow/src/numeric_guard.rs:325:/// Compiled on every target in test builds for its truth-table test.
+6791b5d:soneflow/src/numeric_guard.rs:332:/// Restore a previously captured MXCSR word on x86_64 (cold replay path only).
+6791b5d:soneflow/src/numeric_guard.rs:333:/// Must NOT declare `preserves_flags`: Rust treats MXCSR exception flags as flags.
+6791b5d:soneflow/src/numeric_guard.rs:347:/// Branchless D2 non-finiteness accumulator word: bit 63 is set iff `value` is NaN or ±Inf.
+6791b5d:soneflow/src/numeric_guard.rs:348:/// Uses integer operations only (zero FP comparisons, zero MXCSR flag effects).
+6791b5d:soneflow/src/numeric_guard.rs:370:/// The aarch64 floating-point control register (rounding mode, FZ, traps).
+6791b5d:soneflow/src/numeric_guard.rs:383:/// Write FPCR. Callers write back a value read on this thread, or that value
+6791b5d:soneflow/src/numeric_guard.rs:384:/// with FZ set.
+6791b5d:soneflow/src/numeric_guard.rs:395:/// The aarch64 floating-point status register (cumulative exception flags).
+6791b5d:soneflow/src/numeric_guard.rs:408:/// Restore FPSR to a value read on this thread. Must NOT declare
+6791b5d:soneflow/src/numeric_guard.rs:409:/// `preserves_flags`: Rust counts FPSR among the flags on aarch64.
+6791b5d:soneflow/src/numeric_guard.rs:582:    /// FPCR RMode (bits 22-23) is read, never written: 0 is round-to-nearest.
+6791b5d:soneflow/src/numeric_guard.rs:624:    /// T1: the aarch64 qualification predicate. Qualified iff no bit of
+6791b5d:soneflow/src/numeric_guard.rs:625:    /// `0x02C0_9F07` is set; FZ never disqualifies.

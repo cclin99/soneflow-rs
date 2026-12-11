@@ -1,0 +1,58 @@
+== (a) 8224c17..6791b5d
+ok    only batch_checked/tests.rs +65/-0: [['65', '0', 'soneflow/src/zwtv/batch_checked/tests.rs']]
+== tools/ unchanged
+ok    tools/ unchanged (rust_source.py is the one this check uses)
+== (b) 6791b5d..7630d0d, .rs files without comments
+ok    soneflow/src/core/sharpness.rs: comments only
+ok    soneflow/src/numeric_guard.rs: comments only
+ok    soneflow/src/zwtv/batch_checked/nl_unit.rs: comments only
+ok    soneflow/src/zwtv/batch_checked/shared.rs: comments only
+        -                assert_eq!(c.nl_simd_qualified, 5, "avx2 NL 5 groups");
+        +                assert_eq!(c.nl_simd_qualified, 5, "simd NL 5 groups");
+        -                assert_eq!(c.nl_scalar_qualified, 1, "avx2 NL scalar tail band 20");
+        +                assert_eq!(c.nl_scalar_qualified, 1, "simd NL scalar tail band 20");
+ok    soneflow/src/zwtv/batch_checked/tests.rs: 2 named line(s) changed, inside the string literal only
+ok    soneflow/src/zwtv/stream/denormal.rs: comments only
+ok    soneflow/src/zwtv/third_octave_levels/neon.rs: comments only
+        -#[ignore = "manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)"]
+        +#[ignore = "manual: freeze constants for soneflow-py/tests/test_smoke.py and test_sharpness.py (R3-P3)"]
+ok    soneflow/tests/py_contract_dump.rs: 1 named line(s) changed, inside the string literal only
+== (c) doc comments: no new or changed code block
+ok    no added line with a fence
+ok    no added doc-comment line indented like a code block
+== (d) Cargo files
+ok    workspace Cargo.toml unchanged
+ok    soneflow/Cargo.toml: only package.version (0.4.0 -> 0.5.0): ['-version = "0.4.0"', '+version = "0.5.0"']
+ok    soneflow-ffi/Cargo.toml: only package.version (0.4.0 -> 0.5.0): ['-version = "0.4.0"', '+version = "0.5.0"']
+ok    soneflow-py/Cargo.toml: only package.version (0.4.0 -> 0.5.0): ['-version = "0.4.0"', '+version = "0.5.0"']
+ok    Cargo.lock: only the version of the three workspace crates: {'soneflow': ['0.4.0'], 'soneflow-ffi': ['0.4.0'], 'soneflow-py': ['0.4.0']} -> {'soneflow': ['0.5.0'], 'soneflow-ffi': ['0.5.0'], 'soneflow-py': ['0.5.0']}
+ok    no build.rs or .cargo/ in the tree: []
+== ci.yml
+ok    ci.yml parses to the same document (comments only)
+ok    no other change under .github/: []
+== changed files 6791b5d..7630d0d
+   M	.github/workflows/ci.yml
+   M	CHANGELOG.md
+   M	CITATION.cff
+   M	CONTRIBUTING.md
+   M	Cargo.lock
+   M	README.md
+   M	README.zh-TW.md
+   M	docs/BEHAVIOUR-CONTRACTS.md
+   M	docs/BEHAVIOUR-CONTRACTS.zh-TW.md
+   M	docs/RELEASE-CHECKLIST.md
+   M	docs/RELEASE-CHECKLIST.zh-TW.md
+   M	docs/ROADMAP.md
+   M	docs/ROADMAP.zh-TW.md
+   M	soneflow-ffi/Cargo.toml
+   M	soneflow-py/Cargo.toml
+   M	soneflow/Cargo.toml
+   M	soneflow/src/core/sharpness.rs
+   M	soneflow/src/numeric_guard.rs
+   M	soneflow/src/zwtv/batch_checked/nl_unit.rs
+   M	soneflow/src/zwtv/batch_checked/shared.rs
+   M	soneflow/src/zwtv/batch_checked/tests.rs
+   M	soneflow/src/zwtv/stream/denormal.rs
+   M	soneflow/src/zwtv/third_octave_levels/neon.rs
+   M	soneflow/tests/py_contract_dump.rs
+RESULT: PASS

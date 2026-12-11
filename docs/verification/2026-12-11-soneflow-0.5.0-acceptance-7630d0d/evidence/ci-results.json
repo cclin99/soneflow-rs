@@ -1,0 +1,3058 @@
+{
+  "c1-48696230966": {
+    "metadata": {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-11T02:11:57Z",
+      "databaseId": 48696230966,
+      "displayTitle": "CI",
+      "event": "workflow_dispatch",
+      "headBranch": "release/0.5.0",
+      "headSha": "bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+      "status": "completed",
+      "updatedAt": "2026-12-11T02:16:01Z",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696230966",
+      "workflowName": "CI"
+    },
+    "jobs": [
+      {
+        "id": "149683991042",
+        "name": "semver",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:12:27Z"
+      },
+      {
+        "id": "149683991356",
+        "name": "test (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:14:08Z"
+      },
+      {
+        "id": "149683991377",
+        "name": "py (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:12:39Z"
+      },
+      {
+        "id": "149683991414",
+        "name": "msrv (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:12:24Z"
+      },
+      {
+        "id": "149683991432",
+        "name": "py (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:04Z",
+        "end": "2026-12-11T02:12:48Z"
+      },
+      {
+        "id": "149683991458",
+        "name": "ffi (windows-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:13:27Z"
+      },
+      {
+        "id": "149683991499",
+        "name": "coverage-aarch64",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:05Z",
+        "end": "2026-12-11T02:14:14Z"
+      },
+      {
+        "id": "149683991525",
+        "name": "msrv (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:05Z",
+        "end": "2026-12-11T02:12:24Z"
+      },
+      {
+        "id": "149683991545",
+        "name": "ffi (macos-15)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:04Z",
+        "end": "2026-12-11T02:12:45Z"
+      },
+      {
+        "id": "149683991546",
+        "name": "tools",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:12:37Z"
+      },
+      {
+        "id": "149683991561",
+        "name": "test (windows-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:15:47Z"
+      },
+      {
+        "id": "149683991580",
+        "name": "py (macos-15)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:07Z",
+        "end": "2026-12-11T02:12:56Z"
+      },
+      {
+        "id": "149683991609",
+        "name": "test (macos-15)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:03Z",
+        "end": "2026-12-11T02:14:45Z"
+      },
+      {
+        "id": "149683991686",
+        "name": "ffi (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:04Z",
+        "end": "2026-12-11T02:12:29Z"
+      },
+      {
+        "id": "149683991716",
+        "name": "test (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:04Z",
+        "end": "2026-12-11T02:13:58Z"
+      },
+      {
+        "id": "149683991775",
+        "name": "ffi (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:12:37Z"
+      },
+      {
+        "id": "149683991784",
+        "name": "py (windows-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:12:02Z",
+        "end": "2026-12-11T02:13:26Z"
+      },
+      {
+        "id": "149685015884",
+        "name": "arch",
+        "conclusion": "success",
+        "start": "2026-12-11T02:14:17Z",
+        "end": "2026-12-11T02:15:37Z"
+      },
+      {
+        "id": "149685718519",
+        "name": "contracts",
+        "conclusion": "success",
+        "start": "2026-12-11T02:15:50Z",
+        "end": "2026-12-11T02:16:00Z"
+      }
+    ],
+    "job_count": 19,
+    "all_success": true
+  },
+  "c2-48700122204": {
+    "metadata": {
+      "attempt": 1,
+      "conclusion": "success",
+      "createdAt": "2026-12-11T02:41:38Z",
+      "databaseId": 48700122204,
+      "displayTitle": "CI",
+      "event": "workflow_dispatch",
+      "headBranch": "release/0.5.0",
+      "headSha": "7630d0d701446c6da8072a751f61ab2b94890299",
+      "status": "completed",
+      "updatedAt": "2026-12-11T02:45:30Z",
+      "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48700122204",
+      "workflowName": "CI"
+    },
+    "jobs": [
+      {
+        "id": "149697311547",
+        "name": "msrv (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:44Z",
+        "end": "2026-12-11T02:42:06Z",
+        "source": "inputs/ci/c2-48700122204/job-149697311547.log",
+        "matches": [
+          {
+            "line": 33,
+            "text": "2026-12-11T02:41:46.0195621Z Download action repository 'dtolnay/rust-toolchain@1.88.0' (SHA:b0370f15e7a32973a9170f1a645263f87c5f1d19)"
+          },
+          {
+            "line": 123,
+            "text": "2026-12-11T02:41:48.1934736Z ##[group]Run dtolnay/rust-toolchain@1.88.0"
+          },
+          {
+            "line": 149,
+            "text": "2026-12-11T02:41:48.2214065Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 171,
+            "text": "2026-12-11T02:41:48.2783553Z ##[start-action display=rustup toolchain install 1.88.0;id=__dtolnay_rust-toolchain.__run_4]"
+          },
+          {
+            "line": 196,
+            "text": "2026-12-11T02:41:48.3127694Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 201,
+            "text": "2026-12-11T02:41:48.4301234Z info: syncing channel updates for 1.88.0-aarch64-unknown-linux-gnu"
+          },
+          {
+            "line": 202,
+            "text": "2026-12-11T02:41:48.5203493Z info: latest update on 2025-06-26 for version 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 205,
+            "text": "2026-12-11T02:41:53.1814962Z   1.88.0-aarch64-unknown-linux-gnu installed - rustc 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 208,
+            "text": "2026-12-11T02:41:53.1950804Z ##[start-action display=rustup default 1.88.0;id=__dtolnay_rust-toolchain.__run_5]"
+          },
+          {
+            "line": 214,
+            "text": "2026-12-11T02:41:53.2008838Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 216,
+            "text": "2026-12-11T02:41:53.2092826Z info: using existing install for 1.88.0-aarch64-unknown-linux-gnu"
+          },
+          {
+            "line": 217,
+            "text": "2026-12-11T02:41:53.2101072Z info: default toolchain set to 1.88.0-aarch64-unknown-linux-gnu"
+          },
+          {
+            "line": 219,
+            "text": "2026-12-11T02:41:53.2170484Z   1.88.0-aarch64-unknown-linux-gnu unchanged - rustc 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 230,
+            "text": "2026-12-11T02:41:53.2253409Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 271,
+            "text": "2026-12-11T02:41:53.2861465Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 285,
+            "text": "2026-12-11T02:41:53.3214671Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 288,
+            "text": "2026-12-11T02:41:58.3390064Z ##[start-action display=rustc +1.88.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]"
+          },
+          {
+            "line": 296,
+            "text": "2026-12-11T02:41:58.3437597Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 298,
+            "text": "2026-12-11T02:41:58.3576100Z rustc 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 303,
+            "text": "2026-12-11T02:41:58.3582198Z release: 1.88.0"
+          },
+          {
+            "line": 346,
+            "text": "2026-12-11T02:41:59.6662736Z     - 1.88.0 aarch64-unknown-linux-gnu 6b00bc3880198600130e1cf62b8f8a93494488cc"
+          },
+          {
+            "line": 381,
+            "text": "2026-12-11T02:42:01.0560800Z ##[group]Run cargo check --workspace --all-targets --locked"
+          },
+          {
+            "line": 382,
+            "text": "2026-12-11T02:42:01.0561264Z cargo check --workspace --all-targets --locked"
+          },
+          {
+            "line": 397,
+            "text": "2026-12-11T02:42:01.3910308Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 398,
+            "text": "2026-12-11T02:42:01.7917052Z     Checking soneflow-ffi v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi)"
+          },
+          {
+            "line": 399,
+            "text": "2026-12-11T02:42:02.0573756Z     Checking soneflow-py v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-py)"
+          },
+          {
+            "line": 401,
+            "text": "2026-12-11T02:42:02.8854949Z ##[group]Run cargo check -p soneflow --all-targets --features internals --locked"
+          },
+          {
+            "line": 402,
+            "text": "2026-12-11T02:42:02.8855574Z cargo check -p soneflow --all-targets --features internals --locked"
+          },
+          {
+            "line": 416,
+            "text": "2026-12-11T02:42:02.9452737Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          }
+        ]
+      },
+      {
+        "id": "149697311903",
+        "name": "coverage-aarch64",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:45Z",
+        "end": "2026-12-11T02:43:53Z",
+        "source": "inputs/ci/c2-48700122204/job-149697311903.log",
+        "matches": [
+          {
+            "line": 56,
+            "text": "2026-12-11T02:41:48.3175336Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 133,
+            "text": "2026-12-11T02:41:49.8294113Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 159,
+            "text": "2026-12-11T02:41:49.8532854Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 169,
+            "text": "2026-12-11T02:41:49.8765607Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 181,
+            "text": "2026-12-11T02:41:49.8934984Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 212,
+            "text": "2026-12-11T02:41:49.9130506Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 232,
+            "text": "2026-12-11T02:41:53.1678158Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 250,
+            "text": "2026-12-11T02:41:53.1948145Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 263,
+            "text": "2026-12-11T02:41:53.2369784Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 275,
+            "text": "2026-12-11T02:41:53.2491140Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 295,
+            "text": "2026-12-11T02:41:53.2630597Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 311,
+            "text": "2026-12-11T02:41:53.3002143Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 324,
+            "text": "2026-12-11T02:41:53.3251489Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 354,
+            "text": "2026-12-11T02:41:53.3576807Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 404,
+            "text": "2026-12-11T02:41:56.1732228Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 441,
+            "text": "2026-12-11T02:41:56.1788037Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 470,
+            "text": "2026-12-11T02:41:56.6722579Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 481,
+            "text": "2026-12-11T02:41:56.9750656Z   --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity \\"
+          },
+          {
+            "line": 493,
+            "text": "2026-12-11T02:41:56.9786111Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 708,
+            "text": "2026-12-11T02:42:30.0796907Z test result: ok. 202 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.61s"
+          },
+          {
+            "line": 724,
+            "text": "2026-12-11T02:42:31.4901280Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s"
+          },
+          {
+            "line": 750,
+            "text": "2026-12-11T02:42:31.5659555Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s"
+          },
+          {
+            "line": 757,
+            "text": "2026-12-11T02:42:43.5980509Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.03s"
+          },
+          {
+            "line": 767,
+            "text": "2026-12-11T02:42:44.8732996Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s"
+          },
+          {
+            "line": 776,
+            "text": "2026-12-11T02:42:44.9404562Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+          },
+          {
+            "line": 788,
+            "text": "2026-12-11T02:42:46.1155414Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s"
+          },
+          {
+            "line": 795,
+            "text": "2026-12-11T02:42:46.1182129Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 807,
+            "text": "2026-12-11T02:42:52.2486187Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.13s"
+          },
+          {
+            "line": 820,
+            "text": "2026-12-11T02:43:06.7332398Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.48s"
+          },
+          {
+            "line": 829,
+            "text": "2026-12-11T02:43:09.3339335Z test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.60s"
+          },
+          {
+            "line": 836,
+            "text": "2026-12-11T02:43:12.8002679Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.46s"
+          },
+          {
+            "line": 844,
+            "text": "2026-12-11T02:43:12.8026368Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 846,
+            "text": "2026-12-11T02:43:12.8031270Z      Running tests/simd_parity.rs (target/llvm-cov-target/release/build/soneflow/48147cdae84695c1/out/simd_parity-48147cdae84695c1)"
+          },
+          {
+            "line": 856,
+            "text": "2026-12-11T02:43:17.1656124Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.36s"
+          },
+          {
+            "line": 863,
+            "text": "2026-12-11T02:43:17.4122652Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s"
+          },
+          {
+            "line": 879,
+            "text": "2026-12-11T02:43:22.3337270Z test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.92s"
+          },
+          {
+            "line": 886,
+            "text": "2026-12-11T02:43:22.5563312Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s"
+          },
+          {
+            "line": 893,
+            "text": "2026-12-11T02:43:22.7965966Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s"
+          },
+          {
+            "line": 900,
+            "text": "2026-12-11T02:43:22.9962841Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s"
+          },
+          {
+            "line": 907,
+            "text": "2026-12-11T02:43:36.8976758Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.90s"
+          },
+          {
+            "line": 916,
+            "text": "2026-12-11T02:43:36.9071969Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+          },
+          {
+            "line": 931,
+            "text": "2026-12-11T02:43:39.7347934Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"neon\", \"neon mosqito_tail\"]"
+          },
+          {
+            "line": 932,
+            "text": "2026-12-11T02:43:39.7353016Z sharpness hash gate: asserted [\"scalar\", \"neon\"]"
+          },
+          {
+            "line": 935,
+            "text": "2026-12-11T02:43:39.7355513Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.35s"
+          },
+          {
+            "line": 962,
+            "text": "2026-12-11T02:43:40.3534959Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 970,
+            "text": "2026-12-11T02:43:40.3638975Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 984,
+            "text": "2026-12-11T02:43:43.4497991Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1004,
+            "text": "2026-12-11T02:43:44.3780362Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s"
+          },
+          {
+            "line": 1016,
+            "text": "2026-12-11T02:43:44.4376075Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+          },
+          {
+            "line": 1028,
+            "text": "2026-12-11T02:43:50.3276608Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.89s"
+          },
+          {
+            "line": 1042,
+            "text": "2026-12-11T02:43:50.6699711Z   REQUIRE_NEON: 1"
+          }
+        ]
+      },
+      {
+        "id": "149697311927",
+        "name": "test (macos-15)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:46Z",
+        "end": "2026-12-11T02:44:44Z",
+        "source": "inputs/ci/c2-48700122204/job-149697311927.log",
+        "matches": [
+          {
+            "line": 185,
+            "text": "2026-12-11T02:41:53.9161200Z ##[group]Run echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 186,
+            "text": "2026-12-11T02:41:53.9161670Z echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 197,
+            "text": "2026-12-11T02:41:54.0172330Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 223,
+            "text": "2026-12-11T02:41:54.0480940Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 233,
+            "text": "2026-12-11T02:41:54.1029760Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 245,
+            "text": "2026-12-11T02:41:54.1562810Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 276,
+            "text": "2026-12-11T02:41:54.2025850Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 299,
+            "text": "2026-12-11T02:41:54.9753260Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 317,
+            "text": "2026-12-11T02:41:55.0842380Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 330,
+            "text": "2026-12-11T02:41:55.2531710Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 342,
+            "text": "2026-12-11T02:41:55.2874200Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 362,
+            "text": "2026-12-11T02:41:55.3241110Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 378,
+            "text": "2026-12-11T02:41:55.4218370Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 391,
+            "text": "2026-12-11T02:41:55.5062640Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 421,
+            "text": "2026-12-11T02:41:55.6157530Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 471,
+            "text": "2026-12-11T02:42:03.8206270Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 482,
+            "text": "2026-12-11T02:42:04.4244100Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 489,
+            "text": "2026-12-11T02:42:05.7566980Z     Checking soneflow v0.5.0 (<CI_MAC_WORKSPACE>/soneflow)"
+          },
+          {
+            "line": 496,
+            "text": "2026-12-11T02:42:08.7707460Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 502,
+            "text": "2026-12-11T02:42:09.1203170Z     Checking soneflow v0.5.0 (<CI_MAC_WORKSPACE>/soneflow)"
+          },
+          {
+            "line": 509,
+            "text": "2026-12-11T02:42:11.0999660Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 723,
+            "text": "2026-12-11T02:42:59.1615560Z test result: ok. 202 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.99s"
+          },
+          {
+            "line": 730,
+            "text": "2026-12-11T02:42:59.1978750Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 743,
+            "text": "2026-12-11T02:43:00.0178240Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 769,
+            "text": "2026-12-11T02:43:02.7108860Z test soneflow/src/lib.rs - api_boundary (line 91) - compile fail ... ok"
+          },
+          {
+            "line": 784,
+            "text": "2026-12-11T02:43:04.1699050Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.59s"
+          },
+          {
+            "line": 791,
+            "text": "2026-12-11T02:43:04.2025850Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 832,
+            "text": "2026-12-11T02:43:08.0775110Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.40s"
+          },
+          {
+            "line": 840,
+            "text": "2026-12-11T02:43:08.0918270Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 853,
+            "text": "2026-12-11T02:43:09.0330800Z ##[group]Run python ../tools/public_api.py --check"
+          },
+          {
+            "line": 854,
+            "text": "2026-12-11T02:43:09.0331140Z python ../tools/public_api.py --check"
+          },
+          {
+            "line": 858,
+            "text": "2026-12-11T02:43:09.0362950Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 864,
+            "text": "2026-12-11T02:43:09.4090960Z public_api: ok (299 lines)"
+          },
+          {
+            "line": 870,
+            "text": "2026-12-11T02:43:09.4258200Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 888,
+            "text": "2026-12-11T02:43:11.0653250Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+          },
+          {
+            "line": 891,
+            "text": "2026-12-11T02:43:11.0657170Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s"
+          },
+          {
+            "line": 898,
+            "text": "2026-12-11T02:43:11.0811990Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 911,
+            "text": "2026-12-11T02:43:11.4010540Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 933,
+            "text": "2026-12-11T02:43:14.3976880Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s"
+          },
+          {
+            "line": 944,
+            "text": "2026-12-11T02:43:16.6624810Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.24s"
+          },
+          {
+            "line": 953,
+            "text": "2026-12-11T02:43:16.7240710Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+          },
+          {
+            "line": 964,
+            "text": "2026-12-11T02:43:19.5622960Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.86s"
+          },
+          {
+            "line": 977,
+            "text": "2026-12-11T02:43:46.3239780Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.73s"
+          },
+          {
+            "line": 985,
+            "text": "2026-12-11T02:43:46.3425870Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 992,
+            "text": "2026-12-11T02:43:48.7496330Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s"
+          },
+          {
+            "line": 1000,
+            "text": "2026-12-11T02:43:48.7805630Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1007,
+            "text": "2026-12-11T02:43:49.2439150Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s"
+          },
+          {
+            "line": 1015,
+            "text": "2026-12-11T02:43:49.7410950Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s"
+          },
+          {
+            "line": 1021,
+            "text": "2026-12-11T02:43:50.2478450Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s"
+          },
+          {
+            "line": 1028,
+            "text": "2026-12-11T02:44:18.5454550Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.27s"
+          },
+          {
+            "line": 1035,
+            "text": "2026-12-11T02:44:18.5682100Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1043,
+            "text": "2026-12-11T02:44:19.2897380Z ##[group]Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1044,
+            "text": "2026-12-11T02:44:19.2898760Z cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1048,
+            "text": "2026-12-11T02:44:19.2933930Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1080,
+            "text": "2026-12-11T02:44:22.6540850Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+          },
+          {
+            "line": 1087,
+            "text": "2026-12-11T02:44:28.3316660Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.67s"
+          },
+          {
+            "line": 1099,
+            "text": "2026-12-11T02:44:29.1331640Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s"
+          },
+          {
+            "line": 1106,
+            "text": "2026-12-11T02:44:29.1374420Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1108,
+            "text": "2026-12-11T02:44:29.1376920Z      Running tests/simd_parity.rs (<CI_MAC_WORKSPACE>/target/debug/build/soneflow/3fb88b25ce15c672/out/simd_parity-3fb88b25ce15c672)"
+          },
+          {
+            "line": 1118,
+            "text": "2026-12-11T02:44:33.0078860Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.86s"
+          },
+          {
+            "line": 1134,
+            "text": "2026-12-11T02:44:36.3124830Z test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.30s"
+          },
+          {
+            "line": 1141,
+            "text": "2026-12-11T02:44:36.7333110Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s"
+          },
+          {
+            "line": 1150,
+            "text": "2026-12-11T02:44:36.7553490Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+          },
+          {
+            "line": 1152,
+            "text": "2026-12-11T02:44:36.7771400Z ##[group]Run python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform macos-15 --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1153,
+            "text": "2026-12-11T02:44:36.7773850Z python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform macos-15 --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1157,
+            "text": "2026-12-11T02:44:36.7853600Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1170,
+            "text": "2026-12-11T02:44:37.2509970Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1200,
+            "text": "2026-12-11T02:44:37.9700370Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1207,
+            "text": "2026-12-11T02:44:37.9850520Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1225,
+            "text": "2026-12-11T02:44:38.3714670Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1237,
+            "text": "2026-12-11T02:44:38.3782250Z   REQUIRE_NEON: 1"
+          }
+        ]
+      },
+      {
+        "id": "149697311931",
+        "name": "ffi (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:42Z",
+        "end": "2026-12-11T02:42:15Z",
+        "source": "inputs/ci/c2-48700122204/job-149697311931.log",
+        "matches": [
+          {
+            "line": 75,
+            "text": "2026-12-11T02:41:46.1588603Z hint: \tgit config --global init.defaultBranch <name>"
+          },
+          {
+            "line": 370,
+            "text": "2026-12-11T02:41:52.0075922Z   tool: cbindgen@0.29.4"
+          },
+          {
+            "line": 413,
+            "text": "2026-12-11T02:41:52.0112599Z   INPUT_TOOL: cbindgen@0.29.4"
+          },
+          {
+            "line": 422,
+            "text": "2026-12-11T02:41:52.0351704Z info: install-action does not support cbindgen@0.29.4 (updating install-action might resolve this); fallback to cargo-binstall"
+          },
+          {
+            "line": 424,
+            "text": "2026-12-11T02:41:52.0505153Z cargo-binstall:  INFO resolve: Resolving package: 'cbindgen@=0.29.4'"
+          },
+          {
+            "line": 425,
+            "text": "2026-12-11T02:41:53.2033559Z cargo-binstall:  INFO resolve: Verified signature for package 'cbindgen-0.29.4-x86_64-unknown-linux-gnu': timestamp:1781281535\tfile:cbindgen-0.29.4-x86_64-unknown-linux-gnu.tar.gz\thashed"
+          },
+          {
+            "line": 426,
+            "text": "2026-12-11T02:41:53.2037895Z cargo-binstall:  WARN The package cbindgen v0.29.4 (x86_64-unknown-linux-gnu, released 2026-06-09) has been downloaded from third-party source QuickInstall"
+          },
+          {
+            "line": 428,
+            "text": "2026-12-11T02:41:53.2039982Z cargo-binstall:  INFO   - cbindgen => /home/runner/.cargo/bin/cbindgen"
+          },
+          {
+            "line": 453,
+            "text": "2026-12-11T02:41:54.7229890Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 454,
+            "text": "2026-12-11T02:42:00.0787621Z     Checking soneflow-ffi v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi)"
+          },
+          {
+            "line": 456,
+            "text": "2026-12-11T02:42:00.4577849Z ##[group]Run cbindgen --config cbindgen.toml --crate soneflow-ffi --output include/soneflow.h"
+          },
+          {
+            "line": 457,
+            "text": "2026-12-11T02:42:00.4579080Z cbindgen --config cbindgen.toml --crate soneflow-ffi --output include/soneflow.h"
+          },
+          {
+            "line": 483,
+            "text": "2026-12-11T02:42:04.9191721Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 506,
+            "text": "2026-12-11T02:42:05.4848185Z test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s"
+          },
+          {
+            "line": 518,
+            "text": "2026-12-11T02:42:05.5557159Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s"
+          },
+          {
+            "line": 530,
+            "text": "2026-12-11T02:42:09.1022088Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.54s"
+          },
+          {
+            "line": 536,
+            "text": "2026-12-11T02:42:09.5218654Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          }
+        ]
+      },
+      {
+        "id": "149697311932",
+        "name": "ffi (windows-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:43Z",
+        "end": "2026-12-11T02:43:05Z",
+        "source": "inputs/ci/c2-48700122204/job-149697311932.log",
+        "matches": [
+          {
+            "line": 443,
+            "text": "2026-12-11T02:42:21.9952427Z     Checking soneflow v0.5.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow)"
+          },
+          {
+            "line": 444,
+            "text": "2026-12-11T02:42:31.4242847Z     Checking soneflow-ffi v0.5.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow-ffi)"
+          },
+          {
+            "line": 462,
+            "text": "2026-12-11T02:42:41.5298867Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 485,
+            "text": "2026-12-11T02:42:42.0720389Z test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s"
+          },
+          {
+            "line": 497,
+            "text": "2026-12-11T02:42:42.1205498Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+          },
+          {
+            "line": 509,
+            "text": "2026-12-11T02:42:44.6783209Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.55s"
+          },
+          {
+            "line": 515,
+            "text": "2026-12-11T02:42:45.2262775Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          }
+        ]
+      },
+      {
+        "id": "149697311964",
+        "name": "test (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:43Z",
+        "end": "2026-12-11T02:44:23Z",
+        "source": "inputs/ci/c2-48700122204/job-149697311964.log",
+        "matches": [
+          {
+            "line": 125,
+            "text": "2026-12-11T02:41:48.2298681Z ##[group]Run echo \"REQUIRE_AVX2=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 126,
+            "text": "2026-12-11T02:41:48.2299144Z echo \"REQUIRE_AVX2=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 137,
+            "text": "2026-12-11T02:41:48.2621397Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 163,
+            "text": "2026-12-11T02:41:48.2773153Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 173,
+            "text": "2026-12-11T02:41:48.2917950Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 185,
+            "text": "2026-12-11T02:41:48.3046391Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 216,
+            "text": "2026-12-11T02:41:48.3215902Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 237,
+            "text": "2026-12-11T02:41:49.9962618Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 255,
+            "text": "2026-12-11T02:41:50.0217434Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 268,
+            "text": "2026-12-11T02:41:50.0827731Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 280,
+            "text": "2026-12-11T02:41:50.0932163Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 300,
+            "text": "2026-12-11T02:41:50.1040352Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 316,
+            "text": "2026-12-11T02:41:50.1401704Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 329,
+            "text": "2026-12-11T02:41:50.1629589Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 359,
+            "text": "2026-12-11T02:41:50.1955871Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 408,
+            "text": "2026-12-11T02:41:55.2104218Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 419,
+            "text": "2026-12-11T02:41:56.3401714Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 426,
+            "text": "2026-12-11T02:41:57.2904367Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 433,
+            "text": "2026-12-11T02:42:02.7687525Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 439,
+            "text": "2026-12-11T02:42:02.8488709Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 446,
+            "text": "2026-12-11T02:42:04.6267160Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 659,
+            "text": "2026-12-11T02:42:51.6827783Z test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.94s"
+          },
+          {
+            "line": 666,
+            "text": "2026-12-11T02:42:51.6938221Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 679,
+            "text": "2026-12-11T02:42:51.8369278Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 720,
+            "text": "2026-12-11T02:42:54.7555731Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s"
+          },
+          {
+            "line": 727,
+            "text": "2026-12-11T02:42:54.7792657Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 768,
+            "text": "2026-12-11T02:42:57.4419661Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s"
+          },
+          {
+            "line": 776,
+            "text": "2026-12-11T02:42:57.4551977Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 789,
+            "text": "2026-12-11T02:42:58.7279957Z ##[group]Run python ../tools/public_api.py --check"
+          },
+          {
+            "line": 790,
+            "text": "2026-12-11T02:42:58.7280367Z python ../tools/public_api.py --check"
+          },
+          {
+            "line": 794,
+            "text": "2026-12-11T02:42:58.7327468Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 800,
+            "text": "2026-12-11T02:42:59.0831114Z public_api: ok (299 lines)"
+          },
+          {
+            "line": 806,
+            "text": "2026-12-11T02:42:59.1006200Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 823,
+            "text": "2026-12-11T02:43:00.5008678Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+          },
+          {
+            "line": 824,
+            "text": "2026-12-11T02:43:00.5009209Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+          },
+          {
+            "line": 827,
+            "text": "2026-12-11T02:43:00.5010144Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s"
+          },
+          {
+            "line": 834,
+            "text": "2026-12-11T02:43:00.5107152Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 847,
+            "text": "2026-12-11T02:43:00.6327721Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 869,
+            "text": "2026-12-11T02:43:02.3718134Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s"
+          },
+          {
+            "line": 878,
+            "text": "2026-12-11T02:43:05.5364923Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.16s"
+          },
+          {
+            "line": 887,
+            "text": "2026-12-11T02:43:05.5673594Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+          },
+          {
+            "line": 899,
+            "text": "2026-12-11T02:43:07.6681993Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.10s"
+          },
+          {
+            "line": 912,
+            "text": "2026-12-11T02:43:33.8729685Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.20s"
+          },
+          {
+            "line": 921,
+            "text": "2026-12-11T02:43:33.8757581Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 927,
+            "text": "2026-12-11T02:43:36.1977484Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s"
+          },
+          {
+            "line": 935,
+            "text": "2026-12-11T02:43:36.1994646Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 942,
+            "text": "2026-12-11T02:43:36.6278855Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s"
+          },
+          {
+            "line": 949,
+            "text": "2026-12-11T02:43:37.0921775Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s"
+          },
+          {
+            "line": 956,
+            "text": "2026-12-11T02:43:37.5160010Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s"
+          },
+          {
+            "line": 963,
+            "text": "2026-12-11T02:44:03.8691063Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.35s"
+          },
+          {
+            "line": 970,
+            "text": "2026-12-11T02:44:03.8797161Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 978,
+            "text": "2026-12-11T02:44:04.0248059Z ##[group]Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 979,
+            "text": "2026-12-11T02:44:04.0249593Z cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 983,
+            "text": "2026-12-11T02:44:04.0282294Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1015,
+            "text": "2026-12-11T02:44:04.9259170Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+          },
+          {
+            "line": 1022,
+            "text": "2026-12-11T02:44:09.3621975Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.43s"
+          },
+          {
+            "line": 1034,
+            "text": "2026-12-11T02:44:10.0294702Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s"
+          },
+          {
+            "line": 1041,
+            "text": "2026-12-11T02:44:10.0319892Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1043,
+            "text": "2026-12-11T02:44:10.0322451Z      Running tests/simd_parity.rs (/home/runner/work/soneflow-rs/soneflow-rs/target/debug/build/soneflow/101d44fb68f5948e/out/simd_parity-101d44fb68f5948e)"
+          },
+          {
+            "line": 1053,
+            "text": "2026-12-11T02:44:13.1498689Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s"
+          },
+          {
+            "line": 1070,
+            "text": "2026-12-11T02:44:16.6206145Z test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.47s"
+          },
+          {
+            "line": 1077,
+            "text": "2026-12-11T02:44:16.9611612Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s"
+          },
+          {
+            "line": 1086,
+            "text": "2026-12-11T02:44:16.9723438Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+          },
+          {
+            "line": 1088,
+            "text": "2026-12-11T02:44:16.9805537Z ##[group]Run python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform ubuntu-latest --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1089,
+            "text": "2026-12-11T02:44:16.9807956Z python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform ubuntu-latest --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1093,
+            "text": "2026-12-11T02:44:16.9841425Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1106,
+            "text": "2026-12-11T02:44:17.1343209Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1136,
+            "text": "2026-12-11T02:44:17.5218715Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1143,
+            "text": "2026-12-11T02:44:17.5306072Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1161,
+            "text": "2026-12-11T02:44:17.7489494Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1168,
+            "text": "2026-12-11T02:44:17.7586019Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1178,
+            "text": "2026-12-11T02:44:18.4046384Z py-contract [auto]: n=0x0903a8cd5d00e13d time=0xf076bcb342595537 frames=500"
+          },
+          {
+            "line": 1179,
+            "text": "2026-12-11T02:44:18.4047382Z py-contract [auto] mosqito_tail: n=0xd6208c5d3656eecb time=0xf076bcb342595537"
+          },
+          {
+            "line": 1180,
+            "text": "2026-12-11T02:44:18.4048430Z py-contract [auto] sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b"
+          },
+          {
+            "line": 1181,
+            "text": "2026-12-11T02:44:18.9675969Z py-contract [scalar]: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500"
+          },
+          {
+            "line": 1182,
+            "text": "2026-12-11T02:44:18.9676947Z py-contract [scalar] mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537"
+          },
+          {
+            "line": 1183,
+            "text": "2026-12-11T02:44:18.9677682Z py-contract [scalar] sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486"
+          },
+          {
+            "line": 1186,
+            "text": "2026-12-11T02:44:18.9678712Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.15s"
+          },
+          {
+            "line": 1198,
+            "text": "2026-12-11T02:44:18.9759024Z   REQUIRE_AVX2: 1"
+          }
+        ]
+      },
+      {
+        "id": "149697312000",
+        "name": "py (macos-15)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:47Z",
+        "end": "2026-12-11T02:42:40Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312000.log",
+        "matches": [
+          {
+            "line": 497,
+            "text": "2026-12-11T02:42:05.3056420Z     Checking soneflow v0.5.0 (<CI_MAC_WORKSPACE>/soneflow)"
+          },
+          {
+            "line": 498,
+            "text": "2026-12-11T02:42:07.0814560Z     Checking soneflow-py v0.5.0 (<CI_MAC_WORKSPACE>/soneflow-py)"
+          },
+          {
+            "line": 665,
+            "text": "2026-12-11T02:42:35.4072220Z py-contract zero: n=0xb13bb763cc1ff3f4 (dump only, not asserted, on ('darwin', 'aarch64'))"
+          },
+          {
+            "line": 668,
+            "text": "2026-12-11T02:42:35.4077730Z py-contract mosqito_tail: n=0xf09a19cb35029e23 (dump only, not asserted, on ('darwin', 'aarch64'))"
+          },
+          {
+            "line": 669,
+            "text": "2026-12-11T02:42:35.4079390Z py-contract zero: n=0xb13bb763cc1ff3f4 (dump only, not asserted, on ('darwin', 'aarch64'))"
+          },
+          {
+            "line": 672,
+            "text": "2026-12-11T02:42:35.4083110Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0xe74627c6e233285c tv_tail=0xbf87ae4d61f2b83c (dump only, not asserted, on ('darwin', 'aarch64'))"
+          }
+        ]
+      },
+      {
+        "id": "149697312002",
+        "name": "semver",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:42Z",
+        "end": "2026-12-11T02:42:04Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312002.log",
+        "matches": [
+          {
+            "line": 372,
+            "text": "2026-12-11T02:41:48.0774052Z ##[group]Run baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)"
+          },
+          {
+            "line": 373,
+            "text": "2026-12-11T02:41:48.0774509Z baseline=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)"
+          },
+          {
+            "line": 374,
+            "text": "2026-12-11T02:41:48.0775008Z cargo semver-checks -p soneflow --default-features --release-type patch --baseline-rev \"$baseline\""
+          },
+          {
+            "line": 390,
+            "text": "2026-12-11T02:42:03.0309626Z     Checking soneflow v0.4.0 -> v0.5.0 (assume patch change)"
+          },
+          {
+            "line": 391,
+            "text": "2026-12-11T02:42:03.1397999Z      Checked [   0.109s] 229 checks: 229 pass, 31 skip"
+          },
+          {
+            "line": 392,
+            "text": "2026-12-11T02:42:03.1398510Z      Summary no semver update required"
+          }
+        ]
+      },
+      {
+        "id": "149697312010",
+        "name": "tools",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:42Z",
+        "end": "2026-12-11T02:42:39Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312010.log",
+        "matches": [
+          {
+            "line": 367,
+            "text": "2026-12-11T02:41:57.1083752Z ##[group]Run cargo deny check advisories bans licenses sources"
+          },
+          {
+            "line": 368,
+            "text": "2026-12-11T02:41:57.1084155Z cargo deny check advisories bans licenses sources"
+          },
+          {
+            "line": 481,
+            "text": "2026-12-11T02:42:11.6064283Z ##[group]Run python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py"
+          },
+          {
+            "line": 482,
+            "text": "2026-12-11T02:42:11.6066011Z python -m unittest -v tools/test_arch_check.py tools/test_redact_paths.py tools/test_env_guards.py tools/test_public_api.py tools/test_contract_tests.py tools/test_fnmetrics.py tools/test_module_graph.py tools/test_gen_tables.py tools/test_gen_sharpness_weights.py tools/test_compare_sharpness_mosqito.py tools/test_ci_test_lists.py"
+          },
+          {
+            "line": 660,
+            "text": "2026-12-11T02:42:16.2842370Z test_extra_public_item_fails (tools.test_public_api.CheckTests.test_extra_public_item_fails) ... public_api: 1 added, 0 removed vs api.txt"
+          },
+          {
+            "line": 662,
+            "text": "2026-12-11T02:42:16.2843319Z test_matching_list_passes (tools.test_public_api.CheckTests.test_matching_list_passes) ... ok"
+          },
+          {
+            "line": 663,
+            "text": "2026-12-11T02:42:16.2844305Z test_missing_public_item_fails (tools.test_public_api.CheckTests.test_missing_public_item_fails) ... public_api: 0 added, 1 removed vs api.txt"
+          },
+          {
+            "line": 665,
+            "text": "2026-12-11T02:42:16.2845360Z test_write_then_check_round_trips (tools.test_public_api.CheckTests.test_write_then_check_round_trips) ... ok"
+          },
+          {
+            "line": 666,
+            "text": "2026-12-11T02:42:16.2846118Z test_items_members_and_traits (tools.test_public_api.CollectTests.test_items_members_and_traits) ... ok"
+          },
+          {
+            "line": 667,
+            "text": "2026-12-11T02:42:16.2847081Z test_trait_methods_and_blanket_impls_are_not_listed (tools.test_public_api.CollectTests.test_trait_methods_and_blanket_impls_are_not_listed) ... ok"
+          },
+          {
+            "line": 668,
+            "text": "2026-12-11T02:42:16.2847956Z test_unknown_section_is_an_error (tools.test_public_api.CollectTests.test_unknown_section_is_an_error) ... ok"
+          },
+          {
+            "line": 838,
+            "text": "2026-12-11T02:42:16.5873142Z test_accepts_job_env_require_neon (tools.test_ci_test_lists.CiTestListGate.test_accepts_job_env_require_neon)"
+          },
+          {
+            "line": 840,
+            "text": "2026-12-11T02:42:16.5997970Z test_accepts_needs_flow_list_of_checked_job (tools.test_ci_test_lists.CiTestListGate.test_accepts_needs_flow_list_of_checked_job)"
+          },
+          {
+            "line": 842,
+            "text": "2026-12-11T02:42:16.6035301Z test_accepts_two_unittest_commands_in_one_step (tools.test_ci_test_lists.CiTestListGate.test_accepts_two_unittest_commands_in_one_step)"
+          },
+          {
+            "line": 844,
+            "text": "2026-12-11T02:42:16.6071848Z test_bypass_and_after_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_and_after_pytest)"
+          },
+          {
+            "line": 846,
+            "text": "2026-12-11T02:42:16.6104366Z test_bypass_annexb_extra_skip (tools.test_ci_test_lists.CiTestListGate.test_bypass_annexb_extra_skip)"
+          },
+          {
+            "line": 848,
+            "text": "2026-12-11T02:42:16.6125744Z test_bypass_backtick_substitution (tools.test_ci_test_lists.CiTestListGate.test_bypass_backtick_substitution)"
+          },
+          {
+            "line": 850,
+            "text": "2026-12-11T02:42:16.6156384Z test_bypass_bare_dash_step_item (tools.test_ci_test_lists.CiTestListGate.test_bypass_bare_dash_step_item)"
+          },
+          {
+            "line": 852,
+            "text": "2026-12-11T02:42:16.6186172Z test_bypass_cargo_no_run (tools.test_ci_test_lists.CiTestListGate.test_bypass_cargo_no_run)"
+          },
+          {
+            "line": 854,
+            "text": "2026-12-11T02:42:16.6201237Z test_bypass_collect_extra_flag (tools.test_ci_test_lists.CiTestListGate.test_bypass_collect_extra_flag)"
+          },
+          {
+            "line": 856,
+            "text": "2026-12-11T02:42:16.6219545Z test_bypass_command_substitution (tools.test_ci_test_lists.CiTestListGate.test_bypass_command_substitution)"
+          },
+          {
+            "line": 858,
+            "text": "2026-12-11T02:42:16.6251057Z test_bypass_default_shell_not_bash (tools.test_ci_test_lists.CiTestListGate.test_bypass_default_shell_not_bash)"
+          },
+          {
+            "line": 860,
+            "text": "2026-12-11T02:42:16.6282434Z test_bypass_defaults_flow_shell (tools.test_ci_test_lists.CiTestListGate.test_bypass_defaults_flow_shell)"
+          },
+          {
+            "line": 862,
+            "text": "2026-12-11T02:42:16.6327033Z test_bypass_defaults_run_flow_shell (tools.test_ci_test_lists.CiTestListGate.test_bypass_defaults_run_flow_shell)"
+          },
+          {
+            "line": 864,
+            "text": "2026-12-11T02:42:16.6356556Z test_bypass_double_quoted_continue_on_error_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_double_quoted_continue_on_error_on_job)"
+          },
+          {
+            "line": 866,
+            "text": "2026-12-11T02:42:16.6388356Z test_bypass_duplicate_defaults_in_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_duplicate_defaults_in_job)"
+          },
+          {
+            "line": 868,
+            "text": "2026-12-11T02:42:16.6417415Z test_bypass_duplicate_run_in_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_duplicate_run_in_step)"
+          },
+          {
+            "line": 870,
+            "text": "2026-12-11T02:42:16.6447938Z test_bypass_duplicate_shell_in_defaults (tools.test_ci_test_lists.CiTestListGate.test_bypass_duplicate_shell_in_defaults)"
+          },
+          {
+            "line": 872,
+            "text": "2026-12-11T02:42:16.6480864Z test_bypass_duplicate_steps_in_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_duplicate_steps_in_job)"
+          },
+          {
+            "line": 874,
+            "text": "2026-12-11T02:42:16.6510734Z test_bypass_duplicate_top_level_jobs (tools.test_ci_test_lists.CiTestListGate.test_bypass_duplicate_top_level_jobs)"
+          },
+          {
+            "line": 876,
+            "text": "2026-12-11T02:42:16.6522819Z test_bypass_escaped_if_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_escaped_if_on_job)"
+          },
+          {
+            "line": 878,
+            "text": "2026-12-11T02:42:16.6551509Z test_bypass_exit_before_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_exit_before_pytest)"
+          },
+          {
+            "line": 880,
+            "text": "2026-12-11T02:42:16.6584925Z test_bypass_flow_mapping_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_flow_mapping_step)"
+          },
+          {
+            "line": 882,
+            "text": "2026-12-11T02:42:16.6621591Z test_bypass_folded_block_blank_line (tools.test_ci_test_lists.CiTestListGate.test_bypass_folded_block_blank_line)"
+          },
+          {
+            "line": 884,
+            "text": "2026-12-11T02:42:16.6651489Z test_bypass_folded_block_more_indented (tools.test_ci_test_lists.CiTestListGate.test_bypass_folded_block_more_indented)"
+          },
+          {
+            "line": 886,
+            "text": "2026-12-11T02:42:16.6682189Z test_bypass_harness_exact (tools.test_ci_test_lists.CiTestListGate.test_bypass_harness_exact)"
+          },
+          {
+            "line": 888,
+            "text": "2026-12-11T02:42:16.6697221Z test_bypass_harness_name_filter (tools.test_ci_test_lists.CiTestListGate.test_bypass_harness_name_filter)"
+          },
+          {
+            "line": 890,
+            "text": "2026-12-11T02:42:16.6711777Z test_bypass_harness_skip_everything (tools.test_ci_test_lists.CiTestListGate.test_bypass_harness_skip_everything)"
+          },
+          {
+            "line": 892,
+            "text": "2026-12-11T02:42:16.6726296Z test_bypass_heredoc_around_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_heredoc_around_pytest)"
+          },
+          {
+            "line": 894,
+            "text": "2026-12-11T02:42:16.6759928Z test_bypass_if_around_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_if_around_pytest)"
+          },
+          {
+            "line": 896,
+            "text": "2026-12-11T02:42:16.6792553Z test_bypass_if_assign_after_pytest (tools.test_ci_test_lists.CiTestListGate.test_bypass_if_assign_after_pytest)"
+          },
+          {
+            "line": 898,
+            "text": "2026-12-11T02:42:16.6826838Z test_bypass_if_assign_cmd_sub_in_cond (tools.test_ci_test_lists.CiTestListGate.test_bypass_if_assign_cmd_sub_in_cond)"
+          },
+          {
+            "line": 900,
+            "text": "2026-12-11T02:42:16.6857111Z test_bypass_if_assign_in_tools_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_if_assign_in_tools_step)"
+          },
+          {
+            "line": 902,
+            "text": "2026-12-11T02:42:16.6889137Z test_bypass_interpreter_variable_reassigned (tools.test_ci_test_lists.CiTestListGate.test_bypass_interpreter_variable_reassigned)"
+          },
+          {
+            "line": 904,
+            "text": "2026-12-11T02:42:16.6920009Z test_bypass_job_env_flow (tools.test_ci_test_lists.CiTestListGate.test_bypass_job_env_flow)"
+          },
+          {
+            "line": 906,
+            "text": "2026-12-11T02:42:16.6948872Z test_bypass_job_env_unlisted_name (tools.test_ci_test_lists.CiTestListGate.test_bypass_job_env_unlisted_name)"
+          },
+          {
+            "line": 908,
+            "text": "2026-12-11T02:42:16.6970581Z test_bypass_llvm_cov_harness_filter (tools.test_ci_test_lists.CiTestListGate.test_bypass_llvm_cov_harness_filter)"
+          },
+          {
+            "line": 910,
+            "text": "2026-12-11T02:42:16.6994181Z test_bypass_llvm_cov_no_run (tools.test_ci_test_lists.CiTestListGate.test_bypass_llvm_cov_no_run)"
+          },
+          {
+            "line": 912,
+            "text": "2026-12-11T02:42:16.7018500Z test_bypass_matrix_exclude (tools.test_ci_test_lists.CiTestListGate.test_bypass_matrix_exclude)"
+          },
+          {
+            "line": 914,
+            "text": "2026-12-11T02:42:16.7030451Z test_bypass_merge_key_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_merge_key_on_job)"
+          },
+          {
+            "line": 916,
+            "text": "2026-12-11T02:42:16.7059562Z test_bypass_needs_unchecked_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_needs_unchecked_job)"
+          },
+          {
+            "line": 918,
+            "text": "2026-12-11T02:42:16.7089025Z test_bypass_or_after_cargo_test (tools.test_ci_test_lists.CiTestListGate.test_bypass_or_after_cargo_test)"
+          },
+          {
+            "line": 920,
+            "text": "2026-12-11T02:42:16.7107692Z test_bypass_pipe_after_unittest (tools.test_ci_test_lists.CiTestListGate.test_bypass_pipe_after_unittest)"
+          },
+          {
+            "line": 922,
+            "text": "2026-12-11T02:42:16.7137507Z test_bypass_plain_scalar_continuation (tools.test_ci_test_lists.CiTestListGate.test_bypass_plain_scalar_continuation)"
+          },
+          {
+            "line": 924,
+            "text": "2026-12-11T02:42:16.7167288Z test_bypass_pytest_junitxml_shell_var (tools.test_ci_test_lists.CiTestListGate.test_bypass_pytest_junitxml_shell_var)"
+          },
+          {
+            "line": 926,
+            "text": "2026-12-11T02:42:16.7200597Z test_bypass_quoted_duplicate_job_after_unchecked (tools.test_ci_test_lists.CiTestListGate.test_bypass_quoted_duplicate_job_after_unchecked)"
+          },
+          {
+            "line": 928,
+            "text": "2026-12-11T02:42:16.7212844Z test_bypass_quoted_if_on_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_quoted_if_on_step)"
+          },
+          {
+            "line": 930,
+            "text": "2026-12-11T02:42:16.7243091Z test_bypass_r4u1_cargo_lib_in_cargo_test_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_cargo_lib_in_cargo_test_step)"
+          },
+          {
+            "line": 932,
+            "text": "2026-12-11T02:42:16.7258661Z test_bypass_r4u1_cargo_runner_before_unittest (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_cargo_runner_before_unittest)"
+          },
+          {
+            "line": 934,
+            "text": "2026-12-11T02:42:16.7289874Z test_bypass_r4u1_llvm_cov_clean_in_coverage_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_llvm_cov_clean_in_coverage_step)"
+          },
+          {
+            "line": 936,
+            "text": "2026-12-11T02:42:16.7312945Z test_bypass_r4u1_llvm_cov_ffi_in_coverage_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_llvm_cov_ffi_in_coverage_step)"
+          },
+          {
+            "line": 938,
+            "text": "2026-12-11T02:42:16.7337868Z test_bypass_r4u1_pip_install_in_pytest_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_pip_install_in_pytest_step)"
+          },
+          {
+            "line": 940,
+            "text": "2026-12-11T02:42:16.7373225Z test_bypass_r4u1_python_c_before_cargo_test (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_python_c_before_cargo_test)"
+          },
+          {
+            "line": 942,
+            "text": "2026-12-11T02:42:16.7388589Z test_bypass_r4u1_python_c_before_collect (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_python_c_before_collect)"
+          },
+          {
+            "line": 944,
+            "text": "2026-12-11T02:42:16.7406882Z test_bypass_r4u1_python_c_before_unittest (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_python_c_before_unittest)"
+          },
+          {
+            "line": 946,
+            "text": "2026-12-11T02:42:16.7437352Z test_bypass_r4u1_python_c_in_pytest_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_python_c_in_pytest_step)"
+          },
+          {
+            "line": 948,
+            "text": "2026-12-11T02:42:16.7471590Z test_bypass_r4u1_venv_in_pytest_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_r4u1_venv_in_pytest_step)"
+          },
+          {
+            "line": 950,
+            "text": "2026-12-11T02:42:16.7504516Z test_bypass_semicolon_after_unittest (tools.test_ci_test_lists.CiTestListGate.test_bypass_semicolon_after_unittest)"
+          },
+          {
+            "line": 952,
+            "text": "2026-12-11T02:42:16.7534487Z test_bypass_shell_override_on_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_shell_override_on_step)"
+          },
+          {
+            "line": 954,
+            "text": "2026-12-11T02:42:16.7567545Z test_bypass_space_before_colon_if_on_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_space_before_colon_if_on_job)"
+          },
+          {
+            "line": 956,
+            "text": "2026-12-11T02:42:16.7598848Z test_bypass_strategy_flow (tools.test_ci_test_lists.CiTestListGate.test_bypass_strategy_flow)"
+          },
+          {
+            "line": 958,
+            "text": "2026-12-11T02:42:16.7611035Z test_bypass_tab_indentation_in_ci (tools.test_ci_test_lists.CiTestListGate.test_bypass_tab_indentation_in_ci)"
+          },
+          {
+            "line": 960,
+            "text": "2026-12-11T02:42:16.7622770Z test_bypass_top_level_env (tools.test_ci_test_lists.CiTestListGate.test_bypass_top_level_env)"
+          },
+          {
+            "line": 962,
+            "text": "2026-12-11T02:42:16.7632821Z test_bypass_trailing_comment (tools.test_ci_test_lists.CiTestListGate.test_bypass_trailing_comment)"
+          },
+          {
+            "line": 964,
+            "text": "2026-12-11T02:42:16.7664776Z test_bypass_unknown_key_on_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_unknown_key_on_step)"
+          },
+          {
+            "line": 966,
+            "text": "2026-12-11T02:42:16.7695413Z test_bypass_unknown_pytest_option (tools.test_ci_test_lists.CiTestListGate.test_bypass_unknown_pytest_option)"
+          },
+          {
+            "line": 968,
+            "text": "2026-12-11T02:42:16.7727020Z test_bypass_unknown_unittest_argument (tools.test_ci_test_lists.CiTestListGate.test_bypass_unknown_unittest_argument)"
+          },
+          {
+            "line": 970,
+            "text": "2026-12-11T02:42:16.7758998Z test_bypass_working_directory_on_counted_step (tools.test_ci_test_lists.CiTestListGate.test_bypass_working_directory_on_counted_step)"
+          },
+          {
+            "line": 972,
+            "text": "2026-12-11T02:42:16.7790572Z test_bypass_working_directory_on_tools_job (tools.test_ci_test_lists.CiTestListGate.test_bypass_working_directory_on_tools_job)"
+          },
+          {
+            "line": 974,
+            "text": "2026-12-11T02:42:16.7819729Z test_conditional_cargo_test_step_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_cargo_test_step_is_rejected)"
+          },
+          {
+            "line": 976,
+            "text": "2026-12-11T02:42:16.7835436Z test_conditional_job_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_job_is_rejected)"
+          },
+          {
+            "line": 978,
+            "text": "2026-12-11T02:42:16.7865623Z test_conditional_unittest_step_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_conditional_unittest_step_is_rejected)"
+          },
+          {
+            "line": 980,
+            "text": "2026-12-11T02:42:16.7897408Z test_duplicate_entry_in_one_list_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_entry_in_one_list_fails)"
+          },
+          {
+            "line": 982,
+            "text": "2026-12-11T02:42:16.7933011Z test_duplicate_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_duplicate_tool_test_fails)"
+          },
+          {
+            "line": 984,
+            "text": "2026-12-11T02:42:16.7968566Z test_echoed_collect_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_collect_command_is_rejected)"
+          },
+          {
+            "line": 986,
+            "text": "2026-12-11T02:42:16.7986991Z test_echoed_pytest_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_pytest_command_is_rejected)"
+          },
+          {
+            "line": 988,
+            "text": "2026-12-11T02:42:16.8021109Z test_echoed_unittest_command_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_echoed_unittest_command_is_rejected)"
+          },
+          {
+            "line": 990,
+            "text": "2026-12-11T02:42:16.8052100Z test_fixture_passes (tools.test_ci_test_lists.CiTestListGate.test_fixture_passes)"
+          },
+          {
+            "line": 992,
+            "text": "2026-12-11T02:42:16.8086980Z test_missing_collect_step_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_collect_step_fails)"
+          },
+          {
+            "line": 994,
+            "text": "2026-12-11T02:42:16.8108973Z test_missing_job_fails (tools.test_ci_test_lists.CiTestListGate.test_missing_job_fails)"
+          },
+          {
+            "line": 996,
+            "text": "2026-12-11T02:42:16.8131107Z test_pytest_step_allowed_to_fail_is_rejected (tools.test_ci_test_lists.CiTestListGate.test_pytest_step_allowed_to_fail_is_rejected)"
+          },
+          {
+            "line": 998,
+            "text": "2026-12-11T02:42:16.8164776Z test_r1_unlisted_rust_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r1_unlisted_rust_test_fails)"
+          },
+          {
+            "line": 1000,
+            "text": "2026-12-11T02:42:16.8202035Z test_r2_plain_test_in_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_plain_test_in_internals_fails)"
+          },
+          {
+            "line": 1002,
+            "text": "2026-12-11T02:42:16.8239349Z test_r2_required_features_test_outside_internals_fails (tools.test_ci_test_lists.CiTestListGate.test_r2_required_features_test_outside_internals_fails)"
+          },
+          {
+            "line": 1004,
+            "text": "2026-12-11T02:42:16.8274935Z test_r3_run_and_collect_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r3_run_and_collect_lists_differ)"
+          },
+          {
+            "line": 1006,
+            "text": "2026-12-11T02:42:16.8309893Z test_r4_coverage_lists_differ (tools.test_ci_test_lists.CiTestListGate.test_r4_coverage_lists_differ)"
+          },
+          {
+            "line": 1008,
+            "text": "2026-12-11T02:42:16.8346390Z test_r5_local_only_entry_in_ci (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_in_ci)"
+          },
+          {
+            "line": 1010,
+            "text": "2026-12-11T02:42:16.8383026Z test_r5_local_only_entry_missing (tools.test_ci_test_lists.CiTestListGate.test_r5_local_only_entry_missing)"
+          },
+          {
+            "line": 1012,
+            "text": "2026-12-11T02:42:16.8419322Z test_r6_unlisted_tool_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r6_unlisted_tool_test_fails)"
+          },
+          {
+            "line": 1014,
+            "text": "2026-12-11T02:42:16.8454873Z test_r7_unlisted_python_test_fails (tools.test_ci_test_lists.CiTestListGate.test_r7_unlisted_python_test_fails)"
+          },
+          {
+            "line": 1016,
+            "text": "2026-12-11T02:42:16.8489585Z test_real_ci_yml_passes (tools.test_ci_test_lists.CiTestListGate.test_real_ci_yml_passes)"
+          },
+          {
+            "line": 1055,
+            "text": "2026-12-11T02:42:17.5860418Z ##[group]Run python tools/redact_paths.py --check --strict docs"
+          },
+          {
+            "line": 1056,
+            "text": "2026-12-11T02:42:17.5860951Z python tools/redact_paths.py --check --strict docs"
+          },
+          {
+            "line": 1069,
+            "text": "2026-12-11T02:42:37.5994533Z clean"
+          },
+          {
+            "line": 1070,
+            "text": "2026-12-11T02:42:37.6065791Z ##[group]Run python tools/doc_pairs.py --check"
+          },
+          {
+            "line": 1071,
+            "text": "2026-12-11T02:42:37.6066076Z python tools/doc_pairs.py --check"
+          },
+          {
+            "line": 1085,
+            "text": "2026-12-11T02:42:37.6315070Z ##[group]Run python tools/ci_test_lists.py --check"
+          },
+          {
+            "line": 1086,
+            "text": "2026-12-11T02:42:37.6315346Z python tools/ci_test_lists.py --check"
+          },
+          {
+            "line": 1099,
+            "text": "2026-12-11T02:42:37.6776951Z ci_test_lists: ok"
+          }
+        ]
+      },
+      {
+        "id": "149697312015",
+        "name": "test (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:46Z",
+        "end": "2026-12-11T02:44:47Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312015.log",
+        "matches": [
+          {
+            "line": 125,
+            "text": "2026-12-11T02:41:51.3013843Z ##[group]Run echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 126,
+            "text": "2026-12-11T02:41:51.3014678Z echo \"REQUIRE_NEON=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 137,
+            "text": "2026-12-11T02:41:51.3356376Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 163,
+            "text": "2026-12-11T02:41:51.3544679Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 173,
+            "text": "2026-12-11T02:41:51.3702941Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 185,
+            "text": "2026-12-11T02:41:51.3841573Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 216,
+            "text": "2026-12-11T02:41:51.4000508Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 237,
+            "text": "2026-12-11T02:41:54.9482728Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 255,
+            "text": "2026-12-11T02:41:54.9716852Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 268,
+            "text": "2026-12-11T02:41:55.0534943Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 280,
+            "text": "2026-12-11T02:41:55.0634938Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 300,
+            "text": "2026-12-11T02:41:55.0745223Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 316,
+            "text": "2026-12-11T02:41:55.1082013Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 329,
+            "text": "2026-12-11T02:41:55.1303548Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 359,
+            "text": "2026-12-11T02:41:55.1725361Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 407,
+            "text": "2026-12-11T02:41:58.7753836Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 418,
+            "text": "2026-12-11T02:41:59.8462016Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 425,
+            "text": "2026-12-11T02:42:00.8579941Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 432,
+            "text": "2026-12-11T02:42:06.6420817Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 438,
+            "text": "2026-12-11T02:42:06.7077604Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 445,
+            "text": "2026-12-11T02:42:08.3810549Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 659,
+            "text": "2026-12-11T02:42:55.9199682Z test result: ok. 202 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.95s"
+          },
+          {
+            "line": 666,
+            "text": "2026-12-11T02:42:55.9300907Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 679,
+            "text": "2026-12-11T02:42:56.0392615Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 720,
+            "text": "2026-12-11T02:42:59.8466006Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.27s"
+          },
+          {
+            "line": 727,
+            "text": "2026-12-11T02:42:59.8569485Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 768,
+            "text": "2026-12-11T02:43:03.2974280Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s"
+          },
+          {
+            "line": 776,
+            "text": "2026-12-11T02:43:03.3078843Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 789,
+            "text": "2026-12-11T02:43:04.8638615Z ##[group]Run python ../tools/public_api.py --check"
+          },
+          {
+            "line": 790,
+            "text": "2026-12-11T02:43:04.8639066Z python ../tools/public_api.py --check"
+          },
+          {
+            "line": 794,
+            "text": "2026-12-11T02:43:04.8659807Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 800,
+            "text": "2026-12-11T02:43:05.1875711Z public_api: ok (299 lines)"
+          },
+          {
+            "line": 806,
+            "text": "2026-12-11T02:43:05.1996211Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 824,
+            "text": "2026-12-11T02:43:06.9053226Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"neon\", \"neon mosqito_tail\"]"
+          },
+          {
+            "line": 826,
+            "text": "2026-12-11T02:43:06.9054259Z sharpness hash gate: asserted [\"scalar\", \"neon\"]"
+          },
+          {
+            "line": 828,
+            "text": "2026-12-11T02:43:06.9054779Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s"
+          },
+          {
+            "line": 835,
+            "text": "2026-12-11T02:43:06.9139582Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 848,
+            "text": "2026-12-11T02:43:07.0112225Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 870,
+            "text": "2026-12-11T02:43:09.2704380Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s"
+          },
+          {
+            "line": 880,
+            "text": "2026-12-11T02:43:12.0505178Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.78s"
+          },
+          {
+            "line": 889,
+            "text": "2026-12-11T02:43:12.0877814Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+          },
+          {
+            "line": 901,
+            "text": "2026-12-11T02:43:14.7883744Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s"
+          },
+          {
+            "line": 914,
+            "text": "2026-12-11T02:43:44.5118537Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.72s"
+          },
+          {
+            "line": 923,
+            "text": "2026-12-11T02:43:45.6616453Z test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.15s"
+          },
+          {
+            "line": 930,
+            "text": "2026-12-11T02:43:47.8536267Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.19s"
+          },
+          {
+            "line": 938,
+            "text": "2026-12-11T02:43:47.8552569Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 945,
+            "text": "2026-12-11T02:43:48.5085842Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s"
+          },
+          {
+            "line": 952,
+            "text": "2026-12-11T02:43:49.1203596Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s"
+          },
+          {
+            "line": 959,
+            "text": "2026-12-11T02:43:49.7600730Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s"
+          },
+          {
+            "line": 966,
+            "text": "2026-12-11T02:44:25.3105146Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.55s"
+          },
+          {
+            "line": 973,
+            "text": "2026-12-11T02:44:25.3198216Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 981,
+            "text": "2026-12-11T02:44:25.4406610Z ##[group]Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 982,
+            "text": "2026-12-11T02:44:25.4408475Z cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 986,
+            "text": "2026-12-11T02:44:25.4428682Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1018,
+            "text": "2026-12-11T02:44:26.5952764Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+          },
+          {
+            "line": 1025,
+            "text": "2026-12-11T02:44:31.9670079Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.37s"
+          },
+          {
+            "line": 1037,
+            "text": "2026-12-11T02:44:32.8474720Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s"
+          },
+          {
+            "line": 1044,
+            "text": "2026-12-11T02:44:32.8498995Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1046,
+            "text": "2026-12-11T02:44:32.8501421Z      Running tests/simd_parity.rs (/home/runner/work/soneflow-rs/soneflow-rs/target/debug/build/soneflow/2289e09edc73d613/out/simd_parity-2289e09edc73d613)"
+          },
+          {
+            "line": 1056,
+            "text": "2026-12-11T02:44:37.3374532Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.49s"
+          },
+          {
+            "line": 1072,
+            "text": "2026-12-11T02:44:41.1874903Z test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.85s"
+          },
+          {
+            "line": 1079,
+            "text": "2026-12-11T02:44:41.7379243Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s"
+          },
+          {
+            "line": 1088,
+            "text": "2026-12-11T02:44:41.7522760Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+          },
+          {
+            "line": 1090,
+            "text": "2026-12-11T02:44:41.7587054Z ##[group]Run python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform ubuntu-24.04-arm --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1091,
+            "text": "2026-12-11T02:44:41.7589993Z python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform ubuntu-24.04-arm --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1095,
+            "text": "2026-12-11T02:44:41.7611139Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1108,
+            "text": "2026-12-11T02:44:41.8835518Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1138,
+            "text": "2026-12-11T02:44:42.5376208Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1145,
+            "text": "2026-12-11T02:44:42.5452483Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1163,
+            "text": "2026-12-11T02:44:42.9046512Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1170,
+            "text": "2026-12-11T02:44:42.9126777Z   REQUIRE_NEON: 1"
+          },
+          {
+            "line": 1180,
+            "text": "2026-12-11T02:44:43.6208387Z py-contract [auto]: n=0x0903a8cd5d00e13d time=0xf076bcb342595537 frames=500"
+          },
+          {
+            "line": 1181,
+            "text": "2026-12-11T02:44:43.6208912Z py-contract [auto] mosqito_tail: n=0xd6208c5d3656eecb time=0xf076bcb342595537"
+          },
+          {
+            "line": 1182,
+            "text": "2026-12-11T02:44:43.6209473Z py-contract [auto] sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b"
+          },
+          {
+            "line": 1183,
+            "text": "2026-12-11T02:44:44.1356650Z py-contract [scalar]: n=0xe620694f2130d45b time=0xf076bcb342595537 frames=500"
+          },
+          {
+            "line": 1184,
+            "text": "2026-12-11T02:44:44.1357195Z py-contract [scalar] mosqito_tail: n=0xe234c0d052d7e3bd time=0xf076bcb342595537"
+          },
+          {
+            "line": 1185,
+            "text": "2026-12-11T02:44:44.1357899Z py-contract [scalar] sharpness: st=0x53172cb2126f1a2a tv=0x61a606992b5baf90 tv_tail=0x930c85e500fee486"
+          },
+          {
+            "line": 1188,
+            "text": "2026-12-11T02:44:44.1358797Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.17s"
+          },
+          {
+            "line": 1200,
+            "text": "2026-12-11T02:44:44.1440104Z   REQUIRE_NEON: 1"
+          }
+        ]
+      },
+      {
+        "id": "149697312025",
+        "name": "ffi (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:44Z",
+        "end": "2026-12-11T02:42:03Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312025.log",
+        "matches": [
+          {
+            "line": 387,
+            "text": "2026-12-11T02:41:52.4793842Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 388,
+            "text": "2026-12-11T02:41:53.4376057Z     Checking soneflow-ffi v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi)"
+          },
+          {
+            "line": 406,
+            "text": "2026-12-11T02:41:55.2121081Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 429,
+            "text": "2026-12-11T02:41:55.6505075Z test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s"
+          },
+          {
+            "line": 441,
+            "text": "2026-12-11T02:41:55.7000690Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+          },
+          {
+            "line": 453,
+            "text": "2026-12-11T02:41:58.4345496Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.73s"
+          },
+          {
+            "line": 459,
+            "text": "2026-12-11T02:41:58.5705423Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          }
+        ]
+      },
+      {
+        "id": "149697312038",
+        "name": "test (windows-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:43Z",
+        "end": "2026-12-11T02:45:19Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312038.log",
+        "matches": [
+          {
+            "line": 184,
+            "text": "2026-12-11T02:41:54.8479507Z ##[group]Run echo \"REQUIRE_AVX2=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 185,
+            "text": "2026-12-11T02:41:54.8479953Z echo \"REQUIRE_AVX2=1\" >> \"$GITHUB_ENV\""
+          },
+          {
+            "line": 196,
+            "text": "2026-12-11T02:41:55.0549664Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 222,
+            "text": "2026-12-11T02:41:55.0809946Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 232,
+            "text": "2026-12-11T02:41:55.1422095Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 247,
+            "text": "2026-12-11T02:41:55.1990007Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 276,
+            "text": "2026-12-11T02:41:55.2895516Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 297,
+            "text": "2026-12-11T02:41:59.7953139Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 315,
+            "text": "2026-12-11T02:41:59.9171195Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 328,
+            "text": "2026-12-11T02:42:00.8455621Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 340,
+            "text": "2026-12-11T02:42:00.9032588Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 360,
+            "text": "2026-12-11T02:42:00.9589918Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 376,
+            "text": "2026-12-11T02:42:01.1907931Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 389,
+            "text": "2026-12-11T02:42:01.3179819Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 419,
+            "text": "2026-12-11T02:42:01.4346564Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 468,
+            "text": "2026-12-11T02:42:12.0056058Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 479,
+            "text": "2026-12-11T02:42:14.7660806Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 486,
+            "text": "2026-12-11T02:42:21.9898443Z     Checking soneflow v0.5.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow)"
+          },
+          {
+            "line": 493,
+            "text": "2026-12-11T02:42:32.2428047Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 499,
+            "text": "2026-12-11T02:42:32.7530892Z     Checking soneflow v0.5.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow)"
+          },
+          {
+            "line": 506,
+            "text": "2026-12-11T02:42:35.5970008Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 719,
+            "text": "2026-12-11T02:43:27.3333274Z test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.32s"
+          },
+          {
+            "line": 726,
+            "text": "2026-12-11T02:43:27.4615926Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 739,
+            "text": "2026-12-11T02:43:29.3018742Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 780,
+            "text": "2026-12-11T02:43:35.4620150Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.49s"
+          },
+          {
+            "line": 787,
+            "text": "2026-12-11T02:43:35.5981429Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 828,
+            "text": "2026-12-11T02:43:41.4648460Z test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.55s"
+          },
+          {
+            "line": 836,
+            "text": "2026-12-11T02:43:41.6016781Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 849,
+            "text": "2026-12-11T02:43:44.2943061Z ##[group]Run python ../tools/public_api.py --check"
+          },
+          {
+            "line": 850,
+            "text": "2026-12-11T02:43:44.2943522Z python ../tools/public_api.py --check"
+          },
+          {
+            "line": 854,
+            "text": "2026-12-11T02:43:44.3012558Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 860,
+            "text": "2026-12-11T02:43:45.2058997Z public_api: ok (299 lines)"
+          },
+          {
+            "line": 866,
+            "text": "2026-12-11T02:43:45.3382606Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 883,
+            "text": "2026-12-11T02:43:47.1749607Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)"
+          },
+          {
+            "line": 886,
+            "text": "2026-12-11T02:43:47.1751650Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s"
+          },
+          {
+            "line": 893,
+            "text": "2026-12-11T02:43:47.3039730Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 906,
+            "text": "2026-12-11T02:43:47.9587751Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 928,
+            "text": "2026-12-11T02:43:51.5197779Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s"
+          },
+          {
+            "line": 937,
+            "text": "2026-12-11T02:43:54.9539933Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.42s"
+          },
+          {
+            "line": 946,
+            "text": "2026-12-11T02:43:54.9960969Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+          },
+          {
+            "line": 958,
+            "text": "2026-12-11T02:43:57.0435134Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s"
+          },
+          {
+            "line": 971,
+            "text": "2026-12-11T02:44:24.4827856Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.43s"
+          },
+          {
+            "line": 979,
+            "text": "2026-12-11T02:44:24.4963996Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 986,
+            "text": "2026-12-11T02:44:26.3417154Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.83s"
+          },
+          {
+            "line": 994,
+            "text": "2026-12-11T02:44:26.3549103Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1001,
+            "text": "2026-12-11T02:44:26.8060344Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s"
+          },
+          {
+            "line": 1008,
+            "text": "2026-12-11T02:44:27.2874554Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s"
+          },
+          {
+            "line": 1015,
+            "text": "2026-12-11T02:44:27.7231931Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s"
+          },
+          {
+            "line": 1022,
+            "text": "2026-12-11T02:44:55.0308900Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.30s"
+          },
+          {
+            "line": 1029,
+            "text": "2026-12-11T02:44:55.1514273Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1037,
+            "text": "2026-12-11T02:44:55.9767700Z ##[group]Run cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1038,
+            "text": "2026-12-11T02:44:55.9769341Z cargo test --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1042,
+            "text": "2026-12-11T02:44:55.9842631Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1074,
+            "text": "2026-12-11T02:44:58.3944007Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+          },
+          {
+            "line": 1081,
+            "text": "2026-12-11T02:45:02.7540529Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.35s"
+          },
+          {
+            "line": 1093,
+            "text": "2026-12-11T02:45:03.4312918Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s"
+          },
+          {
+            "line": 1100,
+            "text": "2026-12-11T02:45:03.4443345Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1102,
+            "text": "2026-12-11T02:45:03.4459215Z      Running tests\\simd_parity.rs (D:\\a\\soneflow-rs\\soneflow-rs\\target\\debug\\build\\soneflow/4e92c6d2f9846e41\\out\\simd_parity-4e92c6d2f9846e41.exe)"
+          },
+          {
+            "line": 1112,
+            "text": "2026-12-11T02:45:06.6649680Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.21s"
+          },
+          {
+            "line": 1129,
+            "text": "2026-12-11T02:45:10.2329485Z test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.56s"
+          },
+          {
+            "line": 1136,
+            "text": "2026-12-11T02:45:10.5896874Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s"
+          },
+          {
+            "line": 1145,
+            "text": "2026-12-11T02:45:10.6111448Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+          },
+          {
+            "line": 1147,
+            "text": "2026-12-11T02:45:10.7279304Z ##[group]Run python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform windows-latest --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1148,
+            "text": "2026-12-11T02:45:10.7281678Z python ../tools/list_tests.py rust --out ../test-lists/internals.jsonl --platform windows-latest --step internals -- --features internals --test core_characterization --test determinism --test low_freq_correction --test main_loudness_rounding --test simd_parity --test stream_contract --test stream_scalar --test zup_eps"
+          },
+          {
+            "line": 1152,
+            "text": "2026-12-11T02:45:10.7354777Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1165,
+            "text": "2026-12-11T02:45:11.5646915Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1195,
+            "text": "2026-12-11T02:45:12.6596624Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.01s"
+          },
+          {
+            "line": 1202,
+            "text": "2026-12-11T02:45:12.7949484Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1220,
+            "text": "2026-12-11T02:45:13.6422895Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1232,
+            "text": "2026-12-11T02:45:13.7701265Z   REQUIRE_AVX2: 1"
+          }
+        ]
+      },
+      {
+        "id": "149697312053",
+        "name": "py (ubuntu-24.04-arm)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:45Z",
+        "end": "2026-12-11T02:42:25Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312053.log",
+        "matches": [
+          {
+            "line": 310,
+            "text": "2026-12-11T02:41:51.8870653Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+          },
+          {
+            "line": 436,
+            "text": "2026-12-11T02:41:57.0660993Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 437,
+            "text": "2026-12-11T02:42:00.8133539Z     Checking soneflow-py v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-py)"
+          },
+          {
+            "line": 606,
+            "text": "2026-12-11T02:42:19.0971454Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'aarch64'))"
+          },
+          {
+            "line": 609,
+            "text": "2026-12-11T02:42:19.0973245Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'aarch64'))"
+          },
+          {
+            "line": 610,
+            "text": "2026-12-11T02:42:19.0973754Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'aarch64'))"
+          },
+          {
+            "line": 613,
+            "text": "2026-12-11T02:42:19.0975242Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'aarch64'))"
+          }
+        ]
+      },
+      {
+        "id": "149697312054",
+        "name": "msrv (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:42Z",
+        "end": "2026-12-11T02:42:01Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312054.log",
+        "matches": [
+          {
+            "line": 33,
+            "text": "2026-12-11T02:41:44.0226157Z Download action repository 'dtolnay/rust-toolchain@1.88.0' (SHA:b0370f15e7a32973a9170f1a645263f87c5f1d19)"
+          },
+          {
+            "line": 123,
+            "text": "2026-12-11T02:41:47.1585199Z ##[group]Run dtolnay/rust-toolchain@1.88.0"
+          },
+          {
+            "line": 149,
+            "text": "2026-12-11T02:41:47.1699629Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 171,
+            "text": "2026-12-11T02:41:47.1949924Z ##[start-action display=rustup toolchain install 1.88.0;id=__dtolnay_rust-toolchain.__run_4]"
+          },
+          {
+            "line": 196,
+            "text": "2026-12-11T02:41:47.1986625Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 201,
+            "text": "2026-12-11T02:41:47.2457540Z info: syncing channel updates for 1.88.0-x86_64-unknown-linux-gnu"
+          },
+          {
+            "line": 202,
+            "text": "2026-12-11T02:41:47.5178797Z info: latest update on 2025-06-26 for version 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 205,
+            "text": "2026-12-11T02:41:53.2566336Z   1.88.0-x86_64-unknown-linux-gnu installed - rustc 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 208,
+            "text": "2026-12-11T02:41:53.2810844Z ##[start-action display=rustup default 1.88.0;id=__dtolnay_rust-toolchain.__run_5]"
+          },
+          {
+            "line": 214,
+            "text": "2026-12-11T02:41:53.2849181Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 216,
+            "text": "2026-12-11T02:41:53.2922151Z info: using existing install for 1.88.0-x86_64-unknown-linux-gnu"
+          },
+          {
+            "line": 217,
+            "text": "2026-12-11T02:41:53.2928903Z info: default toolchain set to 1.88.0-x86_64-unknown-linux-gnu"
+          },
+          {
+            "line": 219,
+            "text": "2026-12-11T02:41:53.2984987Z   1.88.0-x86_64-unknown-linux-gnu unchanged - rustc 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 230,
+            "text": "2026-12-11T02:41:53.3034697Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 271,
+            "text": "2026-12-11T02:41:53.3493733Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 285,
+            "text": "2026-12-11T02:41:53.3755030Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 288,
+            "text": "2026-12-11T02:41:53.3884596Z ##[start-action display=rustc +1.88.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]"
+          },
+          {
+            "line": 296,
+            "text": "2026-12-11T02:41:53.3917907Z   toolchain: 1.88.0"
+          },
+          {
+            "line": 298,
+            "text": "2026-12-11T02:41:53.4031891Z rustc 1.88.0 (6b00bc388 2025-06-23)"
+          },
+          {
+            "line": 303,
+            "text": "2026-12-11T02:41:53.4033256Z release: 1.88.0"
+          },
+          {
+            "line": 346,
+            "text": "2026-12-11T02:41:54.2008711Z     - 1.88.0 x86_64-unknown-linux-gnu 6b00bc3880198600130e1cf62b8f8a93494488cc"
+          },
+          {
+            "line": 382,
+            "text": "2026-12-11T02:41:56.1249814Z ##[group]Run cargo check --workspace --all-targets --locked"
+          },
+          {
+            "line": 383,
+            "text": "2026-12-11T02:41:56.1250066Z cargo check --workspace --all-targets --locked"
+          },
+          {
+            "line": 398,
+            "text": "2026-12-11T02:41:56.4950260Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 399,
+            "text": "2026-12-11T02:41:56.7751942Z     Checking soneflow-ffi v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-ffi)"
+          },
+          {
+            "line": 400,
+            "text": "2026-12-11T02:41:57.0041625Z     Checking soneflow-py v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-py)"
+          },
+          {
+            "line": 402,
+            "text": "2026-12-11T02:41:57.5132066Z ##[group]Run cargo check -p soneflow --all-targets --features internals --locked"
+          },
+          {
+            "line": 403,
+            "text": "2026-12-11T02:41:57.5132390Z cargo check -p soneflow --all-targets --features internals --locked"
+          },
+          {
+            "line": 417,
+            "text": "2026-12-11T02:41:57.5581715Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          }
+        ]
+      },
+      {
+        "id": "149697312058",
+        "name": "py (windows-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:42Z",
+        "end": "2026-12-11T02:43:01Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312058.log",
+        "matches": [
+          {
+            "line": 487,
+            "text": "2026-12-11T02:42:13.6113498Z     Checking soneflow v0.5.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow)"
+          },
+          {
+            "line": 488,
+            "text": "2026-12-11T02:42:20.7718411Z     Checking soneflow-py v0.5.0 (D:\\a\\soneflow-rs\\soneflow-rs\\soneflow-py)"
+          },
+          {
+            "line": 654,
+            "text": "2026-12-11T02:42:56.5431193Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+          },
+          {
+            "line": 657,
+            "text": "2026-12-11T02:42:56.5433263Z py-contract mosqito_tail: n=0x4ade9d8c8bd57bfd (dump only, not asserted, on ('win32', 'x86_64'))"
+          },
+          {
+            "line": 658,
+            "text": "2026-12-11T02:42:56.5433710Z py-contract zero: n=0xf717d6c84ddff9db (dump only, not asserted, on ('win32', 'x86_64'))"
+          },
+          {
+            "line": 661,
+            "text": "2026-12-11T02:42:56.5434935Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x7a7fe9f871202ba8 tv_tail=0x90044d44db50fb92 (dump only, not asserted, on ('win32', 'x86_64'))"
+          }
+        ]
+      },
+      {
+        "id": "149697312112",
+        "name": "py (ubuntu-latest)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:42Z",
+        "end": "2026-12-11T02:42:26Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312112.log",
+        "matches": [
+          {
+            "line": 435,
+            "text": "2026-12-11T02:41:52.6630159Z     Checking soneflow v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow)"
+          },
+          {
+            "line": 436,
+            "text": "2026-12-11T02:41:58.4552760Z     Checking soneflow-py v0.5.0 (/home/runner/work/soneflow-rs/soneflow-rs/soneflow-py)"
+          },
+          {
+            "line": 605,
+            "text": "2026-12-11T02:42:21.9980008Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+          },
+          {
+            "line": 608,
+            "text": "2026-12-11T02:42:21.9982831Z py-contract mosqito_tail: n=0xd6208c5d3656eecb (asserted on ('linux', 'x86_64'))"
+          },
+          {
+            "line": 609,
+            "text": "2026-12-11T02:42:21.9983559Z py-contract zero: n=0x0903a8cd5d00e13d (asserted on ('linux', 'x86_64'))"
+          },
+          {
+            "line": 612,
+            "text": "2026-12-11T02:42:21.9986083Z py-contract sharpness: st=0x53172cb2126f1a2a tv=0x0f4f4b11b38c76cc tv_tail=0xbafea9a5fe24ca9b (asserted on ('linux', 'x86_64'))"
+          }
+        ]
+      },
+      {
+        "id": "149697312146",
+        "name": "ffi (macos-15)",
+        "conclusion": "success",
+        "start": "2026-12-11T02:41:45Z",
+        "end": "2026-12-11T02:42:22Z",
+        "source": "inputs/ci/c2-48700122204/job-149697312146.log",
+        "matches": [
+          {
+            "line": 149,
+            "text": "2026-12-11T02:41:54.4178850Z with:"
+          },
+          {
+            "line": 412,
+            "text": "2026-12-11T02:41:59.2514910Z     Checking soneflow v0.5.0 (<CI_MAC_WORKSPACE>/soneflow)"
+          },
+          {
+            "line": 413,
+            "text": "2026-12-11T02:42:00.6870300Z     Checking soneflow-ffi v0.5.0 (<CI_MAC_WORKSPACE>/soneflow-ffi)"
+          },
+          {
+            "line": 432,
+            "text": "2026-12-11T02:42:06.8712390Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 455,
+            "text": "2026-12-11T02:42:07.6760070Z test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s"
+          },
+          {
+            "line": 467,
+            "text": "2026-12-11T02:42:07.7922590Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+          },
+          {
+            "line": 479,
+            "text": "2026-12-11T02:42:11.9817710Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.24s"
+          },
+          {
+            "line": 484,
+            "text": "2026-12-11T02:42:12.0773440Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          }
+        ]
+      },
+      {
+        "id": "149698283644",
+        "name": "arch",
+        "conclusion": "success",
+        "start": "2026-12-11T02:43:56Z",
+        "end": "2026-12-11T02:45:25Z",
+        "source": "inputs/ci/c2-48700122204/job-149698283644.log",
+        "matches": [
+          {
+            "line": 57,
+            "text": "2026-12-11T02:43:58.8854311Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 134,
+            "text": "2026-12-11T02:44:00.6997634Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 160,
+            "text": "2026-12-11T02:44:00.7183922Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 170,
+            "text": "2026-12-11T02:44:00.7387540Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 182,
+            "text": "2026-12-11T02:44:00.7574197Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 213,
+            "text": "2026-12-11T02:44:00.7747949Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 233,
+            "text": "2026-12-11T02:44:04.2069579Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 251,
+            "text": "2026-12-11T02:44:04.2334960Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 264,
+            "text": "2026-12-11T02:44:04.2771793Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 276,
+            "text": "2026-12-11T02:44:04.2879774Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 296,
+            "text": "2026-12-11T02:44:04.2992082Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 312,
+            "text": "2026-12-11T02:44:04.3367724Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 325,
+            "text": "2026-12-11T02:44:04.3612333Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 355,
+            "text": "2026-12-11T02:44:04.3942721Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 405,
+            "text": "2026-12-11T02:44:07.0395012Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 442,
+            "text": "2026-12-11T02:44:07.0430162Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 492,
+            "text": "2026-12-11T02:44:08.7701689Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 506,
+            "text": "2026-12-11T02:44:08.9434159Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 550,
+            "text": "2026-12-11T02:44:10.5566838Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 568,
+            "text": "2026-12-11T02:44:10.9714701Z   --test py_contract_dump --test sharpness --test simd_dispatch --test simd_parity \\"
+          },
+          {
+            "line": 579,
+            "text": "2026-12-11T02:44:10.9754203Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 800,
+            "text": "2026-12-11T02:44:44.4167620Z test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.10s"
+          },
+          {
+            "line": 816,
+            "text": "2026-12-11T02:44:44.9798783Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s"
+          },
+          {
+            "line": 842,
+            "text": "2026-12-11T02:44:45.0462691Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+          },
+          {
+            "line": 849,
+            "text": "2026-12-11T02:44:52.4662444Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.42s"
+          },
+          {
+            "line": 858,
+            "text": "2026-12-11T02:44:52.8889800Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s"
+          },
+          {
+            "line": 867,
+            "text": "2026-12-11T02:44:52.9101652Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+          },
+          {
+            "line": 879,
+            "text": "2026-12-11T02:44:53.2276302Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s"
+          },
+          {
+            "line": 886,
+            "text": "2026-12-11T02:44:53.2303005Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 898,
+            "text": "2026-12-11T02:44:54.8950143Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s"
+          },
+          {
+            "line": 911,
+            "text": "2026-12-11T02:44:57.8041253Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.91s"
+          },
+          {
+            "line": 920,
+            "text": "2026-12-11T02:44:57.8073060Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 926,
+            "text": "2026-12-11T02:44:59.9475345Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.14s"
+          },
+          {
+            "line": 934,
+            "text": "2026-12-11T02:44:59.9498218Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 936,
+            "text": "2026-12-11T02:44:59.9501601Z      Running tests/simd_parity.rs (target/llvm-cov-target/release/build/soneflow/6c17ed774bd51afe/out/simd_parity-6c17ed774bd51afe)"
+          },
+          {
+            "line": 946,
+            "text": "2026-12-11T02:45:02.2164260Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.26s"
+          },
+          {
+            "line": 953,
+            "text": "2026-12-11T02:45:02.2593841Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+          },
+          {
+            "line": 970,
+            "text": "2026-12-11T02:45:03.1620330Z test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.90s"
+          },
+          {
+            "line": 977,
+            "text": "2026-12-11T02:45:03.2118744Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+          },
+          {
+            "line": 984,
+            "text": "2026-12-11T02:45:03.2462224Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+          },
+          {
+            "line": 991,
+            "text": "2026-12-11T02:45:03.3652413Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s"
+          },
+          {
+            "line": 998,
+            "text": "2026-12-11T02:45:09.2295413Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.86s"
+          },
+          {
+            "line": 1007,
+            "text": "2026-12-11T02:45:09.2388495Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+          },
+          {
+            "line": 1021,
+            "text": "2026-12-11T02:45:11.2811152Z hash gate: asserted [\"scalar\", \"scalar mosqito_tail\", \"avx2\", \"avx2 mosqito_tail\"]"
+          },
+          {
+            "line": 1022,
+            "text": "2026-12-11T02:45:11.2812204Z sharpness hash gate: asserted [\"scalar\", \"avx2\"]"
+          },
+          {
+            "line": 1025,
+            "text": "2026-12-11T02:45:11.2814017Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s"
+          },
+          {
+            "line": 1052,
+            "text": "2026-12-11T02:45:11.9519016Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1059,
+            "text": "2026-12-11T02:45:11.9624801Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1080,
+            "text": "2026-12-11T02:45:15.6224125Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          },
+          {
+            "line": 1100,
+            "text": "2026-12-11T02:45:15.8561884Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s"
+          },
+          {
+            "line": 1112,
+            "text": "2026-12-11T02:45:15.8937174Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+          },
+          {
+            "line": 1124,
+            "text": "2026-12-11T02:45:18.0347104Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.14s"
+          },
+          {
+            "line": 1136,
+            "text": "2026-12-11T02:45:18.8013434Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1165,
+            "text": "2026-12-11T02:45:19.4037721Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1205,
+            "text": "2026-12-11T02:45:19.5132574Z   REQUIRE_AVX2: 1"
+          },
+          {
+            "line": 1235,
+            "text": "2026-12-11T02:45:20.4658109Z   REQUIRE_AVX2: 1"
+          }
+        ]
+      },
+      {
+        "id": "149698906141",
+        "name": "contracts",
+        "conclusion": "success",
+        "start": "2026-12-11T02:45:22Z",
+        "end": "2026-12-11T02:45:29Z",
+        "source": "inputs/ci/c2-48700122204/job-149698906141.log",
+        "matches": [
+          {
+            "line": 35,
+            "text": "2026-12-11T02:45:24.2123413Z Complete job name: contracts"
+          }
+        ]
+      }
+    ],
+    "job_count": 19,
+    "all_success": true
+  },
+  "workflow_job_count": 19,
+  "workflow_jobs": [
+    "test",
+    "coverage-aarch64",
+    "arch",
+    "semver",
+    "msrv",
+    "tools",
+    "ffi",
+    "py",
+    "contracts"
+  ],
+  "reviews": [
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-acceptance-brief-review-gemini-4-neon.md",
+      "last_line_number": 177,
+      "last_line": "VERDICT: FAIL",
+      "verdicts": [
+        {
+          "line": 76,
+          "text": "  - L206（E5.2）：「`inputs\\reviews\\` 裡五份受審文件（發版計畫、步驟 1a、步驟 1b、步驟 2 交辦檔、本交辦檔）最後一輪的審查檔最後一行是 `VERDICT: PASS`（前幾輪 FAIL 的也附上）；`claude-execution-log.md` 記的受審檔雜湊在審查前後相同。」"
+        },
+        {
+          "line": 177,
+          "text": "VERDICT: FAIL"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-acceptance-brief-review-r2-gemini-4-neon.md",
+      "last_line_number": 77,
+      "last_line": "VERDICT: PASS",
+      "verdicts": [
+        {
+          "line": 77,
+          "text": "VERDICT: PASS"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-brief2-review-gemini-4-neon.md",
+      "last_line_number": 249,
+      "last_line": "VERDICT: FAIL",
+      "verdicts": [
+        {
+          "line": 249,
+          "text": "VERDICT: FAIL"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-brief2-review-r2-gemini-4-neon.md",
+      "last_line_number": 151,
+      "last_line": "VERDICT: PASS",
+      "verdicts": [
+        {
+          "line": 151,
+          "text": "VERDICT: PASS"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-plan-review-gemini-4-neon.md",
+      "last_line_number": 173,
+      "last_line": "VERDICT: FAIL",
+      "verdicts": [
+        {
+          "line": 173,
+          "text": "VERDICT: FAIL"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-plan-review-r2-gemini-4-neon.md",
+      "last_line_number": 120,
+      "last_line": "VERDICT: PASS",
+      "verdicts": [
+        {
+          "line": 120,
+          "text": "VERDICT: PASS"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-step1a-review-gemini-4-neon.md",
+      "last_line_number": 71,
+      "last_line": "VERDICT: PASS",
+      "verdicts": [
+        {
+          "line": 71,
+          "text": "VERDICT: PASS"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-step1b-review-gemini-4-neon.md",
+      "last_line_number": 114,
+      "last_line": "VERDICT: FAIL",
+      "verdicts": [
+        {
+          "line": 114,
+          "text": "VERDICT: FAIL"
+        }
+      ]
+    },
+    {
+      "source": "inputs/reviews/2026-12-11-soneflow-0.5.0-step1b-review-r2-gemini-4-neon.md",
+      "last_line_number": 81,
+      "last_line": "VERDICT: PASS",
+      "verdicts": [
+        {
+          "line": 81,
+          "text": "VERDICT: PASS"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+name: compare-mosqito
+
+# Compares a soneflow wheel built from one commit with MoSQITo 1.2.1 on one
+# runner: speed and accuracy of the time-varying loudness, and the accuracy of
+# sharpness. Manual only: it never runs on push or pull_request, and it does
+# not gate anything.
+#
+#   gh workflow run compare-mosqito.yml -f commit=<sha> -f runner=ubuntu-24.04-arm
+#
+# The commit must already be on the remote. It is exported with `git archive`
+# into its own directory; the wheel, the two comparison tools and
+# `tools/requirements.lock` all come from that export, not from the ref the
+# workflow runs on. MoSQITo is downloaded as the 1.2.1 source distribution and
+# installed only if its SHA-256 is the one recorded in the lock file.
+#
+# Both tools generate their signals: nothing under `data/` is read, and
+# `compare_mosqito.py --check-tables` is not run. The three commands are the
+# MoSQITo comparisons of the README's "Reproduce" list, with `--source` added
+# so that the report names the commit:
+#
+#   compare_mosqito.py --iterations <iterations>
+#   compare_mosqito.py --iterations <min(5, iterations)> --nl-init mosqito_tail
+#   compare_sharpness_mosqito.py --out sharpness.json --source <commit>
+#
+# All three always run. The job fails if any of them exits non-zero; their
+# outputs and exit codes are uploaded as an artifact either way.
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit to build the wheel from (7-40 lowercase hex digits)"
+        required: true
+        type: string
+      iterations:
+        description: "Timed iterations of each implementation (1-60)"
+        required: true
+        default: "30"
+        type: string
+      runner:
+        description: "Runner"
+        required: true
+        default: ubuntu-24.04-arm
+        type: choice
+        options:
+          - ubuntu-24.04-arm
+          - macos-15
+          - ubuntu-latest
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: compare (${{ inputs.runner }})
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    env:
+      # Inputs reach the shell through the environment, never by interpolation
+      # into a command line.
+      COMMIT_REF: ${{ inputs.commit }}
+      ITERATIONS: ${{ inputs.iterations }}
+      RUNNER_LABEL: ${{ inputs.runner }}
+      CARGO_TERM_COLOR: never
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          path: src
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: validate inputs
+        run: |
+          set -euo pipefail
+          [[ "$COMMIT_REF" =~ ^[0-9a-f]{7,40}$ ]] || { echo "commit: expected 7-40 lowercase hex digits"; exit 1; }
+          [[ "$ITERATIONS" =~ ^[1-9][0-9]?$ ]] || { echo "iterations: expected 1-60"; exit 1; }
+          [ "$ITERATIONS" -le 60 ] || { echo "iterations: expected 1-60"; exit 1; }
+          sha=$(git -C src rev-parse --verify --quiet "${COMMIT_REF}^{commit}") \
+            || { echo "commit: no such commit on the remote"; exit 1; }
+          tail_iterations=$ITERATIONS
+          if [ "$tail_iterations" -gt 5 ]; then tail_iterations=5; fi
+          echo "COMMIT_SHA=$sha" >> "$GITHUB_ENV"
+          echo "TAIL_ITERATIONS=$tail_iterations" >> "$GITHUB_ENV"
+
+      - name: export the commit
+        run: |
+          set -euo pipefail
+          mkdir -p cm/tree cm/out cm/sdist
+          git -C src -c core.autocrlf=false archive --format=tar "$COMMIT_SHA" | tar -x -C cm/tree
+
+      - name: python environment
+        run: |
+          set -euo pipefail
+          python -m venv cm/venv
+          vp="$PWD/cm/venv/bin/python"
+          "$vp" -m pip install --quiet -c cm/tree/tools/requirements.lock \
+            maturin numpy scipy matplotlib pyuff
+          echo "VP=$vp" >> "$GITHUB_ENV"
+
+      - name: build and install the wheel
+        run: |
+          set -euo pipefail
+          maturin="${VP%/python}/maturin"
+          dist="$PWD/cm/dist"
+          ( cd cm/tree && "$maturin" build --release --locked \
+              -m soneflow-py/Cargo.toml --out "$dist" )
+          ls -l cm/dist
+          "$VP" -m pip install --quiet -c cm/tree/tools/requirements.lock cm/dist/*.whl
+
+      - name: install MoSQITo 1.2.1 from the checked source distribution
+        run: |
+          set -euo pipefail
+          "$VP" -m pip download --quiet --no-deps --no-binary mosqito \
+            --dest cm/sdist mosqito==1.2.1
+          "$VP" - <<'PY'
+          import hashlib
+          import pathlib
+          import re
+
+          lock = pathlib.Path("cm/tree/tools/requirements.lock").read_text(encoding="utf-8")
+          found = re.findall(
+              r"^#\s+mosqito-1\.2\.1\.tar\.gz\s+sha256=([0-9a-f]{64})\s*$", lock, re.MULTILINE)
+          if len(found) != 1:
+              raise SystemExit("expected exactly one mosqito-1.2.1.tar.gz sha256 line "
+                               "in tools/requirements.lock; found %d" % len(found))
+          files = sorted(p.name for p in pathlib.Path("cm/sdist").iterdir())
+          if files != ["mosqito-1.2.1.tar.gz"]:
+              raise SystemExit("expected only mosqito-1.2.1.tar.gz, got %s" % files)
+          got = hashlib.sha256(
+              pathlib.Path("cm/sdist/mosqito-1.2.1.tar.gz").read_bytes()).hexdigest()
+          if got != found[0]:
+              raise SystemExit("mosqito sdist sha256 mismatch:\n  got  %s\n  want %s"
+                               % (got, found[0]))
+          print("mosqito-1.2.1.tar.gz sha256 OK: %s" % got)
+          pathlib.Path("cm/out/mosqito-sdist.txt").write_text(
+              "mosqito-1.2.1.tar.gz sha256=%s (matches tools/requirements.lock)\n" % got,
+              encoding="utf-8")
+          PY
+          "$VP" -m pip install --quiet --no-deps cm/sdist/mosqito-1.2.1.tar.gz
+
+      - name: environment
+        run: |
+          set -euo pipefail
+          {
+            echo "runner label: $RUNNER_LABEL"
+            echo "image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+            echo "workflow ref: $GITHUB_REF @ $GITHUB_SHA"
+            echo "run: $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            echo "commit: $COMMIT_SHA"
+            echo "iterations: $ITERATIONS (mosqito_tail: $TAIL_ITERATIONS)"
+            echo "RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}"
+            echo "--- toolchain"
+            rustc -Vv
+            cargo -V
+            "$VP" -VV
+            echo "--- wheel"
+            ( cd cm/dist && "$VP" -c "import hashlib, pathlib; [print(p.name, 'sha256=' + hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(pathlib.Path('.').iterdir())]" )
+            echo "--- MoSQITo source distribution"
+            cat cm/out/mosqito-sdist.txt
+            echo "--- packages"
+            "$VP" -m pip freeze
+            echo "--- system"
+            uname -a
+            case "$RUNNER_OS" in
+              Linux)
+                lscpu
+                grep MemTotal /proc/meminfo
+                ;;
+              macOS)
+                sw_vers
+                sysctl -n machdep.cpu.brand_string
+                sysctl hw.ncpu hw.memsize
+                ;;
+            esac
+          } 2>&1 | tee cm/out/environment.txt
+          version=$("$VP" -c "import importlib.metadata as m; print(m.version('soneflow'))")
+          want=$("$VP" -c "import tomllib; print(tomllib.load(open('cm/tree/soneflow-py/Cargo.toml', 'rb'))['package']['version'])")
+          {
+            echo "soneflow installed: $version; soneflow-py/Cargo.toml: $want"
+            "$VP" -c "import soneflow; print('soneflow module:', soneflow.__file__)"
+          } 2>&1 | tee -a cm/out/environment.txt
+          [ "$version" = "$want" ] || { echo "the installed soneflow is not the wheel of this commit"; exit 1; }
+
+      - name: compare
+        run: |
+          # The runner starts bash with -e. Turn it off: every command must
+          # run and have its exit code recorded, also after a failure.
+          set +e
+          set -uo pipefail
+          failed=0
+          run() {
+            local name="$1"; shift
+            echo "=== $name: $*"
+            "$@" 2>&1 | tee "cm/out/$name.txt"
+            local code=${PIPESTATUS[0]}
+            echo "$name exit code: $code" | tee -a cm/out/exit-codes.txt
+            if [ "$code" -ne 0 ]; then failed=1; fi
+          }
+          run loudness-zero "$VP" cm/tree/tools/compare_mosqito.py \
+            --iterations "$ITERATIONS"
+          run loudness-mosqito-tail "$VP" cm/tree/tools/compare_mosqito.py \
+            --iterations "$TAIL_ITERATIONS" --nl-init mosqito_tail
+          run sharpness "$VP" cm/tree/tools/compare_sharpness_mosqito.py \
+            --out cm/out/sharpness.json --source "$COMMIT_SHA"
+          exit "$failed"
+
+      - name: summary
+        if: always()
+        run: |
+          set -euo pipefail
+          {
+            echo "# compare-mosqito"
+            for name in environment exit-codes loudness-zero loudness-mosqito-tail sharpness; do
+              if [ -f "cm/out/$name.txt" ]; then
+                echo
+                echo "## $name"
+                echo
+                echo '```'
+                cat "cm/out/$name.txt"
+                echo '```'
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: compare-mosqito-${{ inputs.runner }}-${{ github.run_id }}
+          path: cm/out
+          if-no-files-found: error

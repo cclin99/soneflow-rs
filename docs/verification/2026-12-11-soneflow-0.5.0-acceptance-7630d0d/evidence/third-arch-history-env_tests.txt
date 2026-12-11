@@ -1,0 +1,211 @@
+diff --git a/soneflow/src/zwtv/stream/env_tests.rs b/soneflow/src/zwtv/stream/env_tests.rs
+index ff56f0d..ef172fc 100644
+--- a/soneflow/src/zwtv/stream/env_tests.rs
++++ b/soneflow/src/zwtv/stream/env_tests.rs
+@@ -37,13 +37,13 @@ struct StreamRun {
+ /// `push_with_quality` (round-to-nearest only); otherwise the plain `push`,
+ /// which computes in a directed rounding mode too.
+ #[inline(never)]
+-fn run_stream_in(env: FpEnv, avx2: bool, signal: &[f64], quality: bool) -> StreamRun {
++fn run_stream_in(env: FpEnv, simd: bool, signal: &[f64], quality: bool) -> StreamRun {
+     let cap = ZwtvStream::max_frames_for_chunk(480);
+     let mut out = vec![StreamFrame::default(); cap];
+     let mut records = vec![FrameQualityV1::default(); cap];
+     let mut frames = Vec::new();
+     env.set();
+-    let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++    let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+     test_stream_hooks::reset();
+     env.set();
+     for chunk in signal.chunks(480) {
+@@ -85,28 +85,36 @@ fn flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly() {
+     let _restore = FpEnv::guard();
+     let signal = burst_then_silence();
+     let checked_env = FpEnv::UNQUALIFIED_FLUSH; // FZ and DN
+-    let fast = run_stream_in(FpEnv::FLUSH, false, &signal, true);
+-    let checked = run_stream_in(checked_env, false, &signal, true);
+-    assert_eq!(checked.counts.spec_blocks, 0, "the reference runs checked");
+-    assert_eq!(
+-        checked.counts.env_fallbacks, 20,
+-        "the reference runs checked"
+-    );
+-    assert_eq!(
+-        fast.env_after_pushes,
+-        FpEnv::FLUSH,
+-        "FPCR and FPSR restored"
+-    );
+-    assert_eq!(checked.env_after_pushes, checked_env);
+-    assert_eq!(fast.frames, checked.frames, "frames bit for bit");
+-    assert_eq!(
+-        fast.counts.env_fallbacks, 0,
+-        "FZ = 1 qualifies: no environment fallback"
+-    );
+-    assert_eq!(
+-        fast.counts.spec_blocks, 20,
+-        "one speculative block per push"
+-    );
++    for &simd in fast_path_backends() {
++        let fast = run_stream_in(FpEnv::FLUSH, simd, &signal, true);
++        let checked = run_stream_in(checked_env, simd, &signal, true);
++        assert_eq!(
++            checked.counts.spec_blocks, 0,
++            "the reference runs checked, simd={simd}"
++        );
++        assert_eq!(
++            checked.counts.env_fallbacks, 20,
++            "the reference runs checked, simd={simd}"
++        );
++        assert_eq!(
++            fast.env_after_pushes,
++            FpEnv::FLUSH,
++            "FPCR and FPSR restored, simd={simd}"
++        );
++        assert_eq!(checked.env_after_pushes, checked_env, "simd={simd}");
++        assert_eq!(
++            fast.frames, checked.frames,
++            "frames bit for bit, simd={simd}"
++        );
++        assert_eq!(
++            fast.counts.env_fallbacks, 0,
++            "FZ = 1 qualifies: no environment fallback, simd={simd}"
++        );
++        assert_eq!(
++            fast.counts.spec_blocks, 20,
++            "one speculative block per push, simd={simd}"
++        );
++    }
+ }
+ 
+ /// T4: DN = 1 does not qualify: every push falls back to the checked path,
+@@ -120,23 +128,34 @@ fn default_nan_caller_falls_back_with_unchanged_bits() {
+     let _restore = FpEnv::guard();
+     let signal = burst_then_silence();
+     let dn = FpEnv::UNQUALIFIED_NO_FLUSH; // DN alone
+-    let reference = run_stream_in(FpEnv::DEFAULT, false, &signal, true);
+-    let with_dn = run_stream_in(dn, false, &signal, true);
+-    assert_eq!(with_dn.counts.env_fallbacks, 20, "DN = 1 falls back");
+-    assert_eq!(with_dn.counts.spec_blocks, 0, "DN = 1 never speculates");
+-    assert_eq!(with_dn.frames, reference.frames, "frames bit for bit");
+-    assert_eq!(
+-        with_dn.env_after_pushes, dn,
+-        "DN is still 1 after the calls"
+-    );
+-    assert_eq!(
+-        reference.counts.env_fallbacks, 0,
+-        "the default environment qualifies: no environment fallback"
+-    );
+-    assert_eq!(
+-        reference.counts.spec_blocks, 20,
+-        "one speculative block per push"
+-    );
++    for &simd in fast_path_backends() {
++        let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, true);
++        let with_dn = run_stream_in(dn, simd, &signal, true);
++        assert_eq!(
++            with_dn.counts.env_fallbacks, 20,
++            "DN = 1 falls back, simd={simd}"
++        );
++        assert_eq!(
++            with_dn.counts.spec_blocks, 0,
++            "DN = 1 never speculates, simd={simd}"
++        );
++        assert_eq!(
++            with_dn.frames, reference.frames,
++            "frames bit for bit, simd={simd}"
++        );
++        assert_eq!(
++            with_dn.env_after_pushes, dn,
++            "DN is still 1 after the calls, simd={simd}"
++        );
++        assert_eq!(
++            reference.counts.env_fallbacks, 0,
++            "the default environment qualifies: no environment fallback, simd={simd}"
++        );
++        assert_eq!(
++            reference.counts.spec_blocks, 20,
++            "one speculative block per push, simd={simd}"
++        );
++    }
+ }
+ 
+ /// T5: a directed rounding mode at the call, or at creation, sends every push
+@@ -146,16 +165,16 @@ fn directed_rounding_at_call_or_creation_falls_back() {
+     let _restore = FpEnv::guard();
+     let signal: Vec<f64> = burst_then_silence()[..2_400].to_vec();
+     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
+-    for &avx2 in fast_path_backends() {
++    for &simd in fast_path_backends() {
+         for mode in [Rounding::Down, Rounding::Up, Rounding::TowardZero] {
+             let directed = FpEnv::DEFAULT.rounding(mode);
+-            let called = run_stream_in(directed, avx2, &signal, false);
++            let called = run_stream_in(directed, simd, &signal, false);
+             assert_eq!(called.counts.env_fallbacks, 5, "{mode:?} at the call");
+             assert_eq!(called.counts.spec_blocks, 0, "{mode:?} at the call");
+             assert_eq!(called.env_after_pushes, directed, "{mode:?} restored");
+ 
+             directed.set();
+-            let mut created = ZwtvStream::with_backend(FieldType::Free, avx2);
++            let mut created = ZwtvStream::with_backend(FieldType::Free, simd);
+             test_stream_hooks::reset();
+             FpEnv::DEFAULT.set();
+             for chunk in signal.chunks(480) {
+@@ -181,9 +200,9 @@ fn enabled_trap_falls_back() {
+     let trap = FpEnv::DEFAULT
+         .trap_enabled()
+         .expect("this target lets a test enable a trap");
+-    for &avx2 in fast_path_backends() {
+-        let reference = run_stream_in(FpEnv::DEFAULT, avx2, &signal, false);
+-        let run = run_stream_in(trap, avx2, &signal, false);
++    for &simd in fast_path_backends() {
++        let reference = run_stream_in(FpEnv::DEFAULT, simd, &signal, false);
++        let run = run_stream_in(trap, simd, &signal, false);
+         assert_eq!(run.counts.env_fallbacks, 5, "trap {trap:#x}");
+         assert_eq!(run.counts.spec_blocks, 0, "trap {trap:#x}");
+         assert_eq!(run.env_after_pushes, trap, "trap {trap:#x} restored");
+@@ -220,14 +239,14 @@ fn cold_replay_starts_from_the_block_entry_flags() {
+     let mut signal: Vec<f64> = burst_then_silence()[..480].to_vec();
+     signal[100] = f64::MAX;
+     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(480)];
+-    for &avx2 in fast_path_backends() {
++    for &simd in fast_path_backends() {
+         for entry in [
+             FpEnv::DEFAULT,
+             FpEnv::DEFAULT.sticky_invalid(),
+             FpEnv::FLUSH,
+         ] {
+             FpEnv::DEFAULT.set();
+-            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+             test_stream_hooks::reset();
+             let _ = test_stream_hooks::take_replay_envs();
+             entry.set();
+@@ -239,7 +258,7 @@ fn cold_replay_starts_from_the_block_entry_flags() {
+                 .map(|env| env.status())
+                 .collect();
+             let counts = test_stream_hooks::snapshot();
+-            let label = format!("entry {entry:#x}, avx2={avx2}");
++            let label = format!("entry {entry:#x}, simd={simd}");
+             assert_eq!(after, entry, "push restores the caller ({label})");
+             assert_eq!(
+                 replay_flags,
+@@ -266,17 +285,17 @@ fn cold_replay_in_a_later_block_starts_from_that_block_entry_flags() {
+     let mut signal: Vec<f64> = burst_then_silence()[..960].to_vec();
+     signal[580] = f64::MAX;
+     let mut out = vec![StreamFrame::default(); ZwtvStream::max_frames_for_chunk(960)];
+-    for &avx2 in fast_path_backends() {
++    for &simd in fast_path_backends() {
+         for entry in [
+             FpEnv::DEFAULT,
+             FpEnv::DEFAULT.sticky_invalid(),
+             FpEnv::FLUSH,
+         ] {
+-            let label = format!("entry {entry:#x}, avx2={avx2}");
++            let label = format!("entry {entry:#x}, simd={simd}");
+             assert!(!entry.inexact_flag(), "premise ({label})");
+             assert!(!entry.overflow_flag(), "premise ({label})");
+             FpEnv::DEFAULT.set();
+-            let mut stream = ZwtvStream::with_backend(FieldType::Free, avx2);
++            let mut stream = ZwtvStream::with_backend(FieldType::Free, simd);
+             test_stream_hooks::reset();
+             let _ = test_stream_hooks::take_replay_envs();
+             entry.set();

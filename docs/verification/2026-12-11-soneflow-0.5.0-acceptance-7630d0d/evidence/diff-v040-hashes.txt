@@ -1,0 +1,263 @@
+diff --git a/soneflow-py/tests/test_sharpness.py b/soneflow-py/tests/test_sharpness.py
+index 0f90f16..2b9f4cc 100644
+--- a/soneflow-py/tests/test_sharpness.py
++++ b/soneflow-py/tests/test_sharpness.py
+@@ -19,7 +19,7 @@ FS = 48000.0
+ 
+ # Frozen from the Rust dump, never invented:
+ #   cd soneflow && cargo test --test py_contract_dump -- --ignored --nocapture
+-# prints "py-contract sharpness: st=... tv=... tv_tail=...". Keyed like
++# prints "py-contract [auto] sharpness: st=... tv=... tv_tail=...". Keyed like
+ # N_HASHES in test_smoke.py; a missing key, or HASH_GATE_DUMP_ONLY=1, only
+ # prints the values. Linux values come from the CI dump on each runner; the
+ # Windows value from the local machine that froze the Windows N hashes (CI's
+@@ -29,8 +29,10 @@ S_HASHES = {
+     # x86_64: AVX2 runtime dispatch
+     ("linux", "x86_64"): (0x53172CB2126F1A2A, 0x0F4F4B11B38C76CC, 0xBAFEA9A5FE24CA9B),
+     ("win32", "x86_64"): (0x53172CB2126F1A2A, 0xD0585E0A285103CE, 0x33E0CF164B92ACB9),
+-    # aarch64: scalar backend
+-    ("linux", "aarch64"): (0x53172CB2126F1A2A, 0x61A606992B5BAF90, 0x930C85E500FEE486),
++    # aarch64: NEON runtime dispatch, frozen from CI run 48286704905 (7fc9834);
++    # the scalar values frozen before NEON moved to
++    # soneflow/tests/py_contract_dump.rs
++    ("linux", "aarch64"): (0x53172CB2126F1A2A, 0x0F4F4B11B38C76CC, 0xBAFEA9A5FE24CA9B),
+ }
+ 
+ 
+diff --git a/soneflow-py/tests/test_smoke.py b/soneflow-py/tests/test_smoke.py
+index 62197ba..33566e4 100644
+--- a/soneflow-py/tests/test_smoke.py
++++ b/soneflow-py/tests/test_smoke.py
+@@ -26,17 +26,20 @@ FS = 48000.0
+ # comparison into a dump, as for the Rust hash gate). time_axis is
+ # bitwise-stable everywhere.
+ # Keyed by (sys.platform, architecture): x86_64 dispatches to AVX2, aarch64
+-# has the scalar backend only, so the two architectures differ on one OS.
+-# linux/aarch64 is frozen from the dump step of the ubuntu-24.04-arm CI job
+-# (runs 46241729291 and 46242754769 printed the same values); darwin/aarch64
+-# (macOS libm) has no entry and stays dump-only.
++# to NEON. These are different backends, not guaranteed to give the same
++# values, so each architecture keeps its own entry on one OS.
++# linux/aarch64 holds the NEON values, frozen from the dump step of the
++# ubuntu-24.04-arm CI job in run 48286704905 (commit 7fc9834); the scalar
++# values frozen there before NEON (runs 46241729291 and 46242754769) moved to
++# soneflow/tests/py_contract_dump.rs, which asserts them with the scalar
++# backend forced. darwin/aarch64 (macOS libm) has no entry and stays dump-only.
+ N_HASHES = {
+     # (platform, arch): (N_HASH, N_HASH_MOSQITO_TAIL)
+     # x86_64: AVX2 runtime dispatch
+     ("linux", "x86_64"): (0x0903A8CD5D00E13D, 0xD6208C5D3656EECB),
+     ("win32", "x86_64"): (0x14EA93CD3DB8EE1E, 0x6B9DFE6CB1B8DC0A),
+-    # aarch64: scalar backend
+-    ("linux", "aarch64"): (0xE620694F2130D45B, 0xE234C0D052D7E3BD),
++    # aarch64: NEON runtime dispatch (run 48286704905)
++    ("linux", "aarch64"): (0x0903A8CD5D00E13D, 0xD6208C5D3656EECB),
+ }
+ TIME_HASH = 0xF076BCB342595537
+ 
+diff --git a/soneflow/tests/hash_gate.rs b/soneflow/tests/hash_gate.rs
+index 0d1cde4..a5fdcd0 100644
+--- a/soneflow/tests/hash_gate.rs
++++ b/soneflow/tests/hash_gate.rs
+@@ -8,7 +8,8 @@ const FS: f64 = 48_000.0;
+ 
+ // Frozen bitwise snapshots of (fnv1a(n), fnv1a(n_specific), fnv1a(time_axis))
+ // for the synthetic signal below, one per backend, OS, architecture and
+-// nonlinear-decay initialisation. Scalar and AVX2 differ in ULP because FMA rounds once; libm
++// nonlinear-decay initialisation. Scalar and the SIMD backends (AVX2, NEON)
++// differ in ULP (AVX2 because FMA rounds once); libm
+ // (sin/powf/log10) differs in ULP across platforms as well. Each path must
+ // stay bitwise-stable against its own snapshot (refactor invariance).
+ //
+@@ -22,7 +23,8 @@ const FS: f64 = 48_000.0;
+ // via HASH_GATE_DUMP_ONLY=1 (see .github/workflows/ci.yml); a different dev
+ // machine should re-freeze locally.
+ //
+-// aarch64 has the scalar backend only. Linux aarch64 (glibc) gives the Linux
++// aarch64 has two backends, scalar and NEON (the NEON values are frozen
++// further down). Linux aarch64 (glibc) gives the Linux
+ // x86_64 scalar values bit for bit (2026-11-28 trial run on ubuntu-24.04-arm);
+ // they are kept as constants of their own all the same. macOS libm differs
+ // from glibc and has no frozen values: the gate prints them and asserts
+@@ -57,7 +59,8 @@ const EXPECTED_SCALAR_MOSQITO_TAIL: (u64, u64, u64) =
+ const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) =
+     (0x3ddcf3034b61da04, 0x01eaa3bce1557cde, 0xf076bcb342595537);
+ 
+-// Linux aarch64: scalar only (no AVX2 backend on this architecture).
++// Linux aarch64, the scalar values (forced scalar); the NEON values are
++// further down.
+ #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+ const EXPECTED_SCALAR: (u64, u64, u64) =
+     (0x924db9f750987806, 0x703fab1a5ecb2d74, 0xf076bcb342595537);
+@@ -89,6 +92,21 @@ const EXPECTED_AVX2: (u64, u64, u64) = (0, 0, 0);
+ ))]
+ const EXPECTED_AVX2_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
+ 
++// aarch64 NEON (WP4b step E): Linux aarch64 frozen from the `neon` and
++// `neon mosqito_tail` lines that this gate printed in CI run 48286704905 at
++// 7fc9834 (ubuntu-24.04-arm). They equal the Linux x86_64 AVX2 values above
++// bit for bit; they are kept as constants of their own all the same. macOS
++// (and any other aarch64 OS) stays unfrozen: NEON is printed, not asserted.
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++const EXPECTED_NEON: (u64, u64, u64) = (0x4d03ad33f1b83dcf, 0x1f03d0e7af6dd0da, 0xf076bcb342595537);
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) =
++    (0x3ddcf3034b61da04, 0x01eaa3bce1557cde, 0xf076bcb342595537);
++#[cfg(all(target_arch = "aarch64", not(target_os = "linux")))]
++const EXPECTED_NEON: (u64, u64, u64) = (0, 0, 0);
++#[cfg(all(target_arch = "aarch64", not(target_os = "linux")))]
++const EXPECTED_NEON_MOSQITO_TAIL: (u64, u64, u64) = (0, 0, 0);
++
+ // WP3 T10: frozen (fnv1a(sharpness_din_st), fnv1a(sharpness_din_tv),
+ // fnv1a(MosqitoTail sharpness_din)) of the same signal, per backend, grouped
+ // by platform as above, frozen from the dumps (`sharpness scalar: ...`,
+@@ -111,7 +129,8 @@ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
+ const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) =
+     (0x286a120386410eec, 0x43764069325e0d74, 0x5cc12bd5f92825d5);
+ 
+-// Linux aarch64: scalar only.
++// Linux aarch64, the scalar value (forced scalar); the NEON value is further
++// down.
+ #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) =
+     (0x286a120386410eec, 0xb0f9cf54f62c5293, 0x2dcfe72dfcf50435);
+@@ -129,6 +148,16 @@ const EXPECTED_SHARPNESS_SCALAR: (u64, u64, u64) = (0, 0, 0);
+ ))]
+ const EXPECTED_SHARPNESS_AVX2: (u64, u64, u64) = (0, 0, 0);
+ 
++// aarch64 NEON sharpness (WP4b step E): Linux aarch64 frozen from the
++// `sharpness neon` line of CI run 48286704905 at 7fc9834 (ubuntu-24.04-arm);
++// equal to the Linux x86_64 AVX2 value above bit for bit, kept as a constant
++// of its own. macOS stays unfrozen and only prints.
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++const EXPECTED_SHARPNESS_NEON: (u64, u64, u64) =
++    (0x286a120386410eec, 0x43764069325e0d74, 0x5cc12bd5f92825d5);
++#[cfg(all(target_arch = "aarch64", not(target_os = "linux")))]
++const EXPECTED_SHARPNESS_NEON: (u64, u64, u64) = (0, 0, 0);
++
+ fn sharpness_hashes(signal: &[f64]) -> (u64, u64, u64) {
+     let st = sharpness_din_st(signal, FS, FieldType::Free).unwrap();
+     let tv = sharpness_din_tv(signal, FS, FieldType::Free).unwrap();
+@@ -169,14 +198,49 @@ fn print(label: &str, h: (u64, u64, u64)) {
+     );
+ }
+ 
++type Hashes = (u64, u64, u64);
++
++/// Asserts the scalar sharpness hashes when this platform has them frozen;
++/// returns the asserted labels.
++fn assert_scalar_sharpness(sharpness_scalar: Hashes) -> Vec<&'static str> {
++    let mut sharpness_asserted = Vec::new();
++    if EXPECTED_SHARPNESS_SCALAR != (0, 0, 0) {
++        assert_eq!(
++            sharpness_scalar, EXPECTED_SHARPNESS_SCALAR,
++            "scalar sharpness hash drifted"
++        );
++        sharpness_asserted.push("scalar");
++    }
++    sharpness_asserted
++}
++
++/// The NEON loudness (`Zero`, `MosqitoTail`) and sharpness hashes, printed;
++/// `None` when the CPU has no NEON, and a failure instead under
++/// `REQUIRE_NEON` (`require_neon_or_skip`).
++#[cfg(target_arch = "aarch64")]
++fn neon_hashes(signal: &[f64]) -> Option<(Hashes, Hashes, Hashes)> {
++    if !common::require_neon_or_skip("zwtv_backend_hashes neon") {
++        return None;
++    }
++    let neon = run_hashes(signal, NlInit::Zero);
++    let neon_tail = run_hashes(signal, NlInit::MosqitoTail);
++    print("neon", neon);
++    print("neon mosqito_tail", neon_tail);
++    let sharpness_neon = sharpness_hashes(signal);
++    print_sharpness("neon", sharpness_neon);
++    Some((neon, neon_tail, sharpness_neon))
++}
++
+ // FORCE_SCALAR is process-global. Keep this integration test file to one
+ // #[test] so flag changes cannot race another test in this binary.
+ #[test]
+ fn zwtv_backend_hashes_match_frozen_snapshot() {
+     let signal = common::synth_signal();
+ 
+-    // Compute and print every value before asserting so a single failing
+-    // run (e.g. a new OS) still reveals every value needed to freeze.
++    // Compute and print every scalar (and on x86_64 every AVX2) value before
++    // asserting so a single failing run (e.g. a new OS) still reveals every
++    // value needed to freeze. aarch64 computes NEON after the scalar values
++    // are asserted; see the NEON guard below.
+     simd::set_force_scalar(true);
+     let scalar = run_hashes(&signal, NlInit::Zero);
+     let scalar_tail = run_hashes(&signal, NlInit::MosqitoTail);
+@@ -214,6 +278,10 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+     let dump_only = EXPECTED_SCALAR == (0, 0, 0)
+         || std::env::var("HASH_GATE_DUMP_ONLY").is_ok_and(|v| v == "1");
+     if dump_only {
++        // The NEON guard runs on dump-only runners too (macOS), so a missing
++        // NEON still fails under REQUIRE_NEON there.
++        #[cfg(target_arch = "aarch64")]
++        neon_hashes(&signal);
+         eprintln!(
+             "hash gate: dump only, not asserted (no frozen snapshot for this environment, \
+              or HASH_GATE_DUMP_ONLY=1)"
+@@ -238,6 +306,29 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         );
+         asserted.push("avx2 mosqito_tail");
+     }
++    // aarch64, NEON guard after the scalar assertions: the scalar loudness
++    // above and the scalar sharpness here are asserted before the guard can
++    // fail, so Linux aarch64 asserts its frozen scalar values even when the
++    // NEON guard then fails (no NEON under REQUIRE_NEON), and a scalar drift
++    // is reported before any NEON drift.
++    #[cfg(target_arch = "aarch64")]
++    let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
++    #[cfg(target_arch = "aarch64")]
++    let neon = neon_hashes(&signal);
++    #[cfg(target_arch = "aarch64")]
++    if let Some((neon, neon_tail, _)) = neon {
++        if EXPECTED_NEON == (0, 0, 0) {
++            eprintln!("hash gate: neon not frozen for this environment, printed only");
++        } else {
++            assert_eq!(neon, EXPECTED_NEON, "neon backend hash drifted");
++            asserted.push("neon");
++            assert_eq!(
++                neon_tail, EXPECTED_NEON_MOSQITO_TAIL,
++                "neon backend (mosqito tail) hash drifted"
++            );
++            asserted.push("neon mosqito_tail");
++        }
++    }
+     eprintln!("hash gate: asserted {asserted:?}");
+ 
+     // WP3 T10: the sharpness hashes, once frozen for this platform.
+@@ -250,16 +341,23 @@ fn zwtv_backend_hashes_match_frozen_snapshot() {
+         eprintln!("sharpness hash gate: dump only, not frozen");
+         return;
+     }
+-    let mut sharpness_asserted = Vec::new();
+-    assert_eq!(
+-        sharpness_scalar, EXPECTED_SHARPNESS_SCALAR,
+-        "scalar sharpness hash drifted"
+-    );
+-    sharpness_asserted.push("scalar");
++    #[cfg(target_arch = "x86_64")]
++    let mut sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
++    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
++    let sharpness_asserted = assert_scalar_sharpness(sharpness_scalar);
+     #[cfg(target_arch = "x86_64")]
+     if let Some(h) = sharpness_avx2 {
+         assert_eq!(h, EXPECTED_SHARPNESS_AVX2, "avx2 sharpness hash drifted");
+         sharpness_asserted.push("avx2");
+     }
++    #[cfg(target_arch = "aarch64")]
++    if let Some((_, _, h)) = neon {
++        if EXPECTED_SHARPNESS_NEON == (0, 0, 0) {
++            eprintln!("sharpness hash gate: neon not frozen for this environment, printed only");
++        } else {
++            assert_eq!(h, EXPECTED_SHARPNESS_NEON, "neon sharpness hash drifted");
++            sharpness_asserted.push("neon");
++        }
++    }
+     eprintln!("sharpness hash gate: asserted {sharpness_asserted:?}");
+ }

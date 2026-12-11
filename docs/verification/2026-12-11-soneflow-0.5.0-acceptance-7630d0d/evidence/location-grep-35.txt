@@ -1,0 +1,5 @@
+7630d0d:.github/workflows/ci.yml:117:      # The Python contract hashes for linux on x86_64 and aarch64
+7630d0d:.github/workflows/ci.yml:118:      # (soneflow-py/tests/test_smoke.py, test_sharpness.py) are frozen from a
+7630d0d:.github/workflows/ci.yml:119:      # dump on these runners: print them here, from the Rust side, so a
+7630d0d:.github/workflows/ci.yml:120:      # refreeze starts from an actual dump. The dump prints an [auto] and a
+7630d0d:.github/workflows/ci.yml:121:      # [scalar] set; the Python constants are frozen from the [auto] set.

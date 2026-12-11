@@ -1,0 +1,4108 @@
+{
+  "prereg": {
+    "sha256": "2691574603348ad21378e34e8343cf8a2bdd910183bcb4df61f837c3198b8ed6",
+    "timestamp": "2026-12-11T10:12:16+08:00",
+    "sha_record_matches": true
+  },
+  "arm": [
+    {
+      "run": "a1-48696841796",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:16:38Z",
+        "databaseId": 48696841796,
+        "displayTitle": "bench-ab",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:29:37Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696841796",
+        "workflowName": "bench-ab"
+      },
+      "created_taipei": "2026-12-11T10:16:38+08:00",
+      "after_prereg": true,
+      "bench": "old=zwtv_10s_t1/scalar/480000 new=zwtv_10s_t1/neon/480000",
+      "round_count": 30,
+      "order_alternates": true,
+      "recomputed": {
+        "old_mean": 203575937.29068783,
+        "new_mean": 116003835.267209,
+        "old_sd": 358502.289672473,
+        "new_sd": 374883.82178346155,
+        "dbar": -87572102.02347884,
+        "sd": 406521.5371230094,
+        "se": 74220.33866464868,
+        "upper": -87446001.6680876,
+        "ratio": 1.754906954772322,
+        "old_cv_pct": 0.17610248757472968,
+        "new_cv_pct": 0.32316502374247846,
+        "old_first": -87648588.11746031,
+        "new_first": -87495615.92949736
+      },
+      "matches_summary": {
+        "old_mean": true,
+        "new_mean": true,
+        "old_sd": true,
+        "new_sd": true,
+        "dbar": true,
+        "sd": true,
+        "se": true,
+        "upper": true,
+        "old_first": true,
+        "new_first": true
+      },
+      "samples": [
+        {
+          "round": 1,
+          "side": "old",
+          "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/round-01/old/zwtv_10s_t1/scalar/480000/new/estimates.json",
+          "median_ns": 204250988.875,
+          "matches_csv": true
+        },
+        {
+          "round": 1,
+          "side": "new",
+          "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/round-01/new/zwtv_10s_t1/neon/480000/new/estimates.json",
+          "median_ns": 116581575.20833334,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "old",
+          "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/round-02/old/zwtv_10s_t1/scalar/480000/new/estimates.json",
+          "median_ns": 203480012.1,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "new",
+          "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/round-02/new/zwtv_10s_t1/neon/480000/new/estimates.json",
+          "median_ns": 116020861.16666666,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "old",
+          "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/round-30/old/zwtv_10s_t1/scalar/480000/new/estimates.json",
+          "median_ns": 203023253.9166667,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "new",
+          "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/round-30/new/zwtv_10s_t1/neon/480000/new/estimates.json",
+          "median_ns": 115455639.625,
+          "matches_csv": true
+        }
+      ],
+      "environment_fields": {
+        "1": "runner label: ubuntu-24.04-arm",
+        "2": "image: ubuntu24-arm64 20261129.199.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696841796 attempt 1",
+        "5": "old: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "6": "new: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "rounds: 30",
+        "8": "filter: zwtv_10s_t1/scalar/480000",
+        "9": "new_filter: zwtv_10s_t1/neon/480000",
+        "10": "threads: 1",
+        "11": "RAYON_NUM_THREADS: 1",
+        "13": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "26": "CPU(s):                                  4",
+        "29": "Model name:                              Neoverse-N2"
+      },
+      "log_source": "inputs/bench/a1-48696841796/job-149686106051.log",
+      "log_lines": [
+        {
+          "line": 56,
+          "text": "2026-12-11T02:16:46.7603148Z   ROUNDS: 30"
+        },
+        {
+          "line": 57,
+          "text": "2026-12-11T02:16:46.7603776Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 58,
+          "text": "2026-12-11T02:16:46.7604986Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 59,
+          "text": "2026-12-11T02:16:46.7605661Z   THREADS: 1"
+        },
+        {
+          "line": 143,
+          "text": "2026-12-11T02:16:48.1705692Z   ROUNDS: 30"
+        },
+        {
+          "line": 144,
+          "text": "2026-12-11T02:16:48.1706022Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 145,
+          "text": "2026-12-11T02:16:48.1706442Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 146,
+          "text": "2026-12-11T02:16:48.1706777Z   THREADS: 1"
+        },
+        {
+          "line": 175,
+          "text": "2026-12-11T02:16:48.1910169Z   ROUNDS: 30"
+        },
+        {
+          "line": 176,
+          "text": "2026-12-11T02:16:48.1910473Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 177,
+          "text": "2026-12-11T02:16:48.1910938Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 178,
+          "text": "2026-12-11T02:16:48.1911279Z   THREADS: 1"
+        },
+        {
+          "line": 191,
+          "text": "2026-12-11T02:16:48.2125813Z   ROUNDS: 30"
+        },
+        {
+          "line": 192,
+          "text": "2026-12-11T02:16:48.2126128Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 193,
+          "text": "2026-12-11T02:16:48.2126605Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 194,
+          "text": "2026-12-11T02:16:48.2126969Z   THREADS: 1"
+        },
+        {
+          "line": 209,
+          "text": "2026-12-11T02:16:48.2282266Z   ROUNDS: 30"
+        },
+        {
+          "line": 210,
+          "text": "2026-12-11T02:16:48.2282584Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 211,
+          "text": "2026-12-11T02:16:48.2282952Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 212,
+          "text": "2026-12-11T02:16:48.2283410Z   THREADS: 1"
+        },
+        {
+          "line": 246,
+          "text": "2026-12-11T02:16:48.2472547Z   ROUNDS: 30"
+        },
+        {
+          "line": 247,
+          "text": "2026-12-11T02:16:48.2472871Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 248,
+          "text": "2026-12-11T02:16:48.2473204Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 249,
+          "text": "2026-12-11T02:16:48.2473614Z   THREADS: 1"
+        },
+        {
+          "line": 270,
+          "text": "2026-12-11T02:16:48.6509053Z   ROUNDS: 30"
+        },
+        {
+          "line": 271,
+          "text": "2026-12-11T02:16:48.6509403Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 272,
+          "text": "2026-12-11T02:16:48.6509747Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 273,
+          "text": "2026-12-11T02:16:48.6510166Z   THREADS: 1"
+        },
+        {
+          "line": 294,
+          "text": "2026-12-11T02:16:48.6772190Z   ROUNDS: 30"
+        },
+        {
+          "line": 295,
+          "text": "2026-12-11T02:16:48.6772490Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 296,
+          "text": "2026-12-11T02:16:48.6773157Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 297,
+          "text": "2026-12-11T02:16:48.6773562Z   THREADS: 1"
+        },
+        {
+          "line": 313,
+          "text": "2026-12-11T02:16:48.7191847Z   ROUNDS: 30"
+        },
+        {
+          "line": 314,
+          "text": "2026-12-11T02:16:48.7192123Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 315,
+          "text": "2026-12-11T02:16:48.7192436Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 316,
+          "text": "2026-12-11T02:16:48.7192798Z   THREADS: 1"
+        },
+        {
+          "line": 331,
+          "text": "2026-12-11T02:16:48.7321675Z   ROUNDS: 30"
+        },
+        {
+          "line": 332,
+          "text": "2026-12-11T02:16:48.7321964Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 333,
+          "text": "2026-12-11T02:16:48.7322295Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 334,
+          "text": "2026-12-11T02:16:48.7322699Z   THREADS: 1"
+        },
+        {
+          "line": 357,
+          "text": "2026-12-11T02:16:48.7462386Z   ROUNDS: 30"
+        },
+        {
+          "line": 358,
+          "text": "2026-12-11T02:16:48.7462627Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 359,
+          "text": "2026-12-11T02:16:48.7462986Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 360,
+          "text": "2026-12-11T02:16:48.7463347Z   THREADS: 1"
+        },
+        {
+          "line": 378,
+          "text": "2026-12-11T02:16:48.7821861Z   ROUNDS: 30"
+        },
+        {
+          "line": 379,
+          "text": "2026-12-11T02:16:48.7822220Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 380,
+          "text": "2026-12-11T02:16:48.7822595Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 381,
+          "text": "2026-12-11T02:16:48.7822956Z   THREADS: 1"
+        },
+        {
+          "line": 396,
+          "text": "2026-12-11T02:16:48.8070341Z   ROUNDS: 30"
+        },
+        {
+          "line": 397,
+          "text": "2026-12-11T02:16:48.8070592Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 398,
+          "text": "2026-12-11T02:16:48.8070980Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 399,
+          "text": "2026-12-11T02:16:48.8071292Z   THREADS: 1"
+        },
+        {
+          "line": 425,
+          "text": "2026-12-11T02:16:48.8386984Z   ROUNDS: 30"
+        },
+        {
+          "line": 426,
+          "text": "2026-12-11T02:16:48.8387268Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 427,
+          "text": "2026-12-11T02:16:48.8387618Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 428,
+          "text": "2026-12-11T02:16:48.8388053Z   THREADS: 1"
+        },
+        {
+          "line": 456,
+          "text": "2026-12-11T02:16:48.9887532Z [ -z \"${RAYON_NUM_THREADS:-}\" ] || { echo \"RAYON_NUM_THREADS is already set on this runner\"; exit 1; }"
+        },
+        {
+          "line": 468,
+          "text": "2026-12-11T02:16:48.9981184Z   ROUNDS: 30"
+        },
+        {
+          "line": 469,
+          "text": "2026-12-11T02:16:48.9981363Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 470,
+          "text": "2026-12-11T02:16:48.9981596Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 471,
+          "text": "2026-12-11T02:16:48.9981822Z   THREADS: 1"
+        },
+        {
+          "line": 670,
+          "text": "2026-12-11T02:16:49.0228707Z   ROUNDS: 30"
+        },
+        {
+          "line": 671,
+          "text": "2026-12-11T02:16:49.0228883Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 672,
+          "text": "2026-12-11T02:16:49.0229121Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 673,
+          "text": "2026-12-11T02:16:49.0229345Z   THREADS: 1"
+        },
+        {
+          "line": 684,
+          "text": "2026-12-11T02:16:49.0233162Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 699,
+          "text": "2026-12-11T02:16:49.0356334Z   echo \"new_filter: ${NEW_FILTER:-(none: both sides use filter)}\""
+        },
+        {
+          "line": 701,
+          "text": "2026-12-11T02:16:49.0357041Z   echo \"RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}\""
+        },
+        {
+          "line": 726,
+          "text": "2026-12-11T02:16:49.0393768Z   ROUNDS: 30"
+        },
+        {
+          "line": 727,
+          "text": "2026-12-11T02:16:49.0394227Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 728,
+          "text": "2026-12-11T02:16:49.0394478Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 729,
+          "text": "2026-12-11T02:16:49.0394702Z   THREADS: 1"
+        },
+        {
+          "line": 740,
+          "text": "2026-12-11T02:16:49.0398083Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 754,
+          "text": "2026-12-11T02:16:49.0469573Z RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 829,
+          "text": "2026-12-11T02:16:49.5365488Z   ROUNDS: 30"
+        },
+        {
+          "line": 830,
+          "text": "2026-12-11T02:16:49.5365664Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 831,
+          "text": "2026-12-11T02:16:49.5365904Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 832,
+          "text": "2026-12-11T02:16:49.5366161Z   THREADS: 1"
+        },
+        {
+          "line": 843,
+          "text": "2026-12-11T02:16:49.5369597Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 961,
+          "text": "2026-12-11T02:17:17.3261033Z if [ -n \"$NEW_FILTER\" ]; then pair=\"old=$FILTER new=$NEW_FILTER\"; fi"
+        },
+        {
+          "line": 986,
+          "text": "2026-12-11T02:17:17.3298934Z   ROUNDS: 30"
+        },
+        {
+          "line": 987,
+          "text": "2026-12-11T02:17:17.3299129Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 988,
+          "text": "2026-12-11T02:17:17.3299362Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 989,
+          "text": "2026-12-11T02:17:17.3299581Z   THREADS: 1"
+        },
+        {
+          "line": 1000,
+          "text": "2026-12-11T02:17:17.3302846Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1019,
+          "text": "2026-12-11T02:17:31.7754532Z round 01 old zwtv_10s_t1/scalar/480000: median 204.251 ms"
+        },
+        {
+          "line": 1030,
+          "text": "2026-12-11T02:17:41.9622604Z round 01 new zwtv_10s_t1/neon/480000: median 116.582 ms"
+        },
+        {
+          "line": 1041,
+          "text": "2026-12-11T02:17:52.0648037Z round 02 new zwtv_10s_t1/neon/480000: median 116.021 ms"
+        },
+        {
+          "line": 1055,
+          "text": "2026-12-11T02:18:06.4556481Z round 02 old zwtv_10s_t1/scalar/480000: median 203.480 ms"
+        },
+        {
+          "line": 1748,
+          "text": "2026-12-11T02:29:18.4132201Z round 30 new zwtv_10s_t1/neon/480000: median 115.456 ms"
+        },
+        {
+          "line": 1762,
+          "text": "2026-12-11T02:29:32.7712714Z round 30 old zwtv_10s_t1/scalar/480000: median 203.023 ms"
+        },
+        {
+          "line": 1780,
+          "text": "2026-12-11T02:29:32.7816885Z   ROUNDS: 30"
+        },
+        {
+          "line": 1781,
+          "text": "2026-12-11T02:29:32.7817065Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 1782,
+          "text": "2026-12-11T02:29:32.7817294Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 1783,
+          "text": "2026-12-11T02:29:32.7817512Z   THREADS: 1"
+        },
+        {
+          "line": 1794,
+          "text": "2026-12-11T02:29:32.7820772Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1802,
+          "text": "2026-12-11T02:29:32.8089401Z ## old=zwtv_10s_t1/scalar/480000 new=zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 1828,
+          "text": "2026-12-11T02:29:32.8223328Z   ROUNDS: 30"
+        },
+        {
+          "line": 1829,
+          "text": "2026-12-11T02:29:32.8223501Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 1830,
+          "text": "2026-12-11T02:29:32.8223730Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 1831,
+          "text": "2026-12-11T02:29:32.8224209Z   THREADS: 1"
+        },
+        {
+          "line": 1842,
+          "text": "2026-12-11T02:29:32.8227519Z   RAYON_NUM_THREADS: 1"
+        }
+      ],
+      "threshold_met": true,
+      "readme_values": {
+        "old_ms": "203.6",
+        "new_ms": "116.0",
+        "ratio": "1.75",
+        "se_ms": "0.074"
+      }
+    },
+    {
+      "run": "a2-48696859428",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:16:46Z",
+        "databaseId": 48696859428,
+        "displayTitle": "bench-ab",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:33:01Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696859428",
+        "workflowName": "bench-ab"
+      },
+      "created_taipei": "2026-12-11T10:16:46+08:00",
+      "after_prereg": true,
+      "bench": "old=stream_push_10s_480chunk/scalar new=stream_push_10s_480chunk/neon",
+      "round_count": 30,
+      "order_alternates": true,
+      "recomputed": {
+        "old_mean": 205539152.39431217,
+        "new_mean": 94792272.3738426,
+        "old_sd": 74555.21247963484,
+        "new_sd": 34950.71711914859,
+        "dbar": -110746880.02046958,
+        "sd": 72429.63039408624,
+        "se": 13223.780799534276,
+        "upper": -110724412.81689116,
+        "ratio": 2.1683112689155193,
+        "old_cv_pct": 0.036272997923337734,
+        "new_cv_pct": 0.036870850591395936,
+        "old_first": -110762388.36414021,
+        "new_first": -110731371.67679894
+      },
+      "matches_summary": {
+        "old_mean": true,
+        "new_mean": true,
+        "old_sd": true,
+        "new_sd": true,
+        "dbar": true,
+        "sd": true,
+        "se": true,
+        "upper": true,
+        "old_first": true,
+        "new_first": true
+      },
+      "samples": [
+        {
+          "round": 1,
+          "side": "old",
+          "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/round-01/old/stream_push_10s_480chunk/scalar/new/estimates.json",
+          "median_ns": 205547205.15,
+          "matches_csv": true
+        },
+        {
+          "round": 1,
+          "side": "new",
+          "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/round-01/new/stream_push_10s_480chunk/neon/new/estimates.json",
+          "median_ns": 94797364.675,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "old",
+          "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/round-02/old/stream_push_10s_480chunk/scalar/new/estimates.json",
+          "median_ns": 205582203.37222224,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "new",
+          "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/round-02/new/stream_push_10s_480chunk/neon/new/estimates.json",
+          "median_ns": 94877667.65476191,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "old",
+          "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/round-30/old/stream_push_10s_480chunk/scalar/new/estimates.json",
+          "median_ns": 205523668.925,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "new",
+          "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/round-30/new/stream_push_10s_480chunk/neon/new/estimates.json",
+          "median_ns": 94832920.0,
+          "matches_csv": true
+        }
+      ],
+      "environment_fields": {
+        "1": "runner label: ubuntu-24.04-arm",
+        "2": "image: ubuntu24-arm64 20261129.199.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696859428 attempt 1",
+        "5": "old: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "6": "new: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "rounds: 30",
+        "8": "filter: stream_push_10s_480chunk/scalar",
+        "9": "new_filter: stream_push_10s_480chunk/neon",
+        "10": "threads: 1",
+        "11": "RAYON_NUM_THREADS: 1",
+        "13": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "26": "CPU(s):                                  4",
+        "29": "Model name:                              Neoverse-N2"
+      },
+      "log_source": "inputs/bench/a2-48696859428/job-149686171738.log",
+      "log_lines": [
+        {
+          "line": 56,
+          "text": "2026-12-11T02:16:55.1134643Z   ROUNDS: 30"
+        },
+        {
+          "line": 57,
+          "text": "2026-12-11T02:16:55.1135910Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 58,
+          "text": "2026-12-11T02:16:55.1137000Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 59,
+          "text": "2026-12-11T02:16:55.1137925Z   THREADS: 1"
+        },
+        {
+          "line": 143,
+          "text": "2026-12-11T02:16:56.4099768Z   ROUNDS: 30"
+        },
+        {
+          "line": 144,
+          "text": "2026-12-11T02:16:56.4100217Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 145,
+          "text": "2026-12-11T02:16:56.4100650Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 146,
+          "text": "2026-12-11T02:16:56.4101139Z   THREADS: 1"
+        },
+        {
+          "line": 175,
+          "text": "2026-12-11T02:16:56.4331533Z   ROUNDS: 30"
+        },
+        {
+          "line": 176,
+          "text": "2026-12-11T02:16:56.4332100Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 177,
+          "text": "2026-12-11T02:16:56.4332568Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 178,
+          "text": "2026-12-11T02:16:56.4332995Z   THREADS: 1"
+        },
+        {
+          "line": 191,
+          "text": "2026-12-11T02:16:56.4564444Z   ROUNDS: 30"
+        },
+        {
+          "line": 192,
+          "text": "2026-12-11T02:16:56.4565219Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 193,
+          "text": "2026-12-11T02:16:56.4565774Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 194,
+          "text": "2026-12-11T02:16:56.4566224Z   THREADS: 1"
+        },
+        {
+          "line": 209,
+          "text": "2026-12-11T02:16:56.4766179Z   ROUNDS: 30"
+        },
+        {
+          "line": 210,
+          "text": "2026-12-11T02:16:56.4766558Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 211,
+          "text": "2026-12-11T02:16:56.4767036Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 212,
+          "text": "2026-12-11T02:16:56.4767634Z   THREADS: 1"
+        },
+        {
+          "line": 246,
+          "text": "2026-12-11T02:16:56.4974465Z   ROUNDS: 30"
+        },
+        {
+          "line": 247,
+          "text": "2026-12-11T02:16:56.4975152Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 248,
+          "text": "2026-12-11T02:16:56.4975699Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 249,
+          "text": "2026-12-11T02:16:56.4976131Z   THREADS: 1"
+        },
+        {
+          "line": 270,
+          "text": "2026-12-11T02:16:58.3393742Z   ROUNDS: 30"
+        },
+        {
+          "line": 271,
+          "text": "2026-12-11T02:16:58.3394069Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 272,
+          "text": "2026-12-11T02:16:58.3394435Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 273,
+          "text": "2026-12-11T02:16:58.3395158Z   THREADS: 1"
+        },
+        {
+          "line": 294,
+          "text": "2026-12-11T02:16:58.3839694Z   ROUNDS: 30"
+        },
+        {
+          "line": 295,
+          "text": "2026-12-11T02:16:58.3840291Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 296,
+          "text": "2026-12-11T02:16:58.3840659Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 297,
+          "text": "2026-12-11T02:16:58.3841109Z   THREADS: 1"
+        },
+        {
+          "line": 313,
+          "text": "2026-12-11T02:16:58.4586030Z   ROUNDS: 30"
+        },
+        {
+          "line": 314,
+          "text": "2026-12-11T02:16:58.4586310Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 315,
+          "text": "2026-12-11T02:16:58.4586692Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 316,
+          "text": "2026-12-11T02:16:58.4587039Z   THREADS: 1"
+        },
+        {
+          "line": 331,
+          "text": "2026-12-11T02:16:58.4785927Z   ROUNDS: 30"
+        },
+        {
+          "line": 332,
+          "text": "2026-12-11T02:16:58.4786172Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 333,
+          "text": "2026-12-11T02:16:58.4786596Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 334,
+          "text": "2026-12-11T02:16:58.4786906Z   THREADS: 1"
+        },
+        {
+          "line": 357,
+          "text": "2026-12-11T02:16:58.4942087Z   ROUNDS: 30"
+        },
+        {
+          "line": 358,
+          "text": "2026-12-11T02:16:58.4942413Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 359,
+          "text": "2026-12-11T02:16:58.4942736Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 360,
+          "text": "2026-12-11T02:16:58.4943081Z   THREADS: 1"
+        },
+        {
+          "line": 378,
+          "text": "2026-12-11T02:16:58.5347441Z   ROUNDS: 30"
+        },
+        {
+          "line": 379,
+          "text": "2026-12-11T02:16:58.5347695Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 380,
+          "text": "2026-12-11T02:16:58.5348124Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 381,
+          "text": "2026-12-11T02:16:58.5348436Z   THREADS: 1"
+        },
+        {
+          "line": 396,
+          "text": "2026-12-11T02:16:58.7585787Z   ROUNDS: 30"
+        },
+        {
+          "line": 397,
+          "text": "2026-12-11T02:16:58.7586140Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 398,
+          "text": "2026-12-11T02:16:58.7586457Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 399,
+          "text": "2026-12-11T02:16:58.7586824Z   THREADS: 1"
+        },
+        {
+          "line": 425,
+          "text": "2026-12-11T02:16:58.8183894Z   ROUNDS: 30"
+        },
+        {
+          "line": 426,
+          "text": "2026-12-11T02:16:58.8184155Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 427,
+          "text": "2026-12-11T02:16:58.8184532Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 428,
+          "text": "2026-12-11T02:16:58.8185136Z   THREADS: 1"
+        },
+        {
+          "line": 456,
+          "text": "2026-12-11T02:16:59.0992376Z [ -z \"${RAYON_NUM_THREADS:-}\" ] || { echo \"RAYON_NUM_THREADS is already set on this runner\"; exit 1; }"
+        },
+        {
+          "line": 468,
+          "text": "2026-12-11T02:16:59.1176496Z   ROUNDS: 30"
+        },
+        {
+          "line": 469,
+          "text": "2026-12-11T02:16:59.1176685Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 470,
+          "text": "2026-12-11T02:16:59.1176952Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 471,
+          "text": "2026-12-11T02:16:59.1177199Z   THREADS: 1"
+        },
+        {
+          "line": 670,
+          "text": "2026-12-11T02:16:59.1405642Z   ROUNDS: 30"
+        },
+        {
+          "line": 671,
+          "text": "2026-12-11T02:16:59.1405833Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 672,
+          "text": "2026-12-11T02:16:59.1406110Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 673,
+          "text": "2026-12-11T02:16:59.1406355Z   THREADS: 1"
+        },
+        {
+          "line": 684,
+          "text": "2026-12-11T02:16:59.1410209Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 699,
+          "text": "2026-12-11T02:16:59.1529787Z   echo \"new_filter: ${NEW_FILTER:-(none: both sides use filter)}\""
+        },
+        {
+          "line": 701,
+          "text": "2026-12-11T02:16:59.1530502Z   echo \"RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}\""
+        },
+        {
+          "line": 726,
+          "text": "2026-12-11T02:16:59.1560248Z   ROUNDS: 30"
+        },
+        {
+          "line": 727,
+          "text": "2026-12-11T02:16:59.1560442Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 728,
+          "text": "2026-12-11T02:16:59.1560714Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 729,
+          "text": "2026-12-11T02:16:59.1560960Z   THREADS: 1"
+        },
+        {
+          "line": 740,
+          "text": "2026-12-11T02:16:59.1564400Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 754,
+          "text": "2026-12-11T02:16:59.1628043Z RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 829,
+          "text": "2026-12-11T02:16:59.5861154Z   ROUNDS: 30"
+        },
+        {
+          "line": 830,
+          "text": "2026-12-11T02:16:59.5861349Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 831,
+          "text": "2026-12-11T02:16:59.5861616Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 832,
+          "text": "2026-12-11T02:16:59.5861863Z   THREADS: 1"
+        },
+        {
+          "line": 843,
+          "text": "2026-12-11T02:16:59.5865502Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 961,
+          "text": "2026-12-11T02:17:24.3990380Z if [ -n \"$NEW_FILTER\" ]; then pair=\"old=$FILTER new=$NEW_FILTER\"; fi"
+        },
+        {
+          "line": 986,
+          "text": "2026-12-11T02:17:24.4018764Z   ROUNDS: 30"
+        },
+        {
+          "line": 987,
+          "text": "2026-12-11T02:17:24.4018955Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 988,
+          "text": "2026-12-11T02:17:24.4019216Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 989,
+          "text": "2026-12-11T02:17:24.4019464Z   THREADS: 1"
+        },
+        {
+          "line": 1000,
+          "text": "2026-12-11T02:17:24.4022848Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1016,
+          "text": "2026-12-11T02:17:38.9393668Z round 01 old stream_push_10s_480chunk/scalar: median 205.547 ms"
+        },
+        {
+          "line": 1027,
+          "text": "2026-12-11T02:17:55.4799504Z round 01 new stream_push_10s_480chunk/neon: median 94.797 ms"
+        },
+        {
+          "line": 1038,
+          "text": "2026-12-11T02:18:12.0342171Z round 02 new stream_push_10s_480chunk/neon: median 94.878 ms"
+        },
+        {
+          "line": 1049,
+          "text": "2026-12-11T02:18:26.5669164Z round 02 old stream_push_10s_480chunk/scalar: median 205.582 ms"
+        },
+        {
+          "line": 1660,
+          "text": "2026-12-11T02:32:42.0564919Z round 30 new stream_push_10s_480chunk/neon: median 94.833 ms"
+        },
+        {
+          "line": 1671,
+          "text": "2026-12-11T02:32:56.5862826Z round 30 old stream_push_10s_480chunk/scalar: median 205.524 ms"
+        },
+        {
+          "line": 1689,
+          "text": "2026-12-11T02:32:56.5972948Z   ROUNDS: 30"
+        },
+        {
+          "line": 1690,
+          "text": "2026-12-11T02:32:56.5973138Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 1691,
+          "text": "2026-12-11T02:32:56.5973397Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 1692,
+          "text": "2026-12-11T02:32:56.5973639Z   THREADS: 1"
+        },
+        {
+          "line": 1703,
+          "text": "2026-12-11T02:32:56.5977526Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1711,
+          "text": "2026-12-11T02:32:56.6271680Z ## old=stream_push_10s_480chunk/scalar new=stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 1737,
+          "text": "2026-12-11T02:32:56.6419854Z   ROUNDS: 30"
+        },
+        {
+          "line": 1738,
+          "text": "2026-12-11T02:32:56.6420251Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 1739,
+          "text": "2026-12-11T02:32:56.6420602Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 1740,
+          "text": "2026-12-11T02:32:56.6420879Z   THREADS: 1"
+        },
+        {
+          "line": 1751,
+          "text": "2026-12-11T02:32:56.6424381Z   RAYON_NUM_THREADS: 1"
+        }
+      ],
+      "threshold_met": true,
+      "readme_values": {
+        "old_ms": "205.5",
+        "new_ms": "94.8",
+        "ratio": "2.17",
+        "se_ms": "0.013"
+      }
+    },
+    {
+      "run": "a3-48696877466",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:16:55Z",
+        "databaseId": 48696877466,
+        "displayTitle": "bench-ab",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:31:27Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696877466",
+        "workflowName": "bench-ab"
+      },
+      "created_taipei": "2026-12-11T10:16:55+08:00",
+      "after_prereg": true,
+      "bench": "old=zwtv_10s_t1/scalar/480000 new=zwtv_10s_t1/neon/480000",
+      "round_count": 30,
+      "order_alternates": true,
+      "recomputed": {
+        "old_mean": 235313567.39073414,
+        "new_mean": 87112130.38703042,
+        "old_sd": 22286058.418277957,
+        "new_sd": 14643575.419327376,
+        "dbar": -148201437.0037037,
+        "sd": 11338007.288807055,
+        "se": 2070027.4497458716,
+        "upper": -144684460.36658546,
+        "ratio": 2.7012721000538003,
+        "old_cv_pct": 9.470791958745131,
+        "new_cv_pct": 16.81003019242836,
+        "old_first": -147760068.19962963,
+        "new_first": -148642805.80777776
+      },
+      "matches_summary": {
+        "old_mean": true,
+        "new_mean": true,
+        "old_sd": true,
+        "new_sd": true,
+        "dbar": true,
+        "sd": true,
+        "se": true,
+        "upper": true,
+        "old_first": true,
+        "new_first": true
+      },
+      "samples": [
+        {
+          "round": 1,
+          "side": "old",
+          "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/round-01/old/zwtv_10s_t1/scalar/480000/new/estimates.json",
+          "median_ns": 251565368.0,
+          "matches_csv": true
+        },
+        {
+          "round": 1,
+          "side": "new",
+          "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/round-01/new/zwtv_10s_t1/neon/480000/new/estimates.json",
+          "median_ns": 93367505.25,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "old",
+          "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/round-02/old/zwtv_10s_t1/scalar/480000/new/estimates.json",
+          "median_ns": 251829388.8333333,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "new",
+          "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/round-02/new/zwtv_10s_t1/neon/480000/new/estimates.json",
+          "median_ns": 102302205.6875,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "old",
+          "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/round-30/old/zwtv_10s_t1/scalar/480000/new/estimates.json",
+          "median_ns": 194849091.3,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "new",
+          "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/round-30/new/zwtv_10s_t1/neon/480000/new/estimates.json",
+          "median_ns": 67049366.29166667,
+          "matches_csv": true
+        }
+      ],
+      "environment_fields": {
+        "1": "runner label: macos-15",
+        "2": "image: macos15 20261207.0585.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696877466 attempt 1",
+        "5": "old: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "6": "new: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "rounds: 30",
+        "8": "filter: zwtv_10s_t1/scalar/480000",
+        "9": "new_filter: zwtv_10s_t1/neon/480000",
+        "10": "threads: 1",
+        "11": "RAYON_NUM_THREADS: 1",
+        "13": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "24": "ProductVersion:\t\t15.8.3",
+        "26": "Apple M1 (Virtual)",
+        "27": "hw.ncpu: 3"
+      },
+      "log_source": "inputs/bench/a3-48696877466/job-149686235043.log",
+      "log_lines": [
+        {
+          "line": 56,
+          "text": "2026-12-11T02:17:07.6015240Z   ROUNDS: 30"
+        },
+        {
+          "line": 57,
+          "text": "2026-12-11T02:17:07.6016520Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 58,
+          "text": "2026-12-11T02:17:07.6018170Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 59,
+          "text": "2026-12-11T02:17:07.6019820Z   THREADS: 1"
+        },
+        {
+          "line": 208,
+          "text": "2026-12-11T02:17:12.4974050Z   ROUNDS: 30"
+        },
+        {
+          "line": 209,
+          "text": "2026-12-11T02:17:12.4974300Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 210,
+          "text": "2026-12-11T02:17:12.4974570Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 211,
+          "text": "2026-12-11T02:17:12.4974870Z   THREADS: 1"
+        },
+        {
+          "line": 240,
+          "text": "2026-12-11T02:17:12.5186960Z   ROUNDS: 30"
+        },
+        {
+          "line": 241,
+          "text": "2026-12-11T02:17:12.5187130Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 242,
+          "text": "2026-12-11T02:17:12.5187340Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 243,
+          "text": "2026-12-11T02:17:12.5187520Z   THREADS: 1"
+        },
+        {
+          "line": 256,
+          "text": "2026-12-11T02:17:12.6424790Z   ROUNDS: 30"
+        },
+        {
+          "line": 257,
+          "text": "2026-12-11T02:17:12.6424990Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 258,
+          "text": "2026-12-11T02:17:12.6425200Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 259,
+          "text": "2026-12-11T02:17:12.6425430Z   THREADS: 1"
+        },
+        {
+          "line": 274,
+          "text": "2026-12-11T02:17:12.7074160Z   ROUNDS: 30"
+        },
+        {
+          "line": 275,
+          "text": "2026-12-11T02:17:12.7074340Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 276,
+          "text": "2026-12-11T02:17:12.7074920Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 277,
+          "text": "2026-12-11T02:17:12.7075130Z   THREADS: 1"
+        },
+        {
+          "line": 311,
+          "text": "2026-12-11T02:17:12.7768490Z   ROUNDS: 30"
+        },
+        {
+          "line": 312,
+          "text": "2026-12-11T02:17:12.7769020Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 313,
+          "text": "2026-12-11T02:17:12.7770100Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 314,
+          "text": "2026-12-11T02:17:12.7770390Z   THREADS: 1"
+        },
+        {
+          "line": 337,
+          "text": "2026-12-11T02:17:13.7005350Z   ROUNDS: 30"
+        },
+        {
+          "line": 338,
+          "text": "2026-12-11T02:17:13.7005520Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 339,
+          "text": "2026-12-11T02:17:13.7005730Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 340,
+          "text": "2026-12-11T02:17:13.7005960Z   THREADS: 1"
+        },
+        {
+          "line": 361,
+          "text": "2026-12-11T02:17:13.8202220Z   ROUNDS: 30"
+        },
+        {
+          "line": 362,
+          "text": "2026-12-11T02:17:13.8202710Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 363,
+          "text": "2026-12-11T02:17:13.8202950Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 364,
+          "text": "2026-12-11T02:17:13.8203150Z   THREADS: 1"
+        },
+        {
+          "line": 380,
+          "text": "2026-12-11T02:17:13.9890000Z   ROUNDS: 30"
+        },
+        {
+          "line": 381,
+          "text": "2026-12-11T02:17:13.9891650Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 382,
+          "text": "2026-12-11T02:17:13.9892260Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 383,
+          "text": "2026-12-11T02:17:13.9893010Z   THREADS: 1"
+        },
+        {
+          "line": 398,
+          "text": "2026-12-11T02:17:14.0402310Z   ROUNDS: 30"
+        },
+        {
+          "line": 399,
+          "text": "2026-12-11T02:17:14.0402580Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 400,
+          "text": "2026-12-11T02:17:14.0402800Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 401,
+          "text": "2026-12-11T02:17:14.0403020Z   THREADS: 1"
+        },
+        {
+          "line": 424,
+          "text": "2026-12-11T02:17:14.0804110Z   ROUNDS: 30"
+        },
+        {
+          "line": 425,
+          "text": "2026-12-11T02:17:14.0804270Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 426,
+          "text": "2026-12-11T02:17:14.0804490Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 427,
+          "text": "2026-12-11T02:17:14.0804680Z   THREADS: 1"
+        },
+        {
+          "line": 445,
+          "text": "2026-12-11T02:17:14.2179920Z   ROUNDS: 30"
+        },
+        {
+          "line": 446,
+          "text": "2026-12-11T02:17:14.2180070Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 447,
+          "text": "2026-12-11T02:17:14.2180300Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 448,
+          "text": "2026-12-11T02:17:14.2180490Z   THREADS: 1"
+        },
+        {
+          "line": 463,
+          "text": "2026-12-11T02:17:14.2945770Z   ROUNDS: 30"
+        },
+        {
+          "line": 464,
+          "text": "2026-12-11T02:17:14.2945950Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 465,
+          "text": "2026-12-11T02:17:14.2946210Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 466,
+          "text": "2026-12-11T02:17:14.2946410Z   THREADS: 1"
+        },
+        {
+          "line": 492,
+          "text": "2026-12-11T02:17:14.3744980Z   ROUNDS: 30"
+        },
+        {
+          "line": 493,
+          "text": "2026-12-11T02:17:14.3745140Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 494,
+          "text": "2026-12-11T02:17:14.3745350Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 495,
+          "text": "2026-12-11T02:17:14.3745550Z   THREADS: 1"
+        },
+        {
+          "line": 523,
+          "text": "2026-12-11T02:17:14.5887510Z [ -z \"${RAYON_NUM_THREADS:-}\" ] || { echo \"RAYON_NUM_THREADS is already set on this runner\"; exit 1; }"
+        },
+        {
+          "line": 535,
+          "text": "2026-12-11T02:17:14.5960540Z   ROUNDS: 30"
+        },
+        {
+          "line": 536,
+          "text": "2026-12-11T02:17:14.5960690Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 537,
+          "text": "2026-12-11T02:17:14.5960890Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 538,
+          "text": "2026-12-11T02:17:14.5961150Z   THREADS: 1"
+        },
+        {
+          "line": 736,
+          "text": "2026-12-11T02:17:14.6632940Z   ROUNDS: 30"
+        },
+        {
+          "line": 737,
+          "text": "2026-12-11T02:17:14.6633080Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 738,
+          "text": "2026-12-11T02:17:14.6633290Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 739,
+          "text": "2026-12-11T02:17:14.6633470Z   THREADS: 1"
+        },
+        {
+          "line": 749,
+          "text": "2026-12-11T02:17:14.6643580Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 764,
+          "text": "2026-12-11T02:17:14.7479200Z   echo \"new_filter: ${NEW_FILTER:-(none: both sides use filter)}\""
+        },
+        {
+          "line": 766,
+          "text": "2026-12-11T02:17:14.7481230Z   echo \"RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}\""
+        },
+        {
+          "line": 791,
+          "text": "2026-12-11T02:17:14.7528330Z   ROUNDS: 30"
+        },
+        {
+          "line": 792,
+          "text": "2026-12-11T02:17:14.7528500Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 793,
+          "text": "2026-12-11T02:17:14.7528740Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 794,
+          "text": "2026-12-11T02:17:14.7529070Z   THREADS: 1"
+        },
+        {
+          "line": 804,
+          "text": "2026-12-11T02:17:14.7550730Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 818,
+          "text": "2026-12-11T02:17:14.8007980Z RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 859,
+          "text": "2026-12-11T02:17:15.0497380Z   ROUNDS: 30"
+        },
+        {
+          "line": 860,
+          "text": "2026-12-11T02:17:15.0497570Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 861,
+          "text": "2026-12-11T02:17:15.0497790Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 862,
+          "text": "2026-12-11T02:17:15.0497990Z   THREADS: 1"
+        },
+        {
+          "line": 872,
+          "text": "2026-12-11T02:17:15.0501800Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 990,
+          "text": "2026-12-11T02:18:02.8812400Z if [ -n \"$NEW_FILTER\" ]; then pair=\"old=$FILTER new=$NEW_FILTER\"; fi"
+        },
+        {
+          "line": 1015,
+          "text": "2026-12-11T02:18:02.8938280Z   ROUNDS: 30"
+        },
+        {
+          "line": 1016,
+          "text": "2026-12-11T02:18:02.8938560Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 1017,
+          "text": "2026-12-11T02:18:02.8938810Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 1018,
+          "text": "2026-12-11T02:18:02.8939080Z   THREADS: 1"
+        },
+        {
+          "line": 1028,
+          "text": "2026-12-11T02:18:02.8942740Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1043,
+          "text": "2026-12-11T02:18:15.0623170Z round 01 old zwtv_10s_t1/scalar/480000: median 251.565 ms"
+        },
+        {
+          "line": 1052,
+          "text": "2026-12-11T02:18:28.8775680Z round 01 new zwtv_10s_t1/neon/480000: median 93.368 ms"
+        },
+        {
+          "line": 1063,
+          "text": "2026-12-11T02:18:38.3383090Z round 02 new zwtv_10s_t1/neon/480000: median 102.302 ms"
+        },
+        {
+          "line": 1073,
+          "text": "2026-12-11T02:18:50.5999520Z round 02 old zwtv_10s_t1/scalar/480000: median 251.829 ms"
+        },
+        {
+          "line": 1642,
+          "text": "2026-12-11T02:31:05.3416750Z round 30 new zwtv_10s_t1/neon/480000: median 67.049 ms"
+        },
+        {
+          "line": 1654,
+          "text": "2026-12-11T02:31:19.6462030Z round 30 old zwtv_10s_t1/scalar/480000: median 194.849 ms"
+        },
+        {
+          "line": 1672,
+          "text": "2026-12-11T02:31:19.7155200Z   ROUNDS: 30"
+        },
+        {
+          "line": 1673,
+          "text": "2026-12-11T02:31:19.7155390Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 1674,
+          "text": "2026-12-11T02:31:19.7155700Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 1675,
+          "text": "2026-12-11T02:31:19.7155960Z   THREADS: 1"
+        },
+        {
+          "line": 1685,
+          "text": "2026-12-11T02:31:19.7159460Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1693,
+          "text": "2026-12-11T02:31:19.9010800Z ## old=zwtv_10s_t1/scalar/480000 new=zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 1719,
+          "text": "2026-12-11T02:31:19.9366100Z   ROUNDS: 30"
+        },
+        {
+          "line": 1720,
+          "text": "2026-12-11T02:31:19.9366370Z   FILTER: zwtv_10s_t1/scalar/480000"
+        },
+        {
+          "line": 1721,
+          "text": "2026-12-11T02:31:19.9366640Z   NEW_FILTER: zwtv_10s_t1/neon/480000"
+        },
+        {
+          "line": 1722,
+          "text": "2026-12-11T02:31:19.9366980Z   THREADS: 1"
+        },
+        {
+          "line": 1732,
+          "text": "2026-12-11T02:31:19.9370660Z   RAYON_NUM_THREADS: 1"
+        }
+      ],
+      "threshold_met": true,
+      "readme_values": {
+        "old_ms": "235.3",
+        "new_ms": "87.1",
+        "ratio": "2.70",
+        "se_ms": "2.1"
+      }
+    },
+    {
+      "run": "a4-48696896196",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:17:03Z",
+        "databaseId": 48696896196,
+        "displayTitle": "bench-ab",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:31:45Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696896196",
+        "workflowName": "bench-ab"
+      },
+      "created_taipei": "2026-12-11T10:17:03+08:00",
+      "after_prereg": true,
+      "bench": "old=stream_push_10s_480chunk/scalar new=stream_push_10s_480chunk/neon",
+      "round_count": 30,
+      "order_alternates": true,
+      "recomputed": {
+        "old_mean": 206533127.94450396,
+        "new_mean": 72512996.74688491,
+        "old_sd": 28973866.628998503,
+        "new_sd": 10376378.03945855,
+        "dbar": -134020131.19761905,
+        "sd": 26629736.180283964,
+        "se": 4861902.402117662,
+        "upper": -125759759.01642114,
+        "ratio": 2.848222211328984,
+        "old_cv_pct": 14.02867758666971,
+        "new_cv_pct": 14.309680340034092,
+        "old_first": -133849659.7246627,
+        "new_first": -134190602.6705754
+      },
+      "matches_summary": {
+        "old_mean": true,
+        "new_mean": true,
+        "old_sd": true,
+        "new_sd": true,
+        "dbar": true,
+        "sd": true,
+        "se": true,
+        "upper": true,
+        "old_first": true,
+        "new_first": true
+      },
+      "samples": [
+        {
+          "round": 1,
+          "side": "old",
+          "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/round-01/old/stream_push_10s_480chunk/scalar/new/estimates.json",
+          "median_ns": 227869756.8333333,
+          "matches_csv": true
+        },
+        {
+          "round": 1,
+          "side": "new",
+          "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/round-01/new/stream_push_10s_480chunk/neon/new/estimates.json",
+          "median_ns": 67328138.77678572,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "old",
+          "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/round-02/old/stream_push_10s_480chunk/scalar/new/estimates.json",
+          "median_ns": 179839892.85714287,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "new",
+          "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/round-02/new/stream_push_10s_480chunk/neon/new/estimates.json",
+          "median_ns": 83240017.78571428,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "old",
+          "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/round-30/old/stream_push_10s_480chunk/scalar/new/estimates.json",
+          "median_ns": 169637107.10714287,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "new",
+          "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/round-30/new/stream_push_10s_480chunk/neon/new/estimates.json",
+          "median_ns": 62463606.625,
+          "matches_csv": true
+        }
+      ],
+      "environment_fields": {
+        "1": "runner label: macos-15",
+        "2": "image: macos15 20261207.0585.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696896196 attempt 1",
+        "5": "old: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "6": "new: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "rounds: 30",
+        "8": "filter: stream_push_10s_480chunk/scalar",
+        "9": "new_filter: stream_push_10s_480chunk/neon",
+        "10": "threads: 1",
+        "11": "RAYON_NUM_THREADS: 1",
+        "13": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "24": "ProductVersion:\t\t15.8.3",
+        "26": "Apple M1 (Virtual)",
+        "27": "hw.ncpu: 3"
+      },
+      "log_source": "inputs/bench/a4-48696896196/job-149686299477.log",
+      "log_lines": [
+        {
+          "line": 56,
+          "text": "2026-12-11T02:17:11.6123810Z   ROUNDS: 30"
+        },
+        {
+          "line": 57,
+          "text": "2026-12-11T02:17:11.6124130Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 58,
+          "text": "2026-12-11T02:17:11.6124550Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 59,
+          "text": "2026-12-11T02:17:11.6124950Z   THREADS: 1"
+        },
+        {
+          "line": 197,
+          "text": "2026-12-11T02:17:16.0837290Z   ROUNDS: 30"
+        },
+        {
+          "line": 198,
+          "text": "2026-12-11T02:17:16.0837430Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 199,
+          "text": "2026-12-11T02:17:16.0837650Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 200,
+          "text": "2026-12-11T02:17:16.0837850Z   THREADS: 1"
+        },
+        {
+          "line": 229,
+          "text": "2026-12-11T02:17:16.0988480Z   ROUNDS: 30"
+        },
+        {
+          "line": 230,
+          "text": "2026-12-11T02:17:16.0988640Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 231,
+          "text": "2026-12-11T02:17:16.0988850Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 232,
+          "text": "2026-12-11T02:17:16.0989050Z   THREADS: 1"
+        },
+        {
+          "line": 245,
+          "text": "2026-12-11T02:17:16.1575330Z   ROUNDS: 30"
+        },
+        {
+          "line": 246,
+          "text": "2026-12-11T02:17:16.1575570Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 247,
+          "text": "2026-12-11T02:17:16.1575870Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 248,
+          "text": "2026-12-11T02:17:16.1576190Z   THREADS: 1"
+        },
+        {
+          "line": 263,
+          "text": "2026-12-11T02:17:16.2278430Z   ROUNDS: 30"
+        },
+        {
+          "line": 264,
+          "text": "2026-12-11T02:17:16.2278600Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 265,
+          "text": "2026-12-11T02:17:16.2278830Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 266,
+          "text": "2026-12-11T02:17:16.2279030Z   THREADS: 1"
+        },
+        {
+          "line": 300,
+          "text": "2026-12-11T02:17:16.2701860Z   ROUNDS: 30"
+        },
+        {
+          "line": 301,
+          "text": "2026-12-11T02:17:16.2702040Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 302,
+          "text": "2026-12-11T02:17:16.2702290Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 303,
+          "text": "2026-12-11T02:17:16.2702510Z   THREADS: 1"
+        },
+        {
+          "line": 326,
+          "text": "2026-12-11T02:17:16.9425690Z   ROUNDS: 30"
+        },
+        {
+          "line": 327,
+          "text": "2026-12-11T02:17:16.9425870Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 328,
+          "text": "2026-12-11T02:17:16.9426120Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 329,
+          "text": "2026-12-11T02:17:16.9426330Z   THREADS: 1"
+        },
+        {
+          "line": 350,
+          "text": "2026-12-11T02:17:17.0362350Z   ROUNDS: 30"
+        },
+        {
+          "line": 351,
+          "text": "2026-12-11T02:17:17.0362520Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 352,
+          "text": "2026-12-11T02:17:17.0362790Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 353,
+          "text": "2026-12-11T02:17:17.0363010Z   THREADS: 1"
+        },
+        {
+          "line": 369,
+          "text": "2026-12-11T02:17:17.1937650Z   ROUNDS: 30"
+        },
+        {
+          "line": 370,
+          "text": "2026-12-11T02:17:17.1937820Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 371,
+          "text": "2026-12-11T02:17:17.1938070Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 372,
+          "text": "2026-12-11T02:17:17.1938310Z   THREADS: 1"
+        },
+        {
+          "line": 387,
+          "text": "2026-12-11T02:17:17.2429920Z   ROUNDS: 30"
+        },
+        {
+          "line": 388,
+          "text": "2026-12-11T02:17:17.2430160Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 389,
+          "text": "2026-12-11T02:17:17.2430420Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 390,
+          "text": "2026-12-11T02:17:17.2430670Z   THREADS: 1"
+        },
+        {
+          "line": 413,
+          "text": "2026-12-11T02:17:17.2925530Z   ROUNDS: 30"
+        },
+        {
+          "line": 414,
+          "text": "2026-12-11T02:17:17.2925700Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 415,
+          "text": "2026-12-11T02:17:17.2925970Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 416,
+          "text": "2026-12-11T02:17:17.2926180Z   THREADS: 1"
+        },
+        {
+          "line": 434,
+          "text": "2026-12-11T02:17:17.4287230Z   ROUNDS: 30"
+        },
+        {
+          "line": 435,
+          "text": "2026-12-11T02:17:17.4287410Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 436,
+          "text": "2026-12-11T02:17:17.4287650Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 437,
+          "text": "2026-12-11T02:17:17.4287860Z   THREADS: 1"
+        },
+        {
+          "line": 452,
+          "text": "2026-12-11T02:17:17.5074310Z   ROUNDS: 30"
+        },
+        {
+          "line": 453,
+          "text": "2026-12-11T02:17:17.5074490Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 454,
+          "text": "2026-12-11T02:17:17.5074720Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 455,
+          "text": "2026-12-11T02:17:17.5074960Z   THREADS: 1"
+        },
+        {
+          "line": 481,
+          "text": "2026-12-11T02:17:17.5864020Z   ROUNDS: 30"
+        },
+        {
+          "line": 482,
+          "text": "2026-12-11T02:17:17.5864190Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 483,
+          "text": "2026-12-11T02:17:17.5864440Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 484,
+          "text": "2026-12-11T02:17:17.5864650Z   THREADS: 1"
+        },
+        {
+          "line": 512,
+          "text": "2026-12-11T02:17:17.7692180Z [ -z \"${RAYON_NUM_THREADS:-}\" ] || { echo \"RAYON_NUM_THREADS is already set on this runner\"; exit 1; }"
+        },
+        {
+          "line": 524,
+          "text": "2026-12-11T02:17:17.7759400Z   ROUNDS: 30"
+        },
+        {
+          "line": 525,
+          "text": "2026-12-11T02:17:17.7759580Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 526,
+          "text": "2026-12-11T02:17:17.7759860Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 527,
+          "text": "2026-12-11T02:17:17.7760080Z   THREADS: 1"
+        },
+        {
+          "line": 725,
+          "text": "2026-12-11T02:17:17.8410930Z   ROUNDS: 30"
+        },
+        {
+          "line": 726,
+          "text": "2026-12-11T02:17:17.8411090Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 727,
+          "text": "2026-12-11T02:17:17.8411370Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 728,
+          "text": "2026-12-11T02:17:17.8411570Z   THREADS: 1"
+        },
+        {
+          "line": 738,
+          "text": "2026-12-11T02:17:17.8414820Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 753,
+          "text": "2026-12-11T02:17:17.8872650Z   echo \"new_filter: ${NEW_FILTER:-(none: both sides use filter)}\""
+        },
+        {
+          "line": 755,
+          "text": "2026-12-11T02:17:17.8873310Z   echo \"RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}\""
+        },
+        {
+          "line": 780,
+          "text": "2026-12-11T02:17:17.8914410Z   ROUNDS: 30"
+        },
+        {
+          "line": 781,
+          "text": "2026-12-11T02:17:17.8914610Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 782,
+          "text": "2026-12-11T02:17:17.8914850Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 783,
+          "text": "2026-12-11T02:17:17.8915090Z   THREADS: 1"
+        },
+        {
+          "line": 793,
+          "text": "2026-12-11T02:17:17.8918110Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 807,
+          "text": "2026-12-11T02:17:17.9320250Z RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 848,
+          "text": "2026-12-11T02:17:18.0910580Z   ROUNDS: 30"
+        },
+        {
+          "line": 849,
+          "text": "2026-12-11T02:17:18.0910730Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 850,
+          "text": "2026-12-11T02:17:18.0910960Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 851,
+          "text": "2026-12-11T02:17:18.0911170Z   THREADS: 1"
+        },
+        {
+          "line": 861,
+          "text": "2026-12-11T02:17:18.0914050Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 979,
+          "text": "2026-12-11T02:18:01.8147450Z if [ -n \"$NEW_FILTER\" ]; then pair=\"old=$FILTER new=$NEW_FILTER\"; fi"
+        },
+        {
+          "line": 1004,
+          "text": "2026-12-11T02:18:01.8510840Z   ROUNDS: 30"
+        },
+        {
+          "line": 1005,
+          "text": "2026-12-11T02:18:01.8511090Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 1006,
+          "text": "2026-12-11T02:18:01.8511400Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 1007,
+          "text": "2026-12-11T02:18:01.8511690Z   THREADS: 1"
+        },
+        {
+          "line": 1017,
+          "text": "2026-12-11T02:18:01.8515310Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1031,
+          "text": "2026-12-11T02:18:12.2831650Z round 01 old stream_push_10s_480chunk/scalar: median 227.870 ms"
+        },
+        {
+          "line": 1040,
+          "text": "2026-12-11T02:18:24.7929810Z round 01 new stream_push_10s_480chunk/neon: median 67.328 ms"
+        },
+        {
+          "line": 1052,
+          "text": "2026-12-11T02:18:38.4835890Z round 02 new stream_push_10s_480chunk/neon: median 83.240 ms"
+        },
+        {
+          "line": 1065,
+          "text": "2026-12-11T02:18:55.0827190Z round 02 old stream_push_10s_480chunk/scalar: median 179.840 ms"
+        },
+        {
+          "line": 1640,
+          "text": "2026-12-11T02:31:22.8206020Z round 30 new stream_push_10s_480chunk/neon: median 62.464 ms"
+        },
+        {
+          "line": 1651,
+          "text": "2026-12-11T02:31:37.7129210Z round 30 old stream_push_10s_480chunk/scalar: median 169.637 ms"
+        },
+        {
+          "line": 1669,
+          "text": "2026-12-11T02:31:37.8086410Z   ROUNDS: 30"
+        },
+        {
+          "line": 1670,
+          "text": "2026-12-11T02:31:37.8086680Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 1671,
+          "text": "2026-12-11T02:31:37.8086950Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 1672,
+          "text": "2026-12-11T02:31:37.8087260Z   THREADS: 1"
+        },
+        {
+          "line": 1682,
+          "text": "2026-12-11T02:31:37.8090970Z   RAYON_NUM_THREADS: 1"
+        },
+        {
+          "line": 1690,
+          "text": "2026-12-11T02:31:37.9768860Z ## old=stream_push_10s_480chunk/scalar new=stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 1716,
+          "text": "2026-12-11T02:31:38.0200820Z   ROUNDS: 30"
+        },
+        {
+          "line": 1717,
+          "text": "2026-12-11T02:31:38.0201060Z   FILTER: stream_push_10s_480chunk/scalar"
+        },
+        {
+          "line": 1718,
+          "text": "2026-12-11T02:31:38.0201520Z   NEW_FILTER: stream_push_10s_480chunk/neon"
+        },
+        {
+          "line": 1719,
+          "text": "2026-12-11T02:31:38.0202120Z   THREADS: 1"
+        },
+        {
+          "line": 1729,
+          "text": "2026-12-11T02:31:38.0206620Z   RAYON_NUM_THREADS: 1"
+        }
+      ],
+      "threshold_met": true,
+      "readme_values": {
+        "old_ms": "206.5",
+        "new_ms": "72.5",
+        "ratio": "2.85",
+        "se_ms": "4.9"
+      }
+    },
+    {
+      "run": "a5-48696915450",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:17:12Z",
+        "databaseId": 48696915450,
+        "displayTitle": "bench-ab",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:29:33Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696915450",
+        "workflowName": "bench-ab"
+      },
+      "created_taipei": "2026-12-11T10:17:12+08:00",
+      "after_prereg": true,
+      "bench": "old=scalar/480000 new=neon/480000",
+      "round_count": 30,
+      "order_alternates": true,
+      "recomputed": {
+        "old_mean": 69437808.55371031,
+        "new_mean": 49205060.94929013,
+        "old_sd": 596408.2889012878,
+        "new_sd": 571210.7056456709,
+        "dbar": -20232747.604420193,
+        "sd": 424655.42992159555,
+        "se": 77531.11937837071,
+        "upper": -20101022.23259634,
+        "ratio": 1.4111924101724354,
+        "old_cv_pct": 0.8589100107327906,
+        "new_cv_pct": 1.160877955693116,
+        "old_first": -20127992.78919312,
+        "new_first": -20337502.41964727
+      },
+      "matches_summary": {
+        "old_mean": true,
+        "new_mean": true,
+        "old_sd": true,
+        "new_sd": true,
+        "dbar": true,
+        "sd": true,
+        "se": true,
+        "upper": true,
+        "old_first": true,
+        "new_first": true
+      },
+      "samples": [
+        {
+          "round": 1,
+          "side": "old",
+          "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/round-01/old/zwtv_10s_t4/scalar/480000/new/estimates.json",
+          "median_ns": 69328825.95833334,
+          "matches_csv": true
+        },
+        {
+          "round": 1,
+          "side": "new",
+          "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/round-01/new/zwtv_10s_t4/neon/480000/new/estimates.json",
+          "median_ns": 48949480.150000006,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "old",
+          "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/round-02/old/zwtv_10s_t4/scalar/480000/new/estimates.json",
+          "median_ns": 69605899.22916666,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "new",
+          "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/round-02/new/zwtv_10s_t4/neon/480000/new/estimates.json",
+          "median_ns": 48402007.416666664,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "old",
+          "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/round-30/old/zwtv_10s_t4/scalar/480000/new/estimates.json",
+          "median_ns": 68489197.125,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "new",
+          "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/round-30/new/zwtv_10s_t4/neon/480000/new/estimates.json",
+          "median_ns": 47858752.027777776,
+          "matches_csv": true
+        }
+      ],
+      "environment_fields": {
+        "1": "runner label: ubuntu-24.04-arm",
+        "2": "image: ubuntu24-arm64 20261207.207.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696915450 attempt 1",
+        "5": "old: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "6": "new: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "rounds: 30",
+        "8": "filter: scalar/480000",
+        "9": "new_filter: neon/480000",
+        "10": "threads: all",
+        "11": "RAYON_NUM_THREADS: (unset)",
+        "13": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "26": "CPU(s):                                  4",
+        "29": "Model name:                              Neoverse-N2"
+      },
+      "log_source": "inputs/bench/a5-48696915450/job-149686364455.log",
+      "log_lines": [
+        {
+          "line": 56,
+          "text": "2026-12-11T02:17:20.5233847Z   ROUNDS: 30"
+        },
+        {
+          "line": 57,
+          "text": "2026-12-11T02:17:20.5234752Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 58,
+          "text": "2026-12-11T02:17:20.5235626Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 59,
+          "text": "2026-12-11T02:17:20.5236481Z   THREADS: all"
+        },
+        {
+          "line": 143,
+          "text": "2026-12-11T02:17:21.8139329Z   ROUNDS: 30"
+        },
+        {
+          "line": 144,
+          "text": "2026-12-11T02:17:21.8139670Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 145,
+          "text": "2026-12-11T02:17:21.8140189Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 146,
+          "text": "2026-12-11T02:17:21.8140561Z   THREADS: all"
+        },
+        {
+          "line": 175,
+          "text": "2026-12-11T02:17:21.8401243Z   ROUNDS: 30"
+        },
+        {
+          "line": 176,
+          "text": "2026-12-11T02:17:21.8401686Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 177,
+          "text": "2026-12-11T02:17:21.8402351Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 178,
+          "text": "2026-12-11T02:17:21.8402705Z   THREADS: all"
+        },
+        {
+          "line": 191,
+          "text": "2026-12-11T02:17:21.8658882Z   ROUNDS: 30"
+        },
+        {
+          "line": 192,
+          "text": "2026-12-11T02:17:21.8659313Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 193,
+          "text": "2026-12-11T02:17:21.8659739Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 194,
+          "text": "2026-12-11T02:17:21.8660121Z   THREADS: all"
+        },
+        {
+          "line": 209,
+          "text": "2026-12-11T02:17:21.8852428Z   ROUNDS: 30"
+        },
+        {
+          "line": 210,
+          "text": "2026-12-11T02:17:21.8852774Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 211,
+          "text": "2026-12-11T02:17:21.8853158Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 212,
+          "text": "2026-12-11T02:17:21.8853651Z   THREADS: all"
+        },
+        {
+          "line": 246,
+          "text": "2026-12-11T02:17:21.9075315Z   ROUNDS: 30"
+        },
+        {
+          "line": 247,
+          "text": "2026-12-11T02:17:21.9075689Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 248,
+          "text": "2026-12-11T02:17:21.9076061Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 249,
+          "text": "2026-12-11T02:17:21.9076545Z   THREADS: all"
+        },
+        {
+          "line": 270,
+          "text": "2026-12-11T02:17:22.2332462Z   ROUNDS: 30"
+        },
+        {
+          "line": 271,
+          "text": "2026-12-11T02:17:22.2333188Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 272,
+          "text": "2026-12-11T02:17:22.2333575Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 273,
+          "text": "2026-12-11T02:17:22.2334037Z   THREADS: all"
+        },
+        {
+          "line": 294,
+          "text": "2026-12-11T02:17:22.2644298Z   ROUNDS: 30"
+        },
+        {
+          "line": 295,
+          "text": "2026-12-11T02:17:22.2644728Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 296,
+          "text": "2026-12-11T02:17:22.2645120Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 297,
+          "text": "2026-12-11T02:17:22.2645538Z   THREADS: all"
+        },
+        {
+          "line": 313,
+          "text": "2026-12-11T02:17:22.3091191Z   ROUNDS: 30"
+        },
+        {
+          "line": 314,
+          "text": "2026-12-11T02:17:22.3091563Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 315,
+          "text": "2026-12-11T02:17:22.3092267Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 316,
+          "text": "2026-12-11T02:17:22.3092721Z   THREADS: all"
+        },
+        {
+          "line": 331,
+          "text": "2026-12-11T02:17:22.3256747Z   ROUNDS: 30"
+        },
+        {
+          "line": 332,
+          "text": "2026-12-11T02:17:22.3257169Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 333,
+          "text": "2026-12-11T02:17:22.3257533Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 334,
+          "text": "2026-12-11T02:17:22.3257999Z   THREADS: all"
+        },
+        {
+          "line": 357,
+          "text": "2026-12-11T02:17:22.3435783Z   ROUNDS: 30"
+        },
+        {
+          "line": 358,
+          "text": "2026-12-11T02:17:22.3436126Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 359,
+          "text": "2026-12-11T02:17:22.3436772Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 360,
+          "text": "2026-12-11T02:17:22.3437155Z   THREADS: all"
+        },
+        {
+          "line": 378,
+          "text": "2026-12-11T02:17:22.3843598Z   ROUNDS: 30"
+        },
+        {
+          "line": 379,
+          "text": "2026-12-11T02:17:22.3844000Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 380,
+          "text": "2026-12-11T02:17:22.3844446Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 381,
+          "text": "2026-12-11T02:17:22.3844807Z   THREADS: all"
+        },
+        {
+          "line": 396,
+          "text": "2026-12-11T02:17:22.4129846Z   ROUNDS: 30"
+        },
+        {
+          "line": 397,
+          "text": "2026-12-11T02:17:22.4130228Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 398,
+          "text": "2026-12-11T02:17:22.4130656Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 399,
+          "text": "2026-12-11T02:17:22.4131030Z   THREADS: all"
+        },
+        {
+          "line": 425,
+          "text": "2026-12-11T02:17:22.4467312Z   ROUNDS: 30"
+        },
+        {
+          "line": 426,
+          "text": "2026-12-11T02:17:22.4467694Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 427,
+          "text": "2026-12-11T02:17:22.4468068Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 428,
+          "text": "2026-12-11T02:17:22.4468429Z   THREADS: all"
+        },
+        {
+          "line": 456,
+          "text": "2026-12-11T02:17:22.5973068Z [ -z \"${RAYON_NUM_THREADS:-}\" ] || { echo \"RAYON_NUM_THREADS is already set on this runner\"; exit 1; }"
+        },
+        {
+          "line": 468,
+          "text": "2026-12-11T02:17:22.6038698Z   ROUNDS: 30"
+        },
+        {
+          "line": 469,
+          "text": "2026-12-11T02:17:22.6038929Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 470,
+          "text": "2026-12-11T02:17:22.6039189Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 471,
+          "text": "2026-12-11T02:17:22.6039456Z   THREADS: all"
+        },
+        {
+          "line": 670,
+          "text": "2026-12-11T02:17:22.6329956Z   ROUNDS: 30"
+        },
+        {
+          "line": 671,
+          "text": "2026-12-11T02:17:22.6330194Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 672,
+          "text": "2026-12-11T02:17:22.6330457Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 673,
+          "text": "2026-12-11T02:17:22.6330717Z   THREADS: all"
+        },
+        {
+          "line": 698,
+          "text": "2026-12-11T02:17:22.6479399Z   echo \"new_filter: ${NEW_FILTER:-(none: both sides use filter)}\""
+        },
+        {
+          "line": 700,
+          "text": "2026-12-11T02:17:22.6480250Z   echo \"RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}\""
+        },
+        {
+          "line": 725,
+          "text": "2026-12-11T02:17:22.6531309Z   ROUNDS: 30"
+        },
+        {
+          "line": 726,
+          "text": "2026-12-11T02:17:22.6531545Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 727,
+          "text": "2026-12-11T02:17:22.6532617Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 728,
+          "text": "2026-12-11T02:17:22.6532926Z   THREADS: all"
+        },
+        {
+          "line": 752,
+          "text": "2026-12-11T02:17:22.6625169Z RAYON_NUM_THREADS: (unset)"
+        },
+        {
+          "line": 827,
+          "text": "2026-12-11T02:17:22.7168237Z   ROUNDS: 30"
+        },
+        {
+          "line": 828,
+          "text": "2026-12-11T02:17:22.7168471Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 829,
+          "text": "2026-12-11T02:17:22.7168733Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 830,
+          "text": "2026-12-11T02:17:22.7169015Z   THREADS: all"
+        },
+        {
+          "line": 958,
+          "text": "2026-12-11T02:17:45.2556359Z if [ -n \"$NEW_FILTER\" ]; then pair=\"old=$FILTER new=$NEW_FILTER\"; fi"
+        },
+        {
+          "line": 983,
+          "text": "2026-12-11T02:17:45.2595218Z   ROUNDS: 30"
+        },
+        {
+          "line": 984,
+          "text": "2026-12-11T02:17:45.2595399Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 985,
+          "text": "2026-12-11T02:17:45.2595606Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 986,
+          "text": "2026-12-11T02:17:45.2595808Z   THREADS: all"
+        },
+        {
+          "line": 1013,
+          "text": "2026-12-11T02:17:57.4843390Z round 01 old zwtv_10s_t4/scalar/480000: median 69.329 ms"
+        },
+        {
+          "line": 1022,
+          "text": "2026-12-11T02:18:08.7853885Z round 01 new zwtv_10s_t4/neon/480000: median 48.949 ms"
+        },
+        {
+          "line": 1031,
+          "text": "2026-12-11T02:18:19.9759900Z round 02 new zwtv_10s_t4/neon/480000: median 48.402 ms"
+        },
+        {
+          "line": 1044,
+          "text": "2026-12-11T02:18:32.1181617Z round 02 old zwtv_10s_t4/scalar/480000: median 69.606 ms"
+        },
+        {
+          "line": 1640,
+          "text": "2026-12-11T02:29:18.0090446Z round 30 new zwtv_10s_t4/neon/480000: median 47.859 ms"
+        },
+        {
+          "line": 1650,
+          "text": "2026-12-11T02:29:29.9910973Z round 30 old zwtv_10s_t4/scalar/480000: median 68.489 ms"
+        },
+        {
+          "line": 1668,
+          "text": "2026-12-11T02:29:30.0026440Z   ROUNDS: 30"
+        },
+        {
+          "line": 1669,
+          "text": "2026-12-11T02:29:30.0026619Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 1670,
+          "text": "2026-12-11T02:29:30.0026822Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 1671,
+          "text": "2026-12-11T02:29:30.0027024Z   THREADS: all"
+        },
+        {
+          "line": 1689,
+          "text": "2026-12-11T02:29:30.0316312Z ## old=scalar/480000 new=neon/480000"
+        },
+        {
+          "line": 1715,
+          "text": "2026-12-11T02:29:30.0466476Z   ROUNDS: 30"
+        },
+        {
+          "line": 1716,
+          "text": "2026-12-11T02:29:30.0466652Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 1717,
+          "text": "2026-12-11T02:29:30.0466856Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 1718,
+          "text": "2026-12-11T02:29:30.0467060Z   THREADS: all"
+        }
+      ],
+      "threshold_met": true,
+      "readme_values": {
+        "old_ms": "69.4",
+        "new_ms": "49.2",
+        "ratio": "1.41",
+        "se_ms": "0.078"
+      }
+    },
+    {
+      "run": "a6-48696934029",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:17:20Z",
+        "databaseId": 48696934029,
+        "displayTitle": "bench-ab",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:30:58Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696934029",
+        "workflowName": "bench-ab"
+      },
+      "created_taipei": "2026-12-11T10:17:20+08:00",
+      "after_prereg": true,
+      "bench": "old=scalar/480000 new=neon/480000",
+      "round_count": 30,
+      "order_alternates": true,
+      "recomputed": {
+        "old_mean": 101950937.81225199,
+        "new_mean": 50423847.41864418,
+        "old_sd": 13824902.38866783,
+        "new_sd": 7985995.366479091,
+        "dbar": -51527090.3936078,
+        "sd": 16269910.396505099,
+        "se": 2970465.6442512213,
+        "upper": -46480269.26402498,
+        "ratio": 2.0218793890478834,
+        "old_cv_pct": 13.560348423794899,
+        "new_cv_pct": 15.8377350704228,
+        "old_first": -49741754.909175485,
+        "new_first": -53312425.87804012
+      },
+      "matches_summary": {
+        "old_mean": true,
+        "new_mean": true,
+        "old_sd": true,
+        "new_sd": true,
+        "dbar": true,
+        "sd": true,
+        "se": true,
+        "upper": true,
+        "old_first": true,
+        "new_first": true
+      },
+      "samples": [
+        {
+          "round": 1,
+          "side": "old",
+          "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/round-01/old/zwtv_10s_t3/scalar/480000/new/estimates.json",
+          "median_ns": 100173789.65476191,
+          "matches_csv": true
+        },
+        {
+          "round": 1,
+          "side": "new",
+          "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/round-01/new/zwtv_10s_t3/neon/480000/new/estimates.json",
+          "median_ns": 57708008.66666667,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "old",
+          "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/round-02/old/zwtv_10s_t3/scalar/480000/new/estimates.json",
+          "median_ns": 130784902.80555555,
+          "matches_csv": true
+        },
+        {
+          "round": 2,
+          "side": "new",
+          "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/round-02/new/zwtv_10s_t3/neon/480000/new/estimates.json",
+          "median_ns": 51787248.675925925,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "old",
+          "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/round-30/old/zwtv_10s_t3/scalar/480000/new/estimates.json",
+          "median_ns": 94648874.68055555,
+          "matches_csv": true
+        },
+        {
+          "round": 30,
+          "side": "new",
+          "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/round-30/new/zwtv_10s_t3/neon/480000/new/estimates.json",
+          "median_ns": 36075632.225,
+          "matches_csv": true
+        }
+      ],
+      "environment_fields": {
+        "1": "runner label: macos-15",
+        "2": "image: macos15 20261207.0585.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696934029 attempt 1",
+        "5": "old: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "6": "new: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "rounds: 30",
+        "8": "filter: scalar/480000",
+        "9": "new_filter: neon/480000",
+        "10": "threads: all",
+        "11": "RAYON_NUM_THREADS: (unset)",
+        "13": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "24": "ProductVersion:\t\t15.8.3",
+        "26": "Apple M1 (Virtual)",
+        "27": "hw.ncpu: 3"
+      },
+      "log_source": "inputs/bench/a6-48696934029/job-149686428223.log",
+      "log_lines": [
+        {
+          "line": 56,
+          "text": "2026-12-11T02:17:28.4996090Z   ROUNDS: 30"
+        },
+        {
+          "line": 57,
+          "text": "2026-12-11T02:17:28.4996620Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 58,
+          "text": "2026-12-11T02:17:28.4997210Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 59,
+          "text": "2026-12-11T02:17:28.4997790Z   THREADS: all"
+        },
+        {
+          "line": 196,
+          "text": "2026-12-11T02:17:33.5964360Z   ROUNDS: 30"
+        },
+        {
+          "line": 197,
+          "text": "2026-12-11T02:17:33.5964570Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 198,
+          "text": "2026-12-11T02:17:33.5964840Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 199,
+          "text": "2026-12-11T02:17:33.5965050Z   THREADS: all"
+        },
+        {
+          "line": 228,
+          "text": "2026-12-11T02:17:33.6170680Z   ROUNDS: 30"
+        },
+        {
+          "line": 229,
+          "text": "2026-12-11T02:17:33.6170890Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 230,
+          "text": "2026-12-11T02:17:33.6171070Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 231,
+          "text": "2026-12-11T02:17:33.6171240Z   THREADS: all"
+        },
+        {
+          "line": 244,
+          "text": "2026-12-11T02:17:33.6923810Z   ROUNDS: 30"
+        },
+        {
+          "line": 245,
+          "text": "2026-12-11T02:17:33.6924020Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 246,
+          "text": "2026-12-11T02:17:33.6924210Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 247,
+          "text": "2026-12-11T02:17:33.6924420Z   THREADS: all"
+        },
+        {
+          "line": 262,
+          "text": "2026-12-11T02:17:33.7530810Z   ROUNDS: 30"
+        },
+        {
+          "line": 263,
+          "text": "2026-12-11T02:17:33.7530980Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 264,
+          "text": "2026-12-11T02:17:33.7531150Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 265,
+          "text": "2026-12-11T02:17:33.7531330Z   THREADS: all"
+        },
+        {
+          "line": 299,
+          "text": "2026-12-11T02:17:33.8040560Z   ROUNDS: 30"
+        },
+        {
+          "line": 300,
+          "text": "2026-12-11T02:17:33.8040750Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 301,
+          "text": "2026-12-11T02:17:33.8040940Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 302,
+          "text": "2026-12-11T02:17:33.8041140Z   THREADS: all"
+        },
+        {
+          "line": 325,
+          "text": "2026-12-11T02:17:34.6903530Z   ROUNDS: 30"
+        },
+        {
+          "line": 326,
+          "text": "2026-12-11T02:17:34.6903690Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 327,
+          "text": "2026-12-11T02:17:34.6903890Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 328,
+          "text": "2026-12-11T02:17:34.6904070Z   THREADS: all"
+        },
+        {
+          "line": 349,
+          "text": "2026-12-11T02:17:34.7959570Z   ROUNDS: 30"
+        },
+        {
+          "line": 350,
+          "text": "2026-12-11T02:17:34.7959740Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 351,
+          "text": "2026-12-11T02:17:34.7959980Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 352,
+          "text": "2026-12-11T02:17:34.7960530Z   THREADS: all"
+        },
+        {
+          "line": 368,
+          "text": "2026-12-11T02:17:34.9612550Z   ROUNDS: 30"
+        },
+        {
+          "line": 369,
+          "text": "2026-12-11T02:17:34.9612710Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 370,
+          "text": "2026-12-11T02:17:34.9612900Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 371,
+          "text": "2026-12-11T02:17:34.9613120Z   THREADS: all"
+        },
+        {
+          "line": 386,
+          "text": "2026-12-11T02:17:35.0031390Z   ROUNDS: 30"
+        },
+        {
+          "line": 387,
+          "text": "2026-12-11T02:17:35.0031890Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 388,
+          "text": "2026-12-11T02:17:35.0032430Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 389,
+          "text": "2026-12-11T02:17:35.0033130Z   THREADS: all"
+        },
+        {
+          "line": 412,
+          "text": "2026-12-11T02:17:35.0455550Z   ROUNDS: 30"
+        },
+        {
+          "line": 413,
+          "text": "2026-12-11T02:17:35.0455720Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 414,
+          "text": "2026-12-11T02:17:35.0455920Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 415,
+          "text": "2026-12-11T02:17:35.0456110Z   THREADS: all"
+        },
+        {
+          "line": 433,
+          "text": "2026-12-11T02:17:35.1420260Z   ROUNDS: 30"
+        },
+        {
+          "line": 434,
+          "text": "2026-12-11T02:17:35.1420450Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 435,
+          "text": "2026-12-11T02:17:35.1420660Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 436,
+          "text": "2026-12-11T02:17:35.1420840Z   THREADS: all"
+        },
+        {
+          "line": 451,
+          "text": "2026-12-11T02:17:35.2044550Z   ROUNDS: 30"
+        },
+        {
+          "line": 452,
+          "text": "2026-12-11T02:17:35.2044730Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 453,
+          "text": "2026-12-11T02:17:35.2044960Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 454,
+          "text": "2026-12-11T02:17:35.2045150Z   THREADS: all"
+        },
+        {
+          "line": 480,
+          "text": "2026-12-11T02:17:35.2857670Z   ROUNDS: 30"
+        },
+        {
+          "line": 481,
+          "text": "2026-12-11T02:17:35.2858120Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 482,
+          "text": "2026-12-11T02:17:35.2858610Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 483,
+          "text": "2026-12-11T02:17:35.2859120Z   THREADS: all"
+        },
+        {
+          "line": 511,
+          "text": "2026-12-11T02:17:35.4831900Z [ -z \"${RAYON_NUM_THREADS:-}\" ] || { echo \"RAYON_NUM_THREADS is already set on this runner\"; exit 1; }"
+        },
+        {
+          "line": 523,
+          "text": "2026-12-11T02:17:35.4908210Z   ROUNDS: 30"
+        },
+        {
+          "line": 524,
+          "text": "2026-12-11T02:17:35.4908390Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 525,
+          "text": "2026-12-11T02:17:35.4908560Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 526,
+          "text": "2026-12-11T02:17:35.4908760Z   THREADS: all"
+        },
+        {
+          "line": 724,
+          "text": "2026-12-11T02:17:35.5522860Z   ROUNDS: 30"
+        },
+        {
+          "line": 725,
+          "text": "2026-12-11T02:17:35.5523020Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 726,
+          "text": "2026-12-11T02:17:35.5523230Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 727,
+          "text": "2026-12-11T02:17:35.5523430Z   THREADS: all"
+        },
+        {
+          "line": 751,
+          "text": "2026-12-11T02:17:35.5916150Z   echo \"new_filter: ${NEW_FILTER:-(none: both sides use filter)}\""
+        },
+        {
+          "line": 753,
+          "text": "2026-12-11T02:17:35.5916790Z   echo \"RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}\""
+        },
+        {
+          "line": 778,
+          "text": "2026-12-11T02:17:35.5963170Z   ROUNDS: 30"
+        },
+        {
+          "line": 779,
+          "text": "2026-12-11T02:17:35.5963360Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 780,
+          "text": "2026-12-11T02:17:35.5963550Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 781,
+          "text": "2026-12-11T02:17:35.5963750Z   THREADS: all"
+        },
+        {
+          "line": 804,
+          "text": "2026-12-11T02:17:35.6280860Z RAYON_NUM_THREADS: (unset)"
+        },
+        {
+          "line": 845,
+          "text": "2026-12-11T02:17:35.7971410Z   ROUNDS: 30"
+        },
+        {
+          "line": 846,
+          "text": "2026-12-11T02:17:35.7971550Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 847,
+          "text": "2026-12-11T02:17:35.7971750Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 848,
+          "text": "2026-12-11T02:17:35.7971910Z   THREADS: all"
+        },
+        {
+          "line": 975,
+          "text": "2026-12-11T02:18:22.9004060Z if [ -n \"$NEW_FILTER\" ]; then pair=\"old=$FILTER new=$NEW_FILTER\"; fi"
+        },
+        {
+          "line": 1000,
+          "text": "2026-12-11T02:18:22.9135000Z   ROUNDS: 30"
+        },
+        {
+          "line": 1001,
+          "text": "2026-12-11T02:18:22.9136010Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 1002,
+          "text": "2026-12-11T02:18:22.9136570Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 1003,
+          "text": "2026-12-11T02:18:22.9139940Z   THREADS: all"
+        },
+        {
+          "line": 1029,
+          "text": "2026-12-11T02:18:37.8562670Z round 01 old zwtv_10s_t3/scalar/480000: median 100.174 ms"
+        },
+        {
+          "line": 1040,
+          "text": "2026-12-11T02:18:50.0225590Z round 01 new zwtv_10s_t3/neon/480000: median 57.708 ms"
+        },
+        {
+          "line": 1049,
+          "text": "2026-12-11T02:19:02.7337600Z round 02 new zwtv_10s_t3/neon/480000: median 51.787 ms"
+        },
+        {
+          "line": 1061,
+          "text": "2026-12-11T02:19:14.8436240Z round 02 old zwtv_10s_t3/scalar/480000: median 130.785 ms"
+        },
+        {
+          "line": 1667,
+          "text": "2026-12-11T02:30:35.7802930Z round 30 new zwtv_10s_t3/neon/480000: median 36.076 ms"
+        },
+        {
+          "line": 1677,
+          "text": "2026-12-11T02:30:51.1666920Z round 30 old zwtv_10s_t3/scalar/480000: median 94.649 ms"
+        },
+        {
+          "line": 1695,
+          "text": "2026-12-11T02:30:51.2603430Z   ROUNDS: 30"
+        },
+        {
+          "line": 1696,
+          "text": "2026-12-11T02:30:51.2603900Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 1697,
+          "text": "2026-12-11T02:30:51.2604500Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 1698,
+          "text": "2026-12-11T02:30:51.2605020Z   THREADS: all"
+        },
+        {
+          "line": 1715,
+          "text": "2026-12-11T02:30:51.3699840Z ## old=scalar/480000 new=neon/480000"
+        },
+        {
+          "line": 1741,
+          "text": "2026-12-11T02:30:51.3986910Z   ROUNDS: 30"
+        },
+        {
+          "line": 1742,
+          "text": "2026-12-11T02:30:51.3987140Z   FILTER: scalar/480000"
+        },
+        {
+          "line": 1743,
+          "text": "2026-12-11T02:30:51.3987460Z   NEW_FILTER: neon/480000"
+        },
+        {
+          "line": 1744,
+          "text": "2026-12-11T02:30:51.3987680Z   THREADS: all"
+        }
+      ],
+      "threshold_met": true,
+      "readme_values": {
+        "old_ms": "102.0",
+        "new_ms": "50.4",
+        "ratio": "2.02",
+        "se_ms": "3"
+      }
+    }
+  ],
+  "wp4b": [
+    {
+      "bench": "zwtv_10s_t1/scalar/480000",
+      "old_mean_ns": 181885347.37037036,
+      "new_mean_ns": 181550600.65873015,
+      "dbar_ns": -334746.7116402129,
+      "se_ns": 403553.634019172,
+      "upper_ns": 350890.9125583604,
+      "threshold_ns": 1818853.4737037036,
+      "matches_recorded": true,
+      "pass": true
+    },
+    {
+      "bench": "zwtv_10s_t1/avx2/480000",
+      "old_mean_ns": 89241376.07043651,
+      "new_mean_ns": 89241373.9484127,
+      "dbar_ns": -2.1220238094528514,
+      "se_ns": 152707.12607156747,
+      "upper_ns": 259447.2851717837,
+      "threshold_ns": 892413.7607043651,
+      "matches_recorded": true,
+      "pass": true
+    },
+    {
+      "bench": "stream_push_10s_480chunk/scalar",
+      "old_mean_ns": 173658433.58267197,
+      "new_mean_ns": 173432205.52380952,
+      "dbar_ns": -226228.05886243482,
+      "se_ns": 260691.34463681327,
+      "upper_ns": 216686.53567551094,
+      "threshold_ns": 1736584.3358267196,
+      "matches_recorded": true,
+      "pass": true
+    },
+    {
+      "bench": "stream_push_10s_480chunk/avx2",
+      "old_mean_ns": 73691571.79596561,
+      "new_mean_ns": 73789829.52149472,
+      "dbar_ns": 98257.725529101,
+      "se_ns": 135066.71432815184,
+      "upper_ns": 327736.073172631,
+      "threshold_ns": 736915.7179596561,
+      "matches_recorded": true,
+      "pass": true
+    }
+  ],
+  "x86_medians": [
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/filter_bank/filter_bank_10s_t12/avx2/480000/new/estimates.json",
+      "batch": "filter_bank",
+      "bench": "filter_bank_10s_t12/avx2/480000",
+      "ns": 5463327.513227513,
+      "ms": 5.463327513227513,
+      "display_ms": "5.46"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/filter_bank/filter_bank_10s_t12/scalar/480000/new/estimates.json",
+      "batch": "filter_bank",
+      "bench": "filter_bank_10s_t12/scalar/480000",
+      "ns": 13236665.046296297,
+      "ms": 13.236665046296297,
+      "display_ms": "13.2"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_10s_480chunk/avx2/new/estimates.json",
+      "batch": "t12",
+      "bench": "stream_push_10s_480chunk/avx2",
+      "ns": 74879370.0,
+      "ms": 74.87937,
+      "display_ms": "74.9"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_10s_480chunk/scalar/new/estimates.json",
+      "batch": "t12",
+      "bench": "stream_push_10s_480chunk/scalar",
+      "ns": 174581010.55555555,
+      "ms": 174.58101055555557,
+      "display_ms": "174.6"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_quality_10s_480chunk/avx2/new/estimates.json",
+      "batch": "t12",
+      "bench": "stream_push_quality_10s_480chunk/avx2",
+      "ns": 74778687.5,
+      "ms": 74.7786875,
+      "display_ms": "74.8"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_quality_10s_480chunk/scalar/new/estimates.json",
+      "batch": "t12",
+      "bench": "stream_push_quality_10s_480chunk/scalar",
+      "ns": 176044110.0,
+      "ms": 176.04411,
+      "display_ms": "176.0"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_sharpness_10s_480chunk/avx2/new/estimates.json",
+      "batch": "t12",
+      "bench": "stream_push_sharpness_10s_480chunk/avx2",
+      "ns": 76943454.16666667,
+      "ms": 76.94345416666667,
+      "display_ms": "76.9"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_sharpness_10s_480chunk/scalar/new/estimates.json",
+      "batch": "t12",
+      "bench": "stream_push_sharpness_10s_480chunk/scalar",
+      "ns": 177410072.5,
+      "ms": 177.4100725,
+      "display_ms": "177.4"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/zwtv_10s_t12/avx2/480000/new/estimates.json",
+      "batch": "t12",
+      "bench": "zwtv_10s_t12/avx2/480000",
+      "ns": 25043694.0,
+      "ms": 25.043694,
+      "display_ms": "25.0"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/zwtv_10s_t12/scalar/480000/new/estimates.json",
+      "batch": "t12",
+      "bench": "zwtv_10s_t12/scalar/480000",
+      "ns": 38526355.0,
+      "ms": 38.526355,
+      "display_ms": "38.5"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run1/zwtv_10s_t1/avx2/480000/new/estimates.json",
+      "batch": "t1_run1",
+      "bench": "zwtv_10s_t1/avx2/480000",
+      "ns": 87335261.1111111,
+      "ms": 87.33526111111111,
+      "display_ms": "87.3"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run1/zwtv_10s_t1/scalar/480000/new/estimates.json",
+      "batch": "t1_run1",
+      "bench": "zwtv_10s_t1/scalar/480000",
+      "ns": 180443933.3333333,
+      "ms": 180.44393333333332,
+      "display_ms": "180.4"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run2/zwtv_10s_t1/avx2/480000/new/estimates.json",
+      "batch": "t1_run2",
+      "bench": "zwtv_10s_t1/avx2/480000",
+      "ns": 87114522.77777778,
+      "ms": 87.11452277777778,
+      "display_ms": "87.1"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run2/zwtv_10s_t1/scalar/480000/new/estimates.json",
+      "batch": "t1_run2",
+      "bench": "zwtv_10s_t1/scalar/480000",
+      "ns": 178608913.3333333,
+      "ms": 178.6089133333333,
+      "display_ms": "178.6"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run3/zwtv_10s_t1/avx2/480000/new/estimates.json",
+      "batch": "t1_run3",
+      "bench": "zwtv_10s_t1/avx2/480000",
+      "ns": 87393139.2361111,
+      "ms": 87.39313923611111,
+      "display_ms": "87.4"
+    },
+    {
+      "path": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run3/zwtv_10s_t1/scalar/480000/new/estimates.json",
+      "batch": "t1_run3",
+      "bench": "zwtv_10s_t1/scalar/480000",
+      "ns": 178957052.5,
+      "ms": 178.9570525,
+      "display_ms": "179.0"
+    }
+  ],
+  "x86_tripwire": [
+    {
+      "bench": "zwtv_10s_t1/scalar/480000",
+      "baseline_ms": 183.6,
+      "candidates_ms": [
+        178.6089133333333,
+        178.9570525,
+        180.44393333333332
+      ],
+      "selected_source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run3/zwtv_10s_t1/scalar/480000/new/estimates.json",
+      "selected_ms": 178.9570525,
+      "pct": -2.528838507625264,
+      "pass": true,
+      "display_ms": "179.0"
+    },
+    {
+      "bench": "zwtv_10s_t1/avx2/480000",
+      "baseline_ms": 91.5,
+      "candidates_ms": [
+        87.11452277777778,
+        87.33526111111111,
+        87.39313923611111
+      ],
+      "selected_source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run1/zwtv_10s_t1/avx2/480000/new/estimates.json",
+      "selected_ms": 87.33526111111111,
+      "pct": -4.551627200971464,
+      "pass": true,
+      "display_ms": "87.3"
+    },
+    {
+      "bench": "stream_push_10s_480chunk/scalar",
+      "baseline_ms": 172.4,
+      "candidates_ms": [
+        174.58101055555557
+      ],
+      "selected_source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_10s_480chunk/scalar/new/estimates.json",
+      "selected_ms": 174.58101055555557,
+      "pct": 1.2650873292085585,
+      "pass": true,
+      "display_ms": "174.6"
+    },
+    {
+      "bench": "stream_push_10s_480chunk/avx2",
+      "baseline_ms": 74.2,
+      "candidates_ms": [
+        74.87937
+      ],
+      "selected_source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t12/stream_push_10s_480chunk/avx2/new/estimates.json",
+      "selected_ms": 74.87937,
+      "pct": 0.9155929919137273,
+      "pass": true,
+      "display_ms": "74.9"
+    }
+  ],
+  "x86_started": [
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/bench_filter_bank_t12.txt",
+      "started": "2026-12-11T10:21:53+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/bench_loudness_t12.txt",
+      "started": "2026-12-11T10:17:44+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/bench_zwtv_t1_run1.txt",
+      "started": "2026-12-11T10:19:40+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/bench_zwtv_t1_run2.txt",
+      "started": "2026-12-11T10:20:24+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/bench_zwtv_t1_run3.txt",
+      "started": "2026-12-11T10:21:06+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run1.txt",
+      "started": "2026-12-11T10:22:21+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+      "started": "2026-12-11T10:26:06+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run3.txt",
+      "started": "2026-12-11T10:29:40+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_tables.txt",
+      "started": "2026-12-11T10:34:01+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_tail.txt",
+      "started": "2026-12-11T10:33:19+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.stdout.txt",
+      "started": "2026-12-11T10:34:04+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.full.txt",
+      "started": "2026-12-11T10:34:34+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/wheel_build.txt",
+      "started": "2026-12-11T10:17:21+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/wheel_install.txt",
+      "started": "2026-12-11T10:17:37+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    },
+    {
+      "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/wheel_version.txt",
+      "started": "2026-12-11T10:17:39+08:00",
+      "after_prereg": true,
+      "exit": "0"
+    }
+  ],
+  "x86_python_runs": [
+    {
+      "run": 1,
+      "soneflow": {
+        "mean": 0.007612,
+        "sample_sd": 0.000486,
+        "min": 0.006696,
+        "max": 0.008443,
+        "real_time": 394.1365
+      },
+      "mosqito": {
+        "mean": 6.722535,
+        "sample_sd": 0.026009,
+        "min": 6.684493,
+        "max": 6.810141,
+        "real_time": 0.4463
+      },
+      "speed": 883.2,
+      "N_abs": 0.005806071,
+      "Ns_abs": 0.03245252
+    },
+    {
+      "run": 2,
+      "soneflow": {
+        "mean": 0.007763,
+        "sample_sd": 0.000508,
+        "min": 0.006716,
+        "max": 0.008713,
+        "real_time": 386.4411
+      },
+      "mosqito": {
+        "mean": 6.765113,
+        "sample_sd": 0.045109,
+        "min": 6.706594,
+        "max": 6.895779,
+        "real_time": 0.4435
+      },
+      "speed": 871.44,
+      "N_abs": 0.005806071,
+      "Ns_abs": 0.03245252
+    },
+    {
+      "run": 3,
+      "soneflow": {
+        "mean": 0.007836,
+        "sample_sd": 0.000377,
+        "min": 0.007236,
+        "max": 0.008681,
+        "real_time": 382.8582
+      },
+      "mosqito": {
+        "mean": 6.724032,
+        "sample_sd": 0.025133,
+        "min": 6.679502,
+        "max": 6.795805,
+        "real_time": 0.4462
+      },
+      "speed": 858.12,
+      "N_abs": 0.005806071,
+      "Ns_abs": 0.03245252
+    }
+  ],
+  "x86_python_selected": {
+    "run": 2,
+    "soneflow": {
+      "mean": 0.007763,
+      "sample_sd": 0.000508,
+      "min": 0.006716,
+      "max": 0.008713,
+      "real_time": 386.4411
+    },
+    "mosqito": {
+      "mean": 6.765113,
+      "sample_sd": 0.045109,
+      "min": 6.706594,
+      "max": 6.895779,
+      "real_time": 0.4435
+    },
+    "speed": 871.44,
+    "N_abs": 0.005806071,
+    "Ns_abs": 0.03245252
+  },
+  "x86_tail": {
+    "soneflow": {
+      "mean": 0.00813,
+      "sample_sd": 0.000151,
+      "min": 0.007885,
+      "max": 0.008289,
+      "real_time": 369.0164
+    },
+    "mosqito": {
+      "mean": 6.7142,
+      "sample_sd": 0.042145,
+      "min": 6.680739,
+      "max": 6.78306,
+      "real_time": 0.4468
+    },
+    "speed": 825.88,
+    "N_abs": 0.0001155051,
+    "Ns_abs": 0.001855872
+  },
+  "tables_pass": true,
+  "x86_sharpness": {
+    "stationary_abs": 0.0005244657804821529,
+    "stationary_rel": 8.146904925861459e-05,
+    "tv_abs": 0.005808081624216754,
+    "tv_rel": 0.0006817898956110787,
+    "formula": 2.616065224087066e-15,
+    "zero_whole_abs": 3.7194754979726774,
+    "zero_trim_abs": 0.005808081624216754,
+    "verdict": "PASS",
+    "violations": 0,
+    "versions": {
+      "soneflow": "0.5.0",
+      "source": "bb35b66",
+      "mosqito": "1.2.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "python": "3.11.9"
+    }
+  },
+  "sharpness_old_identical_except_versions": true,
+  "mstat": {
+    "old_count": 10,
+    "new_count": 10,
+    "identical": true,
+    "rows": [
+      "MSTAT|zwst|sine_1k_60|N=4.090252|abs_N=2.518e-4|rel_N=6.156e-5|max_spec=6.204e-5",
+      "MSTAT|zwst|sine_250_80|N=14.900698|abs_N=3.015e-4|rel_N=2.023e-5|max_spec=1.501e-4",
+      "MSTAT|zwst|sine_4k_60|N=6.158729|abs_N=2.710e-4|rel_N=4.401e-5|max_spec=8.205e-5",
+      "MSTAT|zwst|white_60|N=10.201474|abs_N=4.738e-4|rel_N=4.645e-5|max_spec=4.202e-5",
+      "MSTAT|zwtv|sine_1k_60|MosqitoTail|frames=500|max_N=1.528e-4|max_spec=3.582e-3",
+      "MSTAT|zwtv|sine_1k_60|Zero|frames=500|max_N=1.174e-2|max_spec=5.090e-2",
+      "MSTAT|zwtv|pulse_1k_70|MosqitoTail|frames=500|max_N=1.748e-4|max_spec=1.287e-2",
+      "MSTAT|zwtv|pulse_1k_70|Zero|frames=500|max_N=1.748e-4|max_spec=1.287e-2",
+      "MSTAT|zwtv|step_60_80|MosqitoTail|frames=500|max_N=3.941e-3|max_spec=2.209e-2",
+      "MSTAT|zwtv|step_60_80|Zero|frames=500|max_N=5.575e-2|max_spec=1.677e-1"
+    ]
+  },
+  "mosq": [
+    {
+      "run": "m1-48696952399",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:17:29Z",
+        "databaseId": 48696952399,
+        "displayTitle": "compare-mosqito",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:20:55Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696952399",
+        "workflowName": "compare-mosqito"
+      },
+      "after_prereg": true,
+      "environment_fields": {
+        "1": "runner label: ubuntu-24.04-arm",
+        "2": "image: ubuntu24-arm64 20261129.199.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696952399 attempt 1",
+        "5": "commit: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "RAYON_NUM_THREADS: (unset)",
+        "9": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "17": "Python 3.11.18 (main, Oct 26 2026, 02:49:04) [GCC 13.3.0]",
+        "27": "matplotlib==3.11.0",
+        "28": "maturin==1.14.1",
+        "30": "numpy==2.4.6",
+        "35": "pyuff==2.5.6",
+        "36": "scipy==1.17.1",
+        "44": "CPU(s):                                  4",
+        "47": "Model name:                              Neoverse-N2",
+        "81": "soneflow installed: 0.5.0; soneflow-py/Cargo.toml: 0.5.0"
+      },
+      "sdist_hash": "50c0ebdc5102c67cfe4362178ce07d7e6b3211d7cb3e6051082e503ff019f16f",
+      "exit_codes": {
+        "loudness-zero": "0",
+        "loudness-mosqito-tail": "0",
+        "sharpness": "0"
+      },
+      "loudness": {
+        "soneflow": {
+          "mean": 0.010819,
+          "sample_sd": 0.000833,
+          "min": 0.010062,
+          "max": 0.012727,
+          "real_time": 277.2884
+        },
+        "mosqito": {
+          "mean": 3.601842,
+          "sample_sd": 0.01107,
+          "min": 3.582318,
+          "max": 3.636089,
+          "real_time": 0.8329
+        },
+        "speed": 332.92,
+        "N_abs": 0.005806071,
+        "Ns_abs": 0.03245252
+      },
+      "tail": {
+        "soneflow": {
+          "mean": 0.011497,
+          "sample_sd": 0.001333,
+          "min": 0.01022,
+          "max": 0.013292,
+          "real_time": 260.9338
+        },
+        "mosqito": {
+          "mean": 3.58894,
+          "sample_sd": 0.0064,
+          "min": 3.58066,
+          "max": 3.597259,
+          "real_time": 0.8359
+        },
+        "speed": 312.16,
+        "N_abs": 0.0001155051,
+        "Ns_abs": 0.001855872
+      },
+      "sharpness": {
+        "stationary_abs": 0.0005244657804741593,
+        "stationary_rel": 8.146904925861459e-05,
+        "tv_abs": 0.005808081624220307,
+        "tv_rel": 0.0006817898956114131,
+        "formula": 2.616065224087066e-15,
+        "zero_whole_abs": 3.719475497972688,
+        "zero_trim_abs": 0.005808081624220307,
+        "verdict": "PASS",
+        "violations": 0,
+        "versions": {
+          "soneflow": "0.5.0",
+          "source": "bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+          "mosqito": "1.2.1",
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "python": "3.11.18"
+        }
+      },
+      "q4_equal_x86": {
+        "stationary_abs": true,
+        "stationary_rel": true,
+        "tv_abs": true,
+        "tv_rel": true,
+        "formula": true,
+        "N_abs": true,
+        "Ns_abs": true
+      },
+      "log_source": "inputs/mosq/m1-48696952399/job-149686494577.log",
+      "log_lines": [
+        {
+          "line": 55,
+          "text": "2026-12-11T02:17:37.6408322Z   ITERATIONS: 30"
+        },
+        {
+          "line": 138,
+          "text": "2026-12-11T02:17:39.0064788Z   ITERATIONS: 30"
+        },
+        {
+          "line": 166,
+          "text": "2026-12-11T02:17:39.0310032Z   ITERATIONS: 30"
+        },
+        {
+          "line": 178,
+          "text": "2026-12-11T02:17:39.0539015Z   ITERATIONS: 30"
+        },
+        {
+          "line": 192,
+          "text": "2026-12-11T02:17:39.0709950Z   ITERATIONS: 30"
+        },
+        {
+          "line": 225,
+          "text": "2026-12-11T02:17:39.0914590Z   ITERATIONS: 30"
+        },
+        {
+          "line": 245,
+          "text": "2026-12-11T02:17:41.5816859Z   ITERATIONS: 30"
+        },
+        {
+          "line": 265,
+          "text": "2026-12-11T02:17:41.6077865Z   ITERATIONS: 30"
+        },
+        {
+          "line": 280,
+          "text": "2026-12-11T02:17:41.6868738Z   ITERATIONS: 30"
+        },
+        {
+          "line": 294,
+          "text": "2026-12-11T02:17:41.7055618Z   ITERATIONS: 30"
+        },
+        {
+          "line": 316,
+          "text": "2026-12-11T02:17:41.7260613Z   ITERATIONS: 30"
+        },
+        {
+          "line": 333,
+          "text": "2026-12-11T02:17:41.7662791Z   ITERATIONS: 30"
+        },
+        {
+          "line": 347,
+          "text": "2026-12-11T02:17:41.8053589Z   ITERATIONS: 30"
+        },
+        {
+          "line": 372,
+          "text": "2026-12-11T02:17:41.8459588Z   ITERATIONS: 30"
+        },
+        {
+          "line": 395,
+          "text": "2026-12-11T02:17:42.0448890Z   ITERATIONS: 30"
+        },
+        {
+          "line": 414,
+          "text": "2026-12-11T02:17:42.0796743Z   ITERATIONS: 30"
+        },
+        {
+          "line": 426,
+          "text": "2026-12-11T02:17:42.0801249Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 438,
+          "text": "2026-12-11T02:17:42.9591189Z   ITERATIONS: 30"
+        },
+        {
+          "line": 450,
+          "text": "2026-12-11T02:17:42.9594966Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 466,
+          "text": "2026-12-11T02:18:00.5968958Z   ITERATIONS: 30"
+        },
+        {
+          "line": 478,
+          "text": "2026-12-11T02:18:00.5972807Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 644,
+          "text": "2026-12-11T02:18:18.6623471Z   ITERATIONS: 30"
+        },
+        {
+          "line": 656,
+          "text": "2026-12-11T02:18:18.6627185Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 703,
+          "text": "2026-12-11T02:18:22.9157795Z   echo \"soneflow installed: $version; soneflow-py/Cargo.toml: $want\""
+        },
+        {
+          "line": 710,
+          "text": "2026-12-11T02:18:22.9180184Z   ITERATIONS: 30"
+        },
+        {
+          "line": 722,
+          "text": "2026-12-11T02:18:22.9184606Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 805,
+          "text": "2026-12-11T02:18:23.3327183Z soneflow installed: 0.5.0; soneflow-py/Cargo.toml: 0.5.0"
+        },
+        {
+          "line": 822,
+          "text": "2026-12-11T02:18:23.3452877Z   --iterations \"$ITERATIONS\""
+        },
+        {
+          "line": 824,
+          "text": "2026-12-11T02:18:23.3453663Z   --iterations \"$TAIL_ITERATIONS\" --nl-init mosqito_tail"
+        },
+        {
+          "line": 831,
+          "text": "2026-12-11T02:18:23.3474788Z   ITERATIONS: 30"
+        },
+        {
+          "line": 843,
+          "text": "2026-12-11T02:18:23.3479042Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 846,
+          "text": "2026-12-11T02:18:23.3518210Z === loudness-zero: /home/runner/work/soneflow-rs/soneflow-rs/cm/venv/bin/python cm/tree/tools/compare_mosqito.py --iterations 30"
+        },
+        {
+          "line": 858,
+          "text": "2026-12-11T02:20:17.5086549Z === loudness-mosqito-tail: /home/runner/work/soneflow-rs/soneflow-rs/cm/venv/bin/python cm/tree/tools/compare_mosqito.py --iterations 5 --nl-init mosqito_tail"
+        },
+        {
+          "line": 893,
+          "text": "2026-12-11T02:20:51.4834235Z   ITERATIONS: 30"
+        },
+        {
+          "line": 905,
+          "text": "2026-12-11T02:20:51.4838185Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 918,
+          "text": "2026-12-11T02:20:51.4996229Z   ITERATIONS: 30"
+        },
+        {
+          "line": 930,
+          "text": "2026-12-11T02:20:51.5000566Z   TAIL_ITERATIONS: 5"
+        }
+      ]
+    },
+    {
+      "run": "m2-48696969788",
+      "metadata": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-11T02:17:37Z",
+        "databaseId": 48696969788,
+        "displayTitle": "compare-mosqito",
+        "event": "workflow_dispatch",
+        "headBranch": "main",
+        "headSha": "6791b5d573250c9574063f630643d8230127d698",
+        "status": "completed",
+        "updatedAt": "2026-12-11T02:22:06Z",
+        "url": "https://github.com/cclin99/soneflow-rs/actions/runs/48696969788",
+        "workflowName": "compare-mosqito"
+      },
+      "after_prereg": true,
+      "environment_fields": {
+        "1": "runner label: macos-15",
+        "2": "image: macos15 20261130.0572.1",
+        "3": "workflow ref: refs/heads/main @ 6791b5d573250c9574063f630643d8230127d698",
+        "4": "run: 48696969788 attempt 1",
+        "5": "commit: bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+        "7": "RAYON_NUM_THREADS: (unset)",
+        "9": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "17": "Python 3.11.9 (v3.11.9:de54cf5be3, Apr  2 2024, 07:12:50) [Clang 13.0.0 (clang-1300.0.29.30)]",
+        "27": "matplotlib==3.11.0",
+        "28": "maturin==1.14.1",
+        "30": "numpy==2.4.6",
+        "35": "pyuff==2.5.6",
+        "36": "scipy==1.17.1",
+        "42": "ProductVersion:\t\t15.8.2",
+        "44": "Apple M1 (Virtual)",
+        "45": "hw.ncpu: 3",
+        "47": "soneflow installed: 0.5.0; soneflow-py/Cargo.toml: 0.5.0"
+      },
+      "sdist_hash": "50c0ebdc5102c67cfe4362178ce07d7e6b3211d7cb3e6051082e503ff019f16f",
+      "exit_codes": {
+        "loudness-zero": "0",
+        "loudness-mosqito-tail": "0",
+        "sharpness": "0"
+      },
+      "loudness": {
+        "soneflow": {
+          "mean": 0.03007,
+          "sample_sd": 0.023573,
+          "min": 0.012151,
+          "max": 0.086468,
+          "real_time": 99.7676
+        },
+        "mosqito": {
+          "mean": 4.151652,
+          "sample_sd": 0.471187,
+          "min": 3.147872,
+          "max": 4.9251,
+          "real_time": 0.7226
+        },
+        "speed": 138.07,
+        "N_abs": 0.005806071,
+        "Ns_abs": 0.03245252
+      },
+      "tail": {
+        "soneflow": {
+          "mean": 0.06188,
+          "sample_sd": 0.043852,
+          "min": 0.016247,
+          "max": 0.124107,
+          "real_time": 48.4812
+        },
+        "mosqito": {
+          "mean": 3.86704,
+          "sample_sd": 0.405272,
+          "min": 3.216373,
+          "max": 4.325694,
+          "real_time": 0.7758
+        },
+        "speed": 62.49,
+        "N_abs": 0.0001155051,
+        "Ns_abs": 0.001855872
+      },
+      "sharpness": {
+        "stationary_abs": 0.0005244657804732711,
+        "stationary_rel": 8.146904925861459e-05,
+        "tv_abs": 0.005808081624220307,
+        "tv_rel": 0.000681789895621283,
+        "formula": 2.8340706594276568e-15,
+        "zero_whole_abs": 3.719475497972688,
+        "zero_trim_abs": 0.005808081624220307,
+        "verdict": "PASS",
+        "violations": 0,
+        "versions": {
+          "soneflow": "0.5.0",
+          "source": "bb35b66db9eccc9fa0050e19451f0a0da9b8f5fc",
+          "mosqito": "1.2.1",
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "python": "3.11.9"
+        }
+      },
+      "q4_equal_x86": {
+        "stationary_abs": true,
+        "stationary_rel": true,
+        "tv_abs": true,
+        "tv_rel": true,
+        "formula": false,
+        "N_abs": true,
+        "Ns_abs": true
+      },
+      "log_source": "inputs/mosq/m2-48696969788/job-149686555152.log",
+      "log_lines": [
+        {
+          "line": 55,
+          "text": "2026-12-11T02:17:45.1321390Z   ITERATIONS: 30"
+        },
+        {
+          "line": 200,
+          "text": "2026-12-11T02:17:49.6908770Z   ITERATIONS: 30"
+        },
+        {
+          "line": 228,
+          "text": "2026-12-11T02:17:49.7175130Z   ITERATIONS: 30"
+        },
+        {
+          "line": 240,
+          "text": "2026-12-11T02:17:49.8093930Z   ITERATIONS: 30"
+        },
+        {
+          "line": 254,
+          "text": "2026-12-11T02:17:49.8773040Z   ITERATIONS: 30"
+        },
+        {
+          "line": 287,
+          "text": "2026-12-11T02:17:49.9295180Z   ITERATIONS: 30"
+        },
+        {
+          "line": 309,
+          "text": "2026-12-11T02:17:50.5406310Z   ITERATIONS: 30"
+        },
+        {
+          "line": 329,
+          "text": "2026-12-11T02:17:50.6326930Z   ITERATIONS: 30"
+        },
+        {
+          "line": 344,
+          "text": "2026-12-11T02:17:50.8067540Z   ITERATIONS: 30"
+        },
+        {
+          "line": 358,
+          "text": "2026-12-11T02:17:50.8554550Z   ITERATIONS: 30"
+        },
+        {
+          "line": 380,
+          "text": "2026-12-11T02:17:50.9061380Z   ITERATIONS: 30"
+        },
+        {
+          "line": 397,
+          "text": "2026-12-11T02:17:51.0219780Z   ITERATIONS: 30"
+        },
+        {
+          "line": 411,
+          "text": "2026-12-11T02:17:51.1154550Z   ITERATIONS: 30"
+        },
+        {
+          "line": 436,
+          "text": "2026-12-11T02:17:51.2178230Z   ITERATIONS: 30"
+        },
+        {
+          "line": 459,
+          "text": "2026-12-11T02:17:51.4261560Z   ITERATIONS: 30"
+        },
+        {
+          "line": 477,
+          "text": "2026-12-11T02:17:51.4852170Z   ITERATIONS: 30"
+        },
+        {
+          "line": 488,
+          "text": "2026-12-11T02:17:51.4855390Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 500,
+          "text": "2026-12-11T02:17:53.8194220Z   ITERATIONS: 30"
+        },
+        {
+          "line": 511,
+          "text": "2026-12-11T02:17:53.8197620Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 527,
+          "text": "2026-12-11T02:18:11.8605430Z   ITERATIONS: 30"
+        },
+        {
+          "line": 538,
+          "text": "2026-12-11T02:18:11.8679090Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 705,
+          "text": "2026-12-11T02:18:38.9808380Z   ITERATIONS: 30"
+        },
+        {
+          "line": 716,
+          "text": "2026-12-11T02:18:38.9817900Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 763,
+          "text": "2026-12-11T02:18:44.1041260Z   echo \"soneflow installed: $version; soneflow-py/Cargo.toml: $want\""
+        },
+        {
+          "line": 770,
+          "text": "2026-12-11T02:18:44.1075770Z   ITERATIONS: 30"
+        },
+        {
+          "line": 781,
+          "text": "2026-12-11T02:18:44.1080420Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 830,
+          "text": "2026-12-11T02:18:44.6558980Z soneflow installed: 0.5.0; soneflow-py/Cargo.toml: 0.5.0"
+        },
+        {
+          "line": 847,
+          "text": "2026-12-11T02:18:44.7005790Z   --iterations \"$ITERATIONS\""
+        },
+        {
+          "line": 849,
+          "text": "2026-12-11T02:18:44.7006480Z   --iterations \"$TAIL_ITERATIONS\" --nl-init mosqito_tail"
+        },
+        {
+          "line": 856,
+          "text": "2026-12-11T02:18:44.7038320Z   ITERATIONS: 30"
+        },
+        {
+          "line": 867,
+          "text": "2026-12-11T02:18:44.7041290Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 870,
+          "text": "2026-12-11T02:18:44.7354430Z === loudness-zero: <CI_MAC_WORKSPACE>/cm/venv/bin/python cm/tree/tools/compare_mosqito.py --iterations 30"
+        },
+        {
+          "line": 883,
+          "text": "2026-12-11T02:21:17.6083620Z === loudness-mosqito-tail: <CI_MAC_WORKSPACE>/cm/venv/bin/python cm/tree/tools/compare_mosqito.py --iterations 5 --nl-init mosqito_tail"
+        },
+        {
+          "line": 918,
+          "text": "2026-12-11T02:21:58.5326430Z   ITERATIONS: 30"
+        },
+        {
+          "line": 929,
+          "text": "2026-12-11T02:21:58.5330530Z   TAIL_ITERATIONS: 5"
+        },
+        {
+          "line": 942,
+          "text": "2026-12-11T02:21:58.6480100Z   ITERATIONS: 30"
+        },
+        {
+          "line": 953,
+          "text": "2026-12-11T02:21:58.6490900Z   TAIL_ITERATIONS: 5"
+        }
+      ]
+    }
+  ]
+}

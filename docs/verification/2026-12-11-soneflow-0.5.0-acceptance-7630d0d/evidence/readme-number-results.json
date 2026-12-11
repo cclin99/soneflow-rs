@@ -1,0 +1,498 @@
+[
+  {
+    "line": 305,
+    "label": "filter_bank_10s_t12/avx2/480000",
+    "raw": 5.463327513227513,
+    "display": "5.46",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/filter_bank/filter_bank_10s_t12/avx2/480000/new/estimates.json median.point_estimate / 1e6",
+    "match_both": true
+  },
+  {
+    "line": 305,
+    "label": "filter_bank_10s_t12/scalar/480000",
+    "raw": 13.236665046296297,
+    "display": "13.2",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/filter_bank/filter_bank_10s_t12/scalar/480000/new/estimates.json median.point_estimate / 1e6",
+    "match_both": true
+  },
+  {
+    "line": 304,
+    "label": "zwtv_10s_t1/scalar/480000",
+    "raw": 178.9570525,
+    "display": "179.0",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run3/zwtv_10s_t1/scalar/480000/new/estimates.json",
+    "match_both": true
+  },
+  {
+    "line": 304,
+    "label": "zwtv_10s_t1/avx2/480000",
+    "raw": 87.33526111111111,
+    "display": "87.3",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/criterion/t1_run1/zwtv_10s_t1/avx2/480000/new/estimates.json",
+    "match_both": true
+  },
+  {
+    "line": 302,
+    "label": "soneflow mean ms",
+    "raw": 7.763,
+    "display": "7.76",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 302,
+    "label": "soneflow SD ms",
+    "raw": 0.508,
+    "display": "0.51",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 302,
+    "label": "MoSQITo mean s",
+    "raw": 6.765113,
+    "display": "6.765",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 302,
+    "label": "MoSQITo SD s",
+    "raw": 0.045109,
+    "display": "0.045",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 302,
+    "label": "ratio",
+    "raw": 871.44,
+    "display": "871",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 302,
+    "label": "soneflow real time",
+    "raw": 386.4411,
+    "display": "386",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 302,
+    "label": "MoSQITo real time",
+    "raw": 0.4435,
+    "display": "0.44",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 317,
+    "label": "a1-48696841796 scalar ms",
+    "raw": 203.57593729068782,
+    "display": "203.6",
+    "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 317,
+    "label": "a1-48696841796 NEON ms",
+    "raw": 116.003835267209,
+    "display": "116.0",
+    "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 317,
+    "label": "a1-48696841796 ratio",
+    "raw": 1.754906954772322,
+    "display": "1.75",
+    "source": "inputs/bench/a1-48696841796/artifacts/bench-ab-ubuntu-24.04-arm-48696841796/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 318,
+    "label": "a2-48696859428 scalar ms",
+    "raw": 205.53915239431217,
+    "display": "205.5",
+    "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 318,
+    "label": "a2-48696859428 NEON ms",
+    "raw": 94.7922723738426,
+    "display": "94.8",
+    "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 318,
+    "label": "a2-48696859428 ratio",
+    "raw": 2.1683112689155193,
+    "display": "2.17",
+    "source": "inputs/bench/a2-48696859428/artifacts/bench-ab-ubuntu-24.04-arm-48696859428/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 317,
+    "label": "a3-48696877466 scalar ms",
+    "raw": 235.31356739073414,
+    "display": "235.3",
+    "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 317,
+    "label": "a3-48696877466 NEON ms",
+    "raw": 87.11213038703042,
+    "display": "87.1",
+    "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 317,
+    "label": "a3-48696877466 ratio",
+    "raw": 2.7012721000538003,
+    "display": "2.70",
+    "source": "inputs/bench/a3-48696877466/artifacts/bench-ab-macos-15-48696877466/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 318,
+    "label": "a4-48696896196 scalar ms",
+    "raw": 206.53312794450397,
+    "display": "206.5",
+    "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 318,
+    "label": "a4-48696896196 NEON ms",
+    "raw": 72.51299674688491,
+    "display": "72.5",
+    "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 318,
+    "label": "a4-48696896196 ratio",
+    "raw": 2.848222211328984,
+    "display": "2.85",
+    "source": "inputs/bench/a4-48696896196/artifacts/bench-ab-macos-15-48696896196/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a5-48696915450 scalar ms",
+    "raw": 69.43780855371031,
+    "display": "69.4",
+    "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a5-48696915450 NEON ms",
+    "raw": 49.20506094929013,
+    "display": "49.2",
+    "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a5-48696915450 ratio",
+    "raw": 1.4111924101724354,
+    "display": "1.41",
+    "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a5-48696915450 paired SE ms",
+    "raw": 0.07753111937837072,
+    "display": "0.078",
+    "source": "inputs/bench/a5-48696915450/artifacts/bench-ab-ubuntu-24.04-arm-48696915450/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a6-48696934029 scalar ms",
+    "raw": 101.95093781225198,
+    "display": "102.0",
+    "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a6-48696934029 NEON ms",
+    "raw": 50.42384741864418,
+    "display": "50.4",
+    "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a6-48696934029 ratio",
+    "raw": 2.0218793890478834,
+    "display": "2.02",
+    "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 319,
+    "label": "a6-48696934029 paired SE ms",
+    "raw": 2.970465644251221,
+    "display": "3.0",
+    "source": "inputs/bench/a6-48696934029/artifacts/bench-ab-macos-15-48696934029/rounds.csv; summary.json agrees",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m1-48696952399 soneflow mean ms",
+    "raw": 10.819,
+    "display": "10.8",
+    "source": "inputs/mosq/m1-48696952399/artifacts/compare-mosqito-ubuntu-24.04-arm-48696952399/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m1-48696952399 soneflow SD ms",
+    "raw": 0.833,
+    "display": "0.83",
+    "source": "inputs/mosq/m1-48696952399/artifacts/compare-mosqito-ubuntu-24.04-arm-48696952399/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m1-48696952399 MoSQITo mean s",
+    "raw": 3.601842,
+    "display": "3.602",
+    "source": "inputs/mosq/m1-48696952399/artifacts/compare-mosqito-ubuntu-24.04-arm-48696952399/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m1-48696952399 MoSQITo SD s",
+    "raw": 0.01107,
+    "display": "0.011",
+    "source": "inputs/mosq/m1-48696952399/artifacts/compare-mosqito-ubuntu-24.04-arm-48696952399/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m1-48696952399 speed",
+    "raw": 332.92,
+    "display": "333",
+    "source": "inputs/mosq/m1-48696952399/artifacts/compare-mosqito-ubuntu-24.04-arm-48696952399/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m2-48696969788 soneflow mean ms",
+    "raw": 30.07,
+    "display": "30.1",
+    "source": "inputs/mosq/m2-48696969788/artifacts/compare-mosqito-macos-15-48696969788/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m2-48696969788 soneflow SD ms",
+    "raw": 23.573,
+    "display": "23.6",
+    "source": "inputs/mosq/m2-48696969788/artifacts/compare-mosqito-macos-15-48696969788/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m2-48696969788 MoSQITo mean s",
+    "raw": 4.151652,
+    "display": "4.152",
+    "source": "inputs/mosq/m2-48696969788/artifacts/compare-mosqito-macos-15-48696969788/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m2-48696969788 MoSQITo SD s",
+    "raw": 0.471187,
+    "display": "0.471",
+    "source": "inputs/mosq/m2-48696969788/artifacts/compare-mosqito-macos-15-48696969788/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 320,
+    "label": "m2-48696969788 speed",
+    "raw": 138.07,
+    "display": "138",
+    "source": "inputs/mosq/m2-48696969788/artifacts/compare-mosqito-macos-15-48696969788/loudness-zero.txt",
+    "match_both": true
+  },
+  {
+    "line": 296,
+    "label": "historical AVX2 old mean ms",
+    "raw": 89.2413760704365,
+    "display": "89.2",
+    "source": "repo/docs/verification/2026-12-10-wp4b-neon-8224c17/performance/x86/batch-1/analysis/summary.json",
+    "match_both": true
+  },
+  {
+    "line": 296,
+    "label": "historical AVX2 new mean ms",
+    "raw": 89.2413739484127,
+    "display": "89.2",
+    "source": "same summary.json",
+    "match_both": true
+  },
+  {
+    "line": 296,
+    "label": "current MoSQITo mean seconds",
+    "raw": 6.765113,
+    "display": "6.77",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 296,
+    "label": "historical MoSQITo middle run seconds",
+    "raw": 6.686955,
+    "display": "6.69",
+    "source": "inputs/measure/2026-12-05-0.4.0-0bc8388/compare_mosqito.txt run 1",
+    "match_both": true
+  },
+  {
+    "line": 332,
+    "label": "ZWST absolute N maximum",
+    "raw": 0.0004738,
+    "display": "4.7e-4",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.txt",
+    "match_both": true
+  },
+  {
+    "line": 332,
+    "label": "ZWST relative N maximum",
+    "raw": 6.156e-05,
+    "display": "6.2e-5",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.txt",
+    "match_both": true
+  },
+  {
+    "line": 332,
+    "label": "ZWST specific maximum",
+    "raw": 0.0001501,
+    "display": "1.5e-4",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.txt",
+    "match_both": true
+  },
+  {
+    "line": 333,
+    "label": "ZWTV non-step absolute N maximum",
+    "raw": 0.0001748,
+    "display": "1.7e-4",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.txt",
+    "match_both": true
+  },
+  {
+    "line": 333,
+    "label": "ZWTV step absolute N maximum",
+    "raw": 0.003941,
+    "display": "3.9e-3",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.txt",
+    "match_both": true
+  },
+  {
+    "line": 333,
+    "label": "ZWTV specific maximum",
+    "raw": 0.02209,
+    "display": "2.2e-2",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.txt",
+    "match_both": true
+  },
+  {
+    "line": 336,
+    "label": "zero-state step maximum",
+    "raw": 0.05575,
+    "display": "5.6e-2",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/mosqito_stats_synthetic.txt",
+    "match_both": true
+  },
+  {
+    "line": 334,
+    "label": "zero-state Python N max",
+    "raw": 0.005806071,
+    "display": "5.8e-3",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_mosqito_run2.txt",
+    "match_both": true
+  },
+  {
+    "line": 334,
+    "label": "zero-state Python specific N max",
+    "raw": 0.03245252,
+    "display": "3.2e-2",
+    "source": "same stdout",
+    "match_both": true
+  },
+  {
+    "line": 340,
+    "label": "stationary_abs",
+    "raw": 0.0005244657804821529,
+    "display": "5.2e-4",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.json",
+    "match_both": true
+  },
+  {
+    "line": 340,
+    "label": "stationary_rel",
+    "raw": 8.146904925861459e-05,
+    "display": "8.1e-5",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.json",
+    "match_both": true
+  },
+  {
+    "line": 341,
+    "label": "tv_abs",
+    "raw": 0.005808081624216754,
+    "display": "5.8e-3",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.json",
+    "match_both": true
+  },
+  {
+    "line": 341,
+    "label": "tv_rel",
+    "raw": 0.0006817898956110787,
+    "display": "6.8e-4",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.json",
+    "match_both": true
+  },
+  {
+    "line": 342,
+    "label": "formula",
+    "raw": 2.616065224087066e-15,
+    "display": "2.6e-15",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.json",
+    "match_both": true
+  },
+  {
+    "line": 344,
+    "label": "zero_whole_abs",
+    "raw": 3.7194754979726774,
+    "display": "3.7",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.json",
+    "match_both": true
+  },
+  {
+    "line": 344,
+    "label": "zero_trim_abs",
+    "raw": 0.005808081624216754,
+    "display": "5.8e-3",
+    "source": "inputs/measure/2026-12-11-0.5.0-bb35b66/compare_sharpness.json",
+    "match_both": true
+  },
+  {
+    "line": 344,
+    "label": "macOS formula max relative",
+    "raw": 2.8340706594276568e-15,
+    "display": "2.8e-15",
+    "source": "inputs/mosq/m2-48696969788/artifacts/compare-mosqito-macos-15-48696969788/sharpness.json",
+    "match_both": true
+  }
+]

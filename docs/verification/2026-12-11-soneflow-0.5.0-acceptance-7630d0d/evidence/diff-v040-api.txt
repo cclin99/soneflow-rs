@@ -1,0 +1,27 @@
+diff --git a/soneflow-py/Cargo.toml b/soneflow-py/Cargo.toml
+index 91d1d62..e7665d4 100644
+--- a/soneflow-py/Cargo.toml
++++ b/soneflow-py/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "soneflow-py"
+-version = "0.4.0"
++version = "0.5.0"
+ edition = "2021"
+ rust-version = "1.88"
+ description = "Python bindings for the soneflow crate (ISO 532-1:2017 Zwicker loudness and DIN 45692 sharpness)"
+diff --git a/soneflow/public-api.txt b/soneflow/public-api.txt
+index 64b521f..2d1adc3 100644
+--- a/soneflow/public-api.txt
++++ b/soneflow/public-api.txt
+@@ -57,8 +57,10 @@ fn soneflow::loudness_zwtv
+ fn soneflow::sharpness_din_st
+ fn soneflow::sharpness_din_tv
+ fn soneflow::simd::avx2_available
++fn soneflow::simd::neon_available
+ fn soneflow::simd::set_force_scalar
+ fn soneflow::simd::use_avx2
++fn soneflow::simd::use_neon
+ fn soneflow::sone2phon
+ fn soneflow::zwtv_out_frames
+ impl soneflow::DiagnosticSnapshotV1: Clone

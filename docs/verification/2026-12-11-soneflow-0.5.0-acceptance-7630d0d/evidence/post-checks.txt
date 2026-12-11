@@ -1,0 +1,175 @@
+final-head exit= 0 
+7630d0d701446c6da8072a751f61ab2b94890299
+final-source-index exit= 0 
+100644 ae260855e5ea8f56dc492525b510b7711027e392 0	tools/test_env_guards.py
+100644 ff16b9c99074025a421c0608855985b0d2a0962c 0	tools/test_fnmetrics.py
+100644 112f95bfecaa234967db2391908d730c274d8c2e 0	tools/test_gen_sharpness_weights.py
+100644 4e3dde66927e82c53b16f30f0db2911244843924 0	tools/test_gen_tables.py
+100644 de91ac4b66155163342012e05769f7db6e864100 0	tools/test_list_tests.py
+100644 2fcec073168b28398f85f7cb5dd18fee6881da4a 0	tools/test_module_graph.py
+100644 7b4f85938c337349eb7f396bd22cd64d2f800f3a 0	tools/test_public_api.py
+100644 9db569b2e4e8f2a19247759255773247c96c9451 0	tools/test_redact_paths.py
+final-tracked-status exit= 0 
+
+final-tracked-diff exit= 0 
+
+final-status exit= 0 
+?? docs/verification/2026-12-11-soneflow-0.5.0-acceptance-7630d0d/
+{
+  "pow-default": [
+    {
+      "raw_log": "objdump-default-libsoneflow-3946f88eabbc8e9e.txt",
+      "pow_relocation_count": 20,
+      "line_numbers": [
+        17542,
+        17548,
+        17559,
+        17565,
+        17575,
+        17581,
+        17590,
+        17596,
+        17604,
+        17610,
+        17618,
+        17624,
+        17632,
+        17638,
+        17646,
+        17652,
+        17661,
+        17667,
+        17676,
+        17682
+      ]
+    }
+  ],
+  "pow-internals": [
+    {
+      "raw_log": "objdump-internals-libsoneflow-387edcc17ced71c9.txt",
+      "pow_relocation_count": 20,
+      "line_numbers": [
+        94281,
+        94287,
+        94298,
+        94304,
+        94314,
+        94320,
+        94329,
+        94335,
+        94343,
+        94349,
+        94357,
+        94363,
+        94371,
+        94377,
+        94385,
+        94391,
+        94400,
+        94406,
+        94415,
+        94421
+      ]
+    }
+  ],
+  "initial_integrity": {
+    "manifest_sha256": "421fd9dadf159211c7b5b899ac7cbc6da20e38833443140b4893badb79b52b7c",
+    "files": 3830,
+    "mismatches": [],
+    "unlisted": [],
+    "brief_sha256": "39b58d2191699ee6a21ffd7cdf76a918a13cc632d878f818b84170ff2991247b"
+  },
+  "final_integrity": {
+    "manifest_sha256": "421fd9dadf159211c7b5b899ac7cbc6da20e38833443140b4893badb79b52b7c",
+    "files": 3830,
+    "mismatches": [],
+    "unlisted": [],
+    "brief_sha256": "39b58d2191699ee6a21ffd7cdf76a918a13cc632d878f818b84170ff2991247b"
+  },
+  "inputs_and_brief_unchanged": true,
+  "source_index_unchanged": true,
+  "tracked_worktree_clean": true,
+  "head_unchanged": true,
+  "required_final_exits": {
+    "integration-default": 0,
+    "integration-internals": 0,
+    "ffi-test": 0,
+    "tools-unittest": 0,
+    "list-tests-unittest": 0,
+    "doc_pairs": 0,
+    "ci_test_lists": 0,
+    "gen_tables": 0,
+    "gen_sharpness_weights": 0,
+    "public-api-doc": 0,
+    "public-api-check": 0,
+    "cbindgen-regenerate": 0,
+    "cbindgen-compare": 0,
+    "pow-build-default": 0,
+    "pow-build-internals": 0
+  },
+  "local_counts": {
+    "hash-debug": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s"
+    ],
+    "hash-release": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+    ],
+    "python-hashes": [
+      "============================= 84 passed in 14.26s ============================="
+    ],
+    "lib-default": [
+      "test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.37s"
+    ],
+    "lib-internals": [
+      "test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.41s"
+    ],
+    "doc-default": [
+      "test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 230.12s"
+    ],
+    "doc-internals": [
+      "test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 241.68s"
+    ],
+    "example-cli": [
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "integration-default": [
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.11s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.93s",
+      "test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.77s"
+    ],
+    "integration-internals": [
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.55s",
+      "test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.05s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s",
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ],
+    "ffi-test": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "tools-unittest": [
+      "Ran 324 tests in 10.617s",
+      "OK"
+    ],
+    "list-tests-unittest": [
+      "Ran 10 tests in 0.054s",
+      "OK"
+    ]
+  }
+}

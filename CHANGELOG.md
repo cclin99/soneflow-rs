@@ -8,7 +8,7 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
-## 0.5.0 - 2026-12-12
+## 0.5.0 - 2026-12-11
 
 A NEON backend for aarch64 (Linux, and macOS on Apple Silicon). Because of
 it, the automatic output of the time-varying path on aarch64 is no longer bit

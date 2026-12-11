@@ -1,0 +1,325 @@
+15951: 0000000000000000 <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160>:
+15952:        0: 48 83 ec 48                  	subq	$0x48, %rsp
+15953:        4: 8b 05 a0 00 00 00            	movl	0xa0(%rip), %eax        # 0xaa <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0xaa>
+15954: 		0000000000000006:  IMAGE_REL_AMD64_REL32	_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band12MP1_TABLE_RN.llvm.15515404503063814160
+15955:        a: 85 c0                        	testl	%eax, %eax
+15956:        c: 75 05                        	jne	0x13 <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0x13>
+15957:        e: 48 83 c4 48                  	addq	$0x48, %rsp
+15958:       12: c3                           	retq
+15959:       13: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0x1a <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0x1a>
+15960: 		0000000000000016:  IMAGE_REL_AMD64_REL32	_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band12MP1_TABLE_RN.llvm.15515404503063814160
+15961:       1a: 48 8d 4c 24 38               	leaq	0x38(%rsp), %rcx
+15962:       1f: 48 89 01                     	movq	%rax, (%rcx)
+15963:       22: 48 8d 44 24 2f               	leaq	0x2f(%rsp), %rax
+15964:       27: 48 89 41 08                  	movq	%rax, 0x8(%rcx)
+15965:       2b: 4c 8d 44 24 30               	leaq	0x30(%rsp), %r8
+15966:       30: 49 89 08                     	movq	%rcx, (%r8)
+15967:       33: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0x3a <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0x3a>
+15968: 		0000000000000036:  IMAGE_REL_AMD64_REL32	anon.12dbf450f9f4209659876d9a051654fa.2.llvm.15515404503063814160
+15969:       3a: 48 89 44 24 20               	movq	%rax, 0x20(%rsp)
+15970:       3f: 48 8d 0d a0 00 00 00         	leaq	0xa0(%rip), %rcx        # 0xe6 <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0xe6>
+15971: 		0000000000000042:  IMAGE_REL_AMD64_REL32	_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band12MP1_TABLE_RN.llvm.15515404503063814160
+15972:       46: 4c 8d 0d 00 00 00 00         	leaq	(%rip), %r9             # 0x4d <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0x4d>
+15973: 		0000000000000049:  IMAGE_REL_AMD64_REL32	anon.12dbf450f9f4209659876d9a051654fa.0.llvm.15515404503063814160
+15974:       4d: b2 01                        	movb	$0x1, %dl
+15975:       4f: e8 00 00 00 00               	callq	0x54 <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0x54>
+15976: 		0000000000000050:  IMAGE_REL_AMD64_REL32	_RNvMs0_NtNtNtNtCscx1ptWZUqVR_3std3sys4sync4once5futexNtB5_4Once4call
+15977:       54: eb b8                        	jmp	0xe <_RINvMNtNtCscx1ptWZUqVR_3std4sync9once_lockINtB3_8OnceLockAdj14_E10initializeNCINvB2_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zEB1F_.llvm.15515404503063814160+0xe>
+15978: 
+15979: Disassembly of section .text:
+15980: 
+16677: 0000000000000000 <_RNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockAdj14_E10initializeNCINvB1a_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0B2t_.llvm.15515404503063814160>:
+16678:        0: 56                           	pushq	%rsi
+16679:        1: 57                           	pushq	%rdi
+16680:        2: 48 81 ec c8 00 00 00         	subq	$0xc8, %rsp
+16681:        9: 48 8b 01                     	movq	(%rcx), %rax
+16682:        c: 48 8b 30                     	movq	(%rax), %rsi
+16683:        f: 48 c7 00 00 00 00 00         	movq	$0x0, (%rax)
+16684:       16: 48 85 f6                     	testq	%rsi, %rsi
+16685:       19: 74 29                        	je	0x44 <_RNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockAdj14_E10initializeNCINvB1a_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0B2t_.llvm.15515404503063814160+0x44>
+16686:       1b: 48 8d 7c 24 28               	leaq	0x28(%rsp), %rdi
+16687:       20: 48 89 f9                     	movq	%rdi, %rcx
+16688:       23: e8 00 00 00 00               	callq	0x28 <_RNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockAdj14_E10initializeNCINvB1a_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0B2t_.llvm.15515404503063814160+0x28>
+16689: 		0000000000000024:  IMAGE_REL_AMD64_REL32	_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn
+16690:       28: 41 b8 a0 00 00 00            	movl	$0xa0, %r8d
+16691:       2e: 48 89 f1                     	movq	%rsi, %rcx
+16692:       31: 48 89 fa                     	movq	%rdi, %rdx
+16693:       34: e8 00 00 00 00               	callq	0x39 <_RNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockAdj14_E10initializeNCINvB1a_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0B2t_.llvm.15515404503063814160+0x39>
+16694: 		0000000000000035:  IMAGE_REL_AMD64_REL32	memcpy
+16695:       39: 90                           	nop
+16696:       3a: 48 81 c4 c8 00 00 00         	addq	$0xc8, %rsp
+16697:       41: 5f                           	popq	%rdi
+16698:       42: 5e                           	popq	%rsi
+16699:       43: c3                           	retq
+16700:       44: 48 8d 0d 00 00 00 00         	leaq	(%rip), %rcx            # 0x4b <_RNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockAdj14_E10initializeNCINvB1a_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0B2t_.llvm.15515404503063814160+0x4b>
+16701: 		0000000000000047:  IMAGE_REL_AMD64_REL32	anon.12dbf450f9f4209659876d9a051654fa.5
+16702:       4b: e8 00 00 00 00               	callq	0x50 <_RNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockAdj14_E10initializeNCINvB1a_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0B2t_.llvm.15515404503063814160+0x50>
+16703: 		000000000000004c:  IMAGE_REL_AMD64_REL32	_RNvNtCs7uUmbfRqPp3_4core6option13unwrap_failed
+16704:       50: 0f 0b                        	ud2
+16705: 
+16706: Disassembly of section .text:
+16707: 
+16708: 0000000000000000 <_RNSNvYNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtBd_4Once15call_once_forceNCINvMNtBf_9once_lockINtB1g_8OnceLockAdj14_E10initializeNCINvB1f_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0INtNtNtCs7uUmbfRqPp3_4core3ops8function6FnOnceTRNtBd_9OnceStateEE9call_once6vtableB2y_.llvm.15515404503063814160>:
+16709:        0: 56                           	pushq	%rsi
+16710:        1: 57                           	pushq	%rdi
+16711:        2: 48 81 ec c8 00 00 00         	subq	$0xc8, %rsp
+16712:        9: 48 8b 01                     	movq	(%rcx), %rax
+16713:        c: 48 8b 30                     	movq	(%rax), %rsi
+16714:        f: 48 c7 00 00 00 00 00         	movq	$0x0, (%rax)
+16715:       16: 48 85 f6                     	testq	%rsi, %rsi
+16716:       19: 74 29                        	je	0x44 <_RNSNvYNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtBd_4Once15call_once_forceNCINvMNtBf_9once_lockINtB1g_8OnceLockAdj14_E10initializeNCINvB1f_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0INtNtNtCs7uUmbfRqPp3_4core3ops8function6FnOnceTRNtBd_9OnceStateEE9call_once6vtableB2y_.llvm.15515404503063814160+0x44>
+16717:       1b: 48 8d 7c 24 28               	leaq	0x28(%rsp), %rdi
+16718:       20: 48 89 f9                     	movq	%rdi, %rcx
+16719:       23: e8 00 00 00 00               	callq	0x28 <_RNSNvYNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtBd_4Once15call_once_forceNCINvMNtBf_9once_lockINtB1g_8OnceLockAdj14_E10initializeNCINvB1f_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0INtNtNtCs7uUmbfRqPp3_4core3ops8function6FnOnceTRNtBd_9OnceStateEE9call_once6vtableB2y_.llvm.15515404503063814160+0x28>
+16720: 		0000000000000024:  IMAGE_REL_AMD64_REL32	_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn
+16721:       28: 41 b8 a0 00 00 00            	movl	$0xa0, %r8d
+16722:       2e: 48 89 f1                     	movq	%rsi, %rcx
+16723:       31: 48 89 fa                     	movq	%rdi, %rdx
+16724:       34: e8 00 00 00 00               	callq	0x39 <_RNSNvYNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtBd_4Once15call_once_forceNCINvMNtBf_9once_lockINtB1g_8OnceLockAdj14_E10initializeNCINvB1f_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0INtNtNtCs7uUmbfRqPp3_4core3ops8function6FnOnceTRNtBd_9OnceStateEE9call_once6vtableB2y_.llvm.15515404503063814160+0x39>
+16725: 		0000000000000035:  IMAGE_REL_AMD64_REL32	memcpy
+16726:       39: 90                           	nop
+16727:       3a: 48 81 c4 c8 00 00 00         	addq	$0xc8, %rsp
+16728:       41: 5f                           	popq	%rdi
+16729:       42: 5e                           	popq	%rsi
+16730:       43: c3                           	retq
+16731:       44: 48 8d 0d 00 00 00 00         	leaq	(%rip), %rcx            # 0x4b <_RNSNvYNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtBd_4Once15call_once_forceNCINvMNtBf_9once_lockINtB1g_8OnceLockAdj14_E10initializeNCINvB1f_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0INtNtNtCs7uUmbfRqPp3_4core3ops8function6FnOnceTRNtBd_9OnceStateEE9call_once6vtableB2y_.llvm.15515404503063814160+0x4b>
+16732: 		0000000000000047:  IMAGE_REL_AMD64_REL32	anon.12dbf450f9f4209659876d9a051654fa.5
+16733:       4b: e8 00 00 00 00               	callq	0x50 <_RNSNvYNCINvMs0_NtNtCscx1ptWZUqVR_3std4sync4onceNtBd_4Once15call_once_forceNCINvMNtBf_9once_lockINtB1g_8OnceLockAdj14_E10initializeNCINvB1f_11get_or_initNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rnE0zE0E0INtNtNtCs7uUmbfRqPp3_4core3ops8function6FnOnceTRNtBd_9OnceStateEE9call_once6vtableB2y_.llvm.15515404503063814160+0x50>
+16734: 		000000000000004c:  IMAGE_REL_AMD64_REL32	_RNvNtCs7uUmbfRqPp3_4core6option13unwrap_failed
+16735:       50: 0f 0b                        	ud2
+16736: 
+16737: Disassembly of section .text:
+16738: 
+17469: 0000000000000000 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn>:
+17470:        0: 56                           	pushq	%rsi
+17471:        1: 48 81 ec f0 00 00 00         	subq	$0xf0, %rsp
+17472:        8: 44 0f 29 bc 24 e0 00 00 00   	movaps	%xmm15, 0xe0(%rsp)
+17473:       11: 44 0f 29 b4 24 d0 00 00 00   	movaps	%xmm14, 0xd0(%rsp)
+17474:       1a: 44 0f 29 ac 24 c0 00 00 00   	movaps	%xmm13, 0xc0(%rsp)
+17475:       23: 44 0f 29 a4 24 b0 00 00 00   	movaps	%xmm12, 0xb0(%rsp)
+17476:       2c: 44 0f 29 9c 24 a0 00 00 00   	movaps	%xmm11, 0xa0(%rsp)
+17477:       35: 44 0f 29 94 24 90 00 00 00   	movaps	%xmm10, 0x90(%rsp)
+17478:       3e: 44 0f 29 8c 24 80 00 00 00   	movaps	%xmm9, 0x80(%rsp)
+17479:       47: 44 0f 29 44 24 70            	movaps	%xmm8, 0x70(%rsp)
+17480:       4d: 0f 29 7c 24 60               	movaps	%xmm7, 0x60(%rsp)
+17481:       52: 0f 29 74 24 50               	movaps	%xmm6, 0x50(%rsp)
+17482:       57: 48 b8 00 00 00 00 00 00 3e 40	movabsq	$0x403e000000000000, %rax # imm = 0x403E000000000000
+17483:       61: 48 89 44 24 28               	movq	%rax, 0x28(%rsp)
+17484:       66: 48 8d 44 24 28               	leaq	0x28(%rsp), %rax
+17485:       6b: f2 0f 10 74 24 28            	movsd	0x28(%rsp), %xmm6
+17486:       71: 48 ba 00 00 00 00 00 00 32 40	movabsq	$0x4032000000000000, %rdx # imm = 0x4032000000000000
+17487:       7b: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17488:       80: 66 0f 16 74 24 28            	movhpd	0x28(%rsp), %xmm6       # xmm6 = xmm6[0],mem[0]
+17489:       86: 48 ba 00 00 00 00 00 00 28 40	movabsq	$0x4028000000000000, %rdx # imm = 0x4028000000000000
+17490:       90: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17491:       95: f2 44 0f 10 7c 24 28         	movsd	0x28(%rsp), %xmm15
+17492:       9c: 48 ba 00 00 00 00 00 00 20 40	movabsq	$0x4020000000000000, %rdx # imm = 0x4020000000000000
+17493:       a6: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17494:       ab: 66 44 0f 16 7c 24 28         	movhpd	0x28(%rsp), %xmm15      # xmm15 = xmm15[0],mem[0]
+17495:       b2: 48 ba 00 00 00 00 00 00 1c 40	movabsq	$0x401c000000000000, %rdx # imm = 0x401C000000000000
+17496:       bc: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17497:       c1: f2 44 0f 10 74 24 28         	movsd	0x28(%rsp), %xmm14
+17498:       c8: 48 ba 00 00 00 00 00 00 18 40	movabsq	$0x4018000000000000, %rdx # imm = 0x4018000000000000
+17499:       d2: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17500:       d7: 66 44 0f 16 74 24 28         	movhpd	0x28(%rsp), %xmm14      # xmm14 = xmm14[0],mem[0]
+17501:       de: 48 ba 00 00 00 00 00 00 14 40	movabsq	$0x4014000000000000, %rdx # imm = 0x4014000000000000
+17502:       e8: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17503:       ed: f2 44 0f 10 6c 24 28         	movsd	0x28(%rsp), %xmm13
+17504:       f4: 48 ba 00 00 00 00 00 00 10 40	movabsq	$0x4010000000000000, %rdx # imm = 0x4010000000000000
+17505:       fe: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17506:      103: 66 44 0f 16 6c 24 28         	movhpd	0x28(%rsp), %xmm13      # xmm13 = xmm13[0],mem[0]
+17507:      10a: 48 ba 00 00 00 00 00 00 08 40	movabsq	$0x4008000000000000, %rdx # imm = 0x4008000000000000
+17508:      114: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17509:      119: f2 44 0f 10 64 24 28         	movsd	0x28(%rsp), %xmm12
+17510:      120: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17511:      125: 66 44 0f 16 64 24 28         	movhpd	0x28(%rsp), %xmm12      # xmm12 = xmm12[0],mem[0]
+17512:      12c: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17513:      131: f2 44 0f 10 5c 24 28         	movsd	0x28(%rsp), %xmm11
+17514:      138: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17515:      13d: 66 44 0f 16 5c 24 28         	movhpd	0x28(%rsp), %xmm11      # xmm11 = xmm11[0],mem[0]
+17516:      144: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17517:      149: f2 44 0f 10 54 24 28         	movsd	0x28(%rsp), %xmm10
+17518:      150: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17519:      155: 66 44 0f 16 54 24 28         	movhpd	0x28(%rsp), %xmm10      # xmm10 = xmm10[0],mem[0]
+17520:      15c: 48 89 ce                     	movq	%rcx, %rsi
+17521:      15f: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17522:      164: f2 44 0f 10 4c 24 28         	movsd	0x28(%rsp), %xmm9
+17523:      16b: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17524:      170: 66 44 0f 16 4c 24 28         	movhpd	0x28(%rsp), %xmm9       # xmm9 = xmm9[0],mem[0]
+17525:      177: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17526:      17c: f2 0f 10 44 24 28            	movsd	0x28(%rsp), %xmm0
+17527:      182: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17528:      187: 0f 16 44 24 28               	movhps	0x28(%rsp), %xmm0       # xmm0 = xmm0[0,1],mem[0,1]
+17529:      18c: 0f 29 44 24 30               	movaps	%xmm0, 0x30(%rsp)
+17530:      191: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17531:      196: f2 0f 10 44 24 28            	movsd	0x28(%rsp), %xmm0
+17532:      19c: 48 89 54 24 28               	movq	%rdx, 0x28(%rsp)
+17533:      1a1: 0f 16 44 24 28               	movhps	0x28(%rsp), %xmm0       # xmm0 = xmm0[0,1],mem[0,1]
+17534:      1a6: 0f 29 44 24 40               	movaps	%xmm0, 0x40(%rsp)
+17535:      1ab: 66 0f 59 35 00 00 00 00      	mulpd	(%rip), %xmm6           # 0x1b3 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x1b3>
+17536: 		00000000000001af:  IMAGE_REL_AMD64_REL32	__xmm@3f9999999999999a3f9999999999999a
+17537:      1b3: f2 0f 10 3d 00 00 00 00      	movsd	(%rip), %xmm7           # 0x1bb <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x1bb>
+17538: 		00000000000001b7:  IMAGE_REL_AMD64_REL32	__real@4024000000000000
+17539:      1bb: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17540:      1bf: 66 0f 28 ce                  	movapd	%xmm6, %xmm1
+17541:      1c3: e8 00 00 00 00               	callq	0x1c8 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x1c8>
+17542: 		00000000000001c4:  IMAGE_REL_AMD64_REL32	pow
+17543:      1c8: 66 44 0f 28 c0               	movapd	%xmm0, %xmm8
+17544:      1cd: 66 0f 15 f6                  	unpckhpd	%xmm6, %xmm6            # xmm6 = xmm6[1,1]
+17545:      1d1: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17546:      1d5: 66 0f 28 ce                  	movapd	%xmm6, %xmm1
+17547:      1d9: e8 00 00 00 00               	callq	0x1de <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x1de>
+17548: 		00000000000001da:  IMAGE_REL_AMD64_REL32	pow
+17549:      1de: 66 44 0f 14 c0               	unpcklpd	%xmm0, %xmm8            # xmm8 = xmm8[0],xmm0[0]
+17550:      1e3: 66 44 0f 59 05 00 00 00 00   	mulpd	(%rip), %xmm8           # 0x1ec <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x1ec>
+17551: 		00000000000001e8:  IMAGE_REL_AMD64_REL32	__xmm@3fb04189400000003fb0418940000000
+17552:      1ec: 66 44 0f 11 06               	movupd	%xmm8, (%rsi)
+17553:      1f1: 66 44 0f 28 05 00 00 00 00   	movapd	(%rip), %xmm8           # 0x1fa <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x1fa>
+17554: 		00000000000001f6:  IMAGE_REL_AMD64_REL32	__xmm@3f9999999999999a3f9999999999999a
+17555:      1fa: 66 45 0f 59 f8               	mulpd	%xmm8, %xmm15
+17556:      1ff: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17557:      203: 66 41 0f 28 cf               	movapd	%xmm15, %xmm1
+17558:      208: e8 00 00 00 00               	callq	0x20d <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x20d>
+17559: 		0000000000000209:  IMAGE_REL_AMD64_REL32	pow
+17560:      20d: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17561:      211: 66 45 0f 15 ff               	unpckhpd	%xmm15, %xmm15          # xmm15 = xmm15[1,1]
+17562:      216: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17563:      21a: 66 41 0f 28 cf               	movapd	%xmm15, %xmm1
+17564:      21f: e8 00 00 00 00               	callq	0x224 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x224>
+17565: 		0000000000000220:  IMAGE_REL_AMD64_REL32	pow
+17566:      224: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17567:      228: 66 44 0f 28 3d 00 00 00 00   	movapd	(%rip), %xmm15          # 0x231 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x231>
+17568: 		000000000000022d:  IMAGE_REL_AMD64_REL32	__xmm@3fb04189400000003fb0418940000000
+17569:      231: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17570:      236: 66 0f 11 76 10               	movupd	%xmm6, 0x10(%rsi)
+17571:      23b: 66 45 0f 59 f0               	mulpd	%xmm8, %xmm14
+17572:      240: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17573:      244: 66 41 0f 28 ce               	movapd	%xmm14, %xmm1
+17574:      249: e8 00 00 00 00               	callq	0x24e <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x24e>
+17575: 		000000000000024a:  IMAGE_REL_AMD64_REL32	pow
+17576:      24e: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17577:      252: 66 45 0f 15 f6               	unpckhpd	%xmm14, %xmm14          # xmm14 = xmm14[1,1]
+17578:      257: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17579:      25b: 66 41 0f 28 ce               	movapd	%xmm14, %xmm1
+17580:      260: e8 00 00 00 00               	callq	0x265 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x265>
+17581: 		0000000000000261:  IMAGE_REL_AMD64_REL32	pow
+17582:      265: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17583:      269: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17584:      26e: 66 0f 11 76 20               	movupd	%xmm6, 0x20(%rsi)
+17585:      273: 66 45 0f 59 e8               	mulpd	%xmm8, %xmm13
+17586:      278: 66 45 0f 28 f0               	movapd	%xmm8, %xmm14
+17587:      27d: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17588:      281: 66 41 0f 28 cd               	movapd	%xmm13, %xmm1
+17589:      286: e8 00 00 00 00               	callq	0x28b <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x28b>
+17590: 		0000000000000287:  IMAGE_REL_AMD64_REL32	pow
+17591:      28b: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17592:      28f: 66 45 0f 15 ed               	unpckhpd	%xmm13, %xmm13          # xmm13 = xmm13[1,1]
+17593:      294: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17594:      298: 66 41 0f 28 cd               	movapd	%xmm13, %xmm1
+17595:      29d: e8 00 00 00 00               	callq	0x2a2 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x2a2>
+17596: 		000000000000029e:  IMAGE_REL_AMD64_REL32	pow
+17597:      2a2: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17598:      2a6: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17599:      2ab: 66 0f 11 76 30               	movupd	%xmm6, 0x30(%rsi)
+17600:      2b0: 66 45 0f 59 e0               	mulpd	%xmm8, %xmm12
+17601:      2b5: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17602:      2b9: 66 41 0f 28 cc               	movapd	%xmm12, %xmm1
+17603:      2be: e8 00 00 00 00               	callq	0x2c3 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x2c3>
+17604: 		00000000000002bf:  IMAGE_REL_AMD64_REL32	pow
+17605:      2c3: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17606:      2c7: 66 45 0f 15 e4               	unpckhpd	%xmm12, %xmm12          # xmm12 = xmm12[1,1]
+17607:      2cc: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17608:      2d0: 66 41 0f 28 cc               	movapd	%xmm12, %xmm1
+17609:      2d5: e8 00 00 00 00               	callq	0x2da <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x2da>
+17610: 		00000000000002d6:  IMAGE_REL_AMD64_REL32	pow
+17611:      2da: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17612:      2de: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17613:      2e3: 66 0f 11 76 40               	movupd	%xmm6, 0x40(%rsi)
+17614:      2e8: 66 45 0f 59 d8               	mulpd	%xmm8, %xmm11
+17615:      2ed: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17616:      2f1: 66 41 0f 28 cb               	movapd	%xmm11, %xmm1
+17617:      2f6: e8 00 00 00 00               	callq	0x2fb <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x2fb>
+17618: 		00000000000002f7:  IMAGE_REL_AMD64_REL32	pow
+17619:      2fb: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17620:      2ff: 66 45 0f 15 db               	unpckhpd	%xmm11, %xmm11          # xmm11 = xmm11[1,1]
+17621:      304: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17622:      308: 66 41 0f 28 cb               	movapd	%xmm11, %xmm1
+17623:      30d: e8 00 00 00 00               	callq	0x312 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x312>
+17624: 		000000000000030e:  IMAGE_REL_AMD64_REL32	pow
+17625:      312: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17626:      316: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17627:      31b: 66 0f 11 76 50               	movupd	%xmm6, 0x50(%rsi)
+17628:      320: 66 45 0f 59 d0               	mulpd	%xmm8, %xmm10
+17629:      325: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17630:      329: 66 41 0f 28 ca               	movapd	%xmm10, %xmm1
+17631:      32e: e8 00 00 00 00               	callq	0x333 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x333>
+17632: 		000000000000032f:  IMAGE_REL_AMD64_REL32	pow
+17633:      333: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17634:      337: 66 45 0f 15 d2               	unpckhpd	%xmm10, %xmm10          # xmm10 = xmm10[1,1]
+17635:      33c: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17636:      340: 66 41 0f 28 ca               	movapd	%xmm10, %xmm1
+17637:      345: e8 00 00 00 00               	callq	0x34a <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x34a>
+17638: 		0000000000000346:  IMAGE_REL_AMD64_REL32	pow
+17639:      34a: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17640:      34e: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17641:      353: 66 0f 11 76 60               	movupd	%xmm6, 0x60(%rsi)
+17642:      358: 66 45 0f 59 c8               	mulpd	%xmm8, %xmm9
+17643:      35d: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17644:      361: 66 41 0f 28 c9               	movapd	%xmm9, %xmm1
+17645:      366: e8 00 00 00 00               	callq	0x36b <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x36b>
+17646: 		0000000000000367:  IMAGE_REL_AMD64_REL32	pow
+17647:      36b: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17648:      36f: 66 45 0f 15 c9               	unpckhpd	%xmm9, %xmm9            # xmm9 = xmm9[1,1]
+17649:      374: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17650:      378: 66 41 0f 28 c9               	movapd	%xmm9, %xmm1
+17651:      37d: e8 00 00 00 00               	callq	0x382 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x382>
+17652: 		000000000000037e:  IMAGE_REL_AMD64_REL32	pow
+17653:      382: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17654:      386: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17655:      38b: 66 0f 11 76 70               	movupd	%xmm6, 0x70(%rsi)
+17656:      390: 66 44 0f 28 44 24 30         	movapd	0x30(%rsp), %xmm8
+17657:      397: 66 45 0f 59 c6               	mulpd	%xmm14, %xmm8
+17658:      39c: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17659:      3a0: 66 41 0f 28 c8               	movapd	%xmm8, %xmm1
+17660:      3a5: e8 00 00 00 00               	callq	0x3aa <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x3aa>
+17661: 		00000000000003a6:  IMAGE_REL_AMD64_REL32	pow
+17662:      3aa: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17663:      3ae: 66 45 0f 15 c0               	unpckhpd	%xmm8, %xmm8            # xmm8 = xmm8[1,1]
+17664:      3b3: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17665:      3b7: 66 41 0f 28 c8               	movapd	%xmm8, %xmm1
+17666:      3bc: e8 00 00 00 00               	callq	0x3c1 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x3c1>
+17667: 		00000000000003bd:  IMAGE_REL_AMD64_REL32	pow
+17668:      3c1: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17669:      3c5: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17670:      3ca: 66 0f 11 b6 80 00 00 00      	movupd	%xmm6, 0x80(%rsi)
+17671:      3d2: 66 44 0f 28 44 24 40         	movapd	0x40(%rsp), %xmm8
+17672:      3d9: 66 45 0f 59 c6               	mulpd	%xmm14, %xmm8
+17673:      3de: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17674:      3e2: 66 41 0f 28 c8               	movapd	%xmm8, %xmm1
+17675:      3e7: e8 00 00 00 00               	callq	0x3ec <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x3ec>
+17676: 		00000000000003e8:  IMAGE_REL_AMD64_REL32	pow
+17677:      3ec: 66 0f 28 f0                  	movapd	%xmm0, %xmm6
+17678:      3f0: 66 45 0f 15 c0               	unpckhpd	%xmm8, %xmm8            # xmm8 = xmm8[1,1]
+17679:      3f5: 66 0f 28 c7                  	movapd	%xmm7, %xmm0
+17680:      3f9: 66 41 0f 28 c8               	movapd	%xmm8, %xmm1
+17681:      3fe: e8 00 00 00 00               	callq	0x403 <_RNvNtNtNtCscJGTePPaD9C_8soneflow4core13main_loudness9core_band17init_mp1_table_rn+0x403>
+17682: 		00000000000003ff:  IMAGE_REL_AMD64_REL32	pow
+17683:      403: 66 0f 14 f0                  	unpcklpd	%xmm0, %xmm6            # xmm6 = xmm6[0],xmm0[0]
+17684:      407: 66 41 0f 59 f7               	mulpd	%xmm15, %xmm6
+17685:      40c: 66 0f 11 b6 90 00 00 00      	movupd	%xmm6, 0x90(%rsi)
+17686:      414: 0f 28 74 24 50               	movaps	0x50(%rsp), %xmm6
+17687:      419: 0f 28 7c 24 60               	movaps	0x60(%rsp), %xmm7
+17688:      41e: 44 0f 28 44 24 70            	movaps	0x70(%rsp), %xmm8
+17689:      424: 44 0f 28 8c 24 80 00 00 00   	movaps	0x80(%rsp), %xmm9
+17690:      42d: 44 0f 28 94 24 90 00 00 00   	movaps	0x90(%rsp), %xmm10
+17691:      436: 44 0f 28 9c 24 a0 00 00 00   	movaps	0xa0(%rsp), %xmm11
+17692:      43f: 44 0f 28 a4 24 b0 00 00 00   	movaps	0xb0(%rsp), %xmm12
+17693:      448: 44 0f 28 ac 24 c0 00 00 00   	movaps	0xc0(%rsp), %xmm13
+17694:      451: 44 0f 28 b4 24 d0 00 00 00   	movaps	0xd0(%rsp), %xmm14
+17695:      45a: 44 0f 28 bc 24 e0 00 00 00   	movaps	0xe0(%rsp), %xmm15
+17696:      463: 48 81 c4 f0 00 00 00         	addq	$0xf0, %rsp
+17697:      46a: 5e                           	popq	%rsi
+17698:      46b: c3                           	retq
+17699: 
+17700: Disassembly of section .text$unlikely:
+17701: 

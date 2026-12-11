@@ -1,0 +1,9 @@
+bb35b66 release: 0.5.0
+3ac2859 docs: comment and contract corrections for the NEON backend
+fa0c316 ci: require NEON on the aarch64 runners and name the NEON contracts
+43080a1 deps: serde_json 1.0.157 for RUSTSEC-2026-0650
+3454ee1 tools: allow only counted commands in counted CI test steps
+b11b3ae ci: check dependency licenses with cargo-deny
+c59b547 ci: check the workspace on the minimum supported Rust version 1.88
+f8afd6e tools: check the hand-written CI test lists
+9dac783 ci: run download-artifact on Node.js 24 (v7)

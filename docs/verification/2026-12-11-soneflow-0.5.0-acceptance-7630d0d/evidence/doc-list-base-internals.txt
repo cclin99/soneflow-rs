@@ -1,0 +1,34 @@
+   Compiling soneflow v0.4.0 (<WORK_DIR>\base\soneflow)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.91s
+   Doc-tests soneflow
+soneflow\src\error.rs - error::SharpnessInputError (line 181): test
+soneflow\src\error.rs - error::SoneflowError (line 85): test
+soneflow\src\error.rs - error::StreamUsageError (line 31): test
+soneflow\src\lib.rs - (line 13): test
+soneflow\src\lib.rs - (line 26): test
+soneflow\src\lib.rs - api_boundary (line 51): test
+soneflow\src\lib.rs - api_boundary (line 56): test
+soneflow\src\lib.rs - api_boundary (line 60): test
+soneflow\src\lib.rs - api_boundary (line 64): test
+soneflow\src\lib.rs - api_boundary (line 68): test
+soneflow\src\lib.rs - api_boundary (line 72): test
+soneflow\src\lib.rs - api_boundary (line 76): test
+soneflow\src\lib.rs - api_boundary (line 80): test
+soneflow\src\lib.rs - api_boundary (line 84): test
+soneflow\src\lib.rs - api_boundary (line 88): test
+soneflow\src\lib.rs - api_boundary (line 91): test
+soneflow\src\sharpness\mod.rs - sharpness::LoudnessStationary::sharpness_din (line 33): test
+soneflow\src\sharpness\mod.rs - sharpness::LoudnessTimeVarying::sharpness_din (line 89): test
+soneflow\src\sharpness\mod.rs - sharpness::sharpness_din_st (line 140): test
+soneflow\src\sharpness\mod.rs - sharpness::sharpness_din_tv (line 181): test
+soneflow\src\sone2phon.rs - sone2phon::sone2phon (line 7): test
+soneflow\src\zwst\mod.rs - zwst::loudness_zwst (line 55): test
+soneflow\src\zwtv\grid.rs - zwtv::grid::zwtv_out_frames (line 29): test
+soneflow\src\zwtv\processor.rs - zwtv::processor::ZwtvProcessor (line 24): test
+soneflow\src\zwtv\processor.rs - zwtv::processor::loudness_zwtv (line 132): test
+soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream (line 68): test
+soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream (line 93): test
+soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream::flush_with_sharpness_din (line 514): test
+soneflow\src\zwtv\stream\mod.rs - zwtv::stream::ZwtvStream::push_with_sharpness_din (line 310): test
+
+29 tests, 0 benchmarks

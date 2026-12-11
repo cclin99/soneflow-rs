@@ -1,0 +1,127 @@
+diff-release-status exit= 0 
+M	soneflow/src/core/sharpness.rs
+M	soneflow/src/numeric_guard.rs
+M	soneflow/src/zwtv/batch_checked/nl_unit.rs
+M	soneflow/src/zwtv/batch_checked/shared.rs
+M	soneflow/src/zwtv/batch_checked/tests.rs
+M	soneflow/src/zwtv/stream/denormal.rs
+M	soneflow/src/zwtv/third_octave_levels/neon.rs
+M	soneflow/tests/py_contract_dump.rs
+diff-release-all exit= 0 
+ }
+ 
+ #[test]
+-#[ignore = "manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)"]
++#[ignore = "manual: freeze constants for soneflow-py/tests/test_smoke.py and test_sharpness.py (R3-P3)"]
+ fn dump_py_bitwise_contract_hashes() {
+     let _lock = lock();
+     let auto = contract_hashes();
+diff-v040-readme exit= 0 
++`old` 與 `new` 是同一個 commit。串流那一列的兩個 filter 是 `stream_push_10s_480chunk/scalar` 與 `stream_push_10s_480chunk/neon`；另一欄把 `runner` 改成 `macos-15`。每個 run 會把原始輸出（每一輪的 Criterion 估計值與摘要，或三條比對指令的輸出）上傳成 artifact。
++
+@@ -365,0 +396,5 @@ ISO 532-1 Annex B 的測試訊號與參考值隨標準授權，不在本 repo 
++也感謝 Zhenxian Li 維護的 **LISQM**（List of Implementations of Sound Quality Metrics）收錄 soneflow。LISQM 依標準版本整理開源心理聲學與音質指標的實作，並列出各實作公開的驗證，方便使用者比較。本專案與 LISQM 無隸屬關係。
++
++- [LISQM 上的 soneflow](https://zhenxianli.github.io/LISQM/projects/soneflow.html)
++- [LISQM repository](https://github.com/ZhenxianLi/LISQM)
++
+diff-v040-status exit= 0 
+M	soneflow/tests/py_contract_dump.rs
+M	soneflow/tests/sharpness.rs
+M	soneflow/tests/simd_dispatch.rs
+M	soneflow/tests/simd_parity.rs
+M	soneflow/tests/stream_scalar.rs
+M	soneflow/tests/stream_sharpness.rs
+A	tools/ci_test_lists.py
+A	tools/test_ci_test_lists.py
+diff-c1-c2-status exit= 0 
+M	CHANGELOG.md
+M	README.md
+M	README.zh-TW.md
+diff-wp4b-link exit= 0 
+65	0	soneflow/src/zwtv/batch_checked/tests.rs
+diff-v040-link exit= 0 
+
+diff-v040-api exit= 0 
+ fn soneflow::simd::avx2_available
++fn soneflow::simd::neon_available
+ fn soneflow::simd::set_force_scalar
+ fn soneflow::simd::use_avx2
++fn soneflow::simd::use_neon
+ fn soneflow::sone2phon
+ fn soneflow::zwtv_out_frames
+ impl soneflow::DiagnosticSnapshotV1: Clone
+diff-v040-hashes exit= 0 
++            eprintln!("sharpness hash gate: neon not frozen for this environment, printed only");
++        } else {
++            assert_eq!(h, EXPECTED_SHARPNESS_NEON, "neon sharpness hash drifted");
++            sharpness_asserted.push("neon");
++        }
++    }
+     eprintln!("sharpness hash gate: asserted {sharpness_asserted:?}");
+ }
+diff-wp4b-hashes exit= 0 
+
+diff-policy exit= 0 
+
+diff-workflows exit= 0 
+M	.github/workflows/bench-ab.yml
+M	.github/workflows/ci.yml
+A	.github/workflows/compare-mosqito.yml
+grep-v040 exit= 0 
+7630d0d:docs/ROADMAP.md:4:Current state (0.5.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2/NEON) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. 0.4.0 adds DIN 45692 sharpness (batch and streaming, Rust/C/Python); on aarch64, in a qualified floating-point environment, batch and stream take the same scalar fast path as x86-64, and the output does not change, bit for bit. 0.5.0 adds the NEON backend for aarch64 (time-varying filter bank and nonlinear decay, batch and streaming; detected at run time and dispatched automatically).
+7630d0d:docs/ROADMAP.md:15:    `-- sharpness (DIN 45692, acum)   computed from the specific loudness N'; batch and streaming, released in 0.4.0
+7630d0d:docs/ROADMAP.md:85:**Added after that (0.4.0):**
+7630d0d:docs/ROADMAP.md:100:1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI; 0.4.0: sharpness (DIN 45692, batch and streaming, Rust/C/Python); aarch64 takes the scalar fast path in a qualified environment; 0.5.0: NEON kernel for aarch64
+7630d0d:docs/ROADMAP.zh-TW.md:4:目前狀態（0.5.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2／NEON），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。0.4.0 新增 DIN 45692 尖銳度（批次與串流，Rust／C／Python）；aarch64 的批次與串流在合格浮點環境走與 x86-64 相同的 scalar 快路徑，輸出逐位元不變。0.5.0 新增 aarch64 的 NEON 後端（時變濾波器組與非線性衰減，批次與串流；執行期偵測，自動分派）。
+7630d0d:docs/ROADMAP.zh-TW.md:15:    `-- 尖銳度（DIN 45692，acum）   由比響度 N' 算出；批次與串流，0.4.0 已發布
+7630d0d:docs/ROADMAP.zh-TW.md:85:**之後補上的（0.4.0）：**
+7630d0d:docs/ROADMAP.zh-TW.md:100:1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI；0.4.0：尖銳度（DIN 45692，批次與串流，Rust／C／Python）；aarch64 合格環境走 scalar 快路徑；0.5.0：aarch64 的 NEON kernel
+lint-7db3717 exit= 0 
+7db3717:soneflow/tests/determinism.rs:1
+7db3717:soneflow/tests/fp_environment.rs:1
+7db3717:soneflow/tests/hash_gate.rs:1
+7db3717:soneflow/tests/low_freq_correction.rs:1
+7db3717:soneflow/tests/py_contract_dump.rs:1
+7db3717:soneflow/tests/simd_parity.rs:1
+7db3717:soneflow/tests/stream_contract.rs:4
+7db3717:soneflow/tests/stream_golden.rs:1
+lint-7630d0d exit= 0 
+7630d0d:soneflow/tests/determinism.rs:1
+7630d0d:soneflow/tests/fp_environment.rs:1
+7630d0d:soneflow/tests/hash_gate.rs:1
+7630d0d:soneflow/tests/low_freq_correction.rs:1
+7630d0d:soneflow/tests/py_contract_dump.rs:1
+7630d0d:soneflow/tests/simd_parity.rs:1
+7630d0d:soneflow/tests/stream_contract.rs:4
+7630d0d:soneflow/tests/stream_golden.rs:1
+e27-supplied exit= 0 
+   M	soneflow/src/numeric_guard.rs
+   M	soneflow/src/zwtv/batch_checked/nl_unit.rs
+   M	soneflow/src/zwtv/batch_checked/shared.rs
+   M	soneflow/src/zwtv/batch_checked/tests.rs
+   M	soneflow/src/zwtv/stream/denormal.rs
+   M	soneflow/src/zwtv/third_octave_levels/neon.rs
+   M	soneflow/tests/py_contract_dump.rs
+RESULT: PASS
+independent-rust-status exit= 0 
+M	soneflow/src/core/sharpness.rs
+M	soneflow/src/numeric_guard.rs
+M	soneflow/src/zwtv/batch_checked/nl_unit.rs
+M	soneflow/src/zwtv/batch_checked/shared.rs
+M	soneflow/src/zwtv/batch_checked/tests.rs
+M	soneflow/src/zwtv/stream/denormal.rs
+M	soneflow/src/zwtv/third_octave_levels/neon.rs
+M	soneflow/tests/py_contract_dump.rs
+changed-files-for-redaction exit= 0 
+soneflow/tests/py_contract_dump.rs
+soneflow/tests/sharpness.rs
+soneflow/tests/simd_dispatch.rs
+soneflow/tests/simd_parity.rs
+soneflow/tests/stream_scalar.rs
+soneflow/tests/stream_sharpness.rs
+tools/ci_test_lists.py
+tools/test_ci_test_lists.py
+changed-files-redaction exit= 0 
+clean
+STATIC RESULTS 8 Rust files, 3 literal changes; CI YAML identical= True

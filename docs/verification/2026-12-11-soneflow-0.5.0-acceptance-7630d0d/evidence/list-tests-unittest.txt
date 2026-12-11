@@ -1,0 +1,22 @@
+test_annexb_validator_is_never_launched (tools.test_list_tests.InventoryTests.test_annexb_validator_is_never_launched) ... ok
+test_empty_and_unrecognized_junit_fail (tools.test_list_tests.InventoryTests.test_empty_and_unrecognized_junit_fail) ... ok
+test_identical_cargo_arguments_and_ignored_subset (tools.test_list_tests.InventoryTests.test_identical_cargo_arguments_and_ignored_subset) ... ok
+test_ignored_must_be_collected (tools.test_list_tests.InventoryTests.test_ignored_must_be_collected) ... ok
+test_invalid_listing_fails (tools.test_list_tests.InventoryTests.test_invalid_listing_fails) ... ok
+test_inventory_case_schema_accepts_strings_or_absence (tools.test_list_tests.InventoryTests.test_inventory_case_schema_accepts_strings_or_absence) ... ok
+test_inventory_schema_and_empty_directory_fail_closed (tools.test_list_tests.InventoryTests.test_inventory_schema_and_empty_directory_fail_closed) ... ok
+test_junit_pass_skip_and_xfail (tools.test_list_tests.InventoryTests.test_junit_pass_skip_and_xfail) ... ok
+test_junit_preserves_class_identity_and_parameter_case (tools.test_list_tests.InventoryTests.test_junit_preserves_class_identity_and_parameter_case) ... ok
+test_missing_artifacts_fail (tools.test_list_tests.InventoryTests.test_missing_artifacts_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.054s
+
+OK
+list <WORK_DIR>\tmp\tmp2r491tuf\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmp2r491tuf\list.jsonl: 1 tests
+list <WORK_DIR>\tmp\tmp2r491tuf\list.jsonl: 1 tests
+list_tests: 3 tests -> <WORK_DIR>\tmp\tmp1ft3wrvi\nested\list.jsonl
+list <WORK_DIR>\tmp\tmp1ft3wrvi\nested\list.jsonl: 3 tests
+list_tests: 6 tests -> <WORK_DIR>\tmp\tmpvogxdkda\lists\test.jsonl
+list <WORK_DIR>\tmp\tmpvogxdkda\lists\test.jsonl: 6 tests
