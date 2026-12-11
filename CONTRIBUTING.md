@@ -109,10 +109,30 @@ history without clearly labeling it.
   it can no longer find counts as a difference. That is likely, not
   guaranteed. When the check fails after a toolchain upgrade, find out whether
   the API or the HTML changed before rewriting the list with `--write`.
+- Only x86_64 and aarch64 are built and tested; CI runs no other
+  architecture. The product code has fallbacks for other architectures (for
+  example `use_simd()` in `soneflow/src/simd/mod.rs` returns `false` there, and
+  `soneflow/src/zwtv/stream/denormal.rs` has a guard that does nothing), but
+  on a third architecture (for example riscv64) the test code does not build:
+  `soneflow/tests/fp_environment.rs` defines `mod fpenv` only for x86_64 and
+  aarch64 and its tests call it unconditionally. In addition, the `frames`
+  field of `StreamRun` in `soneflow/src/zwtv/stream/env_tests.rs` is read only
+  by tests gated to aarch64 or to x86_64 or macOS, so there it is never read,
+  which `-D warnings` turns into an error. Both were already so in 0.4.0,
+  before the NEON backend.
+- The cross-architecture hash check in `soneflow/tests/simd_parity.rs`
+  (`filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64`: the SIMD
+  filter bank's output hashes, AVX2 on x86_64 and NEON on aarch64) asserts
+  only under `target_os = "linux"`, because its values were measured on Linux
+  with glibc. On macOS and Windows it prints the hashes and asserts nothing.
 
 ## Pull requests
 
 Keep pull requests focused. Describe the behavior change, test evidence,
 numerical-contract impact, and any verification that could not be run. Generated
 C headers must be regenerated from the Rust ABI source rather than edited by
-hand.
+hand. In a Windows working tree with `core.autocrlf` on, the working copies of
+`soneflow-ffi/cbindgen.toml` and of the header are CRLF: regenerate from an LF
+copy of the configuration, write the header through a Git Bash redirect, and
+check that the result contains no `\r`; otherwise it will differ from the
+header CI regenerates on Linux.

@@ -153,7 +153,10 @@ impl F64x4 {
     }
 
     /// `numeric_guard::lanes_valid` on the four lanes: the exact all-lane
-    /// success test on the raw bits, integer operations only.
+    /// success test on the raw bits, integer operations only. `upper` must be
+    /// positive and finite; every caller in the product code passes one of
+    /// the fixed positive finite product bounds, and the function does not
+    /// assert this.
     #[inline]
     #[target_feature(enable = "neon")]
     pub(crate) fn lanes_valid(self, nonnegative: bool, upper: f64) -> bool {

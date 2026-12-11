@@ -36,7 +36,8 @@ pub(crate) const TW_INPUT_MAX: f64 = 2.402e307;
 pub(crate) const TW_STATE_MAX: f64 = 2.0 * TW_INPUT_MAX;
 
 /// Exact all-lane success test; failures still use the caller's detailed scan.
-/// `upper` is one of the fixed positive finite product bounds (never -0).
+/// `upper` is one of the fixed positive finite product bounds (never -0); the
+/// function does not assert this.
 /// Integer operations preserve negative subnormals under DAZ and MXCSR flags.
 ///
 /// # Safety
@@ -70,6 +71,10 @@ pub(crate) unsafe fn lanes_valid(
 /// `hi`; the same exact all-lane success test. It reads the raw bits with
 /// integer operations only (no floating-point compare), so FPSR is neither
 /// read nor written and FZ cannot hide a negative subnormal.
+///
+/// `upper` must be positive and finite. Every caller in the product code
+/// passes one of the fixed positive finite product bounds, which meets this;
+/// the function does not assert it.
 ///
 /// # Safety
 /// The caller must ensure NEON is available.
