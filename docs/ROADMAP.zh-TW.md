@@ -1,9 +1,9 @@
 # soneflow 專案 Roadmap
-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-10
+> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-11
 
-目前狀態（0.4.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。0.4.0 新增 DIN 45692 尖銳度（批次與串流，Rust／C／Python）；aarch64 的批次與串流在合格浮點環境走與 x86-64 相同的 scalar 快路徑，輸出逐位元不變。0.4.0 之後（尚未發布）：aarch64 的 NEON kernel，執行期偵測、自動分派。
+目前狀態（0.5.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2／NEON），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。0.4.0 新增 DIN 45692 尖銳度（批次與串流，Rust／C／Python）；aarch64 的批次與串流在合格浮點環境走與 x86-64 相同的 scalar 快路徑，輸出逐位元不變。0.5.0 新增 aarch64 的 NEON 後端（時變濾波器組與非線性衰減，批次與串流；執行期偵測，自動分派）。
 
-以下為後續方向（2026-07-03 記錄，2026-11-28 修訂範圍與順序）。**均不在 0.4.0 的範圍內**，但列出對現行實作的架構影響，避免之後重工。
+以下為後續方向（2026-07-03 記錄，2026-11-28 修訂範圍與順序）。**均不在 0.5.0 的範圍內**，但列出對現行實作的架構影響，避免之後重工。
 
 ## 1. 專案範圍與其他標準
 
@@ -62,7 +62,7 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 **四個平台都在 CI 內：Windows 與 Linux 的 x86-64，以及 Linux aarch64 與 macOS（Apple M）。** aarch64 上讀 FPCR 的捨入模式，批次與串流都能運算，時變的濾波器組與非線性衰減自動用 NEON（執行期偵測）：浮點環境合格時走快路徑，與 x86-64 相同，否則走檢查路徑。以下是設計上與平台無關的部分：
 
 - 純 Rust + 純 Rust 依賴（thiserror、hound、criterion），無平台專屬系統呼叫。
-- AVX2 kernel 與 dispatch 呼叫點都在 `#[cfg(target_arch = "x86_64")]` 之內；`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯；NEON kernel 在 `#[cfg(target_arch = "aarch64")]` 下編譯，執行期偵測到 NEON（`neon_available()`）後自動分派。
+- AVX2 kernel 只在 `#[cfg(target_arch = "x86_64")]` 下編譯；分派的呼叫點則是 x86_64 與 aarch64 共用：自動選擇由 `soneflow/src/simd/mod.rs` 的 `use_simd()` 決定（x86_64 上是 `use_avx2()`，aarch64 上是 `use_neon()`，其他架構是 `false`），各階段在 `#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]` 下呼叫以 `cfg` 選定的 kernel 別名：批次的濾波器組（`zwtv/batch_checked/levels.rs`）用 `simd_kernel`，批次的非線性衰減（`zwtv/batch_checked/nonlinear.rs`）用 `simd_nonlinear`（x86_64 上是同檔包住 `avx2::nonlinear` 的函式，aarch64 上是 `neon::nonlinear` 的別名），單一階段的入口（`third_octave_levels/mod.rs`、`nonlinear_decay/mod.rs`）用 `third_octave_levels_simd`、`nl_loudness_simd`；串流在建立時讀 `use_simd()`（`zwtv/stream/mod.rs`），再由 `stream/tol_stage.rs`、`stream/nl_stage.rs` 使用這兩個模組經 `simd_kernel` 匯出的群組型別（`TolGroupState`、`NlGroupState`）。`avx2_available()` 在非 x86_64 編譯期回 `false`。aarch64（Apple M）上整個 AVX 模組不參與編譯；NEON kernel 在 `#[cfg(target_arch = "aarch64")]` 下編譯，執行期偵測到 NEON（`neon_available()`）後自動分派。
 - golden `.bin` 為 f64 little-endian——x86-64 與 Apple M（aarch64）皆為 LE，測試資料跨平台共用。
 - 工具鏈腳本（`setup_env.sh`、`gen_golden.py`、`gen_tables.py`）為 bash/Python，Linux/macOS 原生可跑。
 - 後續 C-ABI（cdylib）與 VST（nih-plug 支援 Win/macOS/Linux）在三平台皆成立。
@@ -82,11 +82,11 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 - `hash_gate` 的凍結值依（作業系統，架構）分組：Linux aarch64 斷言 scalar 的兩組，macOS 沒有凍結值、只印出。（NEON 之後：Linux aarch64 另外斷言 NEON 的兩組與 NEON 的尖銳度。）
 - Linux aarch64 的 Python N 雜湊已從那個 runner 的 dump 凍結並斷言；macOS 沒有凍結值、只印出。（NEON 之後：Linux aarch64 的 Python 雜湊改凍 NEON 的值，並涵蓋尖銳度；原本的 scalar 值移到 Rust 的 `py_contract_dump`，在強制 scalar 下斷言。）
 
-**之後補上的：**
+**之後補上的（0.4.0）：**
 
 - scalar 快路徑：浮點環境合格時（FPCR 設為捨入到最近、所有陷阱關閉、default-NaN 與替代處理模式關閉；flush-to-zero 開或關都可以），批次與串流走與 x86-64 相同的 scalar 快路徑；其他環境照舊走檢查路徑。走哪一條路徑，輸出都逐位元相同。
 
-**已完成（尚未發布）：aarch64 NEON kernel**
+**0.5.0 已發布：aarch64 NEON kernel**
 
 - 兩個 `float64x2_t` 組成一個 4 寬的 `F64x4`，與 AVX2 一樣 4 個頻帶一組：濾波器組 28 頻帶分 7 組，非線性衰減 21 頻帶分 5 組加 1 個 scalar 尾頻帶。`F64x4` 定義在 `third_octave_levels/neon.rs`，經 `third_octave_levels/mod.rs` 給三個 `neon.rs` 共用。運算與 AVX2 kernel 逐一對應，用到的 NEON 指令有 `vfmaq_f64`、`vfmsq_f64`、`vmulq_f64`、`vaddq_f64`、`vsubq_f64`、比較（`vcgeq_f64`、`vcgtq_f64`、`vcleq_f64`、`vcltq_f64`）與選擇（`vbslq_f64`）。
 - 有執行期偵測：`soneflow::simd::neon_available()`（`is_aarch64_feature_detected!("neon")`）與 `use_neon()`；`set_force_scalar(true)` 優先於偵測。
@@ -97,7 +97,6 @@ phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（202
 
 ## 執行順序建議
 
-1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI；0.4.0：尖銳度（DIN 45692，批次與串流，Rust／C／Python）；aarch64 合格環境走 scalar 快路徑
-2. 已完成、尚未發布：aarch64 的 NEON kernel
-3. 獨立專案：Sottek 聽覺模型（ECMA-418-2），含粗糙度與波動度
-4. 獨立專案：VST 插件與面板
+1. 0.1.0 已完成：批次 ZWST／ZWTV（AVX2）、C ABI v1 + Python binding、串流 API + phon 轉換；0.2.0：公開 API 收窄、可維護性重構、行為契約；0.2.1：維護項目、快取 main loudness 階段裡與輸入無關的因子；0.3.0：aarch64（checked scalar）可運算並進 CI；0.4.0：尖銳度（DIN 45692，批次與串流，Rust／C／Python）；aarch64 合格環境走 scalar 快路徑；0.5.0：aarch64 的 NEON kernel
+2. 獨立專案：Sottek 聽覺模型（ECMA-418-2），含粗糙度與波動度
+3. 獨立專案：VST 插件與面板
