@@ -1,6 +1,7 @@
 //! Flush-to-zero / denormals-are-zero for the duration of a stream call, so
 //! decaying filter states never hit the subnormal slow path on the audio
-//! thread. The previous MXCSR is restored on drop.
+//! thread. The previous environment is restored on drop: MXCSR on x86_64,
+//! FPCR and FPSR on aarch64.
 
 #![cfg_attr(
     target_arch = "x86_64",

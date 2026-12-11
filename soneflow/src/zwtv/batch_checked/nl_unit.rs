@@ -1,5 +1,6 @@
 //! The control flow of the nonlinear decay stage, shared by a scalar band
-//! (`nonlinear`) and an AVX2 group of four bands (`avx2`), and its hooks.
+//! (`nonlinear`) and a SIMD group of four bands (`avx2` on x86_64, `neon` on
+//! aarch64), and its hooks.
 //!
 //! The product passes [`NoNlHooks`]; unit tests pass [`CtxNlHooks`], which
 //! writes scheduled state and records due flags and path counters.
@@ -11,7 +12,8 @@ use super::{batch_hooks, test_counters};
 #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
 use crate::zwtv::nonlinear_decay::NlInit;
 
-/// One unit of NL work: a scalar band, or an AVX2 group of four bands.
+/// One unit of NL work: a scalar band, or a SIMD group of four bands (AVX2 on
+/// x86_64, NEON on aarch64).
 pub(super) trait NlUnit {
     /// Frames in the unit.
     fn frames(&self) -> usize;
@@ -80,8 +82,8 @@ pub(super) trait NlHooks {
 
 /// Run one unit (terms: see `crate::numeric_guard`).
 ///
-/// - `qualified`: the caller and worker MXCSR qualify; otherwise every frame
-///   goes through R.
+/// - `qualified`: the caller and worker floating-point environments qualify
+///   (MXCSR on x86_64, FPCR on aarch64); otherwise every frame goes through R.
 /// - `validated`: the core input was checked before the stage, so the
 ///   per-frame input check is skipped.
 /// - `due`: the seeded state must be checked before first use (due rule d).
@@ -121,7 +123,7 @@ pub(super) fn run_unit<U: NlUnit, H: NlHooks>(
     Ok(())
 }
 
-/// Every frame through R (unqualified MXCSR).
+/// Every frame through R (unqualified floating-point environment).
 #[inline(never)]
 fn run_checked<U: NlUnit, H: NlHooks>(
     unit: &mut U,
@@ -168,7 +170,7 @@ pub(super) struct CtxNlHooks<'a> {
 
 #[cfg(test)]
 impl<'a> CtxNlHooks<'a> {
-    /// Hooks for bands `band..band + lanes` (`lanes` is 1 for scalar, 4 for AVX2).
+    /// Hooks for bands `band..band + lanes` (`lanes` is 1 for scalar, 4 for AVX2 and NEON).
     pub(super) fn new(
         ctx: &'a batch_hooks::StageHookContext,
         band: usize,

@@ -1197,10 +1197,10 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
             assert!(res.is_ok(), "simd={use_simd} wcsr={wcsr:#06x}: {res:?}");
             let c = sink.snapshot();
             if use_simd {
-                assert_eq!(c.nl_simd_qualified, 5, "avx2 NL 5 groups");
+                assert_eq!(c.nl_simd_qualified, 5, "simd NL 5 groups");
                 assert_eq!(c.nl_simd_unqualified, 0);
                 assert_eq!(c.nl_simd_fast_frames, 5 * n_time);
-                assert_eq!(c.nl_scalar_qualified, 1, "avx2 NL scalar tail band 20");
+                assert_eq!(c.nl_scalar_qualified, 1, "simd NL scalar tail band 20");
                 assert_eq!(c.nl_scalar_fast_frames, n_time);
             } else {
                 assert_eq!(c.nl_scalar_qualified, 21, "scalar NL 21 bands");

@@ -345,7 +345,8 @@ pub(crate) fn restore_mxcsr(mxcsr: u32) {
 }
 
 /// Branchless D2 non-finiteness accumulator word: bit 63 is set iff `value` is NaN or ±Inf.
-/// Uses integer operations only (zero FP comparisons, zero MXCSR flag effects).
+/// Uses integer operations only (zero FP comparisons, no effect on the
+/// floating-point status flags: MXCSR on x86_64, FPSR on aarch64).
 #[inline(always)]
 pub(crate) fn nonfinite_mask_bit(value: f64) -> u64 {
     (value.to_bits() & 0x7fff_ffff_ffff_ffff).wrapping_add(0x0010_0000_0000_0000)

@@ -117,7 +117,8 @@ jobs:
       # The Python contract hashes for linux on x86_64 and aarch64
       # (soneflow-py/tests/test_smoke.py, test_sharpness.py) are frozen from a
       # dump on these runners: print them here, from the Rust side, so a
-      # refreeze starts from an actual dump.
+      # refreeze starts from an actual dump. The dump prints an [auto] and a
+      # [scalar] set; the Python constants are frozen from the [auto] set.
       - name: print the Python contract hashes (linux)
         if: matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04-arm'
         run: cargo test --test py_contract_dump -- --ignored --nocapture

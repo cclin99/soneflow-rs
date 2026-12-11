@@ -117,7 +117,7 @@ fn fnv1a_known_answer_matches_python_testkit() {
 }
 
 #[test]
-#[ignore = "manual: freeze constants for soneflow-py/tests/test_smoke.py (R3-P3)"]
+#[ignore = "manual: freeze constants for soneflow-py/tests/test_smoke.py and test_sharpness.py (R3-P3)"]
 fn dump_py_bitwise_contract_hashes() {
     let _lock = lock();
     let auto = contract_hashes();

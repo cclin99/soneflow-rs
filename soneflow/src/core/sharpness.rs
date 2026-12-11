@@ -13,7 +13,7 @@ use crate::tables_sharpness::SHARPNESS_DIN_W;
 /// with plain `*` and `+` (no `mul_add`, which `core` forbids), followed by
 /// one division. This fixed order of correctly rounded operations, with the
 /// weights a compile-time table (no `exp` at run time), gives the same bits
-/// on every backend (scalar, AVX2) and platform.
+/// on every backend (scalar, AVX2, NEON) and platform.
 ///
 /// Overflow: for a time-varying result the quotient is bounded through the
 /// temporal weighting. Its output satisfies `n >= 0.47 * bf.0 * N_inst ~=

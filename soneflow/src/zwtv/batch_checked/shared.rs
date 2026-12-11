@@ -8,7 +8,8 @@ pub(super) type Fault = (usize, usize, DomainFault);
 /// What every band worker of one stage call shares.
 #[derive(Clone, Copy)]
 pub(super) struct StageCtx {
-    /// The caller's MXCSR qualified when the stage started.
+    /// The caller's floating-point environment (MXCSR on x86_64, FPCR on
+    /// aarch64) qualified when the stage started.
     pub(super) qualified: bool,
     /// The input was validated before the stage (per-frame input checks skipped).
     pub(super) validated: bool,
