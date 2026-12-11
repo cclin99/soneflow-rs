@@ -87,6 +87,9 @@ happened in a private repository and is not published.
   x86-64, `auto_scalar_fallback` on a CPU with neither).
 - The behaviour-contract check in CI (`contracts`) covers the NEON contract
   tests, which the aarch64 runners collect.
+- `bench-ab.yml`, the manual paired-timing workflow, has a `threads` input:
+  `1` (the default, as before) or `all`, which leaves `RAYON_NUM_THREADS`
+  unset so that the batch bench uses every core of the runner.
 
 ## 0.4.0 - 2026-12-06
 

@@ -22,6 +22,14 @@ name: bench-ab
 #     -f filter=stream_push_10s_480chunk/scalar \
 #     -f new_filter=stream_push_10s_480chunk/neon
 #
+# Threads: by default RAYON_NUM_THREADS is 1 and the batch group is named
+# zwtv_10s_t1. With threads=all the variable is left unset, Rayon uses every
+# core of the runner, and the batch group is named zwtv_10s_t<cores>. A filter
+# that does not name the thread count selects the batch bench either way:
+#
+#   gh workflow run bench-ab.yml -f old=<sha> -f new=<sha> -f runner=macos-15 \
+#     -f threads=all -f filter=scalar/480000 -f new_filter=neon/480000
+#
 # The summary reports numbers only. What counts as a pass is decided by
 # whoever registered the comparison before the run.
 
@@ -51,6 +59,14 @@ on:
         required: false
         default: ""
         type: string
+      threads:
+        description: "Rayon threads: 1, or all (RAYON_NUM_THREADS unset, every core of the runner)"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - all
       runner:
         description: "Runner"
         required: true
@@ -78,9 +94,10 @@ jobs:
       ROUNDS: ${{ inputs.rounds }}
       FILTER: ${{ inputs.filter }}
       NEW_FILTER: ${{ inputs.new_filter }}
+      THREADS: ${{ inputs.threads }}
       RUNNER_LABEL: ${{ inputs.runner }}
-      # One thread: the batch group is then named zwtv_10s_t1.
-      RAYON_NUM_THREADS: "1"
+      # RAYON_NUM_THREADS is not set here: "validate inputs" sets it to 1 for
+      # the later steps unless threads is all.
       CARGO_TERM_COLOR: never
     defaults:
       run:
@@ -114,6 +131,13 @@ jobs:
           if [ -n "$NEW_FILTER" ] && [ "$old_sha" != "$new_sha" ]; then
             echo "new_filter: old and new must be the same commit"; exit 1
           fi
+          # The runner must not bring a thread count of its own.
+          [ -z "${RAYON_NUM_THREADS:-}" ] || { echo "RAYON_NUM_THREADS is already set on this runner"; exit 1; }
+          case "$THREADS" in
+            1) echo "RAYON_NUM_THREADS=1" >> "$GITHUB_ENV" ;;
+            all) ;;
+            *) echo "threads: expected 1 or all"; exit 1 ;;
+          esac
           echo "OLD_SHA=$old_sha" >> "$GITHUB_ENV"
           echo "NEW_SHA=$new_sha" >> "$GITHUB_ENV"
 
@@ -315,7 +339,8 @@ jobs:
             echo "rounds: $ROUNDS"
             echo "filter: $FILTER"
             echo "new_filter: ${NEW_FILTER:-(none: both sides use filter)}"
-            echo "RAYON_NUM_THREADS: $RAYON_NUM_THREADS"
+            echo "threads: $THREADS"
+            echo "RAYON_NUM_THREADS: ${RAYON_NUM_THREADS:-(unset)}"
             echo "--- toolchain"
             rustc -Vv
             cargo -V
