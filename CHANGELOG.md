@@ -90,6 +90,12 @@ happened in a private repository and is not published.
 - `bench-ab.yml`, the manual paired-timing workflow, has a `threads` input:
   `1` (the default, as before) or `all`, which leaves `RAYON_NUM_THREADS`
   unset so that the batch bench uses every core of the runner.
+- A manual workflow, `compare-mosqito.yml`, builds the Python wheel from a
+  given commit on a chosen runner (Linux aarch64, macOS on Apple Silicon or
+  Linux x86-64), installs MoSQITo 1.2.1 from its source distribution after
+  checking the SHA-256 recorded in `tools/requirements.lock`, and runs
+  `tools/compare_mosqito.py` and `tools/compare_sharpness_mosqito.py`. It
+  reads nothing under `data/` and gates nothing.
 
 ## 0.4.0 - 2026-12-06
 
