@@ -8,6 +8,16 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-12
+
+A NEON backend for aarch64 (Linux, and macOS on Apple Silicon). Because of
+it, the automatic output of the time-varying path on aarch64 is no longer bit
+for bit that of 0.4.0; see Changed. On x86-64 the output does not change, bit
+for bit, and the stationary output does not change on any platform. The
+public Rust API only gains `soneflow::simd::neon_available` and
+`soneflow::simd::use_neon`; C ABI v1 and the Python interface do not change.
+Building from source still requires Rust 1.88 or newer.
+
 ### Added
 
 - A NEON backend on aarch64 (Linux, and macOS on Apple Silicon). The
@@ -56,13 +66,33 @@ happened in a private repository and is not published.
 - The README (both languages), the crate README, the roadmap (both
   languages), the release checklist (both languages), the package
   description of `soneflow` and the crate documentation describe the NEON
-  backend on aarch64. The roadmap lists the NEON kernel as done, not yet
-  released. The release checklist asks for both asserted hash-gate lines on
+  backend on aarch64. The roadmap lists the NEON kernel as released in
+  0.5.0. The release checklist asks for both asserted hash-gate lines on
   Linux aarch64, scalar and NEON.
 - The behaviour contracts (both languages) say that the automatic dispatch
   is AVX2 on x86_64 and NEON on aarch64, that sharpness from a signal gives
   the bits of sharpness from a loudness result on the NEON backend as well,
   and list the NEON tests.
+- The roadmap (both languages) names 0.5.0 in its current state, scope line
+  and execution order, and no longer says that the dispatch call sites are
+  inside `#[cfg(target_arch = "x86_64")]`: they are shared by x86_64 and
+  aarch64, and only the AVX2 kernel is limited to x86_64. The release
+  checklist (both languages) names 0.5.0 in its measured-results step and
+  says to refreeze the Python contract constants from the `[auto]` set that
+  `py_contract_dump` prints.
+- The behaviour contracts (both languages) limit the row on the caller's
+  MXCSR to x86-64, and say that the AVX2, NEON and scalar kernels give the
+  same result within the tolerances the listed tests assert, on the signals
+  of those tests.
+- `CONTRIBUTING.md` lists two more known limitations: only x86_64 and
+  aarch64 are built and tested, and on another architecture the test code
+  does not build; the cross-architecture hash check of the SIMD filter bank
+  in `simd_parity.rs` asserts on Linux only. It also notes how to regenerate
+  the C header with LF line endings in a Windows working tree with
+  `core.autocrlf` on. The code comments of `lanes_valid` state that `upper`
+  must be positive and finite, which the function does not assert.
+- Code comments and two test assertion messages that named only MXCSR or
+  AVX2 now cover aarch64 (FPCR, FPSR, NEON) as well.
 
 ### Tools
 
@@ -87,15 +117,25 @@ happened in a private repository and is not published.
   x86-64, `auto_scalar_fallback` on a CPU with neither).
 - The behaviour-contract check in CI (`contracts`) covers the NEON contract
   tests, which the aarch64 runners collect.
-- `bench-ab.yml`, the manual paired-timing workflow, has a `threads` input:
-  `1` (the default, as before) or `all`, which leaves `RAYON_NUM_THREADS`
-  unset so that the batch bench uses every core of the runner.
+- `bench-ab.yml`, the manual paired-timing workflow, has two new inputs.
+  `new_filter` turns on a two-filter mode: old and new name the same commit,
+  which is built once, and the old side runs `filter` while the new side
+  runs `new_filter`, each selecting one bench, for example the scalar and
+  the SIMD bench of one build. `threads` is `1` (the default, as before) or
+  `all`, which leaves `RAYON_NUM_THREADS` unset so that the batch bench uses
+  every core of the runner.
 - A manual workflow, `compare-mosqito.yml`, builds the Python wheel from a
   given commit on a chosen runner (Linux aarch64, macOS on Apple Silicon or
   Linux x86-64), installs MoSQITo 1.2.1 from its source distribution after
   checking the SHA-256 recorded in `tools/requirements.lock`, and runs
   `tools/compare_mosqito.py` and `tools/compare_sharpness_mosqito.py`. It
   reads nothing under `data/` and gates nothing.
+- `Cargo.lock` updates `serde_json` from 1.0.150 to 1.0.157 for
+  RUSTSEC-2026-0650. `serde_json` is in no `Cargo.toml`: it comes in
+  indirectly through the development dependency `criterion`, so the update
+  matters to those who run the benchmarks in this repository. Projects that
+  use `soneflow` as a library are not affected: they do not use this
+  `Cargo.lock` and do not build its development dependencies.
 
 ## 0.4.0 - 2026-12-06
 
