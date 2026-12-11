@@ -44,7 +44,7 @@ The engine consumes **calibrated acoustic pressure samples in pascals**, not raw
 - The main loudness factors that do not depend on the input are computed once per process, by the first call made under round-to-nearest; creating a stream under round-to-nearest is such a call. A stream created under another rounding mode does not compute them, so if it is then used under round-to-nearest and no earlier call has computed them, its first `push` does. That `push` takes longer.
 - Batch ZWTV uses Rayon for throughput. Do not treat batch benchmarks as audio-callback deadline evidence.
 - This repository does not provide a finished VST/DAW plug-in or observability dashboard.
-- On aarch64 (Linux, and macOS on Apple Silicon) the time-varying filter bank and nonlinear decay, in the batch functions and in the stream, run on the NEON backend automatically (detected at run time; `soneflow::simd::set_force_scalar(true)` forces the scalar backend), and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) the batch functions and the stream take the fast path, as on x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. On the test signals of `simd_parity`, NEON loudness differs from scalar loudness within the same tolerances as AVX2. The measured results below are x86-64 only. Frozen output hashes are asserted bit for bit on Linux aarch64, for the scalar and the NEON backend; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
+- On aarch64 (Linux, and macOS on Apple Silicon) the time-varying filter bank and nonlinear decay, in the batch functions and in the stream, run on the NEON backend automatically (detected at run time; `soneflow::simd::set_force_scalar(true)` forces the scalar backend), and both platforms are covered by CI (`ubuntu-24.04-arm`, `macos-15`). In a qualified floating-point environment (the default one: round to nearest, no floating-point traps enabled, no default-NaN or alternate handling mode set; flush-to-zero may be on or off) the batch functions and the stream take the fast path, as on x86-64; in any other environment they stay on the checked path. Which path runs does not change the output. On the test signals of `simd_parity`, NEON loudness differs from scalar loudness within the same tolerances as AVX2. The measured results below include NEON against scalar on both runners. Frozen output hashes are asserted bit for bit on Linux aarch64, for the scalar and the NEON backend; macOS has no frozen values (its system libm differs from glibc), so the hash checks there only print.
 - ISO 532-1 loudness and DIN 45692 sharpness are implemented. Roughness, tonality, and other standards are outside this implementation.
 
 ## Architecture
@@ -291,22 +291,35 @@ cargo bench -p soneflow --features internals --bench core -- filter_bank
 
 The comparison tool measures the configured local Rust/Python environment. Interleave runs when comparing versions, and report their distributions and numerical differences together. Performance results must identify the version and environment actually measured.
 
-## Measured results (0.4.0)
+## Measured results (0.5.0)
 
-Measured on 2026-12-05 from the product code of 0.4.0 (tag `v0.4.0`): Windows 10 (build 19045), AMD Zen 2 CPU (family 23 model 113, 12 logical CPUs), rustc 1.99.1, Python 3.11.9, NumPy 2.4.6, MoSQITo 1.2.1. Other machines will give other timings; the commands to reproduce are listed below the tables. All rows are x86-64; aarch64 timings have not been measured yet. Under round-to-nearest, 0.4.0 computes loudness bit for bit what 0.3.0 computes on x86-64 when both are built on the same machine. Timings taken on different days differ by several percent, so do not read a version difference from this table and an older one: on this day, in 30 alternating runs of the single-thread AVX2 batch row, the 0.3.0 build took 90.9 ms on average (its own table shows 89.7 ms) and 0.4.0 took 90.8 ms; MoSQITo, which did not change, took 6.69 s here and 6.71 s on 2026-12-01.
+Measured on 2026-12-11 from the product code of 0.5.0 (tag `v0.5.0`). The x86-64 tables come from one machine: Windows 10 (build 19045), AMD Zen 2 CPU (family 23 model 113, 12 logical CPUs), rustc 1.99.1, Python 3.11.9, NumPy 2.4.6, MoSQITo 1.2.1. The aarch64 table comes from two GitHub-hosted CI runners and is described there. Other machines will give other timings; the commands to reproduce are listed below the tables. Under round-to-nearest, 0.5.0 computes loudness and sharpness on x86-64 bit for bit what 0.4.0 computes when both are built on the same machine. Timings taken on different days differ by several percent, so do not read a version difference from this table and an older one: on 2026-12-10, in 30 alternating runs of the single-thread AVX2 batch row on this machine, the product code of 0.4.0 and the code that became 0.5.0 both took 89.2 ms on average (`docs/verification/2026-12-10-wp4b-neon-8224c17/performance/x86/`), while this table shows 87.3 ms and the 0.4.0 table showed 91.5 ms; MoSQITo, which did not change, took 6.77 s here and 6.69 s on 2026-12-05.
 
-### Speed
+### Speed on x86-64
 
 | Measurement | Result |
 |---|---|
-| ZWTV, 3 s test signal, Python binding vs MoSQITo 1.2.1 (30 runs each, after one warm-up) | soneflow 8.04 ms (sd 0.48 ms), MoSQITo 6.687 s (sd 0.018 s): about 832x faster; 373x real time vs 0.45x |
-| ZWTV, 10 s signal, Rust batch, 12 threads | scalar 40.9 ms, AVX2 28.0 ms |
-| ZWTV, 10 s signal, Rust batch, 1 thread (`RAYON_NUM_THREADS=1`) | scalar 183.6 ms, AVX2 91.5 ms |
-| Third-octave filter bank, 10 s signal, 12 threads | scalar 12.9 ms, AVX2 5.38 ms |
-| Stream, 10 s signal pushed in 480-sample (10 ms) chunks, one thread | scalar 172.4 ms, AVX2 74.2 ms (about 74 µs per 10 ms chunk on average) |
-| Stream with sharpness (`push_with_sharpness_din`), same signal and chunks, one thread | scalar 175.2 ms, AVX2 76.3 ms; `push_with_quality` in the same run: scalar 173.1 ms, AVX2 74.3 ms |
+| ZWTV, 3 s test signal, Python binding vs MoSQITo 1.2.1 (30 runs each, after one warm-up) | soneflow 7.76 ms (sd 0.51 ms), MoSQITo 6.765 s (sd 0.045 s): about 871x faster; 386x real time vs 0.44x |
+| ZWTV, 10 s signal, Rust batch, 12 threads | scalar 38.5 ms, AVX2 25.0 ms |
+| ZWTV, 10 s signal, Rust batch, 1 thread (`RAYON_NUM_THREADS=1`) | scalar 179.0 ms, AVX2 87.3 ms |
+| Third-octave filter bank, 10 s signal, 12 threads | scalar 13.2 ms, AVX2 5.46 ms |
+| Stream, 10 s signal pushed in 480-sample (10 ms) chunks, one thread | scalar 174.6 ms, AVX2 74.9 ms (about 75 µs per 10 ms chunk on average) |
+| Stream with sharpness (`push_with_sharpness_din`), same signal and chunks, one thread | scalar 177.4 ms, AVX2 76.9 ms; `push_with_quality` in the same run: scalar 176.0 ms, AVX2 74.8 ms |
 
 Rust timings are Criterion medians. The Python row and the single-thread batch row were each measured three times and show the middle run (for the single-thread row, the middle run of each backend); the other rows are single runs. Batch throughput is not callback latency; measure the stream on the target host before relying on it in an audio callback.
+
+### Speed on aarch64 (GitHub-hosted CI runners)
+
+Measured on 2026-12-11 from the same commit with the manual workflows `bench-ab.yml` and `compare-mosqito.yml`, on two GitHub-hosted runners: `ubuntu-24.04-arm` (Linux, Neoverse-N2, 4 cores, rustc 1.100.1, Python 3.11.18) and `macos-15` (macOS 15.8.3, Apple M1 (Virtual), 3 cores, rustc 1.100.1, Python 3.11.9). Both are shared machines, and their CPUs differ: do not compare the two columns with each other, or either of them with the x86-64 table.
+
+| Measurement | `ubuntu-24.04-arm` | `macos-15` |
+|---|---|---|
+| ZWTV, 10 s signal, Rust batch, 1 thread | scalar 203.6 ms, NEON 116.0 ms (1.75x) | scalar 235.3 ms, NEON 87.1 ms (2.70x) |
+| Stream, 10 s signal pushed in 480-sample (10 ms) chunks, one thread | scalar 205.5 ms, NEON 94.8 ms (2.17x) | scalar 206.5 ms, NEON 72.5 ms (2.85x) |
+| ZWTV, 10 s signal, Rust batch, every core of the runner | 4 threads: scalar 69.4 ms, NEON 49.2 ms (1.41x); standard error of the paired difference 0.078 ms | 3 threads: scalar 102.0 ms, NEON 50.4 ms (2.02x); standard error of the paired difference 3.0 ms; noisy, indicative only |
+| ZWTV, 3 s test signal, Python binding vs MoSQITo 1.2.1 (30 runs each, after one warm-up) | soneflow 10.8 ms (sd 0.83 ms), MoSQITo 3.602 s (sd 0.011 s): about 333x faster | soneflow 30.1 ms (sd 23.6 ms), MoSQITo 4.152 s (sd 0.471 s): about 138x faster; noisy, indicative only |
+
+The three Rust rows are not measured the way the x86-64 rows are. Each number is the mean over 30 rounds of the per-round Criterion median; in every round both backends run from the same build, and the order alternates from round to round. In the two single-thread rows NEON is faster than scalar on both runners by more than the noise: the mean paired difference plus 1.699 standard errors is below zero. The multi-core row has no pass criterion. On `macos-15` the rounds vary widely: in every Rust row the sample standard deviation over the 30 rounds is 9 % to 17 % of the mean, against 1.2 % or less on `ubuntu-24.04-arm`, so read that column as indicative.
 
 ### ISO 532-1 Annex B
 
@@ -320,7 +333,7 @@ The test suite includes checks against ISO 532-1 Annex B. The Annex B test signa
 | ZWTV, 3 synthetic fixtures (sine, tone pulse, 60→80 dB step), same initial state as MoSQITo (`nl_init="mosqito_tail"`) | max 1.7e-4 sone, except 3.9e-3 on the step | max 2.2e-2 sone/Bark |
 | ZWTV, 3 s test signal, default zero state, Python binding | 5.8e-3 sone | 3.2e-2 sone/Bark |
 
-The specific-loudness differences are expected: where a slope ends inside a 0.1 Bark cell, this crate writes the core loudness and MoSQITo extrapolates the slope. With the default zero initial state the first part of a signal differs further (on the step fixture up to 5.6e-2 sone), because MoSQITo seeds the nonlinear decay from the last frame of the signal. The three loudness tables `ZUP`, `RNS` and `USL` are identical to MoSQITo's (`tools/compare_mosqito.py --check-tables`). The fixture rows come from the MoSQITo golden fixtures. All three rows were measured again for 0.4.0 and are the same as for 0.3.0.
+The specific-loudness differences are expected: where a slope ends inside a 0.1 Bark cell, this crate writes the core loudness and MoSQITo extrapolates the slope. With the default zero initial state the first part of a signal differs further (on the step fixture up to 5.6e-2 sone), because MoSQITo seeds the nonlinear decay from the last frame of the signal. The three loudness tables `ZUP`, `RNS` and `USL` are identical to MoSQITo's (`tools/compare_mosqito.py --check-tables`). The fixture rows come from the MoSQITo golden fixtures. All three rows were measured again for 0.5.0 on the x86-64 machine and are the same as for 0.4.0. The two fixture rows were measured on x86-64 only; the third row was also measured on `ubuntu-24.04-arm` and on `macos-15`, and both give the same two numbers.
 
 | Sharpness (DIN 45692), signals generated by `tools/compare_sharpness_mosqito.py` | Sharpness |
 |---|---|
@@ -328,7 +341,7 @@ The specific-loudness differences are expected: where a slope ends inside a 0.1 
 | Time-varying, 4 synthetic signals (sines at 1 and 8 kHz, tone pulse, 60→80 dB step), `nl_init="mosqito_tail"` | max 5.8e-3 acum (relative max 6.8e-4) |
 | The same loudness result given to both sharpness formulas | relative max 2.6e-15 |
 
-The sharpness differences come from the loudness differences above: given the same specific loudness, the two formulas agree to rounding (last row; the Bark positions are computed differently, see `docs/BEHAVIOUR-CONTRACTS.md` §7). Points where either side's total loudness is below 0.1 sone, or where MoSQITo's sharpness is 0, are not compared. With `nl_init="mosqito_tail"` every compared point is within `1e-3·|S| + 1e-4` acum of MoSQITo, the tool's PASS bound. With the default zero state the first frames differ further (up to 3.7 acum), because MoSQITo seeds the nonlinear decay from the last frame; after the first 100 frames the differences are of the same size as with `mosqito_tail` (max 5.8e-3 acum).
+The sharpness differences come from the loudness differences above: given the same specific loudness, the two formulas agree to rounding (last row; the Bark positions are computed differently, see `docs/BEHAVIOUR-CONTRACTS.md` §7). Points where either side's total loudness is below 0.1 sone, or where MoSQITo's sharpness is 0, are not compared. With `nl_init="mosqito_tail"` every compared point is within `1e-3·|S| + 1e-4` acum of MoSQITo, the tool's PASS bound. With the default zero state the first frames differ further (up to 3.7 acum), because MoSQITo seeds the nonlinear decay from the last frame; after the first 100 frames the differences are of the same size as with `mosqito_tail` (max 5.8e-3 acum). The three rows were measured again for 0.5.0 on the x86-64 machine and are the same as for 0.4.0; `ubuntu-24.04-arm` gives the same numbers, and `macos-15` gives the same first two rows and 2.8e-15 in the last row.
 
 ### Reproduce
 
@@ -346,6 +359,16 @@ cargo test --release --features internals --test golden_zwst --test golden_zwtv 
 The MoSQITo golden tests need `data/` (see [`docs/GOLDEN-REGEN-SOP.md`](docs/GOLDEN-REGEN-SOP.md)). The numbers above come from the synthetic fixtures only.
 
 `compare_mosqito.py` runs in the `.venv` that `tools/setup_env.sh` builds from `tools/requirements.lock`. In an environment of your own, install matplotlib (3.11.0 in the lock) next to MoSQITo 1.2.1: MoSQITo does not declare it as a dependency, but some of its modules import it.
+
+The aarch64 table comes from two manual workflows. With the GitHub CLI, in a repository where Actions can run them:
+
+```sh
+gh workflow run bench-ab.yml -f old=<commit> -f new=<commit> -f rounds=30 -f threads=1 -f runner=ubuntu-24.04-arm -f filter=zwtv_10s_t1/scalar/480000 -f new_filter=zwtv_10s_t1/neon/480000
+gh workflow run bench-ab.yml -f old=<commit> -f new=<commit> -f rounds=30 -f threads=all -f runner=ubuntu-24.04-arm -f filter=scalar/480000 -f new_filter=neon/480000
+gh workflow run compare-mosqito.yml -f commit=<commit> -f iterations=30 -f runner=ubuntu-24.04-arm
+```
+
+`old` and `new` are the same commit. For the stream row the two filters are `stream_push_10s_480chunk/scalar` and `stream_push_10s_480chunk/neon`; for the other column, `runner=macos-15`. Each run uploads its raw output (the Criterion estimates of every round and a summary, or the output of the three comparison commands) as an artifact.
 
 ## Verification scope
 

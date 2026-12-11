@@ -60,6 +60,11 @@ Building from source still requires Rust 1.88 or newer.
 
 ### Documentation
 
+- The measured results in the README (both languages) are those of 0.5.0.
+  They now include aarch64, measured on the two CI runners
+  (`ubuntu-24.04-arm`, `macos-15`): NEON against scalar for the batch (one
+  thread and every core) and for the stream, and the Python binding against
+  MoSQITo 1.2.1 for speed and agreement.
 - The READMEs show badges for the latest release, the licence, the supported
   languages (Rust 1.88+, C ABI, Python 3.9+) and the LISQM listing, and thank
   LISQM for listing soneflow.
