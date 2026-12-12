@@ -369,6 +369,39 @@ impl ZwtvStream {
         Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
     }
 
+    /// Push samples and write specific loudness in sone/Bark alongside DIN sharpness.
+    ///
+    /// ```
+    /// use soneflow::{loudness_zwtv, FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
+    /// let x = vec![0.01; 4801];
+    /// let batch = loudness_zwtv(&x, 48000.0, FieldType::Free).unwrap();
+    /// let mut stream = ZwtvStream::new(FieldType::Free);
+    /// let cap = ZwtvStream::max_frames_for_chunk(x.len());
+    /// let mut frames = vec![StreamFrame::default(); cap];
+    /// let mut q = vec![FrameQualityV1::default(); cap];
+    /// let mut sharp = vec![0.0; cap];
+    /// let mut rows = vec![[0.0; 240]; cap];
+    /// let written = stream.push_with_specific_loudness(&x, &mut frames, &mut q, &mut sharp, &mut rows).unwrap();
+    /// assert_eq!(written, 50);
+    /// for k in 0..written {
+    ///     let j = frames[k].t_frame_index as usize;
+    ///     for i in 0..240 {
+    ///         assert_eq!(rows[k][i].to_bits(), batch.n_specific[i * 51 + j].to_bits());
+    ///     }
+    /// }
+    /// ```
+    pub fn push_with_specific_loudness(
+        &mut self,
+        chunk: &[f64],
+        out: &mut [StreamFrame],
+        quality: &mut [FrameQualityV1],
+        sharpness: &mut [f64],
+        n_specific: &mut [[f64; 240]],
+    ) -> Result<usize, StreamUsageError> {
+        let _ = (chunk, out, quality, sharpness, n_specific);
+        todo!()
+    }
+
     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
         let samples = u64::try_from(len).map_err(|_| StreamUsageError::TimelineExhausted)?;
         self.consumed_samples
@@ -557,6 +590,39 @@ impl ZwtvStream {
         Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
     }
 
+    /// Flush the held slot with the same outputs as push_with_specific_loudness.
+    ///
+    /// ```
+    /// use soneflow::{loudness_zwtv, FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
+    /// let x = vec![0.01; 4801];
+    /// let batch = loudness_zwtv(&x, 48000.0, FieldType::Free).unwrap();
+    /// let mut stream = ZwtvStream::new(FieldType::Free);
+    /// let cap = ZwtvStream::max_frames_for_chunk(x.len());
+    /// let mut frames = vec![StreamFrame::default(); cap];
+    /// let mut q = vec![FrameQualityV1::default(); cap];
+    /// let mut sharp = vec![0.0; cap];
+    /// let mut rows = vec![[0.0; 240]; cap];
+    /// stream.push(&x, &mut frames);
+    /// let written = stream.flush_with_specific_loudness(&mut frames, &mut q, &mut sharp, &mut rows).unwrap();
+    /// assert_eq!(written, 1);
+    /// for k in 0..written {
+    ///     let j = frames[k].t_frame_index as usize;
+    ///     for i in 0..240 {
+    ///         assert_eq!(rows[k][i].to_bits(), batch.n_specific[i * 51 + j].to_bits());
+    ///     }
+    /// }
+    /// ```
+    pub fn flush_with_specific_loudness(
+        &mut self,
+        out: &mut [StreamFrame],
+        quality: &mut [FrameQualityV1],
+        sharpness: &mut [f64],
+        n_specific: &mut [[f64; 240]],
+    ) -> Result<usize, StreamUsageError> {
+        let _ = (out, quality, sharpness, n_specific);
+        todo!()
+    }
+
     fn flush_impl(
         &mut self,
         out: &mut [StreamFrame],
@@ -681,3 +747,6 @@ mod env_tests;
 mod sharpness_tests;
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod specific_tests;

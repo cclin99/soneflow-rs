@@ -63,6 +63,37 @@ fn fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon(
     ACTIVE.with(|flag| flag.set(false));
     assert_eq!(ALLOCATIONS.load(Ordering::Relaxed), 0);
     assert!(stream.diagnostics().incident_count > 0);
+
+    let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);
+    let mut rows = [[0.; 240]; 7];
+    let mut h = [0.; 7];
+    let mut input = [0.01; 480];
+    input[23] = f64::MAX;
+    ACTIVE.with(|f| f.set(true));
+    let first = stream
+        .push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows)
+        .unwrap();
+    assert!(first > 0);
+    assert!(quality[..first].iter().any(|q| q.quality_bits == 3));
+    assert!(quality[..first].iter().any(|q| q.quality_bits == 2));
+    input.fill(0.01);
+    for _ in 0..130 {
+        assert_eq!(
+            stream.push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows),
+            Ok(5)
+        );
+    }
+    assert_eq!(quality[4].quality_bits, 0);
+    assert_eq!(
+        stream.push_with_specific_loudness(&[0.01], &mut out, &mut quality, &mut h, &mut rows),
+        Ok(0)
+    );
+    assert_eq!(
+        stream.flush_with_specific_loudness(&mut out, &mut quality, &mut h, &mut rows),
+        Ok(1)
+    );
+    ACTIVE.with(|f| f.set(false));
+    assert_eq!(ALLOCATIONS.load(Ordering::Relaxed), 0);
     rayon::ThreadPoolBuilder::new()
         .num_threads(1)
         .build_global()

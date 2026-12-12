@@ -417,7 +417,14 @@ impl FrameEmitter {
     fn slopes_with_spec(&mut self, nl: &[f64; 21]) -> f64 {
         let total = calc_slopes_into(nl, &mut self.spec);
         #[cfg(test)]
-        super::test_stream_hooks::record_spec_calc(total);
+        {
+            super::test_stream_hooks::record_spec_calc(total);
+            super::test_stream_hooks::calculated(
+                self.diagnostics.snapshot().session_id,
+                self.emitted_internal,
+                &self.spec,
+            );
+        }
         total
     }
 
@@ -471,6 +478,13 @@ impl FrameEmitter {
         } else {
             self.calculate_d0(&held.values, &next.values, with_spec)
         };
+        #[cfg(test)]
+        super::test_stream_hooks::tick(
+            self.diagnostics.snapshot().session_id,
+            self.emitted_internal,
+            !tainted,
+            !tainted,
+        );
         let internal = self.emitted_internal;
         self.emitted_internal += 1;
         let through = internal + 1;
@@ -545,6 +559,8 @@ impl FrameEmitter {
         sharpness: Option<&mut [f64]>,
     ) -> usize {
         let mut tainted = held.tainted || next.tainted;
+        #[cfg(test)]
+        let mut reached = !tainted;
         let with_spec = self.wants_spec(sharpness.is_some());
         let n = if tainted {
             0.0
@@ -552,6 +568,10 @@ impl FrameEmitter {
             match self.calculate(&held.values, &next.values, with_spec) {
                 Ok(n) => n,
                 Err(fault) => {
+                    #[cfg(test)]
+                    {
+                        reached = fault.0 >= 4;
+                    }
                     self.fault(sample, fault, transaction);
                     next.values = [0.0; 21];
                     next.tainted = true;
@@ -560,6 +580,13 @@ impl FrameEmitter {
                 }
             }
         };
+        #[cfg(test)]
+        super::test_stream_hooks::tick(
+            self.diagnostics.snapshot().session_id,
+            self.emitted_internal,
+            reached,
+            !tainted,
+        );
         let internal = self.emitted_internal;
         self.emitted_internal += 1;
         let through = internal + u64::from(real_successor);
@@ -601,5 +628,13 @@ impl FrameEmitter {
             sharpness[0] = self.frame_sharpness(n_visible);
         }
         1
+    }
+}
+
+#[cfg(test)]
+impl FrameEmitter {
+    pub(super) fn held_bits(&self) -> Option<([u64; 21], bool)> {
+        self.held_core
+            .map(|h| (h.values.map(f64::to_bits), h.tainted))
     }
 }

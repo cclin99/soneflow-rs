@@ -22,7 +22,7 @@ const SENTINEL: f64 = f64::from_bits(0x7ff8_dead_beef_0001);
 /// 480-sample call, `[3_840, 4_320)`.
 const BAD_AT: usize = 4_000;
 
-fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
+pub(super) fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
     let peak = 2e-5 * 10f64.powf(db / 20.0) * SQRT_2;
     (0..len)
         .map(|i| peak * (2.0 * PI * freq * i as f64 / FS).sin())
@@ -30,12 +30,12 @@ fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
 }
 
 /// 1 kHz, 60 dB, 0.2 s.
-fn tone() -> Vec<f64> {
+pub(super) fn tone() -> Vec<f64> {
     sine(1_000.0, 60.0, 9_600)
 }
 
 /// Deterministic white noise (xorshift64), uniform, `db` dB SPL RMS.
-fn white_noise(db: f64, len: usize) -> Vec<f64> {
+pub(super) fn white_noise(db: f64, len: usize) -> Vec<f64> {
     let amplitude = 2e-5 * 10f64.powf(db / 20.0) * 3f64.sqrt();
     let mut state = 0x9e37_79b9_7f4a_7c15_u64;
     (0..len)
@@ -52,7 +52,7 @@ fn white_noise(db: f64, len: usize) -> Vec<f64> {
 /// The five signals of the T6 integration test (`tests/stream_sharpness.rs`):
 /// `common::synth_signal()` written out, two 60 dB sines, a 70 dB tone burst,
 /// and silence followed by a sine.
-fn t6_signals() -> Vec<(&'static str, Vec<f64>)> {
+pub(super) fn t6_signals() -> Vec<(&'static str, Vec<f64>)> {
     let synth = (0..48_000)
         .map(|i| {
             let t = i as f64 / FS;
@@ -1025,7 +1025,7 @@ fn t9_recorder_pairs_each_computed_frame_with_its_write() {
 /// `--lib` cannot import an integration test, so the two places must change
 /// together.
 #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
-mod e1_3_signals {
+pub(super) mod e1_3_signals {
     use super::FS;
 
     /// Uniform in [-1, 1) from a 64-bit LCG.
@@ -1080,7 +1080,7 @@ mod e1_3_signals {
     /// The end-to-end signals (E1.3): intermittent noise (the case closest to
     /// the tolerance in the 2026-12-07 x86_64 measurement) and a tone onset
     /// after silence.
-    pub(super) fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
+    pub(in crate::zwtv::stream) fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
         let bursts = synthetic_signals()
             .into_iter()
             .find(|(name, _)| *name == "bursts")

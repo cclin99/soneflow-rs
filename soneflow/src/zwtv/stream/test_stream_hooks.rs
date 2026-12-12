@@ -242,3 +242,31 @@ pub(super) fn simd_fast_blocks() -> usize {
 pub(super) fn record_simd_fast_block() {
     BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks += 1);
 }
+
+#[derive(Default)]
+pub(super) struct Trace {
+    pub ticks: Vec<(u64, u64, bool, bool)>,
+    pub calculations: Vec<(u64, u64, [f64; 240])>,
+}
+thread_local! { static TRACE:RefCell<Option<Trace>>=const { RefCell::new(None) }; }
+pub(super) fn start_trace() {
+    TRACE.with(|t| *t.borrow_mut() = Some(Trace::default()));
+    reset_sharpness();
+}
+pub(super) fn take_trace() -> Trace {
+    TRACE.with(|t| t.borrow_mut().take().unwrap())
+}
+pub(super) fn tick(session: u64, index: u64, reached: bool, ok: bool) {
+    TRACE.with(|t| {
+        if let Some(log) = t.borrow_mut().as_mut() {
+            log.ticks.push((session, index, reached, ok));
+        }
+    });
+}
+pub(super) fn calculated(session: u64, index: u64, row: &[f64; 240]) {
+    TRACE.with(|t| {
+        if let Some(log) = t.borrow_mut().as_mut() {
+            log.calculations.push((session, index, *row));
+        }
+    });
+}

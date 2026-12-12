@@ -30,3 +30,8 @@ impl FrameSink<'_> {
         )
     }
 }
+
+pub(super) fn write_specific(dst: &mut [f64; 240], src: &[f64; 240], record: FrameQualityV1) {
+    let _ = (dst, src, record);
+    todo!()
+}

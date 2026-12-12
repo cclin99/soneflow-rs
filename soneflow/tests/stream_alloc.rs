@@ -49,4 +49,32 @@ fn push_and_flush_do_not_allocate() {
         .unwrap();
     stream.reset();
     assert_eq!(ALLOCS.load(Ordering::Relaxed), before);
+
+    let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);
+    let mut rows = [[0.; 240]; 7];
+    let mut h = [0.; 7];
+    let mut input = [0.01; 480];
+    let start = ALLOCS.load(Ordering::Relaxed);
+    let first = stream
+        .push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows)
+        .unwrap();
+    assert!(first > 0);
+
+    input.fill(0.01);
+    for _ in 0..130 {
+        assert_eq!(
+            stream.push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows),
+            Ok(5)
+        );
+    }
+    assert_eq!(quality[4].quality_bits, 0);
+    assert_eq!(
+        stream.push_with_specific_loudness(&[0.01], &mut out, &mut quality, &mut h, &mut rows),
+        Ok(0)
+    );
+    assert_eq!(
+        stream.flush_with_specific_loudness(&mut out, &mut quality, &mut h, &mut rows),
+        Ok(1)
+    );
+    assert_eq!(ALLOCS.load(Ordering::Relaxed), start);
 }
