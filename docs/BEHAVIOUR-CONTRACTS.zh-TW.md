@@ -1,5 +1,5 @@
 # 行為契約
-> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-12-11
+> 對照／Pair: [English](BEHAVIOUR-CONTRACTS.md) · 來源：en · 同步 2026-12-13
 
 下表每一列是本函式庫的一項承諾，以及承諾被打破時會失敗的測試。測試寫成 `路徑::名稱`（路徑從 repo 根目錄算起）。`python tools/contract_tests.py` 檢查表上每個測試都存在、中英兩版列的測試相同；CI 會跑這支腳本。
 
@@ -38,6 +38,15 @@
 | 在 x86-64 上，`push` 和 `flush` 結束時，呼叫端的 MXCSR 維持原樣。 | `soneflow/tests/stream_contract.rs::push_and_flush_restore_mxcsr` |
 | aarch64 上，`push` 和 `flush` 執行期間設定 flush-to-zero（FPCR 的 FZ），結束時呼叫端的 FPCR 與 FPSR 維持原樣；進來時 FZ 與累積例外旗標有沒有設定都一樣。 | `soneflow/tests/fp_environment.rs::push_and_flush_restore_fpcr_and_fpsr`、`soneflow/src/zwtv/stream/denormal.rs::guard_sets_fz_and_restores_fpcr_and_fpsr` |
 | `max_frames_for_chunk` 是一次 `push` 最多寫出的幀數。 | `soneflow-py/tests/test_stream.py::test_max_frames_for_chunk_bounds_push_output`、`soneflow-ffi/tests/ffi.rs::stream_max_frames_forwards_rust_contract`、`soneflow-ffi/tests/ffi.rs::stream_rejects_small_output_without_consuming_input` |
+| 僅 Rust 提供 `push_with_specific_loudness` 與 `flush_with_specific_loudness`。兩者和尖銳度入口寫出相同的格、品質紀錄及 DIN 尖銳度，最後一個參數 `n_specific: &mut [[f64; 240]]` 每格接收一列比響度（sone/Bark）。 本次呼叫的第 `k` 列對應全域格號 `j = out[k].t_frame_index`。欄號 `i` 依批次 `bark_axis` 由 0.1 排到 24 Bark。`n_specific[k][i]` 對應 `batch.n_specific[i * frames + j]`，其中 `frames` 是整段訊號的總格數。 同聲場、平台及後端的零初始批次計算成功時，任意切塊的正常格從第零格到尾格均逐位元一致。SIMD 與 scalar 每點的差值上限為 `1e-12 + 1e-10 × abs(scalar)`。 | `soneflow/tests/stream_specific.rs::stream_specific_matches_batch_bitwise`, `soneflow/src/zwtv/stream/specific_tests.rs::t8_specific_simd_parity` |
+| `push_with_specific_loudness` 先檢查 `AfterFlush`。兩者接著依序檢查 `TimelineExhausted`、`out`、`quality`、`sharpness`、`n_specific` 容量，再查建立與呼叫環境（`UnsupportedRoundingMode` 或 `UnsupportedEnvironment`）。push 每個緩衝區至少 `max_frames_for_chunk(chunk.len())` 格，flush 至少一格。`quality` 不足回 `QualityCapacity`，其餘皆回訊息只提到 frame 的 `OutputCapacity`。拒絕時不消耗輸入，四個緩衝區、狀態與診斷不變。成功只寫 `written` 之前的位置。 | `soneflow/src/zwtv/stream/specific_tests.rs::t2_atomic_checks` |
+| 空輸入仍須兩格容量，回傳零。非空推送也可能無輸出。首次 flush 僅在保留的內部格落在輸出格線時寫一格，保留殘留旗標與診斷，不補格。重複 flush 仍做全部前置檢查，通過才回零。 | `soneflow/src/zwtv/stream/specific_tests.rs::t2_atomic_checks`, `soneflow/src/zwtv/stream/specific_tests.rs::t4_all_entries`, `soneflow/tests/stream_contract.rs::tail_nonfinite_input_is_reported_as_residual_flag` |
+| 最終品質帶 `FAULT_FALLBACK`（品質值 3）時，`n` 為佔位零，240 點全寫 `+0.0`，涵蓋同一輸出間隔較早的故障與尾格故障。只有 `RECOVERING`（值 2）仍輸出當格計算值。即使 `n < 0.1` sone 也可能有非零點，靜音則可能自然全零。 非有限樣本替零並標 `NONFINITE_INPUT`，單獨替零不觸發備援。各點皆有限且非負。 | `soneflow/src/zwtv/stream/specific_tests.rs::t3c_nonfinite_samples`, `soneflow/src/zwtv/stream/specific_tests.rs::t3d_pending_and_tail`, `soneflow/src/zwtv/stream/specific_tests.rs::t3d_failed_result_is_never_copied`, `soneflow/src/zwtv/stream/specific_tests.rs::t9_extreme_rows`, `soneflow/tests/stream_specific.rs::stream_specific_matches_batch_bitwise` |
+| 可安全對照時，快路徑與檢查路徑的四種輸出逐位元相同。入口回放、冷回放與下游重啟均保留已交付的格。故障期間格、品質、尖銳度與診斷仍與尖銳度入口相同。可能溢位者只在預設環境檢查。 | `soneflow/src/zwtv/stream/specific_tests.rs::t3a_faults_and_t4_tick_accounting`, `soneflow/src/zwtv/stream/specific_tests.rs::t3b_cold_replay` |
+| 各入口可混用，只有新入口寫比響度，尾格也依採用的 flush 方法而定。兩種重設皆恢復初始訊號狀態、遞增 `session_id` 並保留建立環境有效性。`reset_with_diagnostics` 回傳舊摘要，session 耗盡時原子地回 `SessionExhausted`，`reset` 則 panic。 | `soneflow/src/zwtv/stream/specific_tests.rs::t5_mixed`, `soneflow/src/zwtv/stream/specific_tests.rs::t5_reset_sessions`, `soneflow/src/zwtv/stream/diagnostics.rs::exhausted_session_reset_is_atomic` |
+| 兩個新方法在建立後不配置記憶體，也不進 Rayon。 | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`, `soneflow/tests/stream_fault_rt.rs::fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon`, `soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
+
+240 點未經時間加權。點值加總乘 0.1 Bark 近似引擎分段積分所得的未加權總響度，輸出的 `n` 則經過時間加權。在測試訊號中，這個近似值與未加權總響度最多差 4.5%，起音時約達 `n` 的十倍，停音後遠低於 `n`，穩定純音暖機後約低於 `n` 1.2%。這些觀察值僅供舉例，無誤差上限保證。
 
 ## 4. 數值與後端
 
@@ -79,7 +88,7 @@
 | `sharpness_din_st`、`sharpness_din_tv` 與 `loudness_zwst`／`loudness_zwtv` 接 `.sharpness_din()` 的結果逐位元相同，scalar、AVX2 與 NEON 後端都是；Python 在 `nl_init="mosqito_tail"` 時也一樣。 | `soneflow/tests/sharpness.rs::sharpness_from_signal_equals_sharpness_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_st_matches_from_loudness_bitwise`、`soneflow-py/tests/test_sharpness.py::test_tv_matches_from_loudness_bitwise` |
 | 從第一個 frame 到 `flush_with_sharpness_din` 寫出的尾端，串流的尖銳度與同一段訊號的批次時變尖銳度（`NlInit::Zero`）逐位元相同；任何切塊方式、`reset` 之後、與其他 push 方法混用、快路徑與檢查路徑都是。 | `soneflow/tests/stream_sharpness.rs::stream_sharpness_equals_batch_sharpness_bitwise`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_qualified_and_checked_environments_write_the_same_bits`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_cold_replay_keeps_loudness_and_the_sharpness_rules`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin` |
 | 尖銳度的串流呼叫寫出的 frame、品質紀錄與診斷，與 `push_with_quality` 相同，數值故障期間也一樣；故障備援的 frame `S = +0.0`，與它的 `n` 為 0 相同。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7_sharpness_calls_leave_loudness_unchanged_through_faults`、`soneflow-py/tests/test_sharpness.py::test_stream_matches_batch_and_push_with_quality`、`soneflow-py/tests/test_sharpness.py::test_fault_fallback_frames_have_zero_sharpness` |
-| 不要求尖銳度的串流呼叫完全不計算比響度；尖銳度的呼叫每寫出一個 frame 最多計算一次：響度有計算的 frame 各算一次（指計算走到斜率（slopes）階段、得出總響度的 frame；checked 計算在斜率階段之前就失敗的 frame 不計算比響度），由受污染數值寫出的 frame 不算（它的 `n` 與 `S` 都是 0）。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness` |
+| 一般與只要求品質的 push、flush 不計算比響度。尖銳度與比響度入口只在到達斜率階段的輸出 tick 各算一次，其餘零次，回放也相同。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t7b_only_sharpness_calls_compute_specific_loudness`, `soneflow/src/zwtv/stream/specific_tests.rs::t4_all_entries`, `soneflow/src/zwtv/stream/specific_tests.rs::t3a_faults_and_t4_tick_accounting` |
 | 尖銳度的串流呼叫在建立之後不配置記憶體，也不啟動 Rayon。 | `soneflow/tests/stream_alloc.rs::push_and_flush_do_not_allocate`、`soneflow/tests/stream_no_rayon.rs::stream_does_not_initialize_rayon_pool` |
 | `push_with_sharpness_din`、`flush_with_sharpness_din` 在改變任何狀態之前，依固定順序檢查引數與環境；被拒絕的呼叫什麼都不改變，經由 C ABI 也一樣。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t6_push_checks_run_first_in_order_and_change_nothing`、`soneflow/src/zwtv/stream/sharpness_tests.rs::t6_flush_checks_run_first_in_order_and_change_nothing`、`soneflow-ffi/tests/sharpness.rs::stream_push_errors_are_atomic`、`soneflow-ffi/tests/sharpness.rs::stream_flush_errors_are_atomic` |
 | 極端輸入下，串流的尖銳度仍是有限、非負的值。 | `soneflow/src/zwtv/stream/sharpness_tests.rs::t9_extreme_inputs_and_the_premises_of_the_overflow_bound` |
@@ -100,7 +109,7 @@
 - Python binding 在批次計算期間釋放 GIL。這可以在 `soneflow-py/src/lib.rs`（`detach`）看到，但沒有測試檢查。
 - C 標頭 `soneflow-ffi/include/soneflow.h` 與 Rust 宣告一致。CI 用 cbindgen 重新產生並在有差異時失敗；那是 CI 步驟，不是具名的測試。
 - 尖銳度與 MoSQITo 1.2.1 一致。這由 `tools/compare_sharpness_mosqito.py` 在本機量（需要 MoSQITo），不是 CI 測試。
-- 在 x86-64 與 aarch64 以外的目標上，`push_with_sharpness_din` 與 `flush_with_sharpness_din` 回傳 `UnsupportedEnvironment`，與 `push_with_quality` 相同。CI 只建置與測試 x86-64 和 aarch64，所以沒有測試在這類目標上執行。
+- 在 x86-64 與 aarch64 以外的目標，`push_with_specific_loudness`、`flush_with_specific_loudness`、`push_with_sharpness_din` 和 `flush_with_sharpness_din` 通過前置檢查後與 `push_with_quality` 一樣回傳 `UnsupportedEnvironment`。CI 僅涵蓋 x86-64 和 aarch64。
 
 ## 9. 需要本機資料的測試
 

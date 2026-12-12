@@ -1,5 +1,5 @@
 # soneflow 專案 Roadmap
-> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-11
+> 對照／Pair: [English](ROADMAP.md) · 來源：zh · 同步 2026-12-13
 
 目前狀態（0.5.0）：`soneflow` crate（ISO 532-1:2017 Zwicker 響度，Rust + AVX2／NEON），含批次與串流 API、phon 轉換、C ABI v1 與 Python binding。0.2.0 把公開 Rust API 收窄到 crate 根層與 `soneflow::simd`，並重整內部結構，所有輸出都不變。0.2.1 是維護版，並把 `main_loudness` 裡與輸入無關的因子改成快取；在 round-to-nearest 下輸出不變。0.3.0 讓 aarch64（Linux 與 Apple Silicon）以 checked scalar 路徑運算並進 CI，Python binding 改用 PyO3 0.30。0.4.0 新增 DIN 45692 尖銳度（批次與串流，Rust／C／Python）；aarch64 的批次與串流在合格浮點環境走與 x86-64 相同的 scalar 快路徑，輸出逐位元不變。0.5.0 新增 aarch64 的 NEON 後端（時變濾波器組與非線性衰減，批次與串流；執行期偵測，自動分派）。
 
@@ -29,7 +29,7 @@ soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模�
 - 其他模型（例如 Moore-Glasberg 響度，ISO 532-2）若要做，同樣另開獨立專案。文件中引用標準時寫完整編號，例如「ISO 532-1:2017」。
 - 附加量表放在核心 crate 之外（例如 `soneflow-meters` crate 或面板）。LUFS 與 true peak 可直接沿用現成的 `ebur128` crate，不另行實作。
 - `dsp/`（sosfilt、filtfilt、SIMD filter bank kernel）不綁任何單一標準；它是內部模組，不是對外的共用介面。
-- 批次的尖銳度直接由 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`（完整 240 點比響度）算出（`.sharpness_din()`）。串流的 `StreamFrame` 仍只帶總響度，尖銳度由 `push_with_sharpness_din`／`flush_with_sharpness_din` 另外輸出，每個 frame 一個值；批次與串流都已支援。
+- 批次的尖銳度直接由 `LoudnessStationary` / `LoudnessTimeVarying` 的 `n_specific`（完整 240 點比響度）算出（`.sharpness_din()`）。串流的 `StreamFrame` 仍只帶總響度，尖銳度由 `push_with_sharpness_din`／`flush_with_sharpness_din` 另外輸出，每個 frame 一個值；批次與串流都已支援。Rust 也可用 `push_with_specific_loudness` / `flush_with_specific_loudness` 逐格取得 240 點比響度。
 
 ## 2. 64 軌 VST 插件（即時響度量測）
 
@@ -45,9 +45,8 @@ soneflow 只放 Zwicker 模型的指標：響度與尖銳度。其他聽覺模�
 
 phon 換算已在 0.1.0 完成（`sone2phon`）。面板本身另開專案（2026-11-28 決定）。
 
-- 引擎輸出已含所需資料：`third_octave_levels`（dB SPL/頻帶）、`N(t)`（sone）、`N_specific`（sone/Bark）。
-- 需要補的是 phon 轉換（`sone2phone`：N ≥ 1 → 40 + 10·log2(N)，mosqito utils 有參考）——很小，屆時加進 crate。
-- 面板本體屬 VST/GUI 工作，引擎側只需保證：輸出結構可增量取得（串流 API 一併解決）。
+- Rust 公開介面提供總響度（sone 與 phon）及比響度（sone/Bark），串流可逐格取得。
+- 各頻帶的 `third_octave_levels` 僅在 `internals` 功能下提供。顯示工作由面板專案負責。
 
 ## 4. C-ABI 與 Python 對接
 

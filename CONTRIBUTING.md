@@ -94,7 +94,7 @@ toolchain, Rayon thread count, commit, command, median, and comparison baseline.
 Run Criterion benchmarks individually and do not mix one-thread and multi-thread
 history without clearly labeling it.
 
-## Known limitations of the repository tools
+## Known limitations of the repository tools and tests
 
 - `cargo crap` (the CRAP step of CI's `arch` job) also reports test functions
   that live in product files (`#[cfg(test)]` items and modules). A per-scope

@@ -6,7 +6,7 @@ Rust implementation of ISO 532-1:2017 Zwicker loudness and DIN 45692 sharpness f
 
 - Stationary loudness: `loudness_zwst`
 - Time-varying loudness: `loudness_zwtv`
-- DIN 45692 sharpness in acum (a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1): `sharpness_din_st`, `sharpness_din_tv` and `.sharpness_din()` on a loudness result; in the stream, `ZwtvStream::push_with_sharpness_din` and `ZwtvStream::flush_with_sharpness_din`
+- DIN 45692 sharpness in acum (a DIN 45692 sharpness implementation consistent with MoSQITo 1.2.1): `sharpness_din_st`, `sharpness_din_tv` and `.sharpness_din()` on a loudness result; in the stream, `ZwtvStream::push_with_sharpness_din` and `ZwtvStream::flush_with_sharpness_din` (also `ZwtvStream::push_with_specific_loudness` and `ZwtvStream::flush_with_specific_loudness` for 240 values per frame, Rust only)
 - Input sample rate: 48 kHz only
 - Output units: total loudness in sone and specific loudness in sone/Bark
 - SIMD: runtime dispatch for the time-varying filter bank and nonlinear decay kernels, in batch and in the stream: AVX2+FMA on x86-64 and NEON on aarch64, when supported by the host CPU; scalar otherwise, or when forced with `simd::set_force_scalar(true)`

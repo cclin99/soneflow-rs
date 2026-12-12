@@ -148,6 +148,14 @@ fn analyze(pressure_pa: &[f64]) -> Result<(), soneflow::SoneflowError> {
 }
 ```
 
+**Streaming specific loudness**
+
+Rust only. `push_with_specific_loudness` and `flush_with_specific_loudness` write frames, quality records and DIN sharpness just like the sharpness methods. The last argument, `n_specific: &mut [[f64; 240]]`, receives one row in sone/Bark per frame. For row `k` in this call, let `j = out[k].t_frame_index`. Column `i` follows the batch `bark_axis` in ascending order (0.1 to 24 Bark). `n_specific[k][i]` matches `batch.n_specific[i * frames + j]`, where `frames` counts the entire signal.
+
+A final `FAULT_FALLBACK` quality bit (quality 3) makes `n` a placeholder and all 240 values `+0.0`, including a fault earlier in the output interval or at the tail. `RECOVERING` alone (2) preserves the computed row. Even when `n < 0.1` sone the row can contain positive values. Silence can naturally yield zeros.
+
+The 240 samples have no temporal weighting. Their sum times 0.1 Bark approximates the unweighted total, which the engine integrates by segments. The reported `n` includes temporal weighting. In example signals the sum times 0.1 differed from the unweighted total by up to 4.5%. It reached about ten times `n` at onset, fell far below `n` after the sound stopped and was about 1.2% below `n` for a steady tone after warm-up. These observations give no error bound.
+
 Sharpness (DIN 45692, acum):
 
 ```rust

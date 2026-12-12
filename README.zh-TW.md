@@ -148,6 +148,14 @@ fn analyze(pressure_pa: &[f64]) -> Result<(), soneflow::SoneflowError> {
 }
 ```
 
+**串流比響度**
+
+僅 Rust 提供 `push_with_specific_loudness` 與 `flush_with_specific_loudness`。兩者和尖銳度入口寫出相同的格、品質紀錄及 DIN 尖銳度，最後一個參數 `n_specific: &mut [[f64; 240]]` 每格接收一列比響度（sone/Bark）。 本次呼叫的第 `k` 列對應全域格號 `j = out[k].t_frame_index`。欄號 `i` 依批次 `bark_axis` 由 0.1 排到 24 Bark。`n_specific[k][i]` 對應 `batch.n_specific[i * frames + j]`，其中 `frames` 是整段訊號的總格數。
+
+最終品質帶 `FAULT_FALLBACK`（品質值 3）時，`n` 為佔位零，240 點全寫 `+0.0`，涵蓋同一輸出間隔較早的故障與尾格故障。只有 `RECOVERING`（值 2）仍輸出當格計算值。即使 `n < 0.1` sone 也可能有非零點，靜音則可能自然全零。
+
+240 點未經時間加權。點值加總乘 0.1 Bark 近似引擎分段積分所得的未加權總響度，輸出的 `n` 則經過時間加權。在測試訊號中，這個近似值與未加權總響度最多差 4.5%，起音時約達 `n` 的十倍，停音後遠低於 `n`，穩定純音暖機後約低於 `n` 1.2%。這些觀察值僅供舉例，無誤差上限保證。
+
 尖銳度（DIN 45692，acum）：
 
 ```rust

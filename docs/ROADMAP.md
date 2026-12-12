@@ -1,5 +1,5 @@
 # soneflow project roadmap
-> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-11
+> 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-13
 
 Current state (0.5.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2/NEON) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. 0.4.0 adds DIN 45692 sharpness (batch and streaming, Rust/C/Python); on aarch64, in a qualified floating-point environment, batch and stream take the same scalar fast path as x86-64, and the output does not change, bit for bit. 0.5.0 adds the NEON backend for aarch64 (time-varying filter bank and nonlinear decay, batch and streaming; detected at run time and dispatched automatically).
 
@@ -29,7 +29,7 @@ Add-ons: physical and broadcast meters (what the signal is)
 - Other models (for example Moore-Glasberg loudness, ISO 532-2) would also be separate projects. Documentation names each standard with its full reference, for example "ISO 532-1:2017".
 - Add-on meters live outside the core crates (for example a `soneflow-meters` crate or the panel). LUFS and true peak can reuse the existing `ebur128` crate instead of a new implementation.
 - `dsp/` (sosfilt, filtfilt, SIMD filter bank kernel) is independent of any one standard; it is an internal module, not a shared public interface.
-- Batch sharpness is computed directly from `n_specific` (the full 240-point specific loudness) of `LoudnessStationary` / `LoudnessTimeVarying` (`.sharpness_din()`). The stream's `StreamFrame` still carries total loudness only; sharpness comes as a separate output of `push_with_sharpness_din` / `flush_with_sharpness_din`, one value per frame. Both batch and streaming are supported.
+- Batch sharpness is computed directly from `n_specific` (the full 240-point specific loudness) of `LoudnessStationary` / `LoudnessTimeVarying` (`.sharpness_din()`). The stream's `StreamFrame` still carries total loudness only; sharpness comes as a separate output of `push_with_sharpness_din` / `flush_with_sharpness_din`, one value per frame. Both batch and streaming are supported. Rust callers can also request 240 specific-loudness values per frame with `push_with_specific_loudness` / `flush_with_specific_loudness`.
 
 ## 2. 64-track VST plug-in (real-time loudness metering)
 
@@ -45,9 +45,8 @@ The streaming API this section asks for shipped in 0.1.0 (`ZwtvStream`). The plu
 
 The phon conversion shipped in 0.1.0 (`sone2phon`). The panel itself is a separate project (decided 2026-11-28).
 
-- The engine output already contains the required data: `third_octave_levels` (dB SPL per band), `N(t)` (sone), `N_specific` (sone/Bark).
-- What is missing is the phon conversion (`sone2phone`: N ≥ 1 → 40 + 10·log2(N); mosqito utils has a reference). It is tiny and will be added to the crate at that time.
-- The panel itself is VST/GUI work. The engine side only has to guarantee that the output structure can be obtained incrementally (solved together with the streaming API).
+- Public Rust results provide total loudness in sone and phon and specific loudness in sone/Bark. The stream can return these incrementally.
+- Per-band `third_octave_levels` is available only with the `internals` feature. The panel project handles the display.
 
 ## 4. C-ABI and Python bindings
 

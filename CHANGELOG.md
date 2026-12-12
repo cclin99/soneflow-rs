@@ -8,6 +8,12 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+### Added
+
+- Rust streams can return all 240 specific-loudness samples (sone/Bark)
+  alongside each frame, quality record and DIN sharpness value with
+  `ZwtvStream::push_with_specific_loudness` and `ZwtvStream::flush_with_specific_loudness`.
+
 ## 0.5.0 - 2026-12-11
 
 A NEON backend for aarch64 (Linux, and macOS on Apple Silicon). Because of
