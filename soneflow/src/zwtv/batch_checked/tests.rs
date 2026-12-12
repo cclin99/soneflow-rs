@@ -281,158 +281,10 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
         .collect();
 
-    let backends = fast_path_backends();
-
-    for &use_simd in backends {
+    for &use_simd in fast_path_backends() {
         let expected_units = if use_simd { 7 } else { 28 };
-
-        // 1. Qualified workers: RN(0,0) and RN(1,1), with and without sticky IE=1
-        for wcsr in [
-            FpEnv::DEFAULT,
-            FpEnv::DEFAULT.sticky_invalid(),
-            FpEnv::FLUSH,
-            FpEnv::FLUSH.sticky_invalid(),
-        ] {
-            let sink = Arc::new(test_counters::Sink::default());
-            let s_worker = Arc::clone(&sink);
-            let pool = rayon::ThreadPoolBuilder::new()
-                .num_threads(1)
-                .start_handler(move |_| {
-                    wcsr.set();
-                    test_counters::attach_thread(Some(Arc::clone(&s_worker)));
-                })
-                .build()
-                .unwrap();
-            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
-            assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
-            let c = sink.snapshot();
-            if use_simd {
-                assert_eq!(c.simd_qualified, expected_units, "wcsr={wcsr:#06x}");
-                assert_eq!(c.simd_unqualified, 0, "wcsr={wcsr:#06x}");
-            } else {
-                assert_eq!(c.scalar_qualified, expected_units, "wcsr={wcsr:#06x}");
-                assert_eq!(c.scalar_unqualified, 0, "wcsr={wcsr:#06x}");
-            }
-        }
-
-        // 2. Unqualified workers: RZ, RD, RU, FTZ=1/DAZ=0, FTZ=0/DAZ=1, OM unmasked (0x1b80)
-        let unqualified = [
-            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
-            Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
-            Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
-            Some(FpEnv::UNQUALIFIED_FLUSH),
-            Some(FpEnv::UNQUALIFIED_NO_FLUSH),
-            FpEnv::DEFAULT.trap_enabled(),
-        ];
-        for wcsr in unqualified.into_iter().flatten() {
-            let sink = Arc::new(test_counters::Sink::default());
-            let s_worker = Arc::clone(&sink);
-            let pool = rayon::ThreadPoolBuilder::new()
-                .num_threads(1)
-                .start_handler(move |_| {
-                    wcsr.set();
-                    test_counters::attach_thread(Some(Arc::clone(&s_worker)));
-                })
-                .build()
-                .unwrap();
-            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
-            assert!(
-                res.is_ok(),
-                "unqualified worker {wcsr:#06x} failed: {res:?}"
-            );
-            let c = sink.snapshot();
-            if use_simd {
-                assert_eq!(c.simd_qualified, 0, "wcsr={wcsr:#06x}");
-                assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
-            } else {
-                assert_eq!(c.scalar_qualified, 0, "wcsr={wcsr:#06x}");
-                assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
-            }
-        }
-
-        // 3. Mixed worker pool (2 threads: thread 0 qualified 0x1f80, thread 1 unqualified 0x9f80).
-        // Bind each worker thread to its own Sink, guarantee both workers execute units,
-        // and assert worker 0 runs fast path exclusively while worker 1 runs R's checked loop.
-        {
-            let sink_q = Arc::new(test_counters::Sink::default());
-            let sink_u = Arc::new(test_counters::Sink::default());
-            let sq = Arc::clone(&sink_q);
-            let su = Arc::clone(&sink_u);
-            let tid = std::sync::atomic::AtomicUsize::new(0);
-            let pool = rayon::ThreadPoolBuilder::new()
-                .num_threads(2)
-                .start_handler(move |_| {
-                    let id = tid.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-                    if id == 0 {
-                        FpEnv::DEFAULT.set();
-                        test_counters::attach_thread(Some(Arc::clone(&sq)));
-                    } else {
-                        FpEnv::UNQUALIFIED_FLUSH.set();
-                        test_counters::attach_thread(Some(Arc::clone(&su)));
-                    }
-                })
-                .build()
-                .unwrap();
-
-            let mut calls = 0usize;
-            let (mut q_ran, mut u_ran) = (0usize, 0usize);
-            for _ in 0..64 {
-                let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
-                assert!(res.is_ok(), "mixed worker pool failed: {res:?}");
-                calls += 1;
-                let cq = sink_q.snapshot();
-                let cu = sink_u.snapshot();
-                let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_simd {
-                    (
-                        cq.simd_qualified,
-                        cq.simd_unqualified,
-                        cq.simd_fast_blocks,
-                        cu.simd_qualified,
-                        cu.simd_unqualified,
-                        cu.simd_fast_blocks,
-                    )
-                } else {
-                    (
-                        cq.scalar_qualified,
-                        cq.scalar_unqualified,
-                        cq.scalar_fast_blocks,
-                        cu.scalar_qualified,
-                        cu.scalar_unqualified,
-                        cu.scalar_fast_blocks,
-                    )
-                };
-                assert_eq!(
-                    q_unqual, 0,
-                    "qualified worker (0x1f80) must never fall back to R (simd={use_simd})"
-                );
-                assert_eq!(
-                    q_fast, q_qual,
-                    "qualified worker (0x1f80) must execute fast path for every unit (simd={use_simd})"
-                );
-                assert_eq!(
-                    u_qual, 0,
-                    "unqualified worker (0x9f80) must never take fast path (simd={use_simd})"
-                );
-                assert_eq!(
-                    u_fast, 0,
-                    "unqualified worker (0x9f80) must execute R checked loop exclusively (simd={use_simd})"
-                );
-                assert_eq!(
-                    q_qual + u_unqual,
-                    expected_units * calls,
-                    "total dispatched units mismatch (simd={use_simd})"
-                );
-                q_ran = q_qual;
-                u_ran = u_unqual;
-                if q_ran > 0 && u_ran > 0 {
-                    break;
-                }
-            }
-            assert!(
-                q_ran > 0 && u_ran > 0,
-                "both workers must execute units in mixed pool (simd={use_simd}, q_ran={q_ran}, u_ran={u_ran}, calls={calls})"
-            );
-        }
+        check_single_workers(&sig, use_simd, expected_units);
+        check_mixed_workers(&sig, use_simd, expected_units);
     }
 
     // 4. Existing R usage & caller environment rejections happen BEFORE worker dispatch (0 units)
@@ -460,6 +312,152 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
     ));
     test_counters::attach_thread(prev);
     assert_eq!(sink.snapshot(), test_counters::TolDispatchCounts::default());
+}
+
+fn check_single_workers(sig: &[f64], use_simd: bool, expected_units: usize) {
+    use std::sync::Arc;
+    // 1. Qualified workers: RN(0,0) and RN(1,1), with and without sticky IE=1
+    for wcsr in [
+        FpEnv::DEFAULT,
+        FpEnv::DEFAULT.sticky_invalid(),
+        FpEnv::FLUSH,
+        FpEnv::FLUSH.sticky_invalid(),
+    ] {
+        let sink = Arc::new(test_counters::Sink::default());
+        let s_worker = Arc::clone(&sink);
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(1)
+            .start_handler(move |_| {
+                wcsr.set();
+                test_counters::attach_thread(Some(Arc::clone(&s_worker)));
+            })
+            .build()
+            .unwrap();
+        let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_simd));
+        assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
+        let c = sink.snapshot();
+        if use_simd {
+            assert_eq!(c.simd_qualified, expected_units, "wcsr={wcsr:#06x}");
+            assert_eq!(c.simd_unqualified, 0, "wcsr={wcsr:#06x}");
+        } else {
+            assert_eq!(c.scalar_qualified, expected_units, "wcsr={wcsr:#06x}");
+            assert_eq!(c.scalar_unqualified, 0, "wcsr={wcsr:#06x}");
+        }
+    }
+
+    // 2. Unqualified workers: RZ, RD, RU, FTZ=1/DAZ=0, FTZ=0/DAZ=1, OM unmasked (0x1b80)
+    let unqualified = [
+        Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+        Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
+        Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
+        Some(FpEnv::UNQUALIFIED_FLUSH),
+        Some(FpEnv::UNQUALIFIED_NO_FLUSH),
+        FpEnv::DEFAULT.trap_enabled(),
+    ];
+    for wcsr in unqualified.into_iter().flatten() {
+        let sink = Arc::new(test_counters::Sink::default());
+        let s_worker = Arc::clone(&sink);
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(1)
+            .start_handler(move |_| {
+                wcsr.set();
+                test_counters::attach_thread(Some(Arc::clone(&s_worker)));
+            })
+            .build()
+            .unwrap();
+        let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_simd));
+        assert!(
+            res.is_ok(),
+            "unqualified worker {wcsr:#06x} failed: {res:?}"
+        );
+        let c = sink.snapshot();
+        if use_simd {
+            assert_eq!(c.simd_qualified, 0, "wcsr={wcsr:#06x}");
+            assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
+        } else {
+            assert_eq!(c.scalar_qualified, 0, "wcsr={wcsr:#06x}");
+            assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
+        }
+    }
+}
+
+// 3. Mixed worker pool. A sequence of install calls can all run on the
+// same worker. Broadcast starts one real parallel dispatch per worker,
+// retaining work stealing and checking both workers' actual unit counts.
+fn check_mixed_workers(sig: &[f64], use_simd: bool, expected_units: usize) {
+    use std::sync::Arc;
+    let sink_q = Arc::new(test_counters::Sink::default());
+    let sink_u = Arc::new(test_counters::Sink::default());
+    let sq = Arc::clone(&sink_q);
+    let su = Arc::clone(&sink_u);
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(2)
+        .start_handler(move |id| {
+            if id == 0 {
+                FpEnv::DEFAULT.set();
+                test_counters::attach_thread(Some(Arc::clone(&sq)));
+            } else {
+                FpEnv::UNQUALIFIED_FLUSH.set();
+                test_counters::attach_thread(Some(Arc::clone(&su)));
+            }
+        })
+        .build()
+        .unwrap();
+
+    let results = pool.broadcast(|_| levels_with_backend(sig, ParMode::Rayon, use_simd));
+    let calls = results.len();
+    assert_eq!(calls, 2);
+    for res in results {
+        assert!(res.is_ok(), "mixed worker pool failed: {res:?}");
+    }
+    let cq = sink_q.snapshot();
+    let cu = sink_u.snapshot();
+    let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_simd {
+        (
+            cq.simd_qualified,
+            cq.simd_unqualified,
+            cq.simd_fast_blocks,
+            cu.simd_qualified,
+            cu.simd_unqualified,
+            cu.simd_fast_blocks,
+        )
+    } else {
+        (
+            cq.scalar_qualified,
+            cq.scalar_unqualified,
+            cq.scalar_fast_blocks,
+            cu.scalar_qualified,
+            cu.scalar_unqualified,
+            cu.scalar_fast_blocks,
+        )
+    };
+    assert_eq!(
+        q_unqual, 0,
+        "qualified worker (0x1f80) must never fall back to R (simd={use_simd})"
+    );
+    assert_eq!(
+        q_fast, q_qual,
+        "qualified worker (0x1f80) must execute fast path for every unit (simd={use_simd})"
+    );
+    assert_eq!(
+        u_qual, 0,
+        "unqualified worker (0x9f80) must never take fast path (simd={use_simd})"
+    );
+    assert_eq!(
+        u_fast, 0,
+        "unqualified worker (0x9f80) must execute R checked loop exclusively (simd={use_simd})"
+    );
+    assert_eq!(
+        q_qual + u_unqual,
+        expected_units * calls,
+        "total dispatched units mismatch (simd={use_simd})"
+    );
+
+    let (q_ran, u_ran) = (q_qual, u_unqual);
+    assert!(
+                q_ran > 0 && u_ran > 0,
+                "both workers must execute units in mixed pool (simd={use_simd}, q_ran={q_ran}, u_ran={u_ran}, calls={calls})"
+            );
 }
 
 #[test]
