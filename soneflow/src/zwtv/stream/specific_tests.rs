@@ -115,27 +115,15 @@ fn call(z: &mut ZwtvStream, x: Option<&[f64]>, mode: usize, run: &mut Run) {
         if mode >= 1 {
             assert_eq!((p.q.session_id, p.q.t_frame_index), (session, tick / 4));
         }
-        let fallback = p.q.quality_bits & 1 != 0;
-        if mode >= 1 && !ok {
-            assert!(fallback);
-        }
-        if mode >= 2 && reached {
+        let calculated = if mode >= 2 && reached {
             expected += 1;
             let (sid, i, row) = events.next().unwrap();
             assert_eq!((*sid, *i), (session, tick));
-            if fallback && ok && row.iter().any(|v| *v > 0.) {
-                run.computed_fallback += 1;
-            }
-            if mode == 3 && !fallback {
-                assert_eq!(p.row, row.map(f64::to_bits));
-            }
-        } else if fallback {
-            run.skipped_fallback += 1;
-        }
-        if mode == 3 && fallback {
-            assert_eq!(p.row, [0; 240]);
-            assert_eq!(p.q.quality_bits, 3);
-        }
+            Some(row)
+        } else {
+            None
+        };
+        check_row(run, &p, mode, ok, calculated);
         run.points.push(p);
         k += 1;
     }
@@ -144,6 +132,27 @@ fn call(z: &mut ZwtvStream, x: Option<&[f64]>, mode: usize, run: &mut Run) {
     assert_eq!(log::spec_calcs(), expected);
     run.calls.push((n, z.diagnostics()));
 }
+fn check_row(run: &mut Run, p: &Point, mode: usize, ok: bool, calculated: Option<&Row>) {
+    let fallback = p.q.quality_bits & 1 != 0;
+    if mode >= 1 && !ok {
+        assert!(fallback);
+    }
+    if let Some(row) = calculated {
+        if fallback && ok && row.iter().any(|v| *v > 0.) {
+            run.computed_fallback += 1;
+        }
+        if mode == 3 && !fallback {
+            assert_eq!(p.row, row.map(f64::to_bits));
+        }
+    } else if fallback {
+        run.skipped_fallback += 1;
+    }
+    if mode == 3 && fallback {
+        assert_eq!(p.row, [0; 240]);
+        assert_eq!(p.q.quality_bits, 3);
+    }
+}
+
 fn event(stage: u32, sample: usize, value: f64) -> StreamHookEvent {
     StreamHookEvent {
         public_call_id: 0,
@@ -364,65 +373,7 @@ fn t2_atomic_checks() {
             Some(&[0.1][..]),
             None,
         ] {
-            let cap = x.map_or(1, |a| ZwtvStream::max_frames_for_chunk(a.len()));
-            for i in 0..4 {
-                for multiple in [false, true] {
-                    rn.set();
-                    let mut z = primed(simd);
-                    let mut sizes = [cap; 4];
-                    sizes[i] -= 1;
-                    if multiple {
-                        sizes[i..].fill(cap - 1);
-                        down.set();
-                    }
-                    reject(
-                        &mut z,
-                        x,
-                        sizes,
-                        if i == 1 {
-                            QualityCapacity
-                        } else {
-                            OutputCapacity
-                        },
-                    );
-                    rn.set();
-                    retry(&mut z, x, simd);
-                }
-            }
-            for (creation, call_bad) in [(false, true), (true, false), (true, true)] {
-                rn.set();
-                let mut z = if creation {
-                    down.set();
-                    ZwtvStream::with_backend(FieldType::Free, simd)
-                } else {
-                    primed(simd)
-                };
-                if call_bad {
-                    down.set();
-                } else {
-                    rn.set();
-                }
-                reject(&mut z, x, [cap; 4], UnsupportedRoundingMode { creation });
-                rn.set();
-                if !creation {
-                    retry(&mut z, x, simd);
-                }
-            }
-            rn.set();
-            let mut z = primed(simd);
-            *z.emitter.emitted_internal_mut() = u64::MAX;
-            reject(&mut z, x, [0; 4], TimelineExhausted);
-            z.flushed = true;
-            reject(
-                &mut z,
-                x,
-                [0; 4],
-                if x.is_some() {
-                    AfterFlush
-                } else {
-                    TimelineExhausted
-                },
-            );
+            check_rejections(simd, x);
         }
         rn.set();
         let mut z = ZwtvStream::with_backend(FieldType::Free, simd);
@@ -652,4 +603,69 @@ fn finite(r: &Run) {
             .iter()
             .all(|v| v.is_finite() && *v >= 0.));
     }
+}
+
+fn check_rejections(simd: bool, x: Option<&[f64]>) {
+    use StreamUsageError::*;
+    let rn = FpEnv::DEFAULT;
+    let down = rn.rounding(Rounding::Down);
+    let cap = x.map_or(1, |a| ZwtvStream::max_frames_for_chunk(a.len()));
+    for i in 0..4 {
+        for multiple in [false, true] {
+            rn.set();
+            let mut z = primed(simd);
+            let mut sizes = [cap; 4];
+            sizes[i] -= 1;
+            if multiple {
+                sizes[i..].fill(cap - 1);
+                down.set();
+            }
+            reject(
+                &mut z,
+                x,
+                sizes,
+                if i == 1 {
+                    QualityCapacity
+                } else {
+                    OutputCapacity
+                },
+            );
+            rn.set();
+            retry(&mut z, x, simd);
+        }
+    }
+    for (creation, call_bad) in [(false, true), (true, false), (true, true)] {
+        rn.set();
+        let mut z = if creation {
+            down.set();
+            ZwtvStream::with_backend(FieldType::Free, simd)
+        } else {
+            primed(simd)
+        };
+        if call_bad {
+            down.set();
+        } else {
+            rn.set();
+        }
+        reject(&mut z, x, [cap; 4], UnsupportedRoundingMode { creation });
+        rn.set();
+        if !creation {
+            retry(&mut z, x, simd);
+        }
+    }
+    rn.set();
+    let mut z = primed(simd);
+    *z.emitter.emitted_internal_mut() = u64::MAX;
+    reject(&mut z, x, [0; 4], TimelineExhausted);
+    z.flushed = true;
+    reject(
+        &mut z,
+        x,
+        [0; 4],
+        if x.is_some() {
+            AfterFlush
+        } else {
+            TimelineExhausted
+        },
+    );
 }

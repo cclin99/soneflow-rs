@@ -1,7 +1,8 @@
 //! Held lookahead, checked DSP emission, and per-frame diagnostic coverage.
-use super::diagnostics::{DiagnosticState, FrameQualityV1, Incident};
+use super::diagnostics::{DiagnosticState, Incident};
 use super::frame::{FrameFlags, StreamFrame, N_WARMUP_FRAMES};
 use super::nl_stage::NlStage;
+use super::sink::{write_specific, Outputs};
 use crate::core::calc_slopes::{calc_slopes_into, calc_slopes_n_only};
 use crate::core::main_loudness::main_loudness_clamped;
 use crate::core::sharpness::sharpness_din;
@@ -194,9 +195,7 @@ impl FrameEmitter {
         levels: [f64; 28],
         sample: u64,
         transaction: &mut bool,
-        out: &mut [StreamFrame],
-        quality: Option<&mut [FrameQualityV1]>,
-        sharpness: Option<&mut [f64]>,
+        outputs: Outputs<'_>,
     ) -> usize {
         let mut current = CoreSlot {
             values: [0.0; 21],
@@ -228,16 +227,7 @@ impl FrameEmitter {
             current.values = [0.0; 21];
         }
         let written = match self.held_core.take() {
-            Some(held) => self.emit(
-                held,
-                &mut current,
-                true,
-                sample,
-                transaction,
-                out,
-                quality,
-                sharpness,
-            ),
+            Some(held) => self.emit(held, &mut current, true, sample, transaction, outputs),
             None => 0,
         };
         self.held_core = Some(current);
@@ -287,9 +277,7 @@ impl FrameEmitter {
         levels: [f64; 28],
         sample: u64,
         due: DownstreamDue,
-        out: &mut [StreamFrame],
-        quality: Option<&mut [FrameQualityV1]>,
-        sharpness: Option<&mut [f64]>,
+        outputs: Outputs<'_>,
     ) -> D0Emit {
         #[cfg(test)]
         super::test_stream_hooks::record_d0_on_levels();
@@ -299,15 +287,7 @@ impl FrameEmitter {
             self.check_due_d0(sample, due, &mut current, &mut transaction);
         }
         let written = match self.held_core.take() {
-            Some(held) => self.emit_d0(
-                held,
-                &mut current,
-                sample,
-                &mut transaction,
-                out,
-                quality,
-                sharpness,
-            ),
+            Some(held) => self.emit_d0(held, &mut current, sample, &mut transaction, outputs),
             None => 0,
         };
         self.held_core = Some(current);
@@ -368,9 +348,7 @@ impl FrameEmitter {
         &mut self,
         sample: u64,
         transaction: &mut bool,
-        out: &mut [StreamFrame],
-        quality: Option<&mut [FrameQualityV1]>,
-        sharpness: Option<&mut [f64]>,
+        outputs: Outputs<'_>,
     ) -> usize {
         if let Err(fault) = self.validate_numeric() {
             self.fault(sample, fault, transaction);
@@ -380,16 +358,7 @@ impl FrameEmitter {
             tainted: false,
         };
         match self.held_core.take() {
-            Some(held) => self.emit(
-                held,
-                &mut next,
-                false,
-                sample,
-                transaction,
-                out,
-                quality,
-                sharpness,
-            ),
+            Some(held) => self.emit(held, &mut next, false, sample, transaction, outputs),
             None => 0,
         }
     }
@@ -459,20 +428,17 @@ impl FrameEmitter {
         self.tw.advance(total)
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn emit_d0(
         &mut self,
         held: CoreSlot,
         next: &mut CoreSlot,
         sample: u64,
         transaction: &mut bool,
-        out: &mut [StreamFrame],
-        quality: Option<&mut [FrameQualityV1]>,
-        sharpness: Option<&mut [f64]>,
+        outputs: Outputs<'_>,
     ) -> usize {
         let _ = sample;
         let tainted = held.tainted || next.tainted;
-        let with_spec = self.wants_spec(sharpness.is_some());
+        let with_spec = self.wants_spec(outputs.sharpness.is_some());
         let n = if tainted {
             0.0
         } else {
@@ -485,40 +451,7 @@ impl FrameEmitter {
             !tainted,
             !tainted,
         );
-        let internal = self.emitted_internal;
-        self.emitted_internal += 1;
-        let through = internal + 1;
-        self.diagnostics
-            .emission_quality(internal, through, !*transaction, tainted);
-        if !internal.is_multiple_of(OUT_DECIM as u64) {
-            return 0;
-        }
-        let index = internal / OUT_DECIM as u64;
-        let mut flags = self.pending.take();
-        if index < N_WARMUP_FRAMES {
-            flags.insert(FrameFlags::WARMUP);
-        }
-        let record = self.diagnostics.take_frame_quality(
-            index,
-            internal.saturating_sub(OUT_DECIM as u64 - 1),
-            through,
-        );
-        let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
-        let n_visible = if fallback { 0.0 } else { n };
-        out[0] = StreamFrame {
-            t_frame_index: index,
-            n: n_visible,
-            n_phon: if fallback { 0.0 } else { sone2phon(n) },
-            flags,
-            _reserved: 0,
-        };
-        if let Some(quality) = quality {
-            quality[0] = record;
-        }
-        if let Some(sharpness) = sharpness {
-            sharpness[0] = self.frame_sharpness(n_visible);
-        }
-        1
+        self.commit_tick(true, *transaction, tainted, n, outputs)
     }
 
     fn calculate(
@@ -546,7 +479,6 @@ impl FrameEmitter {
         Ok(n)
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn emit(
         &mut self,
         held: CoreSlot,
@@ -554,14 +486,12 @@ impl FrameEmitter {
         real_successor: bool,
         sample: u64,
         transaction: &mut bool,
-        out: &mut [StreamFrame],
-        quality: Option<&mut [FrameQualityV1]>,
-        sharpness: Option<&mut [f64]>,
+        outputs: Outputs<'_>,
     ) -> usize {
         let mut tainted = held.tainted || next.tainted;
         #[cfg(test)]
         let mut reached = !tainted;
-        let with_spec = self.wants_spec(sharpness.is_some());
+        let with_spec = self.wants_spec(outputs.sharpness.is_some());
         let n = if tainted {
             0.0
         } else {
@@ -587,18 +517,40 @@ impl FrameEmitter {
             reached,
             !tainted,
         );
+        self.commit_tick(real_successor, *transaction, tainted, n, outputs)
+    }
+    #[inline(always)]
+    fn commit_tick(
+        &mut self,
+        real_successor: bool,
+        transaction: bool,
+        tainted: bool,
+        n: f64,
+        outputs: Outputs<'_>,
+    ) -> usize {
         let internal = self.emitted_internal;
         self.emitted_internal += 1;
         let through = internal + u64::from(real_successor);
         self.diagnostics.emission_quality(
             internal,
             through,
-            real_successor && !*transaction,
+            real_successor && !transaction,
             tainted,
         );
         if !internal.is_multiple_of(OUT_DECIM as u64) {
             return 0;
         }
+        self.write_frame(internal, through, n, outputs);
+        1
+    }
+
+    #[inline(always)]
+    fn write_frame(&mut self, internal: u64, through: u64, n: f64, outputs: Outputs<'_>) {
+        let Outputs {
+            out,
+            quality,
+            sharpness,
+        } = outputs;
         let index = internal / OUT_DECIM as u64;
         let mut flags = self.pending.take();
         if index < N_WARMUP_FRAMES {
@@ -625,9 +577,11 @@ impl FrameEmitter {
             quality[0] = record;
         }
         if let Some(sharpness) = sharpness {
-            sharpness[0] = self.frame_sharpness(n_visible);
+            sharpness.values[0] = self.frame_sharpness(n_visible);
+            if let Some(rows) = sharpness.specific {
+                write_specific(&mut rows[0], &self.spec, record);
+            }
         }
-        1
     }
 }
 

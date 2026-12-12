@@ -138,89 +138,15 @@ fn check(backend: &str, name: &str, x: &[f64], field: FieldType, tail: usize) {
                 new.reset();
                 old.reset();
             }
-            let (mut pos, mut j, mut errors, mut low) = (0, 0, 0, false);
-            for n in 0.. {
-                let len = if step == 0 {
-                    [1, 0, 337, 98, 1024][n % 5]
-                } else {
-                    step
-                };
-                let end = (pos + len).min(x.len());
-                let flushing = pos == x.len();
-                let cap = ZwtvStream::max_frames_for_chunk(end - pos);
-                let mut f = vec![sentinel_frame(); cap];
-                let mut q = vec![sentinel_quality(); cap];
-                let mut h = vec![SENTINEL; cap];
-                let mut rows = vec![[SENTINEL; 240]; cap];
-                let (mut g, mut r, mut u) = (f.clone(), q.clone(), h.clone());
-                let (count, other) = if flushing {
-                    (
-                        new.flush_with_specific_loudness(&mut f, &mut q, &mut h, &mut rows),
-                        old.flush_with_sharpness_din(&mut g, &mut r, &mut u),
-                    )
-                } else {
-                    (
-                        new.push_with_specific_loudness(
-                            &x[pos..end],
-                            &mut f,
-                            &mut q,
-                            &mut h,
-                            &mut rows,
-                        ),
-                        old.push_with_sharpness_din(&x[pos..end], &mut g, &mut r, &mut u),
-                    )
-                };
-                let count = count.unwrap();
-                assert_eq!(other, Ok(count));
-                assert_eq!(new.diagnostics(), old.diagnostics());
-                for k in 0..count {
-                    assert_eq!(f[k].t_frame_index, j as u64);
-                    assert_eq!(frame_bits(&f[k]), frame_bits(&g[k]));
-                    assert_eq!(q[k], r[k]);
-                    assert_eq!(q[k].session_id, session);
-                    assert_eq!(h[k].to_bits(), u[k].to_bits());
-                    let nonzero = rows[k].iter().any(|&v| v > 0.);
-                    low |= f[k].n < 0.1 && nonzero;
-                    if flushing {
-                        assert!(nonzero);
-                        assert_eq!(j, total - 1);
-                    }
-                    for (i, v) in rows[k].iter().enumerate() {
-                        errors +=
-                            usize::from(v.to_bits() != batch.n_specific[i * total + j].to_bits());
-                    }
-                    j += 1;
-                }
-                for k in count..cap {
-                    assert_eq!(frame_bits(&f[k]), frame_bits(&sentinel_frame()));
-                    assert_eq!(q[k], sentinel_quality());
-                    assert_eq!(h[k].to_bits(), SENTINEL.to_bits());
-                    assert!(rows[k].iter().all(|v| v.to_bits() == SENTINEL.to_bits()));
-                }
-                if flushing {
-                    assert_eq!(count, tail);
-                    f.fill(sentinel_frame());
-                    q.fill(sentinel_quality());
-                    h.fill(SENTINEL);
-                    rows.fill([SENTINEL; 240]);
-                    assert_eq!(
-                        new.flush_with_specific_loudness(&mut f, &mut q, &mut h, &mut rows),
-                        Ok(0)
-                    );
-                    assert_eq!(old.flush_with_sharpness_din(&mut g, &mut r, &mut u), Ok(0));
-                    assert_eq!(new.diagnostics(), old.diagnostics());
-                    assert!(f
-                        .iter()
-                        .all(|v| frame_bits(v) == frame_bits(&sentinel_frame())));
-                    assert!(q.iter().all(|v| *v == sentinel_quality()));
-                    assert!(h
-                        .iter()
-                        .chain(rows.as_flattened())
-                        .all(|v| v.to_bits() == SENTINEL.to_bits()));
-                    break;
-                }
-                pos = end;
-            }
+            let (j, errors, low) = check_session(
+                &mut new,
+                &mut old,
+                x,
+                step,
+                session,
+                tail,
+                &batch.n_specific,
+            );
             println!("{backend} {field:?} {name} len={} step={step} session={session} frames={j} tail={tail} mismatches={errors}",x.len());
             assert_eq!((j, errors), (total, 0));
             if name == "20dB" {
@@ -228,4 +154,105 @@ fn check(backend: &str, name: &str, x: &[f64], field: FieldType, tail: usize) {
             }
         }
     }
+}
+
+fn check_session(
+    new: &mut ZwtvStream,
+    old: &mut ZwtvStream,
+    x: &[f64],
+    step: usize,
+    session: u64,
+    tail: usize,
+    specific: &[f64],
+) -> (usize, usize, bool) {
+    let total = zwtv_out_frames(x.len());
+    let (mut pos, mut j, mut errors, mut low) = (0, 0, 0, false);
+    for n in 0.. {
+        let len = if step == 0 {
+            [1, 0, 337, 98, 1024][n % 5]
+        } else {
+            step
+        };
+        let end = (pos + len).min(x.len());
+        let flushing = pos == x.len();
+        let cap = ZwtvStream::max_frames_for_chunk(end - pos);
+        let mut f = vec![sentinel_frame(); cap];
+        let mut q = vec![sentinel_quality(); cap];
+        let mut h = vec![SENTINEL; cap];
+        let mut rows = vec![[SENTINEL; 240]; cap];
+        let (mut g, mut r, mut u) = (f.clone(), q.clone(), h.clone());
+        let (count, other) = if flushing {
+            (
+                new.flush_with_specific_loudness(&mut f, &mut q, &mut h, &mut rows),
+                old.flush_with_sharpness_din(&mut g, &mut r, &mut u),
+            )
+        } else {
+            (
+                new.push_with_specific_loudness(&x[pos..end], &mut f, &mut q, &mut h, &mut rows),
+                old.push_with_sharpness_din(&x[pos..end], &mut g, &mut r, &mut u),
+            )
+        };
+        let count = count.unwrap();
+        assert_eq!(other, Ok(count));
+        assert_eq!(new.diagnostics(), old.diagnostics());
+        for k in 0..count {
+            assert_eq!(f[k].t_frame_index, j as u64);
+            assert_eq!(frame_bits(&f[k]), frame_bits(&g[k]));
+            assert_eq!(q[k], r[k]);
+            assert_eq!(q[k].session_id, session);
+            assert_eq!(h[k].to_bits(), u[k].to_bits());
+            let nonzero = rows[k].iter().any(|&v| v > 0.);
+            low |= f[k].n < 0.1 && nonzero;
+            if flushing {
+                assert!(nonzero);
+                assert_eq!(j, total - 1);
+            }
+            for (i, v) in rows[k].iter().enumerate() {
+                errors += usize::from(v.to_bits() != specific[i * total + j].to_bits());
+            }
+            j += 1;
+        }
+        for k in count..cap {
+            assert_eq!(frame_bits(&f[k]), frame_bits(&sentinel_frame()));
+            assert_eq!(q[k], sentinel_quality());
+            assert_eq!(h[k].to_bits(), SENTINEL.to_bits());
+            assert!(rows[k].iter().all(|v| v.to_bits() == SENTINEL.to_bits()));
+        }
+        if flushing {
+            assert_eq!(count, tail);
+
+            check_repeat(new, old, &mut f, &mut q, &mut h, &mut rows);
+            break;
+        }
+        pos = end;
+    }
+
+    (j, errors, low)
+}
+fn check_repeat(
+    new: &mut ZwtvStream,
+    old: &mut ZwtvStream,
+    f: &mut [StreamFrame],
+    q: &mut [FrameQualityV1],
+    h: &mut [f64],
+    rows: &mut [[f64; 240]],
+) {
+    let mut g = f.to_vec();
+    let mut r = q.to_vec();
+    let mut u = h.to_vec();
+    f.fill(sentinel_frame());
+    q.fill(sentinel_quality());
+    h.fill(SENTINEL);
+    rows.fill([SENTINEL; 240]);
+    assert_eq!(new.flush_with_specific_loudness(f, q, h, rows), Ok(0));
+    assert_eq!(old.flush_with_sharpness_din(&mut g, &mut r, &mut u), Ok(0));
+    assert_eq!(new.diagnostics(), old.diagnostics());
+    assert!(f
+        .iter()
+        .all(|v| frame_bits(v) == frame_bits(&sentinel_frame())));
+    assert!(q.iter().all(|v| *v == sentinel_quality()));
+    assert!(h
+        .iter()
+        .chain(rows.as_flattened())
+        .all(|v| v.to_bits() == SENTINEL.to_bits()));
 }

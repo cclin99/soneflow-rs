@@ -161,14 +161,11 @@ impl super::ZwtvStream {
             if emission.nonfinite_since_prev {
                 self.emitter.raise(FrameFlags::NONFINITE_INPUT);
             }
-            let (out, quality, sharpness) = sink.rest();
             let emitted = self.emitter.on_levels_d0(
                 emission.levels,
                 emission.sample_ordinal,
                 *due,
-                out,
-                quality,
-                sharpness,
+                sink.rest(),
             );
             *due = DownstreamDue::NONE;
             sink.written += emitted.written;

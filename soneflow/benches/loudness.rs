@@ -201,11 +201,87 @@ fn bench_stream_push_sharpness(c: &mut Criterion) {
     group.finish();
 }
 
+fn bench_stream_push_specific(c: &mut Criterion) {
+    let signal = bench_signal();
+    let mut group = c.benchmark_group("stream_push_specific_10s_480chunk");
+    group.sample_size(10);
+    group.measurement_time(Duration::from_secs(6));
+    group.bench_function("scalar", |b| {
+        simd::set_force_scalar(true);
+        let mut n_specific = vec![[0.; 240]; ZwtvStream::max_frames_for_chunk(480)];
+        b.iter(|| {
+            let mut stream = ZwtvStream::new(FieldType::Free);
+            let mut out = [StreamFrame::default(); 64];
+            let mut quality = [soneflow::FrameQualityV1::default(); 64];
+            let mut sharpness = [0.0f64; 64];
+            for chunk in signal.chunks(480) {
+                let written = stream
+                    .push_with_specific_loudness(
+                        black_box(chunk),
+                        &mut out,
+                        &mut quality,
+                        &mut sharpness,
+                        &mut n_specific,
+                    )
+                    .expect("benchmark chunk is a valid specific loudness push");
+                black_box(written);
+            }
+            black_box(
+                stream
+                    .flush_with_specific_loudness(
+                        &mut out,
+                        &mut quality,
+                        &mut sharpness,
+                        &mut n_specific,
+                    )
+                    .expect("benchmark flush is a valid specific loudness flush"),
+            );
+            black_box(&n_specific);
+        })
+    });
+    simd::set_force_scalar(false);
+    group.bench_function(auto_dispatch_label(), |b| {
+        let mut n_specific = vec![[0.; 240]; ZwtvStream::max_frames_for_chunk(480)];
+        b.iter(|| {
+            simd::set_force_scalar(false);
+            let mut stream = ZwtvStream::new(FieldType::Free);
+            let mut out = [StreamFrame::default(); 64];
+            let mut quality = [soneflow::FrameQualityV1::default(); 64];
+            let mut sharpness = [0.0f64; 64];
+            for chunk in signal.chunks(480) {
+                let written = stream
+                    .push_with_specific_loudness(
+                        black_box(chunk),
+                        &mut out,
+                        &mut quality,
+                        &mut sharpness,
+                        &mut n_specific,
+                    )
+                    .expect("benchmark chunk is a valid specific loudness push");
+                black_box(written);
+            }
+            black_box(
+                stream
+                    .flush_with_specific_loudness(
+                        &mut out,
+                        &mut quality,
+                        &mut sharpness,
+                        &mut n_specific,
+                    )
+                    .expect("benchmark flush is a valid specific loudness flush"),
+            );
+            black_box(&n_specific);
+        })
+    });
+    group.finish();
+}
+
 criterion_group!(
     benches,
     bench_zwtv_pipeline,
     bench_stream_push,
     bench_stream_push_quality,
-    bench_stream_push_sharpness
+    bench_stream_push_sharpness,
+    bench_stream_push_specific
 );
 criterion_main!(benches);

@@ -35,7 +35,7 @@ use push_hooks::Due;
 #[cfg(test)]
 use push_hooks::DueSlot;
 use push_hooks::{NoPushHooks, PushHooks};
-use sink::FrameSink;
+use sink::{FrameSink, Outputs};
 #[cfg(test)]
 use tol_stage::SpecEmission;
 #[cfg(test)]
@@ -343,30 +343,7 @@ impl ZwtvStream {
         quality: &mut [FrameQualityV1],
         sharpness: &mut [f64],
     ) -> Result<usize, StreamUsageError> {
-        #[cfg(test)]
-        stream_hooks::begin_public_call();
-        if self.flushed {
-            return Err(StreamUsageError::AfterFlush);
-        }
-        self.check_timeline(chunk.len())?;
-        let required = Self::max_frames_for_chunk(chunk.len());
-        if out.len() < required {
-            return Err(StreamUsageError::OutputCapacity);
-        }
-        if quality.len() < required {
-            return Err(StreamUsageError::QualityCapacity);
-        }
-        if sharpness.len() < required {
-            return Err(StreamUsageError::OutputCapacity);
-        }
-        self.check_environment()?;
-        let sink = FrameSink {
-            out,
-            quality: Some(quality),
-            sharpness: Some(sharpness),
-            written: 0,
-        };
-        Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
+        self.push_detailed(chunk, out, quality, sharpness, None)
     }
 
     /// Push samples and write specific loudness in sone/Bark alongside DIN sharpness.
@@ -398,8 +375,39 @@ impl ZwtvStream {
         sharpness: &mut [f64],
         n_specific: &mut [[f64; 240]],
     ) -> Result<usize, StreamUsageError> {
-        let _ = (chunk, out, quality, sharpness, n_specific);
-        todo!()
+        self.push_detailed(chunk, out, quality, sharpness, Some(n_specific))
+    }
+
+    fn push_detailed(
+        &mut self,
+        chunk: &[f64],
+        out: &mut [StreamFrame],
+        quality: &mut [FrameQualityV1],
+        sharpness: &mut [f64],
+        specific: Option<&mut [[f64; 240]]>,
+    ) -> Result<usize, StreamUsageError> {
+        #[cfg(test)]
+        stream_hooks::begin_public_call();
+        if self.flushed {
+            return Err(StreamUsageError::AfterFlush);
+        }
+        self.check_timeline(chunk.len())?;
+        let outputs = Outputs::checked(
+            out,
+            quality,
+            sharpness,
+            specific,
+            Self::max_frames_for_chunk(chunk.len()),
+        )?;
+        self.check_environment()?;
+        Ok(self.push_into(
+            chunk,
+            FrameSink {
+                outputs,
+                written: 0,
+            },
+            push_hooks(chunk.len()),
+        ))
     }
 
     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
@@ -441,9 +449,11 @@ impl ZwtvStream {
         hooks: H,
     ) -> usize {
         let sink = FrameSink {
-            out,
-            quality,
-            sharpness: None,
+            outputs: Outputs {
+                out,
+                quality,
+                sharpness: None,
+            },
             written: 0,
         };
         self.push_into(chunk, sink, hooks)
@@ -492,7 +502,11 @@ impl ZwtvStream {
         stream_hooks::begin_public_call();
         assert!(!out.is_empty());
         self.check_timeline(0).expect("stream timeline exhausted");
-        self.flush_impl(out, None, None)
+        self.flush_impl(Outputs {
+            out,
+            quality: None,
+            sharpness: None,
+        })
     }
 
     /// Finish the existing held slot without inventing input samples. The
@@ -513,7 +527,11 @@ impl ZwtvStream {
             return Err(StreamUsageError::QualityCapacity);
         }
         self.check_environment()?;
-        Ok(self.flush_impl(out, Some(quality), None))
+        Ok(self.flush_impl(Outputs {
+            out,
+            quality: Some(quality),
+            sharpness: None,
+        }))
     }
 
     /// Finish the held slot as
@@ -574,20 +592,7 @@ impl ZwtvStream {
         quality: &mut [FrameQualityV1],
         sharpness: &mut [f64],
     ) -> Result<usize, StreamUsageError> {
-        #[cfg(test)]
-        stream_hooks::begin_public_call();
-        self.check_timeline(0)?;
-        if out.is_empty() {
-            return Err(StreamUsageError::OutputCapacity);
-        }
-        if quality.is_empty() {
-            return Err(StreamUsageError::QualityCapacity);
-        }
-        if sharpness.is_empty() {
-            return Err(StreamUsageError::OutputCapacity);
-        }
-        self.check_environment()?;
-        Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
+        self.flush_detailed(out, quality, sharpness, None)
     }
 
     /// Flush the held slot with the same outputs as push_with_specific_loudness.
@@ -619,16 +624,25 @@ impl ZwtvStream {
         sharpness: &mut [f64],
         n_specific: &mut [[f64; 240]],
     ) -> Result<usize, StreamUsageError> {
-        let _ = (out, quality, sharpness, n_specific);
-        todo!()
+        self.flush_detailed(out, quality, sharpness, Some(n_specific))
     }
 
-    fn flush_impl(
+    fn flush_detailed(
         &mut self,
         out: &mut [StreamFrame],
-        quality: Option<&mut [FrameQualityV1]>,
-        sharpness: Option<&mut [f64]>,
-    ) -> usize {
+        quality: &mut [FrameQualityV1],
+        sharpness: &mut [f64],
+        specific: Option<&mut [[f64; 240]]>,
+    ) -> Result<usize, StreamUsageError> {
+        #[cfg(test)]
+        stream_hooks::begin_public_call();
+        self.check_timeline(0)?;
+        let outputs = Outputs::checked(out, quality, sharpness, specific, 1)?;
+        self.check_environment()?;
+        Ok(self.flush_impl(outputs))
+    }
+
+    fn flush_impl(&mut self, outputs: Outputs<'_>) -> usize {
         let _guard = DenormalGuard::new();
         #[cfg(test)]
         stream_hooks::assert_no_hooks_for_active_call();
@@ -640,13 +654,9 @@ impl ZwtvStream {
         if let Err((band, reason)) = self.tol.validate_numeric() {
             self.filter_fault(band, reason, &mut transaction);
         }
-        let written = self.emitter.finish(
-            self.consumed_samples,
-            &mut transaction,
-            out,
-            quality,
-            sharpness,
-        );
+        let written = self
+            .emitter
+            .finish(self.consumed_samples, &mut transaction, outputs);
         if transaction {
             self.tol.reset_numeric();
         }
