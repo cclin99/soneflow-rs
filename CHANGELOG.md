@@ -8,11 +8,23 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+## 0.6.0
+
 ### Added
 
 - Rust streams can return all 240 specific-loudness samples (sone/Bark)
   alongside each frame, quality record and DIN sharpness value with
   `ZwtvStream::push_with_specific_loudness` and `ZwtvStream::flush_with_specific_loudness`.
+  The output is frame-major, with 240 consecutive samples per frame.
+  A frame marked `FAULT_FALLBACK` returns positive zeros for all 240 samples.
+  Existing Rust calls, the C ABI and Python interfaces are unchanged.
+
+### Changed
+
+- The mixed-worker test now exercises both workers without relying on scheduling
+  timing. The assertions for the floating-point environment are unchanged.
+- Updated the measured results in both READMEs and added the cost of requesting
+  specific loudness from the Rust stream.
 
 ## 0.5.0 - 2026-12-11
 

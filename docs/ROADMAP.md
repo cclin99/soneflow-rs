@@ -1,9 +1,9 @@
 # soneflow project roadmap
 > 對照／Pair: [中文版](ROADMAP.zh-TW.md) · source: zh · synced 2026-12-13
 
-Current state (0.5.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2/NEON) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. 0.4.0 adds DIN 45692 sharpness (batch and streaming, Rust/C/Python); on aarch64, in a qualified floating-point environment, batch and stream take the same scalar fast path as x86-64, and the output does not change, bit for bit. 0.5.0 adds the NEON backend for aarch64 (time-varying filter bank and nonlinear decay, batch and streaming; detected at run time and dispatched automatically).
+Current state (0.6.0): the `soneflow` crate (ISO 532-1:2017 Zwicker loudness, Rust + AVX2/NEON) with batch and streaming APIs, phon conversion, a C ABI v1 and a Python binding. 0.2.0 narrowed the public Rust API to the crate root and `soneflow::simd` and restructured the internals without changing any output. 0.2.1 is maintenance and caches the input-independent factor of `main_loudness`; under round-to-nearest the output does not change. 0.3.0 makes aarch64 (Linux and Apple Silicon) compute on the checked scalar path and adds it to CI; the Python binding moves to PyO3 0.30. 0.4.0 adds DIN 45692 sharpness (batch and streaming, Rust/C/Python); on aarch64, in a qualified floating-point environment, batch and stream take the same scalar fast path as x86-64, and the output does not change, bit for bit. 0.5.0 adds the NEON backend for aarch64 (time-varying filter bank and nonlinear decay, batch and streaming; detected at run time and dispatched automatically). In 0.6.0, Rust streams can also return all 240 specific-loudness samples per frame.
 
-The items below are follow-on directions (recorded 2026-07-03; scope and order revised 2026-11-28). **None of them is in scope for 0.5.0.** They are listed here because they constrain the current implementation; stating the constraints now avoids rework later.
+The items below are follow-on directions (recorded 2026-07-03; scope and order revised 2026-11-28). **None of them is in scope for 0.6.0.** They are listed here because they constrain the current implementation; stating the constraints now avoids rework later.
 
 ## 1. Project scope and further standards
 
@@ -96,6 +96,6 @@ Shipped in 0.1.0 (C ABI v1 and the Python binding).
 
 ## Suggested execution order
 
-1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI; 0.4.0: sharpness (DIN 45692, batch and streaming, Rust/C/Python); aarch64 takes the scalar fast path in a qualified environment; 0.5.0: NEON kernel for aarch64
+1. Done in 0.1.0: batch ZWST/ZWTV with AVX2, C ABI v1 + Python binding, streaming API + phon conversion; 0.2.0: narrower public API, maintainability refactor, behaviour contracts; 0.2.1: maintenance, cached input-independent factor of the main loudness stage; 0.3.0: aarch64 (checked scalar) computes and is in CI; 0.4.0: sharpness (DIN 45692, batch and streaming, Rust/C/Python); aarch64 takes the scalar fast path in a qualified environment; 0.5.0: NEON kernel for aarch64. In 0.6.0 Rust streams can return 240 specific-loudness samples per frame.
 2. Separate project: Sottek hearing model (ECMA-418-2), including roughness and fluctuation strength
 3. Separate project: VST plug-in and panel

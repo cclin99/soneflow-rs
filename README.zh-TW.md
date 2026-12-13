@@ -299,35 +299,38 @@ cargo bench -p soneflow --features internals --bench core -- filter_bank
 
 比較工具量測目前設定的本機 Rust／Python 環境。比較版本時應交錯執行，並一併回報分布與數值差異。效能結果須對應實際受測的版本與環境。
 
-## 實測結果（0.5.0）
-
-2026-12-11 以 0.5.0 的產品程式碼（tag `v0.5.0`）量測。x86-64 的表來自同一台機器：Windows 10（build 19045）、AMD Zen 2 CPU（family 23 model 113，12 個邏輯核心）、rustc 1.99.1、Python 3.11.9、NumPy 2.4.6、MoSQITo 1.2.1。aarch64 的表來自兩個 GitHub 代管的 CI runner，環境寫在那張表前面。換一台機器時間會不同；重現指令列在表格下方。在 round-to-nearest 下，0.5.0 在 x86-64 的響度與尖銳度計算結果與同一台機器上建置的 0.4.0 逐位元相同。不同天量的時間會差幾個百分點，所以不要拿這張表和舊表相減來看版本差異：2026-12-10 在這台機器上輪流量單執行緒 AVX2 批次那一列各 30 次，0.4.0 的產品程式碼與後來成為 0.5.0 的程式碼平均都是 89.2 ms（`docs/verification/2026-12-10-wp4b-neon-8224c17/performance/x86/`），這張表是 87.3 ms，0.4.0 的表是 91.5 ms；沒有改動的 MoSQITo 這次是 6.77 s，2026-12-05 是 6.69 s。
+## 實測結果（0.6.0）
 
 ### x86-64 的速度
 
-| 量測 | 結果 |
-|---|---|
-| ZWTV，3 秒測試訊號，Python binding 對 MoSQITo 1.2.1（各 30 次，先暖機一次） | soneflow 7.76 ms（標準差 0.51 ms），MoSQITo 6.765 s（標準差 0.045 s）：約快 871 倍；即時倍率 386 倍對 0.44 倍 |
-| ZWTV，10 秒訊號，Rust 批次，12 執行緒 | scalar 38.5 ms，AVX2 25.0 ms |
-| ZWTV，10 秒訊號，Rust 批次，單執行緒（`RAYON_NUM_THREADS=1`） | scalar 179.0 ms，AVX2 87.3 ms |
-| 三分之一倍頻程濾波器組，10 秒訊號，12 執行緒 | scalar 13.2 ms，AVX2 5.46 ms |
-| 串流，10 秒訊號以 480 樣本（10 ms）一塊推入，單執行緒 | scalar 174.6 ms，AVX2 74.9 ms（平均每 10 ms 區塊約 75 µs） |
-| 串流加尖銳度（`push_with_sharpness_din`），訊號與分塊同上，單執行緒 | scalar 177.4 ms，AVX2 76.9 ms；同一次量的 `push_with_quality`：scalar 176.0 ms，AVX2 74.8 ms |
+2026-12-13 在 AMD Zen 2（12 個邏輯處理器）上量測 Windows 版 0.6.0。環境為 Windows 10 build 19045、rustc 1.99.1、Python 3.11.9、NumPy 2.4.6 與 MoSQITo 1.2.1。處理 3 秒訊號，各暖機一次後執行 30 次，Python 綁定平均耗時 8.031 ms（樣本標準差 0.503 ms），MoSQITo 平均 6.722 秒（標準差 0.047 秒），耗時比約 1 比 837。
 
-Rust 的時間是 Criterion 中位數。Python 那一列與單執行緒批次那一列各量三次，取中間那一次（單執行緒那一列是各 backend 各取中間那一次）；其餘各列只量一次。批次吞吐量不等於 callback 延遲；要放進音訊 callback 前，請在目標主機上量串流。
+下表是 Rust 處理 10 秒音訊的 Criterion 中位數，單位為毫秒。每列每個後端各量一次。串流以單執行緒每次送入 480 個樣本。音訊回呼延遲仍需在目標機器上測量。
 
-### aarch64 的速度（GitHub 代管的 CI runner）
+| 操作 | Scalar | AVX2 |
+|---|---:|---:|
+| ZWTV 批次，12 執行緒 | 40.28 | 27.29 |
+| ZWTV 批次，1 執行緒 | 179.23 | 88.94 |
+| 三分之一倍頻程濾波器組，12 執行緒 | 12.80 | 5.37 |
+| `push` | 171.30 | 73.07 |
+| `push_with_quality` | 171.25 | 73.17 |
+| `push_with_sharpness_din` | 173.46 | 75.43 |
+| `push_with_specific_loudness` | 173.96 | 75.55 |
 
-2026-12-11 以同一個 commit、用手動觸發的 workflow `bench-ab.yml` 與 `compare-mosqito.yml` 在兩個 GitHub 代管的 runner 上量測：`ubuntu-24.04-arm`（Linux、Neoverse-N2、4 核心、rustc 1.100.1、Python 3.11.18）與 `macos-15`（macOS 15.8.3、Apple M1 (Virtual)、3 核心、rustc 1.100.1、Python 3.11.9）。兩者都是共用的機器，CPU 也不同：兩欄不要互相比較，也不要拿任何一欄和 x86-64 的表比較。
+### aarch64 的速度
 
-| 量測 | `ubuntu-24.04-arm` | `macos-15` |
-|---|---|---|
-| ZWTV，10 秒訊號，Rust 批次，單執行緒 | scalar 203.6 ms，NEON 116.0 ms（1.75 倍） | scalar 235.3 ms，NEON 87.1 ms（2.70 倍） |
-| 串流，10 秒訊號以 480 樣本（10 ms）一塊推入，單執行緒 | scalar 205.5 ms，NEON 94.8 ms（2.17 倍） | scalar 206.5 ms，NEON 72.5 ms（2.85 倍） |
-| ZWTV，10 秒訊號，Rust 批次，用 runner 的全部核心 | 4 執行緒：scalar 69.4 ms，NEON 49.2 ms（1.41 倍）；成對差的標準誤 0.078 ms | 3 執行緒：scalar 102.0 ms，NEON 50.4 ms（2.02 倍）；成對差的標準誤 3.0 ms；雜訊大，僅供參考 |
-| ZWTV，3 秒測試訊號，Python binding 對 MoSQITo 1.2.1（各 30 次，先暖機一次） | soneflow 10.8 ms（標準差 0.83 ms），MoSQITo 3.602 s（標準差 0.011 s）：約快 333 倍 | soneflow 30.1 ms（標準差 23.6 ms），MoSQITo 4.152 s（標準差 0.471 s）：約快 138 倍；雜訊大，僅供參考 |
+2026-12-13 在 [Linux ARM64](https://github.com/cclin99/soneflow-rs/actions/runs/49072315343)（Neoverse-N2）與 [macOS 15](https://github.com/cclin99/soneflow-rs/actions/runs/49072317565)（虛擬 Apple M1）用 rustc 1.100.1 單執行緒量測既有路徑。每格依序列出 0.5.0（`77729f1`）→ 0.6.0 實作（`cfe0950`）處理 10 秒音訊的毫秒數。兩版逐輪交替先後，取 30 輪 Criterion 中位數的平均。共享主機數據僅供觀察，未設通過門檻。
 
-三列 Rust 的量法和 x86-64 各列不同。每個數字是 30 輪的平均，每輪取 Criterion 中位數；每一輪兩個 backend 都用同一份建置，先後順序逐輪交換。兩列單執行緒在兩個 runner 上，NEON 都比 scalar 快，而且超出雜訊：成對差的平均加 1.699 倍標準誤小於零。多核心那一列沒有設通過門檻。`macos-15` 各輪之間差異很大：每一列 Rust 的 30 輪樣本標準差是平均的 9% 到 17%，`ubuntu-24.04-arm` 則不超過 1.2%，所以那一欄只供參考。
+| 操作 | 後端 | Linux | macOS |
+|---|---|---:|---:|
+| `ZWTV` | scalar | 204.18 → 204.15 | 196.71 → 195.72 |
+| `ZWTV` | neon | 116.52 → 116.37 | 65.73 → 65.69 |
+| `push` | scalar | 205.64 → 205.77 | 174.05 → 174.29 |
+| `push` | neon | 94.79 → 94.83 | 60.84 → 60.21 |
+| `push_with_quality` | scalar | 205.61 → 205.72 | 173.06 → 174.64 |
+| `push_with_quality` | neon | 94.79 → 94.83 | 59.90 → 60.93 |
+| `push_with_sharpness_din` | scalar | 207.60 → 207.71 | 174.77 → 176.39 |
+| `push_with_sharpness_din` | neon | 96.77 → 96.83 | 61.57 → 63.32 |
 
 ### ISO 532-1 Annex B
 
@@ -341,7 +344,7 @@ Rust 的時間是 Criterion 中位數。Python 那一列與單執行緒批次那
 | ZWTV，3 個合成 fixture（正弦、音調脈衝、60→80 dB 階躍），初始狀態與 MoSQITo 相同（`nl_init="mosqito_tail"`） | 最大 1.7e-4 sone，階躍例外，為 3.9e-3 | 最大 2.2e-2 sone/Bark |
 | ZWTV，3 秒測試訊號，預設零狀態，Python binding | 5.8e-3 sone | 3.2e-2 sone/Bark |
 
-比響度的差異是預期的：斜率在 0.1 Bark 格內結束時，本 crate 寫入主響度，MoSQITo 則延伸斜率。用預設的零初始狀態時，訊號開頭的差異會更大（階躍 fixture 最多 5.6e-2 sone），因為 MoSQITo 用訊號最後一幀當非線性衰減的初值。三個響度表 `ZUP`、`RNS`、`USL` 與 MoSQITo 完全相同（`tools/compare_mosqito.py --check-tables`）。fixture 各列來自 MoSQITo 的 golden fixture。三列都在 x86-64 那台機器上為 0.5.0 重新量過，數值與 0.4.0 相同。兩列 fixture 只在 x86-64 量；第三列另外在 `ubuntu-24.04-arm` 與 `macos-15` 量過，兩邊的兩個數字都相同。
+比響度的差異是預期的：斜率在 0.1 Bark 格內結束時，本 crate 寫入主響度，MoSQITo 則延伸斜率。用預設的零初始狀態時，訊號開頭的差異會更大（階躍 fixture 最多 5.6e-2 sone），因為 MoSQITo 用訊號最後一幀當非線性衰減的初值。三個響度表 `ZUP`、`RNS`、`USL` 與 MoSQITo 完全相同（`tools/compare_mosqito.py --check-tables`）。前兩列 fixture 沿用 0.5.0 的量測。Python 列在 Windows 以 0.6.0 重測。同一段 3 秒訊號改用 `mosqito_tail` 時，最大差分別為 1.16e-4 sone 與 1.86e-3 sone/Bark。
 
 | 尖銳度（DIN 45692），訊號由 `tools/compare_sharpness_mosqito.py` 產生 | 尖銳度 |
 |---|---|
@@ -349,13 +352,14 @@ Rust 的時間是 Criterion 中位數。Python 那一列與單執行緒批次那
 | 時變，4 個合成訊號（1、8 kHz 正弦，音調脈衝，60→80 dB 階躍），`nl_init="mosqito_tail"` | 最大 5.8e-3 acum（相對最大 6.8e-4） |
 | 同一份響度結果分別交給兩邊的尖銳度公式 | 相對最大 2.6e-15 |
 
-尖銳度的差異來自上面的響度差異：給同一份比響度，兩邊公式只差捨入（最後一列；Bark 位置的算法不同，見 `docs/BEHAVIOUR-CONTRACTS.zh-TW.md` §7）。任一邊總響度低於 0.1 sone，或 MoSQITo 的尖銳度為 0 的點，不比較。用 `nl_init="mosqito_tail"` 時，每個比較點與 MoSQITo 的差都在 `1e-3·|S| + 1e-4` acum 內，也就是工具的 PASS 界。用預設的零初始狀態時，開頭幾個 frame 差得更多（最多 3.7 acum），因為 MoSQITo 用訊號最後一幀當非線性衰減的初值；前 100 個 frame 之後，差異與 `mosqito_tail` 大小相當（最大 5.8e-3 acum）。三列都在 x86-64 那台機器上為 0.5.0 重新量過，數值與 0.4.0 相同；`ubuntu-24.04-arm` 量到相同的數字，`macos-15` 前兩列相同、最後一列是 2.8e-15。
+尖銳度的差異來自上面的響度差異：給同一份比響度，兩邊公式只差捨入（最後一列；Bark 位置的算法不同，見 `docs/BEHAVIOUR-CONTRACTS.zh-TW.md` §7）。任一邊總響度低於 0.1 sone，或 MoSQITo 的尖銳度為 0 的點，不比較。用 `nl_init="mosqito_tail"` 時，每個比較點與 MoSQITo 的差都在 `1e-3·|S| + 1e-4` acum 內，也就是工具的 PASS 界。用預設的零初始狀態時，開頭幾個 frame 差得更多（最多 3.7 acum），因為 MoSQITo 用訊號最後一幀當非線性衰減的初值；前 100 個 frame 之後，差異與 `mosqito_tail` 大小相當（最大 5.8e-3 acum）。三列尖銳度皆以 Windows 版 0.6.0 重測。
 
 ### 重現
 
 ```powershell
 cargo bench -p soneflow --bench loudness
 $env:RAYON_NUM_THREADS = 1; cargo bench -p soneflow --bench loudness -- zwtv_10s
+Remove-Item Env:RAYON_NUM_THREADS
 cargo bench -p soneflow --features internals --bench core -- filter_bank
 .venv\Scripts\python.exe tools\compare_mosqito.py --iterations 30
 .venv\Scripts\python.exe tools\compare_mosqito.py --iterations 5 --nl-init mosqito_tail
@@ -367,16 +371,16 @@ cargo test --release --features internals --test golden_zwst --test golden_zwtv 
 MoSQITo golden 測試需要 `data/`（見 [`docs/GOLDEN-REGEN-SOP.md`](docs/GOLDEN-REGEN-SOP.md)）。上面的數字只來自合成 fixture。
 
 `compare_mosqito.py` 在 `tools/setup_env.sh` 依 `tools/requirements.lock` 建立的 `.venv` 裡執行。用自己的環境時，除了 MoSQITo 1.2.1 也要裝 matplotlib（lock 裡是 3.11.0）：MoSQITo 沒有把它列為依賴，但部分模組會 import 它。
-
-aarch64 那張表來自兩個手動觸發的 workflow。用 GitHub CLI，在能跑這些 Actions 的 repo 裡：
+使用 GitHub CLI 在兩個 aarch64 平台重現量測。
 
 ```sh
-gh workflow run bench-ab.yml -f old=<commit> -f new=<commit> -f rounds=30 -f threads=1 -f runner=ubuntu-24.04-arm -f filter=zwtv_10s_t1/scalar/480000 -f new_filter=zwtv_10s_t1/neon/480000
-gh workflow run bench-ab.yml -f old=<commit> -f new=<commit> -f rounds=30 -f threads=all -f runner=ubuntu-24.04-arm -f filter=scalar/480000 -f new_filter=neon/480000
-gh workflow run compare-mosqito.yml -f commit=<commit> -f iterations=30 -f runner=ubuntu-24.04-arm
+for runner in ubuntu-24.04-arm macos-15; do
+  gh workflow run bench-ab.yml -f old=77729f1bc8ec444b5c2708e4950872c0eded6f1a \
+    -f new=cfe0950dfc9fb7dabbadb78771ebb8b13791d56b -f runner="$runner" \
+    -f rounds=30 -f threads=1 \
+    -f 'filter=zwtv_10s_t1|stream_push_10s_480chunk|stream_push_quality_10s_480chunk|stream_push_sharpness_10s_480chunk'
+done
 ```
-
-`old` 與 `new` 是同一個 commit。串流那一列的兩個 filter 是 `stream_push_10s_480chunk/scalar` 與 `stream_push_10s_480chunk/neon`；另一欄把 `runner` 改成 `macos-15`。每個 run 會把原始輸出（每一輪的 Criterion 估計值與摘要，或三條比對指令的輸出）上傳成 artifact。
 
 ## 驗證範圍
 
