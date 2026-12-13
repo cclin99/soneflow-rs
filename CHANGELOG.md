@@ -8,7 +8,7 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
-## 0.6.0
+## 0.6.0 - 2026-12-13
 
 ### Added
 
