@@ -1,0 +1,38 @@
+{
+  "test-list": {
+    "baseline_count": 201,
+    "candidate_count": 212,
+    "missing": [],
+    "added": [
+      "zwtv::stream::specific_tests::t2_atomic_checks",
+      "zwtv::stream::specific_tests::t3a_faults_and_t4_tick_accounting",
+      "zwtv::stream::specific_tests::t3b_cold_replay",
+      "zwtv::stream::specific_tests::t3c_nonfinite_samples",
+      "zwtv::stream::specific_tests::t3d_failed_result_is_never_copied",
+      "zwtv::stream::specific_tests::t3d_pending_and_tail",
+      "zwtv::stream::specific_tests::t4_all_entries",
+      "zwtv::stream::specific_tests::t5_mixed",
+      "zwtv::stream::specific_tests::t5_reset_sessions",
+      "zwtv::stream::specific_tests::t8_specific_simd_parity",
+      "zwtv::stream::specific_tests::t9_extreme_rows"
+    ]
+  },
+  "test-list-internals": {
+    "baseline_count": 201,
+    "candidate_count": 212,
+    "missing": [],
+    "added": [
+      "zwtv::stream::specific_tests::t2_atomic_checks",
+      "zwtv::stream::specific_tests::t3a_faults_and_t4_tick_accounting",
+      "zwtv::stream::specific_tests::t3b_cold_replay",
+      "zwtv::stream::specific_tests::t3c_nonfinite_samples",
+      "zwtv::stream::specific_tests::t3d_failed_result_is_never_copied",
+      "zwtv::stream::specific_tests::t3d_pending_and_tail",
+      "zwtv::stream::specific_tests::t4_all_entries",
+      "zwtv::stream::specific_tests::t5_mixed",
+      "zwtv::stream::specific_tests::t5_reset_sessions",
+      "zwtv::stream::specific_tests::t8_specific_simd_parity",
+      "zwtv::stream::specific_tests::t9_extreme_rows"
+    ]
+  }
+}

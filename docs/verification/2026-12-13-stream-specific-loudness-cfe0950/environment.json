@@ -1,0 +1,15 @@
+{
+  "time": 1797121859.6853676,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "environment": {
+    "CARGO_PROFILE_BENCH_CODEGEN_UNITS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "REQUIRE_AVX2": "1"
+  },
+  "HASH_GATE_DUMP_ONLY": "unset",
+  "rustc -Vv": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-pc-windows-msvc\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "cargo -V": "cargo 1.99.1 (5f94df478 2026-08-27)\n",
+  "rustup target list --installed": "aarch64-apple-darwin\naarch64-unknown-linux-gnu\nriscv64gc-unknown-linux-gnu\nx86_64-pc-windows-msvc\nx86_64-unknown-linux-musl\n"
+}

@@ -1,0 +1,2238 @@
+diff --git a/soneflow/benches/loudness.rs b/soneflow/benches/loudness.rs
+index 2fcafb2..465e64b 100644
+--- a/soneflow/benches/loudness.rs
++++ b/soneflow/benches/loudness.rs
+@@ -201,11 +201,87 @@ fn bench_stream_push_sharpness(c: &mut Criterion) {
+     group.finish();
+ }
+ 
++fn bench_stream_push_specific(c: &mut Criterion) {
++    let signal = bench_signal();
++    let mut group = c.benchmark_group("stream_push_specific_10s_480chunk");
++    group.sample_size(10);
++    group.measurement_time(Duration::from_secs(6));
++    group.bench_function("scalar", |b| {
++        simd::set_force_scalar(true);
++        let mut n_specific = vec![[0.; 240]; ZwtvStream::max_frames_for_chunk(480)];
++        b.iter(|| {
++            let mut stream = ZwtvStream::new(FieldType::Free);
++            let mut out = [StreamFrame::default(); 64];
++            let mut quality = [soneflow::FrameQualityV1::default(); 64];
++            let mut sharpness = [0.0f64; 64];
++            for chunk in signal.chunks(480) {
++                let written = stream
++                    .push_with_specific_loudness(
++                        black_box(chunk),
++                        &mut out,
++                        &mut quality,
++                        &mut sharpness,
++                        &mut n_specific,
++                    )
++                    .expect("benchmark chunk is a valid specific loudness push");
++                black_box(written);
++            }
++            black_box(
++                stream
++                    .flush_with_specific_loudness(
++                        &mut out,
++                        &mut quality,
++                        &mut sharpness,
++                        &mut n_specific,
++                    )
++                    .expect("benchmark flush is a valid specific loudness flush"),
++            );
++            black_box(&n_specific);
++        })
++    });
++    simd::set_force_scalar(false);
++    group.bench_function(auto_dispatch_label(), |b| {
++        let mut n_specific = vec![[0.; 240]; ZwtvStream::max_frames_for_chunk(480)];
++        b.iter(|| {
++            simd::set_force_scalar(false);
++            let mut stream = ZwtvStream::new(FieldType::Free);
++            let mut out = [StreamFrame::default(); 64];
++            let mut quality = [soneflow::FrameQualityV1::default(); 64];
++            let mut sharpness = [0.0f64; 64];
++            for chunk in signal.chunks(480) {
++                let written = stream
++                    .push_with_specific_loudness(
++                        black_box(chunk),
++                        &mut out,
++                        &mut quality,
++                        &mut sharpness,
++                        &mut n_specific,
++                    )
++                    .expect("benchmark chunk is a valid specific loudness push");
++                black_box(written);
++            }
++            black_box(
++                stream
++                    .flush_with_specific_loudness(
++                        &mut out,
++                        &mut quality,
++                        &mut sharpness,
++                        &mut n_specific,
++                    )
++                    .expect("benchmark flush is a valid specific loudness flush"),
++            );
++            black_box(&n_specific);
++        })
++    });
++    group.finish();
++}
++
+ criterion_group!(
+     benches,
+     bench_zwtv_pipeline,
+     bench_stream_push,
+     bench_stream_push_quality,
+-    bench_stream_push_sharpness
++    bench_stream_push_sharpness,
++    bench_stream_push_specific
+ );
+ criterion_main!(benches);
+diff --git a/soneflow/src/zwtv/batch_checked/tests.rs b/soneflow/src/zwtv/batch_checked/tests.rs
+index 101ee2a..50bda54 100644
+--- a/soneflow/src/zwtv/batch_checked/tests.rs
++++ b/soneflow/src/zwtv/batch_checked/tests.rs
+@@ -281,158 +281,10 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+         .map(|i| ((i as f64) * std::f64::consts::TAU * 1000.0 / 48000.0).sin() * 0.02)
+         .collect();
+ 
+-    let backends = fast_path_backends();
+-
+-    for &use_simd in backends {
++    for &use_simd in fast_path_backends() {
+         let expected_units = if use_simd { 7 } else { 28 };
+-
+-        // 1. Qualified workers: RN(0,0) and RN(1,1), with and without sticky IE=1
+-        for wcsr in [
+-            FpEnv::DEFAULT,
+-            FpEnv::DEFAULT.sticky_invalid(),
+-            FpEnv::FLUSH,
+-            FpEnv::FLUSH.sticky_invalid(),
+-        ] {
+-            let sink = Arc::new(test_counters::Sink::default());
+-            let s_worker = Arc::clone(&sink);
+-            let pool = rayon::ThreadPoolBuilder::new()
+-                .num_threads(1)
+-                .start_handler(move |_| {
+-                    wcsr.set();
+-                    test_counters::attach_thread(Some(Arc::clone(&s_worker)));
+-                })
+-                .build()
+-                .unwrap();
+-            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+-            assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
+-            let c = sink.snapshot();
+-            if use_simd {
+-                assert_eq!(c.simd_qualified, expected_units, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.simd_unqualified, 0, "wcsr={wcsr:#06x}");
+-            } else {
+-                assert_eq!(c.scalar_qualified, expected_units, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.scalar_unqualified, 0, "wcsr={wcsr:#06x}");
+-            }
+-        }
+-
+-        // 2. Unqualified workers: RZ, RD, RU, FTZ=1/DAZ=0, FTZ=0/DAZ=1, OM unmasked (0x1b80)
+-        let unqualified = [
+-            Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
+-            Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
+-            Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
+-            Some(FpEnv::UNQUALIFIED_FLUSH),
+-            Some(FpEnv::UNQUALIFIED_NO_FLUSH),
+-            FpEnv::DEFAULT.trap_enabled(),
+-        ];
+-        for wcsr in unqualified.into_iter().flatten() {
+-            let sink = Arc::new(test_counters::Sink::default());
+-            let s_worker = Arc::clone(&sink);
+-            let pool = rayon::ThreadPoolBuilder::new()
+-                .num_threads(1)
+-                .start_handler(move |_| {
+-                    wcsr.set();
+-                    test_counters::attach_thread(Some(Arc::clone(&s_worker)));
+-                })
+-                .build()
+-                .unwrap();
+-            let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+-            assert!(
+-                res.is_ok(),
+-                "unqualified worker {wcsr:#06x} failed: {res:?}"
+-            );
+-            let c = sink.snapshot();
+-            if use_simd {
+-                assert_eq!(c.simd_qualified, 0, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
+-            } else {
+-                assert_eq!(c.scalar_qualified, 0, "wcsr={wcsr:#06x}");
+-                assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
+-            }
+-        }
+-
+-        // 3. Mixed worker pool (2 threads: thread 0 qualified 0x1f80, thread 1 unqualified 0x9f80).
+-        // Bind each worker thread to its own Sink, guarantee both workers execute units,
+-        // and assert worker 0 runs fast path exclusively while worker 1 runs R's checked loop.
+-        {
+-            let sink_q = Arc::new(test_counters::Sink::default());
+-            let sink_u = Arc::new(test_counters::Sink::default());
+-            let sq = Arc::clone(&sink_q);
+-            let su = Arc::clone(&sink_u);
+-            let tid = std::sync::atomic::AtomicUsize::new(0);
+-            let pool = rayon::ThreadPoolBuilder::new()
+-                .num_threads(2)
+-                .start_handler(move |_| {
+-                    let id = tid.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+-                    if id == 0 {
+-                        FpEnv::DEFAULT.set();
+-                        test_counters::attach_thread(Some(Arc::clone(&sq)));
+-                    } else {
+-                        FpEnv::UNQUALIFIED_FLUSH.set();
+-                        test_counters::attach_thread(Some(Arc::clone(&su)));
+-                    }
+-                })
+-                .build()
+-                .unwrap();
+-
+-            let mut calls = 0usize;
+-            let (mut q_ran, mut u_ran) = (0usize, 0usize);
+-            for _ in 0..64 {
+-                let res = pool.install(|| levels_with_backend(&sig, ParMode::Rayon, use_simd));
+-                assert!(res.is_ok(), "mixed worker pool failed: {res:?}");
+-                calls += 1;
+-                let cq = sink_q.snapshot();
+-                let cu = sink_u.snapshot();
+-                let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_simd {
+-                    (
+-                        cq.simd_qualified,
+-                        cq.simd_unqualified,
+-                        cq.simd_fast_blocks,
+-                        cu.simd_qualified,
+-                        cu.simd_unqualified,
+-                        cu.simd_fast_blocks,
+-                    )
+-                } else {
+-                    (
+-                        cq.scalar_qualified,
+-                        cq.scalar_unqualified,
+-                        cq.scalar_fast_blocks,
+-                        cu.scalar_qualified,
+-                        cu.scalar_unqualified,
+-                        cu.scalar_fast_blocks,
+-                    )
+-                };
+-                assert_eq!(
+-                    q_unqual, 0,
+-                    "qualified worker (0x1f80) must never fall back to R (simd={use_simd})"
+-                );
+-                assert_eq!(
+-                    q_fast, q_qual,
+-                    "qualified worker (0x1f80) must execute fast path for every unit (simd={use_simd})"
+-                );
+-                assert_eq!(
+-                    u_qual, 0,
+-                    "unqualified worker (0x9f80) must never take fast path (simd={use_simd})"
+-                );
+-                assert_eq!(
+-                    u_fast, 0,
+-                    "unqualified worker (0x9f80) must execute R checked loop exclusively (simd={use_simd})"
+-                );
+-                assert_eq!(
+-                    q_qual + u_unqual,
+-                    expected_units * calls,
+-                    "total dispatched units mismatch (simd={use_simd})"
+-                );
+-                q_ran = q_qual;
+-                u_ran = u_unqual;
+-                if q_ran > 0 && u_ran > 0 {
+-                    break;
+-                }
+-            }
+-            assert!(
+-                q_ran > 0 && u_ran > 0,
+-                "both workers must execute units in mixed pool (simd={use_simd}, q_ran={q_ran}, u_ran={u_ran}, calls={calls})"
+-            );
+-        }
++        check_single_workers(&sig, use_simd, expected_units);
++        check_mixed_workers(&sig, use_simd, expected_units);
+     }
+ 
+     // 4. Existing R usage & caller environment rejections happen BEFORE worker dispatch (0 units)
+@@ -462,6 +314,152 @@ fn order1_batch_tol_dispatch_counters_and_precedence() {
+     assert_eq!(sink.snapshot(), test_counters::TolDispatchCounts::default());
+ }
+ 
++fn check_single_workers(sig: &[f64], use_simd: bool, expected_units: usize) {
++    use std::sync::Arc;
++    // 1. Qualified workers: RN(0,0) and RN(1,1), with and without sticky IE=1
++    for wcsr in [
++        FpEnv::DEFAULT,
++        FpEnv::DEFAULT.sticky_invalid(),
++        FpEnv::FLUSH,
++        FpEnv::FLUSH.sticky_invalid(),
++    ] {
++        let sink = Arc::new(test_counters::Sink::default());
++        let s_worker = Arc::clone(&sink);
++        let pool = rayon::ThreadPoolBuilder::new()
++            .num_threads(1)
++            .start_handler(move |_| {
++                wcsr.set();
++                test_counters::attach_thread(Some(Arc::clone(&s_worker)));
++            })
++            .build()
++            .unwrap();
++        let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_simd));
++        assert!(res.is_ok(), "qualified worker {wcsr:#06x} failed: {res:?}");
++        let c = sink.snapshot();
++        if use_simd {
++            assert_eq!(c.simd_qualified, expected_units, "wcsr={wcsr:#06x}");
++            assert_eq!(c.simd_unqualified, 0, "wcsr={wcsr:#06x}");
++        } else {
++            assert_eq!(c.scalar_qualified, expected_units, "wcsr={wcsr:#06x}");
++            assert_eq!(c.scalar_unqualified, 0, "wcsr={wcsr:#06x}");
++        }
++    }
++
++    // 2. Unqualified workers: RZ, RD, RU, FTZ=1/DAZ=0, FTZ=0/DAZ=1, OM unmasked (0x1b80)
++    let unqualified = [
++        Some(FpEnv::DEFAULT.rounding(Rounding::TowardZero)),
++        Some(FpEnv::DEFAULT.rounding(Rounding::Down)),
++        Some(FpEnv::DEFAULT.rounding(Rounding::Up)),
++        Some(FpEnv::UNQUALIFIED_FLUSH),
++        Some(FpEnv::UNQUALIFIED_NO_FLUSH),
++        FpEnv::DEFAULT.trap_enabled(),
++    ];
++    for wcsr in unqualified.into_iter().flatten() {
++        let sink = Arc::new(test_counters::Sink::default());
++        let s_worker = Arc::clone(&sink);
++        let pool = rayon::ThreadPoolBuilder::new()
++            .num_threads(1)
++            .start_handler(move |_| {
++                wcsr.set();
++                test_counters::attach_thread(Some(Arc::clone(&s_worker)));
++            })
++            .build()
++            .unwrap();
++        let res = pool.install(|| levels_with_backend(sig, ParMode::Rayon, use_simd));
++        assert!(
++            res.is_ok(),
++            "unqualified worker {wcsr:#06x} failed: {res:?}"
++        );
++        let c = sink.snapshot();
++        if use_simd {
++            assert_eq!(c.simd_qualified, 0, "wcsr={wcsr:#06x}");
++            assert_eq!(c.simd_unqualified, expected_units, "wcsr={wcsr:#06x}");
++        } else {
++            assert_eq!(c.scalar_qualified, 0, "wcsr={wcsr:#06x}");
++            assert_eq!(c.scalar_unqualified, expected_units, "wcsr={wcsr:#06x}");
++        }
++    }
++}
++
++// 3. Mixed worker pool. A sequence of install calls can all run on the
++// same worker. Broadcast starts one real parallel dispatch per worker,
++// retaining work stealing and checking both workers' actual unit counts.
++fn check_mixed_workers(sig: &[f64], use_simd: bool, expected_units: usize) {
++    use std::sync::Arc;
++    let sink_q = Arc::new(test_counters::Sink::default());
++    let sink_u = Arc::new(test_counters::Sink::default());
++    let sq = Arc::clone(&sink_q);
++    let su = Arc::clone(&sink_u);
++    let pool = rayon::ThreadPoolBuilder::new()
++        .num_threads(2)
++        .start_handler(move |id| {
++            if id == 0 {
++                FpEnv::DEFAULT.set();
++                test_counters::attach_thread(Some(Arc::clone(&sq)));
++            } else {
++                FpEnv::UNQUALIFIED_FLUSH.set();
++                test_counters::attach_thread(Some(Arc::clone(&su)));
++            }
++        })
++        .build()
++        .unwrap();
++
++    let results = pool.broadcast(|_| levels_with_backend(sig, ParMode::Rayon, use_simd));
++    let calls = results.len();
++    assert_eq!(calls, 2);
++    for res in results {
++        assert!(res.is_ok(), "mixed worker pool failed: {res:?}");
++    }
++    let cq = sink_q.snapshot();
++    let cu = sink_u.snapshot();
++    let (q_qual, q_unqual, q_fast, u_qual, u_unqual, u_fast) = if use_simd {
++        (
++            cq.simd_qualified,
++            cq.simd_unqualified,
++            cq.simd_fast_blocks,
++            cu.simd_qualified,
++            cu.simd_unqualified,
++            cu.simd_fast_blocks,
++        )
++    } else {
++        (
++            cq.scalar_qualified,
++            cq.scalar_unqualified,
++            cq.scalar_fast_blocks,
++            cu.scalar_qualified,
++            cu.scalar_unqualified,
++            cu.scalar_fast_blocks,
++        )
++    };
++    assert_eq!(
++        q_unqual, 0,
++        "qualified worker (0x1f80) must never fall back to R (simd={use_simd})"
++    );
++    assert_eq!(
++        q_fast, q_qual,
++        "qualified worker (0x1f80) must execute fast path for every unit (simd={use_simd})"
++    );
++    assert_eq!(
++        u_qual, 0,
++        "unqualified worker (0x9f80) must never take fast path (simd={use_simd})"
++    );
++    assert_eq!(
++        u_fast, 0,
++        "unqualified worker (0x9f80) must execute R checked loop exclusively (simd={use_simd})"
++    );
++    assert_eq!(
++        q_qual + u_unqual,
++        expected_units * calls,
++        "total dispatched units mismatch (simd={use_simd})"
++    );
++
++    let (q_ran, u_ran) = (q_qual, u_unqual);
++    assert!(
++                q_ran > 0 && u_ran > 0,
++                "both workers must execute units in mixed pool (simd={use_simd}, q_ran={q_ran}, u_ran={u_ran}, calls={calls})"
++            );
++}
++
+ #[test]
+ fn order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore() {
+     use std::sync::Arc;
+diff --git a/soneflow/src/zwtv/stream/checked.rs b/soneflow/src/zwtv/stream/checked.rs
+index 3bc137a..3aeaf07 100644
+--- a/soneflow/src/zwtv/stream/checked.rs
++++ b/soneflow/src/zwtv/stream/checked.rs
+@@ -122,15 +122,8 @@ pub(super) fn push_checked_range_on_kernel(
+         };
+         if let Some(levels) = levels {
+             let was_fault = transaction;
+-            let (out, quality, sharpness) = sink.rest();
+-            sink.written += emitter.on_levels(
+-                levels,
+-                *consumed_samples,
+-                &mut transaction,
+-                out,
+-                quality,
+-                sharpness,
+-            );
++            sink.written +=
++                emitter.on_levels(levels, *consumed_samples, &mut transaction, sink.rest());
+             if transaction && !was_fault {
+                 kernel.reset();
+             }
+diff --git a/soneflow/src/zwtv/stream/emitter.rs b/soneflow/src/zwtv/stream/emitter.rs
+index d5cfe20..5ddcb78 100644
+--- a/soneflow/src/zwtv/stream/emitter.rs
++++ b/soneflow/src/zwtv/stream/emitter.rs
+@@ -1,7 +1,8 @@
+ //! Held lookahead, checked DSP emission, and per-frame diagnostic coverage.
+-use super::diagnostics::{DiagnosticState, FrameQualityV1, Incident};
++use super::diagnostics::{DiagnosticState, Incident};
+ use super::frame::{FrameFlags, StreamFrame, N_WARMUP_FRAMES};
+ use super::nl_stage::NlStage;
++use super::sink::{write_specific, Outputs};
+ use crate::core::calc_slopes::{calc_slopes_into, calc_slopes_n_only};
+ use crate::core::main_loudness::main_loudness_clamped;
+ use crate::core::sharpness::sharpness_din;
+@@ -194,9 +195,7 @@ impl FrameEmitter {
+         levels: [f64; 28],
+         sample: u64,
+         transaction: &mut bool,
+-        out: &mut [StreamFrame],
+-        quality: Option<&mut [FrameQualityV1]>,
+-        sharpness: Option<&mut [f64]>,
++        outputs: Outputs<'_>,
+     ) -> usize {
+         let mut current = CoreSlot {
+             values: [0.0; 21],
+@@ -228,16 +227,7 @@ impl FrameEmitter {
+             current.values = [0.0; 21];
+         }
+         let written = match self.held_core.take() {
+-            Some(held) => self.emit(
+-                held,
+-                &mut current,
+-                true,
+-                sample,
+-                transaction,
+-                out,
+-                quality,
+-                sharpness,
+-            ),
++            Some(held) => self.emit(held, &mut current, true, sample, transaction, outputs),
+             None => 0,
+         };
+         self.held_core = Some(current);
+@@ -287,9 +277,7 @@ impl FrameEmitter {
+         levels: [f64; 28],
+         sample: u64,
+         due: DownstreamDue,
+-        out: &mut [StreamFrame],
+-        quality: Option<&mut [FrameQualityV1]>,
+-        sharpness: Option<&mut [f64]>,
++        outputs: Outputs<'_>,
+     ) -> D0Emit {
+         #[cfg(test)]
+         super::test_stream_hooks::record_d0_on_levels();
+@@ -299,15 +287,7 @@ impl FrameEmitter {
+             self.check_due_d0(sample, due, &mut current, &mut transaction);
+         }
+         let written = match self.held_core.take() {
+-            Some(held) => self.emit_d0(
+-                held,
+-                &mut current,
+-                sample,
+-                &mut transaction,
+-                out,
+-                quality,
+-                sharpness,
+-            ),
++            Some(held) => self.emit_d0(held, &mut current, sample, &mut transaction, outputs),
+             None => 0,
+         };
+         self.held_core = Some(current);
+@@ -368,9 +348,7 @@ impl FrameEmitter {
+         &mut self,
+         sample: u64,
+         transaction: &mut bool,
+-        out: &mut [StreamFrame],
+-        quality: Option<&mut [FrameQualityV1]>,
+-        sharpness: Option<&mut [f64]>,
++        outputs: Outputs<'_>,
+     ) -> usize {
+         if let Err(fault) = self.validate_numeric() {
+             self.fault(sample, fault, transaction);
+@@ -380,16 +358,7 @@ impl FrameEmitter {
+             tainted: false,
+         };
+         match self.held_core.take() {
+-            Some(held) => self.emit(
+-                held,
+-                &mut next,
+-                false,
+-                sample,
+-                transaction,
+-                out,
+-                quality,
+-                sharpness,
+-            ),
++            Some(held) => self.emit(held, &mut next, false, sample, transaction, outputs),
+             None => 0,
+         }
+     }
+@@ -417,7 +386,14 @@ impl FrameEmitter {
+     fn slopes_with_spec(&mut self, nl: &[f64; 21]) -> f64 {
+         let total = calc_slopes_into(nl, &mut self.spec);
+         #[cfg(test)]
+-        super::test_stream_hooks::record_spec_calc(total);
++        {
++            super::test_stream_hooks::record_spec_calc(total);
++            super::test_stream_hooks::calculated(
++                self.diagnostics.snapshot().session_id,
++                self.emitted_internal,
++                &self.spec,
++            );
++        }
+         total
+     }
+ 
+@@ -452,59 +428,30 @@ impl FrameEmitter {
+         self.tw.advance(total)
+     }
+ 
+-    #[allow(clippy::too_many_arguments)]
+     fn emit_d0(
+         &mut self,
+         held: CoreSlot,
+         next: &mut CoreSlot,
+         sample: u64,
+         transaction: &mut bool,
+-        out: &mut [StreamFrame],
+-        quality: Option<&mut [FrameQualityV1]>,
+-        sharpness: Option<&mut [f64]>,
++        outputs: Outputs<'_>,
+     ) -> usize {
+         let _ = sample;
+         let tainted = held.tainted || next.tainted;
+-        let with_spec = self.wants_spec(sharpness.is_some());
++        let with_spec = self.wants_spec(outputs.sharpness.is_some());
+         let n = if tainted {
+             0.0
+         } else {
+             self.calculate_d0(&held.values, &next.values, with_spec)
+         };
+-        let internal = self.emitted_internal;
+-        self.emitted_internal += 1;
+-        let through = internal + 1;
+-        self.diagnostics
+-            .emission_quality(internal, through, !*transaction, tainted);
+-        if !internal.is_multiple_of(OUT_DECIM as u64) {
+-            return 0;
+-        }
+-        let index = internal / OUT_DECIM as u64;
+-        let mut flags = self.pending.take();
+-        if index < N_WARMUP_FRAMES {
+-            flags.insert(FrameFlags::WARMUP);
+-        }
+-        let record = self.diagnostics.take_frame_quality(
+-            index,
+-            internal.saturating_sub(OUT_DECIM as u64 - 1),
+-            through,
++        #[cfg(test)]
++        super::test_stream_hooks::tick(
++            self.diagnostics.snapshot().session_id,
++            self.emitted_internal,
++            !tainted,
++            !tainted,
+         );
+-        let fallback = record.quality_bits & super::diagnostics::FAULT_FALLBACK != 0;
+-        let n_visible = if fallback { 0.0 } else { n };
+-        out[0] = StreamFrame {
+-            t_frame_index: index,
+-            n: n_visible,
+-            n_phon: if fallback { 0.0 } else { sone2phon(n) },
+-            flags,
+-            _reserved: 0,
+-        };
+-        if let Some(quality) = quality {
+-            quality[0] = record;
+-        }
+-        if let Some(sharpness) = sharpness {
+-            sharpness[0] = self.frame_sharpness(n_visible);
+-        }
+-        1
++        self.commit_tick(true, *transaction, tainted, n, outputs)
+     }
+ 
+     fn calculate(
+@@ -532,7 +479,6 @@ impl FrameEmitter {
+         Ok(n)
+     }
+ 
+-    #[allow(clippy::too_many_arguments)]
+     fn emit(
+         &mut self,
+         held: CoreSlot,
+@@ -540,18 +486,22 @@ impl FrameEmitter {
+         real_successor: bool,
+         sample: u64,
+         transaction: &mut bool,
+-        out: &mut [StreamFrame],
+-        quality: Option<&mut [FrameQualityV1]>,
+-        sharpness: Option<&mut [f64]>,
++        outputs: Outputs<'_>,
+     ) -> usize {
+         let mut tainted = held.tainted || next.tainted;
+-        let with_spec = self.wants_spec(sharpness.is_some());
++        #[cfg(test)]
++        let mut reached = !tainted;
++        let with_spec = self.wants_spec(outputs.sharpness.is_some());
+         let n = if tainted {
+             0.0
+         } else {
+             match self.calculate(&held.values, &next.values, with_spec) {
+                 Ok(n) => n,
+                 Err(fault) => {
++                    #[cfg(test)]
++                    {
++                        reached = fault.0 >= 4;
++                    }
+                     self.fault(sample, fault, transaction);
+                     next.values = [0.0; 21];
+                     next.tainted = true;
+@@ -560,18 +510,47 @@ impl FrameEmitter {
+                 }
+             }
+         };
++        #[cfg(test)]
++        super::test_stream_hooks::tick(
++            self.diagnostics.snapshot().session_id,
++            self.emitted_internal,
++            reached,
++            !tainted,
++        );
++        self.commit_tick(real_successor, *transaction, tainted, n, outputs)
++    }
++    #[inline(always)]
++    fn commit_tick(
++        &mut self,
++        real_successor: bool,
++        transaction: bool,
++        tainted: bool,
++        n: f64,
++        outputs: Outputs<'_>,
++    ) -> usize {
+         let internal = self.emitted_internal;
+         self.emitted_internal += 1;
+         let through = internal + u64::from(real_successor);
+         self.diagnostics.emission_quality(
+             internal,
+             through,
+-            real_successor && !*transaction,
++            real_successor && !transaction,
+             tainted,
+         );
+         if !internal.is_multiple_of(OUT_DECIM as u64) {
+             return 0;
+         }
++        self.write_frame(internal, through, n, outputs);
++        1
++    }
++
++    #[inline(always)]
++    fn write_frame(&mut self, internal: u64, through: u64, n: f64, outputs: Outputs<'_>) {
++        let Outputs {
++            out,
++            quality,
++            sharpness,
++        } = outputs;
+         let index = internal / OUT_DECIM as u64;
+         let mut flags = self.pending.take();
+         if index < N_WARMUP_FRAMES {
+@@ -598,8 +577,18 @@ impl FrameEmitter {
+             quality[0] = record;
+         }
+         if let Some(sharpness) = sharpness {
+-            sharpness[0] = self.frame_sharpness(n_visible);
++            sharpness.values[0] = self.frame_sharpness(n_visible);
++            if let Some(rows) = sharpness.specific {
++                write_specific(&mut rows[0], &self.spec, record);
++            }
+         }
+-        1
++    }
++}
++
++#[cfg(test)]
++impl FrameEmitter {
++    pub(super) fn held_bits(&self) -> Option<([u64; 21], bool)> {
++        self.held_core
++            .map(|h| (h.values.map(f64::to_bits), h.tainted))
+     }
+ }
+diff --git a/soneflow/src/zwtv/stream/fast.rs b/soneflow/src/zwtv/stream/fast.rs
+index 54c9240..b7b441c 100644
+--- a/soneflow/src/zwtv/stream/fast.rs
++++ b/soneflow/src/zwtv/stream/fast.rs
+@@ -161,14 +161,11 @@ impl super::ZwtvStream {
+             if emission.nonfinite_since_prev {
+                 self.emitter.raise(FrameFlags::NONFINITE_INPUT);
+             }
+-            let (out, quality, sharpness) = sink.rest();
+             let emitted = self.emitter.on_levels_d0(
+                 emission.levels,
+                 emission.sample_ordinal,
+                 *due,
+-                out,
+-                quality,
+-                sharpness,
++                sink.rest(),
+             );
+             *due = DownstreamDue::NONE;
+             sink.written += emitted.written;
+diff --git a/soneflow/src/zwtv/stream/mod.rs b/soneflow/src/zwtv/stream/mod.rs
+index dde448b..6d918be 100644
+--- a/soneflow/src/zwtv/stream/mod.rs
++++ b/soneflow/src/zwtv/stream/mod.rs
+@@ -35,7 +35,7 @@ use push_hooks::Due;
+ #[cfg(test)]
+ use push_hooks::DueSlot;
+ use push_hooks::{NoPushHooks, PushHooks};
+-use sink::FrameSink;
++use sink::{FrameSink, Outputs};
+ #[cfg(test)]
+ use tol_stage::SpecEmission;
+ #[cfg(test)]
+@@ -342,6 +342,49 @@ impl ZwtvStream {
+         out: &mut [StreamFrame],
+         quality: &mut [FrameQualityV1],
+         sharpness: &mut [f64],
++    ) -> Result<usize, StreamUsageError> {
++        self.push_detailed(chunk, out, quality, sharpness, None)
++    }
++
++    /// Push samples and write specific loudness in sone/Bark alongside DIN sharpness.
++    ///
++    /// ```
++    /// use soneflow::{loudness_zwtv, FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
++    /// let x = vec![0.01; 4801];
++    /// let batch = loudness_zwtv(&x, 48000.0, FieldType::Free).unwrap();
++    /// let mut stream = ZwtvStream::new(FieldType::Free);
++    /// let cap = ZwtvStream::max_frames_for_chunk(x.len());
++    /// let mut frames = vec![StreamFrame::default(); cap];
++    /// let mut q = vec![FrameQualityV1::default(); cap];
++    /// let mut sharp = vec![0.0; cap];
++    /// let mut rows = vec![[0.0; 240]; cap];
++    /// let written = stream.push_with_specific_loudness(&x, &mut frames, &mut q, &mut sharp, &mut rows).unwrap();
++    /// assert_eq!(written, 50);
++    /// for k in 0..written {
++    ///     let j = frames[k].t_frame_index as usize;
++    ///     for i in 0..240 {
++    ///         assert_eq!(rows[k][i].to_bits(), batch.n_specific[i * 51 + j].to_bits());
++    ///     }
++    /// }
++    /// ```
++    pub fn push_with_specific_loudness(
++        &mut self,
++        chunk: &[f64],
++        out: &mut [StreamFrame],
++        quality: &mut [FrameQualityV1],
++        sharpness: &mut [f64],
++        n_specific: &mut [[f64; 240]],
++    ) -> Result<usize, StreamUsageError> {
++        self.push_detailed(chunk, out, quality, sharpness, Some(n_specific))
++    }
++
++    fn push_detailed(
++        &mut self,
++        chunk: &[f64],
++        out: &mut [StreamFrame],
++        quality: &mut [FrameQualityV1],
++        sharpness: &mut [f64],
++        specific: Option<&mut [[f64; 240]]>,
+     ) -> Result<usize, StreamUsageError> {
+         #[cfg(test)]
+         stream_hooks::begin_public_call();
+@@ -349,24 +392,22 @@ impl ZwtvStream {
+             return Err(StreamUsageError::AfterFlush);
+         }
+         self.check_timeline(chunk.len())?;
+-        let required = Self::max_frames_for_chunk(chunk.len());
+-        if out.len() < required {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
+-        if quality.len() < required {
+-            return Err(StreamUsageError::QualityCapacity);
+-        }
+-        if sharpness.len() < required {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
+-        self.check_environment()?;
+-        let sink = FrameSink {
++        let outputs = Outputs::checked(
+             out,
+-            quality: Some(quality),
+-            sharpness: Some(sharpness),
+-            written: 0,
+-        };
+-        Ok(self.push_into(chunk, sink, push_hooks(chunk.len())))
++            quality,
++            sharpness,
++            specific,
++            Self::max_frames_for_chunk(chunk.len()),
++        )?;
++        self.check_environment()?;
++        Ok(self.push_into(
++            chunk,
++            FrameSink {
++                outputs,
++                written: 0,
++            },
++            push_hooks(chunk.len()),
++        ))
+     }
+ 
+     fn check_timeline(&self, len: usize) -> Result<(), StreamUsageError> {
+@@ -408,9 +449,11 @@ impl ZwtvStream {
+         hooks: H,
+     ) -> usize {
+         let sink = FrameSink {
+-            out,
+-            quality,
+-            sharpness: None,
++            outputs: Outputs {
++                out,
++                quality,
++                sharpness: None,
++            },
+             written: 0,
+         };
+         self.push_into(chunk, sink, hooks)
+@@ -459,7 +502,11 @@ impl ZwtvStream {
+         stream_hooks::begin_public_call();
+         assert!(!out.is_empty());
+         self.check_timeline(0).expect("stream timeline exhausted");
+-        self.flush_impl(out, None, None)
++        self.flush_impl(Outputs {
++            out,
++            quality: None,
++            sharpness: None,
++        })
+     }
+ 
+     /// Finish the existing held slot without inventing input samples. The
+@@ -480,7 +527,11 @@ impl ZwtvStream {
+             return Err(StreamUsageError::QualityCapacity);
+         }
+         self.check_environment()?;
+-        Ok(self.flush_impl(out, Some(quality), None))
++        Ok(self.flush_impl(Outputs {
++            out,
++            quality: Some(quality),
++            sharpness: None,
++        }))
+     }
+ 
+     /// Finish the held slot as
+@@ -540,29 +591,58 @@ impl ZwtvStream {
+         out: &mut [StreamFrame],
+         quality: &mut [FrameQualityV1],
+         sharpness: &mut [f64],
++    ) -> Result<usize, StreamUsageError> {
++        self.flush_detailed(out, quality, sharpness, None)
++    }
++
++    /// Flush the held slot with the same outputs as push_with_specific_loudness.
++    ///
++    /// ```
++    /// use soneflow::{loudness_zwtv, FieldType, FrameQualityV1, StreamFrame, ZwtvStream};
++    /// let x = vec![0.01; 4801];
++    /// let batch = loudness_zwtv(&x, 48000.0, FieldType::Free).unwrap();
++    /// let mut stream = ZwtvStream::new(FieldType::Free);
++    /// let cap = ZwtvStream::max_frames_for_chunk(x.len());
++    /// let mut frames = vec![StreamFrame::default(); cap];
++    /// let mut q = vec![FrameQualityV1::default(); cap];
++    /// let mut sharp = vec![0.0; cap];
++    /// let mut rows = vec![[0.0; 240]; cap];
++    /// stream.push(&x, &mut frames);
++    /// let written = stream.flush_with_specific_loudness(&mut frames, &mut q, &mut sharp, &mut rows).unwrap();
++    /// assert_eq!(written, 1);
++    /// for k in 0..written {
++    ///     let j = frames[k].t_frame_index as usize;
++    ///     for i in 0..240 {
++    ///         assert_eq!(rows[k][i].to_bits(), batch.n_specific[i * 51 + j].to_bits());
++    ///     }
++    /// }
++    /// ```
++    pub fn flush_with_specific_loudness(
++        &mut self,
++        out: &mut [StreamFrame],
++        quality: &mut [FrameQualityV1],
++        sharpness: &mut [f64],
++        n_specific: &mut [[f64; 240]],
++    ) -> Result<usize, StreamUsageError> {
++        self.flush_detailed(out, quality, sharpness, Some(n_specific))
++    }
++
++    fn flush_detailed(
++        &mut self,
++        out: &mut [StreamFrame],
++        quality: &mut [FrameQualityV1],
++        sharpness: &mut [f64],
++        specific: Option<&mut [[f64; 240]]>,
+     ) -> Result<usize, StreamUsageError> {
+         #[cfg(test)]
+         stream_hooks::begin_public_call();
+         self.check_timeline(0)?;
+-        if out.is_empty() {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
+-        if quality.is_empty() {
+-            return Err(StreamUsageError::QualityCapacity);
+-        }
+-        if sharpness.is_empty() {
+-            return Err(StreamUsageError::OutputCapacity);
+-        }
++        let outputs = Outputs::checked(out, quality, sharpness, specific, 1)?;
+         self.check_environment()?;
+-        Ok(self.flush_impl(out, Some(quality), Some(sharpness)))
++        Ok(self.flush_impl(outputs))
+     }
+ 
+-    fn flush_impl(
+-        &mut self,
+-        out: &mut [StreamFrame],
+-        quality: Option<&mut [FrameQualityV1]>,
+-        sharpness: Option<&mut [f64]>,
+-    ) -> usize {
++    fn flush_impl(&mut self, outputs: Outputs<'_>) -> usize {
+         let _guard = DenormalGuard::new();
+         #[cfg(test)]
+         stream_hooks::assert_no_hooks_for_active_call();
+@@ -574,13 +654,9 @@ impl ZwtvStream {
+         if let Err((band, reason)) = self.tol.validate_numeric() {
+             self.filter_fault(band, reason, &mut transaction);
+         }
+-        let written = self.emitter.finish(
+-            self.consumed_samples,
+-            &mut transaction,
+-            out,
+-            quality,
+-            sharpness,
+-        );
++        let written = self
++            .emitter
++            .finish(self.consumed_samples, &mut transaction, outputs);
+         if transaction {
+             self.tol.reset_numeric();
+         }
+@@ -681,3 +757,6 @@ mod env_tests;
+ mod sharpness_tests;
+ #[cfg(test)]
+ mod tests;
++
++#[cfg(test)]
++mod specific_tests;
+diff --git a/soneflow/src/zwtv/stream/sharpness_tests.rs b/soneflow/src/zwtv/stream/sharpness_tests.rs
+index 368faf8..eac646f 100644
+--- a/soneflow/src/zwtv/stream/sharpness_tests.rs
++++ b/soneflow/src/zwtv/stream/sharpness_tests.rs
+@@ -22,7 +22,7 @@ const SENTINEL: f64 = f64::from_bits(0x7ff8_dead_beef_0001);
+ /// 480-sample call, `[3_840, 4_320)`.
+ const BAD_AT: usize = 4_000;
+ 
+-fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
++pub(super) fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
+     let peak = 2e-5 * 10f64.powf(db / 20.0) * SQRT_2;
+     (0..len)
+         .map(|i| peak * (2.0 * PI * freq * i as f64 / FS).sin())
+@@ -30,12 +30,12 @@ fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
+ }
+ 
+ /// 1 kHz, 60 dB, 0.2 s.
+-fn tone() -> Vec<f64> {
++pub(super) fn tone() -> Vec<f64> {
+     sine(1_000.0, 60.0, 9_600)
+ }
+ 
+ /// Deterministic white noise (xorshift64), uniform, `db` dB SPL RMS.
+-fn white_noise(db: f64, len: usize) -> Vec<f64> {
++pub(super) fn white_noise(db: f64, len: usize) -> Vec<f64> {
+     let amplitude = 2e-5 * 10f64.powf(db / 20.0) * 3f64.sqrt();
+     let mut state = 0x9e37_79b9_7f4a_7c15_u64;
+     (0..len)
+@@ -52,7 +52,7 @@ fn white_noise(db: f64, len: usize) -> Vec<f64> {
+ /// The five signals of the T6 integration test (`tests/stream_sharpness.rs`):
+ /// `common::synth_signal()` written out, two 60 dB sines, a 70 dB tone burst,
+ /// and silence followed by a sine.
+-fn t6_signals() -> Vec<(&'static str, Vec<f64>)> {
++pub(super) fn t6_signals() -> Vec<(&'static str, Vec<f64>)> {
+     let synth = (0..48_000)
+         .map(|i| {
+             let t = i as f64 / FS;
+@@ -1025,7 +1025,7 @@ fn t9_recorder_pairs_each_computed_frame_with_its_write() {
+ /// `--lib` cannot import an integration test, so the two places must change
+ /// together.
+ #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+-mod e1_3_signals {
++pub(super) mod e1_3_signals {
+     use super::FS;
+ 
+     /// Uniform in [-1, 1) from a 64-bit LCG.
+@@ -1080,7 +1080,7 @@ mod e1_3_signals {
+     /// The end-to-end signals (E1.3): intermittent noise (the case closest to
+     /// the tolerance in the 2026-12-07 x86_64 measurement) and a tone onset
+     /// after silence.
+-    pub(super) fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
++    pub(in crate::zwtv::stream) fn end_to_end_signals() -> Vec<(&'static str, Vec<f64>)> {
+         let bursts = synthetic_signals()
+             .into_iter()
+             .find(|(name, _)| *name == "bursts")
+diff --git a/soneflow/src/zwtv/stream/sink.rs b/soneflow/src/zwtv/stream/sink.rs
+index f55364c..e17eafc 100644
+--- a/soneflow/src/zwtv/stream/sink.rs
++++ b/soneflow/src/zwtv/stream/sink.rs
+@@ -1,32 +1,73 @@
+-use super::diagnostics::FrameQualityV1;
++use super::diagnostics::{FrameQualityV1, FAULT_FALLBACK};
+ use super::frame::StreamFrame;
++use crate::error::StreamUsageError;
+ 
+-/// The caller's output buffers for one public call, and how many frames are
+-/// already written to them.
+-pub(super) struct FrameSink<'a> {
+-    pub(super) out: &'a mut [StreamFrame],
+-    pub(super) quality: Option<&'a mut [FrameQualityV1]>,
+-    /// One sharpness value per frame (`*_with_sharpness_din` only).
+-    pub(super) sharpness: Option<&'a mut [f64]>,
+-    pub(super) written: usize,
++pub(super) struct SharpnessOutputs<'a> {
++    pub values: &'a mut [f64],
++    pub specific: Option<&'a mut [[f64; 240]]>,
++}
++
++pub(super) struct Outputs<'a> {
++    pub out: &'a mut [StreamFrame],
++    pub quality: Option<&'a mut [FrameQualityV1]>,
++    pub sharpness: Option<SharpnessOutputs<'a>>,
++}
++impl<'a> Outputs<'a> {
++    pub(super) fn checked(
++        out: &'a mut [StreamFrame],
++        quality: &'a mut [FrameQualityV1],
++        values: &'a mut [f64],
++        specific: Option<&'a mut [[f64; 240]]>,
++        required: usize,
++    ) -> Result<Self, StreamUsageError> {
++        if out.len() < required {
++            return Err(StreamUsageError::OutputCapacity);
++        }
++        if quality.len() < required {
++            return Err(StreamUsageError::QualityCapacity);
++        }
++        if values.len() < required {
++            return Err(StreamUsageError::OutputCapacity);
++        }
++        if specific.as_ref().is_some_and(|rows| rows.len() < required) {
++            return Err(StreamUsageError::OutputCapacity);
++        }
++        Ok(Self {
++            out,
++            quality: Some(quality),
++            sharpness: Some(SharpnessOutputs { values, specific }),
++        })
++    }
+ }
+ 
+-/// The unwritten tails of the three buffers.
+-pub(super) type SinkRest<'s> = (
+-    &'s mut [StreamFrame],
+-    Option<&'s mut [FrameQualityV1]>,
+-    Option<&'s mut [f64]>,
+-);
++pub(super) struct FrameSink<'a> {
++    pub outputs: Outputs<'a>,
++    pub written: usize,
++}
+ 
+ impl FrameSink<'_> {
+-    /// The unwritten tails of the three buffers.
++    /// Replays and restarts can only access unwritten slots.
+     #[inline(always)]
+-    pub(super) fn rest(&mut self) -> SinkRest<'_> {
+-        let written = self.written;
+-        (
+-            &mut self.out[written..],
+-            self.quality.as_deref_mut().map(|q| &mut q[written..]),
+-            self.sharpness.as_deref_mut().map(|s| &mut s[written..]),
+-        )
++    pub(super) fn rest(&mut self) -> Outputs<'_> {
++        let n = self.written;
++        let b = &mut self.outputs;
++        Outputs {
++            out: &mut b.out[n..],
++            quality: b.quality.as_deref_mut().map(|q| &mut q[n..]),
++            sharpness: b.sharpness.as_mut().map(|s| SharpnessOutputs {
++                values: &mut s.values[n..],
++                specific: s.specific.as_deref_mut().map(|rows| &mut rows[n..]),
++            }),
++        }
++    }
++}
++
++/// Pending faults can invalidate even a successful calculation on this tick.
++#[inline]
++pub(super) fn write_specific(dst: &mut [f64; 240], src: &[f64; 240], record: FrameQualityV1) {
++    if record.quality_bits & FAULT_FALLBACK != 0 {
++        dst.fill(0.0);
++    } else {
++        *dst = *src;
+     }
+ }
+diff --git a/soneflow/src/zwtv/stream/specific_tests.rs b/soneflow/src/zwtv/stream/specific_tests.rs
+new file mode 100644
+index 0000000..a3ce8ef
+--- /dev/null
++++ b/soneflow/src/zwtv/stream/specific_tests.rs
+@@ -0,0 +1,671 @@
++use super::*;
++use crate::numeric_guard::test_env::{fast_path_backends, FpEnv, Rounding};
++use sharpness_tests::{sine, t6_signals, tone, white_noise};
++use stream_hooks::StreamHookEvent;
++use test_stream_hooks as log;
++const MARK: f64 = -99.;
++type Row = [f64; 240];
++
++#[derive(Debug, PartialEq)]
++struct Point {
++    frame: (u64, u64, u64, u32, u32),
++    q: FrameQualityV1,
++    h: u64,
++    row: [u64; 240],
++}
++struct Buffers {
++    f: Vec<StreamFrame>,
++    q: Vec<FrameQualityV1>,
++    h: Vec<f64>,
++    r: Vec<Row>,
++}
++impl Buffers {
++    fn new([a, b, c, d]: [usize; 4]) -> Self {
++        Self {
++            f: vec![
++                StreamFrame {
++                    n: MARK,
++                    n_phon: MARK,
++                    t_frame_index: u64::MAX,
++                    _reserved: 42,
++                    flags: FrameFlags::WARMUP
++                };
++                a
++            ],
++            q: vec![
++                FrameQualityV1 {
++                    version: 42,
++                    ..Default::default()
++                };
++                b
++            ],
++            h: vec![MARK; c],
++            r: vec![[MARK; 240]; d],
++        }
++    }
++    fn call(
++        &mut self,
++        z: &mut ZwtvStream,
++        x: Option<&[f64]>,
++        mode: usize,
++    ) -> Result<usize, StreamUsageError> {
++        let Self { f, q, h, r } = self;
++        match (x, mode) {
++            (Some(x), 0) => Ok(z.push(x, f)),
++            (None, 0) => Ok(z.flush(f)),
++            (Some(x), 1) => z.push_with_quality(x, f, q),
++            (None, 1) => z.flush_with_quality(f, q),
++            (Some(x), 2) => z.push_with_sharpness_din(x, f, q, h),
++            (None, 2) => z.flush_with_sharpness_din(f, q, h),
++            (Some(x), _) => z.push_with_specific_loudness(x, f, q, h, r),
++            (None, _) => z.flush_with_specific_loudness(f, q, h, r),
++        }
++    }
++    fn check(&self, n: usize) {
++        let empty = Self::new([1; 4]);
++        assert!(self.f[n..].iter().all(|f| *f == empty.f[0]));
++        assert!(self.q[n..].iter().all(|q| *q == empty.q[0]));
++        assert!(self.h[n..]
++            .iter()
++            .chain(self.r[n..].as_flattened())
++            .all(|v| *v == MARK));
++    }
++    fn point(&self, k: usize) -> Point {
++        let f = self.f[k];
++        Point {
++            frame: (
++                f.t_frame_index,
++                f.n.to_bits(),
++                f.n_phon.to_bits(),
++                f.flags.bits(),
++                f._reserved,
++            ),
++            q: self.q[k],
++            h: self.h[k].to_bits(),
++            row: self.r[k].map(f64::to_bits),
++        }
++    }
++}
++#[derive(Default, PartialEq, Debug)]
++struct Run {
++    points: Vec<Point>,
++    calls: Vec<(usize, DiagnosticSnapshotV1)>,
++    computed_fallback: usize,
++    skipped_fallback: usize,
++}
++fn call(z: &mut ZwtvStream, x: Option<&[f64]>, mode: usize, run: &mut Run) {
++    let start = *z.emitter.emitted_internal_mut();
++    let mut b = Buffers::new([x.map_or(2, |v| ZwtvStream::max_frames_for_chunk(v.len())); 4]);
++    log::start_trace();
++    let n = b.call(z, x, mode).unwrap();
++    b.check(n);
++    let trace = log::take_trace();
++    let session = z.diagnostics().session_id;
++    let finish = *z.emitter.emitted_internal_mut();
++    assert_eq!(trace.ticks.len() as u64, finish - start);
++    let mut events = trace.calculations.iter();
++    let (mut k, mut expected) = (0, 0);
++    for (tick, (id, index, reached, ok)) in (start..finish).zip(trace.ticks) {
++        assert_eq!((id, index), (session, tick));
++        if tick % 4 != 0 {
++            continue;
++        }
++        let p = b.point(k);
++        assert_eq!(p.frame.0, tick / 4);
++        if mode >= 1 {
++            assert_eq!((p.q.session_id, p.q.t_frame_index), (session, tick / 4));
++        }
++        let calculated = if mode >= 2 && reached {
++            expected += 1;
++            let (sid, i, row) = events.next().unwrap();
++            assert_eq!((*sid, *i), (session, tick));
++            Some(row)
++        } else {
++            None
++        };
++        check_row(run, &p, mode, ok, calculated);
++        run.points.push(p);
++        k += 1;
++    }
++    assert_eq!(k, n);
++    assert!(events.next().is_none());
++    assert_eq!(log::spec_calcs(), expected);
++    run.calls.push((n, z.diagnostics()));
++}
++fn check_row(run: &mut Run, p: &Point, mode: usize, ok: bool, calculated: Option<&Row>) {
++    let fallback = p.q.quality_bits & 1 != 0;
++    if mode >= 1 && !ok {
++        assert!(fallback);
++    }
++    if let Some(row) = calculated {
++        if fallback && ok && row.iter().any(|v| *v > 0.) {
++            run.computed_fallback += 1;
++        }
++        if mode == 3 && !fallback {
++            assert_eq!(p.row, row.map(f64::to_bits));
++        }
++    } else if fallback {
++        run.skipped_fallback += 1;
++    }
++    if mode == 3 && fallback {
++        assert_eq!(p.row, [0; 240]);
++        assert_eq!(p.q.quality_bits, 3);
++    }
++}
++
++fn event(stage: u32, sample: usize, value: f64) -> StreamHookEvent {
++    StreamHookEvent {
++        public_call_id: 0,
++        sample,
++        stage,
++        band: 0,
++        field: 0,
++        raw_u64: value.to_bits(),
++    }
++}
++fn run(simd: bool, x: &[f64], mode: usize, events: &[StreamHookEvent], tail: bool) -> Run {
++    let mut z = ZwtvStream::with_backend(FieldType::Free, simd);
++    log::reset();
++    stream_hooks::install_schedule(events.to_vec());
++    let mut r = Run::default();
++    call(&mut z, Some(x), mode, &mut r);
++    assert_eq!(stream_hooks::executed_writes(), events.len());
++    stream_hooks::clear_schedule();
++    if tail {
++        z.emitter.inject_numeric(2, 0, 0, f64::NAN);
++    }
++    call(&mut z, None, mode, &mut r);
++    if tail {
++        assert_eq!(r.calls.last().unwrap().0, 1);
++        assert_eq!(r.points.last().unwrap().q.quality_bits, 3);
++    }
++    call(&mut z, None, mode, &mut r);
++    assert_eq!(r.calls.last().unwrap().0, 0);
++    assert_eq!(r.points.len(), crate::zwtv_out_frames(x.len()));
++    r
++}
++fn paired(simd: bool, x: &[f64], events: &[StreamHookEvent], tail: bool) -> Run {
++    let old = run(simd, x, 2, events, tail);
++    let new = run(simd, x, 3, events, tail);
++    assert_eq!(old.calls, new.calls);
++    for (a, b) in old.points.iter().zip(&new.points) {
++        assert_eq!((a.frame, a.q, a.h), (b.frame, b.q, b.h));
++    }
++    new
++}
++fn recovered(r: &Run) {
++    let first = r.points.iter().position(|p| p.q.quality_bits == 3).unwrap();
++    assert!(first > 0 && r.points[first - 1].row != [0; 240]);
++    assert!(r.points[first + 1..]
++        .iter()
++        .any(|p| p.q.quality_bits == 2 && p.row != [0; 240]));
++}
++#[test]
++fn t3a_faults_and_t4_tick_accounting() {
++    let _guard = FpEnv::guard();
++    let x = tone();
++    for &simd in fast_path_backends() {
++        for stage in [0, 1, 2, 3, 5] {
++            for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
++                let schedule: Vec<_> = (stage != 0)
++                    .then(|| event(stage, 1540, bad))
++                    .into_iter()
++                    .collect();
++                FpEnv::DEFAULT.set();
++                let fast = paired(simd, &x, &schedule, false);
++                let c = log::snapshot();
++                assert!(c.spec_blocks > 0);
++                if stage != 0 {
++                    recovered(&fast);
++                    assert!(fast.skipped_fallback > 0);
++                    if stage == 1 {
++                        assert!(c.entry_due_replays > 0);
++                    } else {
++                        assert!(c.downstream_restarts > 0);
++                    }
++                    let clean = run(simd, &x, 3, &[], false);
++                    assert_eq!(fast.points[..16], clean.points[..16]);
++                }
++                FpEnv::DEFAULT.checked_twin().set();
++                let checked = paired(simd, &x, &schedule, false);
++                assert!(log::snapshot().env_fallbacks > 0);
++                if stage != 0 {
++                    recovered(&checked);
++                }
++                assert_eq!(checked, fast);
++            }
++        }
++    }
++}
++#[test]
++fn t3b_cold_replay() {
++    let _guard = FpEnv::guard();
++    FpEnv::DEFAULT.set();
++    for &simd in fast_path_backends() {
++        let mut x = tone();
++        let clean = run(simd, &x, 3, &[], false);
++        x[4000] = f64::MAX;
++        let r = paired(simd, &x, &[], false);
++        assert!(log::snapshot().cold_replays > 0);
++        assert_eq!(r.points[..40], clean.points[..40]);
++        assert!(r.points[..40].iter().any(|p| p.row != [0; 240]));
++        recovered(&r);
++    }
++}
++#[test]
++fn t3c_nonfinite_samples() {
++    let _guard = FpEnv::guard();
++    for &simd in fast_path_backends() {
++        for v in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
++            FpEnv::DEFAULT.set();
++            let mut x = tone();
++            x[4000] = 0.;
++            let zero = run(simd, &x, 3, &[], false);
++            x[4000] = v;
++            let fast = paired(simd, &x, &[], false);
++            FpEnv::DEFAULT.checked_twin().set();
++            let checked = paired(simd, &x, &[], false);
++            assert_eq!(fast, checked);
++            let mut hit = false;
++            for (mut a, b) in fast.points.into_iter().zip(zero.points) {
++                assert_eq!(a.q.quality_bits, 0);
++                let mask = FrameFlags::NONFINITE_INPUT.bits();
++                if a.frame.3 & mask != 0 {
++                    hit |= a.row != [0; 240];
++                    a.frame.3 &= !mask;
++                }
++                assert_eq!(a, b);
++            }
++            assert!(hit);
++        }
++    }
++}
++#[test]
++fn t3d_pending_and_tail() {
++    let _guard = FpEnv::guard();
++    for &simd in fast_path_backends() {
++        for env in [FpEnv::DEFAULT, FpEnv::DEFAULT.checked_twin()] {
++            env.set();
++            let x = sine(1000., 90., 4801);
++            let pending = paired(simd, &x, &[event(3, 1465, f64::NAN)], false);
++            assert!(pending.computed_fallback > 0);
++            let current = paired(simd, &x, &[event(3, 1540, f64::NAN)], false);
++            assert!(current.skipped_fallback > 0);
++            let tail = paired(simd, &x, &[], true);
++            assert!(tail.skipped_fallback > 0);
++        }
++    }
++}
++#[test]
++fn t4_all_entries() {
++    let _guard = FpEnv::guard();
++    for env in [FpEnv::DEFAULT, FpEnv::DEFAULT.checked_twin()] {
++        env.set();
++        for mode in 0..4 {
++            let mut z = ZwtvStream::new(FieldType::Free);
++            let mut r = Run::default();
++            call(&mut z, Some(&[]), mode, &mut r);
++            assert_eq!(r.calls[0].0, 0);
++            call(&mut z, Some(&tone()[..4801]), mode, &mut r);
++            call(&mut z, None, mode, &mut r);
++            call(&mut z, None, mode, &mut r);
++            assert_eq!(r.calls[2].0, 1);
++            assert_eq!(r.calls[3].0, 0);
++        }
++    }
++}
++
++#[test]
++fn t3d_failed_result_is_never_copied() {
++    let mut dst = [-1.; 240];
++    let record = FrameQualityV1 {
++        quality_bits: 3,
++        ..Default::default()
++    };
++    sink::write_specific(&mut dst, &[2.; 240], record);
++    assert_eq!(dst.map(f64::to_bits), [0; 240]);
++}
++fn state(z: &mut ZwtvStream) -> impl PartialEq + std::fmt::Debug + use<> {
++    (
++        z.consumed_samples,
++        z.tol.sample_phase,
++        *z.emitter.emitted_internal_mut(),
++        z.emitter.held_bits(),
++        z.flushed,
++        z.residual_flags(),
++        z.diagnostics(),
++        z.tol.kernel_numeric_bits(),
++    )
++}
++fn primed(simd: bool) -> ZwtvStream {
++    let mut z = ZwtvStream::with_backend(FieldType::Free, simd);
++    let mut b = Buffers::new([3; 4]);
++    assert_eq!(b.call(&mut z, Some(&[0.01; 97]), 3), Ok(1));
++    b.check(1);
++    z
++}
++fn reject(z: &mut ZwtvStream, x: Option<&[f64]>, sizes: [usize; 4], error: StreamUsageError) {
++    let before = state(z);
++    let mut b = Buffers::new(sizes);
++    assert_eq!(b.call(z, x, 3), Err(error));
++    assert_eq!(state(z), before);
++    b.check(0);
++}
++fn retry(z: &mut ZwtvStream, x: Option<&[f64]>, simd: bool) {
++    let mut other = primed(simd);
++    let (mut a, mut b) = (Run::default(), Run::default());
++    for input in [x, None] {
++        call(z, input, 3, &mut a);
++        call(&mut other, input, 3, &mut b);
++    }
++    assert_eq!(a, b);
++}
++#[test]
++fn t2_atomic_checks() {
++    use StreamUsageError::*;
++    let _guard = FpEnv::guard();
++    let rn = FpEnv::DEFAULT;
++    let down = rn.rounding(Rounding::Down);
++    for &simd in fast_path_backends() {
++        for x in [
++            Some(&[0.02; 480][..]),
++            Some(&[][..]),
++            Some(&[0.1][..]),
++            None,
++        ] {
++            check_rejections(simd, x);
++        }
++        rn.set();
++        let mut z = ZwtvStream::with_backend(FieldType::Free, simd);
++        let mut b = Buffers::new([2; 4]);
++        for x in [&[][..], &[0.1][..], &[0.1; 23][..]] {
++            assert_eq!(b.call(&mut z, Some(x), 3), Ok(0));
++            b.check(0);
++        }
++        assert_eq!(b.call(&mut z, Some(&[0.1]), 3), Ok(1));
++        b.check(1);
++        let mut b = Buffers::new([1; 4]);
++        assert_eq!(b.call(&mut z, None, 3), Ok(0));
++        b.check(0);
++        reject(&mut z, None, [1, 1, 1, 0], OutputCapacity);
++        down.set();
++        reject(
++            &mut z,
++            None,
++            [1; 4],
++            UnsupportedRoundingMode { creation: false },
++        );
++        rn.set();
++        assert_eq!(b.call(&mut z, None, 3), Ok(0));
++        b.check(0);
++        reject(&mut z, Some(&[]), [0; 4], AfterFlush);
++    }
++}
++#[test]
++fn t5_mixed() {
++    let x = white_noise(60., 4801);
++    let reference = run(false, &x, 3, &[], false);
++    for end in 0..4 {
++        let mut z = ZwtvStream::with_backend(FieldType::Free, false);
++        let mut r = Run::default();
++        for (chunk, mode) in x
++            .chunks(480)
++            .enumerate()
++            .map(|(i, c)| (c, i % 4))
++            .chain(std::iter::once((&[][..], end)))
++        {
++            let start = r.points.len();
++            call(&mut z, (!chunk.is_empty()).then_some(chunk), mode, &mut r);
++            for p in &r.points[start..] {
++                let target = &reference.points[p.frame.0 as usize];
++                assert_eq!(p.frame, target.frame);
++                if mode >= 1 {
++                    assert_eq!(p.q, target.q);
++                }
++                if mode >= 2 {
++                    assert_eq!(p.h, target.h);
++                }
++                if mode == 3 {
++                    assert_eq!(p, target);
++                }
++            }
++        }
++        assert_eq!(r.points.len(), 51);
++        assert_eq!(r.calls.last().unwrap().0, 1);
++        assert_eq!(z.diagnostics(), reference.calls.last().unwrap().1);
++    }
++}
++fn after_reset(mode: usize, summary: bool, fault: bool) -> Run {
++    let mut z = ZwtvStream::new(FieldType::Free);
++    let mut first = Run::default();
++    call(&mut z, Some(&tone()), mode, &mut first);
++    if mode == 3 {
++        assert!(first.points.last().unwrap().row != [0; 240]);
++    }
++    let before = z.diagnostics();
++    if summary {
++        assert_eq!(z.reset_with_diagnostics(), Ok(before));
++    } else {
++        z.reset();
++    }
++    assert_eq!(z.diagnostics().session_id, before.session_id + 1);
++    let mut r = Run::default();
++    if fault {
++        call(&mut z, Some(&[0.01]), mode, &mut r);
++        z.emitter.inject_numeric(2, 0, 0, f64::NAN);
++    } else {
++        call(&mut z, Some(&tone()), mode, &mut r);
++    }
++    call(&mut z, None, mode, &mut r);
++    if fault {
++        assert_eq!(r.points[0].q.quality_bits, 3);
++    } else {
++        assert_eq!(r.points.len(), first.points.len());
++        for (a, b) in r.points.iter().zip(first.points) {
++            assert_eq!((a.frame, a.h, a.row), (b.frame, b.h, b.row));
++        }
++    }
++    r
++}
++#[test]
++fn t5_reset_sessions() {
++    let _guard = FpEnv::guard();
++    for summary in [false, true] {
++        FpEnv::DEFAULT.set();
++        for fault in [false, true] {
++            let mut new = after_reset(3, summary, fault);
++            let old = after_reset(2, summary, fault);
++            for p in &mut new.points {
++                p.row = [MARK.to_bits(); 240];
++            }
++            assert_eq!(new, old);
++        }
++        FpEnv::DEFAULT.rounding(Rounding::Down).set();
++        let mut invalid = ZwtvStream::new(FieldType::Free);
++        FpEnv::DEFAULT.set();
++        if summary {
++            invalid.reset_with_diagnostics().unwrap();
++        } else {
++            invalid.reset();
++        }
++        reject(
++            &mut invalid,
++            None,
++            [1; 4],
++            StreamUsageError::UnsupportedRoundingMode { creation: true },
++        );
++    }
++}
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++fn stream_specific_loudness(simd: bool, x: &[f64]) -> (Vec<Row>, usize) {
++    let _guard = FpEnv::guard();
++    FpEnv::DEFAULT.set();
++    log::reset_backend();
++    let r = run(simd, x, 3, &[], false);
++    (
++        r.points
++            .into_iter()
++            .map(|p| p.row.map(f64::from_bits))
++            .collect(),
++        log::simd_fast_blocks(),
++    )
++}
++#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
++#[test]
++fn t8_specific_simd_parity() {
++    use crate::numeric_guard::test_env::require_simd_or_skip;
++    if !require_simd_or_skip("t8_specific_simd_parity") {
++        return;
++    }
++    let (rtol, atol) = (1e-10, 1e-12);
++    let mut simd_blocks = Vec::new();
++    for (name, signal) in sharpness_tests::e1_3_signals::end_to_end_signals() {
++        let ctx = format!("stream n_specific {name}");
++        let (scalar, _) = stream_specific_loudness(false, &signal);
++        let (simd, blocks) = stream_specific_loudness(true, &signal);
++        assert!(!scalar.is_empty(), "{ctx}: no scalar record");
++        assert!(!simd.is_empty(), "{ctx}: no SIMD record");
++        assert_eq!(simd.len(), scalar.len(), "{ctx}: record count");
++        let (mut max_abs, mut max_rel, mut worst) = (0.0_f64, 0.0_f64, 0.0_f64);
++        let mut first_failure = None;
++        for (frame, (a, b)) in simd.iter().zip(&scalar).enumerate() {
++            for (i, (g, w)) in a.iter().zip(b).enumerate() {
++                let diff = (g - w).abs();
++                let tol = atol + rtol * w.abs();
++                max_abs = max_abs.max(diff);
++                if *w != 0.0 {
++                    max_rel = max_rel.max(diff / w.abs());
++                }
++                worst = worst.max(diff / tol);
++                if first_failure.is_none() && (diff > tol || diff.is_nan()) {
++                    first_failure = Some(format!(
++                        "{ctx} frame {frame} [{i}]: got {g:e}, want {w:e}, |diff|={diff:e} > tol {tol:e}"
++                    ));
++                }
++            }
++        }
++        println!("{ctx}: max abs {max_abs:.3e}, max rel {max_rel:.3e}, worst diff/tol {worst:.3e}");
++        if let Some(failure) = first_failure {
++            panic!("{failure}");
++        }
++        simd_blocks.push((name, blocks));
++    }
++    for (name, blocks) in simd_blocks {
++        assert!(
++            blocks > 0,
++            "stream n_specific {name}: the SIMD backend ran no SIMD fast-path block"
++        );
++    }
++}
++
++#[test]
++fn t9_extreme_rows() {
++    let _restore = FpEnv::guard();
++    let impulses = (0..24_000)
++        .map(|i| if i % 4_800 == 0 { 1_000.0 } else { 0.0 })
++        .collect();
++    let mut signals = vec![
++        ("sine 1 kHz 140 dB", sine(1_000.0, 140.0, 24_000)),
++        ("white noise 130 dB", white_noise(130.0, 24_000)),
++        ("sine 8 kHz 120 dB", sine(8_000.0, 120.0, 24_000)),
++        ("impulses of 1000 Pa every 4800 samples", impulses),
++    ];
++    signals.extend(t6_signals());
++
++    FpEnv::DEFAULT.set();
++    for &simd in fast_path_backends() {
++        for (_, x) in &signals {
++            let r = run(simd, x, 3, &[], false);
++            finite(&r);
++        }
++        for stage in [2, 3] {
++            for band in [0, 10, 20] {
++                for value in [
++                    crate::numeric_guard::CORE_MAX,
++                    crate::numeric_guard::CORE_MAX / 2.,
++                ] {
++                    let mut e = event(stage, 1540, value);
++                    e.band = band;
++                    let r = run(simd, &tone(), 3, &[e], false);
++                    assert!(r.points.iter().all(|p| p.q.quality_bits == 0));
++                    finite(&r);
++                }
++            }
++        }
++    }
++}
++fn finite(r: &Run) {
++    assert!(!r.points.is_empty());
++    for p in &r.points {
++        assert!(p
++            .row
++            .map(f64::from_bits)
++            .iter()
++            .all(|v| v.is_finite() && *v >= 0.));
++    }
++}
++
++fn check_rejections(simd: bool, x: Option<&[f64]>) {
++    use StreamUsageError::*;
++    let rn = FpEnv::DEFAULT;
++    let down = rn.rounding(Rounding::Down);
++    let cap = x.map_or(1, |a| ZwtvStream::max_frames_for_chunk(a.len()));
++    for i in 0..4 {
++        for multiple in [false, true] {
++            rn.set();
++            let mut z = primed(simd);
++            let mut sizes = [cap; 4];
++            sizes[i] -= 1;
++            if multiple {
++                sizes[i..].fill(cap - 1);
++                down.set();
++            }
++            reject(
++                &mut z,
++                x,
++                sizes,
++                if i == 1 {
++                    QualityCapacity
++                } else {
++                    OutputCapacity
++                },
++            );
++            rn.set();
++            retry(&mut z, x, simd);
++        }
++    }
++    for (creation, call_bad) in [(false, true), (true, false), (true, true)] {
++        rn.set();
++        let mut z = if creation {
++            down.set();
++            ZwtvStream::with_backend(FieldType::Free, simd)
++        } else {
++            primed(simd)
++        };
++        if call_bad {
++            down.set();
++        } else {
++            rn.set();
++        }
++        reject(&mut z, x, [cap; 4], UnsupportedRoundingMode { creation });
++        rn.set();
++        if !creation {
++            retry(&mut z, x, simd);
++        }
++    }
++    rn.set();
++    let mut z = primed(simd);
++    *z.emitter.emitted_internal_mut() = u64::MAX;
++    reject(&mut z, x, [0; 4], TimelineExhausted);
++    z.flushed = true;
++    reject(
++        &mut z,
++        x,
++        [0; 4],
++        if x.is_some() {
++            AfterFlush
++        } else {
++            TimelineExhausted
++        },
++    );
++}
+diff --git a/soneflow/src/zwtv/stream/test_stream_hooks.rs b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+index cbd691e..746fe35 100644
+--- a/soneflow/src/zwtv/stream/test_stream_hooks.rs
++++ b/soneflow/src/zwtv/stream/test_stream_hooks.rs
+@@ -242,3 +242,31 @@ pub(super) fn simd_fast_blocks() -> usize {
+ pub(super) fn record_simd_fast_block() {
+     BACKEND_LOG.with(|l| l.borrow_mut().simd_fast_blocks += 1);
+ }
++
++#[derive(Default)]
++pub(super) struct Trace {
++    pub ticks: Vec<(u64, u64, bool, bool)>,
++    pub calculations: Vec<(u64, u64, [f64; 240])>,
++}
++thread_local! { static TRACE:RefCell<Option<Trace>>=const { RefCell::new(None) }; }
++pub(super) fn start_trace() {
++    TRACE.with(|t| *t.borrow_mut() = Some(Trace::default()));
++    reset_sharpness();
++}
++pub(super) fn take_trace() -> Trace {
++    TRACE.with(|t| t.borrow_mut().take().unwrap())
++}
++pub(super) fn tick(session: u64, index: u64, reached: bool, ok: bool) {
++    TRACE.with(|t| {
++        if let Some(log) = t.borrow_mut().as_mut() {
++            log.ticks.push((session, index, reached, ok));
++        }
++    });
++}
++pub(super) fn calculated(session: u64, index: u64, row: &[f64; 240]) {
++    TRACE.with(|t| {
++        if let Some(log) = t.borrow_mut().as_mut() {
++            log.calculations.push((session, index, *row));
++        }
++    });
++}
+diff --git a/soneflow/tests/stream_alloc.rs b/soneflow/tests/stream_alloc.rs
+index 5eecda4..ba6c89b 100644
+--- a/soneflow/tests/stream_alloc.rs
++++ b/soneflow/tests/stream_alloc.rs
+@@ -49,4 +49,32 @@ fn push_and_flush_do_not_allocate() {
+         .unwrap();
+     stream.reset();
+     assert_eq!(ALLOCS.load(Ordering::Relaxed), before);
++
++    let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);
++    let mut rows = [[0.; 240]; 7];
++    let mut h = [0.; 7];
++    let mut input = [0.01; 480];
++    let start = ALLOCS.load(Ordering::Relaxed);
++    let first = stream
++        .push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows)
++        .unwrap();
++    assert!(first > 0);
++
++    input.fill(0.01);
++    for _ in 0..130 {
++        assert_eq!(
++            stream.push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows),
++            Ok(5)
++        );
++    }
++    assert_eq!(quality[4].quality_bits, 0);
++    assert_eq!(
++        stream.push_with_specific_loudness(&[0.01], &mut out, &mut quality, &mut h, &mut rows),
++        Ok(0)
++    );
++    assert_eq!(
++        stream.flush_with_specific_loudness(&mut out, &mut quality, &mut h, &mut rows),
++        Ok(1)
++    );
++    assert_eq!(ALLOCS.load(Ordering::Relaxed), start);
+ }
+diff --git a/soneflow/tests/stream_fault_rt.rs b/soneflow/tests/stream_fault_rt.rs
+index 6cf3d2e..2e09ee1 100644
+--- a/soneflow/tests/stream_fault_rt.rs
++++ b/soneflow/tests/stream_fault_rt.rs
+@@ -63,6 +63,37 @@ fn fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon(
+     ACTIVE.with(|flag| flag.set(false));
+     assert_eq!(ALLOCATIONS.load(Ordering::Relaxed), 0);
+     assert!(stream.diagnostics().incident_count > 0);
++
++    let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);
++    let mut rows = [[0.; 240]; 7];
++    let mut h = [0.; 7];
++    let mut input = [0.01; 480];
++    input[23] = f64::MAX;
++    ACTIVE.with(|f| f.set(true));
++    let first = stream
++        .push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows)
++        .unwrap();
++    assert!(first > 0);
++    assert!(quality[..first].iter().any(|q| q.quality_bits == 3));
++    assert!(quality[..first].iter().any(|q| q.quality_bits == 2));
++    input.fill(0.01);
++    for _ in 0..130 {
++        assert_eq!(
++            stream.push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows),
++            Ok(5)
++        );
++    }
++    assert_eq!(quality[4].quality_bits, 0);
++    assert_eq!(
++        stream.push_with_specific_loudness(&[0.01], &mut out, &mut quality, &mut h, &mut rows),
++        Ok(0)
++    );
++    assert_eq!(
++        stream.flush_with_specific_loudness(&mut out, &mut quality, &mut h, &mut rows),
++        Ok(1)
++    );
++    ACTIVE.with(|f| f.set(false));
++    assert_eq!(ALLOCATIONS.load(Ordering::Relaxed), 0);
+     rayon::ThreadPoolBuilder::new()
+         .num_threads(1)
+         .build_global()
+diff --git a/soneflow/tests/stream_no_rayon.rs b/soneflow/tests/stream_no_rayon.rs
+index afcb914..08b3432 100644
+--- a/soneflow/tests/stream_no_rayon.rs
++++ b/soneflow/tests/stream_no_rayon.rs
+@@ -19,6 +19,34 @@ fn stream_does_not_initialize_rayon_pool() {
+     stream
+         .flush_with_sharpness_din(&mut out, &mut quality, &mut sharpness)
+         .unwrap();
++
++    let mut stream = soneflow::ZwtvStream::new(soneflow::FieldType::Free);
++    let mut rows = [[0.; 240]; 7];
++    let mut h = [0.; 7];
++    let mut input = [0.01; 480];
++
++    let first = stream
++        .push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows)
++        .unwrap();
++    assert!(first > 0);
++
++    input.fill(0.01);
++    for _ in 0..130 {
++        assert_eq!(
++            stream.push_with_specific_loudness(&input, &mut out, &mut quality, &mut h, &mut rows),
++            Ok(5)
++        );
++    }
++    assert_eq!(quality[4].quality_bits, 0);
++    assert_eq!(
++        stream.push_with_specific_loudness(&[0.01], &mut out, &mut quality, &mut h, &mut rows),
++        Ok(0)
++    );
++    assert_eq!(
++        stream.flush_with_specific_loudness(&mut out, &mut quality, &mut h, &mut rows),
++        Ok(1)
++    );
++
+     assert!(
+         rayon::ThreadPoolBuilder::new()
+             .num_threads(1)
+diff --git a/soneflow/tests/stream_specific.rs b/soneflow/tests/stream_specific.rs
+new file mode 100644
+index 0000000..52abbf6
+--- /dev/null
++++ b/soneflow/tests/stream_specific.rs
+@@ -0,0 +1,258 @@
++mod common;
++
++use soneflow::{
++    loudness_zwtv, simd, zwtv_out_frames, FieldType, FrameFlags, FrameQualityV1, StreamFrame,
++    ZwtvStream,
++};
++use std::f64::consts::{PI, SQRT_2};
++
++const FS: f64 = 48_000.0;
++const SENTINEL: f64 = f64::from_bits(0x7ff8_dead_beef_0001);
++
++fn sine(freq: f64, db: f64, len: usize) -> Vec<f64> {
++    let peak = 2e-5 * 10f64.powf(db / 20.0) * SQRT_2;
++    (0..len)
++        .map(|i| peak * (2.0 * PI * freq * i as f64 / FS).sin())
++        .collect()
++}
++
++/// Deterministic white noise (xorshift64), uniform, `db` dB SPL RMS.
++fn white_noise(db: f64, len: usize) -> Vec<f64> {
++    let amplitude = 2e-5 * 10f64.powf(db / 20.0) * 3f64.sqrt();
++    let mut state = 0x9e37_79b9_7f4a_7c15_u64;
++    (0..len)
++        .map(|_| {
++            state ^= state << 13;
++            state ^= state >> 7;
++            state ^= state << 17;
++            let unit = (state >> 11) as f64 / (1u64 << 53) as f64;
++            amplitude * (2.0 * unit - 1.0)
++        })
++        .collect()
++}
++
++/// Index, `n` and `n_phon` bits, flags and the reserved word of a frame.
++type FrameBits = (u64, u64, u64, u32, u32);
++
++fn frame_bits(frame: &StreamFrame) -> FrameBits {
++    (
++        frame.t_frame_index,
++        frame.n.to_bits(),
++        frame.n_phon.to_bits(),
++        frame.flags.bits(),
++        frame._reserved,
++    )
++}
++
++fn sentinel_frame() -> StreamFrame {
++    StreamFrame {
++        t_frame_index: u64::MAX,
++        n: SENTINEL,
++        n_phon: SENTINEL,
++        flags: FrameFlags::default(),
++        _reserved: 0xdead_beef,
++    }
++}
++
++fn sentinel_quality() -> FrameQualityV1 {
++    FrameQualityV1 {
++        version: 0xdead_beef,
++        quality_bits: u32::MAX,
++        t_frame_index: u64::MAX,
++        session_id: u64::MAX,
++        recovery_generation: u64::MAX,
++        first_affected_internal: u64::MAX,
++        through_internal: u64::MAX,
++        stage_mask: u32::MAX,
++        reason_mask: u32::MAX,
++    }
++}
++
++/// Forces the scalar backend until dropped, then restores `false`.
++struct ForceScalar;
++
++impl ForceScalar {
++    fn on() -> Self {
++        simd::set_force_scalar(true);
++        ForceScalar
++    }
++}
++
++impl Drop for ForceScalar {
++    fn drop(&mut self) {
++        simd::set_force_scalar(false);
++    }
++}
++
++#[test]
++fn stream_specific_matches_batch_bitwise() {
++    {
++        let _guard = ForceScalar::on();
++        matrix("scalar");
++    }
++    #[cfg(target_arch = "x86_64")]
++    if common::require_avx2_or_skip("specific T1") {
++        matrix("avx2");
++    }
++    #[cfg(target_arch = "aarch64")]
++    if common::require_neon_or_skip("specific T1") {
++        matrix("neon");
++    }
++}
++
++fn matrix(backend: &str) {
++    let mut noise = white_noise(60., 144000);
++    for block in noise.chunks_mut(24000).skip(1).step_by(2) {
++        block.fill(0.);
++    }
++    let mut onset = vec![0.; 48000];
++    onset.extend(sine(1000., 60., 48000));
++    for (name, x) in [
++        ("tone", sine(1000., 60., 9600)),
++        ("60dB", white_noise(60., 48000)),
++        ("20dB", white_noise(20., 48000)),
++        ("intermittent", noise),
++        ("onset", onset),
++        ("silence", vec![0.; 24000]),
++    ] {
++        check(backend, name, &x, FieldType::Free, 0);
++    }
++    for (len, tail) in [(4800, 0), (4801, 1), (4824, 1), (4825, 0)] {
++        for field in [FieldType::Free, FieldType::Diffuse] {
++            check(backend, "tail", &white_noise(60., len), field, tail);
++        }
++    }
++}
++
++fn check(backend: &str, name: &str, x: &[f64], field: FieldType, tail: usize) {
++    let batch = loudness_zwtv(x, FS, field).unwrap();
++    let total = zwtv_out_frames(x.len());
++    if name == "tail" {
++        assert_eq!(total, if x.len() == 4800 { 50 } else { 51 });
++    }
++    for step in [1, 97, 480, 1024, 0] {
++        let mut new = ZwtvStream::new(field);
++        let mut old = ZwtvStream::new(field);
++        for session in 0..2 {
++            if session == 1 {
++                new.reset();
++                old.reset();
++            }
++            let (j, errors, low) = check_session(
++                &mut new,
++                &mut old,
++                x,
++                step,
++                session,
++                tail,
++                &batch.n_specific,
++            );
++            println!("{backend} {field:?} {name} len={} step={step} session={session} frames={j} tail={tail} mismatches={errors}",x.len());
++            assert_eq!((j, errors), (total, 0));
++            if name == "20dB" {
++                assert!(low);
++            }
++        }
++    }
++}
++
++fn check_session(
++    new: &mut ZwtvStream,
++    old: &mut ZwtvStream,
++    x: &[f64],
++    step: usize,
++    session: u64,
++    tail: usize,
++    specific: &[f64],
++) -> (usize, usize, bool) {
++    let total = zwtv_out_frames(x.len());
++    let (mut pos, mut j, mut errors, mut low) = (0, 0, 0, false);
++    for n in 0.. {
++        let len = if step == 0 {
++            [1, 0, 337, 98, 1024][n % 5]
++        } else {
++            step
++        };
++        let end = (pos + len).min(x.len());
++        let flushing = pos == x.len();
++        let cap = ZwtvStream::max_frames_for_chunk(end - pos);
++        let mut f = vec![sentinel_frame(); cap];
++        let mut q = vec![sentinel_quality(); cap];
++        let mut h = vec![SENTINEL; cap];
++        let mut rows = vec![[SENTINEL; 240]; cap];
++        let (mut g, mut r, mut u) = (f.clone(), q.clone(), h.clone());
++        let (count, other) = if flushing {
++            (
++                new.flush_with_specific_loudness(&mut f, &mut q, &mut h, &mut rows),
++                old.flush_with_sharpness_din(&mut g, &mut r, &mut u),
++            )
++        } else {
++            (
++                new.push_with_specific_loudness(&x[pos..end], &mut f, &mut q, &mut h, &mut rows),
++                old.push_with_sharpness_din(&x[pos..end], &mut g, &mut r, &mut u),
++            )
++        };
++        let count = count.unwrap();
++        assert_eq!(other, Ok(count));
++        assert_eq!(new.diagnostics(), old.diagnostics());
++        for k in 0..count {
++            assert_eq!(f[k].t_frame_index, j as u64);
++            assert_eq!(frame_bits(&f[k]), frame_bits(&g[k]));
++            assert_eq!(q[k], r[k]);
++            assert_eq!(q[k].session_id, session);
++            assert_eq!(h[k].to_bits(), u[k].to_bits());
++            let nonzero = rows[k].iter().any(|&v| v > 0.);
++            low |= f[k].n < 0.1 && nonzero;
++            if flushing {
++                assert!(nonzero);
++                assert_eq!(j, total - 1);
++            }
++            for (i, v) in rows[k].iter().enumerate() {
++                errors += usize::from(v.to_bits() != specific[i * total + j].to_bits());
++            }
++            j += 1;
++        }
++        for k in count..cap {
++            assert_eq!(frame_bits(&f[k]), frame_bits(&sentinel_frame()));
++            assert_eq!(q[k], sentinel_quality());
++            assert_eq!(h[k].to_bits(), SENTINEL.to_bits());
++            assert!(rows[k].iter().all(|v| v.to_bits() == SENTINEL.to_bits()));
++        }
++        if flushing {
++            assert_eq!(count, tail);
++
++            check_repeat(new, old, &mut f, &mut q, &mut h, &mut rows);
++            break;
++        }
++        pos = end;
++    }
++
++    (j, errors, low)
++}
++fn check_repeat(
++    new: &mut ZwtvStream,
++    old: &mut ZwtvStream,
++    f: &mut [StreamFrame],
++    q: &mut [FrameQualityV1],
++    h: &mut [f64],
++    rows: &mut [[f64; 240]],
++) {
++    let mut g = f.to_vec();
++    let mut r = q.to_vec();
++    let mut u = h.to_vec();
++    f.fill(sentinel_frame());
++    q.fill(sentinel_quality());
++    h.fill(SENTINEL);
++    rows.fill([SENTINEL; 240]);
++    assert_eq!(new.flush_with_specific_loudness(f, q, h, rows), Ok(0));
++    assert_eq!(old.flush_with_sharpness_din(&mut g, &mut r, &mut u), Ok(0));
++    assert_eq!(new.diagnostics(), old.diagnostics());
++    assert!(f
++        .iter()
++        .all(|v| frame_bits(v) == frame_bits(&sentinel_frame())));
++    assert!(q.iter().all(|v| *v == sentinel_quality()));
++    assert!(h
++        .iter()
++        .chain(rows.as_flattened())
++        .all(|v| v.to_bits() == SENTINEL.to_bits()));
++}

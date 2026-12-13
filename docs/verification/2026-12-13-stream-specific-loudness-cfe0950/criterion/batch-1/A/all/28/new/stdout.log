@@ -1,0 +1,69 @@
+{"cmd": ["<WORK_DIR>\\astra-d-cfe0950\\target-new\\release\\deps\\loudness-dbbfe6ec09cf97c4.exe", "zwtv_10s_t1|stream_push_10s_480chunk|stream_push_quality_10s_480chunk|stream_push_sharpness_10s_480chunk", "--bench", "--noplot"], "cwd": "<WORK_DIR>\\astra-d-cfe0950\\source-new", "start": 1797131323.1109545}
+Gnuplot not found, using plotters backend
+Benchmarking zwtv_10s_t1/scalar/480000
+Benchmarking zwtv_10s_t1/scalar/480000: Warming up for 3.0000 s
+
+Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 10.3s or enable flat sampling.
+Benchmarking zwtv_10s_t1/scalar/480000: Collecting 10 samples in estimated 10.280 s (55 iterations)
+Benchmarking zwtv_10s_t1/scalar/480000: Analyzing
+zwtv_10s_t1/scalar/480000
+                        time:   [184.67 ms 185.90 ms 187.38 ms]
+                        thrpt:  [2.5616 Melem/s 2.5820 Melem/s 2.5993 Melem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking zwtv_10s_t1/avx2/480000
+Benchmarking zwtv_10s_t1/avx2/480000: Warming up for 3.0000 s
+Benchmarking zwtv_10s_t1/avx2/480000: Collecting 10 samples in estimated 10.237 s (110 iterations)
+Benchmarking zwtv_10s_t1/avx2/480000: Analyzing
+zwtv_10s_t1/avx2/480000 time:   [92.535 ms 93.130 ms 93.503 ms]
+                        thrpt:  [5.1335 Melem/s 5.1541 Melem/s 5.1872 Melem/s]
+
+Benchmarking stream_push_10s_480chunk/scalar
+Benchmarking stream_push_10s_480chunk/scalar: Warming up for 3.0000 s
+
+Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 9.6s or enable flat sampling.
+Benchmarking stream_push_10s_480chunk/scalar: Collecting 10 samples in estimated 9.5820 s (55 iterations)
+Benchmarking stream_push_10s_480chunk/scalar: Analyzing
+stream_push_10s_480chunk/scalar
+                        time:   [173.07 ms 174.24 ms 176.03 ms]
+Benchmarking stream_push_10s_480chunk/avx2
+Benchmarking stream_push_10s_480chunk/avx2: Warming up for 3.0000 s
+Benchmarking stream_push_10s_480chunk/avx2: Collecting 10 samples in estimated 8.1684 s (110 iterations)
+Benchmarking stream_push_10s_480chunk/avx2: Analyzing
+stream_push_10s_480chunk/avx2
+                        time:   [74.063 ms 74.752 ms 75.549 ms]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+
+Benchmarking stream_push_quality_10s_480chunk/scalar
+Benchmarking stream_push_quality_10s_480chunk/scalar: Warming up for 3.0000 s
+
+Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 9.6s or enable flat sampling.
+Benchmarking stream_push_quality_10s_480chunk/scalar: Collecting 10 samples in estimated 9.5805 s (55 iterations)
+Benchmarking stream_push_quality_10s_480chunk/scalar: Analyzing
+stream_push_quality_10s_480chunk/scalar
+                        time:   [173.88 ms 175.66 ms 177.53 ms]
+Benchmarking stream_push_quality_10s_480chunk/avx2
+Benchmarking stream_push_quality_10s_480chunk/avx2: Warming up for 3.0000 s
+Benchmarking stream_push_quality_10s_480chunk/avx2: Collecting 10 samples in estimated 8.1508 s (110 iterations)
+Benchmarking stream_push_quality_10s_480chunk/avx2: Analyzing
+stream_push_quality_10s_480chunk/avx2
+                        time:   [73.797 ms 74.556 ms 75.296 ms]
+
+Benchmarking stream_push_sharpness_10s_480chunk/scalar
+Benchmarking stream_push_sharpness_10s_480chunk/scalar: Warming up for 3.0000 s
+
+Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 9.8s or enable flat sampling.
+Benchmarking stream_push_sharpness_10s_480chunk/scalar: Collecting 10 samples in estimated 9.7538 s (55 iterations)
+Benchmarking stream_push_sharpness_10s_480chunk/scalar: Analyzing
+stream_push_sharpness_10s_480chunk/scalar
+                        time:   [175.93 ms 176.78 ms 177.36 ms]
+Benchmarking stream_push_sharpness_10s_480chunk/avx2
+Benchmarking stream_push_sharpness_10s_480chunk/avx2: Warming up for 3.0000 s
+Benchmarking stream_push_sharpness_10s_480chunk/avx2: Collecting 10 samples in estimated 8.4624 s (110 iterations)
+Benchmarking stream_push_sharpness_10s_480chunk/avx2: Analyzing
+stream_push_sharpness_10s_480chunk/avx2
+                        time:   [75.899 ms 76.239 ms 76.574 ms]
+
+
+{"exit": 0, "end": 1797131440.2315092}

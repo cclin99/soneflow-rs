@@ -1,0 +1,34 @@
+[
+  {
+    "job": "test (macos-15)",
+    "job_id": 150862201167,
+    "raw_log_sha256": "1754c035ab0ab6642ab7fc7f21f8ed1ed778cc1f72c8b6b8262232744d0e65af",
+    "extracted_lines": 447,
+    "specific_ok": 23,
+    "conclusion": "success"
+  },
+  {
+    "job": "test (windows-latest)",
+    "job_id": 150862201168,
+    "raw_log_sha256": "8d4eb338313f7a5223187fb4d94b8213306f456082f95690d08d94903a04da7e",
+    "extracted_lines": 446,
+    "specific_ok": 23,
+    "conclusion": "success"
+  },
+  {
+    "job": "test (ubuntu-24.04-arm)",
+    "job_id": 150862201203,
+    "raw_log_sha256": "7f2133b3eb7b44450e6c320c7ebe2448109eee6a8a617d37a6c9e9071d87b530",
+    "extracted_lines": 450,
+    "specific_ok": 23,
+    "conclusion": "success"
+  },
+  {
+    "job": "test (ubuntu-latest)",
+    "job_id": 150862201256,
+    "raw_log_sha256": "b044c2b5d02457c787da5fbccd53967b124b9051ac518201e90406f0aae8f293",
+    "extracted_lines": 448,
+    "specific_ok": 23,
+    "conclusion": "success"
+  }
+]

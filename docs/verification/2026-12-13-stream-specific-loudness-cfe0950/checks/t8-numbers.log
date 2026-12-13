@@ -1,0 +1,32 @@
+{"cmd": ["cargo", "test", "-p", "soneflow", "--release", "--lib", "specific", "--", "--nocapture"], "cwd": "<WORK_DIR>\\astra-d-cfe0950\\source-new", "start": 1797122738.794975}
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running unittests src\lib.rs (<WORK_DIR>\astra-d-cfe0950\target-checks\release\deps\soneflow-209078178d441941.exe)
+
+running 18 tests
+test sharpness::tests::t2_uniform_specific_loudness_matches_independent_exp ... ok
+test sharpness::tests::t3_total_below_0_1_with_huge_specific_loudness_gives_zero ... ok
+test sharpness::tests::t4_zero_frames_with_nonempty_specific_is_shape ... ok
+test sharpness::tests::t4_zero_frames_with_empty_specific_is_empty ... ok
+test sharpness::tests::t4_total_is_checked_before_specific_loudness ... ok
+test zwtv::stream::specific_tests::t3d_failed_result_is_never_copied ... ok
+test zwtv::stream::specific_tests::t5_mixed ... ok
+test zwtv::stream::specific_tests::t2_atomic_checks ... ok
+test zwtv::stream::specific_tests::t4_all_entries ... ok
+test zwtv::stream::specific_tests::t3b_cold_replay ... ok
+test zwtv::stream::specific_tests::t5_reset_sessions ... ok
+test zwtv::stream::sharpness_tests::t7b_only_sharpness_calls_compute_specific_loudness ... ok
+test zwtv::stream::specific_tests::t3d_pending_and_tail ... ok
+stream n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2
+stream n_specific bursts: max abs 3.512e-13, max rel 7.742e-11, worst diff/tol 7.208e-2
+test zwtv::stream::specific_tests::t3c_nonfinite_samples ... ok
+stream n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3
+test zwtv::stream::specific_tests::t8_specific_simd_parity ... ok
+stream n_specific onset: max abs 5.063e-14, max rel 8.494e-13, worst diff/tol 6.012e-3
+test zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end ... ok
+test zwtv::stream::specific_tests::t9_extreme_rows ... ok
+test zwtv::stream::specific_tests::t3a_faults_and_t4_tick_accounting ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 194 filtered out; finished in 0.72s
+
+
+{"exit": 0, "end": 1797122740.0471733}

@@ -1,0 +1,447 @@
+2026-12-13T00:26:23.7333460Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:28.3968200Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:28.4911610Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:28.5072870Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:28.5688400Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:28.6269050Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:28.6802480Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:29.9618800Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:30.0514830Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:30.2342040Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:30.2977490Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:30.3580090Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:30.4873970Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:30.5653110Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:30.6472280Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:41.1823770Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:42.1691580Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:46.2065290Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:48.9277820Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:26:56.3055680Z test core::calc_slopes::checked_tests::invalid_domain_preserves_output_and_reports_first_band ... ok
+2026-12-13T00:26:56.3057380Z test core::calc_slopes::checked_tests::error_messages_are_frozen ... ok
+2026-12-13T00:26:56.3059000Z test core::calc_slopes::checked_tests::output_length_precedes_domain_and_never_writes ... ok
+2026-12-13T00:26:56.3060450Z test core::calc_slopes::checked_tests::valid_inputs_keep_all_three_api_bits ... ok
+2026-12-13T00:26:56.3063180Z test core::calc_slopes::checked_tests::rounding_rejection_is_atomic_and_follows_domain_checks_aarch64 ... ok
+2026-12-13T00:26:56.3064530Z test core::calc_slopes::product::tests::const_product_matches_validated_r11_constructor ... ok
+2026-12-13T00:26:56.3065170Z test core::calc_slopes::tests::analytic::core_hit_and_jump ... ok
+2026-12-13T00:26:56.3065740Z test core::calc_slopes::tests::analytic::continued_descent ... ok
+2026-12-13T00:26:56.3066310Z test core::calc_slopes::tests::analytic::flat_and_interfaces ... ok
+2026-12-13T00:26:56.3066810Z test core::calc_slopes::tests::analytic::invalid_models ... ok
+2026-12-13T00:26:56.3067410Z test core::calc_slopes::tests::analytic::wrong_slice - should panic ... ok
+2026-12-13T00:26:56.3169560Z test core::calc_slopes::tests::area_domain::adjacent_subnormal_endpoints_remain_bounded ... ok
+2026-12-13T00:26:56.3277960Z test core::calc_slopes::tests::area_domain::zero_width_pieces_preserve_valid_finite_area ... ok
+2026-12-13T00:26:56.3382870Z test core::calc_slopes::tests::area_domain::maximum_valid_endpoints_and_area_stay_finite ... ok
+2026-12-13T00:26:56.3506450Z test core::calc_slopes::tests::cut_clamp::drop_overflow_stays_on_unchanged_reach_branch ... ok
+2026-12-13T00:26:56.3628620Z test core::calc_slopes::tests::extremes::invalid_and_above_domain_cores ... ok
+2026-12-13T00:26:56.3731460Z test core::calc_slopes::tests::cut_clamp::band_cut_predicate_neighbors ... ok
+2026-12-13T00:26:56.3843590Z test core::calc_slopes::tests::cut_clamp::subnormal_cut_and_signed_zero_targets ... ok
+2026-12-13T00:26:56.3947130Z test core::calc_slopes::tests::extremes::scales_zero_width_and_overflow_distance ... ok
+2026-12-13T00:26:56.4048970Z test core::calc_slopes::tests::pieces::all_ranges_inside_band_and_sample_endpoint ... ok
+2026-12-13T00:26:56.4169900Z test core::calc_slopes::tests::pieces::exact_shared_edge_and_upward_jump ... ok
+2026-12-13T00:26:56.4271100Z test core::calc_slopes::tests::pieces::last_tenth_and_many_pieces_between_samples ... ok
+2026-12-13T00:26:56.4374170Z test core::calc_slopes::tests::pieces::nonfinite_models_and_collapsed_edges ... ok
+2026-12-13T00:26:56.4476610Z test core::calc_slopes::tests::pieces::range_uses_below_threshold_slope ... ok
+2026-12-13T00:26:56.4600510Z test core::calc_slopes::tests::policy::sanitizer_bit_boundaries ... ok
+2026-12-13T00:26:56.4737430Z test core::calc_slopes::tests::targeted::high_single_piece_samples_and_edges ... ok
+2026-12-13T00:26:56.4860760Z test core::calc_slopes::tests::extremes::threshold_ties_and_neighbors ... ok
+2026-12-13T00:26:56.4989430Z test core::calc_slopes::tests::terminal_slice::assigned_endpoint_differs_from_recomputed_value ... ok
+2026-12-13T00:26:56.5092170Z test core::calc_slopes::tests::terminal_slice::terminal_cut_sample_uses_computed_endpoint ... ok
+2026-12-13T00:26:56.5197540Z test core::calc_slopes::tests::terminal_slice::terminal_extension_keeps_last_sample_inside_piece ... ok
+2026-12-13T00:26:56.5300160Z test core::calc_slopes::tests::terminal_slice::terminal_piece_with_no_samples_does_not_move_cursor ... ok
+2026-12-13T00:26:56.5402270Z test core::calc_slopes::tests::targeted::sparse_and_walking_range_transitions ... ok
+2026-12-13T00:26:56.5502980Z test core::calc_slopes::tests::terminal_slice::terminal_threshold_sample_uses_assigned_endpoint ... ok
+2026-12-13T00:26:56.5603660Z test core::main_loudness::c_constants::tests::c_constants_are_the_widened_float32_literals ... ok
+2026-12-13T00:26:56.5705070Z test core::main_loudness::c_constants::tests::run_time_table_equals_the_const_table ... ok
+2026-12-13T00:26:56.5806460Z test core::main_loudness::core_band::tests::band0_correction_applies_only_while_korry_is_at_most_one ... ok
+2026-12-13T00:26:56.5909060Z test core::main_loudness::core_band::tests::core_loudness_starts_above_threshold_plus_dcb ... ok
+2026-12-13T00:26:56.6013650Z test core::main_loudness::core_band::tests::diffuse_and_free_field_differ_only_by_ddf ... ok
+2026-12-13T00:26:56.6018810Z test core::main_loudness::core_band::tests::excitation_at_the_threshold_gives_zero_core_loudness ... ok
+2026-12-13T00:26:56.6121420Z test core::main_loudness::core_band::tests::free_field_excitation_subtracts_the_transmission_term ... ok
+2026-12-13T00:26:56.6223380Z test core::main_loudness::core_band::tests::nan_excitation_gives_zero_core_loudness ... ok
+2026-12-13T00:26:56.6324690Z test core::main_loudness::low_freq::tests::group_level_is_ten_log10_of_the_summed_intensity ... ok
+2026-12-13T00:26:56.6419330Z test core::main_loudness::low_freq::tests::intensity_applies_the_annex_a_dll_correction_of_the_selected_row ... ok
+2026-12-13T00:26:56.6521490Z test core::main_loudness::low_freq::tests::low_freq_dll_row_matches_annex_a_at_every_threshold ... ok
+2026-12-13T00:26:56.6623710Z test core::main_loudness::low_freq::tests::low_freq_thresholds_are_strictly_increasing_per_band ... ok
+2026-12-13T00:26:56.6725270Z test core::main_loudness::low_freq::tests::low_freq_last_row_is_reachable_below_120_db ... ok
+2026-12-13T00:26:56.6827050Z test core::main_loudness::low_freq::tests::no_energy_leaves_the_three_lowest_critical_bands_at_zero ... ok
+2026-12-13T00:26:56.6927470Z test core::main_loudness::low_freq::tests::third_octave_bands_group_six_three_two_into_critical_bands ... ok
+2026-12-13T00:26:56.7028340Z test core::main_loudness::tests::clamped_variant_flags_and_matches_at_120 ... ok
+2026-12-13T00:26:56.7130800Z test core::main_loudness::tests::clamped_variant_shares_the_row_selection_below_the_clamp ... ok
+2026-12-13T00:26:56.7250360Z test core::sharpness::tests::t1_exactly_82_bark_points_lie_above_15_8 ... ok
+2026-12-13T00:26:56.7350750Z test core::sharpness::tests::t1_weights_above_15_8_bark_match_runtime_exp ... ok
+2026-12-13T00:26:56.7452040Z test core::sharpness::tests::t1_weights_up_to_15_8_bark_equal_k_times_z_bitwise ... ok
+2026-12-13T00:26:56.7552700Z test core::sharpness::tests::t4_core_nan_total_returns_none ... ok
+2026-12-13T00:26:56.7652780Z test core::sharpness::tests::t4_core_ordinary_frame_returns_some ... ok
+2026-12-13T00:26:56.7754610Z test core::main_loudness::tests::frame_major_batch_matches_per_frame_main_loudness ... ok
+2026-12-13T00:26:56.7855730Z test core::sharpness::tests::t4_core_overflow_returns_none ... ok
+2026-12-13T00:26:56.7956610Z test dsp::checked::tests::hidden_delay_overflow_is_rejected_even_with_finite_output ... ok
+2026-12-13T00:26:56.8057520Z test dsp::checked::tests::padded_and_reverse_coordinates_share_original_sample_grid ... ok
+2026-12-13T00:26:56.8159510Z test dsp::checked::tests::valid_prefix_cutoff_is_separate_from_reverse_fault_order ... ok
+2026-12-13T00:26:56.8260350Z test error::tests::check_finite_reports_first_offending_index ... ok
+2026-12-13T00:26:56.8360380Z test error::tests::batch_input_checks_rate_then_length_then_finiteness ... ok
+2026-12-13T00:26:56.8462870Z test error::tests::error_codes_are_frozen ... ok
+2026-12-13T00:26:56.8565170Z test error::tests::stream_usage_error_codes_are_frozen ... ok
+2026-12-13T00:26:56.8665320Z test numeric_guard::c4_tests::c4_negative_subnormal_with_daz_is_rejected_in_each_lane ... ok
+2026-12-13T00:26:56.8765850Z test numeric_guard::c4_tests::c4_tw_prestate_fault_cannot_be_hidden_by_overwrite ... ok
+2026-12-13T00:26:56.8870650Z test numeric_guard::test_env::aarch64_states_read_back_as_written ... ok
+2026-12-13T00:26:56.8971320Z test numeric_guard::tests::bounds_and_adjacent_values ... ok
+2026-12-13T00:26:56.9093390Z test numeric_guard::tests::fault_precedence_and_first_band ... ok
+2026-12-13T00:26:56.9195850Z test numeric_guard::tests::fpcr_qualification_predicate_truth_table ... ok
+2026-12-13T00:26:56.9295970Z test numeric_guard::tests::fpcr_rounding_modes_are_read_only ... ok
+2026-12-13T00:26:56.9398030Z test sharpness::tests::numeric_fault_maps_every_variant_to_internal_numeric_fault_at_output ... ok
+2026-12-13T00:26:56.9498660Z test sharpness::tests::t2_below_15_8_bark_matches_closed_form ... ok
+2026-12-13T00:26:56.9613510Z test sharpness::tests::t2_single_point_equals_weight_times_value_over_n_bitwise ... ok
+2026-12-13T00:26:56.9713010Z test sharpness::tests::t2_time_varying_frames_match_stationary_columns_bitwise ... ok
+2026-12-13T00:26:56.9815610Z test sharpness::tests::t2_uniform_specific_loudness_matches_independent_exp ... ok
+2026-12-13T00:26:56.9916040Z test sharpness::tests::t3_total_at_and_above_0_1_follows_formula ... ok
+2026-12-13T00:26:57.0016440Z test sharpness::tests::t3_total_below_0_1_gives_positive_zero ... ok
+2026-12-13T00:26:57.0118750Z test sharpness::tests::t3_total_below_0_1_with_huge_specific_loudness_gives_zero ... ok
+2026-12-13T00:26:57.0218200Z test sharpness::tests::t4_later_non_finite_precedes_earlier_overflow ... ok
+2026-12-13T00:26:57.0320030Z test sharpness::tests::t4_negative_infinity_is_non_finite_not_negative ... ok
+2026-12-13T00:26:57.0421860Z test sharpness::tests::t4_negative_values_are_reported_with_their_position ... ok
+2026-12-13T00:26:57.0522160Z test sharpness::tests::t4_negative_zero_is_not_an_error ... ok
+2026-12-13T00:26:57.0623450Z test sharpness::tests::t4_non_finite_values_are_reported_with_their_position ... ok
+2026-12-13T00:26:57.0724970Z test sharpness::tests::t4_overflow_at_0_1_with_1e306_everywhere ... ok
+2026-12-13T00:26:57.0824300Z test sharpness::tests::t4_stationary_with_239_values_is_shape ... ok
+2026-12-13T00:26:57.0926350Z test sharpness::tests::t4_time_varying_length_mismatch_is_shape ... ok
+2026-12-13T00:26:57.1029350Z test sharpness::tests::t4_total_is_checked_before_specific_loudness ... ok
+2026-12-13T00:26:57.1132480Z test sharpness::tests::t4_two_bad_points_report_the_smaller_bark ... ok
+2026-12-13T00:26:57.1231770Z test sharpness::tests::t4_zero_frames_with_empty_specific_is_empty ... ok
+2026-12-13T00:26:57.1334440Z test sharpness::tests::t4_zero_frames_with_nonempty_specific_is_shape ... ok
+2026-12-13T00:26:57.1433800Z test sone2phon::tests::anchors_and_branch_monotonicity ... ok
+2026-12-13T00:26:57.1550460Z test tables::tests::table_shapes_and_spot_values ... ok
+2026-12-13T00:26:57.1652640Z test types::field_type_tests::from_str_matches_py_vocabulary ... ok
+2026-12-13T00:26:57.1758590Z test types::field_type_tests::try_from_i32_matches_abi_table ... ok
+2026-12-13T00:26:57.1858770Z test zwst::checked::tests::checked_decimation_preserves_normal_bits ... ok
+2026-12-13T00:26:57.1971440Z test core::calc_slopes::tests::extremes::seeded_frames_all_paths ... ok
+2026-12-13T00:26:57.2083240Z test numeric_guard::c4_tests::c4_integer_predicate_matches_scalar_and_preserves_full_mxcsr ... ok
+2026-12-13T00:26:57.2207440Z test zwst::checked::tests::spectrum_and_levels_match_original_bits ... ok
+2026-12-13T00:26:57.2310880Z test zwtv::batch_checked::lane_path_tests::nl_checked_frame_fault_reports_lane_3_of_group_8 ... ok
+2026-12-13T00:26:57.2418880Z test zwtv::batch_checked::lane_path_tests::nl_entry_fallback_fault_reports_lane_3_of_group_8 ... ok
+2026-12-13T00:26:57.2545370Z test zwtv::batch_checked::lane_path_tests::nl_mosqito_tail_valid_seed_takes_no_entry_fallback ... ok
+2026-12-13T00:26:57.2658230Z test zwtv::batch_checked::env_tests::flushing_worker_takes_every_batch_fast_path_bit_exactly ... ok
+2026-12-13T00:26:57.2760760Z test zwtv::batch_checked::lane_path_tests::nl_unvalidated_core_rejects_one_bad_frame_of_band_11 ... ok
+2026-12-13T00:26:57.2862660Z test zwtv::batch_checked::lane_path_tests::nl_unvalidated_valid_core_takes_the_fast_path_every_frame ... ok
+2026-12-13T00:26:57.2966570Z test zwtv::batch_checked::lane_path_tests::out_of_range_tol_fast_path_detects_one_lane_or_one_lane_pair ... ok
+2026-12-13T00:26:57.3070190Z test zwtv::batch_checked::lane_path_tests::out_of_range_tol_filter_fault_reports_band_27_of_group_6 ... ok
+2026-12-13T00:26:57.3173250Z test zwtv::batch_checked::lane_path_tests::out_of_range_tol_level_overflow_reports_band_27_of_group_6 ... ok
+2026-12-13T00:26:57.3275960Z test zwtv::batch_checked::tests::automatic_batch_backend_runs_simd_units ... ok
+2026-12-13T00:26:57.3378470Z test zwtv::batch_checked::tests::c4_temporal_lengths_bits_and_first_error_index ... ok
+2026-12-13T00:26:57.3482050Z test zwtv::batch_checked::lane_path_tests::nl_unqualified_caller_keeps_stolen_units_checked ... ok
+2026-12-13T00:26:57.3584690Z test zwtv::batch_checked::tests::checked_stages_preserve_normal_backend_bits ... ok
+2026-12-13T00:26:57.3686570Z test zwtv::batch_checked::tests::order1_mxcsr_qualification_predicate_exhaustive ... ok
+2026-12-13T00:26:57.5737550Z test zwtv::batch_checked::env_tests::worker_environment_decides_each_batch_unit ... ok
+2026-12-13T00:26:58.1069080Z test zwtv::batch_checked::tests::order1_batch_tol_dispatch_counters_and_precedence ... ok
+2026-12-13T00:26:58.1271330Z test zwtv::batch_checked::tests::order5_batch_hooks_snapshots_due_cd_and_ie_case1 ... ok
+2026-12-13T00:26:58.2076940Z test zwtv::batch_checked::tests::order5_batch_hooks_unhooked_first_block_fault_replays_from_start ... ok
+2026-12-13T00:26:58.2330640Z test zwtv::batch_checked::tests::order5_batch_simd_lane_isolation_tol_and_nl ... ok
+2026-12-13T00:26:58.2433810Z test zwtv::batch_checked::tests::product_nl_hooks_match_an_empty_hook_schedule ... ok
+2026-12-13T00:26:58.2515890Z test zwtv::batch_checked::tests::product_tw_hooks_match_an_empty_hook_schedule ... ok
+2026-12-13T00:26:58.2788880Z test zwtv::batch_checked::tests::order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry ... ok
+2026-12-13T00:26:58.2905050Z test zwtv::batch_checked::tests::slope_faults_use_internal_time_then_band ... ok
+2026-12-13T00:26:58.2905690Z test zwtv::grid::tests::internal_rate_is_input_rate_over_decimation ... ok
+2026-12-13T00:26:58.3033580Z test zwtv::nonlinear_decay::scalar::checked_tests::selected_states_and_normal_subnormal_interpolation ... ok
+2026-12-13T00:26:58.3150440Z test zwtv::nonlinear_decay::scalar::tests::zero_init_default_and_mosqito_seed_formula ... ok
+2026-12-13T00:26:58.3273650Z test zwtv::nonlinear_decay::simd_kernel_tests::c4_field_and_lane_ties_preserve_all_reasons ... ok
+2026-12-13T00:26:58.3396860Z test zwtv::nonlinear_decay::simd_kernel_tests::lowest_lane_in_either_persistent_field_is_reported ... ok
+2026-12-13T00:26:58.3543900Z test zwtv::nonlinear_decay::simd_kernel_tests::vector_subnormal_interpolation_and_updates_preserve_bits ... ok
+2026-12-13T00:26:58.3661040Z test zwtv::batch_checked::tests::scalar_batch_backend_runs_no_simd_unit ... ok
+2026-12-13T00:26:58.3682340Z test zwtv::nonlinear_decay::tests::dispatching_entry_points_use_zero_state ... ok
+2026-12-13T00:26:58.3795030Z test zwtv::nonlinear_decay::tests::single_and_two_frame_inputs_do_not_panic_and_start_from_zero ... ok
+2026-12-13T00:26:58.3883820Z test zwtv::nonlinear_decay::tests::silent_tail_makes_both_initialisations_identical ... ok
+2026-12-13T00:26:58.3887630Z test zwtv::par::tests::both_modes_visit_every_chunk_once_in_index_order ... ok
+2026-12-13T00:26:58.3892150Z test zwtv::nonlinear_decay::tests::tail_seed_only_changes_the_start_of_the_output ... ok
+2026-12-13T00:26:58.7771820Z test zwtv::batch_checked::tests::order2_batch_tol_fast_blocks_cold_replay_and_mxcsr_restore ... ok
+2026-12-13T00:26:58.8707260Z test zwtv::processor::tests::processor_matches_free_function_and_reuses_scratch_capacity ... ok
+2026-12-13T00:26:59.1171100Z test zwtv::stream::containment_tests::clean_recovery_counter_excludes_tainted_successor_and_flush ... ok
+2026-12-13T00:26:59.1573520Z test zwtv::stream::containment_tests::finite_overflow_has_numeric_quality_without_input_sanitation_flag ... ok
+2026-12-13T00:26:59.3109360Z test zwtv::processor::tests::zwtv_out_frames_matches_pipeline_output ... ok
+2026-12-13T00:26:59.3214360Z test zwtv::stream::containment_tests::poisoned_held_nl_and_dormant_tw_are_visible_on_flush ... ok
+2026-12-13T00:26:59.3332080Z test zwtv::stream::containment_tests::quality_capacity_and_timeline_errors_are_atomic ... ok
+2026-12-13T00:26:59.3446270Z test zwtv::stream::containment_tests::same_transaction_all_observed_reasons_and_stages_are_unioned_once ... ok
+2026-12-13T00:27:00.9065260Z test zwtv::stream::containment_tests::sanitized_input_bits_match_explicit_zero_and_never_start_numeric_recovery ... ok
+2026-12-13T00:27:00.9167280Z test zwtv::stream::containment_tests::tail_fault_peek_ack_and_explicit_session_reset ... ok
+2026-12-13T00:27:00.9269550Z test zwtv::stream::denormal::tests::guard_sets_fz_and_restores_fpcr_and_fpsr ... ok
+2026-12-13T00:27:00.9372190Z test zwtv::stream::diagnostics::tests::acknowledged_then_new_fault_keeps_old_active_origin ... ok
+2026-12-13T00:27:00.9506830Z test zwtv::stream::diagnostics::tests::acknowledgement_does_not_erase_active_or_pending_coverage ... ok
+2026-12-13T00:27:00.9623770Z test zwtv::stream::diagnostics::tests::clean_counter_does_not_read_pending_or_unacked_history ... ok
+2026-12-13T00:27:00.9747700Z test zwtv::stream::diagnostics::tests::exhausted_session_reset_is_atomic ... ok
+2026-12-13T00:27:00.9850280Z test zwtv::stream::diagnostics::tests::explicit_reset_returns_old_summary_and_preserves_creation_validity ... ok
+2026-12-13T00:27:00.9952530Z test zwtv::stream::diagnostics::tests::flush_placeholder_never_increments_clean_counter ... ok
+2026-12-13T00:27:01.0056950Z test zwtv::stream::diagnostics::tests::frozen_pod_layouts ... ok
+2026-12-13T00:27:01.0173510Z test zwtv::stream::diagnostics::tests::healthy_and_creation_environment_are_distinct ... ok
+2026-12-13T00:27:01.0274860Z test zwtv::stream::diagnostics::tests::incident_reaches_frame_and_sticky_independently ... ok
+2026-12-13T00:27:01.0376430Z test zwtv::stream::diagnostics::tests::merging_same_transaction_does_not_count_a_new_incident ... ok
+2026-12-13T00:27:01.0478690Z test zwtv::stream::diagnostics::tests::old_pending_origin_survives_new_recovery_until_delivery_only ... ok
+2026-12-13T00:27:01.0581010Z test zwtv::stream::diagnostics::tests::pending_recovery_delivers_once_without_feedback ... ok
+2026-12-13T00:27:01.0703530Z test zwtv::stream::diagnostics::tests::repeated_fault_restarts_quarantine_and_coalesces_history ... ok
+2026-12-13T00:27:01.0839360Z test zwtv::stream::diagnostics::tests::saturated_sequence_cannot_be_acknowledged ... ok
+2026-12-13T00:27:01.0953840Z test zwtv::stream::diagnostics::tests::saturated_sequence_keeps_first_and_latest_origins ... ok
+2026-12-13T00:27:01.1096340Z test zwtv::stream::diagnostics::tests::tail_and_multiple_peeks_do_not_consume_incident ... ok
+2026-12-13T00:27:01.1224770Z test zwtv::stream::env_tests::cold_replay_in_a_later_block_starts_from_that_block_entry_flags ... ok
+2026-12-13T00:27:01.1364300Z test zwtv::stream::env_tests::cold_replay_starts_from_the_block_entry_flags ... ok
+2026-12-13T00:27:02.0443480Z test zwtv::stream::env_tests::default_nan_caller_falls_back_with_unchanged_bits ... ok
+2026-12-13T00:27:02.9321610Z test zwtv::stream::env_tests::directed_rounding_at_call_or_creation_falls_back ... ok
+2026-12-13T00:27:03.0851980Z test zwtv::stream::env_tests::enabled_trap_falls_back ... ok
+2026-12-13T00:27:03.6712800Z test zwtv::stream::env_tests::flush_to_zero_caller_takes_the_stream_fast_path_bit_exactly ... ok
+2026-12-13T00:27:03.6815290Z test zwtv::stream::frame::tests::flag_bits_and_frame_layout_are_frozen ... ok
+2026-12-13T00:27:03.6918470Z test zwtv::stream::frame::tests::insert_contains_and_take ... ok
+2026-12-13T00:27:05.7813010Z test zwtv::stream::containment_tests::fault_trace_is_chunk_invariant_and_recovers_without_ack ... ok
+2026-12-13T00:27:06.0951340Z test zwtv::stream::sharpness_tests::t6_cold_replay_keeps_loudness_and_the_sharpness_rules ... ok
+2026-12-13T00:27:06.1053540Z test zwtv::stream::sharpness_tests::stream_simd_specific_loudness_matches_scalar_end_to_end ... ok
+2026-12-13T00:27:06.4025310Z test zwtv::stream::sharpness_tests::t6_flush_checks_run_first_in_order_and_change_nothing ... ok
+2026-12-13T00:27:06.7562760Z test zwtv::stream::containment_tests::pending_fault_placeholder_covers_all_sample_phases_and_both_apis ... ok
+2026-12-13T00:27:06.8540650Z test zwtv::stream::sharpness_tests::t6_nan_sample_zeroed_on_the_fast_path_matches_the_checked_twin ... ok
+2026-12-13T00:27:07.2931830Z test zwtv::stream::sharpness_tests::t6_push_checks_run_first_in_order_and_change_nothing ... ok
+2026-12-13T00:27:07.4257770Z test zwtv::stream::sharpness_tests::t6_qualified_and_checked_environments_write_the_same_bits ... ok
+2026-12-13T00:27:09.3270450Z test zwtv::stream::sharpness_tests::t7b_only_sharpness_calls_compute_specific_loudness ... ok
+2026-12-13T00:27:09.3377910Z test zwtv::stream::sharpness_tests::t9_recorder_pairs_each_computed_frame_with_its_write ... ok
+2026-12-13T00:27:09.5029760Z test zwtv::stream::specific_tests::t2_atomic_checks ... ok
+2026-12-13T00:27:11.4261900Z test zwtv::stream::sharpness_tests::t9_extreme_inputs_and_the_premises_of_the_overflow_bound ... ok
+2026-12-13T00:27:11.7430760Z test zwtv::stream::specific_tests::t3b_cold_replay ... ok
+2026-12-13T00:27:15.6016760Z test zwtv::stream::specific_tests::t3c_nonfinite_samples ... ok
+2026-12-13T00:27:15.6117980Z test zwtv::stream::specific_tests::t3d_failed_result_is_never_copied ... ok
+2026-12-13T00:27:17.6007960Z test zwtv::stream::specific_tests::t3d_pending_and_tail ... ok
+2026-12-13T00:27:18.3616370Z test zwtv::stream::specific_tests::t4_all_entries ... ok
+2026-12-13T00:27:18.4353300Z test zwtv::stream::specific_tests::t5_mixed ... ok
+2026-12-13T00:27:19.0694110Z test zwtv::stream::specific_tests::t5_reset_sessions ... ok
+2026-12-13T00:27:21.2063340Z test zwtv::stream::specific_tests::t8_specific_simd_parity ... ok
+2026-12-13T00:27:25.5421540Z test zwtv::stream::specific_tests::t9_extreme_rows ... ok
+2026-12-13T00:27:25.5747550Z test zwtv::stream::tests::ac2_d1_catches_post_last_emission_tol_fault ... ok
+2026-12-13T00:27:25.5845300Z test zwtv::stream::tests::ac3_downstream_restart_discards_trailing_nonfinite_before_earlier_frame ... ok
+2026-12-13T00:27:25.6252900Z test zwtv::stream::tests::automatic_stream_backend_runs_simd_fast_blocks ... ok
+2026-12-13T00:27:25.7167600Z test zwtv::stream::tests::order3_dual_buffer_alignment_coeffs_swap_cold_reset_and_env_dispatch ... ok
+2026-12-13T00:27:25.9961860Z test zwtv::stream::tests::order4_downstream_restart_flush_and_due_ab ... ok
+2026-12-13T00:27:26.0063570Z test zwtv::stream::tests::order5_stream_hooks_and_due_rule_c ... ok
+2026-12-13T00:27:26.0466040Z test zwtv::stream::tests::order6_stream_d0_dispatch_due_flush_and_levels_dedup ... ok
+2026-12-13T00:27:26.2627300Z test zwtv::stream::tests::product_hooks_match_an_empty_hook_schedule ... ok
+2026-12-13T00:27:26.5024500Z test zwtv::stream::tests::reset_matches_a_new_stream_on_every_backend ... ok
+2026-12-13T00:27:26.5466170Z test zwtv::stream::tests::scalar_stream_backend_runs_no_simd_fast_block ... ok
+2026-12-13T00:27:26.5569420Z test zwtv::temporal_weighting::checked_tests::dormant_and_active_state_prechecks_cannot_be_masked_by_output ... ok
+2026-12-13T00:27:26.5670850Z test zwtv::temporal_weighting::checked_tests::normal_and_subnormal_bits_are_preserved ... ok
+2026-12-13T00:27:26.5772790Z test zwtv::third_octave_levels::scalar::checked_tests::checked_filter_preserves_normal_bits_and_reports_overflow ... ok
+2026-12-13T00:27:26.5872960Z test zwtv::third_octave_levels::scalar::checked_tests::persistent_delays_and_smoothers_checked_before_update ... ok
+2026-12-13T00:27:26.5973100Z test zwtv::third_octave_levels::simd_kernel_tests::c4_field_first_selection_is_not_lane_precedence ... ok
+2026-12-13T00:27:26.6075690Z test zwtv::third_octave_levels::simd_kernel_tests::c4_negative_smoother_is_checked_before_daz_overwrite ... ok
+2026-12-13T00:27:26.6175490Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_preserves_vector_flag_and_complete_mxcsr ... ok
+2026-12-13T00:27:26.6275960Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_fault_vector ... ok
+2026-12-13T00:27:26.6376540Z test zwtv::third_octave_levels::simd_kernel_tests::c5_cold_boundary_routes_nonnegative_flag ... ok
+2026-12-13T00:27:26.6477720Z test zwtv::third_octave_levels::simd_kernel_tests::lowest_lane_wins_across_all_persistent_fields ... ok
+2026-12-13T00:27:26.6578160Z test zwtv::third_octave_levels::simd_kernel_tests::normal_vector_updates_keep_all_lane_bits ... ok
+2026-12-13T00:27:30.2787470Z test zwtv::stream::specific_tests::t3a_faults_and_t4_tick_accounting ... ok
+2026-12-13T00:27:34.3818650Z test zwtv::stream::sharpness_tests::t7_sharpness_calls_leave_loudness_unchanged_through_faults ... ok
+2026-12-13T00:27:34.3820520Z test result: ok. 213 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.08s
+2026-12-13T00:27:34.4130910Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:35.0100520Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:36.7864710Z test soneflow/src/error.rs - error::StreamUsageError (line 31) ... ok
+2026-12-13T00:27:36.7975100Z test soneflow/src/error.rs - error::SharpnessInputError (line 181) ... ok
+2026-12-13T00:27:36.8077300Z test soneflow/src/error.rs - error::SoneflowError (line 85) ... ok
+2026-12-13T00:27:36.9999690Z test soneflow/src/lib.rs - api_boundary (line 51) ... ok
+2026-12-13T00:27:37.0964220Z test soneflow/src/lib.rs - api_boundary (line 56) - compile fail ... ok
+2026-12-13T00:27:37.1419680Z test soneflow/src/lib.rs - api_boundary (line 60) - compile fail ... ok
+2026-12-13T00:27:37.2008520Z test soneflow/src/lib.rs - api_boundary (line 64) - compile fail ... ok
+2026-12-13T00:27:37.2221710Z test soneflow/src/lib.rs - (line 26) ... ok
+2026-12-13T00:27:37.2430070Z test soneflow/src/lib.rs - api_boundary (line 68) - compile fail ... ok
+2026-12-13T00:27:37.2547340Z test soneflow/src/lib.rs - (line 13) ... ok
+2026-12-13T00:27:37.2668140Z test soneflow/src/lib.rs - api_boundary (line 72) - compile fail ... ok
+2026-12-13T00:27:37.2773030Z test soneflow/src/lib.rs - api_boundary (line 76) - compile fail ... ok
+2026-12-13T00:27:37.2885980Z test soneflow/src/lib.rs - api_boundary (line 80) - compile fail ... ok
+2026-12-13T00:27:37.2989440Z test soneflow/src/lib.rs - api_boundary (line 84) - compile fail ... ok
+2026-12-13T00:27:37.3091840Z test soneflow/src/lib.rs - api_boundary (line 88) - compile fail ... ok
+2026-12-13T00:27:37.5111870Z test soneflow/src/lib.rs - api_boundary (line 91) - compile fail ... ok
+2026-12-13T00:27:37.6784320Z test soneflow/src/sharpness/mod.rs - sharpness::LoudnessTimeVarying::sharpness_din (line 89) ... ok
+2026-12-13T00:27:37.7773370Z test soneflow/src/sharpness/mod.rs - sharpness::LoudnessStationary::sharpness_din (line 33) ... ok
+2026-12-13T00:27:37.9921390Z test soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_st (line 140) ... ok
+2026-12-13T00:27:38.0037870Z test soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_tv (line 181) ... ok
+2026-12-13T00:27:38.0266150Z test soneflow/src/sone2phon.rs - sone2phon::sone2phon (line 7) ... ok
+2026-12-13T00:27:38.2247290Z test soneflow/src/zwtv/grid.rs - zwtv::grid::zwtv_out_frames (line 29) ... ok
+2026-12-13T00:27:38.3418020Z test soneflow/src/zwst/mod.rs - zwst::loudness_zwst (line 55) ... ok
+2026-12-13T00:27:38.4021220Z test soneflow/src/zwtv/processor.rs - zwtv::processor::ZwtvProcessor (line 24) ... ok
+2026-12-13T00:27:38.5619020Z test soneflow/src/zwtv/processor.rs - zwtv::processor::loudness_zwtv (line 132) ... ok
+2026-12-13T00:27:38.6517860Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream (line 93) ... ok
+2026-12-13T00:27:38.6881730Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream (line 68) ... ok
+2026-12-13T00:27:38.8066760Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::flush_with_sharpness_din (line 565) ... ok
+2026-12-13T00:27:39.0330990Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::flush_with_specific_loudness (line 600) ... ok
+2026-12-13T00:27:39.1228970Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::push_with_sharpness_din (line 310) ... ok
+2026-12-13T00:27:39.1531620Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::push_with_specific_loudness (line 351) ... ok
+2026-12-13T00:27:39.1532850Z test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.64s
+2026-12-13T00:27:39.1676380Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:40.5649400Z test soneflow/src/error.rs - error::StreamUsageError (line 31) ... ok
+2026-12-13T00:27:40.5951540Z test soneflow/src/error.rs - error::SharpnessInputError (line 181) ... ok
+2026-12-13T00:27:40.6153350Z test soneflow/src/error.rs - error::SoneflowError (line 85) ... ok
+2026-12-13T00:27:40.7562230Z test soneflow/src/lib.rs - api_boundary (line 51) ... ok
+2026-12-13T00:27:40.8127280Z test soneflow/src/lib.rs - api_boundary (line 56) - compile fail ... ok
+2026-12-13T00:27:40.8429310Z test soneflow/src/lib.rs - api_boundary (line 60) - compile fail ... ok
+2026-12-13T00:27:40.8842830Z test soneflow/src/lib.rs - api_boundary (line 64) - compile fail ... ok
+2026-12-13T00:27:40.9346340Z test soneflow/src/lib.rs - api_boundary (line 68) - compile fail ... ok
+2026-12-13T00:27:40.9749040Z test soneflow/src/lib.rs - api_boundary (line 72) - compile fail ... ok
+2026-12-13T00:27:40.9850530Z test soneflow/src/lib.rs - (line 26) ... ok
+2026-12-13T00:27:41.0164700Z test soneflow/src/lib.rs - api_boundary (line 76) - compile fail ... ok
+2026-12-13T00:27:41.0292780Z test soneflow/src/lib.rs - (line 13) ... ok
+2026-12-13T00:27:41.0400460Z test soneflow/src/lib.rs - api_boundary (line 80) - compile fail ... ok
+2026-12-13T00:27:41.0502980Z test soneflow/src/lib.rs - api_boundary (line 88) - compile fail ... ok
+2026-12-13T00:27:41.0605490Z test soneflow/src/lib.rs - api_boundary (line 84) - compile fail ... ok
+2026-12-13T00:27:41.2056230Z test soneflow/src/lib.rs - api_boundary (line 91) ... ok
+2026-12-13T00:27:41.3388360Z test soneflow/src/sharpness/mod.rs - sharpness::LoudnessTimeVarying::sharpness_din (line 89) ... ok
+2026-12-13T00:27:41.6290430Z test soneflow/src/sharpness/mod.rs - sharpness::LoudnessStationary::sharpness_din (line 33) ... ok
+2026-12-13T00:27:41.7484350Z test soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_st (line 140) ... ok
+2026-12-13T00:27:41.8744190Z test soneflow/src/sharpness/mod.rs - sharpness::sharpness_din_tv (line 181) ... ok
+2026-12-13T00:27:41.8852100Z test soneflow/src/sone2phon.rs - sone2phon::sone2phon (line 7) ... ok
+2026-12-13T00:27:42.0704690Z test soneflow/src/zwtv/grid.rs - zwtv::grid::zwtv_out_frames (line 29) ... ok
+2026-12-13T00:27:42.1135760Z test soneflow/src/zwst/mod.rs - zwst::loudness_zwst (line 55) ... ok
+2026-12-13T00:27:42.3954810Z test soneflow/src/zwtv/processor.rs - zwtv::processor::ZwtvProcessor (line 24) ... ok
+2026-12-13T00:27:42.4057630Z test soneflow/src/zwtv/processor.rs - zwtv::processor::loudness_zwtv (line 132) ... ok
+2026-12-13T00:27:42.4569640Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream (line 68) ... ok
+2026-12-13T00:27:42.5821820Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream (line 93) ... ok
+2026-12-13T00:27:42.6226160Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::flush_with_sharpness_din (line 565) ... ok
+2026-12-13T00:27:42.7945120Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::flush_with_specific_loudness (line 600) ... ok
+2026-12-13T00:27:42.8546020Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::push_with_specific_loudness (line 351) ... ok
+2026-12-13T00:27:43.0107190Z test soneflow/src/zwtv/stream/mod.rs - zwtv::stream::ZwtvStream::push_with_sharpness_din (line 310) ... ok
+2026-12-13T00:27:43.0108700Z test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.61s
+2026-12-13T00:27:43.0318260Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:44.1285750Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:44.6680740Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:46.4256200Z hash gate: dump only, not asserted (no frozen snapshot for this environment, or HASH_GATE_DUMP_ONLY=1)
+2026-12-13T00:27:46.4256920Z test zwtv_backend_hashes_match_frozen_snapshot ... ok
+2026-12-13T00:27:46.4257360Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.34s
+2026-12-13T00:27:46.4391290Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:46.6164960Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:27:48.4613780Z test loudness_zwst_rejects_short_signal ... ok
+2026-12-13T00:27:48.4669220Z test loudness_zwst_rejects_unsupported_sample_rate ... ok
+2026-12-13T00:27:48.4672880Z test loudness_zwtv_rejects_short_signal ... ok
+2026-12-13T00:27:48.4673870Z test loudness_zwtv_rejects_unsupported_sample_rate ... ok
+2026-12-13T00:27:48.4674820Z test nonfinite_error_code_is_frozen_at_4 ... ok
+2026-12-13T00:27:48.4676660Z test batch_reports_the_first_offending_sample ... ok
+2026-12-13T00:27:48.4678000Z test sample_rate_and_length_errors_take_precedence_over_finiteness ... ok
+2026-12-13T00:27:48.4679300Z test batch_rejects_nan_and_infinities_at_head_middle_and_tail ... ok
+2026-12-13T00:27:48.7307810Z test stream_still_flags_instead_of_failing ... ok
+2026-12-13T00:27:49.1852820Z test subnormal_zero_and_large_finite_samples_are_not_rejected_as_nonfinite ... ok
+2026-12-13T00:27:49.1883630Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+2026-12-13T00:27:50.6552400Z test plain_push_and_flush_compute_in_every_rounding_mode ... ok
+2026-12-13T00:27:50.9021090Z test batch_calls_reject_every_directed_rounding_mode ... ok
+2026-12-13T00:27:51.0341930Z test push_and_flush_restore_fpcr_and_fpsr ... ok
+2026-12-13T00:27:51.0482830Z test quality_stream_calls_name_the_wrong_environment ... ok
+2026-12-13T00:27:51.0484390Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+2026-12-13T00:27:51.0543620Z test stationary_input_error_precedence_stays_rate_length_finiteness ... ok
+2026-12-13T00:27:51.0632290Z test stationary_finite_extremes_are_internal_faults ... ok
+2026-12-13T00:27:51.0817110Z test temporal_extreme_fault_does_not_poison_reusable_processor ... ok
+2026-12-13T00:27:51.0818660Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+2026-12-13T00:27:51.8522980Z test both_initialisations_agree_when_the_signal_ends_in_silence ... ok
+2026-12-13T00:27:52.7431910Z test mosqito_tail_init_reproduces_the_audited_pre_fix_numbers ... ok
+2026-12-13T00:27:53.1151260Z test batch_matches_the_causal_stream_bitwise_from_frame_zero ... ok
+2026-12-13T00:27:53.6123770Z test batch_prefix_is_invariant_to_the_future_tail ... ok
+2026-12-13T00:27:53.6246540Z test silent_prefix_yields_exactly_zero_loudness_before_the_tone_starts ... ok
+2026-12-13T00:27:53.6947390Z test processor_reuse_does_not_leak_state_between_calls ... ok
+2026-12-13T00:27:53.6948500Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.61s
+2026-12-13T00:27:53.7247070Z test cli_grids_are_prefixes_of_the_rust_grid ... ok
+2026-12-13T00:27:55.9539220Z test frame_count_is_ceil_of_ceil_for_every_field ... ok
+2026-12-13T00:27:56.0346150Z test shortest_legal_input_is_4800_samples_and_50_points ... ok
+2026-12-13T00:27:56.6462930Z test every_point_is_prefix_determined_under_real_continuation ... ok
+2026-12-13T00:27:59.1206810Z test every_point_is_prefix_determined_under_zero_padding ... ok
+2026-12-13T00:27:59.1620670Z test time_axis_is_an_exact_2ms_grid_from_zero ... ok
+2026-12-13T00:28:17.5062960Z test stream_frame_count_equals_batch_for_any_chunking ... ok
+2026-12-13T00:28:17.5063910Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.81s
+2026-12-13T00:28:17.5144540Z test fnv1a_known_answer_matches_python_testkit ... ok
+2026-12-13T00:28:17.5146820Z test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-13T00:28:19.6974970Z test sharpness_from_signal_equals_sharpness_from_loudness_bitwise ... ok
+2026-12-13T00:28:19.6976140Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.17s
+2026-12-13T00:28:19.7094590Z test force_scalar_overrides_runtime_detection ... ok
+2026-12-13T00:28:19.7105190Z test neon_dispatch_follows_detection_and_force_scalar ... ok
+2026-12-13T00:28:19.7106820Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-13T00:28:20.4986100Z test push_and_flush_do_not_allocate ... ok
+2026-12-13T00:28:20.4991110Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+2026-12-13T00:28:21.2789100Z test fault_recovery_quality_ack_and_reset_allocate_nothing_and_do_not_enter_rayon ... ok
+2026-12-13T00:28:21.2991960Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+2026-12-13T00:28:21.9988150Z test stream_does_not_initialize_rayon_pool ... ok
+2026-12-13T00:28:21.9989570Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+2026-12-13T00:28:46.5067860Z test stream_sharpness_equals_batch_sharpness_bitwise ... ok
+2026-12-13T00:28:46.5070050Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.50s
+2026-12-13T00:31:06.3974240Z test stream_specific_matches_batch_bitwise ... ok
+2026-12-13T00:31:06.3975200Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 139.87s
+2026-12-13T00:31:06.4741290Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:31:07.6077800Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:31:11.3037430Z test a_low_band_above_120_db_is_rejected_and_120_db_is_accepted ... ok
+2026-12-13T00:31:11.3139360Z test band_0_starts_from_zero_and_does_not_look_back_at_band_20 ... ok
+2026-12-13T00:31:11.3239490Z test band_0_stays_flat_in_the_valid_domain ... ok
+2026-12-13T00:31:11.3352370Z test band_0_valid_values_stay_flat_and_negative_values_are_rejected ... ok
+2026-12-13T00:31:11.3479050Z test a_negative_band_0_leaves_the_upper_bands_unchanged ... ok
+2026-12-13T00:31:11.3558100Z test bands_from_the_twelfth_up_are_not_limited_to_120_db ... ok
+2026-12-13T00:31:11.3558890Z test equal_core_loudness_gives_a_flat_pattern ... ok
+2026-12-13T00:31:11.3559590Z test finite_input_beyond_the_bounds_returns_without_panicking ... ok
+2026-12-13T00:31:11.3560220Z test finite_out_of_domain_input_within_b2_returns_a_finite_non_negative_total ... ok
+2026-12-13T00:31:11.3560980Z test levels_far_below_threshold_give_zero_core_loudness ... ok
+2026-12-13T00:31:11.3562130Z test negative_core_is_rejected_without_inventing_walk_back_area ... ok
+2026-12-13T00:31:11.3562580Z test non_finite_input_returns_without_panicking ... ok
+2026-12-13T00:31:11.3563150Z test falling_core_loudness_descends_along_the_upper_slope ... ok
+2026-12-13T00:31:11.3563650Z test out_of_domain_input_is_finite_up_to_b2 ... ok
+2026-12-13T00:31:11.3566760Z test rising_core_loudness_jumps_up_at_the_band_edge ... ok
+2026-12-13T00:31:11.3568170Z test the_valid_domain_is_finite_up_to_b1 ... ok
+2026-12-13T00:31:11.3569190Z test total_loudness_is_never_negative ... ok
+2026-12-13T00:31:11.3570380Z test raising_one_band_never_lowers_any_core_loudness ... ok
+2026-12-13T00:31:11.3572210Z test total_only_and_with_pattern_give_bitwise_equal_totals ... ok
+2026-12-13T00:31:11.3921890Z test core_loudness_is_never_negative ... ok
+2026-12-13T00:31:11.4009480Z test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+2026-12-13T00:31:17.8035120Z test zwtv_output_is_bitwise_deterministic_over_20_runs ... ok
+2026-12-13T00:31:17.8037300Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.40s
+2026-12-13T00:31:17.8520740Z test core_diffuse_field_uses_the_same_row_selection ... ok
+2026-12-13T00:31:17.8643460Z test core_band0_118_000001_db_reaches_the_last_dll_row ... ok
+2026-12-13T00:31:17.8766750Z test core_band0_threshold_118_db_is_strict_and_last_row_applies_above_it ... ok
+2026-12-13T00:31:18.2561120Z test zwtv_25hz_119db_sine_max_is_pinned ... ok
+2026-12-13T00:31:18.4695520Z test zwst_25hz_119db_sine_is_pinned ... ok
+2026-12-13T00:31:18.9289530Z test stream_25hz_119db_sine_matches_batch_and_is_not_clamped ... ok
+2026-12-13T00:31:18.9290480Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+2026-12-13T00:31:18.9383720Z test toward_zero_first_then_round_to_nearest_match_run_time_values ... ok
+2026-12-13T00:31:18.9385020Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-13T00:31:19.2899550Z test automatic_dispatch_is_the_detected_simd_backend ... ok
+2026-12-13T00:31:19.4050070Z test filter_bank_neon_matches_scalar ... ok
+2026-12-13T00:31:19.5157440Z test nl_loudness_neon_matches_scalar ... ok
+2026-12-13T00:31:22.5256050Z test filter_bank_simd_hash_is_the_same_on_linux_x86_64_and_aarch64 ... ok
+2026-12-13T00:31:22.7557730Z test stream_simd_matches_scalar_end_to_end ... ok
+2026-12-13T00:31:23.1955230Z test batch_simd_matches_scalar_end_to_end ... ok
+2026-12-13T00:31:23.1956430Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.25s
+2026-12-13T00:31:23.9402020Z test flush_reset_after_partial_nonfinite_chunk_matches_a_new_stream ... ok
+2026-12-13T00:31:25.0612440Z test nonfinite_input_flags_and_recovers ... ok
+2026-12-13T00:31:25.4858660Z test over_120db_is_clamped_and_stream_continues ... ok
+2026-12-13T00:31:25.5941400Z test batch_zerostate_reference_and_stream_are_bitwise_identical_from_frame_zero ... ok
+2026-12-13T00:31:26.1489440Z test reset_matches_a_new_stream ... ok
+2026-12-13T00:31:26.1992270Z test stream_constants_and_single_push_reference ... ok
+2026-12-13T00:31:26.2043700Z test warmup_constant_is_frozen ... ok
+2026-12-13T00:31:26.3909810Z test tail_nonfinite_input_is_reported_as_residual_flag ... ok
+2026-12-13T00:31:26.6998390Z test chunk_size_invariance_is_bitwise ... ok
+2026-12-13T00:31:26.7000690Z test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.50s
+2026-12-13T00:31:27.1632540Z test forced_scalar_stream_matches_scalar_zerostate_reference ... ok
+2026-12-13T00:31:27.1635150Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+2026-12-13T00:31:27.1686870Z test flat_core_has_analytic_area_including_frozen_edge_extension ... ok
+2026-12-13T00:31:27.1806600Z test independent_fraction_intervals_preserve_original_one_e_minus_twelve_gate ... ok
+2026-12-13T00:31:27.1817780Z test complete_writes_repeatability_and_three_total_apis_remain_bitwise ... ok
+2026-12-13T00:31:27.1819100Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-13T00:31:27.2072880Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:31:27.6519890Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:31:28.6149970Z test bin_17_bytes_panics - should panic ... ok
+2026-12-13T00:31:28.6150520Z test bin_1_byte_panics - should panic ... ok
+2026-12-13T00:31:28.6151630Z test bin_15_bytes_panics - should panic ... ok
+2026-12-13T00:31:28.6154460Z test bin_7_bytes_panics - should panic ... ok
+2026-12-13T00:31:28.6155120Z test invalid_empty ... ok
+2026-12-13T00:31:28.6157800Z test bin_whole_words_are_read ... ok
+2026-12-13T00:31:28.6158180Z test invalid_length_mismatch_has_no_common_range_pass ... ok
+2026-12-13T00:31:28.6158640Z test invalid_negative_reference ... ok
+2026-12-13T00:31:28.6158960Z test invalid_non_finite_got ... ok
+2026-12-13T00:31:28.6159370Z test invalid_non_finite_reference ... ok
+2026-12-13T00:31:28.6159930Z test short_curves_are_compared_normally ... ok
+2026-12-13T00:31:28.6160290Z test tolerance_at_the_crossover_reference_2 ... ok
+2026-12-13T00:31:28.6160760Z test tolerance_floor_at_zero_reference ... ok
+2026-12-13T00:31:28.6161180Z test bin_9_bytes_panics - should panic ... ok
+2026-12-13T00:31:28.6161530Z test tolerance_is_max_not_additive ... ok
+2026-12-13T00:31:28.6161950Z test tolerance_relative_branch_reference_100 ... ok
+2026-12-13T00:31:28.6162310Z test worst_point_is_the_largest_excess ... ok
+2026-12-13T00:31:28.6162750Z test tolerance_relative_branch_reference_8 ... ok
+2026-12-13T00:31:28.6163300Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+2026-12-13T00:31:28.6357250Z   HASH_GATE_DUMP_ONLY: 1
+2026-12-13T00:31:29.1296040Z test tests::calib_value_is_parsed_and_last_one_wins ... ok
+2026-12-13T00:31:29.1297030Z test tests::calib_without_value_is_rejected ... ok
+2026-12-13T00:31:29.1297790Z test tests::calib_must_parse_and_be_finite ... ok
+2026-12-13T00:31:29.1298540Z test tests::missing_path_prints_usage ... ok
+2026-12-13T00:31:29.1299270Z test tests::path_alone_uses_unit_calibration ... ok
+2026-12-13T00:31:29.1302530Z test tests::unknown_argument_is_rejected ... ok
+2026-12-13T00:31:29.1302980Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-13T00:31:29.1435030Z   HASH_GATE_DUMP_ONLY: 1

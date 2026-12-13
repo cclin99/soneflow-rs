@@ -1,0 +1,36 @@
+{
+  "write_pass": {
+    "command": "python tools/redact_paths.py docs/verification/2026-12-13-stream-specific-loudness-cfe0950",
+    "exit": 0,
+    "changed_files": 211,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "strict_check": {
+    "command": "python tools/redact_paths.py --check --strict docs/verification/2026-12-13-stream-specific-loudness-cfe0950",
+    "exit": 0,
+    "stdout": "clean",
+    "skipped": 0,
+    "warnings": 0
+  },
+  "manual_format_review": {
+    "formats": {
+      ".json": 4813,
+      ".py": 6,
+      ".jsonl": 1,
+      ".md": 5,
+      ".log": 208,
+      ".txt": 11
+    },
+    "all_utf8_decodable": true,
+    "json_and_jsonl_parse": true,
+    "nul_or_escape_controls": 0,
+    "absolute_path_candidates": 0,
+    "binary_zip_files": 0,
+    "note": "All delivered files individually decoded and scanned. Only text formats are present. Original input, archive, executable and raw CI log hashes retain original meaning; delivery hashes are calculated after redaction."
+  },
+  "diff_review": "New directory only; reports, commands, logs, lists and scripts inspected; no product changes",
+  "integrity": "SHA256SUMS contains every delivered file except itself; identify manifest by evidence commit blob ID",
+  "line_endings": "Delivery copies normalized to LF before hashing so working-file SHA-256 matches the Git blob. Original external evidence remains unchanged.",
+  "quoted_diff_whitespace": "git diff --cached --check reported trailing context markers in captured diffs and a blank EOF in the runner-hash log; no product whitespace changes. Captured diffs are retained as evidence, not applied patches."
+}

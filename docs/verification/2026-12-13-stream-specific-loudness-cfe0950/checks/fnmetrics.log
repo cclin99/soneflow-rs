@@ -1,0 +1,30 @@
+{"cmd": ["python", "tools/fnmetrics.py"], "cwd": "<WORK_DIR>\\astra-d-cfe0950\\source-new", "start": 1797122745.8775156}
+functions 1534  product 723  test 811
+
+== product, highest cc
+     14  soneflow-ffi/src/lib.rs:456 snf_stream_push_with_sharpness_din_v1  (cc 14, ploc 59, sloc 62)
+     14  soneflow-py/src/lib.rs:674 add_api  (cc 14, ploc 10, sloc 10)
+     14  soneflow/src/zwtv/batch_checked/nl_unit.rs:91 run_unit  (cc 14, ploc 34, sloc 34)
+     14  soneflow/src/zwtv/stream/tol_stage.rs:393 advance_sample_checked  (cc 14, ploc 38, sloc 39)
+     13  soneflow-ffi/src/lib.rs:322 snf_stream_push_with_quality_v1  (cc 13, ploc 55, sloc 58)
+     13  soneflow-ffi/src/lib.rs:470 <anonymous>  (cc 13, ploc 44, sloc 47)
+     13  soneflow-ffi/src/lib.rs:715 snf_loudness_zwtv  (cc 13, ploc 49, sloc 52)
+     13  soneflow-py/src/lib.rs:314 sharpness_din_from_loudness  (cc 13, ploc 45, sloc 45)
+     12  soneflow-ffi/src/lib.rs:334 <anonymous>  (cc 12, ploc 42, sloc 45)
+     12  soneflow-ffi/src/lib.rs:725 <anonymous>  (cc 12, ploc 38, sloc 41)
+
+== product, highest ploc
+     75  soneflow/src/zwtv/stream/fast.rs:60 push_block  (cc 7, ploc 75, sloc 88)
+     72  soneflow/src/zwtv/batch_checked/nonlinear.rs:165 nonlinear_with_backend  (cc 10, ploc 72, sloc 75)
+     59  soneflow-ffi/src/lib.rs:456 snf_stream_push_with_sharpness_din_v1  (cc 14, ploc 59, sloc 62)
+     58  soneflow/src/zwtv/batch_checked/levels.rs:304 levels_with_backend  (cc 11, ploc 58, sloc 60)
+     55  soneflow-ffi/src/lib.rs:322 snf_stream_push_with_quality_v1  (cc 13, ploc 55, sloc 58)
+     55  soneflow/src/zwtv/stream/checked.rs:80 push_checked_range_on_kernel  (cc 9, ploc 55, sloc 55)
+     49  soneflow-ffi/src/lib.rs:715 snf_loudness_zwtv  (cc 13, ploc 49, sloc 52)
+     49  soneflow/src/zwtv/batch_checked/avx2.rs:61 levels_fast  (cc 6, ploc 49, sloc 49)
+     47  soneflow-ffi/src/lib.rs:532 snf_stream_flush_with_sharpness_din_v1  (cc 11, ploc 47, sloc 50)
+     47  soneflow/src/zwtv/batch_checked/validate.rs:51 validate_slopes_chunks  (cc 10, ploc 47, sloc 47)
+
+over limits (cc > 15 or ploc > 80): 0
+
+{"exit": 0, "end": 1797122748.7684627}

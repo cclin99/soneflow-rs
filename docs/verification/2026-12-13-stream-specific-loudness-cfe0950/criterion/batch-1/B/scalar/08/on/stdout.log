@@ -1,0 +1,15 @@
+{"cmd": ["<WORK_DIR>\\astra-d-cfe0950\\target-new\\release\\deps\\loudness-dbbfe6ec09cf97c4.exe", "^stream_push_specific_10s_480chunk/scalar$", "--bench", "--noplot"], "cwd": "<WORK_DIR>\\astra-d-cfe0950\\source-new", "start": 1797125735.2251318}
+Gnuplot not found, using plotters backend
+Benchmarking stream_push_specific_10s_480chunk/scalar
+Benchmarking stream_push_specific_10s_480chunk/scalar: Warming up for 3.0000 s
+
+Warning: Unable to complete 10 samples in 6.0s. You may wish to increase target time to 9.7s or enable flat sampling.
+Benchmarking stream_push_specific_10s_480chunk/scalar: Collecting 10 samples in estimated 9.7180 s (55 iterations)
+Benchmarking stream_push_specific_10s_480chunk/scalar: Analyzing
+stream_push_specific_10s_480chunk/scalar
+                        time:   [176.95 ms 178.42 ms 180.95 ms]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+
+
+{"exit": 0, "end": 1797125750.6965926}
