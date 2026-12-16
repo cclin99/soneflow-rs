@@ -953,12 +953,12 @@ fn order5_batch_hooks_snapshots_due_cd_and_ie_case1() {
     }
 }
 
-/// E1.12: reaches the "fault in a block with no hook snapshot" branch of
-/// `levels_fast_with_hooks`, which rebuilds the block's state from scratch and
-/// replays it through the checked path:
-/// scalar `levels.rs` (`levels_scalar_cold_replay_reconstruct`, call at 289),
-/// AVX2 `avx2.rs` (`levels_cold_replay_reconstruct`, call at 371) and
-/// NEON `neon.rs` (`levels_cold_replay_reconstruct`, call at 358).
+/// E1.12: a block fails before the first hook, so there is no snapshot.
+/// In `tol_unit`, `run_unit!` calls `cold_replay` with no saved state.
+/// The scalar and SIMD backends must rebuild the initial state and
+/// replay the block through `replay_checked` to locate the first fault.
+/// This exercises the same recovery path on scalar, AVX2 and NEON
+/// as a failure in a run without hooks.
 ///
 /// The other hook tests place their hook before the fault or on it, so the
 /// faulting block always has a snapshot. Here the natural fault is at sample

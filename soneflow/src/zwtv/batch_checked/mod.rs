@@ -1,10 +1,10 @@
 //! Fallible batch stages sharing the checked scalar and SIMD state kernels
 //! (AVX2 on x86_64, NEON on aarch64).
 //!
-//! One file per stage (`levels`, `nonlinear`, `temporal`) plus the output
-//! checks (`validate`); `dispatch` runs a stage's bands or band groups on
-//! Rayon or sequentially. `batch_hooks` and `test_counters` exist only in
-//! test builds.
+//! `tol_unit` coordinates scalar (`levels`) and SIMD (`levels_simd`) bands.
+//! `dispatch` runs bands or groups sequentially or on Rayon. Later stages
+//! handle `nonlinear` decay, `temporal` weighting and output checks (`validate`).
+//! Only test builds include `batch_hooks` and `test_counters`.
 #[cfg(target_arch = "x86_64")]
 mod avx2;
 #[cfg(test)]

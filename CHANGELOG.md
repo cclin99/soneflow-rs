@@ -8,6 +8,10 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+### Changed
+
+- Batch third-octave levels now share fault handling and replay across scalar, AVX2 and NEON backends.
+
 ## 0.6.0 - 2026-12-13
 
 ### Added

@@ -136,15 +136,12 @@ max = 30.0              # cargo-crap default threshold, whole crate
 path = "core"
 cc_max = 8
 
-# zwtv: 17. Product functions are at most 13 (nl_unit::run_unit); the two
-# cfg(test) levels twins in batch_checked (levels_scalar_fast_with_hooks,
-# avx2::levels_fast_with_hooks, CC 17) are counted too, because cargo-crap
-# reports test functions in product files. CC here is cargo-crap's value; the
-# 0.2.0 condition (CC <= 15, product code only) is checked with
-# rust-code-analysis (tools/fnmetrics.py, a step of the same CI job).
+# Batch levels now share control flow with hook tests. Apply the same
+# ceiling to all functions cargo-crap reports in product files, including
+# cfg(test) functions. fnmetrics checks product code separately.
 [[crap.scope]]
 path = "zwtv"
-cc_max = 17
+cc_max = 15
 
 [[size]]
 path = "core"
