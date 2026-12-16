@@ -1390,3 +1390,6 @@ fn order6_batch_d0_nl_slopes_tw_dispatch_and_seed_entry() {
         }
     }
 }
+
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+mod levels_matrix;

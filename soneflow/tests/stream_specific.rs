@@ -126,6 +126,7 @@ fn matrix(backend: &str) {
 
 fn check(backend: &str, name: &str, x: &[f64], field: FieldType, tail: usize) {
     let batch = loudness_zwtv(x, FS, field).unwrap();
+    let sharpness = batch.sharpness_din().unwrap();
     let total = zwtv_out_frames(x.len());
     if name == "tail" {
         assert_eq!(total, if x.len() == 4800 { 50 } else { 51 });
@@ -145,7 +146,7 @@ fn check(backend: &str, name: &str, x: &[f64], field: FieldType, tail: usize) {
                 step,
                 session,
                 tail,
-                &batch.n_specific,
+                (&batch.n_specific, &sharpness),
             );
             println!("{backend} {field:?} {name} len={} step={step} session={session} frames={j} tail={tail} mismatches={errors}",x.len());
             assert_eq!((j, errors), (total, 0));
@@ -163,7 +164,7 @@ fn check_session(
     step: usize,
     session: u64,
     tail: usize,
-    specific: &[f64],
+    (specific, sharpness): (&[f64], &[f64]),
 ) -> (usize, usize, bool) {
     let total = zwtv_out_frames(x.len());
     let (mut pos, mut j, mut errors, mut low) = (0, 0, 0, false);
@@ -201,6 +202,7 @@ fn check_session(
             assert_eq!(q[k], r[k]);
             assert_eq!(q[k].session_id, session);
             assert_eq!(h[k].to_bits(), u[k].to_bits());
+            assert_eq!(h[k].to_bits(), sharpness[j].to_bits(), "frame {j}");
             let nonzero = rows[k].iter().any(|&v| v > 0.);
             low |= f[k].n < 0.1 && nonzero;
             if flushing {
