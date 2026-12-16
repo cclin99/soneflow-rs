@@ -12,12 +12,18 @@ use std::ops::Range;
 
 pub(super) trait TolUnit {
     type State;
-    fn fresh(&self) -> Self::State;
-    fn checked(&mut self, state: &mut Self::State, block: Range<usize>) -> Result<(), Fault>;
+    // None reconstructs from zero after a product cold replay.
+    fn checked(
+        &mut self,
+        state: Option<&mut Self::State>,
+        block: Range<usize>,
+    ) -> Result<(), Fault>;
     #[cfg(test)]
     fn inject(&self, state: &mut Self::State, event: &BatchHookEvent);
     #[cfg(test)]
-    fn snapshot(&self, state: &Self::State) -> Self::State;
+    fn save(&self, state: &Self::State, dest: &mut Option<Self::State>);
+    #[cfg(test)]
+    fn restore(&self, state: &mut Self::State, saved: Option<&Self::State>);
 }
 
 #[cfg(test)]
@@ -51,7 +57,8 @@ impl<'a> Hooks<'a> {
         state: &mut U::State,
         pos: usize,
         fast: bool,
-    ) -> Option<U::State> {
+        snapshot: &mut Option<U::State>,
+    ) {
         let mut wrote = false;
         while self
             .events
@@ -65,9 +72,7 @@ impl<'a> Hooks<'a> {
         }
         if fast && wrote {
             self.ctx.record_due(1, self.band, pos, true);
-            Some(u.snapshot(state))
-        } else {
-            None
+            u.save(state, snapshot);
         }
     }
 
@@ -104,7 +109,9 @@ macro_rules! run_unit {
         let mut pos: usize = 0;
         loop {
             #[cfg(test)]
-            let snapshot = $hooks.begin(&$unit, &mut $state, pos, entry.is_some());
+            let mut snapshot = None;
+            #[cfg(test)]
+            $hooks.begin(&$unit, &mut $state, pos, entry.is_some(), &mut snapshot);
             #[cfg(test)]
             let end = $hooks.end(pos, samples);
             #[cfg(not(test))]
@@ -122,7 +129,7 @@ macro_rules! run_unit {
                 let invalid = false;
                 if invalid {
                     // Entry failure: the injected state is still intact.
-                    $unit.checked(&mut $state, pos..end)?;
+                    $unit.checked(Some(&mut $state), pos..end)?;
                 } else {
                     #[cfg(test)]
                     $hooks.fast_block();
@@ -145,7 +152,7 @@ macro_rules! run_unit {
                     }
                 }
             } else {
-                $unit.checked(&mut $state, pos..end)?;
+                $unit.checked(Some(&mut $state), pos..end)?;
             }
             if end == samples {
                 break;
@@ -186,16 +193,12 @@ fn replay_checked<U: TolUnit>(
     #[cfg(test)] snapshot: Option<&U::State>,
 ) -> Result<(), Fault> {
     #[cfg(not(test))]
-    let state = &mut unit.fresh();
+    let start = None;
     #[cfg(test)]
-    {
-        *state = match snapshot {
-            Some(saved) => unit.snapshot(saved),
-            None => {
-                assert_eq!(block.start, 0);
-                unit.fresh()
-            }
-        };
-    }
-    unit.checked(state, block)
+    let start = {
+        assert!(snapshot.is_some() || block.start == 0);
+        unit.restore(state, snapshot);
+        Some(state)
+    };
+    unit.checked(start, block)
 }

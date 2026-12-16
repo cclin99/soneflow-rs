@@ -11,6 +11,8 @@ mod avx2;
 #[allow(dead_code)]
 pub mod batch_hooks;
 mod levels;
+#[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+mod levels_simd;
 #[cfg(target_arch = "aarch64")]
 mod neon;
 mod nl_unit;

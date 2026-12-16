@@ -1,10 +1,4 @@
-//! Third-octave levels stage: checked controller (R), scalar fast path and
-//! dispatch to the scalar bands or to the four-band groups of the target's
-//! SIMD kernel (`avx2` on x86_64, `neon` on aarch64, named `simd_kernel`).
-#[cfg(target_arch = "x86_64")]
-use super::avx2 as simd_kernel;
-#[cfg(target_arch = "aarch64")]
-use super::neon as simd_kernel;
+//! Scalar third-octave levels and backend dispatch.
 use super::shared::dispatch;
 use super::shared::Fault;
 use super::tol_unit::{run_unit, TolUnit};
@@ -26,12 +20,20 @@ struct ScalarBand<'a> {
 
 impl TolUnit for ScalarBand<'_> {
     type State = TolBandState;
-    fn fresh(&self) -> TolBandState {
-        TolBandState::new(self.band)
-    }
-
     #[inline(never)]
-    fn checked(&mut self, state: &mut TolBandState, block: Range<usize>) -> Result<(), Fault> {
+    fn checked(
+        &mut self,
+        state: Option<&mut TolBandState>,
+        block: Range<usize>,
+    ) -> Result<(), Fault> {
+        let mut fresh;
+        let state = match state {
+            Some(state) => state,
+            None => {
+                fresh = self.fresh();
+                &mut fresh
+            }
+        };
         for i in block {
             let value = state
                 .advance_checked(self.signal[i])
@@ -48,8 +50,12 @@ impl TolUnit for ScalarBand<'_> {
     }
 
     #[cfg(test)]
-    fn snapshot(&self, state: &TolBandState) -> TolBandState {
-        state.copy_exact()
+    fn save(&self, state: &TolBandState, dest: &mut Option<TolBandState>) {
+        *dest = Some(state.copy_exact());
+    }
+    #[cfg(test)]
+    fn restore(&self, state: &mut TolBandState, saved: Option<&TolBandState>) {
+        *state = saved.map_or_else(|| self.fresh(), TolBandState::copy_exact);
     }
 
     #[cfg(test)]
@@ -59,6 +65,10 @@ impl TolUnit for ScalarBand<'_> {
 }
 
 impl ScalarBand<'_> {
+    fn fresh(&self) -> TolBandState {
+        TolBandState::new(self.band)
+    }
+
     #[inline(always)]
     fn valid(&self, state: &TolBandState) -> bool {
         state.validate_numeric().is_ok()
@@ -149,7 +159,7 @@ pub(super) fn levels_with_backend(
         // SAFETY: callers pass `use_simd` only where the kernel's CPU
         // features (AVX2 and FMA, or NEON) are available.
         dispatch(&mut out, 4 * n, mode, |g, part| unsafe {
-            simd_kernel::levels(
+            super::levels_simd::levels(
                 signal,
                 g,
                 part,

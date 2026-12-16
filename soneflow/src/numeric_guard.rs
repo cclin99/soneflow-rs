@@ -187,14 +187,6 @@ pub(crate) fn read_rounding_environment() -> RoundingEnvironment {
     }
 }
 
-/// Single-read MXCSR capture for one x86_64 execution unit (see the module
-/// docs); the AVX2 batch kernels and the x86_64 tests use it. Always `Some`.
-#[cfg(target_arch = "x86_64")]
-#[inline(always)]
-pub(crate) fn read_unit_mxcsr() -> Option<u32> {
-    Some(read_mxcsr())
-}
-
 /// Qualification only: read the current unit's floating-point environment once
 /// and report whether it qualifies for a fast path (see the module docs). For
 /// units that never restore the environment.
@@ -339,7 +331,7 @@ pub(crate) const fn is_fpcr_qualified(fpcr: u64) -> bool {
 #[cfg(target_arch = "x86_64")]
 #[inline(always)]
 pub(crate) fn restore_mxcsr(mxcsr: u32) {
-    // SAFETY: `mxcsr` was captured by `read_unit_mxcsr()` on this x86_64 thread.
+    // SAFETY: `mxcsr` was captured by `read_unit_env()` on this x86_64 thread.
     unsafe {
         std::arch::asm!(
             "ldmxcsr [{ptr}]",
