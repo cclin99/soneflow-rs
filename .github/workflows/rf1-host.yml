@@ -58,8 +58,10 @@ jobs:
             if [[ "$side" == new ]]; then ref=$NEW; fi
             git archive "$ref" Cargo.toml Cargo.lock soneflow soneflow-ffi soneflow-py | tar -xf - -C "work/$side"
             target="$PWD/work/$side/target"
-            (cd "work/$side"; CARGO_TARGET_DIR="$target" cargo build --locked --release --lib -p soneflow)
-            rustc --edition 2021 -O tools/host_probe/product.rs --extern "soneflow=$target/release/libsoneflow.rlib" -L "dependency=$target/release/deps" -o "$side"
+            mkdir -p "work/$side/soneflow/src/bin"
+            cp tools/host_probe/product.rs "work/$side/soneflow/src/bin/host_probe.rs"
+            (cd "work/$side"; CARGO_TARGET_DIR="$target" cargo build --locked --release -p soneflow --lib --bin host_probe)
+            cp "$target/release/host_probe" "$side"
           done
           rustc --edition 2021 -O tools/host_probe/control.rs -o control
           shasum -a 256 old new control work/*/target/release/libsoneflow.rlib > evidence/binaries.sha256
