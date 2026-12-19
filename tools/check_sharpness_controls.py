@@ -55,8 +55,13 @@ def build():
         raise RuntimeError(result.stderr + result.stdout[-4000:])
     artifacts = [json.loads(line) for line in result.stdout.splitlines()]
     exe, = [Path(a["executable"]) for a in artifacts if a.get("executable")]
-    deps = exe.parent
-    args = ["-L", f"dependency={deps}"]
+    # Cargo may place every crate in its own output directory. rustc also
+    # needs to resolve transitive libraries and procedural macros there.
+    directories = {Path(f).parent for a in artifacts for f in a.get("filenames", [])
+                   if f.endswith((".rlib", ".so", ".dylib", ".dll"))}
+    args = []
+    for directory in sorted(directories):
+        args.extend(["-L", f"dependency={directory}"])
     for lib in ("thiserror", "rayon", "criterion", "hound"):
         path, = [Path(f) for a in artifacts if a.get("target", {}).get("name") == lib
                  for f in a["filenames"] if f.endswith(".rlib")]
@@ -130,4 +135,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

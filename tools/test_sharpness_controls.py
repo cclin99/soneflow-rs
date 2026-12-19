@@ -1,4 +1,5 @@
 """Regression checks for false greens in the sharpness mutation runner."""
+import json
 from pathlib import Path
 import subprocess
 import unittest
@@ -8,6 +9,25 @@ from tools import check_sharpness_controls as guard
 
 
 class ControlTests(unittest.TestCase):
+    def test_searches_each_cargo_library_directory_once(self):
+        for split in (False, True):
+            def directory(name):
+                return Path("build", name, "out") if split else Path("deps")
+
+            artifacts = [{"executable": str(directory("soneflow") / "tests")}]
+            libraries = ("rayon", "thiserror", "criterion", "hound", "either")
+            for name in libraries:
+                artifacts.append({"target": {"name": name}, "filenames": [
+                    str(directory(name) / f"lib{name}.rlib")]})
+            artifacts.append({"filenames": ["macros/libderive.so", "unrelated/build-script"]})
+            output = "\n".join(map(json.dumps, artifacts))
+            with self.subTest(split=split), patch.object(guard.subprocess, "run") as run:
+                run.return_value = subprocess.CompletedProcess([], 0, output)
+                _, args = guard.build()
+                paths = [args[i+1] for i, arg in enumerate(args) if arg == "-L"]
+                expected = {f"dependency={directory(name)}" for name in libraries}
+                self.assertCountEqual(paths, expected | {"dependency=macros"})
+
     def test_mutation_needs_exactly_one_site(self):
         for source in ("", "xx"):
             with self.assertRaises(ValueError):
@@ -46,4 +66,3 @@ class ControlTests(unittest.TestCase):
             ]:
                 with self.subTest(output=output), self.assertRaises(RuntimeError):
                     check(code, output, reason)
-

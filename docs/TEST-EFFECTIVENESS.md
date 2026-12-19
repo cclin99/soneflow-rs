@@ -1,5 +1,7 @@
 # Checking that the sharpness tests detect regressions
 
+> 對照／Pair: [中文版](TEST-EFFECTIVENESS.zh-TW.md) · source: en · synced 2026-12-19
+
 Run these commands from the workspace root with the native stable Rust toolchain.
 The first command builds the unit tests and populates the dependency cache.
 The control runner uses offline mode.
@@ -51,4 +53,3 @@ The regular unit tests run on all test platforms. The additional mutation
 step runs on the native Ubuntu x86-64 job. Its explicit mutation sites
 cover test-only code that a default mutation scan can omit. If the code
 moves, a missing or ambiguous site must fail the check.
-
