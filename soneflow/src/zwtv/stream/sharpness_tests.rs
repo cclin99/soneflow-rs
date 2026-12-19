@@ -16,6 +16,8 @@ use std::hint::black_box;
 use stream_hooks::StreamHookEvent;
 use test_stream_hooks::{SharpnessRecord, StreamTolCounts};
 
+mod controls;
+
 const FS: f64 = 48_000.0;
 const SENTINEL: f64 = f64::from_bits(0x7ff8_dead_beef_0001);
 /// The sample that gets `f64::MAX` or `NaN` in T6: inside the ninth
@@ -278,7 +280,9 @@ fn run_scheduled(
 ) -> Run {
     stream_hooks::install_schedule(events.to_vec());
     let (run, _) = run_in(env, simd, signal, 480, api);
+    let writes = stream_hooks::executed_writes();
     stream_hooks::clear_schedule();
+    assert_eq!(writes, events.len(), "scheduled writes for {api:?}");
     run
 }
 
@@ -797,6 +801,44 @@ fn scenarios(checked_twin: bool) -> Vec<Scenario> {
     list
 }
 
+/// One table per backend and environment. Only the no-fault reference
+/// repeats. Preserve the tail length, signed zeros and NaN payloads.
+#[derive(Default)]
+struct CleanRuns {
+    runs: std::collections::HashMap<Vec<u64>, Run>,
+}
+
+impl CleanRuns {
+    fn get(&mut self, signal: &[f64], compute: impl FnOnce() -> Run) -> &Run {
+        let bits = signal.iter().map(|sample| sample.to_bits()).collect();
+        self.runs.entry(bits).or_insert_with(compute)
+    }
+}
+
+#[test]
+fn t7_clean_runs_reuse_only_identical_bits_in_the_same_table() {
+    let mut refs = CleanRuns::default();
+    let nan = f64::from_bits(0x7ff8_0000_0000_0001);
+    let other_nan = f64::from_bits(nan.to_bits() + 1);
+    let signal = [nan, 0.0];
+    let reference = Run {
+        s: vec![42],
+        ..Run::default()
+    };
+    refs.get(&signal, || reference.clone());
+    assert_eq!(refs.get(&[nan, 0.0], || panic!("recomputed")), &reference);
+    for different in [
+        &[nan, -0.0][..],
+        &[other_nan, 0.0],
+        &[nan, 1.0],
+        &[nan, 0.0, 0.0],
+    ] {
+        assert_eq!(refs.get(different, Run::default), &Run::default());
+    }
+    let mut other = CleanRuns::default();
+    assert_eq!(other.get(&signal, Run::default), &Run::default());
+}
+
 /// T7: under the same signal and hook schedule, `push_with_sharpness_din`
 /// writes the frames, quality records and diagnostics of `push_with_quality`;
 /// fault-fallback frames have S = +0.0, recovering frames follow the rules,
@@ -804,14 +846,20 @@ fn scenarios(checked_twin: bool) -> Vec<Scenario> {
 #[test]
 fn t7_sharpness_calls_leave_loudness_unchanged_through_faults() {
     let _restore = FpEnv::guard();
+    let mut schedule = controls::Schedule::default();
+    let mut clean_counts = Vec::new();
     for &simd in fast_path_backends() {
         for (env, twin) in [
             (FpEnv::DEFAULT, false),
             (FpEnv::DEFAULT.checked_twin(), true),
         ] {
-            for scenario in scenarios(twin) {
+            let cases = scenarios(twin);
+            assert_eq!(cases.len(), if twin { 9 } else { 14 });
+            let mut calls = 0;
+            let mut references = CleanRuns::default();
+            for scenario in cases {
                 let label = format!("{}, simd={simd}, checked twin={twin}", scenario.name);
-                let sharp = run_scheduled(
+                let sharp = schedule.run(
                     env,
                     simd,
                     &scenario.signal,
@@ -819,8 +867,11 @@ fn t7_sharpness_calls_leave_loudness_unchanged_through_faults() {
                     Api::Sharpness,
                 );
                 let quality =
-                    run_scheduled(env, simd, &scenario.signal, &scenario.events, Api::Quality);
-                let (clean, _) = run_in(env, simd, &scenario.clean, 480, Api::Sharpness);
+                    schedule.run(env, simd, &scenario.signal, &scenario.events, Api::Quality);
+                let clean = references.get(&scenario.clean, || {
+                    calls += 1;
+                    run_in(env, simd, &scenario.clean, 480, Api::Sharpness).0
+                });
                 assert_same_loudness(&sharp, &quality, &label);
                 assert!(
                     sharp.count(diagnostics::FAULT_FALLBACK, 0) > 0,
@@ -849,8 +900,13 @@ fn t7_sharpness_calls_leave_loudness_unchanged_through_faults() {
                     assert_eq!(sharp.s.last(), Some(&0), "{label}");
                 }
             }
+            clean_counts.push(calls);
         }
     }
+    schedule.finish();
+    let backends = fast_path_backends().len();
+    assert_eq!(clean_counts.iter().sum::<usize>(), 3 * backends);
+    assert_eq!(clean_counts, [2, 1].repeat(backends));
 }
 
 // ---------------------------------------------------------------- T7b
@@ -994,10 +1050,112 @@ fn t9_extreme_inputs_and_the_premises_of_the_overflow_bound() {
     );
 }
 
+// Only format on failure. The complete vector equality below remains the oracle.
+fn t9_message(actual: &[SharpnessRecord], expected: &[SharpnessRecord], full: bool) -> String {
+    let paired = actual.len().min(expected.len());
+    let mut differences = 0;
+    let mut first = String::new();
+    for (index, (a, e)) in actual.iter().zip(expected).enumerate() {
+        let mut compare = |field: std::fmt::Arguments<'_>, left: f64, right: f64| {
+            if left != right {
+                if differences == 0 {
+                    first = format!("record[{index}].{field}: actual={left:?} expected={right:?}");
+                }
+                differences += 1;
+            }
+        };
+        compare(format_args!("total"), a.total, e.total);
+        compare(format_args!("tenth_sum"), a.tenth_sum, e.tenth_sum);
+        compare(format_args!("n_visible"), a.n_visible, e.n_visible);
+        compare(format_args!("s"), a.s, e.s);
+        for (bin, (&left, &right)) in a.spec.iter().zip(&e.spec).enumerate() {
+            compare(format_args!("spec[{bin}]"), left, right);
+        }
+    }
+
+    // An unpaired record counts once, regardless of the number of fields.
+    if differences == 0 && actual.len() != expected.len() {
+        let kind = if actual.len() < expected.len() {
+            "missing"
+        } else {
+            "extra"
+        };
+        first = format!("record[{paired}] {kind}");
+    }
+    differences += actual.len().abs_diff(expected.len());
+    let summary = format!(
+        "T9 recorder: actual={} expected={} differences={differences}; {first}",
+        actual.len(),
+        expected.len()
+    );
+    if full {
+        format!("{summary}\nactual: {actual:?}\nexpected: {expected:?}")
+    } else {
+        format!("{summary}\nRerun with SONEFLOW_T9_FULL=1 for full records.")
+    }
+}
+
+#[test]
+fn t9_summary_identifies_the_last_bin_and_offers_full_records() {
+    let expected = SharpnessRecord {
+        total: 1.0,
+        tenth_sum: 2.0,
+        n_visible: 3.0,
+        s: 4.0,
+        spec: [0.25; 240],
+    };
+    let mut actual = expected;
+    actual.spec[239] = 0.75;
+
+    let short = t9_message(&[actual], &[expected], false);
+    assert!(short.len() <= 512);
+    assert!(short.contains("T9 recorder: actual=1 expected=1 differences=1"));
+    assert!(short.contains("record[0].spec[239]: actual=0.75 expected=0.25"));
+    assert!(short.contains("SONEFLOW_T9_FULL=1"));
+    assert!(!short.contains("spec: ["));
+
+    let full = t9_message(&[actual], &[expected], true);
+    assert!(full.contains(&format!("{actual:?}")));
+    assert!(full.contains(&format!("{expected:?}")));
+}
+
+#[test]
+fn t9_summary_counts_fields_then_unpaired_records_using_float_equality() {
+    let expected = SharpnessRecord {
+        total: -0.0,
+        tenth_sum: f64::NAN,
+        n_visible: 3.0,
+        s: 4.0,
+        spec: [0.0; 240],
+    };
+    let mut actual = expected;
+    actual.total = 0.0;
+    actual.s = 5.0;
+    actual.spec[0] = 1.0;
+    actual.spec[239] = 2.0;
+
+    let message = t9_message(&[actual, actual], &[expected], false);
+    assert!(message.contains("actual=2 expected=1 differences=5"));
+    assert!(message.contains("record[0].tenth_sum: actual=NaN expected=NaN"));
+
+    let missing = t9_message(&[], &[expected], false);
+    assert!(missing.contains("differences=1"));
+    assert!(missing.contains("record[0] missing"));
+    let extra = t9_message(&[actual], &[], false);
+    assert!(extra.contains("record[0] extra"));
+}
+
 /// The T9 recorder pairs each computed frame with the next sharpness write
 /// and ignores a write without one.
 #[test]
 fn t9_recorder_pairs_each_computed_frame_with_its_write() {
+    let (actual, expected) = recorder_pair();
+    if let Err(message) = check_records_match(&actual, &expected) {
+        panic!("{message}");
+    }
+}
+
+fn recorder_pair() -> (Vec<SharpnessRecord>, Vec<SharpnessRecord>) {
     test_stream_hooks::reset_sharpness();
     test_stream_hooks::record_sharpness_write(1.0, &[1.0; 240], 2.0);
     test_stream_hooks::record_spec_calc(3.0);
@@ -1005,17 +1163,29 @@ fn t9_recorder_pairs_each_computed_frame_with_its_write() {
     test_stream_hooks::record_sharpness_write(0.5, &[0.25; 240], 5.0);
     assert_eq!(test_stream_hooks::spec_calcs(), 1);
     let tenth_sum = (0..240).fold(0.0, |sum, _| sum + 0.1 * 0.25);
-    assert_eq!(
-        test_stream_hooks::take_sharpness_records(),
-        vec![SharpnessRecord {
-            total: 3.0,
-            tenth_sum,
-            n_visible: 0.5,
-            s: 4.0,
-            spec: [0.25; 240],
-        }]
-    );
+    let actual = test_stream_hooks::take_sharpness_records();
+    let expected = vec![SharpnessRecord {
+        total: 3.0,
+        tenth_sum,
+        n_visible: 0.5,
+        s: 4.0,
+        spec: [0.25; 240],
+    }];
     assert!(test_stream_hooks::take_sharpness_records().is_empty());
+    (actual, expected)
+}
+
+// Positive and negative cases must exercise exactly the same comparison.
+fn check_records_match(
+    actual: &[SharpnessRecord],
+    expected: &[SharpnessRecord],
+) -> Result<(), String> {
+    if actual == expected {
+        Ok(())
+    } else {
+        let full = std::env::var("SONEFLOW_T9_FULL").as_deref() == Ok("1");
+        Err(t9_message(actual, expected, full))
+    }
 }
 
 // ------------------------------------------------- WP4b E1.3 (stream)
