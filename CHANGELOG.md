@@ -8,6 +8,12 @@ happened in a private repository and is not published.
 
 ## Unreleased
 
+### Changed
+
+- Sharpness tests now verify the scheduled fault sequence and report the
+  first mismatched record field. CI checks that three injected faults trigger
+  the expected failures.
+
 ## 0.6.0 - 2026-12-13
 
 ### Added
